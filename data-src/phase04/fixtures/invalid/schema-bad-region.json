@@ -1,0 +1,35 @@
+{
+  "$type": "Bundle",
+  "note": "Malformed RegionProfile.",
+  "expect": "block",
+  "expectCodes": [
+    "schema"
+  ],
+  "records": [
+    {
+      "$type": "RegionProfile",
+      "schemaVersion": 1,
+      "id": "Bad Id",
+      "label": "x",
+      "evidenceDefault": "measured",
+      "sources": [],
+      "storeyHeightM": [
+        3
+      ],
+      "groundStoreyHeightM": [
+        3,
+        4
+      ],
+      "palettes": {
+        "wall": [
+          {
+            "value": "white",
+            "weight": 1
+          }
+        ]
+      },
+      "typologyRules": [],
+      "typologies": {}
+    }
+  ]
+}

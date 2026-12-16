@@ -1,0 +1,15 @@
+import { openTab, wait } from '../phase04a/cdp.mjs'
+const t=await openTab({width:1440,height:900})
+await t.navigate()
+await t.run('app.enterIsland();true');await t.until('sc.islandLoad.status==="ready"',30000)
+await t.run('app.enterGridById("3826-E186000-N2472000");true');await t.until('sc.loadView.status==="ready"',120000);await wait(800)
+await t.run('app.gridViewMode="walk";true');await wait(4000)
+await t.run(`window.__ev=[];document.addEventListener('click',e=>window.__ev.push(['click',e.target.className?.baseVal??e.target.className]),true);document.addEventListener('pointerdown',e=>window.__ev.push(['pd',e.target.className?.baseVal??e.target.className]),true);true`)
+const m=await t.run(`[...document.querySelectorAll('.poi-marker')].map(b=>{const e=b.querySelector('.poi-emblem');const r=e.getBoundingClientRect();return{n:b.getAttribute('aria-label'),cls:b.className,x:r.x+r.width/2,y:r.y+r.height/2}})`)
+console.log(JSON.stringify(m.slice(0,4)))
+const p=m[0]
+const hit=await t.run(`(()=>{const e=document.elementFromPoint(${p.x},${p.y});return e?.className?.baseVal??e?.className})()`)
+console.log('hit',hit)
+await t.clickAt(p.x,p.y);await wait(500)
+console.log('events',JSON.stringify(await t.run('window.__ev')),'poiOpen',await t.run('app.poiOpen'),'paused',await t.run('app.poiOpen||app.journal'))
+await t.close()

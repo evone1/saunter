@@ -1,0 +1,89 @@
+{
+  "$type": "Bundle",
+  "note": "Two assets share an id.",
+  "expect": "block",
+  "expectCodes": [
+    "id.duplicate"
+  ],
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-fixture",
+      "inputs": [
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        },
+        {
+          "kind": "manual",
+          "id": "phase04b-modeling",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "ODbL-1.0",
+        "project-owned"
+      ],
+      "outputLicense": "project-owned",
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "tools": [
+        {
+          "name": "saunter-phase04b-procedural",
+          "version": "1",
+          "license": "project-owned",
+          "kind": "deterministic"
+        }
+      ],
+      "aiUsed": false,
+      "createdAt": "2026-12-16",
+      "createdBy": "phase04b-fixtures",
+      "reviewedBy": "fixture-reviewer",
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "fx-dup",
+      "method": "procedural",
+      "lodClass": "building",
+      "files": {
+        "glb": "data-src/phase04/fixtures/glb/good-building.glb",
+        "textures": []
+      },
+      "boundsM": [
+        6,
+        8,
+        10
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 10,
+      "bytes": 1956,
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-fixture",
+      "status": "ready"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "fx-dup",
+      "method": "procedural",
+      "lodClass": "building",
+      "files": {
+        "glb": "data-src/phase04/fixtures/glb/good-building.glb",
+        "textures": []
+      },
+      "boundsM": [
+        6,
+        8,
+        10
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 10,
+      "bytes": 1956,
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-fixture",
+      "status": "ready"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+ "queriedAt": "2026-12-16",
+ "nlscWmts": {
+  "capabilities": "https://wmts.nlsc.gov.tw/wmts?SERVICE=WMTS&REQUEST=GetCapabilities",
+  "capabilitiesHttp": 200,
+  "layer": "PHOTO2 (正射影像圖(通用))",
+  "tileMatrixSet": "GoogleMapsCompatible",
+  "templeTiles": [
+   {"z": 18, "row": 114366, "col": 218733, "http": 200, "nominalMetresPerPixel": 0.552},
+   {"z": 19, "row": 228733, "col": 437467, "http": 200, "nominalMetresPerPixel": 0.276},
+   {"z": 20, "row": 457467, "col": 874934, "http": 200, "nominalMetresPerPixel": 0.138, "observation": "visibly upsampled; effective GSD judged ~0.25-0.3 m"}
+  ],
+  "visualCheck": "temple red roof, plaza, Baisha harbour quay, ferries visible; 'NLSC' watermark burned into tiles; roof-only (nadir) view, no facades",
+  "imagesRetained": false,
+  "note": "Tiles were viewed once for verification in a temporary folder and are not stored in the project."
+ },
+ "commonsTempleSpecific": {
+  "category": "Category:Temples_in_Liouciou_Township",
+  "members": 23,
+  "cityGodTempleFiles": 0,
+  "fullTextSearch": {"Liuqiu City God": 0},
+  "nearestGeotaggedFileToTemple": {"title": "File:停在白沙尾觀光港的泰富3號.jpg", "distanceM": 26, "subject": "ferry, not the temple"}
+ },
+ "kartaviewControl": "api.kartaview.org v2 returned 5 photos at Cluj-Napoca control point, 0 at all six Liuqiu areas (r<=500 m, API max radius 500 m). api.openstreetcam.org legacy host: connection failure (HTTP 000).",
+ "panoramaxControl": "api.panoramax.xyz returned features for Paris control bbox, 0 for all Liuqiu bboxes",
+ "openAerialMap": "0 images in all six 1 km bboxes",
+ "mapillary": "graph.mapillary.com requires OAuth token (error 190 without). Coverage UNVERIFIED."
+}

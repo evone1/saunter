@@ -1,0 +1,90 @@
+[
+  {
+    "tile": "3826-E183000-N2469000",
+    "areaRemovedM2": 3352.06,
+    "roadsPreserved": true,
+    "buildingsPreserved": true,
+    "terrainPreserved": true,
+    "poiPreserved": true
+  },
+  {
+    "tile": "3826-E183000-N2470000",
+    "areaRemovedM2": 0,
+    "roadsPreserved": true,
+    "buildingsPreserved": true,
+    "terrainPreserved": true,
+    "poiPreserved": true
+  },
+  {
+    "tile": "3826-E184000-N2469000",
+    "areaRemovedM2": 0,
+    "roadsPreserved": true,
+    "buildingsPreserved": true,
+    "terrainPreserved": true,
+    "poiPreserved": true
+  },
+  {
+    "tile": "3826-E184000-N2470000",
+    "areaRemovedM2": 0,
+    "roadsPreserved": true,
+    "buildingsPreserved": true,
+    "terrainPreserved": true,
+    "poiPreserved": true
+  },
+  {
+    "tile": "3826-E184000-N2471000",
+    "areaRemovedM2": 0,
+    "roadsPreserved": true,
+    "buildingsPreserved": true,
+    "terrainPreserved": true,
+    "poiPreserved": true
+  },
+  {
+    "tile": "3826-E184000-N2472000",
+    "areaRemovedM2": 0,
+    "roadsPreserved": true,
+    "buildingsPreserved": true,
+    "terrainPreserved": true,
+    "poiPreserved": true
+  },
+  {
+    "tile": "3826-E185000-N2470000",
+    "areaRemovedM2": 51132.58,
+    "roadsPreserved": true,
+    "buildingsPreserved": true,
+    "terrainPreserved": true,
+    "poiPreserved": true
+  },
+  {
+    "tile": "3826-E185000-N2471000",
+    "areaRemovedM2": 0,
+    "roadsPreserved": true,
+    "buildingsPreserved": true,
+    "terrainPreserved": true,
+    "poiPreserved": true
+  },
+  {
+    "tile": "3826-E185000-N2472000",
+    "areaRemovedM2": 0,
+    "roadsPreserved": true,
+    "buildingsPreserved": true,
+    "terrainPreserved": true,
+    "poiPreserved": true
+  },
+  {
+    "tile": "3826-E186000-N2471000",
+    "areaRemovedM2": 0,
+    "roadsPreserved": true,
+    "buildingsPreserved": true,
+    "terrainPreserved": true,
+    "poiPreserved": true
+  },
+  {
+    "tile": "3826-E186000-N2472000",
+    "areaRemovedM2": 49402.16,
+    "roadsPreserved": true,
+    "buildingsPreserved": true,
+    "terrainPreserved": true,
+    "poiPreserved": true
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "size": "1536x730",
+    "id": "3826-E186000-N2472000",
+    "closed": {
+      "w": 334,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "open": {
+      "w": 334,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "sameWidth": true
+  },
+  {
+    "size": "1536x730",
+    "id": "3826-E185000-N2471000",
+    "closed": {
+      "w": 334,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "open": {
+      "w": 334,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "sameWidth": true
+  },
+  {
+    "size": "1366x650",
+    "id": "3826-E186000-N2472000",
+    "closed": {
+      "w": 298,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "open": {
+      "w": 298,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "sameWidth": true
+  },
+  {
+    "size": "1366x650",
+    "id": "3826-E185000-N2471000",
+    "closed": {
+      "w": 298,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "open": {
+      "w": 298,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "sameWidth": true
+  },
+  {
+    "size": "1280x600",
+    "id": "3826-E186000-N2472000",
+    "closed": {
+      "w": 278,
+      "sb": 10,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "open": {
+      "w": 278,
+      "sb": 10,
+      "scroll": 29,
+      "hScroll": false
+    },
+    "sameWidth": true
+  },
+  {
+    "size": "1280x600",
+    "id": "3826-E185000-N2471000",
+    "closed": {
+      "w": 278,
+      "sb": 10,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "open": {
+      "w": 278,
+      "sb": 10,
+      "scroll": 29,
+      "hScroll": false
+    },
+    "sameWidth": true
+  },
+  {
+    "size": "1024x700",
+    "id": "3826-E186000-N2472000",
+    "closed": {
+      "w": 288,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "open": {
+      "w": 288,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "sameWidth": true
+  },
+  {
+    "size": "1024x700",
+    "id": "3826-E185000-N2471000",
+    "closed": {
+      "w": 288,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "open": {
+      "w": 288,
+      "sb": 0,
+      "scroll": 0,
+      "hScroll": false
+    },
+    "sameWidth": true
+  }
+]

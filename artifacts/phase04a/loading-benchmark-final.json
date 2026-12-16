@@ -1,0 +1,267 @@
+{
+  "tag": "final",
+  "base": "http://127.0.0.1:5190/",
+  "environment": {
+    "browser": "HeadlessChrome 158 (ANGLE d3d11, GPU)",
+    "viewport": "1440x900 @1x",
+    "server": "vite dev",
+    "ocean": "default (B Balanced, no URL flags)",
+    "note": "Codex headless Chrome tabs on :9236/:9253 were still running during all runs"
+  },
+  "date": "2026-12-13T10:20:55.528Z",
+  "results": [
+    {
+      "tile": "harbor",
+      "id": "3826-E186000-N2472000",
+      "cache": "warm",
+      "run": 1,
+      "marks": {
+        "start": 13,
+        "coreWorldReady": 8572,
+        "playerReady": 9023,
+        "firstSceneFrame": 12115,
+        "timeToExplore": 12129,
+        "nearbyDetailReady": 26966,
+        "backgroundComplete": 27510
+      },
+      "requests": 96,
+      "transferKB": 28,
+      "decodedKB": 33875,
+      "longTasks": {
+        "count": 38,
+        "totalMs": 11797,
+        "maxMs": 2041,
+        "beforeExplore": 25,
+        "afterExplore": [
+          52,
+          133,
+          64,
+          333,
+          119,
+          96,
+          71,
+          106,
+          55,
+          59,
+          60,
+          115,
+          184
+        ]
+      },
+      "playFrames": {
+        "count": 485,
+        "p50": 8,
+        "p95": 25,
+        "max": 42,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 61,
+        "textures": 104,
+        "programs": 52,
+        "calls": 58,
+        "triangles": 302227
+      },
+      "heapMB": 199,
+      "stages": [
+        {
+          "id": "data",
+          "at": 0
+        },
+        {
+          "id": "terrain",
+          "at": 153
+        },
+        {
+          "id": "roads",
+          "at": 568
+        },
+        {
+          "id": "traveler",
+          "at": 3834
+        },
+        {
+          "id": "scenery",
+          "at": 9010
+        },
+        {
+          "id": "arrive",
+          "at": 10511
+        }
+      ],
+      "player": [
+        683.77,
+        1.04,
+        -723.34
+      ],
+      "error": null,
+      "wallMs": 33766
+    },
+    {
+      "tile": "reef",
+      "id": "3826-E184000-N2469000",
+      "cache": "warm",
+      "run": 1,
+      "marks": {
+        "start": 11,
+        "coreWorldReady": 2609,
+        "playerReady": 5107,
+        "firstSceneFrame": 7345,
+        "timeToExplore": 7355,
+        "nearbyDetailReady": 12355,
+        "backgroundComplete": 13942
+      },
+      "requests": 86,
+      "transferKB": 25,
+      "decodedKB": 33347,
+      "longTasks": {
+        "count": 20,
+        "totalMs": 6258,
+        "maxMs": 2115,
+        "beforeExplore": 13,
+        "afterExplore": [
+          76,
+          79,
+          59,
+          54,
+          57,
+          128,
+          538
+        ]
+      },
+      "playFrames": {
+        "count": 326,
+        "p50": 17,
+        "p95": 33,
+        "max": 42,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 80,
+        "textures": 101,
+        "programs": 50,
+        "calls": 97,
+        "triangles": 181063
+      },
+      "heapMB": 124,
+      "stages": [
+        {
+          "id": "data",
+          "at": 0
+        },
+        {
+          "id": "terrain",
+          "at": 133
+        },
+        {
+          "id": "roads",
+          "at": 238
+        },
+        {
+          "id": "traveler",
+          "at": 2344
+        },
+        {
+          "id": "scenery",
+          "at": 5096
+        },
+        {
+          "id": "arrive",
+          "at": 6230
+        }
+      ],
+      "player": [
+        674.76,
+        5.55,
+        -755.78
+      ],
+      "error": null,
+      "wallMs": 20088
+    },
+    {
+      "tile": "cape",
+      "id": "3826-E183000-N2469000",
+      "cache": "warm",
+      "run": 1,
+      "marks": {
+        "start": 16,
+        "coreWorldReady": 4665,
+        "playerReady": 4731,
+        "firstSceneFrame": 7025,
+        "timeToExplore": 7033,
+        "nearbyDetailReady": 11992,
+        "backgroundComplete": 13567
+      },
+      "requests": 93,
+      "transferKB": 27,
+      "decodedKB": 32211,
+      "longTasks": {
+        "count": 27,
+        "totalMs": 6515,
+        "maxMs": 2236,
+        "beforeExplore": 16,
+        "afterExplore": [
+          64,
+          98,
+          65,
+          61,
+          62,
+          50,
+          70,
+          131,
+          451,
+          56,
+          58
+        ]
+      },
+      "playFrames": {
+        "count": 278,
+        "p50": 17,
+        "p95": 33,
+        "max": 58,
+        "over50": 3
+      },
+      "gpu": {
+        "geometries": 136,
+        "textures": 104,
+        "programs": 50,
+        "calls": 187,
+        "triangles": 240132
+      },
+      "heapMB": 145,
+      "stages": [
+        {
+          "id": "data",
+          "at": 0
+        },
+        {
+          "id": "terrain",
+          "at": 176
+        },
+        {
+          "id": "roads",
+          "at": 342
+        },
+        {
+          "id": "traveler",
+          "at": 2000
+        },
+        {
+          "id": "scenery",
+          "at": 4715
+        },
+        {
+          "id": "arrive",
+          "at": 5767
+        }
+      ],
+      "player": [
+        818.08,
+        16.15,
+        -584.41
+      ],
+      "error": null,
+      "wallMs": 19691
+    }
+  ]
+}

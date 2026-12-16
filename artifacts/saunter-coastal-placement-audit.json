@@ -1,0 +1,230 @@
+{
+  "placements": {
+    "3826-E183000-N2469000": [
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E183000-N2469000:utility-pole:1",
+        "position": [
+          836.84,
+          589.33
+        ],
+        "heading": 2.595,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E183000-N2469000:utility-pole:2",
+        "position": [
+          820.47,
+          570.55
+        ],
+        "heading": -1.6,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "street-sign",
+        "sourceId": "styling:3826-E183000-N2469000:street-sign:3",
+        "position": [
+          841.98,
+          597.78
+        ],
+        "heading": -0.547,
+        "height": 2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "bench",
+        "sourceId": "styling:3826-E183000-N2469000:bench:4",
+        "position": [
+          825.15,
+          625.18
+        ],
+        "heading": 1.33,
+        "height": 0.85,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E183000-N2469000:garden-wall:5",
+        "position": [
+          763.97,
+          587.07
+        ],
+        "heading": 0.834,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E183000-N2469000:garden-wall:6",
+        "position": [
+          765.31,
+          588.56
+        ],
+        "heading": 0.834,
+        "height": 1.2,
+        "provenance": "decoration"
+      }
+    ],
+    "3826-E184000-N2472000": [
+      {
+        "assetId": "bench",
+        "sourceId": "osm:node:957800691",
+        "position": [
+          920.06,
+          423.54
+        ],
+        "heading": 0,
+        "height": 0.85,
+        "provenance": "gis",
+        "referenceId": "osm:node:957800691"
+      }
+    ],
+    "3826-E186000-N2472000": [
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E186000-N2472000:utility-pole:1",
+        "position": [
+          708.98,
+          453.45
+        ],
+        "heading": -0.83,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E186000-N2472000:utility-pole:2",
+        "position": [
+          751.17,
+          422.76
+        ],
+        "heading": -0.472,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "street-sign",
+        "sourceId": "styling:3826-E186000-N2472000:street-sign:3",
+        "position": [
+          730.69,
+          433.86
+        ],
+        "heading": -0.57,
+        "height": 2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "bench",
+        "sourceId": "styling:3826-E186000-N2472000:bench:4",
+        "position": [
+          703.52,
+          448.45
+        ],
+        "heading": 2.312,
+        "height": 0.85,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E186000-N2472000:garden-wall:5",
+        "position": [
+          722.89,
+          441.29
+        ],
+        "heading": 2.419,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E186000-N2472000:garden-wall:6",
+        "position": [
+          721.39,
+          442.62
+        ],
+        "heading": 2.419,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "port-fixture",
+        "sourceId": "styling:3826-E186000-N2472000:port-fixture:7",
+        "position": [
+          591.5,
+          803.5
+        ],
+        "heading": 0,
+        "height": 0.65,
+        "provenance": "decoration",
+        "referenceId": "osm:way:232294174"
+      },
+      {
+        "assetId": "port-fixture",
+        "sourceId": "styling:3826-E186000-N2472000:port-fixture:8",
+        "position": [
+          596,
+          809.5
+        ],
+        "heading": 0,
+        "height": 0.65,
+        "provenance": "decoration",
+        "referenceId": "osm:way:232294174"
+      }
+    ]
+  },
+  "audit": {
+    "port": [
+      {
+        "p": [
+          591.5,
+          803.5
+        ],
+        "harbor": true,
+        "d": 62.74153329334564
+      },
+      {
+        "p": [
+          591.5,
+          805
+        ],
+        "harbor": true,
+        "d": 64.23589339302443
+      },
+      {
+        "p": [
+          593,
+          805
+        ],
+        "harbor": true,
+        "d": 64.38167441127949
+      },
+      {
+        "p": [
+          591.5,
+          806.5
+        ],
+        "harbor": true,
+        "d": 65.73051041943917
+      },
+      {
+        "p": [
+          593,
+          806.5
+        ],
+        "harbor": true,
+        "d": 65.8729838401146
+      },
+      {
+        "p": [
+          591.5,
+          808
+        ],
+        "harbor": true,
+        "d": 67.22536723588797
+      }
+    ]
+  }
+}

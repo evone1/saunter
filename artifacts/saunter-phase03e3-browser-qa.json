@@ -1,0 +1,406 @@
+{
+  "readings": [
+    {
+      "id": "3826-E183000-N2469000",
+      "blocker": "",
+      "vrm": true,
+      "tally": {
+        "sections": 342,
+        "totals": [
+          21207,
+          5376,
+          1271
+        ],
+        "visible": 0,
+        "instances": 0,
+        "changes": 0,
+        "source": "regional-template"
+      },
+      "snapshot": {
+        "geometries": 40,
+        "textures": 70
+      },
+      "samplesTested": 90,
+      "sampleBlockers": []
+    },
+    {
+      "id": "3826-E183000-N2470000",
+      "blocker": "",
+      "vrm": true,
+      "tally": {
+        "sections": 292,
+        "totals": [
+          18857,
+          5333,
+          1162
+        ],
+        "visible": 0,
+        "instances": 0,
+        "changes": 0,
+        "source": "regional-template"
+      },
+      "snapshot": {
+        "geometries": 43,
+        "textures": 69
+      },
+      "previousDisposed": {
+        "geometries": {
+          "expected": 0,
+          "seen": 0
+        },
+        "materials": {
+          "expected": 0,
+          "seen": 0
+        },
+        "textures": {
+          "expected": 0,
+          "seen": 0
+        }
+      },
+      "samplesTested": 90,
+      "sampleBlockers": [
+        "WATER_COLLISION"
+      ]
+    },
+    {
+      "id": "3826-E184000-N2469000",
+      "blocker": "",
+      "vrm": true,
+      "tally": {
+        "sections": 332,
+        "totals": [
+          21093,
+          4938,
+          1200
+        ],
+        "visible": 0,
+        "instances": 0,
+        "changes": 0,
+        "source": "regional-template"
+      },
+      "snapshot": {
+        "geometries": 42,
+        "textures": 73
+      },
+      "previousDisposed": {
+        "geometries": {
+          "expected": 0,
+          "seen": 0
+        },
+        "materials": {
+          "expected": 0,
+          "seen": 0
+        },
+        "textures": {
+          "expected": 0,
+          "seen": 0
+        }
+      },
+      "samplesTested": 90,
+      "sampleBlockers": []
+    },
+    {
+      "id": "3826-E184000-N2470000",
+      "blocker": "",
+      "vrm": true,
+      "tally": {
+        "sections": 780,
+        "totals": [
+          46335,
+          11305,
+          2653
+        ],
+        "visible": 0,
+        "instances": 0,
+        "changes": 0,
+        "source": "regional-template"
+      },
+      "snapshot": {
+        "geometries": 39,
+        "textures": 67
+      },
+      "previousDisposed": {
+        "geometries": {
+          "expected": 0,
+          "seen": 0
+        },
+        "materials": {
+          "expected": 0,
+          "seen": 0
+        },
+        "textures": {
+          "expected": 0,
+          "seen": 0
+        }
+      },
+      "samplesTested": 90,
+      "sampleBlockers": []
+    },
+    {
+      "id": "3826-E184000-N2471000",
+      "blocker": "",
+      "vrm": true,
+      "tally": {
+        "sections": 774,
+        "totals": [
+          51728,
+          12805,
+          3006
+        ],
+        "visible": 0,
+        "instances": 0,
+        "changes": 0,
+        "source": "regional-template"
+      },
+      "snapshot": {
+        "geometries": 40,
+        "textures": 69
+      },
+      "previousDisposed": {
+        "geometries": {
+          "expected": 0,
+          "seen": 0
+        },
+        "materials": {
+          "expected": 0,
+          "seen": 0
+        },
+        "textures": {
+          "expected": 0,
+          "seen": 0
+        }
+      },
+      "samplesTested": 90,
+      "sampleBlockers": []
+    },
+    {
+      "id": "3826-E184000-N2472000",
+      "blocker": "",
+      "vrm": true,
+      "tally": {
+        "sections": 281,
+        "totals": [
+          19299,
+          4534,
+          1116
+        ],
+        "visible": 0,
+        "instances": 0,
+        "changes": 0,
+        "source": "regional-template"
+      },
+      "snapshot": {
+        "geometries": 42,
+        "textures": 69
+      },
+      "previousDisposed": {
+        "geometries": {
+          "expected": 0,
+          "seen": 0
+        },
+        "materials": {
+          "expected": 0,
+          "seen": 0
+        },
+        "textures": {
+          "expected": 0,
+          "seen": 0
+        }
+      },
+      "samplesTested": 90,
+      "sampleBlockers": []
+    },
+    {
+      "id": "3826-E185000-N2470000",
+      "blocker": "",
+      "vrm": true,
+      "tally": {
+        "sections": 389,
+        "totals": [
+          20844,
+          5694,
+          1262
+        ],
+        "visible": 0,
+        "instances": 0,
+        "changes": 0,
+        "source": "regional-template"
+      },
+      "snapshot": {
+        "geometries": 41,
+        "textures": 68
+      },
+      "previousDisposed": {
+        "geometries": {
+          "expected": 0,
+          "seen": 0
+        },
+        "materials": {
+          "expected": 0,
+          "seen": 0
+        },
+        "textures": {
+          "expected": 0,
+          "seen": 0
+        }
+      },
+      "samplesTested": 90,
+      "sampleBlockers": []
+    },
+    {
+      "id": "3826-E185000-N2471000",
+      "blocker": "",
+      "vrm": true,
+      "tally": {
+        "sections": 944,
+        "totals": [
+          63536,
+          16126,
+          3702
+        ],
+        "visible": 0,
+        "instances": 0,
+        "changes": 0,
+        "source": "regional-template"
+      },
+      "snapshot": {
+        "geometries": 37,
+        "textures": 67
+      },
+      "previousDisposed": {
+        "geometries": {
+          "expected": 0,
+          "seen": 0
+        },
+        "materials": {
+          "expected": 0,
+          "seen": 0
+        },
+        "textures": {
+          "expected": 0,
+          "seen": 0
+        }
+      },
+      "samplesTested": 90,
+      "sampleBlockers": []
+    },
+    {
+      "id": "3826-E185000-N2472000",
+      "blocker": "",
+      "vrm": true,
+      "tally": {
+        "sections": 801,
+        "totals": [
+          53648,
+          14017,
+          3070
+        ],
+        "visible": 0,
+        "instances": 0,
+        "changes": 0,
+        "source": "regional-template"
+      },
+      "snapshot": {
+        "geometries": 37,
+        "textures": 67
+      },
+      "previousDisposed": {
+        "geometries": {
+          "expected": 0,
+          "seen": 0
+        },
+        "materials": {
+          "expected": 0,
+          "seen": 0
+        },
+        "textures": {
+          "expected": 0,
+          "seen": 0
+        }
+      },
+      "samplesTested": 90,
+      "sampleBlockers": []
+    },
+    {
+      "id": "3826-E186000-N2471000",
+      "blocker": "",
+      "vrm": true,
+      "tally": {
+        "sections": 477,
+        "totals": [
+          29678,
+          6751,
+          1757
+        ],
+        "visible": 0,
+        "instances": 0,
+        "changes": 0,
+        "source": "regional-template"
+      },
+      "snapshot": {
+        "geometries": 35,
+        "textures": 64
+      },
+      "previousDisposed": {
+        "geometries": {
+          "expected": 0,
+          "seen": 0
+        },
+        "materials": {
+          "expected": 0,
+          "seen": 0
+        },
+        "textures": {
+          "expected": 0,
+          "seen": 0
+        }
+      },
+      "samplesTested": 90,
+      "sampleBlockers": []
+    },
+    {
+      "id": "3826-E186000-N2472000",
+      "blocker": "",
+      "vrm": true,
+      "tally": {
+        "sections": 945,
+        "totals": [
+          58830,
+          16223,
+          3576
+        ],
+        "visible": 0,
+        "instances": 0,
+        "changes": 0,
+        "source": "regional-template"
+      },
+      "snapshot": {
+        "geometries": 53,
+        "textures": 77
+      },
+      "previousDisposed": {
+        "geometries": {
+          "expected": 0,
+          "seen": 0
+        },
+        "materials": {
+          "expected": 0,
+          "seen": 0
+        },
+        "textures": {
+          "expected": 0,
+          "seen": 0
+        }
+      },
+      "samplesTested": 90,
+      "sampleBlockers": []
+    }
+  ],
+  "camera": {
+    "wanted": 6.5,
+    "actual": 4.533486517019765
+  },
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

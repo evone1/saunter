@@ -1,0 +1,383 @@
+/* ==========================================================================
+   Phase 04A — shared interaction tokens and UI refinements.
+   Loaded after styles.css. Extends the existing paper / sage palette rather
+   than replacing it. All motion uses transform / opacity / colour only.
+   ========================================================================== */
+:root{
+  /* motion */
+  --ui-dur-fast:150ms;
+  --ui-dur:210ms;
+  --ui-dur-panel:280ms;
+  --ui-ease:cubic-bezier(.22,.61,.36,1);
+  --ui-ease-panel:cubic-bezier(.2,.7,.25,1);
+  --ui-shift:2px;
+  --ui-press:.96;
+  /* colour */
+  --ui-ink:#2f463d;
+  --ui-ink-strong:#1f3a30;
+  --ui-ink-soft:#4f655a;
+  --ui-accent:#a6755b;
+  /* Controls-guide glyphs: sage outline, beige-brown active button, warm keycaps. */
+  --glyph-ink:#5f735f;
+  --glyph-hot:#ceb6a0;
+  --glyph-spark:#a88a78;
+  --glyph-cap:#f4f0e8;
+  --glyph-cap-base:#d4c4b5;
+  --ui-hover-bg:#e6efe8;
+  --ui-active-bg:#d5e3d9;
+  --ui-paper:#fbfaf4;
+  --ui-paper-strong:#fffdf7;
+  --ui-line:rgba(82,112,94,.22);
+  --ui-line-strong:rgba(82,112,94,.48);
+  --ui-focus:#4f8173;
+  /* depth */
+  --ui-shadow-rest:0 2px 8px rgba(39,62,53,.08);
+  --ui-shadow-hover:0 6px 18px rgba(39,62,53,.13);
+  --ui-shadow-panel:0 10px 30px rgba(39,62,53,.14);
+  /* shape */
+  --ui-radius-sm:8px;
+  --ui-radius:12px;
+}
+
+/* --- Focus: one clear ring for every interactive element ------------------- */
+:is(button,a,summary,[role=button],input,select,textarea):focus-visible{outline:2px solid var(--ui-focus);outline-offset:3px}
+:is(button,a,summary,[role=button]){-webkit-tap-highlight-color:transparent}
+button:disabled,button[aria-disabled=true]{cursor:not-allowed}
+
+/* --- Shared button vocabulary ------------------------------------------- */
+.ui-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:8px 16px;border-radius:var(--ui-radius-sm);font-size:13px;letter-spacing:.04em;cursor:pointer;
+  transition:background-color var(--ui-dur) var(--ui-ease),border-color var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease),transform var(--ui-dur-fast) var(--ui-ease),box-shadow var(--ui-dur) var(--ui-ease)}
+.ui-button--primary{border:1px solid #355446;background:#416252;color:#fff}
+.ui-button--primary:hover:not(:disabled){background:#33503f;transform:translateY(-1px);box-shadow:var(--ui-shadow-hover)}
+.ui-button--primary:active:not(:disabled){transform:translateY(0) scale(.98);box-shadow:none}
+.ui-button--secondary{border:1px solid var(--ui-line-strong);background:var(--ui-paper);color:var(--ui-ink)}
+.ui-button--secondary:hover:not(:disabled){border-color:#5b7767;background:#f1f5ee}
+.ui-button--secondary:active:not(:disabled){background:var(--ui-active-bg)}
+
+/* Primary / secondary buttons already in the app */
+.solid-button,.outline-button,.save-note,.trip-maps-button,.trip-new-button,.trip-actions button,.trip-editor-actions button,.trip-order li button,.poi-trip-options button,.chapter-card .solid-button,.maps-search-fallback{
+  transition:background-color var(--ui-dur) var(--ui-ease),border-color var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease),transform var(--ui-dur-fast) var(--ui-ease),box-shadow var(--ui-dur) var(--ui-ease)}
+.solid-button:hover:not(:disabled),.chapter-card .solid-button:hover,.trip-editor-actions button[type=submit]:hover{background:#56705f;border-color:#56705f;transform:translateY(-1px);box-shadow:var(--ui-shadow-hover)}
+.solid-button:active:not(:disabled),.chapter-card .solid-button:active,.trip-editor-actions button[type=submit]:active{transform:translateY(0) scale(.98);box-shadow:none}
+.outline-button:hover,.trip-maps-button:hover:not(:disabled),.trip-actions button:hover,.trip-editor-actions button:not([type=submit]):hover,.trip-order li button:hover:not(:disabled),.poi-trip-options button:hover:not(:disabled){background:#edf3ec;border-color:#6f8b7b;color:var(--ui-ink-strong)}
+.outline-button:active,.trip-maps-button:active:not(:disabled),.trip-actions button:active,.trip-editor-actions button:active,.trip-order li button:active:not(:disabled){background:var(--ui-active-bg)}
+.trip-actions .trip-delete:hover{background:#f7ece6;border-color:#cf9f8b;color:#8e5442}
+.trip-new-button:hover{background:#e6eee3;border-color:#7f9b88;color:#44604f}
+.trip-new-button:active{background:var(--ui-active-bg)}
+.poi-trip-options button:disabled{opacity:.55;cursor:default}
+
+/* Text links: underline that grows from the left */
+.save-note,.maps-search-fallback,.journal-drawer>footer button,.empty-state button{position:relative;border-bottom-color:transparent!important;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:100% 1px;transition:background-size var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease)}
+.save-note:hover,.maps-search-fallback:hover,.journal-drawer>footer button:hover,.empty-state button:hover{color:var(--ui-ink-strong);background-size:100% 2px}
+.save-note span,.journal-drawer>footer button{display:inline-block}
+.save-note span{transition:transform var(--ui-dur) var(--ui-ease)}
+.save-note:hover span{transform:translate(2px,-2px)}
+
+/* Close buttons: soft circle, small press */
+.close{display:inline-grid;place-items:center;border-radius:50%;transition:background-color var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease),transform var(--ui-dur-fast) var(--ui-ease)}
+.close:hover{background:var(--ui-hover-bg);color:var(--ui-ink-strong)}
+.close:active{transform:scale(.9)}
+/* Search-result close: only the × glyph turns 90°; the button itself never
+   moves, scales or gains a background. Hit area stays 32 px. */
+.destination-result .destination-close{display:inline-grid;place-items:center;width:32px;height:32px;margin:-7px -9px -7px 0;padding:0;border-radius:50%;background:none!important;box-shadow:none;transform:none!important;color:#69796f;cursor:pointer;transition:color var(--ui-dur) var(--ui-ease)}
+.destination-close-icon{display:block;line-height:1;transform-origin:50% 50%;transition:transform 220ms var(--ui-ease)}
+.destination-result .destination-close:hover{color:#214e62}
+.destination-result .destination-close:hover .destination-close-icon,.destination-result .destination-close:focus-visible .destination-close-icon{transform:rotate(90deg)}
+
+/* --- A. Breadcrumbs ------------------------------------------------------- */
+.crumbs{gap:12px;font-size:13px}
+.crumb-link,.crumb-current{position:relative;display:inline-block;padding:4px 2px;border:0;background:none;color:#4c6359;font:inherit;letter-spacing:.04em;line-height:1.4}
+.crumb-link{cursor:pointer;transition:color var(--ui-dur) var(--ui-ease)}
+.crumb-link::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:1.5px;border-radius:1px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform var(--ui-dur) var(--ui-ease)}
+.crumb-link:hover,.crumb-link:focus-visible{color:var(--ui-ink-strong)}
+.crumb-link:hover::after,.crumb-link:focus-visible::after{transform:scaleX(1)}
+.crumb-link:active{color:var(--ui-accent)}
+.crumb-link:focus-visible{outline-offset:4px;border-radius:3px}
+.crumb-current{color:#2f463d;cursor:default}
+.crumbs b{user-select:none}
+
+/* Top bar actions */
+.brand{border-radius:10px;transition:opacity var(--ui-dur) var(--ui-ease)}
+.brand .brand-mark{transition:transform var(--ui-dur) var(--ui-ease)}
+.brand:hover .brand-mark{transform:rotate(-4deg) translateY(-1px)}
+.brand:active{opacity:.8}
+/* 旅行冊: icon and label move as one piece. The button lifts 2 px and both
+   take the warm brown the icon already used; the icon keeps only its small
+   tilt (no extra lift), and there is no underline. */
+.quiet-button{position:relative;padding:6px 4px;border-radius:8px;transition:color var(--ui-dur) var(--ui-ease),transform var(--ui-dur) var(--ui-ease)}
+.quiet-button .action-label{position:relative;text-decoration:none;transition:color var(--ui-dur) var(--ui-ease)}
+.quiet-button .action-label::after{content:none}
+.quiet-button:hover{color:#9a735b;transform:translateY(-2px)}
+.quiet-button:active{transform:translateY(0)}
+.quiet-button>.journal-icon{transition:transform var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease)}
+.quiet-button:hover>.journal-icon{color:#9a735b;transform:rotate(-3deg)}
+.avatar{transition:background-color var(--ui-dur) var(--ui-ease),border-color var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease),transform var(--ui-dur-fast) var(--ui-ease)}
+.avatar:hover{background:#f4f2e8;border-color:#6f8579;color:#3e564b}
+.avatar:active{transform:scale(.94)}
+
+/* Back buttons: arrow nudges left */
+.back-fab{transition:background-color var(--ui-dur) var(--ui-ease),border-color var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease),transform var(--ui-dur-fast) var(--ui-ease)}
+.back-fab .back-arrow,.grid-scene-back .grid-scene-back-arrow{display:inline-block;transition:transform var(--ui-dur) var(--ui-ease)}
+.back-fab:hover{background:#f6f8f1;border-color:#869a8d;color:#344d42}
+.back-fab:hover .back-arrow,.back-fab:hover .grid-scene-back-arrow{transform:translateX(-3px)}
+.back-fab:active{transform:translateY(1px)}
+
+/* Icon buttons on the right rail */
+.view-controls button,.assistance-buttons button{transition:background-color var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease),transform var(--ui-dur-fast) var(--ui-ease)}
+.view-controls button:hover:not(:disabled){background:var(--ui-hover-bg);color:var(--ui-ink-strong)}
+.view-controls button:active:not(:disabled){transform:scale(.9);background:var(--ui-active-bg)}
+.view-controls button:disabled{opacity:.38}
+.view-controls{transition:opacity var(--ui-dur-panel) var(--ui-ease)}
+.view-controls.is-waiting{opacity:0;pointer-events:none}
+
+/* --- C. Home: last-visit block in the hero column ------------------------- */
+.mode-world .hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+.mode-world .hero-copy>.search-wrap{align-self:stretch;width:min(380px,100%)}
+/* Request: an Instagram-style location tag printed on the scenery. White hairline
+   rectangle, fully transparent, square corners; no fill, blur or shadow even on hover. */
+.last-visit-card{position:relative;display:grid;gap:0;width:min(380px,100%);margin-top:clamp(26px,5vh,46px);padding:13px 18px 14px;
+  border:2px solid #fff;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.last-visit-card:has(.last-visit-place:focus-visible){outline:2px solid var(--ui-focus);outline-offset:3px}
+.last-visit-card .last-visit-label{color:#4d6256;font:400 12px/1.5 'Noto Sans TC',sans-serif;letter-spacing:.08em}
+.last-visit-card .last-visit-place{position:static;display:inline-flex;align-items:baseline;gap:9px;justify-self:start;margin-top:1px;padding:0;border:0;background:none;color:#2f4a3c;font:500 23px/1.35 var(--serif);letter-spacing:.08em;cursor:pointer;transition:color 220ms var(--ui-ease)}
+.last-visit-card .last-visit-place:focus-visible{outline:none}
+.last-visit-card .last-visit-place::before{content:"";position:absolute;inset:0}
+.last-visit-card .last-visit-place>i{display:inline-block;font:13px var(--english);font-style:normal;color:var(--ui-accent);transition:transform 220ms var(--ui-ease)}
+.last-visit-card:hover .last-visit-place{color:var(--ui-ink-strong)}
+.last-visit-card:hover .last-visit-place>i{transform:translate(3px,-3px)}
+.last-visit-card .last-visit-coords{margin-top:2px;color:#4d6256;font:400 11px/1.5 var(--serif);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.last-visit-card .last-visit-progress{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;margin:8px 0 0;white-space:nowrap}
+.last-visit-card .last-visit-progress>span{font:500 11px 'Noto Sans TC',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:#3e564b}
+.last-visit-card .last-visit-progress>i{display:block;height:3px;min-width:80px;overflow:hidden;border-radius:99px;background:rgba(116,140,124,.26)}
+.last-visit-card .last-visit-progress>i>b{display:block;height:100%;min-width:4px;border-radius:99px;background:#56735d}
+
+/* --- Shared "charging" progress fill ------------------------------------- */
+/* Any progress fill with .ui-charge grows from 0 to its value when it is
+   mounted (or re-keyed), with one faint sheen; reduced motion shows the final
+   value at once. clip-path keeps rounded ends intact while growing. */
+.ui-charge{position:relative;overflow:hidden;animation:ui-charge var(--ui-charge-dur,1000ms) cubic-bezier(.22,.61,.36,1) both}
+.ui-charge::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.34) 50%,transparent 100%);transform:translateX(-100%);opacity:0;animation:ui-charge-sheen 1100ms var(--ui-ease) 360ms 1 both;pointer-events:none}
+@keyframes ui-charge{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ui-charge-sheen{0%{transform:translateX(-100%);opacity:0}25%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+
+/* --- Island map: tile hover tooltip (two fixed rows) ---------------------- */
+.geographic-map .saunter-grid-popup .maplibregl-popup-content{width:288px;min-width:0;padding:9px 13px 10px;white-space:normal;line-height:1.4;border-radius:4px;
+  background:rgba(250,248,240,.92);border:1px solid rgba(147,167,152,.42);box-shadow:0 2px 8px rgba(39,62,53,.08);color:#43594e}
+.geographic-map .saunter-grid-popup .maplibregl-popup-tip{border-top-color:rgba(250,248,240,.92)}
+.grid-tip{display:grid;gap:7px}
+.grid-tip-head{display:flex;align-items:baseline;gap:2px;min-width:0;white-space:nowrap}
+.grid-tip-no{font:italic 400 15px/1 var(--serif);font-synthesis-style:auto;color:#6f877b;letter-spacing:.02em}
+.grid-tip-dot{color:#9aa99f;font-size:12px}
+.grid-tip-title{flex:none;font:500 15px/1.3 var(--serif);color:#2f463d;letter-spacing:.05em}
+.grid-tip-sub{flex:1 1 auto;min-width:0;margin-left:8px;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:#65786d;letter-spacing:.02em}
+.grid-tip-meter{display:grid;grid-template-columns:auto minmax(0,1fr) 34px;align-items:center;gap:10px;font-size:10.5px;color:#5c6f65;font-variant-numeric:tabular-nums}
+.grid-tip-bar{display:block;height:4px;overflow:hidden;border-radius:99px;background:#dde5dd}
+.grid-tip-fill{display:block;height:100%;min-width:3px;border-radius:99px;background:#6f9480}
+.grid-tip.is-complete .grid-tip-fill{background:#5c8a64}
+.grid-tip-pct{text-align:right;color:#3d5649;font-weight:500}
+
+.search-submit{border-radius:50%}
+.search-submit:active:not(:disabled){transform:translate(3px,-2px) scale(.92)}
+.suggestions{padding:6px;border-radius:10px}
+.suggestions .suggestions-heading{margin:4px 10px 4px;padding:0;color:#5b6f64;font-size:11px;letter-spacing:.06em}
+.suggestions button{border-radius:8px;transition:background-color var(--ui-dur-fast) var(--ui-ease)}
+.suggestions button:hover,.suggestions button:focus-visible{background:#edf2ea}
+.suggestions button>b{transition:transform var(--ui-dur) var(--ui-ease)}
+.suggestions button:hover>b{transform:translate(2px,-2px)}
+.search-empty{display:grid;gap:4px;padding:8px 10px 6px}
+.search-empty strong{font:500 14px var(--serif);color:#3f574c}
+.search-empty p{margin:0;color:#667a6f;font-size:12px;line-height:1.7}
+
+.destination-result{border-radius:var(--ui-radius);border:1px solid rgba(82,112,94,.14);transition:box-shadow var(--ui-dur) var(--ui-ease),transform var(--ui-dur) var(--ui-ease),border-color var(--ui-dur) var(--ui-ease),background-color var(--ui-dur) var(--ui-ease)}
+.destination-result>:not(.destination-hit){position:relative;z-index:1;pointer-events:none}
+.destination-result>:is(.destination-close,.destination-map){pointer-events:auto;z-index:2}
+.destination-hit{position:absolute;inset:0;z-index:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer}
+.destination-hit:focus-visible{outline-offset:2px}
+.destination-result.is-enterable:has(.destination-hit:hover){border-color:rgba(82,112,94,.38);box-shadow:0 12px 30px rgba(72,54,38,.16);transform:translateY(-2px);background:#fdfbf3}
+.destination-result.is-enterable:has(.destination-hit:active){transform:translateY(0) scale(.995);box-shadow:0 5px 14px rgba(72,54,38,.12)}
+.destination-result.is-enterable:has(.destination-hit:hover) h2{color:var(--ui-ink-strong)}
+.destination-enter{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:2px;color:#5c7a6b;font-size:12px;letter-spacing:.05em}
+.destination-enter i{font-style:normal;display:inline-block;transition:transform var(--ui-dur) var(--ui-ease)}
+.destination-result:has(.destination-hit:hover) .destination-enter{color:#355446}
+.destination-result:has(.destination-hit:hover) .destination-enter i{transform:translateX(4px)}
+.destination-status-chip{grid-column:1/-1;justify-self:start;margin-top:2px;padding:3px 9px;border:1px solid #d8c3b5;border-radius:99px;color:#94664f;font-size:11px;letter-spacing:.05em}
+.destination-result h2{transition:color var(--ui-dur) var(--ui-ease)}
+.destination-map{padding:2px 0}
+
+/* --- D. Island page: right-hand puzzle list ------------------------------- */
+/* Translucent, square-cornered "paper slips" laid over the map (the original
+   look), keeping the 04A layout: stamp over the number, status column fixed.
+   States change only background / text colour: no outline, no side bar, no
+   movement. */
+.piece-index.grid-index{width:300px;gap:6px;padding:4px 8px 8px 14px}
+.piece-index.grid-index .grid-card{display:grid;grid-template-columns:46px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:10px;row-gap:3px;min-height:68px;padding:10px 14px 10px 10px;
+  border:0;border-radius:0;background:rgba(236,242,236,.7);color:#4a5f55;text-align:left;box-shadow:none;transform:none;
+  transition:background-color var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease)}
+.grid-index .grid-card.done{background:rgba(228,239,224,.74)}
+.grid-index .grid-card:hover{background:rgba(246,247,240,.86);transform:none;box-shadow:none}
+.grid-index .grid-card:active{background:rgba(232,240,233,.92);transform:none}
+.grid-index .grid-card.active{background:rgba(214,229,219,.88);box-shadow:none;border:0}
+.grid-index .grid-card.active:hover{background:rgba(220,234,224,.94);transform:none}
+.grid-badge{position:relative;grid-column:1;grid-row:1/3;display:grid;place-items:center;width:46px;height:46px}
+/* Same serif as the tile titles. Noto Serif TC has no italic face and the
+   root turns font synthesis off, so synthesis is re-enabled for these digits
+   only (the browser's oblique; checked in the real browser). */
+.piece-index.grid-index .grid-badge>.arabic-numeral{font-family:var(--serif)!important;font-style:italic;font-synthesis-style:auto;font-weight:400;font-size:19px;line-height:1;font-variant-numeric:lining-nums tabular-nums;color:#7b9086;letter-spacing:.03em;transition:color var(--ui-dur) var(--ui-ease)}
+.grid-card.active .grid-badge>.arabic-numeral{color:#56715f}
+.grid-card.done .grid-badge>.arabic-numeral{opacity:.45}
+.piece-index.grid-index .grid-card .grid-badge>.chapter-stamp{position:absolute;inset:3px;width:auto;height:auto;transform:rotate(-12deg);color:#a86e59;opacity:.9;mix-blend-mode:multiply;pointer-events:none}
+.piece-index.grid-index .grid-card .grid-cell-copy{grid-column:2/4;grid-row:1/3;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:3px;padding:0;min-width:0}
+.grid-index .grid-card .grid-cell-copy strong{grid-column:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 14px/1.4 var(--serif);color:#2f463d;letter-spacing:.04em;transition:color var(--ui-dur) var(--ui-ease)}
+.grid-index .grid-card:hover .grid-cell-copy strong,.grid-index .grid-card.active .grid-cell-copy strong{color:var(--ui-ink-strong)}
+.grid-index .grid-card .grid-cell-copy small{grid-column:1/3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#5e7167}
+.grid-index .grid-card .grid-status{grid-column:2;grid-row:1;justify-self:end;align-self:center;font:11px 'Noto Sans TC',sans-serif;font-style:normal;letter-spacing:.04em;color:#7b8a81;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grid-index .grid-card .grid-status.is-progress{color:#4f7a68}
+.grid-index .grid-card .grid-status.is-complete{color:#5c8a64;font-weight:500}
+.grid-index .grid-card>em{display:none}
+
+/* --- D. Postcard: larger, one progress readout, in-card geography --------- */
+/* Width is decided once from the viewport (never from the card's own height),
+   so opening the geography accordion only adds height. The vh term keeps the
+   expanded card inside ordinary desktop windows without a scrollbar; very short
+   windows fall back to scrolling with a reserved gutter, so the width still
+   does not change when the scrollbar appears. */
+@media(min-width:761px){
+  .island-side-column{width:clamp(296px,min(24.5vw,calc(46vh + 8px)),350px);overflow-y:auto;overflow-x:hidden}
+  .island-side-column .postcard-shell{padding:5px 6px}
+  .island-side-column .postcard-copy{padding:11px 14px 11px}
+  .island-side-column .postcard-title{margin:3px 0 3px}
+  .island-side-column .postcard-title>span{font-size:21px;line-height:1.35}
+  .island-side-column .postcard-description{font-size:12px;line-height:1.65;color:#55685e}
+  .island-side-column .postcard-facts{margin-top:8px;padding-top:7px}
+  .island-side-column .postcard-progress{margin-top:5px}
+}
+@media(max-height:800px) and (min-width:761px){
+  .island-side-column{width:clamp(290px,min(24vw,calc(48vh - 12px)),336px)}
+  .island-side-column .postcard-copy{padding:9px 13px 9px}
+  .island-side-column .postcard-title>span{font-size:19px}
+  .island-side-column .postcard-description{font-size:11px;line-height:1.6}
+  .island-side-column .geo-accordion{margin-top:7px}
+  .island-side-column .geo-accordion-toggle{padding-top:6px}
+  .island-side-column .geo-accordion dl{gap:2px 12px;margin-top:4px;line-height:1.45}
+}
+@media(max-height:640px) and (min-width:761px){
+  .island-side-column{scrollbar-gutter:stable}
+}
+.postcard-edition{font-size:10px!important;color:#6f8379}
+.postcard-edition b{font-size:11px!important}
+.postcard-title{border-radius:6px;transition:color var(--ui-dur) var(--ui-ease)}
+.postcard-title:hover:not(:disabled)>span{color:var(--ui-ink-strong)}
+.postcard-title>i{font-size:15px}
+.postcard-facts{font-size:12px!important;color:#5f7268!important}
+.postcard-facts b{font-size:12px!important;color:#3d5649!important}
+.postcard-progress>i{height:5px!important;background:#dce4dc!important}
+.postcard-progress>span{min-width:34px!important;font-size:12px!important;color:#3d5649!important;font-weight:500}
+
+.geo-accordion{margin-top:9px;border-top:1px solid rgba(92,123,102,.14)}
+.geo-accordion-toggle{display:flex;align-items:center;gap:7px;width:100%;margin:0;padding:8px 4px 4px;border:0;border-radius:6px;background:none;color:#5b6f64;font-size:12px;letter-spacing:.04em;text-align:left;cursor:pointer;transition:background-color var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease)}
+.geo-accordion-toggle{border-radius:0}
+.geo-accordion-toggle:hover{background:rgba(214,226,218,.32);color:var(--ui-ink-strong)}
+.geo-accordion-toggle:hover>svg{transform:translateX(2px)}
+.geo-accordion-toggle[aria-expanded=true]:hover>svg{transform:rotate(90deg) translateX(1px)}
+.geo-accordion-toggle:active{background:rgba(214,226,218,.5)}
+.geo-accordion-toggle:focus-visible{outline-offset:-2px;border-radius:2px}
+.geo-accordion-toggle>svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--ui-dur-panel) var(--ui-ease-panel)}
+.geo-accordion-toggle[aria-expanded=true]>svg{transform:rotate(90deg)}
+.geo-accordion-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--ui-dur-panel) var(--ui-ease-panel),opacity var(--ui-dur-panel) var(--ui-ease-panel)}
+.geo-accordion-panel.is-open{grid-template-rows:1fr;opacity:1}
+.geo-accordion-panel>div{min-height:0;overflow:hidden}
+.geo-accordion dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:6px 4px 2px;font-size:12px;line-height:1.55}
+.geo-accordion dt{color:#6c7f74}
+.geo-accordion dd{margin:0;color:#334b40;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.grid-scene-card .geo-accordion{margin-top:12px}
+.grid-scene-card .geo-accordion dt,.grid-scene-card .geo-accordion dd,.grid-scene-card .geo-accordion-toggle{color:#20362c}
+
+/* --- Grid scene card while the 3D tile loads ------------------------------ */
+.grid-scene-card .eyebrow .arabic-numeral{font:12px 'Noto Sans TC',sans-serif!important;letter-spacing:.04em}
+.grid-scene-card .grid-view-switch button:disabled{opacity:.5;cursor:not-allowed}
+.grid-scene-card .grid-view-switch button:not(:disabled):not(.active):active{background:var(--ui-active-bg)}
+.grid-scene-card .grid-view-switch button.active:not(:disabled):active{transform:scale(.98)}
+.scene-loading-enter-active{transition:opacity .2s var(--ui-ease)}
+.scene-loading-leave-active{transition:opacity .45s var(--ui-ease)}
+.scene-loading-enter-from,.scene-loading-leave-to{opacity:0}
+.scene-detail-pill{position:absolute;z-index:3;left:50%;bottom:26px;display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border:1px solid rgba(82,112,94,.2);border-radius:99px;background:rgba(251,250,244,.92);color:#3f574c;font-size:12px;letter-spacing:.05em;box-shadow:var(--ui-shadow-rest);transform:translateX(-50%);pointer-events:none}
+.scene-detail-pill i{width:7px;height:7px;border-radius:50%;background:#7fa08d;animation:saunter-pulse 1.4s ease-in-out infinite}
+@keyframes saunter-pulse{50%{opacity:.35}}
+.scene-detail-pill-enter-active,.scene-detail-pill-leave-active{transition:opacity .3s var(--ui-ease),transform .3s var(--ui-ease)}
+.scene-detail-pill-enter-from,.scene-detail-pill-leave-to{opacity:0;transform:translate(-50%,6px)}
+.grid-scene-card-enter-active,.grid-scene-card-leave-active{transition:opacity var(--ui-dur-panel) var(--ui-ease),transform var(--ui-dur-panel) var(--ui-ease)}
+.grid-scene-card-enter-from,.grid-scene-card-leave-to{opacity:0;transform:translateY(-4px)}
+
+/* --- Journal drawer & cards ------------------------------------------------ */
+.journal-tabs button{transition:color var(--ui-dur) var(--ui-ease)}
+.journal-tabs button:hover{color:#3e564a}
+.journal-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#759a82;transform:scaleX(0);transform-origin:left;transition:transform var(--ui-dur) var(--ui-ease)}
+.journal-tabs button:hover::after,.journal-tabs button.selected::after{transform:scaleX(1)}
+.place-group-toggle,.saved-item,.grid-visit-item,.note-open,.trip-item .trip-expand{transition:background-color var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease)}
+.place-group-toggle>b{transition:transform var(--ui-dur) var(--ui-ease)}
+.place-group-toggle[aria-expanded=true]>b{transform:rotate(180deg)}
+.note-open:hover{background:rgba(229,240,231,.45)}
+.note-open:active,.grid-visit-item:active,.place-group-toggle:active{background:var(--ui-active-bg)}
+.saved-item button{border-radius:50%;width:30px;height:30px;transition:background-color var(--ui-dur) var(--ui-ease),transform var(--ui-dur-fast) var(--ui-ease)}
+.saved-item button:hover{background:var(--ui-hover-bg);color:var(--ui-ink-strong)}
+.saved-item button:active{transform:scale(.9)}
+.saved-arrow{transition:transform var(--ui-dur) var(--ui-ease)}
+.grid-visit-item:hover .saved-arrow{transform:translate(2px,-2px)}
+.journal-drawer>footer button{padding:2px 0}
+
+/* POI card actions */
+.scene-poi-map,.outline-button{display:inline-flex;align-items:center;gap:4px}
+.poi-actions .solid-button.is-saved{background:#8d6a56;border-color:#8d6a56}
+.poi-actions .solid-button.just-saved{animation:saunter-saved .42s var(--ui-ease) 1}
+@keyframes saunter-saved{40%{transform:scale(1.05)}}
+.poi-trip-options summary{border-radius:6px;padding:4px 2px;transition:color var(--ui-dur) var(--ui-ease)}
+.poi-trip-options summary:hover{color:var(--ui-ink-strong)}
+.scene-poi-source a{text-underline-offset:2px;transition:color var(--ui-dur) var(--ui-ease)}
+.scene-poi-source a:hover{color:var(--ui-ink-strong)}
+.nearby-pill button{border-radius:12px;transition:background-color var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease)}
+.nearby-pill button:hover{background:var(--ui-hover-bg);color:var(--ui-ink-strong)}
+.route-toggle{transition:background-color var(--ui-dur) var(--ui-ease),color var(--ui-dur) var(--ui-ease),transform var(--ui-dur-fast) var(--ui-ease)}
+.route-toggle:hover{background:rgba(38,57,51,.62)}
+.route-toggle:active{transform:scale(.97)}
+
+/* --- F. Controls guide ------------------------------------------------------ */
+.scene-assistance .assistance-panel.is-help{width:min(400px,calc(100vw - var(--scene-assist-inset) - 12px));padding:16px 18px}
+.scene-assistance .assistance-panel .assistance-controls>div{grid-template-columns:68px minmax(0,1fr) minmax(0,1.05fr);gap:12px;align-items:center;padding:3px 0;background:none;transition:none}
+.scene-assistance .assistance-controls>div:hover{background:none}
+.scene-assistance .assistance-controls dt{display:contents}
+.scene-assistance .assistance-controls .control-name{color:#2f463d;font-size:13px}
+.scene-assistance .assistance-controls dd{color:#4f6459;font-size:13px}
+.scene-assistance .assistance-credit-compact{display:flex;gap:8px}
+
+/* --- Reduced motion -------------------------------------------------------- */
+@media(prefers-reduced-motion:reduce){
+  :root{--ui-shift:0px}
+  *,*::before,*::after{transition-duration:1ms!important;animation-iteration-count:1!important}
+  .quiet-button:hover,.grid-index .grid-card:hover,.grid-index .grid-card.active:hover,.destination-result.is-enterable:has(.destination-hit:hover),.solid-button:hover,.ui-button--primary:hover,.chapter-card .solid-button:hover{transform:none!important}
+  .scene-detail-pill i{animation:none}
+  .ui-charge,.ui-charge::after{animation:none!important}
+}
+
+/* --- Touch: no sticky hover lifts; give a pressed state instead ------------ */
+@media(hover:none){
+  .grid-index .grid-card:hover,.destination-result.is-enterable:has(.destination-hit:hover){transform:none;box-shadow:none}
+  .grid-index .grid-card:active{background:rgba(232,240,233,.92)}
+  .destination-result.is-enterable:has(.destination-hit:active){background:#f4f1e6}
+}
+
+/* --- Responsive -------------------------------------------------------------- */
+@media(max-width:1100px) and (min-width:761px){
+  .piece-index.grid-index{width:264px}
+  .grid-index .grid-card{padding:9px 11px 9px 8px;column-gap:8px}
+  .grid-index .grid-card .grid-cell-copy strong{font-size:13px}
+}
+@media(max-width:760px){
+  .last-visit-card{margin-top:18px;width:100%}
+  .piece-index.grid-index{width:min(300px,44vw)}
+}
+
+/* Search input keeps its underline language: focus darkens the rule instead
+   of drawing a box around the text field. */
+.search-wrap input:focus-visible{outline:none}
+.search-wrap{transition:border-color var(--ui-dur) var(--ui-ease),box-shadow var(--ui-dur) var(--ui-ease)}
+.search-wrap:focus-within{border-bottom-color:#4f6f60;box-shadow:0 1px 0 #4f6f60}

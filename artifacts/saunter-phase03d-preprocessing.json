@@ -1,0 +1,247 @@
+{
+  "ground-gravel": {
+    "coverageMeters": [
+      4,
+      4
+    ],
+    "wrap": "xy",
+    "sourceEdges": [
+      7.71,
+      7.86
+    ],
+    "processedEdges": [
+      0.0,
+      0.0
+    ],
+    "original": "public/assets/environment/materials/ground-gravel/base-color.webp",
+    "files": [
+      "public/assets/environment/materials/ground-gravel/base-color-phase03d.webp",
+      "public/assets/environment/materials/ground-gravel/base-color-phase03d-runtime.webp"
+    ],
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "alphaRange": null,
+    "sourceHash": "edcf1c73cdcefd6d9c99050f2ec1223ccb611a81f53c45be7bc31be8ec7faba3"
+  },
+  "grass-meadow-blend": {
+    "coverageMeters": [
+      7,
+      7
+    ],
+    "wrap": "xy",
+    "sourceEdges": [
+      9.23,
+      7.67
+    ],
+    "processedEdges": [
+      0.0,
+      0.0
+    ],
+    "original": "public/assets/environment/materials/grass-meadow-blend/base-color.webp",
+    "files": [
+      "public/assets/environment/materials/grass-meadow-blend/base-color-phase03d.webp",
+      "public/assets/environment/materials/grass-meadow-blend/base-color-phase03d-runtime.webp"
+    ],
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "alphaRange": null,
+    "sourceHash": "2946a2d775eb0cc078689af886d3634f10fb1df4646fab38ee2d2af37ca50137"
+  },
+  "port-quay-wall": {
+    "coverageMeters": [
+      4,
+      4
+    ],
+    "wrap": "x",
+    "sourceEdges": [
+      7.58
+    ],
+    "processedEdges": [
+      0.0
+    ],
+    "original": "public/assets/environment/materials/port-quay-wall/base-color.webp",
+    "files": [
+      "public/assets/environment/materials/port-quay-wall/base-color-phase03d.webp",
+      "public/assets/environment/materials/port-quay-wall/base-color-phase03d-runtime.webp"
+    ],
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "alphaRange": null,
+    "sourceHash": "c3865fdd5dd50fcb37929df6cb615c2e0a1d7fe906639055fb400eee32031167"
+  },
+  "reef-cliff": {
+    "coverageMeters": [
+      4,
+      4
+    ],
+    "wrap": "x",
+    "sourceEdges": [
+      16.61
+    ],
+    "processedEdges": [
+      0.0
+    ],
+    "original": "public/assets/environment/materials/reef-cliff/base-color.webp",
+    "files": [
+      "public/assets/environment/materials/reef-cliff/base-color-phase03d.webp",
+      "public/assets/environment/materials/reef-cliff/base-color-phase03d-runtime.webp"
+    ],
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "alphaRange": null,
+    "sourceHash": "c9eac7a80aede30ca05bd82f479c9b0423b3511c996cdbaf2f22563522357162"
+  },
+  "road-detail-decal": {
+    "cells": {
+      "hairline-cracks": {
+        "uv": [
+          0.015625,
+          0.51953125,
+          0.484375,
+          0.9814453125
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "sourceRect": [
+          0,
+          9,
+          627,
+          627
+        ],
+        "rotationDegrees": 0
+      },
+      "worn-edge": {
+        "uv": [
+          0.521484375,
+          0.515625,
+          0.9775390625,
+          0.984375
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "sourceRect": [
+          627,
+          17,
+          1254,
+          627
+        ],
+        "rotationDegrees": 25
+      },
+      "asphalt-patch": {
+        "uv": [
+          0.015625,
+          0.015625,
+          0.484375,
+          0.484375
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "sourceRect": [
+          0,
+          627,
+          627,
+          1254
+        ],
+        "rotationDegrees": 0
+      },
+      "surface-specks": {
+        "uv": [
+          0.515625,
+          0.015625,
+          0.9833984375,
+          0.484375
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "sourceRect": [
+          627,
+          627,
+          1253,
+          1254
+        ],
+        "rotationDegrees": 0
+      }
+    },
+    "layout": [
+      2,
+      2
+    ],
+    "padding": 32,
+    "runtimePadding": 16,
+    "original": "public/assets/environment/decals/road-detail-decal/base-color.webp",
+    "files": [
+      "public/assets/environment/decals/road-detail-decal/base-color-phase03d.webp",
+      "public/assets/environment/decals/road-detail-decal/base-color-phase03d-runtime.webp"
+    ],
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alphaRange": [
+      0,
+      255
+    ],
+    "sourceHash": "34a7be85237eee9acabc237b31a83e08163be4f6dd4701258be477fac2d5bdfe"
+  }
+}

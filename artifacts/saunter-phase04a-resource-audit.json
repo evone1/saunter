@@ -1,0 +1,432 @@
+{
+  "phase": "04A",
+  "generated": "2026-12-13T10:04:36.361Z",
+  "summary": {
+    "downloads": "Unchanged: same requests and bytes before/after (harbor 96 req / ~51 MB cold, reef 86 / ~48 MB, cape 93 / ~50 MB). Phase 04A defers CPU-side generation and GPU preparation, not downloads.",
+    "gpuTextures": "+12 to +23 textures per tile after 04A: initTexture uploads every scene texture (incl. vegetation atlases) before first draw instead of lazily on first render, so the counter is read after all are resident. Geometry counts equal or lower.",
+    "release": "Ocean/scene resources disposed exactly once on every one of 14 tile transitions (regress-03e4c resource-audit pass, 0 leaks).",
+    "repeatedEntry": "4 consecutive entries (harbor→reef→cape→harbor) end with the same counters for the same tile; no growth.",
+    "cancellation": "Back during loading → status idle, no stale layer; switch tile during loading → only the newest tile is built and diagnosed.",
+    "heap": "JS heap after load is equal or lower on reef/cape; harbor warm runs vary 214–458 MB both before and after (GC timing), so no change is claimed."
+  },
+  "repeatedEntry": [
+    {
+      "tile": "3826-E186000-N2472000",
+      "geometries": 44,
+      "textures": 93,
+      "programs": 35,
+      "heapMB": 277
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "geometries": 37,
+      "textures": 92,
+      "programs": 33,
+      "heapMB": 284
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "geometries": 37,
+      "textures": 90,
+      "programs": 32,
+      "heapMB": 295
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "geometries": 44,
+      "textures": 93,
+      "programs": 36,
+      "heapMB": 192
+    }
+  ],
+  "cancellation": {
+    "backDuringLoading": {
+      "mid": {
+        "status": "loading",
+        "stage": 3,
+        "label": "正在鋪設旅途中的道路…",
+        "progress": 0.2,
+        "background": false,
+        "tileId": "3826-E184000-N2469000"
+      },
+      "r": {
+        "mode": "island",
+        "layer": false,
+        "status": "idle"
+      },
+      "later": {
+        "mode": "island",
+        "status": "idle",
+        "canvasVisible": "block"
+      },
+      "pass": true
+    },
+    "switchDuringLoading": {
+      "tile": "3826-E183000-N2469000",
+      "selected": "3826-E183000-N2469000",
+      "title": "落日海岬",
+      "diag": "3826-E183000-N2469000",
+      "pass": true
+    }
+  },
+  "disposalAudit": {
+    "pass": true,
+    "leaks": [],
+    "transitions": 14,
+    "source": "artifacts/phase04a/regress-03e4c/resource-audit.json"
+  },
+  "backgroundLoading": {
+    "stages": [
+      {
+        "stage": 1,
+        "label": "正在準備旅程…",
+        "atMs": 84
+      },
+      {
+        "stage": 3,
+        "label": "正在鋪設旅途中的道路…",
+        "atMs": 1328
+      },
+      {
+        "stage": 4,
+        "label": "正在喚醒沿途的風景…",
+        "atMs": 11539
+      },
+      {
+        "stage": 5,
+        "label": "正在喚醒沿途的風景…",
+        "atMs": 12419
+      },
+      {
+        "stage": 6,
+        "label": "即將抵達目的地…",
+        "atMs": 14690
+      }
+    ],
+    "hintShownAfterReveal": "正在補齊沿途風景",
+    "hintRemovedWhenDone": true,
+    "longTasksAfterExplore": [
+      {
+        "tile": "白沙港埠",
+        "cache": "cold",
+        "maxMsPerRun": [
+          568,
+          515,
+          606
+        ]
+      },
+      {
+        "tile": "白沙港埠",
+        "cache": "warm",
+        "maxMsPerRun": [
+          387,
+          484,
+          387
+        ]
+      },
+      {
+        "tile": "厚石礁岸",
+        "cache": "cold",
+        "maxMsPerRun": [
+          851,
+          918,
+          1180
+        ]
+      },
+      {
+        "tile": "厚石礁岸",
+        "cache": "warm",
+        "maxMsPerRun": [
+          824,
+          785,
+          870
+        ]
+      },
+      {
+        "tile": "落日海岬",
+        "cache": "cold",
+        "maxMsPerRun": [
+          633,
+          604,
+          517
+        ]
+      },
+      {
+        "tile": "落日海岬",
+        "cache": "warm",
+        "maxMsPerRun": [
+          714,
+          690,
+          1436
+        ]
+      }
+    ],
+    "note": "Measured before road-details was time-sliced. After slicing (reef probe) the 0.88 s road-details task disappeared; max post-explore long task 339 ms."
+  },
+  "gpuAndHeap": [
+    {
+      "tile": "白沙港埠",
+      "cache": "cold",
+      "before": [
+        {
+          "geometries": 67,
+          "textures": 81,
+          "programs": 36,
+          "heapMB": 251
+        },
+        {
+          "geometries": 68,
+          "textures": 81,
+          "programs": 36,
+          "heapMB": 268
+        },
+        {
+          "geometries": 67,
+          "textures": 81,
+          "programs": 36,
+          "heapMB": 258
+        }
+      ],
+      "after": [
+        {
+          "geometries": 61,
+          "textures": 104,
+          "programs": 52,
+          "heapMB": 229
+        },
+        {
+          "geometries": 61,
+          "textures": 104,
+          "programs": 52,
+          "heapMB": 225
+        },
+        {
+          "geometries": 61,
+          "textures": 104,
+          "programs": 52,
+          "heapMB": 214
+        }
+      ]
+    },
+    {
+      "tile": "白沙港埠",
+      "cache": "warm",
+      "before": [
+        {
+          "geometries": 68,
+          "textures": 81,
+          "programs": 36,
+          "heapMB": 259
+        },
+        {
+          "geometries": 68,
+          "textures": 81,
+          "programs": 36,
+          "heapMB": 242
+        },
+        {
+          "geometries": 68,
+          "textures": 81,
+          "programs": 36,
+          "heapMB": 449
+        }
+      ],
+      "after": [
+        {
+          "geometries": 61,
+          "textures": 104,
+          "programs": 52,
+          "heapMB": 379
+        },
+        {
+          "geometries": 61,
+          "textures": 104,
+          "programs": 52,
+          "heapMB": 458
+        },
+        {
+          "geometries": 61,
+          "textures": 104,
+          "programs": 52,
+          "heapMB": 446
+        }
+      ]
+    },
+    {
+      "tile": "厚石礁岸",
+      "cache": "cold",
+      "before": [
+        {
+          "geometries": 80,
+          "textures": 89,
+          "programs": 41,
+          "heapMB": 198
+        },
+        {
+          "geometries": 80,
+          "textures": 89,
+          "programs": 41,
+          "heapMB": 186
+        },
+        {
+          "geometries": 80,
+          "textures": 89,
+          "programs": 41,
+          "heapMB": 181
+        }
+      ],
+      "after": [
+        {
+          "geometries": 80,
+          "textures": 101,
+          "programs": 50,
+          "heapMB": 188
+        },
+        {
+          "geometries": 80,
+          "textures": 101,
+          "programs": 50,
+          "heapMB": 149
+        },
+        {
+          "geometries": 80,
+          "textures": 101,
+          "programs": 50,
+          "heapMB": 124
+        }
+      ]
+    },
+    {
+      "tile": "厚石礁岸",
+      "cache": "warm",
+      "before": [
+        {
+          "geometries": 80,
+          "textures": 89,
+          "programs": 41,
+          "heapMB": 207
+        },
+        {
+          "geometries": 80,
+          "textures": 89,
+          "programs": 41,
+          "heapMB": 312
+        },
+        {
+          "geometries": 80,
+          "textures": 89,
+          "programs": 41,
+          "heapMB": 303
+        }
+      ],
+      "after": [
+        {
+          "geometries": 80,
+          "textures": 101,
+          "programs": 50,
+          "heapMB": 144
+        },
+        {
+          "geometries": 80,
+          "textures": 101,
+          "programs": 50,
+          "heapMB": 135
+        },
+        {
+          "geometries": 80,
+          "textures": 101,
+          "programs": 50,
+          "heapMB": 129
+        }
+      ]
+    },
+    {
+      "tile": "落日海岬",
+      "cache": "cold",
+      "before": [
+        {
+          "geometries": 136,
+          "textures": 88,
+          "programs": 42,
+          "heapMB": 205
+        },
+        {
+          "geometries": 136,
+          "textures": 88,
+          "programs": 42,
+          "heapMB": 196
+        },
+        {
+          "geometries": 136,
+          "textures": 88,
+          "programs": 42,
+          "heapMB": 192
+        }
+      ],
+      "after": [
+        {
+          "geometries": 136,
+          "textures": 104,
+          "programs": 50,
+          "heapMB": 117
+        },
+        {
+          "geometries": 136,
+          "textures": 104,
+          "programs": 50,
+          "heapMB": 134
+        },
+        {
+          "geometries": 136,
+          "textures": 104,
+          "programs": 50,
+          "heapMB": 130
+        }
+      ]
+    },
+    {
+      "tile": "落日海岬",
+      "cache": "warm",
+      "before": [
+        {
+          "geometries": 136,
+          "textures": 88,
+          "programs": 42,
+          "heapMB": 296
+        },
+        {
+          "geometries": 136,
+          "textures": 88,
+          "programs": 42,
+          "heapMB": 299
+        },
+        {
+          "geometries": 136,
+          "textures": 88,
+          "programs": 42,
+          "heapMB": 201
+        }
+      ],
+      "after": [
+        {
+          "geometries": 136,
+          "textures": 104,
+          "programs": 50,
+          "heapMB": 188
+        },
+        {
+          "geometries": 136,
+          "textures": 104,
+          "programs": 50,
+          "heapMB": 125
+        },
+        {
+          "geometries": 136,
+          "textures": 104,
+          "programs": 50,
+          "heapMB": 281
+        }
+      ]
+    }
+  ]
+}

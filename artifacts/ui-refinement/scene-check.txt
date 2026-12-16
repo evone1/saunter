@@ -1,0 +1,5 @@
+
+> saunter@0.1.0 scene:check
+> node scripts/generate-scene-catalog.mjs --check
+
+11 scenes, 68 mapped land-use polygons, 50 shared building IDs

@@ -1,0 +1,818 @@
+[
+  {
+    "name": "01-road",
+    "tile": "3826-E183000-N2469000",
+    "placements": [
+      {
+        "asset": "utility-pole",
+        "position": [
+          836.84,
+          589.33
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "utility-pole",
+        "position": [
+          820.47,
+          570.55
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "street-sign",
+        "position": [
+          841.98,
+          597.78
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "bench",
+        "position": [
+          825.15,
+          625.18
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "garden-wall",
+        "position": [
+          763.97,
+          587.07
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "garden-wall",
+        "position": [
+          765.31,
+          588.56
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "scooter",
+        "position": [
+          823.9994707074716,
+          587.9492482736042
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "planter",
+        "position": [
+          815.1609749504569,
+          591.3640459764592
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "bicycle",
+        "position": [
+          826.4576354886548,
+          596.3989480261724
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "planter-concrete",
+        "position": [
+          816.2609749504568,
+          590.8140459764593
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "mailbox",
+        "position": [
+          831.75,
+          593.95
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "scooter",
+        "position": [
+          833.5223816751082,
+          603.4011060728769
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "utility-pole",
+        "position": [
+          818.35,
+          600.74
+        ],
+        "source": "decoration",
+        "paved": false
+      }
+    ],
+    "patches": 421,
+    "camera": [
+      820,
+      18.764670214616253,
+      -591
+    ],
+    "quaternion": [
+      -0.03669745533355246,
+      -0.4922605078121486,
+      -0.020777746142504223,
+      0.8694257728442407
+    ],
+    "fov": 36,
+    "resolution": [
+      1440,
+      900
+    ],
+    "lighting": {
+      "sun": 2.28,
+      "fill": 1.08,
+      "offset": [
+        -38,
+        43,
+        27
+      ],
+      "shadowSize": 2048,
+      "shadowExtent": 36,
+      "toneMapping": 4
+    },
+    "exposure": 0.97,
+    "calls": 173,
+    "triangles": 289832,
+    "textures": 79,
+    "bench": {
+      "ms": 8.446030405405404,
+      "fps": 118.3988160118399,
+      "low": 55.4528650646965,
+      "samples": 1184
+    }
+  },
+  {
+    "name": "01-entry",
+    "tile": "3826-E183000-N2469000",
+    "placements": [
+      {
+        "asset": "utility-pole",
+        "position": [
+          836.84,
+          589.33
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "utility-pole",
+        "position": [
+          820.47,
+          570.55
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "street-sign",
+        "position": [
+          841.98,
+          597.78
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "bench",
+        "position": [
+          825.15,
+          625.18
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "garden-wall",
+        "position": [
+          763.97,
+          587.07
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "garden-wall",
+        "position": [
+          765.31,
+          588.56
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "scooter",
+        "position": [
+          823.9994707074716,
+          587.9492482736042
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "planter",
+        "position": [
+          815.1609749504569,
+          591.3640459764592
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "bicycle",
+        "position": [
+          826.4576354886548,
+          596.3989480261724
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "planter-concrete",
+        "position": [
+          816.2609749504568,
+          590.8140459764593
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "mailbox",
+        "position": [
+          831.75,
+          593.95
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "scooter",
+        "position": [
+          833.5223816751082,
+          603.4011060728769
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "utility-pole",
+        "position": [
+          818.35,
+          600.74
+        ],
+        "source": "decoration",
+        "paved": false
+      }
+    ],
+    "patches": 421,
+    "camera": [
+      818,
+      18.35636661361197,
+      -590
+    ],
+    "quaternion": [
+      -0.02862933340358114,
+      -0.5410717934937123,
+      -0.018434807699175635,
+      0.8402867566607595
+    ],
+    "fov": 36,
+    "resolution": [
+      1440,
+      900
+    ],
+    "lighting": {
+      "sun": 2.28,
+      "fill": 1.08,
+      "offset": [
+        -38,
+        43,
+        27
+      ],
+      "shadowSize": 2048,
+      "shadowExtent": 36,
+      "toneMapping": 4
+    },
+    "exposure": 0.97,
+    "calls": 177,
+    "triangles": 290332,
+    "textures": 79
+  },
+  {
+    "name": "03-land",
+    "tile": "3826-E184000-N2469000",
+    "placements": [
+      {
+        "asset": "palm",
+        "position": [
+          670,
+          747
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "palm",
+        "position": [
+          664,
+          757
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "palm",
+        "position": [
+          680,
+          753
+        ],
+        "source": "decoration",
+        "paved": false
+      }
+    ],
+    "patches": 428,
+    "camera": [
+      673,
+      7.526358590772893,
+      -750
+    ],
+    "quaternion": [
+      0.030878122306414516,
+      0.43909181631360933,
+      -0.015101989569432426,
+      0.8977844108249432
+    ],
+    "fov": 36,
+    "resolution": [
+      1440,
+      900
+    ],
+    "lighting": {
+      "sun": 2.28,
+      "fill": 1.08,
+      "offset": [
+        -38,
+        43,
+        27
+      ],
+      "shadowSize": 2048,
+      "shadowExtent": 36,
+      "toneMapping": 4
+    },
+    "exposure": 0.97,
+    "calls": 99,
+    "triangles": 203621,
+    "textures": 85
+  },
+  {
+    "name": "03-shore",
+    "tile": "3826-E184000-N2469000",
+    "placements": [
+      {
+        "asset": "palm",
+        "position": [
+          670,
+          747
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "palm",
+        "position": [
+          664,
+          757
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "palm",
+        "position": [
+          680,
+          753
+        ],
+        "source": "decoration",
+        "paved": false
+      }
+    ],
+    "patches": 428,
+    "camera": [
+      673,
+      7.426358590772892,
+      -750
+    ],
+    "quaternion": [
+      0.02864837760366676,
+      0.9538774824871217,
+      0.09664138116950513,
+      -0.28276750575403664
+    ],
+    "fov": 36,
+    "resolution": [
+      1440,
+      900
+    ],
+    "lighting": {
+      "sun": 2.28,
+      "fill": 1.08,
+      "offset": [
+        -38,
+        43,
+        27
+      ],
+      "shadowSize": 2048,
+      "shadowExtent": 36,
+      "toneMapping": 4
+    },
+    "exposure": 0.97,
+    "calls": 81,
+    "triangles": 179474,
+    "textures": 85
+  },
+  {
+    "name": "11-street",
+    "tile": "3826-E186000-N2472000",
+    "placements": [
+      {
+        "asset": "utility-pole",
+        "position": [
+          708.98,
+          453.45
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "utility-pole",
+        "position": [
+          751.17,
+          422.76
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "street-sign",
+        "position": [
+          730.69,
+          433.86
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "bench",
+        "position": [
+          703.52,
+          448.45
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "garden-wall",
+        "position": [
+          722.89,
+          441.29
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "garden-wall",
+        "position": [
+          721.39,
+          442.62
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "port-fixture",
+        "position": [
+          591.5,
+          803.5
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "port-fixture",
+        "position": [
+          596,
+          809.5
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "scooter",
+        "position": [
+          724.8127632120853,
+          438.39719881671755
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "planter",
+        "position": [
+          720.7762077233014,
+          440.65312526545125
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "bicycle",
+        "position": [
+          727.9776102948955,
+          435.5145519674936
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "planter-concrete",
+        "position": [
+          714.5334808910327,
+          446.3114680133508
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "mailbox",
+        "position": [
+          725.89,
+          428.14
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "scooter",
+        "position": [
+          734.1228991799273,
+          422.7034049576637
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "utility-pole",
+        "position": [
+          715.09,
+          426.55
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "fishing-boat",
+        "position": [
+          540.8999999999942,
+          758.4900000002235
+        ],
+        "source": "decoration",
+        "paved": false
+      }
+    ],
+    "patches": 2611,
+    "camera": [
+      719,
+      10.801827077924292,
+      -438
+    ],
+    "quaternion": [
+      -0.022974334041275985,
+      -0.8212567609235,
+      -0.03315197477733326,
+      0.5691313198034036
+    ],
+    "fov": 36,
+    "resolution": [
+      1440,
+      900
+    ],
+    "lighting": {
+      "sun": 2.28,
+      "fill": 1.08,
+      "offset": [
+        -38,
+        43,
+        27
+      ],
+      "shadowSize": 2048,
+      "shadowExtent": 36,
+      "toneMapping": 4
+    },
+    "exposure": 0.97,
+    "calls": 139,
+    "triangles": 560802,
+    "textures": 85
+  },
+  {
+    "name": "11-harbor",
+    "tile": "3826-E186000-N2472000",
+    "placements": [
+      {
+        "asset": "utility-pole",
+        "position": [
+          708.98,
+          453.45
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "utility-pole",
+        "position": [
+          751.17,
+          422.76
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "street-sign",
+        "position": [
+          730.69,
+          433.86
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "bench",
+        "position": [
+          703.52,
+          448.45
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "garden-wall",
+        "position": [
+          722.89,
+          441.29
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "garden-wall",
+        "position": [
+          721.39,
+          442.62
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "port-fixture",
+        "position": [
+          591.5,
+          803.5
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "port-fixture",
+        "position": [
+          596,
+          809.5
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "scooter",
+        "position": [
+          724.8127632120853,
+          438.39719881671755
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "planter",
+        "position": [
+          720.7762077233014,
+          440.65312526545125
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "bicycle",
+        "position": [
+          727.9776102948955,
+          435.5145519674936
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "planter-concrete",
+        "position": [
+          714.5334808910327,
+          446.3114680133508
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "mailbox",
+        "position": [
+          725.89,
+          428.14
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "scooter",
+        "position": [
+          734.1228991799273,
+          422.7034049576637
+        ],
+        "source": "decoration",
+        "paved": true
+      },
+      {
+        "asset": "utility-pole",
+        "position": [
+          715.09,
+          426.55
+        ],
+        "source": "decoration",
+        "paved": false
+      },
+      {
+        "asset": "fishing-boat",
+        "position": [
+          540.8999999999942,
+          758.4900000002235
+        ],
+        "source": "decoration",
+        "paved": false
+      }
+    ],
+    "patches": 2611,
+    "camera": [
+      592,
+      11.2395442195099,
+      -809
+    ],
+    "quaternion": [
+      -0.040011387316524656,
+      0.8151356462564494,
+      0.05671164752855097,
+      0.575097171025632
+    ],
+    "fov": 36,
+    "resolution": [
+      1440,
+      900
+    ],
+    "lighting": {
+      "sun": 2.28,
+      "fill": 1.08,
+      "offset": [
+        -38,
+        43,
+        27
+      ],
+      "shadowSize": 2048,
+      "shadowExtent": 36,
+      "toneMapping": 4
+    },
+    "exposure": 0.97,
+    "calls": 86,
+    "triangles": 429301,
+    "textures": 85
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "$type": "Bundle",
+  "note": "Malformed BuildingOverride.",
+  "expect": "block",
+  "expectCodes": [
+    "schema"
+  ],
+  "records": [
+    {
+      "$type": "BuildingOverride",
+      "groupIds": [
+        "way 12"
+      ],
+      "collision": "mesh",
+      "scale3": [
+        1,
+        0,
+        1
+      ]
+    }
+  ]
+}

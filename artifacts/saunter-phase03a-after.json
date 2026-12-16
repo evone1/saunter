@@ -1,0 +1,302 @@
+{
+  "metadata": [
+    {
+      "name": "street",
+      "camera": [
+        717,
+        11.150015730216996,
+        -440
+      ],
+      "quaternion": [
+        0.01173910332881548,
+        0.8781571737041526,
+        0.02157816837852618,
+        -0.47774109554694816
+      ],
+      "fov": 36,
+      "animation": "idle"
+    },
+    {
+      "name": "window",
+      "camera": [
+        720,
+        11.96880460882684,
+        -439
+      ],
+      "quaternion": [
+        0.06487882641372418,
+        -0.36373733258909413,
+        0.02540537517473404,
+        0.9288920592169898
+      ],
+      "fov": 36,
+      "animation": "idle"
+    },
+    {
+      "name": "balcony",
+      "camera": [
+        720,
+        11.96880460882684,
+        -439
+      ],
+      "quaternion": [
+        0.014083850636621391,
+        -0.36458176749383336,
+        0.005514981221247781,
+        0.9310485298546187
+      ],
+      "fov": 36,
+      "animation": "idle"
+    },
+    {
+      "name": "entry",
+      "camera": [
+        721,
+        10.800584626567264,
+        -437
+      ],
+      "quaternion": [
+        -0.03719256418549531,
+        -0.38237321416109105,
+        -0.015405664505064002,
+        0.9231305995158983
+      ],
+      "fov": 36,
+      "animation": "idle"
+    },
+    {
+      "name": "shutter",
+      "camera": [
+        738,
+        10.661520583546482,
+        -430
+      ],
+      "quaternion": [
+        -0.060519920756651996,
+        0.12195590318176948,
+        0.007450342707078884,
+        0.9906606832131144
+      ],
+      "fov": 36,
+      "animation": "idle"
+    },
+    {
+      "name": "grille",
+      "camera": [
+        722,
+        10.776292787258788,
+        -433
+      ],
+      "quaternion": [
+        0.025338182048273733,
+        0.9218521592906584,
+        0.06117178274682094,
+        -0.38184366688111354
+      ],
+      "fov": 36,
+      "animation": "idle"
+    },
+    {
+      "name": "store",
+      "camera": [
+        714,
+        10.801825480429219,
+        -444
+      ],
+      "quaternion": [
+        -0.070885987710339,
+        -0.2291427081482699,
+        -0.016733911751854673,
+        0.9706640882644663
+      ],
+      "fov": 36,
+      "animation": "idle"
+    },
+    {
+      "name": "setts",
+      "camera": [
+        727,
+        10.082516232680938,
+        -432
+      ],
+      "quaternion": [
+        -0.16187231560621523,
+        0.37676378010262085,
+        0.06704970849683235,
+        0.9095882277347017
+      ],
+      "fov": 36,
+      "animation": "idle"
+    },
+    {
+      "name": "junction",
+      "camera": [
+        718,
+        10.680921404070647,
+        -439
+      ],
+      "quaternion": [
+        0.05242837017761791,
+        0.8762153210453456,
+        0.09796330577321476,
+        -0.4689362087618146
+      ],
+      "fov": 36,
+      "animation": "idle"
+    },
+    {
+      "name": "shade",
+      "camera": [
+        714,
+        10.715234119765846,
+        -445
+      ],
+      "quaternion": [
+        -0.047217253179822685,
+        0.48708842201468405,
+        0.026384774152486832,
+        0.8716761117722108
+      ],
+      "fov": 36,
+      "animation": "idle"
+    },
+    {
+      "name": "walking",
+      "camera": [
+        710.4446438926182,
+        12.100531018687056,
+        -445.7554153036876
+      ],
+      "quaternion": [
+        0.038312310600809016,
+        0.9113245817025437,
+        0.08717288376655422,
+        -0.40052535747057727
+      ],
+      "fov": 36,
+      "animation": "walk"
+    }
+  ],
+  "info": {
+    "materials": [
+      "paved-setts",
+      "Phase 03A window-atlas",
+      "Phase 03A door-storefront-atlas"
+    ],
+    "entries": [
+      [
+        "http://127.0.0.1:5183/assets/environment/materials/paved-setts/base-color-phase03a-runtime.webp",
+        200
+      ],
+      [
+        "http://127.0.0.1:5183/assets/environment/atlases/window-atlas/base-color-phase03a-runtime.webp",
+        200
+      ],
+      [
+        "http://127.0.0.1:5183/assets/environment/atlases/door-storefront-atlas/base-color-phase03a-runtime.webp",
+        200
+      ]
+    ],
+    "doors": [
+      [
+        "osm:way:683596145",
+        "metal-single"
+      ],
+      [
+        "osm:way:683596147",
+        "diamond-grille"
+      ],
+      [
+        "osm:way:683596149",
+        "wood-double"
+      ],
+      [
+        "osm:way:683596150",
+        "shutter-blue"
+      ],
+      [
+        "osm:way:685724531",
+        "metal-single"
+      ],
+      [
+        "osm:way:685724532",
+        "shutter-silver"
+      ],
+      [
+        "osm:way:685724533",
+        "wood-double"
+      ],
+      [
+        "osm:way:685724534",
+        "shutter-blue"
+      ],
+      [
+        "osm:way:685724535",
+        "arched-grille"
+      ],
+      [
+        "osm:way:685724536",
+        "shutter-silver"
+      ],
+      [
+        "osm:way:685724537",
+        "metal-single"
+      ],
+      [
+        "osm:way:685724538",
+        "shutter-blue"
+      ],
+      [
+        "osm:way:685724539",
+        "arched-grille"
+      ],
+      [
+        "osm:way:685724540",
+        "wood-double"
+      ],
+      [
+        "osm:way:685724541",
+        "arched-grille"
+      ],
+      [
+        "osm:way:685724542",
+        "arched-grille"
+      ],
+      [
+        "osm:way:685724544",
+        "shutter-silver"
+      ],
+      [
+        "osm:way:685724545",
+        "shutter-sliding-glass"
+      ],
+      [
+        "osm:way:685724566",
+        "shutter-sliding-glass"
+      ],
+      [
+        "osm:way:685724567",
+        "arched-grille"
+      ],
+      [
+        "osm:way:685724568",
+        "shutter-silver"
+      ],
+      [
+        "osm:way:685724577",
+        "shutter-blue"
+      ],
+      [
+        "osm:way:727901162",
+        "arched-grille"
+      ]
+    ],
+    "info": {
+      "geometries": 236,
+      "textures": 86
+    }
+  },
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

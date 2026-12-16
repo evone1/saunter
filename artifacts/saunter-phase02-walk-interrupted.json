@@ -1,0 +1,57 @@
+{
+  "result": {
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "seconds": 120.71750000000002,
+    "fps": 5.9726220307743265,
+    "onePercentLow": 0.0831810081122278,
+    "frameTimeMs": 167.4306518723995,
+    "samples": 721,
+    "coveredMeters": 45.226604913063795,
+    "walkFrames": 720,
+    "resolution": [
+      1440,
+      900
+    ],
+    "route": [
+      [
+        765.2040620763728,
+        411.451235699933
+      ],
+      [
+        733.7814938659722,
+        427.4801840977743
+      ],
+      [
+        723.6005217602942,
+        433.9994186195545
+      ],
+      [
+        714.065884578682,
+        442.40951328119263
+      ],
+      [
+        698.4379919301718,
+        459.49250892037526
+      ],
+      [
+        686.3513639757584,
+        471.0245549730025
+      ],
+      [
+        673.6697007922048,
+        483.134837185964
+      ]
+    ],
+    "drawCalls": 236.16666666666666,
+    "triangles": 647797.8333333334,
+    "textures": 82.33333333333333,
+    "end": [
+      721.0547217336994,
+      9.09058453813603,
+      -436.3390799257401
+    ]
+  },
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

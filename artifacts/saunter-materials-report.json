@@ -1,0 +1,326 @@
+[
+  {
+    "material": "plaster",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 130602,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 577624,
+    "runtimeBytes": 162110,
+    "normalBytes": null,
+    "roughnessBytes": 44,
+    "roughness": 0.87,
+    "seamBefore": [
+      4.89,
+      4.34
+    ],
+    "seamAfter": [
+      0.98,
+      0.96
+    ],
+    "treatment": "symmetric edge blend"
+  },
+  {
+    "material": "tile",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 118808,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 425082,
+    "runtimeBytes": 147462,
+    "normalBytes": 214895,
+    "roughnessBytes": 44,
+    "roughness": 0.64,
+    "seamBefore": [
+      35.2,
+      12.07
+    ],
+    "seamAfter": [
+      0.98,
+      1.05
+    ],
+    "treatment": "phase-aligned crop + narrow edge blend"
+  },
+  {
+    "material": "metal",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 81310,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 342142,
+    "runtimeBytes": 96966,
+    "normalBytes": null,
+    "roughnessBytes": 44,
+    "roughness": 0.77,
+    "seamBefore": [
+      3.71,
+      3.8
+    ],
+    "seamAfter": [
+      0.92,
+      0.82
+    ],
+    "treatment": "symmetric edge blend"
+  },
+  {
+    "material": "brick",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 174256,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 666300,
+    "runtimeBytes": 221674,
+    "normalBytes": 371752,
+    "roughnessBytes": 44,
+    "roughness": 0.89,
+    "seamBefore": [
+      24.84,
+      5.92
+    ],
+    "seamAfter": [
+      1.22,
+      1.31
+    ],
+    "treatment": "phase-aligned crop + narrow edge blend"
+  },
+  {
+    "material": "wood",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 233326,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 884272,
+    "runtimeBytes": 294592,
+    "normalBytes": null,
+    "roughnessBytes": 44,
+    "roughness": 0.82,
+    "seamBefore": [
+      14.26,
+      8.63
+    ],
+    "seamAfter": [
+      1.33,
+      1.34
+    ],
+    "treatment": "phase-aligned crop + narrow edge blend"
+  },
+  {
+    "material": "asphalt",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 99578,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 403132,
+    "runtimeBytes": 118778,
+    "normalBytes": null,
+    "roughnessBytes": 44,
+    "roughness": 0.94,
+    "seamBefore": [
+      4.02,
+      4.46
+    ],
+    "seamAfter": [
+      0.84,
+      0.84
+    ],
+    "treatment": "symmetric edge blend"
+  },
+  {
+    "material": "concrete",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 92022,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 442872,
+    "runtimeBytes": 119858,
+    "normalBytes": null,
+    "roughnessBytes": 44,
+    "roughness": 0.9,
+    "seamBefore": [
+      3.92,
+      3.54
+    ],
+    "seamAfter": [
+      0.86,
+      0.82
+    ],
+    "treatment": "symmetric edge blend"
+  },
+  {
+    "material": "grass",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 213536,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 899518,
+    "runtimeBytes": 273694,
+    "normalBytes": null,
+    "roughnessBytes": 44,
+    "roughness": 0.96,
+    "seamBefore": [
+      7.76,
+      7.2
+    ],
+    "seamAfter": [
+      1.22,
+      1.23
+    ],
+    "treatment": "symmetric edge blend"
+  },
+  {
+    "material": "soil",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 190606,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 802042,
+    "runtimeBytes": 241672,
+    "normalBytes": null,
+    "roughnessBytes": 44,
+    "roughness": 0.94,
+    "seamBefore": [
+      6.55,
+      6.97
+    ],
+    "seamAfter": [
+      1.07,
+      1.05
+    ],
+    "treatment": "symmetric edge blend"
+  },
+  {
+    "material": "sand",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 69560,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 292598,
+    "runtimeBytes": 83320,
+    "normalBytes": null,
+    "roughnessBytes": 44,
+    "roughness": 0.95,
+    "seamBefore": [
+      3.22,
+      2.78
+    ],
+    "seamAfter": [
+      0.8,
+      0.77
+    ],
+    "treatment": "symmetric edge blend"
+  },
+  {
+    "material": "rock",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 238930,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 899882,
+    "runtimeBytes": 301976,
+    "normalBytes": 914569,
+    "roughnessBytes": 44,
+    "roughness": 0.93,
+    "seamBefore": [
+      7.95,
+      7.83
+    ],
+    "seamAfter": [
+      1.13,
+      1.19
+    ],
+    "treatment": "symmetric edge blend"
+  },
+  {
+    "material": "bark",
+    "sourceFormat": "WEBP",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "sourceBytes": 240420,
+    "outputSize": [
+      2048,
+      2048
+    ],
+    "baseBytes": 900934,
+    "runtimeBytes": 301526,
+    "normalBytes": 1042976,
+    "roughnessBytes": 44,
+    "roughness": 0.91,
+    "seamBefore": [
+      8.81,
+      10.55
+    ],
+    "seamAfter": [
+      1.16,
+      1.17
+    ],
+    "treatment": "symmetric edge blend"
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "$type": "Bundle",
+  "note": "Non-commercial photo.",
+  "expect": "block",
+  "expectCodes": [
+    "license.input-blocked"
+  ],
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-fixture",
+      "inputs": [
+        {
+          "kind": "image",
+          "id": "flickr:123",
+          "license": "CC-BY-NC-4.0",
+          "privacy": "blurred",
+          "allowsAIProcessing": "yes"
+        }
+      ],
+      "licenseChain": [
+        "CC-BY-NC-4.0"
+      ],
+      "outputLicense": "project-owned",
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "tools": [
+        {
+          "name": "saunter-phase04b-procedural",
+          "version": "1",
+          "license": "project-owned",
+          "kind": "deterministic"
+        }
+      ],
+      "aiUsed": false,
+      "createdAt": "2026-12-16",
+      "createdBy": "phase04b-fixtures",
+      "reviewedBy": "fixture-reviewer",
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "fx-nc",
+      "method": "procedural",
+      "lodClass": "building",
+      "files": {
+        "glb": "data-src/phase04/fixtures/glb/good-building.glb",
+        "textures": []
+      },
+      "boundsM": [
+        6,
+        8,
+        10
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 10,
+      "bytes": 1956,
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-fixture",
+      "status": "ready"
+    }
+  ]
+}

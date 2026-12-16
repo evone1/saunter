@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "geographicFeatureId": "osm:way:529085445",
+  "evidence": {
+    "kind": "regional-template"
+  },
+  "type": {
+    "value": "townhouse",
+    "evidence": {
+      "kind": "regional-template"
+    }
+  },
+  "height": {
+    "value": 8.6,
+    "evidence": {
+      "kind": "regional-template"
+    }
+  },
+  "floors": {
+    "value": [
+      3.1,
+      2.75,
+      2.75
+    ],
+    "evidence": {
+      "kind": "regional-template"
+    }
+  },
+  "roof": {
+    "value": {
+      "type": "hipped",
+      "slopeDegrees": 22,
+      "material": "metal",
+      "parapet": 0
+    },
+    "evidence": {
+      "kind": "regional-template"
+    }
+  },
+  "facades": [
+    {
+      "edge": 0,
+      "material": {
+        "value": "tile",
+        "evidence": {
+          "kind": "regional-template"
+        }
+      },
+      "openings": {
+        "value": [
+          {
+            "kind": "door",
+            "along": 1.5,
+            "bottom": 0.1,
+            "width": 1.02,
+            "height": 2.12
+          },
+          {
+            "kind": "window",
+            "along": 2.6,
+            "bottom": 3.9,
+            "width": 1.25,
+            "height": 1.2
+          }
+        ],
+        "evidence": {
+          "kind": "regional-template"
+        }
+      },
+      "attachments": {
+        "value": [
+          {
+            "kind": "air-conditioner",
+            "along": 2.6,
+            "bottom": 3.42,
+            "outward": 0.16,
+            "size": [
+              0.63,
+              0.38,
+              0.3
+            ]
+          }
+        ],
+        "evidence": {
+          "kind": "regional-template"
+        }
+      }
+    },
+    {
+      "edge": 1,
+      "material": {
+        "value": "plaster",
+        "evidence": {
+          "kind": "regional-template"
+        }
+      }
+    }
+  ]
+}

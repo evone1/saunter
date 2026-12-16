@@ -1,0 +1,362 @@
+{
+  "tile": "3826-E186000-N2472000",
+  "viewport": [
+    1440,
+    900
+  ],
+  "rounds": 2,
+  "results": [
+    {
+      "config": "baseline",
+      "explorableMs": 10688,
+      "env": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixelRatio": 1,
+        "size": [
+          1440,
+          900
+        ],
+        "phase04b": null,
+        "heap": 222
+      },
+      "views": {
+        "temple-front": {
+          "frames": 710,
+          "fps": 118.3,
+          "low1": 59.9,
+          "avgMs": 8.45,
+          "p95Ms": 8.5,
+          "p99Ms": 16.6,
+          "calls": 130,
+          "triangles": 383760,
+          "geometries": 132,
+          "textures": 108
+        },
+        "street-third": {
+          "frames": 716,
+          "fps": 119.3,
+          "low1": 78.3,
+          "avgMs": 8.38,
+          "p95Ms": 8.5,
+          "p99Ms": 8.7,
+          "calls": 86,
+          "triangles": 340009,
+          "geometries": 148,
+          "textures": 108
+        },
+        "temple-block": {
+          "frames": 715,
+          "fps": 119.2,
+          "low1": 71.9,
+          "avgMs": 8.39,
+          "p95Ms": 8.5,
+          "p99Ms": 9.1,
+          "calls": 93,
+          "triangles": 367889,
+          "geometries": 152,
+          "textures": 108
+        },
+        "roofline": {
+          "frames": 720,
+          "fps": 120,
+          "low1": 114,
+          "avgMs": 8.33,
+          "p95Ms": 8.5,
+          "p99Ms": 8.6,
+          "calls": 90,
+          "triangles": 351300,
+          "geometries": 156,
+          "textures": 108
+        },
+        "walk-route": {
+          "frames": 716,
+          "fps": 119.3,
+          "low1": 77.7,
+          "avgMs": 8.38,
+          "p95Ms": 8.5,
+          "p99Ms": 8.9,
+          "calls": 93,
+          "triangles": 349892,
+          "geometries": 182,
+          "textures": 108
+        }
+      },
+      "unload": {
+        "geometriesBefore": 182,
+        "geometriesAfter": 32,
+        "phase04bAttached": false
+      },
+      "round": 0
+    },
+    {
+      "config": "pilot",
+      "explorableMs": 11518,
+      "env": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixelRatio": 1,
+        "size": [
+          1440,
+          900
+        ],
+        "phase04b": {
+          "mode": "pilot",
+          "buildings": 35,
+          "failed": 0,
+          "nearTriangles": 127946,
+          "lowTriangles": 449,
+          "nearMeshes": 15,
+          "lowMeshes": 6,
+          "buildMs": 990,
+          "regionProfile": "taiwan-subtropical-island-v1",
+          "styleProfile": "painted-coast-v1",
+          "published": true
+        },
+        "heap": 314
+      },
+      "views": {
+        "temple-front": {
+          "frames": 676,
+          "fps": 112.7,
+          "low1": 59.5,
+          "avgMs": 8.88,
+          "p95Ms": 16.5,
+          "p99Ms": 16.7,
+          "calls": 125,
+          "triangles": 462780,
+          "geometries": 135,
+          "textures": 108
+        },
+        "street-third": {
+          "frames": 721,
+          "fps": 120,
+          "low1": 113.3,
+          "avgMs": 8.33,
+          "p95Ms": 8.5,
+          "p99Ms": 8.6,
+          "calls": 83,
+          "triangles": 421081,
+          "geometries": 146,
+          "textures": 108
+        },
+        "temple-block": {
+          "frames": 720,
+          "fps": 119.8,
+          "low1": 101.3,
+          "avgMs": 8.34,
+          "p95Ms": 8.5,
+          "p99Ms": 8.7,
+          "calls": 88,
+          "triangles": 433853,
+          "geometries": 148,
+          "textures": 108
+        },
+        "roofline": {
+          "frames": 718,
+          "fps": 119.5,
+          "low1": 84.2,
+          "avgMs": 8.37,
+          "p95Ms": 8.5,
+          "p99Ms": 8.9,
+          "calls": 84,
+          "triangles": 426180,
+          "geometries": 152,
+          "textures": 108
+        },
+        "walk-route": {
+          "frames": 719,
+          "fps": 119.8,
+          "low1": 101,
+          "avgMs": 8.34,
+          "p95Ms": 8.5,
+          "p99Ms": 8.6,
+          "calls": 88,
+          "triangles": 426906,
+          "geometries": 180,
+          "textures": 108
+        }
+      },
+      "unload": {
+        "geometriesBefore": 180,
+        "geometriesAfter": 30,
+        "phase04bAttached": false
+      },
+      "round": 0
+    },
+    {
+      "config": "pilot",
+      "explorableMs": 11739,
+      "env": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixelRatio": 1,
+        "size": [
+          1440,
+          900
+        ],
+        "phase04b": {
+          "mode": "pilot",
+          "buildings": 35,
+          "failed": 0,
+          "nearTriangles": 127946,
+          "lowTriangles": 449,
+          "nearMeshes": 15,
+          "lowMeshes": 6,
+          "buildMs": 1097,
+          "regionProfile": "taiwan-subtropical-island-v1",
+          "styleProfile": "painted-coast-v1",
+          "published": true
+        },
+        "heap": 316
+      },
+      "views": {
+        "temple-front": {
+          "frames": 696,
+          "fps": 116,
+          "low1": 52.2,
+          "avgMs": 8.62,
+          "p95Ms": 8.5,
+          "p99Ms": 16.7,
+          "calls": 125,
+          "triangles": 462780,
+          "geometries": 135,
+          "textures": 108
+        },
+        "street-third": {
+          "frames": 705,
+          "fps": 117.5,
+          "low1": 56.3,
+          "avgMs": 8.51,
+          "p95Ms": 8.5,
+          "p99Ms": 16.7,
+          "calls": 83,
+          "triangles": 421081,
+          "geometries": 146,
+          "textures": 108
+        },
+        "temple-block": {
+          "frames": 697,
+          "fps": 116,
+          "low1": 52.3,
+          "avgMs": 8.62,
+          "p95Ms": 8.6,
+          "p99Ms": 16.7,
+          "calls": 88,
+          "triangles": 433853,
+          "geometries": 148,
+          "textures": 108
+        },
+        "roofline": {
+          "frames": 710,
+          "fps": 118.3,
+          "low1": 56.5,
+          "avgMs": 8.45,
+          "p95Ms": 8.5,
+          "p99Ms": 16.6,
+          "calls": 84,
+          "triangles": 426180,
+          "geometries": 152,
+          "textures": 108
+        },
+        "walk-route": {
+          "frames": 672,
+          "fps": 112,
+          "low1": 49.3,
+          "avgMs": 8.93,
+          "p95Ms": 16.6,
+          "p99Ms": 16.7,
+          "calls": 87,
+          "triangles": 426637,
+          "geometries": 180,
+          "textures": 108
+        }
+      },
+      "unload": {
+        "geometriesBefore": 180,
+        "geometriesAfter": 30,
+        "phase04bAttached": false
+      },
+      "round": 1
+    },
+    {
+      "config": "baseline",
+      "explorableMs": 11426,
+      "env": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixelRatio": 1,
+        "size": [
+          1440,
+          900
+        ],
+        "phase04b": null,
+        "heap": 236
+      },
+      "views": {
+        "temple-front": {
+          "frames": 716,
+          "fps": 119.3,
+          "low1": 79.2,
+          "avgMs": 8.38,
+          "p95Ms": 8.4,
+          "p99Ms": 8.5,
+          "calls": 130,
+          "triangles": 383760,
+          "geometries": 132,
+          "textures": 108
+        },
+        "street-third": {
+          "frames": 712,
+          "fps": 118.7,
+          "low1": 60.1,
+          "avgMs": 8.43,
+          "p95Ms": 8.5,
+          "p99Ms": 16.6,
+          "calls": 86,
+          "triangles": 340009,
+          "geometries": 148,
+          "textures": 108
+        },
+        "temple-block": {
+          "frames": 710,
+          "fps": 118.3,
+          "low1": 56.3,
+          "avgMs": 8.45,
+          "p95Ms": 8.5,
+          "p99Ms": 16.6,
+          "calls": 93,
+          "triangles": 367889,
+          "geometries": 152,
+          "textures": 108
+        },
+        "roofline": {
+          "frames": 706,
+          "fps": 117.7,
+          "low1": 50.5,
+          "avgMs": 8.5,
+          "p95Ms": 8.5,
+          "p99Ms": 16.6,
+          "calls": 90,
+          "triangles": 351300,
+          "geometries": 156,
+          "textures": 108
+        },
+        "walk-route": {
+          "frames": 700,
+          "fps": 116.7,
+          "low1": 52.2,
+          "avgMs": 8.57,
+          "p95Ms": 8.5,
+          "p99Ms": 16.7,
+          "calls": 93,
+          "triangles": 349898,
+          "geometries": 182,
+          "textures": 108
+        }
+      },
+      "unload": {
+        "geometriesBefore": 182,
+        "geometriesAfter": 32,
+        "phase04bAttached": false
+      },
+      "round": 1
+    }
+  ]
+}

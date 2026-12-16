@@ -1,0 +1,69 @@
+{
+ "label": "baseline",
+ "query": "",
+ "url": "http://127.0.0.1:5190/",
+ "explorableMs": 10734,
+ "poses": {
+  "temple-front": {
+   "calls": 130,
+   "triangles": 383760,
+   "geometries": 132,
+   "textures": 108
+  },
+  "temple-front-high": {
+   "calls": 129,
+   "triangles": 393796,
+   "geometries": 135,
+   "textures": 108
+  },
+  "temple-side": {
+   "calls": 92,
+   "triangles": 345706,
+   "geometries": 147,
+   "textures": 108
+  },
+  "temple-block": {
+   "calls": 94,
+   "triangles": 368353,
+   "geometries": 153,
+   "textures": 108
+  },
+  "street-third": {
+   "calls": 86,
+   "triangles": 340009,
+   "geometries": 155,
+   "textures": 108
+  },
+  "facade-close": {
+   "calls": 107,
+   "triangles": 376433,
+   "geometries": 172,
+   "textures": 108
+  },
+  "roofline": {
+   "calls": 90,
+   "triangles": 351300,
+   "geometries": 173,
+   "textures": 108
+  },
+  "street-edge": {
+   "calls": 103,
+   "triangles": 365622,
+   "geometries": 189,
+   "textures": 108
+  },
+  "row-variants": {
+   "calls": 112,
+   "triangles": 390228,
+   "geometries": 194,
+   "textures": 108
+  },
+  "overview": {
+   "calls": 104,
+   "triangles": 373214,
+   "geometries": 207,
+   "textures": 108
+  }
+ },
+ "errors": []
+}

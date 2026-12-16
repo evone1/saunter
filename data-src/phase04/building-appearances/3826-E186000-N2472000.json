@@ -1,0 +1,4874 @@
+{
+ "$type": "BuildingRecipeSet",
+ "schemaVersion": 1,
+ "tileId": "3826-E186000-N2472000",
+ "regionProfileId": "taiwan-subtropical-island-v1",
+ "styleProfileId": "painted-coast-v1",
+ "generator": "saunter-phase04b-procedural-v1",
+ "provenanceId": "prov-phase04b-pilot-3826-E186000-N2472000",
+ "center": [
+  632.2,
+  600.7
+ ],
+ "radiusM": 100,
+ "note": "Generated skeleton. Every field keeps its own evidence label; edit values here and keep/upgrade evidence only with a reference (photo-checked/measured).",
+ "recipes": {
+  "osm:way:1211216868": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:1211216868",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 1117630659,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 4,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.56,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.14,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 0,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "depthM": 1.06,
+     "railing": "metal"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#ece4d4",
+     "trim": "#faf7ef",
+     "plinth": "#9c8f82",
+     "door": "#7c5a45",
+     "shutter": "#b9c0c2",
+     "roof": "#d08a66",
+     "awning": "#6f86a6",
+     "tank": "#e8e6df",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:1211216869": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:1211216869",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 1100853040,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "shophouse",
+    "evidence": {
+     "kind": "data-inferred",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.36,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.08,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 0,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1
+     ],
+     "depthM": 1.04,
+     "railing": "metal"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-glazing",
+    "evidence": {
+     "kind": "data-inferred"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#d9dfe2",
+     "trim": "#faf7ef",
+     "plinth": "#a7a39a",
+     "door": "#5d6b6e",
+     "shutter": "#c9c3b4",
+     "roof": "#d08a66",
+     "awning": "#c27f5f",
+     "tank": "#e8e6df",
+     "accent": "#b06b58"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:1211555070": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:1211555070",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 757202746,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "open-shelter",
+    "evidence": {
+     "kind": "data-inferred",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "module": "shelter",
+   "storeys": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.65,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.19,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "temple-canopy",
+    "evidence": {
+     "kind": "data-inferred",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "frontEdge": {
+    "value": 1,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "open",
+    "evidence": {
+     "kind": "data-inferred"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "metal",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#f4eee2",
+     "trim": "#c6cfd0",
+     "plinth": "#9c8f82",
+     "door": "#5d6b6e",
+     "shutter": "#b9c0c2",
+     "roof": "#d08a66",
+     "awning": "#5f8f8a",
+     "tank": "#c9cfd2",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 0,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 0,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:547240786": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:547240786",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 1299169318,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "shophouse",
+    "evidence": {
+     "kind": "data-inferred",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 4,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.5,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.01,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-addition",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "depthM": 0.91,
+     "railing": "metal"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-shutter",
+    "evidence": {
+     "kind": "data-inferred"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e2d6c2",
+     "trim": "#faf7ef",
+     "plinth": "#9c8f82",
+     "door": "#7c5a45",
+     "shutter": "#b9c0c2",
+     "roof": "#c8735a",
+     "awning": "#5f8f8a",
+     "tank": "#c9cfd2",
+     "accent": "#9aa9a4"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:685724526": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:685724526",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2277758290,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.4,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.27,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-addition",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e2d6c2",
+     "trim": "#d9d3c4",
+     "plinth": "#9c8f82",
+     "door": "#7c5a45",
+     "shutter": "#b9c0c2",
+     "roof": "#c8735a",
+     "awning": "#5f8f8a",
+     "tank": "#c9cfd2",
+     "accent": "#b06b58"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:685724527": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:685724527",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2294535909,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.75,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.33,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": {
+     "depthM": 3.16
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1
+     ],
+     "depthM": 0.91,
+     "railing": "metal"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#d9dfe2",
+     "trim": "#d9d3c4",
+     "plinth": "#a7a39a",
+     "door": "#7c5a45",
+     "shutter": "#c9c3b4",
+     "roof": "#c8735a",
+     "awning": "#c27f5f",
+     "tank": "#c9cfd2",
+     "accent": "#b06b58"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:685724528": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:685724528",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2311313528,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.63,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.37,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 4,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": {
+     "depthM": 2.53
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1
+     ],
+     "depthM": 1.04,
+     "railing": "metal"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "garage-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e2d6c2",
+     "trim": "#d9d3c4",
+     "plinth": "#a7a39a",
+     "door": "#5d6b6e",
+     "shutter": "#b9c0c2",
+     "roof": "#c8735a",
+     "awning": "#5f8f8a",
+     "tank": "#e8e6df",
+     "accent": "#b06b58"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:685724529": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:685724529",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2328091147,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.52,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.25,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 0,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1
+     ],
+     "depthM": 1.12,
+     "railing": "masonry"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "garage-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e9e4dc",
+     "trim": "#faf7ef",
+     "plinth": "#8e9a98",
+     "door": "#5d6b6e",
+     "shutter": "#c9c3b4",
+     "roof": "#c8735a",
+     "awning": "#5f8f8a",
+     "tank": "#c9cfd2",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:685724560": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:685724560",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 432911748,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.64,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.01,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 1,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1,
+      2
+     ],
+     "depthM": 1,
+     "railing": "enclosed"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e6e8ec",
+     "trim": "#faf7ef",
+     "plinth": "#9c8f82",
+     "door": "#7c5a45",
+     "shutter": "#b9c0c2",
+     "roof": "#b8664f",
+     "awning": "#5f8f8a",
+     "tank": "#e8e6df",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:685724561": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:685724561",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 449689367,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.75,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.03,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e2d6c2",
+     "trim": "#faf7ef",
+     "plinth": "#a7a39a",
+     "door": "#8a6f52",
+     "shutter": "#b9c0c2",
+     "roof": "#c8735a",
+     "awning": "#c27f5f",
+     "tank": "#e8e6df",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:685724562": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:685724562",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 466466986,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "shophouse",
+    "evidence": {
+     "kind": "data-inferred",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.84,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.35,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-addition",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1
+     ],
+     "depthM": 0.86,
+     "railing": "metal"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-shutter",
+    "evidence": {
+     "kind": "data-inferred"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#d9dfe2",
+     "trim": "#faf7ef",
+     "plinth": "#a7a39a",
+     "door": "#7c5a45",
+     "shutter": "#b9c0c2",
+     "roof": "#c8735a",
+     "awning": "#5f8f8a",
+     "tank": "#c9cfd2",
+     "accent": "#7d9a83"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901150": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901150",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 926953,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "large-block",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.57,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.31,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-addition",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-glazing",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e6e8ec",
+     "trim": "#d9d3c4",
+     "plinth": "#9c8f82",
+     "door": "#8a6f52",
+     "shutter": "#b9c0c2",
+     "roof": "#b8664f",
+     "awning": "#c27f5f",
+     "tank": "#e8e6df",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 3,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 4,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901151": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901151",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 4279116630,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "shophouse",
+    "evidence": {
+     "kind": "data-inferred",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.87,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.35,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 4,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-glazing",
+    "evidence": {
+     "kind": "data-inferred"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#d9dfe2",
+     "trim": "#faf7ef",
+     "plinth": "#9c8f82",
+     "door": "#5d6b6e",
+     "shutter": "#b9c0c2",
+     "roof": "#c8735a",
+     "awning": "#5f8f8a",
+     "tank": "#e8e6df",
+     "accent": "#b06b58"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901152": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901152",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 4262339011,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "large-block",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.35,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.13,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-addition",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1
+     ],
+     "depthM": 0.92,
+     "railing": "metal"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "concrete",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e6e8ec",
+     "trim": "#faf7ef",
+     "plinth": "#a7a39a",
+     "door": "#7c5a45",
+     "shutter": "#b9c0c2",
+     "roof": "#c8735a",
+     "awning": "#d9c08a",
+     "tank": "#c9cfd2",
+     "accent": "#7d9a83"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 5,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901153": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901153",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 4245561392,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "shophouse",
+    "evidence": {
+     "kind": "data-inferred",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.31,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 2.97,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1
+     ],
+     "depthM": 0.96,
+     "railing": "metal"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-glazing",
+    "evidence": {
+     "kind": "data-inferred"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e6e8ec",
+     "trim": "#faf7ef",
+     "plinth": "#8e9a98",
+     "door": "#46606a",
+     "shutter": "#a9b3ad",
+     "roof": "#c8735a",
+     "awning": "#6f86a6",
+     "tank": "#e8e6df",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901154": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901154",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 68037429,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "detached-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.48,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "gabled-tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1
+     ],
+     "depthM": 0.97,
+     "railing": "masonry"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "garage-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#efe0cf",
+     "trim": "#c6cfd0",
+     "plinth": "#9c8f82",
+     "door": "#5d6b6e",
+     "shutter": "#a9b3ad",
+     "roof": "#b8664f",
+     "awning": "#5f8f8a",
+     "tank": "#c9cfd2",
+     "accent": "#7d9a83"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 0,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901159": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901159",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 118370286,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 4,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.9,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.35,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 6,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1,
+      2
+     ],
+     "depthM": 0.93,
+     "railing": "enclosed"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#efe0cf",
+     "trim": "#c6cfd0",
+     "plinth": "#8e9a98",
+     "door": "#7c5a45",
+     "shutter": "#b9c0c2",
+     "roof": "#c8735a",
+     "awning": "#d9c08a",
+     "tank": "#c9cfd2",
+     "accent": "#9aa9a4"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901160": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901160",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 101739762,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "detached-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.57,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 2.96,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "hipped-tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 0,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1
+     ],
+     "depthM": 1.18,
+     "railing": "masonry"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "data-inferred"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "brick",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#efe6d2",
+     "trim": "#d9d3c4",
+     "plinth": "#9c8f82",
+     "door": "#5d6b6e",
+     "shutter": "#a9b3ad",
+     "roof": "#b8664f",
+     "awning": "#5f8f8a",
+     "tank": "#e8e6df",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 0,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901165": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901165",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 51406905,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "detached-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.68,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e8dcbf",
+     "trim": "#d9d3c4",
+     "plinth": "#a7a39a",
+     "door": "#7c5a45",
+     "shutter": "#a9b3ad",
+     "roof": "#c8735a",
+     "awning": "#5f8f8a",
+     "tank": "#e8e6df",
+     "accent": "#9aa9a4"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901166": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901166",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 1074048,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "detached-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.84,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.11,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "garage-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e8dcbf",
+     "trim": "#d9d3c4",
+     "plinth": "#9c8f82",
+     "door": "#8a6f52",
+     "shutter": "#b9c0c2",
+     "roof": "#b8664f",
+     "awning": "#6f86a6",
+     "tank": "#c9cfd2",
+     "accent": "#b06b58"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901167": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901167",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 17851667,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "guesthouse",
+    "evidence": {
+     "kind": "data-inferred",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.73,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.28,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 0,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1,
+      2
+     ],
+     "depthM": 1.03,
+     "railing": "metal"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "data-inferred"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#f4eee2",
+     "trim": "#c6cfd0",
+     "plinth": "#8e9a98",
+     "door": "#8a6f52",
+     "shutter": "#c9c3b4",
+     "roof": "#b8664f",
+     "awning": "#6f86a6",
+     "tank": "#c9cfd2",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 4,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901168": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901168",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 235960714,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.33,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.38,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-addition",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 1,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#ece4d4",
+     "trim": "#faf7ef",
+     "plinth": "#8e9a98",
+     "door": "#46606a",
+     "shutter": "#a9b3ad",
+     "roof": "#c8735a",
+     "awning": "#5f8f8a",
+     "tank": "#6f97b8",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901169": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901169",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 252738333,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.56,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.08,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-addition",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1,
+      2
+     ],
+     "depthM": 1.01,
+     "railing": "masonry"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e6e8ec",
+     "trim": "#faf7ef",
+     "plinth": "#a7a39a",
+     "door": "#46606a",
+     "shutter": "#b9c0c2",
+     "roof": "#b8664f",
+     "awning": "#d9c08a",
+     "tank": "#c9cfd2",
+     "accent": "#b06b58"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901170": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901170",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2350087803,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 4,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.55,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.31,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e6e8ec",
+     "trim": "#c6cfd0",
+     "plinth": "#a7a39a",
+     "door": "#7c5a45",
+     "shutter": "#c9c3b4",
+     "roof": "#d08a66",
+     "awning": "#c27f5f",
+     "tank": "#e8e6df",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901171": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901171",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2333310184,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "shophouse",
+    "evidence": {
+     "kind": "data-inferred",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.54,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.21,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1
+     ],
+     "depthM": 1.09,
+     "railing": "masonry"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-shutter",
+    "evidence": {
+     "kind": "data-inferred"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#d9dfe2",
+     "trim": "#c6cfd0",
+     "plinth": "#a7a39a",
+     "door": "#5d6b6e",
+     "shutter": "#b9c0c2",
+     "roof": "#b8664f",
+     "awning": "#5f8f8a",
+     "tank": "#e8e6df",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901172": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901172",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2383643041,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.55,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.27,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1
+     ],
+     "depthM": 0.95,
+     "railing": "enclosed"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#efe0cf",
+     "trim": "#faf7ef",
+     "plinth": "#a7a39a",
+     "door": "#7c5a45",
+     "shutter": "#a9b3ad",
+     "roof": "#b8664f",
+     "awning": "#5f8f8a",
+     "tank": "#6f97b8",
+     "accent": "#7d9a83"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901173": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901173",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2366865422,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 4,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.56,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.29,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "gabled-tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "garage-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#efe6d2",
+     "trim": "#faf7ef",
+     "plinth": "#9c8f82",
+     "door": "#5d6b6e",
+     "shutter": "#b9c0c2",
+     "roof": "#c8735a",
+     "awning": "#c27f5f",
+     "tank": "#e8e6df",
+     "accent": "#9aa9a4"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 0,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901174": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901174",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2417198279,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.8,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 2.95,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "gabled-tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#ece4d4",
+     "trim": "#d9d3c4",
+     "plinth": "#a7a39a",
+     "door": "#8a6f52",
+     "shutter": "#c9c3b4",
+     "roof": "#d08a66",
+     "awning": "#c27f5f",
+     "tank": "#e8e6df",
+     "accent": "#9aa9a4"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 0,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901175": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901175",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2400420660,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 4,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.46,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 2.96,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#d9dfe2",
+     "trim": "#faf7ef",
+     "plinth": "#a7a39a",
+     "door": "#5d6b6e",
+     "shutter": "#a9b3ad",
+     "roof": "#c8735a",
+     "awning": "#d9c08a",
+     "tank": "#e8e6df",
+     "accent": "#9aa9a4"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901176": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901176",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2450753517,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.61,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.17,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "gabled-tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 4,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1,
+      2
+     ],
+     "depthM": 0.88,
+     "railing": "enclosed"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e9e4dc",
+     "trim": "#faf7ef",
+     "plinth": "#a7a39a",
+     "door": "#7c5a45",
+     "shutter": "#c9c3b4",
+     "roof": "#c8735a",
+     "awning": "#6f86a6",
+     "tank": "#c9cfd2",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 0,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 0,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901177": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901177",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2433975898,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.49,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 4,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e2d6c2",
+     "trim": "#d9d3c4",
+     "plinth": "#9c8f82",
+     "door": "#7c5a45",
+     "shutter": "#a9b3ad",
+     "roof": "#d08a66",
+     "awning": "#5f8f8a",
+     "tank": "#c9cfd2",
+     "accent": "#9aa9a4"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901178": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901178",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2215866851,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 3,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.66,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.39,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      2
+     ],
+     "depthM": 1.14,
+     "railing": "metal"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "shop-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#efe0cf",
+     "trim": "#faf7ef",
+     "plinth": "#9c8f82",
+     "door": "#7c5a45",
+     "shutter": "#b9c0c2",
+     "roof": "#b8664f",
+     "awning": "#5f8f8a",
+     "tank": "#6f97b8",
+     "accent": "#9aa9a4"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901179": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901179",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2199089232,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.84,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.38,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-parapet",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "residential",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "tile",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#ece4d4",
+     "trim": "#c6cfd0",
+     "plinth": "#a7a39a",
+     "door": "#7c5a45",
+     "shutter": "#b9c0c2",
+     "roof": "#b8664f",
+     "awning": "#6f86a6",
+     "tank": "#e8e6df",
+     "accent": "#6f8f9c"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 2,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  },
+  "osm:way:727901180": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901180",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2183738636,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "temple",
+    "evidence": {
+     "kind": "data-inferred",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "module": "temple",
+   "storeys": {
+    "value": 1,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.32,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 2.98,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "temple-swallowtail",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "short end facing the nearest open approach (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "open",
+    "evidence": {
+     "kind": "data-inferred"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "brick",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#e3957a",
+     "trim": "#faf7ef",
+     "plinth": "#9c8f82",
+     "door": "#7c5a45",
+     "shutter": "#b9c0c2",
+     "roof": "#e48d63",
+     "awning": "#5f8f8a",
+     "tank": "#e8e6df",
+     "accent": "#2f7d6d"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 0,
+     "stairHousing": false
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 0,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "temple": {
+    "value": {
+     "frontEdge": 2,
+     "platformM": 0.45,
+     "wallHeightM": 4.46,
+     "porticoDepthM": 2.86,
+     "columns": 4,
+     "swallowtailM": 1.26,
+     "ornaments": {
+      "ridgeFinial": true,
+      "ridgeDragons": false,
+      "lanterns": true,
+      "incenseBurner": false,
+      "stoneLions": false,
+      "plaqueFrame": true
+     }
+    },
+    "evidence": {
+     "kind": "regional-template"
+    },
+    "note": "Regional Minnan temple vocabulary; not the documented appearance of this temple"
+   }
+  },
+  "osm:way:727901181": {
+   "$type": "BuildingRecipe",
+   "schemaVersion": 1,
+   "geographicFeatureId": "osm:way:727901181",
+   "tileId": "3826-E186000-N2472000",
+   "regionProfileId": "taiwan-subtropical-island-v1",
+   "styleProfileId": "painted-coast-v1",
+   "seed": 2200516255,
+   "generator": "saunter-phase04b-procedural-v1",
+   "footprint": {
+    "value": "osm",
+    "evidence": {
+     "kind": "gis",
+     "reference": "osm-2026-12-09"
+    }
+   },
+   "typology": {
+    "value": "street-house",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "module": "townhouse",
+   "storeys": {
+    "value": 4,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundStoreyHeightM": {
+    "value": 3.6,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "storeyHeightM": {
+    "value": 3.16,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "roof": {
+    "value": "flat-addition",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "frontEdge": {
+    "value": 6,
+    "evidence": {
+     "kind": "data-inferred"
+    },
+    "note": "nearest road edge (GIS)"
+   },
+   "arcade": {
+    "value": null,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "balconies": {
+    "value": {
+     "storeys": [
+      1,
+      2,
+      3
+     ],
+     "depthM": 0.91,
+     "railing": "metal"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "groundFloor": {
+    "value": "garage-shutter",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "grilles": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "wallFinish": {
+    "value": "plaster",
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "palette": {
+    "value": {
+     "wall": "#f4eee2",
+     "trim": "#faf7ef",
+     "plinth": "#a7a39a",
+     "door": "#8a6f52",
+     "shutter": "#a9b3ad",
+     "roof": "#c8735a",
+     "awning": "#5f8f8a",
+     "tank": "#6f97b8",
+     "accent": "#7d9a83"
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "rooftop": {
+    "value": {
+     "waterTanks": 1,
+     "stairHousing": true
+    },
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "airConditioners": {
+    "value": 2,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "awning": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "pipes": {
+    "value": true,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   },
+   "signFrame": {
+    "value": false,
+    "evidence": {
+     "kind": "regional-template"
+    }
+   }
+  }
+ }
+}

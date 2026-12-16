@@ -1,0 +1,77 @@
+{
+  "source": "regional-inference",
+  "originalTriangles": 266,
+  "searchRadiusMeters": 39,
+  "outlineBevelMaxMeters": 0.23,
+  "wallInsetMaxMeters": 0.17,
+  "materialBatches": 2,
+  "stats": [
+    {
+      "top": 768,
+      "wall": 1824,
+      "sections": 228,
+      "min": -0.47,
+      "max": 0.4948652131936365,
+      "degenerate": 0,
+      "duplicate": 0,
+      "sharedBoundary": 228
+    },
+    {
+      "top": 512,
+      "wall": 912,
+      "sections": 228,
+      "min": -0.47,
+      "max": 0.4948652131936365,
+      "degenerate": 0,
+      "duplicate": 0,
+      "sharedBoundary": 228
+    },
+    {
+      "top": 128,
+      "wall": 228,
+      "sections": 114,
+      "min": -0.47,
+      "max": 0.4948652131936365,
+      "degenerate": 0,
+      "duplicate": 0,
+      "sharedBoundary": 114
+    }
+  ],
+  "anchors": [
+    {
+      "id": "shore-boulder-slab",
+      "local": [
+        716.0027585513801,
+        0.2948652131936365,
+        -747.6329955934835
+      ],
+      "embedded": 0.2
+    }
+  ],
+  "lod": 2,
+  "switches": 1,
+  "collision": "visual only",
+  "topology": [
+    {
+      "top": 768,
+      "wall": 1824,
+      "wallTopVertices": 231,
+      "missingTopVertices": []
+    },
+    {
+      "top": 512,
+      "wall": 912,
+      "wallTopVertices": 231,
+      "missingTopVertices": []
+    },
+    {
+      "top": 128,
+      "wall": 228,
+      "wallTopVertices": 117,
+      "missingTopVertices": []
+    }
+  ],
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

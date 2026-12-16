@@ -1,0 +1,67 @@
+{
+  "$type": "Bundle",
+  "note": "Landmark LOD0 > 60k triangles.",
+  "expect": "block",
+  "expectCodes": [
+    "budget.triangles"
+  ],
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-fixture",
+      "inputs": [
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        },
+        {
+          "kind": "manual",
+          "id": "phase04b-modeling",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "ODbL-1.0",
+        "project-owned"
+      ],
+      "outputLicense": "project-owned",
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "tools": [
+        {
+          "name": "saunter-phase04b-procedural",
+          "version": "1",
+          "license": "project-owned",
+          "kind": "deterministic"
+        }
+      ],
+      "aiUsed": false,
+      "createdAt": "2026-12-16",
+      "createdBy": "phase04b-fixtures",
+      "reviewedBy": "fixture-reviewer",
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "fx-dense",
+      "method": "procedural",
+      "lodClass": "landmark",
+      "files": {
+        "glb": "data-src/phase04/fixtures/glb/landmark-too-dense.glb",
+        "textures": []
+      },
+      "boundsM": [
+        14,
+        9.01,
+        20
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 61260,
+      "bytes": 4656780,
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-fixture",
+      "status": "ready"
+    }
+  ]
+}

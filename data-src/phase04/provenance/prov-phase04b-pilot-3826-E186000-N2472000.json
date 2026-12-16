@@ -1,0 +1,35 @@
+{
+  "$type": "AssetProvenance",
+  "id": "prov-phase04b-pilot-3826-E186000-N2472000",
+  "assetKind": "produced-work",
+  "inputs": [
+    {
+      "kind": "gis",
+      "id": "osm-2026-12-09",
+      "license": "ODbL-1.0"
+    },
+    {
+      "kind": "manual",
+      "id": "region-profile:taiwan-subtropical-island-v1",
+      "license": "project-owned"
+    }
+  ],
+  "licenseChain": [
+    "ODbL-1.0",
+    "project-owned"
+  ],
+  "outputLicense": "project-owned",
+  "attribution": "© OpenStreetMap contributors (ODbL 1.0)",
+  "tools": [
+    {
+      "name": "saunter-phase04b-procedural",
+      "version": "saunter-phase04b-procedural-v1",
+      "license": "project-owned",
+      "kind": "deterministic"
+    }
+  ],
+  "aiUsed": false,
+  "aiFields": [],
+  "createdAt": "2026-12-16",
+  "createdBy": "scripts/phase04b/export-recipes.mjs"
+}

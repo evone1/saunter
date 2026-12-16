@@ -1,0 +1,1886 @@
+{
+  "complete": true,
+  "protocol": {
+    "warmupSeconds": 3.2,
+    "sampleSeconds": 60,
+    "resolution": [
+      1440,
+      900
+    ],
+    "gpu": "AMD Radeon 880M / ANGLE D3D11",
+    "profile": "Existing default lighting and vegetation",
+    "switch": "phase03e4a query parameter; route and sample identity encoded in filenames"
+  },
+  "groups": {
+    "reef": {
+      "off": {
+        "count": 3,
+        "statistics": {
+          "fps": {
+            "mean": 69.84405674293579,
+            "min": 69.26620489196738,
+            "max": 70.7663128351025
+          },
+          "onePercentLow": {
+            "mean": 21.227154330986973,
+            "min": 19.07183725365546,
+            "max": 23.213397446525683
+          },
+          "frameTimeMs": {
+            "mean": 14.318877813229854,
+            "min": 14.131017428167686,
+            "max": 14.437054860442736
+          },
+          "p95": {
+            "mean": 24.96666666666715,
+            "min": 24.900000000001455,
+            "max": 25
+          },
+          "p99": {
+            "mean": 36.366666666663754,
+            "min": 33.30000000000291,
+            "max": 41.79999999998836
+          },
+          "longestFrameMs": {
+            "mean": 111.0666666666657,
+            "min": 74.89999999999418,
+            "max": 175.09999999999854
+          },
+          "drawCalls": {
+            "mean": 114.39663865546218,
+            "min": 114.26470588235294,
+            "max": 114.54285714285714
+          },
+          "triangles": {
+            "mean": 189770.58823529413,
+            "min": 189691.20588235295,
+            "max": 189853
+          },
+          "textures": {
+            "mean": 91.3686274509804,
+            "min": 91.3529411764706,
+            "max": 91.4
+          },
+          "geometries": {
+            "mean": 129.0843137254902,
+            "min": 128.91176470588235,
+            "max": 129.4
+          },
+          "frameTimeStdDevMs": {
+            "mean": 6.365161939603496,
+            "min": 6.084465885238925,
+            "max": 6.773781525494761
+          },
+          "coveredMeters": {
+            "mean": 107.96491648015918,
+            "min": 107.87491335904805,
+            "max": 108.00992241372604
+          }
+        }
+      },
+      "on": {
+        "count": 3,
+        "statistics": {
+          "fps": {
+            "mean": 76.22722499493504,
+            "min": 68.94942542145482,
+            "max": 85.53262056149532
+          },
+          "onePercentLow": {
+            "mean": 24.766898793702822,
+            "min": 20.90786600380971,
+            "max": 31.794558239070124
+          },
+          "frameTimeMs": {
+            "mean": 13.223995419690732,
+            "min": 11.691445830085737,
+            "max": 14.503384094754653
+          },
+          "p95": {
+            "mean": 22.23333333333115,
+            "min": 16.799999999999272,
+            "max": 25
+          },
+          "p99": {
+            "mean": 36.0333333333377,
+            "min": 24.900000000001455,
+            "max": 41.60000000000582
+          },
+          "longestFrameMs": {
+            "mean": 74.89999999999903,
+            "min": 66.60000000000582,
+            "max": 83.19999999999709
+          },
+          "drawCalls": {
+            "mean": 113.74998107351048,
+            "min": 113.4054054054054,
+            "max": 114.05882352941177
+          },
+          "triangles": {
+            "mean": 189879.25153304564,
+            "min": 189613.16216216216,
+            "max": 190179.73529411765
+          },
+          "textures": {
+            "mean": 90.80773210184975,
+            "min": 89.80952380952381,
+            "max": 91.37837837837837
+          },
+          "geometries": {
+            "mean": 132.1221641809877,
+            "min": 130.64705882352942,
+            "max": 134.47619047619048
+          },
+          "frameTimeStdDevMs": {
+            "mean": 5.827464073597561,
+            "min": 4.720933433632598,
+            "max": 6.547259493128202
+          },
+          "coveredMeters": {
+            "mean": 108.01016033843665,
+            "min": 108.00991971074531,
+            "max": 108.01028512064147
+          }
+        }
+      }
+    },
+    "port": {
+      "off": {
+        "count": 3,
+        "statistics": {
+          "fps": {
+            "mean": 90.6729041882031,
+            "min": 88.09955950220248,
+            "max": 94.78641394733424
+          },
+          "onePercentLow": {
+            "mean": 23.598402005640114,
+            "min": 21.398806171865992,
+            "max": 26.788371862287885
+          },
+          "frameTimeMs": {
+            "mean": 11.040017284169101,
+            "min": 10.55003516174402,
+            "max": 11.350794551645858
+          },
+          "p95": {
+            "mean": 16.80000000000291,
+            "min": 16.80000000000291,
+            "max": 16.80000000000291
+          },
+          "p99": {
+            "mean": 33.333333333333336,
+            "min": 33.19999999999709,
+            "max": 33.5
+          },
+          "longestFrameMs": {
+            "mean": 86.23333333333721,
+            "min": 58.5,
+            "max": 133.60000000000582
+          },
+          "drawCalls": {
+            "mean": 60.39506769825919,
+            "min": 58.61702127659574,
+            "max": 61.65909090909091
+          },
+          "triangles": {
+            "mean": 323517.3708897485,
+            "min": 316980.6808510638,
+            "max": 328016.29545454547
+          },
+          "textures": {
+            "mean": 83,
+            "min": 83,
+            "max": 83
+          },
+          "geometries": {
+            "mean": 73.3199548678272,
+            "min": 73.25531914893617,
+            "max": 73.38636363636364
+          },
+          "frameTimeStdDevMs": {
+            "mean": 5.498882476638792,
+            "min": 5.053644240838185,
+            "max": 5.781061762708381
+          },
+          "coveredMeters": {
+            "mean": 108.31883029516507,
+            "min": 108.23460967064742,
+            "max": 108.36106780874825
+          }
+        }
+      },
+      "on": {
+        "count": 3,
+        "statistics": {
+          "fps": {
+            "mean": 101.14617122320777,
+            "min": 94.86957724463286,
+            "max": 113.18276741949624
+          },
+          "onePercentLow": {
+            "mean": 27.555379684406905,
+            "min": 23.884349465744307,
+            "max": 30.882419728416345
+          },
+          "frameTimeMs": {
+            "mean": 9.953251468820406,
+            "min": 8.835267265498453,
+            "max": 10.540786931319163
+          },
+          "p95": {
+            "mean": 14.033333333335273,
+            "min": 8.599999999991269,
+            "max": 16.80000000000291
+          },
+          "p99": {
+            "mean": 25.10000000000097,
+            "min": 16.80000000000291,
+            "max": 33.400000000001455
+          },
+          "longestFrameMs": {
+            "mean": 86.26666666667249,
+            "min": 58.40000000000873,
+            "max": 141.90000000000873
+          },
+          "drawCalls": {
+            "mean": 61.10334346504559,
+            "min": 58.714285714285715,
+            "max": 62.97872340425532
+          },
+          "triangles": {
+            "mean": 326430.8752532928,
+            "min": 317841.73214285716,
+            "max": 333066.87234042556
+          },
+          "textures": {
+            "mean": 83,
+            "min": 83,
+            "max": 83
+          },
+          "geometries": {
+            "mean": 73.33523302938197,
+            "min": 73.29787234042553,
+            "max": 73.40425531914893
+          },
+          "frameTimeStdDevMs": {
+            "mean": 4.42657050922487,
+            "min": 3.475285048516863,
+            "max": 5.255088109696354
+          },
+          "coveredMeters": {
+            "mean": 108.32190093686148,
+            "min": 108.24032699658204,
+            "max": 108.36286659907155
+          }
+        }
+      }
+    },
+    "street": {
+      "off": {
+        "count": 3,
+        "statistics": {
+          "fps": {
+            "mean": 82.35454090822616,
+            "min": 68.91620722528516,
+            "max": 106.10128198077945
+          },
+          "onePercentLow": {
+            "mean": 22.77150393680724,
+            "min": 18.515253041791798,
+            "max": 28.94617819990926
+          },
+          "frameTimeMs": {
+            "mean": 12.60510901068281,
+            "min": 9.424956808544056,
+            "max": 14.510374848851269
+          },
+          "p95": {
+            "mean": 22.266666666662786,
+            "min": 16.69999999999709,
+            "max": 25.09999999999127
+          },
+          "p99": {
+            "mean": 30.63333333333867,
+            "min": 16.80000000000291,
+            "max": 41.700000000004366
+          },
+          "longestFrameMs": {
+            "mean": 108.36666666667104,
+            "min": 83.40000000000146,
+            "max": 150
+          },
+          "drawCalls": {
+            "mean": 176.5093825790274,
+            "min": 173.1764705882353,
+            "max": 181.86111111111111
+          },
+          "triangles": {
+            "mean": 453496.9171702224,
+            "min": 446945.4705882353,
+            "max": 465629.1111111111
+          },
+          "textures": {
+            "mean": 99.38970074402926,
+            "min": 99.36111111111111,
+            "max": 99.41176470588235
+          },
+          "geometries": {
+            "mean": 229.88455214370865,
+            "min": 229.41509433962264,
+            "max": 230.7941176470588
+          },
+          "frameTimeStdDevMs": {
+            "mean": 5.813851077870823,
+            "min": 4.155643256502401,
+            "max": 7.064180211476143
+          },
+          "coveredMeters": {
+            "mean": 107.98916816829258,
+            "min": 107.92920748334734,
+            "max": 108.03417829357895
+          }
+        }
+      },
+      "on": {
+        "count": 3,
+        "statistics": {
+          "fps": {
+            "mean": 73.08386121787841,
+            "min": 61.89102580125882,
+            "max": 91.22025842962509
+          },
+          "onePercentLow": {
+            "mean": 21.596827664980044,
+            "min": 17.390508443549738,
+            "max": 29.017621610214178
+          },
+          "frameTimeMs": {
+            "mean": 14.079761221040576,
+            "min": 10.962477164778955,
+            "max": 16.157431340872375
+          },
+          "p95": {
+            "mean": 22.366666666671033,
+            "min": 16.799999999995634,
+            "max": 25.20000000001164
+          },
+          "p99": {
+            "mean": 38.9333333333343,
+            "min": 25,
+            "max": 50
+          },
+          "longestFrameMs": {
+            "mean": 108.36666666666618,
+            "min": 75.09999999999854,
+            "max": 150.09999999999854
+          },
+          "drawCalls": {
+            "mean": 179.58282828282827,
+            "min": 169.93333333333334,
+            "max": 185.84848484848484
+          },
+          "triangles": {
+            "mean": 460136.7063973064,
+            "min": 434831.9555555555,
+            "max": 475863.36363636365
+          },
+          "textures": {
+            "mean": 99.37946127946128,
+            "min": 99.36666666666666,
+            "max": 99.39393939393939
+          },
+          "geometries": {
+            "mean": 229.7855218855219,
+            "min": 228.84444444444443,
+            "max": 230.54545454545453
+          },
+          "frameTimeStdDevMs": {
+            "mean": 6.550205213219077,
+            "min": 4.688744068201235,
+            "max": 7.794595145878325
+          },
+          "coveredMeters": {
+            "mean": 107.9889711612211,
+            "min": 107.92883946801379,
+            "max": 108.0192583479535
+          }
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "path": "saunter-phase03e4a-port-off-run1-walk-benchmark.json",
+      "route": "port",
+      "variant": "off",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.00039999999999,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 5348,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 89.13273911507258,
+        "onePercentLow": 26.788371862287885,
+        "frameTimeMs": 11.219222139117425,
+        "p95": 16.80000000000291,
+        "p99": 33.19999999999709,
+        "longestFrameMs": 66.60000000000582,
+        "drawCalls": 60.90909090909091,
+        "triangles": 325555.13636363635,
+        "textures": 83,
+        "geometries": 73.31818181818181,
+        "frameTimeStdDevMs": 5.053644240838185,
+        "coveredMeters": 108.36081340609952
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-port-off-run2-walk-benchmark.json",
+      "route": "port",
+      "variant": "off",
+      "round": 2,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.008599999999994,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 5688,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 94.78641394733424,
+        "onePercentLow": 21.398806171865992,
+        "frameTimeMs": 10.55003516174402,
+        "p95": 16.80000000000291,
+        "p99": 33.30000000000291,
+        "longestFrameMs": 133.60000000000582,
+        "drawCalls": 58.61702127659574,
+        "triangles": 316980.6808510638,
+        "textures": 83,
+        "geometries": 73.25531914893617,
+        "frameTimeStdDevMs": 5.781061762708381,
+        "coveredMeters": 108.23460967064742
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-port-off-run3-walk-benchmark.json",
+      "route": "port",
+      "variant": "off",
+      "round": 3,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0003,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 5286,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 88.09955950220248,
+        "onePercentLow": 22.608027982766473,
+        "frameTimeMs": 11.350794551645858,
+        "p95": 16.80000000000291,
+        "p99": 33.5,
+        "longestFrameMs": 58.5,
+        "drawCalls": 61.65909090909091,
+        "triangles": 328016.29545454547,
+        "textures": 83,
+        "geometries": 73.38636363636364,
+        "frameTimeStdDevMs": 5.661941426369809,
+        "coveredMeters": 108.36106780874825
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-port-on-run1-walk-benchmark.json",
+      "route": "port",
+      "variant": "on",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0003,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 6791,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 113.18276741949624,
+        "onePercentLow": 30.882419728416345,
+        "frameTimeMs": 8.835267265498453,
+        "p95": 8.599999999991269,
+        "p99": 16.80000000000291,
+        "longestFrameMs": 141.90000000000873,
+        "drawCalls": 58.714285714285715,
+        "triangles": 317841.73214285716,
+        "textures": 83,
+        "geometries": 73.30357142857143,
+        "frameTimeStdDevMs": 3.475285048516863,
+        "coveredMeters": 108.24032699658204
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-port-on-run2-walk-benchmark.json",
+      "route": "port",
+      "variant": "on",
+      "round": 2,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0087,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 5724,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 95.38616900549421,
+        "onePercentLow": 27.89936985906006,
+        "frameTimeMs": 10.483700209643604,
+        "p95": 16.70000000001164,
+        "p99": 25.099999999998545,
+        "longestFrameMs": 58.5,
+        "drawCalls": 61.61702127659574,
+        "triangles": 328384.02127659577,
+        "textures": 83,
+        "geometries": 73.40425531914893,
+        "frameTimeStdDevMs": 4.549338369461394,
+        "coveredMeters": 108.36250921493084
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-port-on-run3-walk-benchmark.json",
+      "route": "port",
+      "variant": "on",
+      "round": 3,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0087,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 5693,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 94.86957724463286,
+        "onePercentLow": 23.884349465744307,
+        "frameTimeMs": 10.540786931319163,
+        "p95": 16.80000000000291,
+        "p99": 33.400000000001455,
+        "longestFrameMs": 58.40000000000873,
+        "drawCalls": 62.97872340425532,
+        "triangles": 333066.87234042556,
+        "textures": 83,
+        "geometries": 73.29787234042553,
+        "frameTimeStdDevMs": 5.255088109696354,
+        "coveredMeters": 108.36286659907155
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-reef-off-run1-walk-benchmark.json",
+      "route": "reef",
+      "variant": "off",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.000400000000006,
+      "valid": true,
+      "course": [
+        [
+          657.3850480039197,
+          744.9291841119156
+        ],
+        [
+          680.1113586219493,
+          759.1231653721444
+        ]
+      ],
+      "walkFrames": 4156,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 69.26620489196738,
+        "onePercentLow": 23.213397446525683,
+        "frameTimeMs": 14.437054860442736,
+        "p95": 24.900000000001455,
+        "p99": 33.30000000000291,
+        "longestFrameMs": 175.09999999999854,
+        "drawCalls": 114.38235294117646,
+        "triangles": 189767.5588235294,
+        "textures": 91.3529411764706,
+        "geometries": 128.91176470588235,
+        "frameTimeStdDevMs": 6.084465885238925,
+        "coveredMeters": 107.87491335904805
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-reef-off-run2-walk-benchmark.json",
+      "route": "reef",
+      "variant": "off",
+      "round": 2,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.000299999999996,
+      "valid": true,
+      "course": [
+        [
+          657.3850480039197,
+          744.9291841119156
+        ],
+        [
+          680.1113586219493,
+          759.1231653721444
+        ]
+      ],
+      "walkFrames": 4246,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 70.7663128351025,
+        "onePercentLow": 21.396228292779774,
+        "frameTimeMs": 14.131017428167686,
+        "p95": 25,
+        "p99": 34,
+        "longestFrameMs": 74.89999999999418,
+        "drawCalls": 114.54285714285714,
+        "triangles": 189853,
+        "textures": 91.4,
+        "geometries": 129.4,
+        "frameTimeStdDevMs": 6.2372384080768,
+        "coveredMeters": 108.00991366770346
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-reef-off-run3-walk-benchmark.json",
+      "route": "reef",
+      "variant": "off",
+      "round": 3,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0003,
+      "valid": true,
+      "course": [
+        [
+          657.3850480039197,
+          744.9291841119156
+        ],
+        [
+          680.1113586219493,
+          759.1231653721444
+        ]
+      ],
+      "walkFrames": 4170,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 69.49965250173749,
+        "onePercentLow": 19.07183725365546,
+        "frameTimeMs": 14.388561151079138,
+        "p95": 25,
+        "p99": 41.79999999998836,
+        "longestFrameMs": 83.20000000000437,
+        "drawCalls": 114.26470588235294,
+        "triangles": 189691.20588235295,
+        "textures": 91.3529411764706,
+        "geometries": 128.94117647058823,
+        "frameTimeStdDevMs": 6.773781525494761,
+        "coveredMeters": 108.00992241372604
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-reef-on-run1-walk-benchmark.json",
+      "route": "reef",
+      "variant": "on",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0005,
+      "valid": true,
+      "course": [
+        [
+          657.3850480039197,
+          744.9291841119156
+        ],
+        [
+          680.1113586219493,
+          759.1231653721444
+        ]
+      ],
+      "walkFrames": 4137,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 68.94942542145482,
+        "onePercentLow": 21.598272138228634,
+        "frameTimeMs": 14.503384094754653,
+        "p95": 25,
+        "p99": 41.60000000000582,
+        "longestFrameMs": 74.89999999999418,
+        "drawCalls": 114.05882352941177,
+        "triangles": 190179.73529411765,
+        "textures": 91.23529411764706,
+        "geometries": 130.64705882352942,
+        "frameTimeStdDevMs": 6.547259493128202,
+        "coveredMeters": 108.01027618392315
+      },
+      "visibleReefLOD": [
+        0
+      ],
+      "reefSwitches": 2,
+      "reefTimeline": [
+        {
+          "seconds": 1.7582999999999993,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 3.558299999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 5.258399999999998,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 6.966799999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 8.649999999999997,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 10.133399999999998,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 11.774999999999997,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 13.4417,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 15.2668,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 16.958499999999997,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 18.5919,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 20.1668,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 21.775100000000002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 23.458499999999997,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 25.133499999999998,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 26.9752,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 28.708399999999997,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 30.383499999999998,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 32.0752,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 33.841800000000006,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 35.7752,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 37.5252,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 39.25860000000001,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 40.9253,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 42.6253,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 44.3586,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 46.1337,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 47.9253,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 49.683699999999995,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 51.44190000000001,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 53.267100000000006,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 55.03360000000001,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 57.1753,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 59.242,
+          "lod": 0,
+          "switches": 2
+        }
+      ]
+    },
+    {
+      "path": "saunter-phase03e4a-reef-on-run2-walk-benchmark.json",
+      "route": "reef",
+      "variant": "on",
+      "round": 2,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0005,
+      "valid": true,
+      "course": [
+        [
+          657.3850480039197,
+          744.9291841119156
+        ],
+        [
+          680.1113586219493,
+          759.1231653721444
+        ]
+      ],
+      "walkFrames": 5132,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 85.53262056149532,
+        "onePercentLow": 31.794558239070124,
+        "frameTimeMs": 11.691445830085737,
+        "p95": 16.799999999999272,
+        "p99": 24.900000000001455,
+        "longestFrameMs": 83.19999999999709,
+        "drawCalls": 113.78571428571429,
+        "triangles": 189844.85714285713,
+        "textures": 89.80952380952381,
+        "geometries": 134.47619047619048,
+        "frameTimeStdDevMs": 4.720933433632598,
+        "coveredMeters": 108.01028512064147
+      },
+      "visibleReefLOD": [
+        0,
+        1
+      ],
+      "reefSwitches": 6,
+      "reefTimeline": [
+        {
+          "seconds": 1.3750999999999984,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 2.8084000000000016,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 4.183400000000002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 5.525099999999998,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 6.8500999999999985,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 8.150099999999998,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 9.441699999999997,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 10.708400000000001,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 12.191699999999997,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 13.716699999999998,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 15.075300000000002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 16.400199999999998,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 17.791900000000002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 19.1335,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 20.4502,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 21.725199999999997,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 23.2753,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 24.7002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 26.375199999999996,
+          "lod": 1,
+          "switches": 3
+        },
+        {
+          "seconds": 27.900199999999998,
+          "lod": 1,
+          "switches": 3
+        },
+        {
+          "seconds": 29.3252,
+          "lod": 1,
+          "switches": 3
+        },
+        {
+          "seconds": 30.8085,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 32.4252,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 34.1253,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 35.4919,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 36.8003,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 38.092,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 39.4086,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 40.7752,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 42.1752,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 43.53360000000001,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 44.917,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 46.292,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 47.62539999999999,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 49.1253,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 50.47539999999999,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 51.817,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 53.200399999999995,
+          "lod": 0,
+          "switches": 4
+        },
+        {
+          "seconds": 54.567,
+          "lod": 1,
+          "switches": 5
+        },
+        {
+          "seconds": 55.8753,
+          "lod": 1,
+          "switches": 5
+        },
+        {
+          "seconds": 57.35039999999999,
+          "lod": 1,
+          "switches": 5
+        },
+        {
+          "seconds": 58.8255,
+          "lod": 0,
+          "switches": 6
+        }
+      ]
+    },
+    {
+      "path": "saunter-phase03e4a-reef-on-run3-walk-benchmark.json",
+      "route": "reef",
+      "variant": "on",
+      "round": 3,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.000299999999996,
+      "valid": true,
+      "course": [
+        [
+          657.3850480039197,
+          744.9291841119156
+        ],
+        [
+          680.1113586219493,
+          759.1231653721444
+        ]
+      ],
+      "walkFrames": 4452,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 74.19962900185499,
+        "onePercentLow": 20.90786600380971,
+        "frameTimeMs": 13.477156334231806,
+        "p95": 24.89999999999418,
+        "p99": 41.60000000000582,
+        "longestFrameMs": 66.60000000000582,
+        "drawCalls": 113.4054054054054,
+        "triangles": 189613.16216216216,
+        "textures": 91.37837837837837,
+        "geometries": 131.24324324324326,
+        "frameTimeStdDevMs": 6.214199294031884,
+        "coveredMeters": 108.00991971074531
+      },
+      "visibleReefLOD": [
+        0
+      ],
+      "reefSwitches": 2,
+      "reefTimeline": [
+        {
+          "seconds": 1.6501000000000021,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 3.3001000000000023,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 4.9,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 6.591900000000002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 8.216800000000003,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 9.708400000000001,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 11.316700000000004,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 12.8419,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 14.3585,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 16.016800000000003,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 17.6585,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 19.1835,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 20.766800000000003,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 22.516800000000003,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 24.175200000000004,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 25.975200000000005,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 27.5835,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 29.258599999999998,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 30.891800000000003,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 32.5586,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 34.2503,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 35.75020000000001,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 37.3753,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 38.9086,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 40.37520000000001,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 41.7836,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 43.358599999999996,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 44.92529999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 46.5836,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 48.29200000000001,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 50.0337,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 51.775400000000005,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 53.55029999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 55.1004,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 56.65879999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 58.3253,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 59.8671,
+          "lod": 0,
+          "switches": 2
+        }
+      ]
+    },
+    {
+      "path": "saunter-phase03e4a-street-off-run1-walk-benchmark.json",
+      "route": "street",
+      "variant": "off",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.008700000000005,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 6367,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 106.10128198077945,
+        "onePercentLow": 28.94617819990926,
+        "frameTimeMs": 9.424956808544056,
+        "p95": 16.69999999999709,
+        "p99": 16.80000000000291,
+        "longestFrameMs": 150,
+        "drawCalls": 174.49056603773585,
+        "triangles": 447916.1698113208,
+        "textures": 99.39622641509433,
+        "geometries": 229.41509433962264,
+        "frameTimeStdDevMs": 4.155643256502401,
+        "coveredMeters": 107.92920748334734
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-street-off-run2-walk-benchmark.json",
+      "route": "street",
+      "variant": "off",
+      "round": 2,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.017100000000006,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 4324,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 72.04613351861386,
+        "onePercentLow": 20.853080568720667,
+        "frameTimeMs": 13.8799953746531,
+        "p95": 25,
+        "p99": 33.40000000000873,
+        "longestFrameMs": 83.40000000000146,
+        "drawCalls": 181.86111111111111,
+        "triangles": 465629.1111111111,
+        "textures": 99.36111111111111,
+        "geometries": 229.44444444444446,
+        "frameTimeStdDevMs": 6.221729765633928,
+        "coveredMeters": 108.03417829357895
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-street-off-run3-walk-benchmark.json",
+      "route": "street",
+      "variant": "off",
+      "round": 3,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.00039999999999,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 4135,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 68.91620722528516,
+        "onePercentLow": 18.515253041791798,
+        "frameTimeMs": 14.510374848851269,
+        "p95": 25.09999999999127,
+        "p99": 41.700000000004366,
+        "longestFrameMs": 91.70000000001164,
+        "drawCalls": 173.1764705882353,
+        "triangles": 446945.4705882353,
+        "textures": 99.41176470588235,
+        "geometries": 230.7941176470588,
+        "frameTimeStdDevMs": 7.064180211476143,
+        "coveredMeters": 108.00411872795146
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-street-on-run1-walk-benchmark.json",
+      "route": "street",
+      "variant": "on",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0086,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 5474,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 91.22025842962509,
+        "onePercentLow": 29.017621610214178,
+        "frameTimeMs": 10.962477164778955,
+        "p95": 16.799999999995634,
+        "p99": 25,
+        "longestFrameMs": 99.90000000000146,
+        "drawCalls": 169.93333333333334,
+        "triangles": 434831.9555555555,
+        "textures": 99.37777777777778,
+        "geometries": 228.84444444444443,
+        "frameTimeStdDevMs": 4.688744068201235,
+        "coveredMeters": 108.01881566769599
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-street-on-run2-walk-benchmark.json",
+      "route": "street",
+      "variant": "on",
+      "round": 2,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0088,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 3969,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 66.14029942275133,
+        "onePercentLow": 18.382352941176222,
+        "frameTimeMs": 15.119375157470396,
+        "p95": 25.10000000000582,
+        "p99": 41.80000000000291,
+        "longestFrameMs": 75.09999999999854,
+        "drawCalls": 185.84848484848484,
+        "triangles": 475863.36363636365,
+        "textures": 99.39393939393939,
+        "geometries": 230.54545454545453,
+        "frameTimeStdDevMs": 7.167276425577674,
+        "coveredMeters": 108.0192583479535
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4a-street-on-run3-walk-benchmark.json",
+      "route": "street",
+      "variant": "on",
+      "round": 3,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0087,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 3714,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 61.89102580125882,
+        "onePercentLow": 17.390508443549738,
+        "frameTimeMs": 16.157431340872375,
+        "p95": 25.20000000001164,
+        "p99": 50,
+        "longestFrameMs": 150.09999999999854,
+        "drawCalls": 182.96666666666667,
+        "triangles": 469714.8,
+        "textures": 99.36666666666666,
+        "geometries": 229.96666666666667,
+        "frameTimeStdDevMs": 7.794595145878325,
+        "coveredMeters": 107.92883946801379
+      },
+      "visibleReefLOD": [],
+      "reefTimeline": []
+    }
+  ]
+}

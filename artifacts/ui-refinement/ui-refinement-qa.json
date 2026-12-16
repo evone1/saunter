@@ -1,0 +1,609 @@
+{
+  "date": "2026-12-13T18:09:27.698Z",
+  "browser": "Chrome headless (new), --use-angle=d3d11 --enable-gpu",
+  "passed": 22,
+  "total": 22,
+  "failed": [],
+  "expectedFailures": 3,
+  "unexpectedConsoleErrors": [],
+  "results": [
+    {
+      "name": "home-destination-card-hover",
+      "ms": 4432,
+      "rest": {
+        "transform": "none",
+        "borderTopColor": "rgba(82, 112, 94, 0.14)",
+        "boxShadow": "rgba(72, 54, 38, 0.094) 0px 7px 24px 0px",
+        "backgroundColor": "rgb(250, 247, 237)"
+      },
+      "hover": {
+        "transform": "matrix(1, 0, 0, 1, 0, -3)",
+        "borderTopColor": "rgba(86, 122, 101, 0.6)",
+        "boxShadow": "rgba(58, 74, 60, 0.15) 0px 12px 26px 0px",
+        "backgroundColor": "rgb(255, 253, 247)"
+      },
+      "nameRest": {
+        "color": "rgb(65, 87, 74)"
+      },
+      "nameHover": {
+        "color": "rgb(31, 58, 48)"
+      },
+      "arrow": {
+        "transform": "matrix(1, 0, 0, 1, 3, -3)"
+      },
+      "changed": [
+        "transform",
+        "borderTopColor",
+        "boxShadow",
+        "backgroundColor"
+      ],
+      "pass": true
+    },
+    {
+      "name": "home-google-maps-and-close-are-separate",
+      "ms": 2019,
+      "opened": true,
+      "modeAfterMap": "world",
+      "cardAfterMap": 1,
+      "closeHover": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none"
+      },
+      "modeAfterClose": "world",
+      "cardAfterClose": 0,
+      "pass": true
+    },
+    {
+      "name": "ticket-world-to-island",
+      "ms": 4085,
+      "route": [
+        "世界",
+        "小琉球"
+      ],
+      "title": "正在前往小琉球",
+      "samples": 8,
+      "stages": [
+        "正在描繪海岸與街道…",
+        "即將抵達小琉球…"
+      ],
+      "inconsistent": [],
+      "consistent": true,
+      "arrived": true,
+      "readyMs": 3350,
+      "mode": "island",
+      "pass": true
+    },
+    {
+      "name": "postcard-progress-label-and-ledger",
+      "ms": 2396,
+      "facts": "探索進度",
+      "pct": [
+        "0%"
+      ],
+      "rows": [
+        [
+          "圖幅編號",
+          "3826-E185000-N2471000"
+        ],
+        [
+          "OSM 道路",
+          "101 條"
+        ],
+        [
+          "建築物",
+          "165 棟"
+        ],
+        [
+          "陸地面積",
+          "1.00 km²"
+        ]
+      ],
+      "idBox": {
+        "ownLine": true,
+        "inside": true
+      },
+      "leader": "dotted",
+      "closedW": 348,
+      "openW": 348,
+      "hoverRadius": "0px",
+      "pass": true
+    },
+    {
+      "name": "ticket-island-to-grid",
+      "ms": 17078,
+      "route": [
+        "小琉球",
+        "白沙港埠"
+      ],
+      "fields": {
+        "TRAVELER": "旅人",
+        "DATE": "2026.12.14",
+        "MODE": "微縮俯瞰",
+        "TILE": "3826-E186000-N2472000"
+      },
+      "no": "11",
+      "img": "/assets/postcards/liuquiu/11-white-sand-harbor.webp",
+      "topbarVisible": true,
+      "pass": true
+    },
+    {
+      "name": "ticket-grid-stage-consistency",
+      "ms": 5752,
+      "samples": 13,
+      "stages": [
+        "正在準備旅人的行囊…",
+        "正在喚醒沿途的風景…",
+        "即將抵達目的地…"
+      ],
+      "inconsistent": [],
+      "consistent": true,
+      "arrived": true,
+      "note": "The data/terrain/roads stages run heavy main-thread work, so page evaluation cannot sample every stage.",
+      "pass": true
+    },
+    {
+      "name": "grid-card-ledger-and-mode-buttons",
+      "ms": 4152,
+      "rows": [
+        "圖幅編號",
+        "OSM 道路",
+        "建築物",
+        "陸地面積"
+      ],
+      "sub": "落日亭・西南海岸",
+      "rest": {
+        "backgroundColor": "rgba(251, 250, 244, 0.92)",
+        "borderTopColor": "rgba(95, 125, 108, 0.5)",
+        "color": "rgb(74, 100, 87)",
+        "transform": "none"
+      },
+      "hover": {
+        "backgroundColor": "rgb(220, 232, 222)",
+        "borderTopColor": "rgb(85, 117, 100)",
+        "color": "rgb(31, 58, 48)",
+        "transform": "matrix(1, 0, 0, 1, 0, -2)",
+        "boxShadow": "rgba(39, 62, 53, 0.13) 0px 5px 12px 0px"
+      },
+      "activeRest": {
+        "backgroundColor": "rgb(62, 94, 78)",
+        "color": "rgb(255, 253, 246)"
+      },
+      "activeHover": {
+        "backgroundColor": "rgb(49, 80, 63)",
+        "transform": "matrix(1, 0, 0, 1, 0, -1)"
+      },
+      "pressed": {
+        "transform": "matrix(0.98, 0, 0, 0.98, 0, 1)"
+      },
+      "nowWalk": "walk",
+      "layoutStable": true,
+      "pass": true
+    },
+    {
+      "name": "poi-switch-without-closing",
+      "ms": 1928,
+      "picked": [
+        {
+          "clicked": "Tungliu",
+          "panel": "Tungliu",
+          "selectedMarker": "Tungliu",
+          "panels": 1
+        },
+        {
+          "clicked": "福泉宮",
+          "panel": "福泉宮",
+          "selectedMarker": "福泉宮",
+          "panels": 1
+        },
+        {
+          "clicked": "靈山寺",
+          "panel": "靈山寺",
+          "selectedMarker": "靈山寺",
+          "panels": 1
+        }
+      ],
+      "overlay": {
+        "tag": "CANVAS",
+        "inVeil": false
+      },
+      "sameScene": true,
+      "pass": true
+    },
+    {
+      "name": "poi-panel-fits-single-page",
+      "ms": 5732,
+      "out": {
+        "1440x900": {
+          "top": 405.5625,
+          "bottom": 842,
+          "height": 436.4375,
+          "scroll": 0,
+          "overflow": "visible",
+          "railGap": 12.5,
+          "saveVisible": true,
+          "closeVisible": true
+        },
+        "1920x1080": {
+          "top": 585.5625,
+          "bottom": 1022,
+          "height": 436.4375,
+          "scroll": 0,
+          "overflow": "visible",
+          "railGap": 12.5,
+          "saveVisible": true,
+          "closeVisible": true
+        },
+        "1366x768": {
+          "top": 273.5625,
+          "bottom": 710,
+          "height": 436.4375,
+          "scroll": 0,
+          "overflow": "visible",
+          "railGap": 12.5,
+          "saveVisible": true,
+          "closeVisible": true
+        },
+        "1280x720": {
+          "top": 225.5625,
+          "bottom": 662,
+          "height": 436.4375,
+          "scroll": 0,
+          "overflow": "visible",
+          "railGap": 12.5,
+          "saveVisible": true,
+          "closeVisible": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "poi-hashtags-coords-and-no-source",
+      "ms": 2398,
+      "out": [
+        {
+          "name": "茶的魔手",
+          "tags": [
+            "#咖啡與茶飲",
+            "#咖啡廳",
+            "#手搖飲",
+            "#茶行"
+          ],
+          "coord": "22.35204° N, 120.38027° E",
+          "address": "屏東縣琉球鄉民生路21號",
+          "centerDy": 0,
+          "leftDx": 0,
+          "source": false,
+          "hasOSMText": false
+        },
+        {
+          "name": "旺來在地食堂",
+          "tags": [
+            "#餐廳",
+            "#在地料理",
+            "#戶外座位",
+            "#可外帶"
+          ],
+          "coord": "22.35061° N, 120.38486° E",
+          "address": "929屏東縣琉球鄉三民路191號",
+          "centerDy": 0,
+          "leftDx": 0,
+          "source": false,
+          "hasOSMText": false
+        },
+        {
+          "name": "粥太太養生蔬食",
+          "tags": [
+            "#餐廳",
+            "#中式料理",
+            "#素食",
+            "#純素"
+          ],
+          "coord": "22.35072° N, 120.38042° E",
+          "address": "屏東縣琉球鄉中山路74號",
+          "centerDy": 0,
+          "leftDx": 0,
+          "source": false,
+          "hasOSMText": false
+        },
+        {
+          "name": "白沙尾渡船碼頭",
+          "tags": [
+            "#港口",
+            "#渡輪碼頭",
+            "#交通轉運"
+          ],
+          "coord": "22.35273° N, 120.38431° E",
+          "address": "",
+          "centerDy": 0,
+          "leftDx": 0,
+          "source": false,
+          "hasOSMText": false
+        }
+      ],
+      "coordOk": true,
+      "attribution": true,
+      "pass": true
+    },
+    {
+      "name": "poi-favorite-syncs-journal",
+      "ms": 3976,
+      "favHover": {
+        "backgroundColor": "rgb(86, 112, 95)",
+        "transform": "matrix(1, 0, 0, 1, 0, -1)"
+      },
+      "mapHover": {
+        "backgroundColor": "rgb(231, 239, 230)",
+        "borderTopColor": "rgb(95, 125, 108)"
+      },
+      "mapRest": {
+        "backgroundColor": "rgba(231, 239, 230, 0.043)",
+        "borderTopColor": "rgba(95, 125, 108, 0.57)"
+      },
+      "heights": [
+        36,
+        36
+      ],
+      "saved": true,
+      "label": "♥已收藏",
+      "inJournal": true,
+      "removed": true,
+      "pass": true
+    },
+    {
+      "name": "trip-picker-create-add-dedupe",
+      "ms": 7446,
+      "emptyMenu": [
+        "＋ 建立新旅程"
+      ],
+      "noteShift": 0,
+      "journalOpen": true,
+      "draft": [
+        "osm:node:3938771517"
+      ],
+      "trip": {
+        "id": "1797185269459",
+        "name": "小琉球慢慢走",
+        "poiIds": [
+          "osm:node:3938771517"
+        ],
+        "mode": "walking",
+        "destinationId": "xiaoliuqiu"
+      },
+      "optionsA": [
+        {
+          "t": "小琉球慢慢走已加入",
+          "added": true
+        },
+        {
+          "t": "小琉球快快快",
+          "added": false
+        },
+        {
+          "t": "＋ 建立新旅程",
+          "added": false
+        }
+      ],
+      "optHover": {
+        "backgroundColor": "rgb(230, 238, 228)"
+      },
+      "afterEsc": {
+        "menu": 0,
+        "panel": true,
+        "focus": "trip-picker-trigger"
+      },
+      "kbOpen": 1,
+      "kbActive": "小琉球快快快",
+      "addedB": true,
+      "feedback": "已加入「小琉球快快快」",
+      "optionsB": [
+        {
+          "t": "小琉球慢慢走",
+          "added": false
+        },
+        {
+          "t": "小琉球快快快已加入",
+          "added": true
+        },
+        {
+          "t": "＋ 建立新旅程",
+          "added": false
+        }
+      ],
+      "lenBefore": 1,
+      "lenAfter": 1,
+      "outsideClosed": true,
+      "pass": true
+    },
+    {
+      "name": "poi-notes-draft-save-reload",
+      "ms": 4691,
+      "dirty": "尚未保存",
+      "ta": {
+        "h": 75.5625,
+        "resize": "none",
+        "lines": 4
+      },
+      "otherValue": "",
+      "restored": "想在這裡喝一杯冰咖啡。",
+      "saveHover": {
+        "backgroundColor": "rgb(76, 104, 88)",
+        "transform": "matrix(1, 0, 0, 1, 0, -1)"
+      },
+      "savedLabel": "已保存",
+      "inState": "想在這裡喝一杯冰咖啡。",
+      "closedByEsc": true,
+      "persisted": "想在這裡喝一杯冰咖啡。",
+      "reloaded": "想在這裡喝一杯冰咖啡。",
+      "pass": true
+    },
+    {
+      "name": "poi-switch-walk-mode",
+      "ms": 26436,
+      "picked": [
+        {
+          "clicked": "Tungliu",
+          "panel": "Tungliu"
+        },
+        {
+          "clicked": "白沙尾渡船碼頭",
+          "panel": "白沙尾渡船碼頭"
+        }
+      ],
+      "walking": "walk",
+      "pass": true
+    },
+    {
+      "name": "ticket-grid-to-island-return",
+      "ms": 1970,
+      "route": [
+        "白沙港埠",
+        "小琉球"
+      ],
+      "title": "正在返回小琉球",
+      "sub": "帶著剛剛拾起的風景，繼續下一段旅程。",
+      "kicker": "RETURN PASS",
+      "samples": 7,
+      "stages": [
+        "即將抵達小琉球…"
+      ],
+      "inconsistent": [],
+      "consistent": true,
+      "arrived": true,
+      "pass": true
+    },
+    {
+      "name": "ticket-cancel-and-double-entry",
+      "ms": 16113,
+      "tickets": 1,
+      "returnTicket": 1,
+      "after": {
+        "mode": "island",
+        "grid": "idle",
+        "tickets": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "ticket-error-retry-back",
+      "ms": 4804,
+      "buttons": [
+        "重新載入",
+        "返回地理拼圖"
+      ],
+      "status": "ready",
+      "pass": true
+    },
+    {
+      "name": "profile-menu-and-settings",
+      "ms": 16314,
+      "avatarHover": {
+        "borderTopColor": "rgb(79, 107, 92)"
+      },
+      "items": [
+        "個人設定",
+        "我的旅行冊"
+      ],
+      "menuClosed": true,
+      "dialog": 1,
+      "errType": "請選擇 PNG、JPEG 或 WebP 圖片。",
+      "errSize": "圖片超過 8 MB，請換一張較小的圖片。",
+      "preview": {
+        "src": "blob:",
+        "w": 256,
+        "h": 256,
+        "fit": "cover"
+      },
+      "top": {
+        "img": 1,
+        "name": "阿嵐的個人選單"
+      },
+      "afterReload": {
+        "img": 1,
+        "name": "阿嵐"
+      },
+      "cancelKept": {
+        "src": true,
+        "name": "阿嵐"
+      },
+      "removed": {
+        "img": 0,
+        "initial": "阿"
+      },
+      "replaced": 1,
+      "menuName": "阿嵐",
+      "journalOwner": "阿嵐",
+      "journalOpened": true,
+      "favBefore": "[[],1,2]",
+      "favAfter": "[[],1,2]",
+      "pass": true
+    },
+    {
+      "name": "ticket-uses-profile-name",
+      "ms": 1949,
+      "traveler": "阿嵐",
+      "pass": true
+    },
+    {
+      "name": "last-visit-style-kept",
+      "ms": 1998,
+      "s": {
+        "borderTopWidth": "2px",
+        "borderTopColor": "rgb(255, 255, 255)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "borderTopLeftRadius": "0px"
+      },
+      "h": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "transform": "none"
+      },
+      "pass": true
+    },
+    {
+      "name": "responsive-tickets",
+      "ms": 14257,
+      "out": {
+        "1920x1080": {
+          "left": 600,
+          "right": 600,
+          "top": 340.03125,
+          "bottom": 280.03125,
+          "hScroll": false,
+          "docScroll": false
+        },
+        "1366x768": {
+          "left": 323,
+          "right": 323,
+          "top": 189.4375,
+          "bottom": 129.4375,
+          "hScroll": false,
+          "docScroll": false
+        },
+        "1280x720": {
+          "left": 280,
+          "right": 280,
+          "top": 179.234375,
+          "bottom": 127.234375,
+          "hScroll": false,
+          "docScroll": false
+        },
+        "1024x700": {
+          "left": 152,
+          "right": 152,
+          "top": 170.421875,
+          "bottom": 118.4375,
+          "hScroll": false,
+          "docScroll": false
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "reduced-motion",
+      "ms": 4894,
+      "plane": "none",
+      "body": "none",
+      "pass": true
+    }
+  ]
+}

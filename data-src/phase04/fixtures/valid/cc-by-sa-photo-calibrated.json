@@ -1,0 +1,67 @@
+{
+  "$type": "Bundle",
+  "note": "ShareAlike input, output stays CC BY-SA 4.0.",
+  "expect": "pass",
+  "expectCodes": [],
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-fixture",
+      "inputs": [
+        {
+          "kind": "image",
+          "id": "commons:File:Example.jpg",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "blurred",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        }
+      ],
+      "licenseChain": [
+        "CC-BY-SA-4.0",
+        "ODbL-1.0"
+      ],
+      "outputLicense": "CC-BY-SA-4.0",
+      "attribution": "Photo: Example (CC BY-SA 4.0); © OpenStreetMap contributors",
+      "tools": [
+        {
+          "name": "saunter-phase04b-procedural",
+          "version": "1",
+          "license": "project-owned",
+          "kind": "deterministic"
+        }
+      ],
+      "aiUsed": false,
+      "createdAt": "2026-12-16",
+      "createdBy": "phase04b-fixtures",
+      "reviewedBy": "fixture-reviewer",
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "fx-sa",
+      "method": "photo-calibrated",
+      "lodClass": "building",
+      "files": {
+        "glb": "data-src/phase04/fixtures/glb/good-building.glb",
+        "textures": []
+      },
+      "boundsM": [
+        6,
+        8,
+        10
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 10,
+      "bytes": 1956,
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-fixture",
+      "status": "ready"
+    }
+  ]
+}

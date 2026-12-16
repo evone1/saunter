@@ -1,0 +1,2594 @@
+{
+  "grass-blade-atlas": {
+    "path": "/assets/environment/cards/shrub-clumps/base-color-phase03e3.webp",
+    "runtimePath": "/assets/environment/cards/shrub-clumps/base-color-phase03e3-runtime.webp",
+    "original": "/assets/environment/cards/shrub-clumps/base-color.webp",
+    "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+    "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+    "status": "ready",
+    "fallback": null,
+    "cells": {
+      "r1-c1": {
+        "sourceRect": [
+          0,
+          0,
+          314,
+          251
+        ],
+        "uv": [
+          0.015625,
+          0.8681640625,
+          0.18359375,
+          0.9326171875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 2.606060606060606,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c2": {
+        "sourceRect": [
+          314,
+          0,
+          627,
+          251
+        ],
+        "uv": [
+          0.21484375,
+          0.8671875,
+          0.3828125,
+          0.9345703125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 2.4927536231884058,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c3": {
+        "sourceRect": [
+          627,
+          0,
+          940,
+          251
+        ],
+        "uv": [
+          0.4140625,
+          0.8544921875,
+          0.58203125,
+          0.947265625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.8105263157894738,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c4": {
+        "sourceRect": [
+          940,
+          0,
+          1254,
+          251
+        ],
+        "uv": [
+          0.61328125,
+          0.8505859375,
+          0.78125,
+          0.951171875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.6699029126213591,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c1": {
+        "sourceRect": [
+          0,
+          251,
+          314,
+          514
+        ],
+        "uv": [
+          0.015625,
+          0.642578125,
+          0.18359375,
+          0.7607421875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.421487603305785,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c2": {
+        "sourceRect": [
+          314,
+          251,
+          627,
+          514
+        ],
+        "uv": [
+          0.21484375,
+          0.6474609375,
+          0.3828125,
+          0.7548828125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.5636363636363637,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c3": {
+        "sourceRect": [
+          627,
+          251,
+          940,
+          514
+        ],
+        "uv": [
+          0.4140625,
+          0.6474609375,
+          0.58203125,
+          0.755859375
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.5495495495495495,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c4": {
+        "sourceRect": [
+          940,
+          251,
+          1254,
+          514
+        ],
+        "uv": [
+          0.61328125,
+          0.64453125,
+          0.78125,
+          0.7587890625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.4700854700854702,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c1": {
+        "sourceRect": [
+          0,
+          514,
+          314,
+          765
+        ],
+        "uv": [
+          0.015625,
+          0.4580078125,
+          0.18359375,
+          0.546875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.89010989010989,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c2": {
+        "sourceRect": [
+          314,
+          514,
+          627,
+          765
+        ],
+        "uv": [
+          0.21484375,
+          0.455078125,
+          0.3828125,
+          0.548828125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.7916666666666667,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c3": {
+        "sourceRect": [
+          627,
+          514,
+          940,
+          765
+        ],
+        "uv": [
+          0.4140625,
+          0.45703125,
+          0.58203125,
+          0.5478515625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.8494623655913978,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c4": {
+        "sourceRect": [
+          940,
+          514,
+          1254,
+          765
+        ],
+        "uv": [
+          0.61328125,
+          0.458984375,
+          0.78125,
+          0.544921875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.9545454545454546,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c1": {
+        "sourceRect": [
+          0,
+          765,
+          314,
+          1016
+        ],
+        "uv": [
+          0.015625,
+          0.255859375,
+          0.18359375,
+          0.349609375
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.7916666666666667,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c2": {
+        "sourceRect": [
+          314,
+          765,
+          627,
+          1016
+        ],
+        "uv": [
+          0.21484375,
+          0.2578125,
+          0.3828125,
+          0.3486328125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.8494623655913978,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c3": {
+        "sourceRect": [
+          627,
+          765,
+          940,
+          1016
+        ],
+        "uv": [
+          0.4140625,
+          0.2587890625,
+          0.58203125,
+          0.34765625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.89010989010989,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c4": {
+        "sourceRect": [
+          940,
+          765,
+          1254,
+          1016
+        ],
+        "uv": [
+          0.61328125,
+          0.255859375,
+          0.78125,
+          0.349609375
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.7916666666666667,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c1": {
+        "sourceRect": [
+          0,
+          1016,
+          314,
+          1254
+        ],
+        "uv": [
+          0.015625,
+          0.0498046875,
+          0.18359375,
+          0.1572265625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.5636363636363637,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c2": {
+        "sourceRect": [
+          314,
+          1016,
+          627,
+          1254
+        ],
+        "uv": [
+          0.21484375,
+          0.0458984375,
+          0.3828125,
+          0.1611328125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.4576271186440677,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c3": {
+        "sourceRect": [
+          627,
+          1016,
+          940,
+          1254
+        ],
+        "uv": [
+          0.4140625,
+          0.04296875,
+          0.58203125,
+          0.1640625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.3870967741935485,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c4": {
+        "sourceRect": [
+          940,
+          1016,
+          1254,
+          1254
+        ],
+        "uv": [
+          0.61328125,
+          0.05078125,
+          0.78125,
+          0.1572265625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.5779816513761469,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      }
+    },
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "sourceHash": "0fa9e541e66449ec3f766b33aa5583494ab063167d732f73a23d999ce9ea31ae",
+    "padding": [
+      32,
+      16
+    ]
+  },
+  "roadside-weed-atlas": {
+    "path": "/assets/environment/cards/roadside-weeds/base-color-phase03e3.webp",
+    "runtimePath": "/assets/environment/cards/roadside-weeds/base-color-phase03e3-runtime.webp",
+    "original": "/assets/environment/cards/roadside-weeds/base-color.webp",
+    "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+    "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+    "status": "ready",
+    "fallback": null,
+    "cells": {
+      "r1-c1": {
+        "sourceRect": [
+          0,
+          0,
+          251,
+          263
+        ],
+        "uv": [
+          0.015625,
+          0.84375,
+          0.18359375,
+          0.9580078125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.4700854700854702,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c2": {
+        "sourceRect": [
+          251,
+          0,
+          502,
+          263
+        ],
+        "uv": [
+          0.2353515625,
+          0.81640625,
+          0.361328125,
+          0.984375
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 0.75,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c3": {
+        "sourceRect": [
+          502,
+          0,
+          752,
+          263
+        ],
+        "uv": [
+          0.4140625,
+          0.83203125,
+          0.58203125,
+          0.96875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.2285714285714286,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c4": {
+        "sourceRect": [
+          752,
+          0,
+          1003,
+          263
+        ],
+        "uv": [
+          0.6474609375,
+          0.81640625,
+          0.7470703125,
+          0.984375
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 0.5930232558139535,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c5": {
+        "sourceRect": [
+          1003,
+          0,
+          1254,
+          263
+        ],
+        "uv": [
+          0.833984375,
+          0.81640625,
+          0.9580078125,
+          0.984375
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 0.7383720930232558,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c1": {
+        "sourceRect": [
+          0,
+          263,
+          251,
+          527
+        ],
+        "uv": [
+          0.015625,
+          0.62890625,
+          0.18359375,
+          0.7744140625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.1543624161073827,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c2": {
+        "sourceRect": [
+          251,
+          263,
+          502,
+          527
+        ],
+        "uv": [
+          0.21484375,
+          0.6201171875,
+          0.3828125,
+          0.7822265625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.036144578313253,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c3": {
+        "sourceRect": [
+          502,
+          263,
+          752,
+          527
+        ],
+        "uv": [
+          0.4140625,
+          0.623046875,
+          0.58203125,
+          0.779296875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.075,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c4": {
+        "sourceRect": [
+          752,
+          263,
+          1003,
+          527
+        ],
+        "uv": [
+          0.61328125,
+          0.62109375,
+          0.78125,
+          0.78125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.048780487804878,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c5": {
+        "sourceRect": [
+          1003,
+          263,
+          1254,
+          527
+        ],
+        "uv": [
+          0.8125,
+          0.6572265625,
+          0.98046875,
+          0.7451171875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.9111111111111112,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c1": {
+        "sourceRect": [
+          0,
+          527,
+          251,
+          765
+        ],
+        "uv": [
+          0.015625,
+          0.423828125,
+          0.18359375,
+          0.580078125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.075,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c2": {
+        "sourceRect": [
+          251,
+          527,
+          502,
+          765
+        ],
+        "uv": [
+          0.2158203125,
+          0.41796875,
+          0.380859375,
+          0.5859375
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 0.9825581395348837,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c3": {
+        "sourceRect": [
+          502,
+          527,
+          752,
+          765
+        ],
+        "uv": [
+          0.4140625,
+          0.453125,
+          0.58203125,
+          0.55078125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.72,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c4": {
+        "sourceRect": [
+          752,
+          527,
+          1003,
+          765
+        ],
+        "uv": [
+          0.61328125,
+          0.4619140625,
+          0.78125,
+          0.5419921875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 2.097560975609756,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c5": {
+        "sourceRect": [
+          1003,
+          527,
+          1254,
+          765
+        ],
+        "uv": [
+          0.8125,
+          0.443359375,
+          0.98046875,
+          0.560546875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.4333333333333333,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c1": {
+        "sourceRect": [
+          0,
+          765,
+          251,
+          1041
+        ],
+        "uv": [
+          0.015625,
+          0.228515625,
+          0.18359375,
+          0.376953125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.131578947368421,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c2": {
+        "sourceRect": [
+          251,
+          765,
+          502,
+          1041
+        ],
+        "uv": [
+          0.21484375,
+          0.2197265625,
+          0.3828125,
+          0.3857421875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.011764705882353,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c3": {
+        "sourceRect": [
+          502,
+          765,
+          752,
+          1041
+        ],
+        "uv": [
+          0.419921875,
+          0.21875,
+          0.576171875,
+          0.38671875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 0.9302325581395349,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c4": {
+        "sourceRect": [
+          752,
+          765,
+          1003,
+          1041
+        ],
+        "uv": [
+          0.61328125,
+          0.234375,
+          0.78125,
+          0.3720703125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.2198581560283688,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c5": {
+        "sourceRect": [
+          1003,
+          765,
+          1254,
+          1041
+        ],
+        "uv": [
+          0.8125,
+          0.232421875,
+          0.98046875,
+          0.373046875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.1944444444444444,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c1": {
+        "sourceRect": [
+          0,
+          1041,
+          251,
+          1254
+        ],
+        "uv": [
+          0.015625,
+          0.0439453125,
+          0.18359375,
+          0.1640625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.3983739837398375,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c2": {
+        "sourceRect": [
+          251,
+          1041,
+          502,
+          1254
+        ],
+        "uv": [
+          0.21484375,
+          0.0498046875,
+          0.3828125,
+          0.1572265625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.5636363636363637,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c3": {
+        "sourceRect": [
+          502,
+          1041,
+          752,
+          1254
+        ],
+        "uv": [
+          0.4140625,
+          0.0361328125,
+          0.58203125,
+          0.171875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.2374100719424461,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c4": {
+        "sourceRect": [
+          752,
+          1041,
+          1003,
+          1254
+        ],
+        "uv": [
+          0.61328125,
+          0.0625,
+          0.78125,
+          0.14453125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 2.0476190476190474,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c5": {
+        "sourceRect": [
+          1003,
+          1041,
+          1254,
+          1254
+        ],
+        "uv": [
+          0.8125,
+          0.041015625,
+          0.98046875,
+          0.166015625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.34375,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      }
+    },
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "sourceHash": "db491a494d79eef8f4e780bac992051dbc3258af36f105f6e74763f66704132b",
+    "padding": [
+      32,
+      16
+    ]
+  },
+  "wildflower-atlas": {
+    "path": "/assets/environment/cards/wildflower-clumps/base-color-phase03e3.webp",
+    "runtimePath": "/assets/environment/cards/wildflower-clumps/base-color-phase03e3-runtime.webp",
+    "original": "/assets/environment/cards/wildflower-clumps/base-color.webp",
+    "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+    "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+    "status": "ready",
+    "fallback": null,
+    "cells": {
+      "r1-c1": {
+        "sourceRect": [
+          0,
+          0,
+          314,
+          339
+        ],
+        "uv": [
+          0.015625,
+          0.7744140625,
+          0.234375,
+          0.9755859375
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.087378640776699,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c2": {
+        "sourceRect": [
+          314,
+          0,
+          627,
+          339
+        ],
+        "uv": [
+          0.265625,
+          0.78515625,
+          0.484375,
+          0.96484375
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.2173913043478262,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c3": {
+        "sourceRect": [
+          627,
+          0,
+          940,
+          339
+        ],
+        "uv": [
+          0.515625,
+          0.779296875,
+          0.734375,
+          0.970703125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.1428571428571428,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c4": {
+        "sourceRect": [
+          940,
+          0,
+          1254,
+          339
+        ],
+        "uv": [
+          0.765625,
+          0.7724609375,
+          0.984375,
+          0.9775390625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.0666666666666667,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c1": {
+        "sourceRect": [
+          0,
+          339,
+          314,
+          640
+        ],
+        "uv": [
+          0.015625,
+          0.5341796875,
+          0.234375,
+          0.7158203125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.2043010752688172,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c2": {
+        "sourceRect": [
+          314,
+          339,
+          627,
+          640
+        ],
+        "uv": [
+          0.265625,
+          0.5322265625,
+          0.484375,
+          0.71875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.1727748691099475,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c3": {
+        "sourceRect": [
+          627,
+          339,
+          940,
+          640
+        ],
+        "uv": [
+          0.515625,
+          0.537109375,
+          0.734375,
+          0.712890625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.2444444444444445,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c4": {
+        "sourceRect": [
+          940,
+          339,
+          1254,
+          640
+        ],
+        "uv": [
+          0.765625,
+          0.5302734375,
+          0.984375,
+          0.7197265625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.1546391752577319,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c1": {
+        "sourceRect": [
+          0,
+          640,
+          314,
+          940
+        ],
+        "uv": [
+          0.015625,
+          0.2802734375,
+          0.234375,
+          0.470703125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.1487179487179486,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c2": {
+        "sourceRect": [
+          314,
+          640,
+          627,
+          940
+        ],
+        "uv": [
+          0.265625,
+          0.2763671875,
+          0.484375,
+          0.474609375
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.103448275862069,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c3": {
+        "sourceRect": [
+          627,
+          640,
+          940,
+          940
+        ],
+        "uv": [
+          0.515625,
+          0.2802734375,
+          0.734375,
+          0.4697265625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.1546391752577319,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c4": {
+        "sourceRect": [
+          940,
+          640,
+          1254,
+          940
+        ],
+        "uv": [
+          0.765625,
+          0.27734375,
+          0.984375,
+          0.4736328125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.1144278606965174,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c1": {
+        "sourceRect": [
+          0,
+          940,
+          314,
+          1254
+        ],
+        "uv": [
+          0.015625,
+          0.0205078125,
+          0.234375,
+          0.23046875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.041860465116279,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c2": {
+        "sourceRect": [
+          314,
+          940,
+          627,
+          1254
+        ],
+        "uv": [
+          0.265625,
+          0.0234375,
+          0.484375,
+          0.2275390625
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.0717703349282297,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c3": {
+        "sourceRect": [
+          627,
+          940,
+          940,
+          1254
+        ],
+        "uv": [
+          0.515625,
+          0.01953125,
+          0.734375,
+          0.2314453125
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.032258064516129,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c4": {
+        "sourceRect": [
+          940,
+          940,
+          1254,
+          1254
+        ],
+        "uv": [
+          0.765625,
+          0.017578125,
+          0.984375,
+          0.232421875
+        ],
+        "pivot": [
+          0.5,
+          0.02
+        ],
+        "aspect": 1.018181818181818,
+        "direction": "upright",
+        "recommendedHeightMeters": [
+          0.07,
+          0.48
+        ],
+        "lod": "near/middle"
+      }
+    },
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "sourceHash": "01a64b080779d319da5e34d8bbda0652c3ea06fcd991c02ee5777999ceb56c05",
+    "padding": [
+      32,
+      16
+    ]
+  },
+  "broadleaf-side-cluster": {
+    "path": "/assets/environment/cards/leafy-branch/base-color-phase03e3.webp",
+    "runtimePath": "/assets/environment/cards/leafy-branch/base-color-phase03e3-runtime.webp",
+    "original": "/assets/environment/cards/leafy-branch/base-color.webp",
+    "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+    "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+    "status": "ready",
+    "fallback": null,
+    "cells": {
+      "r1-c1": {
+        "sourceRect": [
+          0,
+          0,
+          627,
+          314
+        ],
+        "uv": [
+          0.015625,
+          0.8681640625,
+          0.18359375,
+          0.93359375
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 2.5671641791044775,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c2": {
+        "sourceRect": [
+          627,
+          0,
+          1254,
+          314
+        ],
+        "uv": [
+          0.21484375,
+          0.865234375,
+          0.3828125,
+          0.935546875
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 2.388888888888889,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c1": {
+        "sourceRect": [
+          0,
+          314,
+          418,
+          552
+        ],
+        "uv": [
+          0.015625,
+          0.66015625,
+          0.18359375,
+          0.7431640625
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 2.023529411764706,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c2": {
+        "sourceRect": [
+          418,
+          314,
+          836,
+          552
+        ],
+        "uv": [
+          0.21484375,
+          0.6650390625,
+          0.3828125,
+          0.7373046875
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 2.324324324324324,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c3": {
+        "sourceRect": [
+          836,
+          314,
+          1254,
+          552
+        ],
+        "uv": [
+          0.4140625,
+          0.6611328125,
+          0.58203125,
+          0.7412109375
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 2.097560975609756,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c1": {
+        "sourceRect": [
+          0,
+          552,
+          418,
+          790
+        ],
+        "uv": [
+          0.015625,
+          0.4609375,
+          0.18359375,
+          0.54296875
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 2.0476190476190474,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c2": {
+        "sourceRect": [
+          418,
+          552,
+          836,
+          790
+        ],
+        "uv": [
+          0.21484375,
+          0.4580078125,
+          0.3828125,
+          0.546875
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 1.89010989010989,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c3": {
+        "sourceRect": [
+          836,
+          552,
+          1254,
+          790
+        ],
+        "uv": [
+          0.4140625,
+          0.4609375,
+          0.58203125,
+          0.54296875
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 2.0476190476190474,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c1": {
+        "sourceRect": [
+          0,
+          790,
+          418,
+          1016
+        ],
+        "uv": [
+          0.015625,
+          0.2666015625,
+          0.18359375,
+          0.33984375
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 2.2933333333333334,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c2": {
+        "sourceRect": [
+          418,
+          790,
+          836,
+          1016
+        ],
+        "uv": [
+          0.21484375,
+          0.26171875,
+          0.3828125,
+          0.34375
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 2.0476190476190474,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r4-c3": {
+        "sourceRect": [
+          836,
+          790,
+          1254,
+          1016
+        ],
+        "uv": [
+          0.4140625,
+          0.255859375,
+          0.58203125,
+          0.349609375
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 1.7916666666666667,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c1": {
+        "sourceRect": [
+          0,
+          1016,
+          418,
+          1254
+        ],
+        "uv": [
+          0.015625,
+          0.060546875,
+          0.18359375,
+          0.146484375
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 1.9545454545454546,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c2": {
+        "sourceRect": [
+          418,
+          1016,
+          836,
+          1254
+        ],
+        "uv": [
+          0.21484375,
+          0.0615234375,
+          0.3828125,
+          0.146484375
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 1.9770114942528736,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      },
+      "r5-c3": {
+        "sourceRect": [
+          836,
+          1016,
+          1254,
+          1254
+        ],
+        "uv": [
+          0.4140625,
+          0.0595703125,
+          0.58203125,
+          0.1474609375
+        ],
+        "pivot": [
+          0.22,
+          0.09
+        ],
+        "aspect": 1.9111111111111112,
+        "direction": "branch",
+        "recommendedHeightMeters": [
+          0.5,
+          1.7
+        ],
+        "lod": "near/middle"
+      }
+    },
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "sourceHash": "f21de9b5caf2b9fb0545b08cf00b0882b7ae03cb4ed7af960a63d6218f2aa537",
+    "padding": [
+      32,
+      16
+    ]
+  },
+  "palm-single-frond": {
+    "path": "/assets/environment/cards/palm-frond/base-color-phase03e3.webp",
+    "runtimePath": "/assets/environment/cards/palm-frond/base-color-phase03e3-runtime.webp",
+    "original": "/assets/environment/cards/palm-frond/base-color.webp",
+    "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+    "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+    "status": "ready",
+    "fallback": null,
+    "cells": {
+      "r1-c1": {
+        "sourceRect": [
+          0,
+          0,
+          314,
+          460
+        ],
+        "uv": [
+          0.0712890625,
+          0.765625,
+          0.177734375,
+          0.984375
+        ],
+        "pivot": [
+          0.514,
+          0
+        ],
+        "aspect": 0.48660714285714285,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c2": {
+        "sourceRect": [
+          314,
+          0,
+          627,
+          460
+        ],
+        "uv": [
+          0.2919921875,
+          0.765625,
+          0.45703125,
+          0.984375
+        ],
+        "pivot": [
+          0.68,
+          0
+        ],
+        "aspect": 0.7544642857142857,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c3": {
+        "sourceRect": [
+          627,
+          0,
+          940,
+          460
+        ],
+        "uv": [
+          0.576171875,
+          0.765625,
+          0.6728515625,
+          0.984375
+        ],
+        "pivot": [
+          0.372,
+          0
+        ],
+        "aspect": 0.4419642857142857,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c4": {
+        "sourceRect": [
+          940,
+          0,
+          1254,
+          460
+        ],
+        "uv": [
+          0.8310546875,
+          0.765625,
+          0.91796875,
+          0.984375
+        ],
+        "pivot": [
+          0.422,
+          0
+        ],
+        "aspect": 0.39732142857142855,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c1": {
+        "sourceRect": [
+          0,
+          460,
+          314,
+          850
+        ],
+        "uv": [
+          0.0751953125,
+          0.515625,
+          0.1748046875,
+          0.734375
+        ],
+        "pivot": [
+          0.425,
+          0
+        ],
+        "aspect": 0.45535714285714285,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c2": {
+        "sourceRect": [
+          314,
+          460,
+          627,
+          850
+        ],
+        "uv": [
+          0.3095703125,
+          0.515625,
+          0.439453125,
+          0.734375
+        ],
+        "pivot": [
+          0.464,
+          0
+        ],
+        "aspect": 0.59375,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c3": {
+        "sourceRect": [
+          627,
+          460,
+          940,
+          850
+        ],
+        "uv": [
+          0.533203125,
+          0.515625,
+          0.7158203125,
+          0.734375
+        ],
+        "pivot": [
+          0.684,
+          0
+        ],
+        "aspect": 0.8348214285714286,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c4": {
+        "sourceRect": [
+          940,
+          460,
+          1254,
+          850
+        ],
+        "uv": [
+          0.8173828125,
+          0.515625,
+          0.931640625,
+          0.734375
+        ],
+        "pivot": [
+          0.272,
+          0
+        ],
+        "aspect": 0.5223214285714286,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c1": {
+        "sourceRect": [
+          0,
+          850,
+          314,
+          1254
+        ],
+        "uv": [
+          0.056640625,
+          0.265625,
+          0.193359375,
+          0.484375
+        ],
+        "pivot": [
+          0.634,
+          0
+        ],
+        "aspect": 0.625,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c2": {
+        "sourceRect": [
+          314,
+          850,
+          627,
+          1254
+        ],
+        "uv": [
+          0.3232421875,
+          0.265625,
+          0.42578125,
+          0.484375
+        ],
+        "pivot": [
+          0.25,
+          0
+        ],
+        "aspect": 0.46875,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c3": {
+        "sourceRect": [
+          627,
+          850,
+          940,
+          1254
+        ],
+        "uv": [
+          0.56640625,
+          0.265625,
+          0.68359375,
+          0.484375
+        ],
+        "pivot": [
+          0.498,
+          0
+        ],
+        "aspect": 0.5357142857142857,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      },
+      "r3-c4": {
+        "sourceRect": [
+          940,
+          850,
+          1254,
+          1254
+        ],
+        "uv": [
+          0.802734375,
+          0.265625,
+          0.9462890625,
+          0.484375
+        ],
+        "pivot": [
+          0.497,
+          0
+        ],
+        "aspect": 0.65625,
+        "direction": "frond",
+        "recommendedHeightMeters": [
+          1.3,
+          2.7
+        ],
+        "lod": "near/middle"
+      }
+    },
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "sourceHash": "65f18d1779427839a52c78e0c537a019d4bac7c9249fc797157193f12dc723ca",
+    "padding": [
+      32,
+      16
+    ]
+  },
+  "creeping-vine-atlas": {
+    "path": "/assets/environment/cards/ivy-vine/base-color-phase03e3.webp",
+    "runtimePath": "/assets/environment/cards/ivy-vine/base-color-phase03e3-runtime.webp",
+    "original": "/assets/environment/cards/ivy-vine/base-color.webp",
+    "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+    "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+    "status": "ready",
+    "fallback": null,
+    "cells": {
+      "r1-c1": {
+        "sourceRect": [
+          0,
+          83,
+          418,
+          183
+        ],
+        "uv": [
+          0.015625,
+          0.8798828125,
+          0.150390625,
+          0.9541015625
+        ],
+        "pivot": [
+          0.5,
+          0.97
+        ],
+        "aspect": 1.8157894736842106,
+        "direction": "down",
+        "recommendedHeightMeters": [
+          0.38,
+          1.05
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c2": {
+        "sourceRect": [
+          418,
+          83,
+          836,
+          183
+        ],
+        "uv": [
+          0.181640625,
+          0.865234375,
+          0.31640625,
+          0.96875
+        ],
+        "pivot": [
+          0.5,
+          0.97
+        ],
+        "aspect": 1.3018867924528301,
+        "direction": "down",
+        "recommendedHeightMeters": [
+          0.38,
+          1.05
+        ],
+        "lod": "near/middle"
+      },
+      "r1-c3": {
+        "sourceRect": [
+          836,
+          83,
+          1254,
+          183
+        ],
+        "uv": [
+          0.34765625,
+          0.873046875,
+          0.482421875,
+          0.9619140625
+        ],
+        "pivot": [
+          0.5,
+          0.97
+        ],
+        "aspect": 1.5164835164835164,
+        "direction": "down",
+        "recommendedHeightMeters": [
+          0.38,
+          1.05
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c1": {
+        "sourceRect": [
+          0,
+          183,
+          209,
+          504
+        ],
+        "uv": [
+          0.05859375,
+          0.68359375,
+          0.1064453125,
+          0.818359375
+        ],
+        "pivot": [
+          0.5,
+          0.97
+        ],
+        "aspect": 0.35507246376811596,
+        "direction": "down",
+        "recommendedHeightMeters": [
+          0.38,
+          1.05
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c2": {
+        "sourceRect": [
+          209,
+          183,
+          418,
+          504
+        ],
+        "uv": [
+          0.2265625,
+          0.68359375,
+          0.271484375,
+          0.818359375
+        ],
+        "pivot": [
+          0.5,
+          0.97
+        ],
+        "aspect": 0.3333333333333333,
+        "direction": "down",
+        "recommendedHeightMeters": [
+          0.38,
+          1.05
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c3": {
+        "sourceRect": [
+          418,
+          183,
+          627,
+          504
+        ],
+        "uv": [
+          0.3857421875,
+          0.68359375,
+          0.4443359375,
+          0.818359375
+        ],
+        "pivot": [
+          0.5,
+          0.97
+        ],
+        "aspect": 0.43478260869565216,
+        "direction": "down",
+        "recommendedHeightMeters": [
+          0.38,
+          1.05
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c4": {
+        "sourceRect": [
+          627,
+          183,
+          836,
+          504
+        ],
+        "uv": [
+          0.5517578125,
+          0.68359375,
+          0.6103515625,
+          0.818359375
+        ],
+        "pivot": [
+          0.5,
+          0.97
+        ],
+        "aspect": 0.43478260869565216,
+        "direction": "down",
+        "recommendedHeightMeters": [
+          0.38,
+          1.05
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c5": {
+        "sourceRect": [
+          836,
+          183,
+          1045,
+          504
+        ],
+        "uv": [
+          0.7109375,
+          0.68359375,
+          0.783203125,
+          0.818359375
+        ],
+        "pivot": [
+          0.5,
+          0.97
+        ],
+        "aspect": 0.5362318840579711,
+        "direction": "down",
+        "recommendedHeightMeters": [
+          0.38,
+          1.05
+        ],
+        "lod": "near/middle"
+      },
+      "r2-c6": {
+        "sourceRect": [
+          1045,
+          183,
+          1254,
+          504
+        ],
+        "uv": [
+          0.875,
+          0.68359375,
+          0.9501953125,
+          0.818359375
+        ],
+        "pivot": [
+          0.5,
+          0.97
+        ],
+        "aspect": 0.5579710144927537,
+        "direction": "down",
+        "recommendedHeightMeters": [
+          0.38,
+          1.05
+        ],
+        "lod": "near/middle"
+      }
+    },
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "sourceHash": "6001a522dff62714bf5e34600466c32e6ec20a4eff7b462d8c6600bb3201a951",
+    "padding": [
+      32,
+      16
+    ]
+  }
+}

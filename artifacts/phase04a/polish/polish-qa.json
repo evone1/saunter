@@ -1,0 +1,689 @@
+{
+  "date": "2026-12-13T11:56:44.630Z",
+  "base": "http://127.0.0.1:5190/",
+  "checks": [
+    {
+      "name": "last-visit-1920x1080",
+      "pass": true,
+      "detail": {
+        "early": {
+          "clip": "inset(0px 20.8185% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 25
+        },
+        "mid": {
+          "clip": "inset(0px 4.69267% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 25
+        },
+        "end": {
+          "clip": "inset(0px 0% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 25
+        },
+        "normal": {
+          "bg": "rgba(251, 249, 241, 0.66)",
+          "border": "1px rgba(255, 255, 255, 0.82)",
+          "radius": "6px",
+          "shadow": "rgba(126, 150, 135, 0.12) 0px 0px 0px 1px inset, rgba(60, 72, 60, 0.05) 0px 2px 10px 0px",
+          "transform": "none",
+          "place": "31px",
+          "label": "上次造訪 小琉球 ↗ 1 / 11 片",
+          "top": 632.78125,
+          "bottom": 754.875,
+          "belowSearch": true,
+          "inView": true,
+          "arrow": "none"
+        },
+        "hover": {
+          "bg": "rgba(253, 252, 247, 0.8)",
+          "border": "1px rgba(255, 255, 255, 0.82)",
+          "radius": "6px",
+          "shadow": "rgba(126, 150, 135, 0.16) 0px 0px 0px 1px inset, rgba(60, 72, 60, 0.08) 0px 4px 14px 0px",
+          "transform": "matrix(1, 0, 0, 1, 0, -2)",
+          "place": "31px",
+          "label": "上次造訪 小琉球 ↗ 1 / 11 片",
+          "top": 630.78125,
+          "bottom": 752.875,
+          "belowSearch": true,
+          "inView": true,
+          "arrow": "matrix(1, 0, 0, 1, 3, -3)"
+        },
+        "mode": "island",
+        "pass": true
+      }
+    },
+    {
+      "name": "last-visit-1440x900",
+      "pass": true,
+      "detail": {
+        "early": {
+          "clip": "inset(0px 20.8249% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 25
+        },
+        "mid": {
+          "clip": "inset(0px 4.6948% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 25
+        },
+        "end": {
+          "clip": "inset(0px 0% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 25
+        },
+        "normal": {
+          "bg": "rgba(251, 249, 241, 0.66)",
+          "border": "1px rgba(255, 255, 255, 0.82)",
+          "radius": "6px",
+          "shadow": "rgba(126, 150, 135, 0.12) 0px 0px 0px 1px inset, rgba(60, 72, 60, 0.05) 0px 2px 10px 0px",
+          "transform": "none",
+          "place": "31px",
+          "label": "上次造訪 小琉球 ↗ 1 / 11 片",
+          "top": 561.34375,
+          "bottom": 683.4375,
+          "belowSearch": true,
+          "inView": true,
+          "arrow": "none"
+        },
+        "hover": {
+          "bg": "rgba(253, 252, 247, 0.8)",
+          "border": "1px rgba(255, 255, 255, 0.82)",
+          "radius": "6px",
+          "shadow": "rgba(126, 150, 135, 0.16) 0px 0px 0px 1px inset, rgba(60, 72, 60, 0.08) 0px 4px 14px 0px",
+          "transform": "matrix(1, 0, 0, 1, 0, -2)",
+          "place": "31px",
+          "label": "上次造訪 小琉球 ↗ 1 / 11 片",
+          "top": 559.34375,
+          "bottom": 681.4375,
+          "belowSearch": true,
+          "inView": true,
+          "arrow": "matrix(1, 0, 0, 1, 3, -3)"
+        },
+        "mode": "island",
+        "pass": true
+      }
+    },
+    {
+      "name": "last-visit-1366x768",
+      "pass": true,
+      "detail": {
+        "early": {
+          "clip": "inset(0px 17.7623% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 25
+        },
+        "mid": {
+          "clip": "inset(0px 3.67914% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 25
+        },
+        "end": {
+          "clip": "inset(0px 0% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 25
+        },
+        "normal": {
+          "bg": "rgba(251, 249, 241, 0.66)",
+          "border": "1px rgba(255, 255, 255, 0.82)",
+          "radius": "6px",
+          "shadow": "rgba(126, 150, 135, 0.12) 0px 0px 0px 1px inset, rgba(60, 72, 60, 0.05) 0px 2px 10px 0px",
+          "transform": "none",
+          "place": "31px",
+          "label": "上次造訪 小琉球 ↗ 1 / 11 片",
+          "top": 505.796875,
+          "bottom": 627.890625,
+          "belowSearch": true,
+          "inView": true,
+          "arrow": "none"
+        },
+        "hover": {
+          "bg": "rgba(253, 252, 247, 0.8)",
+          "border": "1px rgba(255, 255, 255, 0.82)",
+          "radius": "6px",
+          "shadow": "rgba(126, 150, 135, 0.16) 0px 0px 0px 1px inset, rgba(60, 72, 60, 0.08) 0px 4px 14px 0px",
+          "transform": "matrix(1, 0, 0, 1, 0, -2)",
+          "place": "31px",
+          "label": "上次造訪 小琉球 ↗ 1 / 11 片",
+          "top": 503.796875,
+          "bottom": 625.890625,
+          "belowSearch": true,
+          "inView": true,
+          "arrow": "matrix(1, 0, 0, 1, 3, -3)"
+        },
+        "mode": "island",
+        "pass": true
+      }
+    },
+    {
+      "name": "grid-tooltip-1920x1080",
+      "pass": true,
+      "detail": {
+        "mid": {
+          "clip": "inset(0px 37.7992% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 3
+        },
+        "a": {
+          "width": 288,
+          "height": 62,
+          "bg": "rgba(250, 248, 240, 0.92)",
+          "radius": "4px",
+          "shadow": "rgba(39, 62, 53, 0.08) 0px 2px 8px 0px",
+          "head": "06 ・ 肚仔坪岸 肚仔坪路・北西海岸",
+          "meter": "0.35 km² 0%",
+          "headTop": 286,
+          "meterTop": 312,
+          "headLines": 20,
+          "titleFull": true,
+          "subEllipsis": "ellipsis",
+          "titleSize": 15,
+          "subSize": 11,
+          "meterSize": 10.5
+        },
+        "same": true,
+        "widths": [
+          288
+        ],
+        "heads": [
+          "06 ・ 肚仔坪岸 肚仔坪路・北西海岸",
+          "11 ・ 白沙港埠 白沙尾渡船碼頭・花瓶岩",
+          "08 ・ 中正街廓 中正路・中山路周邊"
+        ],
+        "pass": true
+      }
+    },
+    {
+      "name": "grid-tooltip-1440x900",
+      "pass": true,
+      "detail": {
+        "mid": {
+          "clip": "inset(0px 32.7481% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 3
+        },
+        "a": {
+          "width": 288,
+          "height": 62,
+          "bg": "rgba(250, 248, 240, 0.92)",
+          "radius": "4px",
+          "shadow": "rgba(39, 62, 53, 0.08) 0px 2px 8px 0px",
+          "head": "06 ・ 肚仔坪岸 肚仔坪路・北西海岸",
+          "meter": "0.35 km² 0%",
+          "headTop": 196,
+          "meterTop": 222,
+          "headLines": 20,
+          "titleFull": true,
+          "subEllipsis": "ellipsis",
+          "titleSize": 15,
+          "subSize": 11,
+          "meterSize": 10.5
+        },
+        "same": true,
+        "widths": [
+          288
+        ],
+        "heads": [
+          "06 ・ 肚仔坪岸 肚仔坪路・北西海岸",
+          "11 ・ 白沙港埠 白沙尾渡船碼頭・花瓶岩",
+          "08 ・ 中正街廓 中正路・中山路周邊",
+          "05 ・ 杉福綠徑 杉福生態廊道・山豬溝"
+        ],
+        "pass": true
+      }
+    },
+    {
+      "name": "grid-tooltip-1366x768",
+      "pass": true,
+      "detail": {
+        "mid": {
+          "clip": "inset(0px 32.7288% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 3
+        },
+        "a": {
+          "width": 288,
+          "height": 62,
+          "bg": "rgba(250, 248, 240, 0.92)",
+          "radius": "4px",
+          "shadow": "rgba(39, 62, 53, 0.08) 0px 2px 8px 0px",
+          "head": "06 ・ 肚仔坪岸 肚仔坪路・北西海岸",
+          "meter": "0.35 km² 0%",
+          "headTop": 156,
+          "meterTop": 182,
+          "headLines": 20,
+          "titleFull": true,
+          "subEllipsis": "ellipsis",
+          "titleSize": 15,
+          "subSize": 11,
+          "meterSize": 10.5
+        },
+        "same": true,
+        "widths": [
+          288
+        ],
+        "heads": [
+          "06 ・ 肚仔坪岸 肚仔坪路・北西海岸",
+          "09 ・ 島心田園 民權路・復興路及果園草地",
+          "05 ・ 杉福綠徑 杉福生態廊道・山豬溝"
+        ],
+        "pass": true
+      }
+    },
+    {
+      "name": "charge-postcard",
+      "pass": true,
+      "detail": {
+        "mid": {
+          "clip": "inset(0px 60.7203% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 2.7
+        },
+        "end": {
+          "clip": "inset(0px 0% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 2.7
+        },
+        "kept": true,
+        "replay": {
+          "fresh": true,
+          "clip": "inset(0px 64.6441% 0px 0px)"
+        },
+        "title": {
+          "clip": "inset(0px 0% 0px 0px)",
+          "anim": "ui-charge",
+          "width": 8.4
+        },
+        "pass": true
+      }
+    },
+    {
+      "name": "loading-pass-1920x1080",
+      "pass": true,
+      "detail": {
+        "seen": [
+          {
+            "stage": "1 / 6",
+            "label": "正在準備旅程…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 960,
+            "cy": 568,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          },
+          {
+            "stage": "3 / 6",
+            "label": "正在鋪設旅途中的道路…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 960,
+            "cy": 568,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          },
+          {
+            "stage": "5 / 6",
+            "label": "正在喚醒沿途的風景…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 960,
+            "cy": 568,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          },
+          {
+            "stage": "6 / 6",
+            "label": "即將抵達目的地…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 960,
+            "cy": 568,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          }
+        ],
+        "ready": "ready",
+        "pass": true
+      }
+    },
+    {
+      "name": "geo-hover-3d-1920x1080",
+      "pass": true,
+      "detail": {
+        "normal": {
+          "radius": "0px",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "none",
+          "expanded": "false"
+        },
+        "hover": {
+          "radius": "0px",
+          "bg": "rgba(214, 226, 218, 0.32)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "matrix(1, 0, 0, 1, 2, 0)",
+          "expanded": "false"
+        },
+        "open": {
+          "radius": "0px",
+          "bg": "rgba(214, 226, 218, 0.32)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "matrix(0, 1, -1, 0, 0, 1)",
+          "expanded": "true"
+        },
+        "closed": {
+          "radius": "0px",
+          "bg": "rgba(214, 226, 218, 0.32)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "matrix(1, 0, 0, 1, 2, 0)",
+          "expanded": "false"
+        },
+        "pass": true
+      }
+    },
+    {
+      "name": "loading-pass-1440x900",
+      "pass": true,
+      "detail": {
+        "seen": [
+          {
+            "stage": "1 / 6",
+            "label": "正在準備旅程…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 720,
+            "cy": 478,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          },
+          {
+            "stage": "3 / 6",
+            "label": "正在鋪設旅途中的道路…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 720,
+            "cy": 478,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          },
+          {
+            "stage": "4 / 6",
+            "label": "正在準備旅人的行囊…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 720,
+            "cy": 478,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          },
+          {
+            "stage": "5 / 6",
+            "label": "正在喚醒沿途的風景…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 720,
+            "cy": 478,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          },
+          {
+            "stage": "6 / 6",
+            "label": "即將抵達目的地…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 720,
+            "cy": 478,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          }
+        ],
+        "ready": "ready",
+        "pass": true
+      }
+    },
+    {
+      "name": "geo-hover-3d-1440x900",
+      "pass": true,
+      "detail": {
+        "normal": {
+          "radius": "0px",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "none",
+          "expanded": "false"
+        },
+        "hover": {
+          "radius": "0px",
+          "bg": "rgba(214, 226, 218, 0.32)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "matrix(1, 0, 0, 1, 2, 0)",
+          "expanded": "false"
+        },
+        "open": {
+          "radius": "0px",
+          "bg": "rgba(214, 226, 218, 0.32)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "matrix(0, 1, -1, 0, 0, 1)",
+          "expanded": "true"
+        },
+        "closed": {
+          "radius": "0px",
+          "bg": "rgba(214, 226, 218, 0.32)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "matrix(1, 0.000655398, -0.000655398, 1, 1.99917, 0.00041724)",
+          "expanded": "false"
+        },
+        "pass": true
+      }
+    },
+    {
+      "name": "loading-pass-1366x768",
+      "pass": true,
+      "detail": {
+        "seen": [
+          {
+            "stage": "2 / 6",
+            "label": "正在繪製島嶼的輪廓…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 683,
+            "cy": 412,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          },
+          {
+            "stage": "3 / 6",
+            "label": "正在鋪設旅途中的道路…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 683,
+            "cy": 412,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          },
+          {
+            "stage": "4 / 6",
+            "label": "正在準備旅人的行囊…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 683,
+            "cy": 412,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          },
+          {
+            "stage": "5 / 6",
+            "label": "正在喚醒沿途的風景…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 683,
+            "cy": 412,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          },
+          {
+            "stage": "6 / 6",
+            "label": "即將抵達目的地…",
+            "kicker": "BOARDING PASS\nSaunter · 拾境",
+            "from": "小琉球",
+            "to": "白沙港埠",
+            "no": "11",
+            "h2": "正在前往小琉球",
+            "next": "下一站，白沙港埠。",
+            "cx": 683,
+            "cy": 412,
+            "width": 640,
+            "fits": true,
+            "stubBorder": "dashed"
+          }
+        ],
+        "ready": "ready",
+        "pass": true
+      }
+    },
+    {
+      "name": "geo-hover-3d-1366x768",
+      "pass": true,
+      "detail": {
+        "normal": {
+          "radius": "0px",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "none",
+          "expanded": "false"
+        },
+        "hover": {
+          "radius": "0px",
+          "bg": "rgba(214, 226, 218, 0.32)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "matrix(1, 0, 0, 1, 2, 0)",
+          "expanded": "false"
+        },
+        "open": {
+          "radius": "0px",
+          "bg": "rgba(214, 226, 218, 0.32)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "matrix(0, 1, -1, 0, 0, 1)",
+          "expanded": "true"
+        },
+        "closed": {
+          "radius": "0px",
+          "bg": "rgba(214, 226, 218, 0.32)",
+          "color": "rgb(32, 54, 44)",
+          "w": 210,
+          "h": 29,
+          "svg": "matrix(1, 0.000660249, -0.000660249, 1, 1.99916, 0.000420328)",
+          "expanded": "false"
+        },
+        "pass": true
+      }
+    },
+    {
+      "name": "reduced-motion",
+      "pass": true,
+      "detail": {
+        "home": {
+          "clip": "none",
+          "anim": "none",
+          "width": 25
+        },
+        "card": {
+          "clip": "none",
+          "anim": "none",
+          "width": 2.7
+        },
+        "plane": "none",
+        "pass": true
+      }
+    }
+  ],
+  "errors": []
+}

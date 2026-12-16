@@ -1,0 +1,20 @@
+{
+  "result": {
+    "itinerary": true,
+    "boatBlocker": "WATER_COLLISION",
+    "tiles": 11
+  },
+  "equivalent": {
+    "tested": 1224,
+    "maxError": 0,
+    "meshes": 6
+  },
+  "camera": {
+    "desired": 6.5,
+    "actual": 4.533486517019765
+  },
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
+    "THREE.WARNING: Multiple instances of Three.js being imported."
+  ]
+}

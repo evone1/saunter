@@ -1,0 +1,5248 @@
+{
+  "insideSurfaces": 0,
+  "reef": [
+    {
+      "point": [
+        703.297119140625,
+        747.7459106445312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.1306762695312,
+        741.2527058919271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        701.4817097981771,
+        746.302734375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        698.7599487304688,
+        744.1384684244791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        690.3253173828125,
+        735.6076863606771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        690.3240966796875,
+        735.6070963541666
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.2325032552084,
+        731.6713053385416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        690.7484537760416,
+        734.7326049804688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.3845825195312,
+        733.4206746419271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.8866170247396,
+        728.9226481119791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        699.0166625976562,
+        728.5431925455729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.8042602539062,
+        728.8368937174479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.1810302734375,
+        728.7112630208334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        701.7937418619791,
+        728.9656982421875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        701.8814900716146,
+        729.9190470377604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        701.7770589192709,
+        730.0361531575521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        701.8387858072916,
+        729.7332153320312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        701.8039754231771,
+        729.7722574869791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        701.8095296223959,
+        729.4154459635416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.1291097005209,
+        730.6620483398438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.4403279622396,
+        730.7203572591146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.7514241536459,
+        730.7774454752604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.2106730143229,
+        730.7391153971354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.6699015299479,
+        730.7006632486979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.6668294270834,
+        731.0572102864584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.6312459309896,
+        731.1392618815104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.3917643229166,
+        731.58984375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.5859375,
+        731.2211507161459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.506103515625,
+        731.371337890625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.5977986653646,
+        731.1938069661459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.0564168294271,
+        732.1972045898438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.9430135091146,
+        732.397216796875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.6782430013021,
+        732.8359781901041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.9093831380209,
+        732.4502766927084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.8211263020834,
+        732.5965372721354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.9471842447916,
+        732.3836059570312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.0275472005209,
+        736.3324991861979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.1063639322916,
+        736.37939453125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.5948893229166,
+        736.6986287434896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.1974080403646,
+        736.4399007161459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.3602498372396,
+        736.5463256835938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.171142578125,
+        736.4242757161459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.1954142252604,
+        737.109619140625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.3831380208334,
+        737.2422892252604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.7533976236979,
+        737.5246988932291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.4237060546875,
+        737.2755737304688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.547119140625,
+        737.3697102864584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.3611246744791,
+        737.2313435872396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.2963053385416,
+        737.959228515625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.4731852213541,
+        738.10595703125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.8199259440104,
+        738.4185791015625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.5109252929688,
+        738.142822265625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.6265055338541,
+        738.2470296223959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.4519653320312,
+        738.0939127604166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.3297932942709,
+        738.89501953125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.4953002929688,
+        739.0545654296875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.8235270182291,
+        739.392822265625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.5314737955729,
+        739.0942789713541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.640869140625,
+        739.20703125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.4762980143229,
+        739.0410970052084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.334716796875,
+        739.9286702473959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.4921468098959,
+        740.0962727864584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.8888549804688,
+        740.5325317382812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.5453084309896,
+        740.1559651692709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.6775512695312,
+        740.3013916015625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.1856689453125,
+        745.5912475585938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.8044840494791,
+        745.9306030273438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.3176879882812,
+        746.2203165690104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.7810262044271,
+        745.9195760091146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.9520874023438,
+        746.0161539713541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.5747477213541,
+        745.8064575195312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.1295979817709,
+        746.6893513997396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.3268025716146,
+        746.8075968424479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.7229207356771,
+        747.0595296223959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.3710123697916,
+        746.8373006184896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.5030517578125,
+        746.9212849934896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.3052775065104,
+        746.7978922526041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.285888671875,
+        747.4347127278646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.4748331705729,
+        747.5655314127604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.7964070638021,
+        747.8073323567709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.5043131510416,
+        747.5901896158854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.6114908854166,
+        747.6707967122396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.4413248697916,
+        747.5465901692709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.3659261067709,
+        748.1279907226562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.6997884114584,
+        748.258056640625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.9084676106771,
+        748.3454386393229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.6719767252604,
+        748.2485758463541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.7415364583334,
+        748.2777099609375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.5606892903646,
+        748.2052205403646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.6598917643229,
+        748.6787923177084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.1288045247396,
+        748.8891398111979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.6941121419271,
+        749.1636759440104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.1502278645834,
+        748.9034016927084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.3386637369791,
+        748.9949137369791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.9939168294271,
+        748.8332926432291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.9515380859375,
+        750.3997192382812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.3591512044271,
+        749.87548828125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.7907104492188,
+        749.3236083984375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.3644612630209,
+        749.8693440755209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.5083211263021,
+        749.6853841145834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.2285970052084,
+        750.0440877278646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.437744140625,
+        744.7148030598959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.6666666666666,
+        744.1754760742188
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.7610473632812,
+        743.9657999674479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.6367797851562,
+        744.2487182617188
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.5604654947916,
+        744.4285074869791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.0702921549479,
+        743.2972208658854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.2713623046875,
+        742.8751220703125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.3792928059896,
+        742.6722819010416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.2506510416666,
+        742.923828125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.2866414388021,
+        742.8562215169271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.1836344401041,
+        743.0645345052084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.7175699869791,
+        742.0653889973959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.9538777669271,
+        741.6652221679688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.0793050130209,
+        741.4726969401041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.9292399088541,
+        741.7113647460938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.9710489908854,
+        741.6471964518229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.8504638671875,
+        741.8447469075521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.468994140625,
+        740.896240234375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.7411092122396,
+        740.5162760416666
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.8788248697916,
+        740.3320922851562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.7112426757812,
+        740.5597941080729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.7571411132812,
+        740.4983927408854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.6205240885416,
+        740.6864420572916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        721.999267578125,
+        733.7503051757812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0190022786459,
+        733.0650838216146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0422770182291,
+        732.4964599609375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0197957356771,
+        733.0909830729166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0275472005209,
+        732.9014485677084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0132242838541,
+        733.3193969726562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0877278645834,
+        731.5867716471354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.1026814778646,
+        731.3573404947916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.1427815755209,
+        730.9095865885416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.1082763671875,
+        731.3088175455729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.1216430664062,
+        731.1595662434896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.1032918294271,
+        731.3852945963541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.2166137695312,
+        730.2356974283854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.244873046875,
+        730.007568359375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.314697265625,
+        729.5671590169271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.2541097005209,
+        729.9604085286459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.2773844401041,
+        729.8135986328125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.2446899414062,
+        730.0364379882812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.4320068359375,
+        728.9021402994791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.4752197265625,
+        728.6763509114584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.5728149414062,
+        728.2418212890625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.4873046875,
+        728.6299641927084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.5198364257812,
+        728.485107421875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.472900390625,
+        728.7052205403646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        723.0669148763021,
+        727.8835652669271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        723.2047932942709,
+        727.7944132486979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        724.1729329427084,
+        727.9927571614584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        723.3893025716146,
+        727.8582967122396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        723.7120157877604,
+        727.9244181315104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        723.3433430989584,
+        727.8880208333334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.87060546875,
+        743.4619750976562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.6255696614584,
+        750.6382446289062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.5688273111979,
+        749.0434773763021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.9838460286459,
+        746.6513875325521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.8449300130209,
+        752.5102132161459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.7498372395834,
+        750.9504801432291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.934814453125,
+        752.1637980143229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.5698445638021,
+        751.6437784830729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        690.9623819986979,
+        734.2962036132812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.8695882161459,
+        730.3598429361979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.4463907877604,
+        731.2349039713541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.4473266601562,
+        731.2353515625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.8106486002604,
+        732.5470174153646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.2578125,
+        729.1538492838541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        700.3878377278646,
+        728.7743937174479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        700.3711344401041,
+        729.8448689778646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        699.4663492838541,
+        729.0965983072916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        699.4607747395834,
+        729.4534301757812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        698.0896809895834,
+        729.2230834960938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.8507893880209,
+        730.6839599609375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.4730834960938,
+        730.7993774414062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.3270060221354,
+        730.8080444335938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.6980794270834,
+        730.7785441080729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.4609375,
+        731.4203287760416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.1858927408854,
+        731.9529825846354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.8077189127604,
+        732.5917561848959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.1629638671875,
+        731.9765625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.0369059244791,
+        732.1894938151041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.254638671875,
+        731.7990112304688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.3763834635416,
+        736.5772705078125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.9437255859375,
+        736.9433797200521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.501708984375,
+        737.3584391276041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.941650390625,
+        736.9542643229166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.1276448567709,
+        737.0926106770834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.7525431315104,
+        736.8322347005209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.5764770507812,
+        738.2293701171875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.1000773111979,
+        738.688720703125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.5938313802084,
+        739.1865234375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.0934448242188,
+        738.697265625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.2580362955729,
+        738.8631998697916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.9189249674479,
+        738.5441487630209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.5545043945312,
+        745.8111979166666
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.6865234375,
+        746.4402669270834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.2798461914062,
+        746.8104248046875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.5668131510416,
+        746.3827311197916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.7645874023438,
+        746.506103515625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.1894734700521,
+        746.1730346679688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.7802124023438,
+        748.3187459309896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.32275390625,
+        748.5361938476562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.3569539388021,
+        749.0210774739584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.4320068359375,
+        748.5956420898438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.7767333984375,
+        748.7572631835938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.2511596679688,
+        748.5231526692709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.5722045898438,
+        744.4366048177084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.8955078125,
+        743.6876017252604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.2045084635416,
+        743.0626627604166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.892333984375,
+        743.7151692708334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.9953409830729,
+        743.5068562825521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.7845662434896,
+        743.96484375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.89599609375,
+        741.8131713867188
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.2577107747396,
+        741.220458984375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.6675415039062,
+        740.6563110351562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.2683919270834,
+        741.226806640625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.4050089518229,
+        741.0387573242188
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.1478271484375,
+        741.4243774414062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0253702799479,
+        733.3350423177084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0684000651041,
+        732.0811971028646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.1234537760416,
+        731.4040120442709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0710652669271,
+        732.2093302408854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0894165039062,
+        731.9836018880209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0567220052084,
+        732.6272786458334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.2868245442709,
+        729.8687947591146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.3849080403646,
+        729.2002360026041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.5257161458334,
+        728.5399373372396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.3944091796875,
+        729.2020670572916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.4413452148438,
+        728.9819742838541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.3617146809896,
+        729.4249267578125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        723.0290323893229,
+        729.7134399414062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        724.1350504557291,
+        729.8226318359375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        723.0532633463541,
+        735.1139119466146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        723.6488850911459,
+        730.9742024739584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        723.2882893880209,
+        732.7379557291666
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        723.2802124023438,
+        730.9378051757812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.47998046875,
+        751.9900919596354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.3848876953125,
+        750.4303588867188
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.294921875,
+        750.7769165039062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.6599527994791,
+        751.2968139648438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        700.5761311848959,
+        745.5806681315104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.4095052083334,
+        739.0877278645834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.2246704101562,
+        740.5301513671875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.2251993815104,
+        740.5294596354166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.9468790690104,
+        742.6944580078125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.0596516927084,
+        729.5150349934896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        700.1729939778646,
+        730.2060343424479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        699.5952351888021,
+        730.2190958658854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        699.1305135091146,
+        730.0553792317709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        698.9379272460938,
+        730.0597330729166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.7593994140625,
+        729.8250528971354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.2253824869791,
+        731.8116251627604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.5721435546875,
+        732.9830525716146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.2436116536459,
+        733.5181681315104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.644287109375,
+        732.8416544596354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.5347900390625,
+        733.02001953125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.8620402018229,
+        732.451171875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.9014892578125,
+        737.03466796875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.0268351236979,
+        737.8158569335938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.044189453125,
+        738.7730102539062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.0028483072916,
+        737.8549601236979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.3419596354166,
+        738.1740112304688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.6277262369791,
+        737.5945638020834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.9224446614584,
+        746.0587972005209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.6477864583334,
+        747.0580240885416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.1583048502604,
+        747.4306640625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.3778279622396,
+        746.9187825520834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.5479939778646,
+        747.0430094401041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.8027140299479,
+        746.5857137044271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.3130289713541,
+        748.5727742513021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.8897908528646,
+        749.2751057942709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.4540608723959,
+        749.5523274739584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.664794921875,
+        749.1806437174479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.8528849283854,
+        749.2730509440104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.1392008463541,
+        748.946533203125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.0796508789062,
+        745.5348917643229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.3682454427084,
+        744.8984171549479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.0005289713541,
+        743.5244954427084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.4446207682291,
+        744.7345377604166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.6553751627604,
+        744.2765706380209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.3484090169271,
+        744.9466959635416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.1526896158854,
+        741.4712727864584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.9242350260416,
+        740.3144124348959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        720.2844848632812,
+        739.8528645833334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.8328450520834,
+        740.4689331054688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.9529215494791,
+        740.3150838216146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.5756632486979,
+        740.8545532226562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.1233520507812,
+        732.6663614908854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.221435546875,
+        730.7353312174479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.4603271484375,
+        729.4064737955729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.2527262369791,
+        730.869140625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.3323567708334,
+        730.4261881510416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.2200317382812,
+        731.5128173828125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.7583414713541,
+        749.8249918619791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.663330078125,
+        748.2649739583334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.4983317057291,
+        741.7699788411459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.7588704427084,
+        747.1683146158854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        701.0372111002604,
+        745.0033162434896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.1238810221354,
+        747.6883138020834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.6365152994791,
+        729.5285034179688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        699.1720987955729,
+        730.2325642903646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        698.4804484049479,
+        730.2599080403646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        698.2327067057291,
+        730.0821736653646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        698.0021565755209,
+        730.0912882486979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.0541788736979,
+        729.8474934895834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.4253133138021,
+        737.5550130208334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.5680135091146,
+        739.2933553059896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.1221516927084,
+        739.897216796875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.2150065104166,
+        739.041259765625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.3997192382812,
+        739.2425537109375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.5007731119791,
+        738.4618123372396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        702.5409342447916,
+        745.249755859375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.1457316080729,
+        745.6067301432291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.381591796875,
+        746.9785970052084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.5081787109375,
+        745.8322550455729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.2534586588541,
+        746.28955078125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.3065795898438,
+        745.7132568359375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.6908365885416,
+        748.7533772786459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.8318684895834,
+        749.7329305013021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.4010009765625,
+        749.9975179036459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.4825642903646,
+        749.5740559895834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.6722819010416,
+        749.6622517903646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.7688802083334,
+        749.2475382486979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.6676839192709,
+        744.5374552408854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.5885416666666,
+        742.5270385742188
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.7203572591146,
+        740.9086303710938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.6354166666666,
+        742.6141560872396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.0126953125,
+        742.0746866861979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.3284708658854,
+        743.2843017578125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.03759765625,
+        734.2181599934896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.077392578125,
+        733.5370686848959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.4143676757812,
+        730.2771809895834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.1434326171875,
+        732.9639892578125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.2557576497396,
+        731.8773600260416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.1301676432291,
+        733.1910196940104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.1759847005209,
+        729.5528157552084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        698.0199178059896,
+        730.2842407226562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.3299560546875,
+        730.3298746744791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.2345987955729,
+        730.1318562825521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.0046183268229,
+        730.1470540364584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.28662109375,
+        729.8880411783854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.7696940104166,
+        737.9280192057291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.4665323893229,
+        740.2702026367188
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.9455362955729,
+        740.7853393554688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.9736735026041,
+        739.8641967773438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.1333414713541,
+        740.0359090169271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.0747273763021,
+        739.0834757486979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.9115804036459,
+        746.0181274414062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.2484537760416,
+        745.4102172851562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.3011271158854,
+        741.7814127604166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.6297403971354,
+        744.7389119466146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.31396484375,
+        743.5293172200521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.5174560546875,
+        744.9415486653646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.1579996744791,
+        734.9316813151041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.5347696940104,
+        730.9907023111979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.5590006510416,
+        736.3911743164062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.4564208984375,
+        733.0665690104166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.4644978841146,
+        734.8667195638021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.3308308919271,
+        734.3802286783854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.4380696614584,
+        729.6093953450521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.592041015625,
+        730.3864542643229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.0682576497396,
+        730.5105590820312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.7747599283854,
+        730.2413533528646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.2668253580729,
+        730.2827351888021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.0567626953125,
+        729.9823404947916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.0967407226562,
+        738.2617594401041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.2725626627604,
+        741.1190795898438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.7746785481771,
+        741.6051635742188
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.6784057617188,
+        740.5921427408854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.8457845052084,
+        740.7541707356771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.6198120117188,
+        739.6397094726562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.7179158528646,
+        744.6432902018229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        720.1074625651041,
+        740.4065755208334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        720.4737955729166,
+        739.9108683268229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.6578572591146,
+        741.2379150390625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.7799682617188,
+        741.0726725260416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.8613484700521,
+        742.650146484375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        721.9219767252604,
+        737.1417439778646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0048014322916,
+        736.4694417317709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.4058024088541,
+        737.9289347330729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0755004882812,
+        736.9431762695312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.2091674804688,
+        737.4296671549479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.0478922526041,
+        737.1672770182291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.1733805338541,
+        734.5970458984375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.0833943684896,
+        730.6620483398438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.7135823567709,
+        731.5632120768229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.7989908854166,
+        731.7367553710938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.0090535481771,
+        732.0371500651041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.1623128255209,
+        733.0484212239584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        721.7486775716146,
+        738.0756429036459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        721.8579508463541,
+        737.5432942708334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.3417765299479,
+        738.3304850260416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        721.9411824544271,
+        737.8365275065104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        722.1024576822916,
+        738.0989176432291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        721.9047648111979,
+        738.0139770507812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.0561930338541,
+        735.4662882486979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.5963948567709,
+        732.4324340820312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.6146240234375,
+        734.1389770507812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.8137410481771,
+        733.4858601888021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.4864908854166,
+        734.0547078450521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.9670003255209,
+        734.4971516927084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.0377197265625,
+        744.56298828125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        720.7936197916666,
+        739.83056640625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        721.38671875,
+        740.0854085286459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        720.3130086263021,
+        740.9388427734375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        720.5107014973959,
+        741.0237833658854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        719.3943684895834,
+        742.5163167317709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        690.6274210611979,
+        736.2173665364584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.1858317057291,
+        734.8900756835938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.8812459309896,
+        735.4367879231771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.7718302408854,
+        735.3065185546875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.6703084309896,
+        735.4887491861979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.2523600260416,
+        735.7489420572916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.5934448242188,
+        746.90576171875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.9876708984375,
+        746.331787109375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        720.336669921875,
+        741.8542073567709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.644287109375,
+        745.4643147786459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.7606201171875,
+        743.9717814127604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.5128784179688,
+        745.6556396484375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        690.4616495768229,
+        736.5389404296875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.7154541015625,
+        735.7583618164062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.522705078125,
+        736.1763712565104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.3940022786459,
+        736.0247192382812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.3297526041666,
+        736.1640625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        690.97607421875,
+        736.284912109375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.2946573893229,
+        747.8052571614584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        720.0378824869791,
+        742.7537231445312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.7925211588541,
+        749.9298095703125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        718.2626342773438,
+        745.4709676106771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.8475138346354,
+        747.8629964192709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        717.014892578125,
+        747.1548055013021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        691.6233723958334,
+        737.7927449544271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.6844482421875,
+        737.43017578125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.3623860677084,
+        740.7735799153646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.2659912109375,
+        738.2537231445312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        694.4919637044271,
+        739.3681844075521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        692.9122924804688,
+        738.3745727539062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.9280192057291,
+        750.9239298502604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.7671915690104,
+        749.8478190104166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.2650553385416,
+        751.9723510742188
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.4691162109375,
+        750.5590616861979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.3017374674479,
+        751.2672322591146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.1893920898438,
+        750.9177652994791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.0284423828125,
+        739.0545043945312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.7674560546875,
+        742.0353190104166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        698.3047485351562,
+        742.4771931966146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        696.833740234375,
+        741.4711100260416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.0128377278646,
+        741.618408203125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.2540690104166,
+        740.4775187174479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.9537150065104,
+        750.994140625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.4746500651041,
+        751.2105102539062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.8116861979166,
+        752.2589314778646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.4337768554688,
+        751.3954060872396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.5461222330729,
+        751.744873046875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.2601318359375,
+        751.3232828776041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        693.399169921875,
+        739.3333129882812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        698.6754760742188,
+        742.7560017903646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        699.2503865559896,
+        743.1505533854166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.6307169596354,
+        742.0830891927084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        697.8223470052084,
+        742.214599609375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.8719482421875,
+        740.9421997070312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.1665445963541,
+        749.2631632486979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.8766886393229,
+        750.5073038736979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.7346598307291,
+        751.7720947265625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.465087890625,
+        750.5119018554688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.7510782877604,
+        750.9334920247396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.5617065429688,
+        750.0971883138021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.9870808919271,
+        748.9324137369791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        695.7270711263021,
+        740.8774007161459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        701.5782877604166,
+        744.6946614583334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        699.7517903645834,
+        743.5156860351562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        701.7021891276041,
+        744.7881062825521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.8384602864584,
+        746.20068359375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.4755859375,
+        746.5433553059896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.3162638346354,
+        748.2721761067709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.8843790690104,
+        750.7811075846354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.4779052734375,
+        748.4455362955729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.6672770182291,
+        749.2818400065104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.531005859375,
+        747.8692626953125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.1814982096354,
+        729.3690999348959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.0085652669271,
+        729.3658447265625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        702.3006795247396,
+        728.7215983072916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        702.8896891276041,
+        729.223388671875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        702.6537272135416,
+        729.0086466471354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        702.9473266601562,
+        729.2244873046875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.0967203776041,
+        703.6809692382812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.0616658528646,
+        703.8628946940104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.3106079101562,
+        703.7208862304688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.6325887044271,
+        703.7818400065104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.7411295572916,
+        704.2174275716146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.8336791992188,
+        704.3519694010416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.756103515625,
+        704.7816975911459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.7958780924479,
+        704.4175618489584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.77001953125,
+        704.5608113606771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.7650349934896,
+        704.3727213541666
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.6629231770834,
+        705.4425048828125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.6165974934896,
+        705.667724609375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.4923095703125,
+        706.2057088216146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.5992838541666,
+        705.7372233072916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.557861328125,
+        705.9165445963541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.6147257486979,
+        705.6621500651041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.1719156901041,
+        713.6452433268229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.1207478841146,
+        714.1975301106771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.0960286458334,
+        714.4261678059896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.1266276041666,
+        714.1256103515625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.1436767578125,
+        713.9415079752604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.0150349934896,
+        715.1282348632812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.9613850911459,
+        715.5629475911459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.92626953125,
+        715.7901407877604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.9655151367188,
+        715.5168253580729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.9538167317709,
+        715.5925699869791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.9833984375,
+        715.3719278971354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.7870483398438,
+        716.4032185872396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.7071736653646,
+        716.8324991861979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.5731404622396,
+        716.9241536458334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.6951497395834,
+        716.7574666341146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.6504720052084,
+        716.7880249023438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.7217814127604,
+        716.6143798828125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.8433024088541,
+        717.2662760416666
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.6551717122396,
+        718.0051676432291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.6613566080729,
+        718.1663004557291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.4761352539062,
+        717.8767700195312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.4781901041666,
+        717.9304809570312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.2055053710938,
+        717.6304728190104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.6884765625,
+        718.7783203125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.3992309570312,
+        719.0854899088541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.23486328125,
+        719.2461140950521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.4269816080729,
+        719.0529174804688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.3721923828125,
+        719.1064656575521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.5233968098959,
+        718.9505208333334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.5940348307291,
+        719.8380737304688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.1923421223959,
+        720.1991780598959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.6912841796875,
+        720.6245524088541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.1702677408854,
+        720.2134602864584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.0032552083334,
+        720.3552449544271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.3041585286459,
+        720.0930786132812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.2433675130209,
+        724.4347330729166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.8742268880209,
+        724.9801839192709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.5635579427084,
+        725.4246215820312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.8872273763021,
+        724.9577433268229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.7836710611979,
+        725.1058959960938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.0102742513021,
+        724.7759195963541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.0518391927084,
+        726.1340738932291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.9131876627604,
+        726.3174031575521
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.645751953125,
+        726.6448364257812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.8845621744791,
+        726.3494262695312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.79541015625,
+        726.4585571289062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.9307861328125,
+        726.2883097330729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.2192179361979,
+        727.1376749674479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.0652872721354,
+        727.3081868489584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.7670288085938,
+        727.6074829101562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.033203125,
+        727.3368123372396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.9337768554688,
+        727.4365844726562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.0845133463541,
+        727.2799682617188
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.2683715820312,
+        728.0864868164062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.1002604166666,
+        728.2432250976562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.6909586588541,
+        728.5977172851562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.0466715494791,
+        728.2871704101562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.9102376302084,
+        728.4053344726562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.1027018229166,
+        728.2349243164062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.7920125325521,
+        728.9036865234375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.3773600260416,
+        729.2535603841146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        702.4965413411459,
+        728.6060587565104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.2737630208334,
+        729.0319213867188
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        702.9801635742188,
+        728.8160807291666
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.4119873046875,
+        728.915283203125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.4441731770834,
+        712.4137980143229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.683837890625,
+        705.8644205729166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.6487630208334,
+        706.0463256835938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.622802734375,
+        707.3602701822916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.9444376627604,
+        707.4208984375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.2095743815104,
+        709.5433959960938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.6583862304688,
+        704.6150716145834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.6733805338541,
+        705.1793416341146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.5027465820312,
+        705.9425455729166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.6321411132812,
+        705.2235514322916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.5752563476562,
+        705.4779459635416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        716.6271362304688,
+        705.0354614257812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.1340942382812,
+        713.9420979817709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.0582071940104,
+        714.7230224609375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.9694417317709,
+        715.3849283854166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.0553385416666,
+        714.6965738932291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.0257568359375,
+        714.9172159830729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.0806274414062,
+        714.4362589518229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.3828328450521,
+        716.36572265625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.1689453125,
+        716.8866577148438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.0903523763021,
+        716.6824747721354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.976806640625,
+        716.7255249023438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.6172688802084,
+        716.657470703125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.048095703125,
+        716.5518798828125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.6941528320312,
+        717.4759114583334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.51220703125,
+        718.3759358723959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.05859375,
+        718.8437093098959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.2296142578125,
+        718.2798868815104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.0784098307291,
+        718.4358113606771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.9569295247396,
+        717.9798787434896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.0044555664062,
+        724.7531331380209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.3246459960938,
+        725.7430013020834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.9185791015625,
+        726.2537638346354
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.3854777018229,
+        725.6365356445312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.2501220703125,
+        725.8067830403646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.6120808919271,
+        725.3065795898438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.9273274739584,
+        727.4078572591146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.4751383463541,
+        727.8776448567709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        704.8977254231771,
+        728.3888753255209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.4473063151041,
+        727.8868408203125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.2548421223959,
+        728.0572509765625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.5980428059896,
+        727.7302449544271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.4990234375,
+        728.6878051757812
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        702.2035522460938,
+        728.3901570638021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        702.2053833007812,
+        728.3899943033854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        702.4918416341146,
+        728.4562581380209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        702.9236653645834,
+        728.5554809570312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.7139282226562,
+        712.9169311523438
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.9185180664062,
+        706.5494588216146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.7628784179688,
+        707.876953125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.3940226236979,
+        708.2594401041666
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.3421427408854,
+        708.7019449869791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.6591593424479,
+        710.3819376627604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.2471720377604,
+        712.7937825520834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.1813354492188,
+        713.4597981770834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.0166829427084,
+        714.9026082356771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.1593627929688,
+        713.6324259440104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.1044921875,
+        714.1133626302084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.1813151041666,
+        713.4104207356771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.2420247395834,
+        717.8940022786459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.6064656575521,
+        719.2617797851562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.7036946614584,
+        720.0482584635416
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.3248697916666,
+        719.1325887044271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.0239461263021,
+        719.3947550455729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.2033894856771,
+        718.6766764322916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.5258992513021,
+        725.2503865559896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.4400227864584,
+        726.7510375976562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.4104207356771,
+        727.7320556640625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.4525146484375,
+        726.6355590820312
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.1093139648438,
+        726.9625651041666
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.8144734700521,
+        726.1353352864584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.2531941731771,
+        726.7592163085938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        703.9595540364584,
+        726.4614054361979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.22021484375,
+        720.67578125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.4160563151041,
+        725.2419026692709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.1696166992188,
+        723.3133544921875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.8472696940104,
+        725.3411661783854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.6081949869791,
+        713.5753987630209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.6571451822916,
+        708.5354207356771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.4955851236979,
+        709.1833089192709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.1659138997396,
+        709.7993774414062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.112060546875,
+        710.0153401692709
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.4829305013021,
+        711.4793701171875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.761474609375,
+        713.3803100585938
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.5309651692709,
+        715.4891357421875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.2384847005209,
+        715.8058878580729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.2949829101562,
+        715.0909016927084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.8641560872396,
+        715.1964925130209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.371826171875,
+        714.3879597981771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.7804972330729,
+        718.3037719726562
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.2421671549479,
+        720.4580485026041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.7603352864584,
+        720.90087890625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.2547200520834,
+        720.0777384440104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.0941162109375,
+        720.225341796875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.4341634114584,
+        719.3596394856771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.4134114583334,
+        724.0532836914062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.0192464192709,
+        724.5759480794271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        705.9037679036459,
+        727.0576171875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.63671875,
+        725.0112711588541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.9315592447916,
+        725.8385009765625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.7681070963541,
+        724.8370564778646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.5042317708334,
+        714.0080362955729
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.3916219075521,
+        709.6159464518229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.2412719726562,
+        710.2659505208334
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.9388020833334,
+        710.7364095052084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.8886922200521,
+        710.9530843098959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.3096720377604,
+        712.200439453125
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.9578653971354,
+        711.7953694661459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.8681844075521,
+        712.4568684895834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.34521484375,
+        714.8824462890625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.5496826171875,
+        712.8488972981771
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.0420328776041,
+        713.6574300130209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.5795694986979,
+        712.6283976236979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.4734903971354,
+        718.6119588216146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.4533284505209,
+        721.2090657552084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.01416015625,
+        721.6907958984375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.5824381510416,
+        720.7389933268229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.43603515625,
+        720.8995768229166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.9224853515625,
+        719.873291015625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.0305989583334,
+        722.8527018229166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        706.5209554036459,
+        725.8570353190104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.4879760742188,
+        719.7736002604166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        707.960205078125,
+        723.8375244140625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        709.2825520833334,
+        721.8097127278646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        708.7967529296875,
+        722.8360799153646
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.4133097330729,
+        714.4431355794271
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.1503499348959,
+        710.7010498046875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        715.0279337565104,
+        711.3563435872396
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.7371419270834,
+        711.6782633463541
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.6963297526041,
+        711.8966878255209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.1581217447916,
+        712.9256184895834
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.8128865559896,
+        717.7461751302084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        710.3535766601562,
+        720.8249918619791
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.0017293294271,
+        719.4565633138021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        711.4875284830729,
+        718.4301961263021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.8349405924479,
+        715.6905924479166
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.4495646158854,
+        712.6038004557291
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.8368937174479,
+        715.6908772786459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.7323811848959,
+        713.9757690429688
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.19482421875,
+        715.0048014322916
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.4208984375,
+        701.6305948893229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.804931640625,
+        702.2616984049479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.9216105143229,
+        701.3987833658854
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.7455240885416,
+        701.9296875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.4510904947916,
+        701.6420491536459
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.9508463541666,
+        701.7193196614584
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.5305989583334,
+        700.6754353841146
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.0509033203125,
+        700.142333984375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.2199300130209,
+        700.1331990559896
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.9728393554688,
+        700.2587890625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.0291748046875,
+        700.2557373046875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.7993977864584,
+        700.4364827473959
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.56103515625,
+        700.8432820638021
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.9695841471354,
+        701.1455485026041
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.9817097981771,
+        701.2962646484375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.8814900716146,
+        701.1118774414062
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.8855387369791,
+        701.162109375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.7453206380209,
+        701.0111083984375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.3562418619791,
+        701.1622111002604
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        712.85693359375,
+        700.9303995768229
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.5462646484375,
+        700.3881632486979
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.3433024088541,
+        700.8614095052084
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.5730794270834,
+        700.6806640625
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.8430786132812,
+        700.9386800130209
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        713.9058024088541,
+        700.3144327799479
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.2950846354166,
+        700.635498046875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.7157796223959,
+        701.0884806315104
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.3020629882812,
+        700.664794921875
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.4423014322916,
+        700.8157958984375
+      ],
+      "blocker": "WATER_COLLISION"
+    },
+    {
+      "point": [
+        714.1723022460938,
+        700.5577799479166
+      ],
+      "blocker": "WATER_COLLISION"
+    }
+  ],
+  "road": [
+    {
+      "point": [
+        657.3850480039197,
+        744.9291841119156
+      ],
+      "blocker": ""
+    },
+    {
+      "point": [
+        659.6576790657226,
+        746.3485822379384
+      ],
+      "blocker": ""
+    },
+    {
+      "point": [
+        661.9303101275256,
+        747.7679803639613
+      ],
+      "blocker": ""
+    },
+    {
+      "point": [
+        664.2029411893286,
+        749.1873784899842
+      ],
+      "blocker": ""
+    },
+    {
+      "point": [
+        666.4755722511316,
+        750.6067766160071
+      ],
+      "blocker": ""
+    },
+    {
+      "point": [
+        668.7482033129345,
+        752.02617474203
+      ],
+      "blocker": ""
+    },
+    {
+      "point": [
+        671.0208343747374,
+        753.4455728680529
+      ],
+      "blocker": ""
+    },
+    {
+      "point": [
+        673.2934654365404,
+        754.8649709940757
+      ],
+      "blocker": ""
+    },
+    {
+      "point": [
+        675.5660964983434,
+        756.2843691200986
+      ],
+      "blocker": ""
+    },
+    {
+      "point": [
+        677.8387275601464,
+        757.7037672461215
+      ],
+      "blocker": ""
+    },
+    {
+      "point": [
+        680.1113586219493,
+        759.1231653721444
+      ],
+      "blocker": ""
+    }
+  ],
+  "walkableReef": 0,
+  "blockedRoad": 0,
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

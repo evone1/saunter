@@ -1,0 +1,151 @@
+{
+  "$type": "RegionProfile",
+  "schemaVersion": 1,
+  "id": "taiwan-subtropical-island-v1",
+  "label": "台灣亞熱帶離島聚落",
+  "climate": "subtropical-monsoon-maritime",
+  "biome": "coral-island-coastal-scrub",
+  "evidenceDefault": "regional-template",
+  "sources": [
+    {"id": "osm-2026-12-09", "kind": "gis", "license": "ODbL-1.0", "note": "足印、道路、POI、建築用途標籤"},
+    {"id": "phase04a-regional-observation", "kind": "manual", "license": "project-owned", "note": "依台灣南部離島常見街屋與廟宇型制整理的區域規則；非逐棟測量"}
+  ],
+  "storeyHeightM": [2.95, 3.4],
+  "groundStoreyHeightM": [3.3, 3.9],
+  "palettes": {
+    "wall": [
+      {"value": "#f4eee2", "weight": 5}, {"value": "#efe6d2", "weight": 4}, {"value": "#e9e4dc", "weight": 3},
+      {"value": "#efe0cf", "weight": 2}, {"value": "#e3e9e3", "weight": 2}, {"value": "#e6e8ec", "weight": 2},
+      {"value": "#f1dccf", "weight": 1}, {"value": "#e8dcbf", "weight": 2}
+    ],
+    "tileWall": [
+      {"value": "#ece4d4", "weight": 3}, {"value": "#e2d6c2", "weight": 2}, {"value": "#d9dfe2", "weight": 2}, {"value": "#e7d1c1", "weight": 1}
+    ],
+    "trim": [{"value": "#faf7ef", "weight": 4}, {"value": "#d9d3c4", "weight": 2}, {"value": "#c6cfd0", "weight": 1}],
+    "plinth": [{"value": "#a7a39a", "weight": 3}, {"value": "#9c8f82", "weight": 2}, {"value": "#8e9a98", "weight": 1}],
+    "door": [{"value": "#7c5a45", "weight": 3}, {"value": "#5d6b6e", "weight": 2}, {"value": "#8a6f52", "weight": 2}, {"value": "#46606a", "weight": 1}],
+    "shutter": [{"value": "#b9c0c2", "weight": 3}, {"value": "#a9b3ad", "weight": 2}, {"value": "#c9c3b4", "weight": 1}],
+    "metalRoof": [{"value": "#6f8f9c", "weight": 3}, {"value": "#9aa9a4", "weight": 2}, {"value": "#b06b58", "weight": 1}, {"value": "#7d9a83", "weight": 1}],
+    "tileRoof": [{"value": "#c8735a", "weight": 4}, {"value": "#b8664f", "weight": 3}, {"value": "#d08a66", "weight": 1}],
+    "awning": [{"value": "#5f8f8a", "weight": 2}, {"value": "#c27f5f", "weight": 2}, {"value": "#d9c08a", "weight": 1}, {"value": "#6f86a6", "weight": 1}],
+    "tank": [{"value": "#e8e6df", "weight": 3}, {"value": "#c9cfd2", "weight": 2}, {"value": "#6f97b8", "weight": 1}],
+    "templeRoof": [{"value": "#e48d63", "weight": 3}, {"value": "#dc825a", "weight": 2}],
+    "templeWall": [{"value": "#e3957a", "weight": 3}, {"value": "#e9a184", "weight": 1}],
+    "templeAccent": [{"value": "#2f7d6d", "weight": 2}, {"value": "#2d6a92", "weight": 2}, {"value": "#d9a33c", "weight": 2}]
+  },
+  "typologyRules": [
+    {"typology": "temple", "priority": 100, "when": {"tags": {"amenity": ["place_of_worship"], "building": ["temple", "shrine"]}}},
+    {"typology": "open-shelter", "priority": 90, "when": {"tags": {"amenity": ["shelter"], "building": ["roof", "carport"]}}},
+    {"typology": "metal-shed", "priority": 80, "when": {"tags": {"building": ["shed", "hut", "industrial", "warehouse", "garage", "garages"]}}},
+    {"typology": "guesthouse", "priority": 60, "when": {"poiKinds": ["lodging", "hotel", "guest_house", "hostel"]}},
+    {"typology": "shophouse", "priority": 55, "when": {"poiKinds": ["shop", "food", "cafe", "restaurant", "motorcycle", "pastry"], "frontageMaxM": 14}},
+    {"typology": "shophouse", "priority": 50, "when": {"tags": {"building": ["retail", "commercial"]}}},
+    {"typology": "street-house", "priority": 40, "when": {"partyWalls": true, "areaM2": [35, 260]}},
+    {"typology": "metal-shed", "priority": 35, "when": {"areaM2": [0, 34]}},
+    {"typology": "large-block", "priority": 30, "when": {"areaM2": [380, 100000]}},
+    {"typology": "detached-house", "priority": 20, "when": {"areaM2": [35, 380], "frontageMaxM": 30}},
+    {"typology": "bungalow", "priority": 10, "when": {}}
+  ],
+  "typologies": {
+    "street-house": {
+      "label": "連棟透天街屋", "module": "townhouse",
+      "storeys": [{"value": 2, "weight": 2}, {"value": 3, "weight": 5}, {"value": 4, "weight": 2}],
+      "roof": [{"value": "flat-parapet", "weight": 8}, {"value": "flat-addition", "weight": 3}, {"value": "gabled-tile", "weight": 1}],
+      "wallFinish": [{"value": "plaster", "weight": 3}, {"value": "tile", "weight": 3}],
+      "arcade": {"probability": 0.55, "depthM": [2.4, 3.2], "requiresFrontage": true, "minFrontM": 3.2},
+      "balcony": {"probability": 0.6, "depthM": [0.8, 1.2], "railing": [{"value": "masonry", "weight": 2}, {"value": "metal", "weight": 3}, {"value": "enclosed", "weight": 1}]},
+      "groundFloor": [{"value": "residential", "weight": 3}, {"value": "shop-shutter", "weight": 2}, {"value": "garage-shutter", "weight": 2}],
+      "grilles": 0.55, "airConditioners": [0, 3], "waterTanks": [1, 2], "stairHousing": 0.75, "awning": 0.25, "pipes": 0.6, "signFrame": 0.15
+    },
+    "shophouse": {
+      "label": "店住混合街屋", "module": "townhouse",
+      "storeys": [{"value": 2, "weight": 3}, {"value": 3, "weight": 4}, {"value": 4, "weight": 1}],
+      "roof": [{"value": "flat-parapet", "weight": 6}, {"value": "flat-addition", "weight": 3}],
+      "wallFinish": [{"value": "tile", "weight": 3}, {"value": "plaster", "weight": 2}],
+      "arcade": {"probability": 0.5, "depthM": [2.4, 3.0], "requiresFrontage": true, "minFrontM": 3.2},
+      "balcony": {"probability": 0.45, "depthM": [0.8, 1.1], "railing": [{"value": "metal", "weight": 3}, {"value": "masonry", "weight": 1}]},
+      "groundFloor": [{"value": "shop-glazing", "weight": 3}, {"value": "shop-shutter", "weight": 3}],
+      "grilles": 0.45, "airConditioners": [1, 3], "waterTanks": [1, 2], "stairHousing": 0.7, "awning": 0.6, "pipes": 0.5, "signFrame": 0.8
+    },
+    "guesthouse": {
+      "label": "海島民宿", "module": "townhouse",
+      "storeys": [{"value": 3, "weight": 4}, {"value": 4, "weight": 2}],
+      "roof": [{"value": "flat-parapet", "weight": 4}, {"value": "gabled-tile", "weight": 2}],
+      "wallFinish": [{"value": "plaster", "weight": 4}, {"value": "tile", "weight": 1}],
+      "arcade": {"probability": 0.2, "depthM": [2.2, 2.8], "requiresFrontage": true, "minFrontM": 3.5},
+      "balcony": {"probability": 0.85, "depthM": [1.0, 1.4], "railing": [{"value": "metal", "weight": 2}, {"value": "masonry", "weight": 2}]},
+      "groundFloor": [{"value": "shop-glazing", "weight": 2}, {"value": "residential", "weight": 2}],
+      "grilles": 0.15, "airConditioners": [1, 4], "waterTanks": [1, 2], "stairHousing": 0.8, "awning": 0.5, "pipes": 0.4, "signFrame": 0.4
+    },
+    "detached-house": {
+      "label": "獨棟透天", "module": "townhouse",
+      "storeys": [{"value": 1, "weight": 2}, {"value": 2, "weight": 4}, {"value": 3, "weight": 3}],
+      "roof": [{"value": "flat-parapet", "weight": 5}, {"value": "flat-addition", "weight": 2}, {"value": "gabled-tile", "weight": 2}, {"value": "hipped-tile", "weight": 1}],
+      "wallFinish": [{"value": "plaster", "weight": 4}, {"value": "tile", "weight": 2}, {"value": "brick", "weight": 1}],
+      "arcade": {"probability": 0.0, "depthM": [2.4, 2.4], "requiresFrontage": true, "minFrontM": 3.5},
+      "balcony": {"probability": 0.45, "depthM": [0.8, 1.2], "railing": [{"value": "masonry", "weight": 2}, {"value": "metal", "weight": 2}]},
+      "groundFloor": [{"value": "residential", "weight": 5}, {"value": "garage-shutter", "weight": 2}],
+      "grilles": 0.6, "airConditioners": [0, 3], "waterTanks": [1, 2], "stairHousing": 0.55, "awning": 0.15, "pipes": 0.5, "signFrame": 0.0
+    },
+    "bungalow": {
+      "label": "平房", "module": "townhouse",
+      "storeys": [{"value": 1, "weight": 5}, {"value": 2, "weight": 1}],
+      "roof": [{"value": "gabled-tile", "weight": 3}, {"value": "flat-parapet", "weight": 3}, {"value": "shed-metal", "weight": 2}],
+      "wallFinish": [{"value": "plaster", "weight": 3}, {"value": "brick", "weight": 2}],
+      "arcade": {"probability": 0.0, "depthM": [2.0, 2.0], "requiresFrontage": true, "minFrontM": 3.5},
+      "balcony": {"probability": 0.0, "depthM": [1.0, 1.0], "railing": [{"value": "masonry", "weight": 1}]},
+      "groundFloor": [{"value": "residential", "weight": 1}],
+      "grilles": 0.7, "airConditioners": [0, 1], "waterTanks": [0, 1], "stairHousing": 0.0, "awning": 0.2, "pipes": 0.3, "signFrame": 0.0
+    },
+    "large-block": {
+      "label": "大型量體（公共／商業）", "module": "townhouse",
+      "storeys": [{"value": 2, "weight": 3}, {"value": 3, "weight": 2}],
+      "roof": [{"value": "flat-parapet", "weight": 5}, {"value": "flat-addition", "weight": 1}],
+      "wallFinish": [{"value": "tile", "weight": 2}, {"value": "plaster", "weight": 2}, {"value": "concrete", "weight": 1}],
+      "arcade": {"probability": 0.25, "depthM": [2.6, 3.2], "requiresFrontage": true, "minFrontM": 6},
+      "balcony": {"probability": 0.2, "depthM": [0.9, 1.2], "railing": [{"value": "metal", "weight": 1}]},
+      "groundFloor": [{"value": "shop-glazing", "weight": 2}, {"value": "shop-shutter", "weight": 2}],
+      "grilles": 0.2, "airConditioners": [2, 5], "waterTanks": [1, 3], "stairHousing": 0.8, "awning": 0.3, "pipes": 0.6, "signFrame": 0.4
+    },
+    "metal-shed": {
+      "label": "鐵皮棚屋與倉庫", "module": "shed",
+      "storeys": [{"value": 1, "weight": 1}],
+      "roof": [{"value": "shed-metal", "weight": 3}, {"value": "gabled-metal", "weight": 2}],
+      "wallFinish": [{"value": "metal", "weight": 3}, {"value": "concrete", "weight": 1}],
+      "arcade": {"probability": 0.0, "depthM": [0, 0], "requiresFrontage": false, "minFrontM": 0},
+      "balcony": {"probability": 0.0, "depthM": [0, 0], "railing": [{"value": "metal", "weight": 1}]},
+      "groundFloor": [{"value": "garage-shutter", "weight": 2}, {"value": "open", "weight": 1}],
+      "grilles": 0.0, "airConditioners": [0, 0], "waterTanks": [0, 0], "stairHousing": 0.0, "awning": 0.0, "pipes": 0.0, "signFrame": 0.0
+    },
+    "open-shelter": {
+      "label": "開放式棚架（拜亭、廟埕棚）", "module": "shelter",
+      "storeys": [{"value": 1, "weight": 1}],
+      "roof": [{"value": "gabled-metal", "weight": 2}, {"value": "temple-canopy", "weight": 1}],
+      "wallFinish": [{"value": "metal", "weight": 1}],
+      "arcade": {"probability": 0.0, "depthM": [0, 0], "requiresFrontage": false, "minFrontM": 0},
+      "balcony": {"probability": 0.0, "depthM": [0, 0], "railing": [{"value": "metal", "weight": 1}]},
+      "groundFloor": [{"value": "open", "weight": 1}],
+      "grilles": 0.0, "airConditioners": [0, 0], "waterTanks": [0, 0], "stairHousing": 0.0, "awning": 0.0, "pipes": 0.0, "signFrame": 0.0
+    },
+    "temple": {
+      "label": "閩南式廟宇（區域樣板）", "module": "temple",
+      "storeys": [{"value": 1, "weight": 1}],
+      "roof": [{"value": "temple-swallowtail", "weight": 1}],
+      "wallFinish": [{"value": "brick", "weight": 1}],
+      "arcade": {"probability": 0.0, "depthM": [0, 0], "requiresFrontage": false, "minFrontM": 0},
+      "balcony": {"probability": 0.0, "depthM": [0, 0], "railing": [{"value": "masonry", "weight": 1}]},
+      "groundFloor": [{"value": "open", "weight": 1}],
+      "grilles": 0.0, "airConditioners": [0, 0], "waterTanks": [0, 0], "stairHousing": 0.0, "awning": 0.0, "pipes": 0.0, "signFrame": 0.0,
+      "temple": {
+        "platformM": 0.45, "porticoDepthRatio": 0.2, "columnCount": 4, "wallHeightM": [4.0, 4.6], "ridgeRiseRatio": 0.42,
+        "eaveOverhangM": 0.9, "swallowtailM": [1.0, 1.5], "ornaments": {"ridgeFinial": 0.9, "ridgeDragons": 0.8, "lanterns": 0.9, "incenseBurner": 0.85, "stoneLions": 0.6, "plaqueFrame": 0.95}
+      }
+    }
+  },
+  "streetFurniture": [
+    {"assetId": "scooter", "where": "frontage-parking", "density": 0.35},
+    {"assetId": "street-lamp", "where": "road-edge", "spacingM": 28},
+    {"assetId": "planter", "where": "doorway", "density": 0.25}
+  ],
+  "vegetation": {"tree": "island-tree", "shrub": "coastal-shrub", "groundcover": "sorrel", "palm": "palm"}
+}

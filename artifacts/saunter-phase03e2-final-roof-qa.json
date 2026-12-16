@@ -1,0 +1,76 @@
+{
+  "result": {
+    "tile": "3826-E186000-N2472000",
+    "profile": "painted-coast-natural",
+    "tested": [
+      {
+        "id": 683596149,
+        "parapetSeatMeters": -0.011999576264425826,
+        "copingBottomAboveRoofMeters": 0.38049962473531096
+      },
+      {
+        "id": 683596150,
+        "parapetSeatMeters": -0.012000287495368411,
+        "copingBottomAboveRoofMeters": 0.3804998671786848
+      },
+      {
+        "id": 685724532,
+        "parapetSeatMeters": -0.012000127887331402,
+        "copingBottomAboveRoofMeters": 0.3805000267867218
+      },
+      {
+        "id": 685724533,
+        "parapetSeatMeters": -0.011999625175356243,
+        "copingBottomAboveRoofMeters": 0.38049957582438054
+      },
+      {
+        "id": 685724535,
+        "parapetSeatMeters": -0.011999919520476965,
+        "copingBottomAboveRoofMeters": 0.3805002351535762
+      },
+      {
+        "id": 685724537,
+        "parapetSeatMeters": -0.011999620666152566,
+        "copingBottomAboveRoofMeters": 0.3804995803335842
+      },
+      {
+        "id": 685724541,
+        "parapetSeatMeters": -0.011999986544935837,
+        "copingBottomAboveRoofMeters": 0.38050016812911736
+      },
+      {
+        "id": 685724542,
+        "parapetSeatMeters": -0.012000400856178928,
+        "copingBottomAboveRoofMeters": 0.38049975381787426
+      },
+      {
+        "id": 685724544,
+        "parapetSeatMeters": -0.0119996673670979,
+        "copingBottomAboveRoofMeters": 0.3804995336326389
+      },
+      {
+        "id": 685724566,
+        "parapetSeatMeters": -0.012000203242603646,
+        "copingBottomAboveRoofMeters": 0.38049995143144955
+      },
+      {
+        "id": 685724567,
+        "parapetSeatMeters": -0.011999493982791876,
+        "copingBottomAboveRoofMeters": 0.3805006606912613
+      },
+      {
+        "id": 685724568,
+        "parapetSeatMeters": -0.011999420372177383,
+        "copingBottomAboveRoofMeters": 0.3805007343018758
+      },
+      {
+        "id": 685724577,
+        "parapetSeatMeters": -0.012000394324173769,
+        "copingBottomAboveRoofMeters": 0.3804997603498794
+      }
+    ]
+  },
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

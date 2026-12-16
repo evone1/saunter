@@ -1,0 +1,1606 @@
+{
+  "off": {
+    "runs": [
+      {
+        "fps": 63.72430572335586,
+        "low": 25.12400953423841,
+        "mean": 15.692599372384937,
+        "p95": 25.10000000000582,
+        "p99": 33.400000000001455,
+        "max": 75,
+        "draw": 170.6451612903226,
+        "triangles": 471290.2580645161,
+        "textures": 94.38709677419355,
+        "distance": 108.01912338584354,
+        "seconds": 60.0085,
+        "lod": [
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 94
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 100
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 100
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 104
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 100
+          }
+        ],
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "fps": 68.3162112252585,
+        "low": 30.87349397590209,
+        "mean": 14.637814101000245,
+        "p95": 25,
+        "p99": 25.19999999999709,
+        "max": 91.80000000000291,
+        "draw": 160.47058823529412,
+        "triangles": 448549.20588235295,
+        "textures": 95.41176470588235,
+        "distance": 108.00393895851039,
+        "seconds": 60.0004,
+        "lod": [
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 94
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 100
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 100
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 104
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 100
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          }
+        ],
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "fps": 70.96619355870959,
+        "low": 23.541005146172672,
+        "mean": 14.091216533583845,
+        "p95": 25,
+        "p99": 33.40000000000873,
+        "max": 75,
+        "draw": 160.9142857142857,
+        "triangles": 447742.28571428574,
+        "textures": 95.4,
+        "distance": 108.00392350296829,
+        "seconds": 60.000400000000006,
+        "lod": [
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 91
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 94
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 100
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 100
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 104
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 96
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 100
+          },
+          {
+            "transitions": 0,
+            "nearInstances": 0,
+            "midInstances": 66745,
+            "batches": 401,
+            "visible": 100
+          }
+        ],
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    ],
+    "stats": {
+      "fps": {
+        "avg": 67.66890350244132,
+        "min": 63.72430572335586,
+        "max": 70.96619355870959
+      },
+      "low": {
+        "avg": 26.51283621877106,
+        "min": 23.541005146172672,
+        "max": 30.87349397590209
+      },
+      "mean": {
+        "avg": 14.807210002323009,
+        "min": 14.091216533583845,
+        "max": 15.692599372384937
+      },
+      "p95": {
+        "avg": 25.033333333335275,
+        "min": 25,
+        "max": 25.10000000000582
+      },
+      "p99": {
+        "avg": 30.66666666666909,
+        "min": 25.19999999999709,
+        "max": 33.40000000000873
+      },
+      "max": {
+        "avg": 80.60000000000097,
+        "min": 75,
+        "max": 91.80000000000291
+      },
+      "draw": {
+        "avg": 164.01001174663415,
+        "min": 160.47058823529412,
+        "max": 170.6451612903226
+      },
+      "triangles": {
+        "avg": 455860.58322038496,
+        "min": 447742.28571428574,
+        "max": 471290.2580645161
+      },
+      "textures": {
+        "avg": 95.06628716002531,
+        "min": 94.38709677419355,
+        "max": 95.41176470588235
+      },
+      "distance": {
+        "avg": 108.00899528244075,
+        "min": 108.00392350296829,
+        "max": 108.01912338584354
+      },
+      "seconds": {
+        "avg": 60.003099999999996,
+        "min": 60.0004,
+        "max": 60.0085
+      }
+    }
+  },
+  "on": {
+    "runs": [
+      {
+        "fps": 65.86633733498,
+        "low": 25.900025900025877,
+        "mean": 15.182262145748986,
+        "p95": 25.099999999998545,
+        "p99": 33.30000000000291,
+        "max": 91.70000000000437,
+        "draw": 174.71875,
+        "triangles": 466461.28125,
+        "textures": 95.40625,
+        "distance": 108.0038149796301,
+        "seconds": 60.000299999999996,
+        "lod": [
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 101
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 101
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 94
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 99
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          }
+        ],
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "fps": 63.38291078059479,
+        "low": 27.15499234089814,
+        "mean": 15.777123323691823,
+        "p95": 25.099999999998545,
+        "p99": 33.30000000000291,
+        "max": 66.90000000000146,
+        "draw": 165,
+        "triangles": 450976.6129032258,
+        "textures": 95.38709677419355,
+        "distance": 108.0040077850074,
+        "seconds": 60.0004,
+        "lod": [
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 101
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 101
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 99
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          }
+        ],
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "fps": 70.1328657808948,
+        "low": 27.134473401906146,
+        "mean": 14.258650190114068,
+        "p95": 25,
+        "p99": 33.30000000000291,
+        "max": 91.59999999999854,
+        "draw": 175.62857142857143,
+        "triangles": 475366.6857142857,
+        "textures": 95.45714285714286,
+        "distance": 108.00396485990753,
+        "seconds": 60.00039999999999,
+        "lod": [
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 101
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 101
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 96
+          },
+          {
+            "transitions": 5,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 99
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 111
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 107
+          },
+          {
+            "transitions": 6,
+            "nearInstances": 269,
+            "midInstances": 66871,
+            "batches": 408,
+            "visible": 103
+          }
+        ],
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    ],
+    "stats": {
+      "fps": {
+        "avg": 66.46070463215653,
+        "min": 63.38291078059479,
+        "max": 70.1328657808948
+      },
+      "low": {
+        "avg": 26.729830547610053,
+        "min": 25.900025900025877,
+        "max": 27.15499234089814
+      },
+      "mean": {
+        "avg": 15.072678553184959,
+        "min": 14.258650190114068,
+        "max": 15.777123323691823
+      },
+      "p95": {
+        "avg": 25.066666666665697,
+        "min": 25,
+        "max": 25.099999999998545
+      },
+      "p99": {
+        "avg": 33.30000000000291,
+        "min": 33.30000000000291,
+        "max": 33.30000000000291
+      },
+      "max": {
+        "avg": 83.40000000000146,
+        "min": 66.90000000000146,
+        "max": 91.70000000000437
+      },
+      "draw": {
+        "avg": 171.78244047619046,
+        "min": 165,
+        "max": 175.62857142857143
+      },
+      "triangles": {
+        "avg": 464268.1932891705,
+        "min": 450976.6129032258,
+        "max": 475366.6857142857
+      },
+      "textures": {
+        "avg": 95.41682987711214,
+        "min": 95.38709677419355,
+        "max": 95.45714285714286
+      },
+      "distance": {
+        "avg": 108.00392920818167,
+        "min": 108.0038149796301,
+        "max": 108.0040077850074
+      },
+      "seconds": {
+        "avg": 60.00036666666666,
+        "min": 60.000299999999996,
+        "max": 60.0004
+      }
+    }
+  }
+}

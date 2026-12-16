@@ -1,0 +1,95 @@
+{
+  "loaded": [
+    {
+      "id": "3826-E183000-N2469000",
+      "blocker": "",
+      "memory": {
+        "geometries": 153,
+        "textures": 93
+      }
+    },
+    {
+      "id": "3826-E183000-N2470000",
+      "blocker": "",
+      "memory": {
+        "geometries": 121,
+        "textures": 90
+      }
+    },
+    {
+      "id": "3826-E184000-N2469000",
+      "blocker": "",
+      "memory": {
+        "geometries": 127,
+        "textures": 97
+      }
+    },
+    {
+      "id": "3826-E184000-N2470000",
+      "blocker": "",
+      "memory": {
+        "geometries": 131,
+        "textures": 88
+      }
+    },
+    {
+      "id": "3826-E184000-N2471000",
+      "blocker": "",
+      "memory": {
+        "geometries": 135,
+        "textures": 90
+      }
+    },
+    {
+      "id": "3826-E184000-N2472000",
+      "blocker": "",
+      "memory": {
+        "geometries": 114,
+        "textures": 87
+      }
+    },
+    {
+      "id": "3826-E185000-N2470000",
+      "blocker": "",
+      "memory": {
+        "geometries": 115,
+        "textures": 89
+      }
+    },
+    {
+      "id": "3826-E185000-N2471000",
+      "blocker": "",
+      "memory": {
+        "geometries": 121,
+        "textures": 88
+      }
+    },
+    {
+      "id": "3826-E185000-N2472000",
+      "blocker": "",
+      "memory": {
+        "geometries": 119,
+        "textures": 88
+      }
+    },
+    {
+      "id": "3826-E186000-N2471000",
+      "blocker": "",
+      "memory": {
+        "geometries": 113,
+        "textures": 85
+      }
+    },
+    {
+      "id": "3826-E186000-N2472000",
+      "blocker": "",
+      "memory": {
+        "geometries": 126,
+        "textures": 98
+      }
+    }
+  ],
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

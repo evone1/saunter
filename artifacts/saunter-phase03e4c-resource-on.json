@@ -1,0 +1,1088 @@
+[
+  {
+    "tile": "3826-E184000-N2469000",
+    "style": "b",
+    "drawn": 1,
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "reefContact": {
+        "count": 0,
+        "name": "Near reef cross-section at sea level"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 305,
+        "height": 180,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": {
+        "segments": 486,
+        "resolution": [
+          126,
+          183
+        ],
+        "step": 0.32
+      }
+    },
+    "memory": {
+      "geometries": 79,
+      "textures": 89
+    },
+    "traveler": true,
+    "reef": true,
+    "port": false,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E186000-N2472000",
+    "style": "b",
+    "drawn": 1,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "reefContact": {
+        "count": 1,
+        "name": "Near reef cross-section at sea level"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 305,
+        "height": 305,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 77,
+      "textures": 87
+    },
+    "traveler": true,
+    "reef": false,
+    "port": true,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E183000-N2469000",
+    "style": "b",
+    "drawn": 0,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 180,
+        "height": 180,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 153,
+      "textures": 89
+    },
+    "traveler": true,
+    "reef": false,
+    "port": false,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E183000-N2470000",
+    "style": "b",
+    "drawn": 0,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 180,
+        "height": 180,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 97,
+      "textures": 79
+    },
+    "traveler": true,
+    "reef": false,
+    "port": false,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E184000-N2470000",
+    "style": "b",
+    "drawn": 0,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 180,
+        "height": 180,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 93,
+      "textures": 78
+    },
+    "traveler": true,
+    "reef": false,
+    "port": false,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E184000-N2471000",
+    "style": "b",
+    "drawn": 0,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 180,
+        "height": 180,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 94,
+      "textures": 79
+    },
+    "traveler": true,
+    "reef": false,
+    "port": false,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E184000-N2472000",
+    "style": "b",
+    "drawn": 0,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 180,
+        "height": 180,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 105,
+      "textures": 82
+    },
+    "traveler": true,
+    "reef": false,
+    "port": false,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E185000-N2470000",
+    "style": "b",
+    "drawn": 0,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 180,
+        "height": 180,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 102,
+      "textures": 81
+    },
+    "traveler": true,
+    "reef": false,
+    "port": false,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E185000-N2471000",
+    "style": "b",
+    "drawn": 0,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 180,
+        "height": 180,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 91,
+      "textures": 77
+    },
+    "traveler": true,
+    "reef": false,
+    "port": false,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E185000-N2472000",
+    "style": "b",
+    "drawn": 0,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 180,
+        "height": 305,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 114,
+      "textures": 83
+    },
+    "traveler": true,
+    "reef": false,
+    "port": false,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E186000-N2471000",
+    "style": "b",
+    "drawn": 0,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 305,
+        "height": 180,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 107,
+      "textures": 80
+    },
+    "traveler": true,
+    "reef": false,
+    "port": false,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E184000-N2469000",
+    "style": "b",
+    "drawn": 1,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "reefContact": {
+        "count": 0,
+        "name": "Near reef cross-section at sea level"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 305,
+        "height": 180,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": {
+        "segments": 486,
+        "resolution": [
+          126,
+          183
+        ],
+        "step": 0.32
+      }
+    },
+    "memory": {
+      "geometries": 128,
+      "textures": 94
+    },
+    "traveler": true,
+    "reef": true,
+    "port": false,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E186000-N2472000",
+    "style": "b",
+    "drawn": 1,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "reefContact": {
+        "count": 1,
+        "name": "Near reef cross-section at sea level"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 305,
+        "height": 305,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 115,
+      "textures": 91
+    },
+    "traveler": true,
+    "reef": false,
+    "port": true,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E183000-N2469000",
+    "style": "b",
+    "drawn": 0,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 1,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": "World aligned water shore, harbor and sand inference"
+      },
+      "sandMap": {
+        "count": 0,
+        "name": ""
+      },
+      "rubbleMap": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "b",
+      "quality": "balanced",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 180,
+        "height": 180,
+        "step": 8,
+        "origin": [
+          -220,
+          -220
+        ]
+      },
+      "bed": true,
+      "foam": true,
+      "caustics": true,
+      "debug": null,
+      "contact": null
+    },
+    "memory": {
+      "geometries": 152,
+      "textures": 88
+    },
+    "traveler": true,
+    "reef": false,
+    "port": false,
+    "meadow": true
+  }
+]

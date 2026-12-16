@@ -1,0 +1,116 @@
+{
+  "destinationId": "xiaoliuqiu",
+  "version": 1,
+  "cells": [
+    {
+      "id": "3826-E183000-N2469000",
+      "displayOrder": 1,
+      "displayNumber": "01",
+      "displayName": "落日海岬",
+      "subtitle": "落日亭・西南海岸",
+      "description": "西南岸以落日亭與海岸地景為主，格內有環島公路與福安宮，聚落建物較疏。",
+      "illustration": "sunset-coast",
+      "image": "/assets/postcards/liuquiu/01-sunset-cape.webp"
+    },
+    {
+      "id": "3826-E183000-N2470000",
+      "displayOrder": 2,
+      "displayNumber": "02",
+      "displayName": "西岸潮徑",
+      "subtitle": "琉行之道・西岸海崖",
+      "description": "沿琉行之道串起西岸巷路，地形貼近海岸並含自然洞穴地景，建物分布較疏。",
+      "illustration": "coastal-trail",
+      "image": "/assets/postcards/liuquiu/02-west-coast-path.webp"
+    },
+    {
+      "id": "3826-E184000-N2469000",
+      "displayOrder": 3,
+      "displayNumber": "03",
+      "displayName": "厚石礁岸",
+      "subtitle": "厚石裙礁・老鼠石",
+      "description": "南側海岸可見厚石裙礁、老鼠石與紅蕃石等礁岩景觀，周邊道路與建物較少。",
+      "illustration": "reef-coast",
+      "image": "/assets/postcards/liuquiu/03-thick-reef.webp"
+    },
+    {
+      "id": "3826-E184000-N2470000",
+      "displayOrder": 4,
+      "displayNumber": "04",
+      "displayName": "蛤板灣畔",
+      "subtitle": "蛤板灣・南岸聚落",
+      "description": "蛤板灣及鄰近南岸聚落交錯，格內有沙灘、住宿與潛水相關地點。",
+      "illustration": "bay-village",
+      "image": "/assets/postcards/liuquiu/04-haban-bay.webp"
+    },
+    {
+      "id": "3826-E184000-N2471000",
+      "displayOrder": 5,
+      "displayNumber": "05",
+      "displayName": "杉福綠徑",
+      "subtitle": "杉福生態廊道・山豬溝",
+      "description": "杉福生態廊道、山豬溝與杉板灣一帶步道和海岸景觀相鄰，周邊有餐飲與住宿聚落。",
+      "illustration": "forest-walk",
+      "image": "/assets/postcards/liuquiu/05-shanfu-green-trail.webp"
+    },
+    {
+      "id": "3826-E184000-N2472000",
+      "displayOrder": 6,
+      "displayNumber": "06",
+      "displayName": "肚仔坪岸",
+      "subtitle": "肚仔坪路・北西海岸",
+      "description": "北西側沿肚仔坪路接近海岸，陸地面積與建物密度較低，包含沙灘與礫岸地形。",
+      "illustration": "north-shore",
+      "image": "/assets/postcards/liuquiu/06-duzipping-shore.webp"
+    },
+    {
+      "id": "3826-E185000-N2470000",
+      "displayOrder": 7,
+      "displayNumber": "07",
+      "displayName": "和平巷弄",
+      "subtitle": "和平路・仁愛路周邊",
+      "description": "格內道路以和平路與仁愛路周邊巷道為主，可見零散住宅、墓地與水域用地。",
+      "illustration": "peace-lanes",
+      "image": "/assets/postcards/liuquiu/07-peace-lanes.webp"
+    },
+    {
+      "id": "3826-E185000-N2471000",
+      "displayOrder": 8,
+      "displayNumber": "08",
+      "displayName": "中正街廓",
+      "subtitle": "中正路・中山路周邊",
+      "description": "島中部道路網較密，連接中正路、中山路與中興路，住宅與日常街巷交錯。",
+      "illustration": "central-streets",
+      "image": "/assets/postcards/liuquiu/08-central-village-streets.webp"
+    },
+    {
+      "id": "3826-E185000-N2472000",
+      "displayOrder": 9,
+      "displayNumber": "09",
+      "displayName": "島心田園",
+      "subtitle": "民權路・復興路及果園草地",
+      "description": "島中北側可見草地、果園與墓地等土地利用，住宅沿民權路及周邊道路分布。",
+      "illustration": "orchards",
+      "image": "/assets/postcards/liuquiu/09-island-heart-orchards.webp"
+    },
+    {
+      "id": "3826-E186000-N2471000",
+      "displayOrder": 10,
+      "displayNumber": "10",
+      "displayName": "龍蝦洞岸",
+      "subtitle": "龍蝦洞・旭日亭周邊",
+      "description": "東岸龍蝦洞與旭日亭鄰近海崖，周圍有林地、海岸道路及零散住宿設施。",
+      "illustration": "lobster-cave",
+      "image": "/assets/postcards/liuquiu/10-lobster-cave-coast.webp"
+    },
+    {
+      "id": "3826-E186000-N2472000",
+      "displayOrder": 11,
+      "displayNumber": "11",
+      "displayName": "白沙港埠",
+      "subtitle": "白沙尾渡船碼頭・花瓶岩",
+      "description": "東北側聚落最密集，涵蓋白沙尾渡船碼頭、花瓶岩與鄉公所周邊街區。",
+      "illustration": "harbor-town",
+      "image": "/assets/postcards/liuquiu/11-white-sand-harbor.webp"
+    }
+  ]
+}

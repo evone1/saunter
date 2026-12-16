@@ -1,0 +1,1431 @@
+{
+  "resolution": [
+    1440,
+    900
+  ],
+  "shots": [
+    {
+      "name": "port-approach",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        517,
+        17,
+        -724
+      ],
+      "quaternion": [
+        -0.134976476236194,
+        0.1777441937906578,
+        0.024619953256209713,
+        0.9744650893378539
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 5.673478851689495,
+      "render": {
+        "frame": 41,
+        "calls": 83,
+        "triangles": 401750,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "harbor-panorama",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        592,
+        11.2395442195099,
+        -809
+      ],
+      "quaternion": [
+        -0.040011387316524656,
+        0.8151356462564494,
+        0.05671164752855097,
+        0.575097171025632
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 1.2395442195099002,
+      "render": {
+        "frame": 42,
+        "calls": 93,
+        "triangles": 404683,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "quay-waterline",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        590,
+        6.334693671828378,
+        -788
+      ],
+      "quaternion": [
+        -0.0290273825769231,
+        0.6991261605006239,
+        0.02842894410170675,
+        0.7138429924721897
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 1.6346936718283782,
+      "render": {
+        "frame": 43,
+        "calls": 83,
+        "triangles": 401561,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "breakwater-profile",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        568,
+        3.2,
+        -839
+      ],
+      "quaternion": [
+        -0.005989401295364682,
+        0.9682790003134166,
+        0.02331805931834903,
+        0.24870901216843666
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 0.8677465370907089,
+      "render": {
+        "frame": 44,
+        "calls": 92,
+        "triangles": 415533,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "harbor-aerial",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        650,
+        100,
+        -927
+      ],
+      "quaternion": [
+        -0.06412209981903062,
+        0.9355007182716484,
+        0.2590371236120987,
+        0.23157402924075607
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 0,
+      "render": {
+        "frame": 45,
+        "calls": 80,
+        "triangles": 375274,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "harbor-exit-horizon",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        524,
+        8,
+        -838
+      ],
+      "quaternion": [
+        -0.019848817048540277,
+        0.4868319472350166,
+        0.011066237280602676,
+        0.8731999874058548
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 1.2748195308638344,
+      "render": {
+        "frame": 46,
+        "calls": 86,
+        "triangles": 403812,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "entrance-water",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        540,
+        2.65,
+        -744
+      ],
+      "quaternion": [
+        -0.0024621283011954267,
+        0.6908622395831336,
+        0.002352755586939454,
+        0.7229784010491278
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 2.124958698417109,
+      "render": {
+        "frame": 47,
+        "calls": 102,
+        "triangles": 413669,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "quay-corner",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        604,
+        5,
+        -744
+      ],
+      "quaternion": [
+        0.021660919073445126,
+        0.9383662321212679,
+        0.059828540122777184,
+        -0.33973543351585467
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 0.6836826559889788,
+      "render": {
+        "frame": 48,
+        "calls": 105,
+        "triangles": 443106,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "harbor-walking",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        783,
+        5,
+        -651
+      ],
+      "quaternion": [
+        -0.047488718198252386,
+        0.4276384907843226,
+        0.022503912350422407,
+        0.9024210307680769
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 2.1102169871303764,
+      "render": {
+        "frame": 49,
+        "calls": 84,
+        "triangles": 409636,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "reef-side",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        700.629150390625,
+        1.26,
+        -730.6624450683594
+      ],
+      "quaternion": [
+        -0.11708645636323647,
+        0.6973455110175298,
+        0.11708645636323646,
+        0.69734551101753
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 0,
+      "render": {
+        "frame": 75,
+        "calls": 100,
+        "triangles": 195774,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    },
+    {
+      "name": "reef-edge",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        687,
+        3.473943400408462,
+        -722
+      ],
+      "quaternion": [
+        -0.0421121120191347,
+        0.13261328965706828,
+        0.005639573340637513,
+        0.9902567751043937
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 1.373943400408462,
+      "render": {
+        "frame": 76,
+        "calls": 121,
+        "triangles": 188219,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    },
+    {
+      "name": "reef-high",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        673,
+        12.526358590772894,
+        -750
+      ],
+      "quaternion": [
+        0.032164480581266176,
+        0.9669626212484763,
+        0.15670291674791736,
+        -0.19847652551349343
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 5.026358590772893,
+      "render": {
+        "frame": 77,
+        "calls": 87,
+        "triangles": 167165,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    },
+    {
+      "name": "reef-coastal-walk",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        673,
+        12.526358590772894,
+        -750
+      ],
+      "quaternion": [
+        0.032164480581266176,
+        0.9669626212484763,
+        0.15670291674791736,
+        -0.19847652551349343
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 5.026358590772893,
+      "render": {
+        "frame": 78,
+        "calls": 87,
+        "triangles": 167165,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    },
+    {
+      "name": "reef-shallow",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        704,
+        4.8,
+        -742
+      ],
+      "quaternion": [
+        -0.08958939414187776,
+        0.8074693328253062,
+        0.12712779021808268,
+        0.5690391392147057
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 3.109576028530295,
+      "render": {
+        "frame": 79,
+        "calls": 117,
+        "triangles": 200374,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    },
+    {
+      "name": "coast-seam-east",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        -26,
+        6,
+        -329
+      ],
+      "quaternion": [
+        -0.06825665674371359,
+        -0.7801870887137594,
+        -0.08648221592493466,
+        0.6157677823199524
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 0.23823913764309282,
+      "render": {
+        "frame": 80,
+        "calls": 77,
+        "triangles": 158492,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    },
+    {
+      "name": "angle",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        711,
+        4.1,
+        -737
+      ],
+      "quaternion": [
+        -0.04747668737896136,
+        0.8365350257811249,
+        0.07342676150949148,
+        0.5408915099085226
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 0,
+      "render": {
+        "frame": 81,
+        "calls": 124,
+        "triangles": 204764,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    },
+    {
+      "name": "waterline",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        700.7,
+        0.28,
+        -731
+      ],
+      "quaternion": [
+        -0.04276347352404492,
+        0.7058125001246139,
+        0.042763473524044915,
+        0.705812500124614
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 0,
+      "render": {
+        "frame": 82,
+        "calls": 116,
+        "triangles": 198391,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    },
+    {
+      "name": "middle",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        721,
+        7,
+        -743
+      ],
+      "quaternion": [
+        -0.05693082304516893,
+        0.8207276754863382,
+        0.08308510076811446,
+        0.5623716121111944
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 1.0664815394192564,
+      "render": {
+        "frame": 83,
+        "calls": 119,
+        "triangles": 180244,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    },
+    {
+      "name": "reef-bed",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        726,
+        24,
+        -728
+      ],
+      "quaternion": [
+        -0.3071191840268703,
+        0.6242446552425536,
+        0.2921468841681511,
+        0.6562367067412608
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 0,
+      "render": {
+        "frame": 84,
+        "calls": 80,
+        "triangles": 159631,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    },
+    {
+      "name": "coast-seam-west",
+      "tile": "3826-E183000-N2469000",
+      "camera": [
+        974,
+        6,
+        -329
+      ],
+      "quaternion": [
+        -0.06825665674371359,
+        -0.7801870887137594,
+        -0.08648221592493466,
+        0.6157677823199524
+      ],
+      "p": [
+        820.0679116355459,
+        16.577514813614453,
+        -591.2604609087575
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 0.23823913764309282,
+      "render": {
+        "frame": 93,
+        "calls": 55,
+        "triangles": 122578,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 180,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "cape-road",
+      "tile": "3826-E183000-N2469000",
+      "camera": [
+        821.883601530738,
+        19.6950187840857,
+        -597.5017164078135
+      ],
+      "quaternion": [
+        -0.01343366067690181,
+        0.9854999215027346,
+        0.09426813654978056,
+        0.14043845595261134
+      ],
+      "p": [
+        820.0679116355459,
+        16.577514813614453,
+        -591.2604609087575
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 16.87555880068794,
+      "render": {
+        "frame": 94,
+        "calls": 198,
+        "triangles": 244940,
+        "points": 0,
+        "lines": 148
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 180,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "cape-vegetation",
+      "tile": "3826-E183000-N2469000",
+      "camera": [
+        754,
+        20.30670996308777,
+        -583
+      ],
+      "quaternion": [
+        -0.03830430299070159,
+        0.848389985145954,
+        0.06197766415432943,
+        0.5243338465352181
+      ],
+      "p": [
+        820.0679116355459,
+        16.577514813614453,
+        -591.2604609087575
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 19.10670996308777,
+      "render": {
+        "frame": 95,
+        "calls": 146,
+        "triangles": 214883,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 180,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "cape-distant",
+      "tile": "3826-E183000-N2469000",
+      "camera": [
+        784,
+        39.09826501349161,
+        -597
+      ],
+      "quaternion": [
+        -0.0854644844850891,
+        0.7727316218410639,
+        0.1065413981333417,
+        0.619863366381955
+      ],
+      "p": [
+        820.0679116355459,
+        16.577514813614453,
+        -591.2604609087575
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 19.098265013491613,
+      "render": {
+        "frame": 96,
+        "calls": 167,
+        "triangles": 232095,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 180,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "cape-shallow",
+      "tile": "3826-E183000-N2469000",
+      "camera": [
+        851,
+        17,
+        -450
+      ],
+      "quaternion": [
+        -0.3281402644945113,
+        0.26612861583597663,
+        0.09690449554665459,
+        0.9011709301755954
+      ],
+      "p": [
+        820.0679116355459,
+        16.577514813614453,
+        -591.2604609087575
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 0,
+      "render": {
+        "frame": 97,
+        "calls": 92,
+        "triangles": 193717,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 180,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "dafu-basin",
+      "tile": "3826-E185000-N2470000",
+      "camera": [
+        335,
+        22,
+        -492
+      ],
+      "quaternion": [
+        -0.24369361542768164,
+        -0.21187151940944352,
+        -0.054645547761353414,
+        0.944848001094769
+      ],
+      "p": [
+        513.7760692652373,
+        1.9141897031844062,
+        -582.6114178006537
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 6.246734384555012,
+      "render": {
+        "frame": 119,
+        "calls": 96,
+        "triangles": 314781,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 180,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "dafu-waterline",
+      "tile": "3826-E185000-N2470000",
+      "camera": [
+        335,
+        7,
+        -498
+      ],
+      "quaternion": [
+        -0.16534025265014315,
+        -0.17588773849873857,
+        -0.02998190556447491,
+        0.9699624681595207
+      ],
+      "p": [
+        513.7760692652373,
+        1.9141897031844062,
+        -582.6114178006537
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 5.88245353244338,
+      "render": {
+        "frame": 120,
+        "calls": 100,
+        "triangles": 303789,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 180,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "dafu-approach",
+      "tile": "3826-E185000-N2470000",
+      "camera": [
+        296,
+        14,
+        -488
+      ],
+      "quaternion": [
+        -0.08540105580426949,
+        -0.5565004151023709,
+        -0.0576465111036107,
+        0.824433640395627
+      ],
+      "p": [
+        513.7760692652373,
+        1.9141897031844062,
+        -582.6114178006537
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 8.322789558424885,
+      "render": {
+        "frame": 121,
+        "calls": 96,
+        "triangles": 264283,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 180,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    }
+  ],
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

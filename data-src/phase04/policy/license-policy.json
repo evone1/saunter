@@ -1,0 +1,46 @@
+{
+  "$type": "LicensePolicy",
+  "schemaVersion": 1,
+  "id": "saunter-license-policy-v1",
+  "note": "Phase 04B asset gate policy. Tool/code licences are recorded separately from output terms; only inputs and output terms decide whether an asset may ship.",
+  "inputLicenses": {
+    "allowed": ["CC0-1.0", "PDM", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.0", "CC-BY-SA-4.0", "CC-BY-SA-3.0", "CC-BY-SA-2.0", "ODbL-1.0", "OGDL-Taiwan-1.0", "project-owned", "user-owned-with-consent", "MIT", "Apache-2.0", "BSD-3-Clause"],
+    "shareAlike": ["CC-BY-SA-4.0", "CC-BY-SA-3.0", "CC-BY-SA-2.0", "ODbL-1.0"],
+    "blockedPatterns": ["NC", "ND", "unknown", "proprietary", "all-rights-reserved", "google", "street-view", "screenshot"],
+    "attributionRequired": ["CC-BY-4.0", "CC-BY-3.0", "CC-BY-2.0", "CC-BY-SA-4.0", "CC-BY-SA-3.0", "CC-BY-SA-2.0", "ODbL-1.0", "OGDL-Taiwan-1.0"]
+  },
+  "outputLicenses": ["project-owned", "CC-BY-4.0", "CC-BY-SA-4.0", "ODbL-1.0", "CC0-1.0"],
+  "shareAlikeCompatible": {
+    "CC-BY-SA-4.0": ["CC-BY-SA-4.0"],
+    "CC-BY-SA-3.0": ["CC-BY-SA-3.0", "CC-BY-SA-4.0"],
+    "CC-BY-SA-2.0": ["CC-BY-SA-2.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0"],
+    "ODbL-1.0": ["ODbL-1.0", "project-owned"]
+  },
+  "shareAlikeNote": "ODbL produced works (rendered geometry/images) are not themselves ODbL databases; derived DATABASES must stay ODbL. project-owned is accepted for produced works only when the asset kind is not a database.",
+  "toolOutputTerms": {
+    "blockedPatterns": ["non-commercial", "NC", "research-only", "no-commercial", "unknown"],
+    "note": "e.g. code MIT but weights CC-BY-NC: outputs are NOT shippable. The code licence alone never clears an output."
+  },
+  "privacy": {
+    "imageInputsMustBe": ["blurred", "cropped", "not-applicable"],
+    "blockedStatuses": ["raw", "rejected"]
+  },
+  "budgets": {
+    "landmark": {"lod0Triangles": 60000, "lod1Triangles": 10000, "glbBytes": 8388608},
+    "building": {"lod0Triangles": 20000, "lod1Triangles": 4000, "glbBytes": 3145728},
+    "prop": {"lod0Triangles": 5000, "lod1Triangles": 1200, "glbBytes": 1048576}
+  },
+  "geometry": {
+    "unit": "metre",
+    "up": "+Y",
+    "forward": "-Z",
+    "pivot": "bottom-center",
+    "pivotToleranceM": 0.25,
+    "maxExtentM": 120,
+    "minExtentM": 0.05
+  },
+  "evidence": {
+    "neverAutoPromote": {"ai-estimated": ["measured", "photo-checked", "gis"], "regional-template": ["measured", "photo-checked"], "data-inferred": ["measured"]},
+    "measuredRequires": ["reference"]
+  }
+}

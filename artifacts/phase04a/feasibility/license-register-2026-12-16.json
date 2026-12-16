@@ -1,0 +1,62 @@
+{
+ "retrievedAt": "2026-12-16",
+ "note": "Summaries of official pages read on this date. 'unverified' = page not readable or silent. Not legal advice.",
+ "imagery": [
+  {"name": "Mapillary", "url": "https://www.mapillary.com/terms", "effective": "2024-02-15", "license": "User content CC BY-SA 4.0 unless indicated otherwise (may be CC BY-NC-SA)", "derivatives": "CC BY-SA allows; no derivative works of the Services; no unapproved data mining/robots", "shareAlike": true, "privacy": "faces and plates blurred; no unblurring/re-identification", "token": "required (OAuth / client token)", "status": "coverage unverified (no token)"},
+  {"name": "KartaView", "url": "https://kartaview.org/terms", "license": "CC BY-SA 4.0 per secondary sources; official page JS-only, unverified", "coverageLiuqiu": 0},
+  {"name": "Panoramax", "url": "https://docs.panoramax.fr/", "license": "per instance (no default stated)", "coverageLiuqiu": 0},
+  {"name": "OpenAerialMap", "url": "https://openaerialmap.org/legal", "license": "CC BY 4.0", "coverageLiuqiu": 0},
+  {"name": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia", "license": "per file (CC BY / CC BY-SA / CC0 ...)", "notes": "credit creator; people images may need consent for commercial use"},
+  {"name": "Taiwan Open Government Data License 1.0", "url": "https://data.gov.tw/license", "date": "2015-07-27", "license": "perpetual, worldwide, royalty-free; derivatives and sublicensing allowed; attribution per Exhibit or licence void ab initio; compatible with CC BY 4.0"},
+  {"name": "NLSC website open-data declaration", "url": "https://www.nlsc.gov.tw/cp.aspx?n=1632", "updated": "2022-12-19", "license": "website content under OGDL 1.0 with attribution; excludes items specially declared to need consent; WMTS/PHOTO2 not named -> unverified"},
+  {"name": "MOI 20 m DSM/DTM", "url": "https://data.gov.tw/dataset/175240", "license": "OGDL 1.0, free"},
+  {"name": "OpenStreetMap", "url": "https://www.openstreetmap.org/copyright", "license": "ODbL 1.0"}
+ ],
+ "models": [
+  {"name": "SAM 2", "url": "https://github.com/facebookresearch/sam2", "code": "Apache-2.0", "weights": "Apache-2.0"},
+  {"name": "Grounding DINO", "url": "https://github.com/IDEA-Research/GroundingDINO", "code": "Apache-2.0", "weights": "not stated"},
+  {"name": "Depth Anything V2", "url": "https://github.com/DepthAnything/Depth-Anything-V2", "code": "Apache-2.0", "weights": "Small Apache-2.0; Base/Large/Giant CC BY-NC 4.0"},
+  {"name": "Depth Anything V2 Small ONNX", "url": "https://huggingface.co/onnx-community/depth-anything-v2-small", "weights": "Apache-2.0 (HF tag)"},
+  {"name": "Ultralytics YOLO", "url": "https://github.com/ultralytics/ultralytics", "code": "AGPL-3.0; Enterprise licence for commercial"},
+  {"name": "Mask2Former", "url": "https://github.com/facebookresearch/Mask2Former", "code": "MIT (archived 2025-01-01)"},
+  {"name": "DUSt3R", "url": "https://github.com/naver/dust3r", "code": "CC BY-NC-SA 4.0", "weights": "CC BY-NC-SA 4.0"},
+  {"name": "MASt3R", "url": "https://github.com/naver/mast3r", "code": "CC BY-NC-SA 4.0", "weights": "CC BY-NC-SA 4.0"},
+  {"name": "VGGT", "url": "https://github.com/facebookresearch/vggt", "code": "VGGT License v1", "weights": "VGGT-1B non-commercial; VGGT-1B-Commercial gated"},
+  {"name": "Depth Pro", "url": "https://github.com/apple/ml-depth-pro", "code": "Apple custom licence (personal, non-exclusive)"},
+  {"name": "OWLv2", "url": "https://huggingface.co/google/owlv2-base-patch16-ensemble", "weights": "Apache-2.0 tag; model card: research output"},
+  {"name": "Metric3D", "url": "https://github.com/YvanYin/Metric3D", "code": "BSD-2-Clause; commercial inquiries to authors"},
+  {"name": "MapAnything", "url": "https://github.com/facebookresearch/map-anything", "code": "Apache-2.0", "weights": "map-anything CC BY-NC 4.0; map-anything-apache Apache-2.0"}
+ ],
+ "reconstruction": [
+  {"name": "COLMAP", "url": "https://github.com/colmap/colmap", "license": "BSD"},
+  {"name": "OpenMVG", "url": "https://github.com/openMVG/openMVG", "license": "MPL-2.0"},
+  {"name": "OpenMVS", "url": "https://github.com/cdcseacave/openMVS", "license": "AGPL-3.0"},
+  {"name": "Meshroom", "url": "https://github.com/alicevision/Meshroom", "license": "MPL-2.0"},
+  {"name": "3DGS (Inria)", "url": "https://github.com/graphdeco-inria/gaussian-splatting", "license": "non-commercial research/evaluation only"},
+  {"name": "gsplat", "url": "https://github.com/nerfstudio-project/gsplat", "license": "Apache-2.0", "hw": "CUDA only"},
+  {"name": "OpenSplat", "url": "https://github.com/pierotofy/OpenSplat", "license": "AGPL-3.0", "hw": "CUDA/ROCm/Metal/CPU (~100x slower)"},
+  {"name": "Spark", "url": "https://github.com/sparkjsdev/spark", "license": "MIT"},
+  {"name": "GaussianSplats3D", "url": "https://github.com/mkkellogg/GaussianSplats3D", "license": "MIT", "status": "no longer actively developed"},
+  {"name": "TRELLIS / TRELLIS.2", "url": "https://github.com/microsoft/TRELLIS", "license": "MIT", "hw": "NVIDIA 16 GB / 24 GB, Linux tested"},
+  {"name": "TripoSR", "url": "https://github.com/VAST-AI-Research/TripoSR", "license": "MIT", "hw": "~6 GB VRAM, CUDA optional"},
+  {"name": "Hunyuan3D-2 / 2.1", "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2", "license": "Tencent community licence; not applicable in EU/UK/South Korea; >1M MAU needs licence; outputs not to improve other AI"},
+  {"name": "Meshy", "url": "https://www.meshy.ai/pricing", "license": "free plan outputs CC BY 4.0; paid plans customer-owned", "price": "free 100 credits/month; paid tiers shown with seasonal discount"},
+  {"name": "Tripo", "url": "https://www.tripo3d.ai/pricing", "status": "HTTP 403, unverified"}
+ ],
+ "stylization": [
+  {"name": "ControlNet", "url": "https://github.com/lllyasviel/ControlNet", "license": "Apache-2.0"},
+  {"name": "SDXL base 1.0", "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0", "license": "CreativeML OpenRAIL++-M; card says research purposes; full LICENSE not read"},
+  {"name": "controlnet-depth-sdxl-1.0", "url": "https://huggingface.co/diffusers/controlnet-depth-sdxl-1.0", "license": "openrail++"},
+  {"name": "FLUX.1-dev", "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev", "license": "FLUX.1 [dev] Non-Commercial"},
+  {"name": "FLUX.1-schnell", "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell", "license": "Apache-2.0"},
+  {"name": "Stability Community License", "url": "https://stability.ai/community-license-agreement", "updated": "2024-07-05", "license": "free under USD 1M annual revenue; registration and attribution required"}
+ ],
+ "hardwareDocs": [
+  "https://rocm.docs.amd.com/projects/install-on-windows/en/latest/reference/system-requirements.html",
+  "https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/compatibility/compatibilityryz/windows/windows_compatibility.html",
+  "https://onnxruntime.ai/docs/execution-providers/DirectML-ExecutionProvider.html",
+  "https://pypi.org/project/torch-directml/",
+  "https://ryzenai.docs.amd.com/en/latest/",
+  "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/supported-execution-providers"
+ ]
+}

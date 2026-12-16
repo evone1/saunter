@@ -1,0 +1,15 @@
+﻿{
+  "source": "Phase 02 browser regression rerun against Phase 03E-4B; terminal observations.",
+  "jumpHeightMeters": {"idle":0.899072,"walk":0.940117,"run":1.029190},
+  "movingJumpDistanceMeters": {"walk":2.7,"run":6.75},
+  "groundedAfterLanding": true,
+  "buildingBlocked": true,
+  "oceanBlocked": true,
+  "cameraJumpFollowChecked": true,
+  "maxSharedDemHeightDeltaMeters": 0,
+  "roadExploration": true,
+  "poiOpened": true,
+  "favoriteChanged": true,
+  "journalOpened": true,
+  "itineraryAndHarborWater": "See saunter-phase03e4b-rays-qa.json"
+}

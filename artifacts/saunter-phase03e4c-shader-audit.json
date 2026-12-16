@@ -1,0 +1,116 @@
+{
+  "fallback": "A is the 03E-4B RG 192x192 path. Modern controls only affect visual water.",
+  "waterLevel": -0.24,
+  "soilProvenance": "regional-inference",
+  "gpuPasses": 1,
+  "transparent": false,
+  "wavePhase": "common EPSG:3826-relative origin and animation timestamp",
+  "modernShore": {
+    "channels": [
+      "distance",
+      "harborBlend",
+      "sandWeight",
+      "contactDistance"
+    ],
+    "spacingMeters": 8
+  },
+  "regionalReef": {
+    "spacingMeters": 0.32,
+    "method": "Water-plane cross-section of near reef and transformed attached rock geometry"
+  },
+  "samplers": {
+    "far": 1,
+    "nearBalancedMax": 4,
+    "seaBed": {
+      "sandMeters": 6,
+      "rubbleMeters": 4
+    }
+  },
+  "colorSpace": "Linear-sRGB computations with renderer output colorspace_fragment. Sea and sky preserve the established no tone-mapping shader convention.",
+  "versions": {
+    "shader": "f4af8dc50904e6eca4d68e65bb8be0399b22c80ad4f64e15446029ab3031f8a9",
+    "environment": "2aa248f08ab49b6296392ce1f019e312180502f03ba4c453d7ea5027c90448fd"
+  },
+  "fixed": {
+    "a": {
+      "fps": 119.87200319991999,
+      "meanFrameMs": 8.342231491136602,
+      "gpuTime": {
+        "supported": true,
+        "disjoint": false,
+        "meanMs": 0.23119328571428588,
+        "samples": 560
+      },
+      "oceanCoverage": 0.6805555555555556,
+      "method": "16x9 rays against sea plane and indexed ground surfaces; excludes props and foliage",
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
+        "THREE.WARNING: Multiple instances of Three.js being imported."
+      ]
+    },
+    "b": {
+      "fps": 118.87500000000001,
+      "meanFrameMs": 8.412197686645635,
+      "gpuTime": {
+        "supported": true,
+        "disjoint": false,
+        "meanMs": 0.29958575045207964,
+        "samples": 553
+      },
+      "oceanCoverage": 0.6805555555555556,
+      "method": "16x9 rays against sea plane and indexed ground surfaces; excludes props and foliage",
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
+        "THREE.WARNING: Multiple instances of Three.js being imported."
+      ]
+    },
+    "c": {
+      "fps": 119.375,
+      "meanFrameMs": 8.37696335078534,
+      "gpuTime": {
+        "supported": true,
+        "disjoint": false,
+        "meanMs": 0.2493514598540148,
+        "samples": 548
+      },
+      "oceanCoverage": 0.6805555555555556,
+      "method": "16x9 rays against sea plane and indexed ground surfaces; excludes props and foliage",
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
+        "THREE.WARNING: Multiple instances of Three.js being imported."
+      ]
+    },
+    "performance": {
+      "fps": 118.87500000000001,
+      "meanFrameMs": 8.412197686645635,
+      "gpuTime": {
+        "supported": true,
+        "disjoint": false,
+        "meanMs": 0.22429971119133585,
+        "samples": 554
+      },
+      "oceanCoverage": 0.6805555555555556,
+      "method": "16x9 rays against sea plane and indexed ground surfaces; excludes props and foliage",
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
+        "THREE.WARNING: Multiple instances of Three.js being imported."
+      ]
+    },
+    "high": {
+      "fps": 119.87350158123024,
+      "meanFrameMs": 8.342127215849843,
+      "gpuTime": {
+        "supported": true,
+        "disjoint": false,
+        "meanMs": 0.23816486583184268,
+        "samples": 559
+      },
+      "oceanCoverage": 0.6805555555555556,
+      "method": "16x9 rays against sea plane and indexed ground surfaces; excludes props and foliage",
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
+        "THREE.WARNING: Multiple instances of Three.js being imported."
+      ]
+    }
+  }
+}

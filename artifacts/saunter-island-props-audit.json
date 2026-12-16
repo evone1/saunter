@@ -1,0 +1,112 @@
+{
+  "scooter": {
+    "path": "/assets/environment/models/scooter.glb",
+    "width": 0.7,
+    "depth": 1.9,
+    "height": 1.2,
+    "triangles": 3336,
+    "materials": 6,
+    "bytes": 126144,
+    "images": 0
+  },
+  "fishing-boat": {
+    "path": "/assets/environment/models/fishing-boat.glb",
+    "width": 2.7,
+    "depth": 7.5,
+    "height": 3.2,
+    "triangles": 2998,
+    "materials": 6,
+    "bytes": 441876,
+    "images": 1
+  },
+  "palm": {
+    "path": "/assets/environment/models/palm.glb",
+    "width": 4,
+    "depth": 4,
+    "height": 6,
+    "triangles": 3644,
+    "materials": 3,
+    "bytes": 457168,
+    "images": 1
+  },
+  "palm-distance": {
+    "path": "/assets/environment/models/palm-distance.glb",
+    "width": 4,
+    "depth": 4,
+    "height": 6,
+    "triangles": 1238,
+    "materials": 3,
+    "bytes": 357824,
+    "images": 1
+  },
+  "shore-boulder": {
+    "path": "/assets/environment/models/shore-boulder.glb",
+    "width": 2.3,
+    "depth": 1.8,
+    "height": 1.4,
+    "triangles": 380,
+    "materials": 1,
+    "bytes": 1234560,
+    "images": 2
+  },
+  "shore-boulder-pillar": {
+    "path": "/assets/environment/models/shore-boulder-pillar.glb",
+    "width": 1.28,
+    "depth": 1.1,
+    "height": 1.9,
+    "triangles": 380,
+    "materials": 1,
+    "bytes": 1234988,
+    "images": 2
+  },
+  "shore-boulder-slab": {
+    "path": "/assets/environment/models/shore-boulder-slab.glb",
+    "width": 2.9,
+    "depth": 2.05,
+    "height": 0.84,
+    "triangles": 380,
+    "materials": 1,
+    "bytes": 1234888,
+    "images": 2
+  },
+  "planter": {
+    "path": "/assets/environment/models/planter.glb",
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.9,
+    "triangles": 1316,
+    "materials": 4,
+    "bytes": 289516,
+    "images": 1
+  },
+  "planter-concrete": {
+    "path": "/assets/environment/models/planter-concrete.glb",
+    "width": 0.72,
+    "depth": 0.72,
+    "height": 0.88,
+    "triangles": 1316,
+    "materials": 4,
+    "bytes": 409536,
+    "images": 2
+  },
+  "bicycle": {
+    "path": "/assets/environment/models/bicycle.glb",
+    "width": 0.58,
+    "depth": 1.8,
+    "height": 1.1,
+    "triangles": 3270,
+    "materials": 5,
+    "bytes": 130204,
+    "images": 0
+  },
+  "mailbox": {
+    "path": "/assets/environment/models/mailbox.glb",
+    "width": 0.55,
+    "depth": 0.45,
+    "height": 1.4,
+    "triangles": 1004,
+    "materials": 5,
+    "bytes": 191432,
+    "images": 1
+  }
+}

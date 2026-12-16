@@ -1,0 +1,28 @@
+{
+  "$type": "StyleProfile",
+  "schemaVersion": 1,
+  "id": "painted-coast-v1",
+  "version": "1.1.0",
+  "runtimeArtProfile": "painted-coast-v1",
+  "note": "Extends the runtime src/scene/artProfile.ts (lighting, fog, exposure stay there). This file only holds offline/procedural surface rules.",
+  "palette": {
+    "maxSaturation": 0.42,
+    "wallLightness": [0.84, 0.95],
+    "shadowTint": "#7f8fb3",
+    "warmLight": "#fff2df"
+  },
+  "textureSet": ["plaster", "tile", "brick", "concrete", "metal", "roof-red-tile", "roof-corrugated-metal", "wood", "awning-fabric"],
+  "simplification": {"minFeatureM": 0.03, "ornamentPolicy": "simplify"},
+  "shading": {
+    "groundOcclusion": {"strength": 0.24, "heightM": 1.1},
+    "eaveOcclusion": {"strength": 0.16, "heightM": 0.55},
+    "soffitDarkening": 0.72,
+    "revealDarkening": 0.78,
+    "topLift": 0.04,
+    "perBuildingJitter": 0.035,
+    "weatherBand": {"strength": 0.06, "heightM": 0.35}
+  },
+  "lod": {"nearDetailM": 190, "overviewUsesMassing": false},
+  "outline": {"enabled": false},
+  "bake": {"ao": false, "curvature": false, "outline": false}
+}

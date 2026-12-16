@@ -1,0 +1,101 @@
+{
+  "unchangedManifest": true,
+  "assets": [
+    {
+      "id": "sand",
+      "usedInBed": true,
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "mapFiles": {
+        "baseColor": {
+          "url": "/assets/environment/materials/sand/base-color.webp",
+          "exists": true,
+          "bytes": 292598
+        },
+        "runtimeBaseColor": {
+          "url": "/assets/environment/materials/sand/base-color-runtime.webp",
+          "exists": true,
+          "bytes": 83320
+        },
+        "fallback": {
+          "url": null,
+          "exists": false,
+          "bytes": null
+        }
+      },
+      "coverage": 6
+    },
+    {
+      "id": "ground-gravel",
+      "usedInBed": true,
+      "source": "User-provided artwork generated with ChatGPT for Saunter",
+      "license": "User supplied for integration in Saunter; no separate license asserted",
+      "mapFiles": {
+        "baseColor": {
+          "url": "/assets/environment/materials/ground-gravel/base-color-phase03d.webp",
+          "exists": true,
+          "bytes": 540492
+        },
+        "runtimeBaseColor": {
+          "url": "/assets/environment/materials/ground-gravel/base-color-phase03d-runtime.webp",
+          "exists": true,
+          "bytes": 245452
+        },
+        "fallback": {
+          "url": "/assets/environment/materials/rock/base-color.webp",
+          "exists": true,
+          "bytes": 899882
+        }
+      },
+      "coverage": 4
+    },
+    {
+      "id": "rock",
+      "usedInBed": false,
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "mapFiles": {
+        "baseColor": {
+          "url": "/assets/environment/materials/rock/base-color.webp",
+          "exists": true,
+          "bytes": 899882
+        },
+        "runtimeBaseColor": {
+          "url": "/assets/environment/materials/rock/base-color-runtime.webp",
+          "exists": true,
+          "bytes": 301976
+        },
+        "fallback": {
+          "url": "/assets/materials/coastal-rock-basecolor.jpg",
+          "exists": true,
+          "bytes": 416838
+        }
+      },
+      "coverage": 5
+    },
+    {
+      "id": "reef-cliff",
+      "usedInBed": false,
+      "source": "User-provided artwork generated with ChatGPT for Saunter",
+      "license": "User supplied for integration in Saunter; no separate license asserted",
+      "mapFiles": {
+        "baseColor": {
+          "url": "/assets/environment/materials/reef-cliff/base-color-phase03d.webp",
+          "exists": true,
+          "bytes": 993882
+        },
+        "runtimeBaseColor": {
+          "url": "/assets/environment/materials/reef-cliff/base-color-phase03d-runtime.webp",
+          "exists": true,
+          "bytes": 430300
+        },
+        "fallback": {
+          "url": "/assets/environment/materials/rock/base-color.webp",
+          "exists": true,
+          "bytes": 899882
+        }
+      },
+      "coverage": 4
+    }
+  ]
+}

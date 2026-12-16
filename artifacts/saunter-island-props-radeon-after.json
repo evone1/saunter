@@ -1,0 +1,15 @@
+{
+  "fps": 114.7,
+  "onePercentLow": 54.81955230698867,
+  "frameTimeMs": 8.718395815170009,
+  "samples": 1147,
+  "render": {
+    "frame": 1605,
+    "calls": 124,
+    "triangles": 236252,
+    "points": 0,
+    "lines": 148
+  },
+  "textures": 78,
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

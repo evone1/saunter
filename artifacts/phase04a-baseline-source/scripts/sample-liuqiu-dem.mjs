@@ -1,0 +1,23 @@
+﻿import fs from 'node:fs'
+import zlib from 'node:zlib'
+const dataPath=new URL('../src/data/geography/liuqiu-grid-scenes.json',import.meta.url)
+const data=JSON.parse(fs.readFileSync(dataPath,'utf8'))
+const A=6378137,e2=.00669438002290,ep2=e2/(1-e2),k=.9999,lon0=121*Math.PI/180,FE=250000
+function inv([e,n]){const M=n/k,mu=M/(A*(1-e2/4-3*e2**2/64-5*e2**3/256)),e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2)),fp=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1**2/16-55*e1**4/32)*Math.sin(4*mu)+151*e1**3/96*Math.sin(6*mu)+1097*e1**4/512*Math.sin(8*mu),s=Math.sin(fp),c=Math.cos(fp),t=Math.tan(fp),C=ep2*c*c,T=t*t,N=A/Math.sqrt(1-e2*s*s),R=A*(1-e2)/(1-e2*s*s)**1.5,D=(e-FE)/(N*k),lat=fp-N*t/R*(D*D/2-(5+3*T+10*C-4*C*C-9*ep2)*D**4/24+(61+90*T+298*C+45*T*T-252*ep2-3*C*C)*D**6/720),lon=lon0+(D-(1+2*T+C)*D**3/6+(5-2*C+28*T-3*C*C+8*ep2+24*T*T)*D**5/120)/c;return[lon*180/Math.PI,lat*180/Math.PI]}
+function paeth(a,b,c){const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);return pa<=pb&&pa<=pc?a:pb<=pc?b:c}
+function decode(file){const b=fs.readFileSync(file);let o=8,parts=[],w,h,ct;while(o<b.length){const n=b.readUInt32BE(o),t=b.toString('ascii',o+4,o+8);if(t==='IHDR'){w=b.readUInt32BE(o+8);h=b.readUInt32BE(o+12);ct=b[o+17]}if(t==='IDAT')parts.push(b.subarray(o+8,o+8+n));o+=12+n}const channels=ct===2?3:4,stride=w*channels,raw=zlib.inflateSync(Buffer.concat(parts)),out=Buffer.alloc(stride*h);for(let y=0;y<h;y++){const f=raw[y*(stride+1)],src=y*(stride+1)+1,dst=y*stride;for(let x=0;x<stride;x++){const a=x>=channels?out[dst+x-channels]:0,up=y?out[dst-stride+x]:0,ul=y&&x>=channels?out[dst-stride+x-channels]:0,val=raw[src+x];out[dst+x]=(val+(f===0?0:f===1?a:f===2?up:f===3?Math.floor((a+up)/2):paeth(a,up,ul)))&255}}return{w,h,channels,pix:out}}
+const tiles=new Map();for(const f of fs.readdirSync(new URL('../src/data/geography/dem/',import.meta.url))){const m=f.match(/^14_(\d+)_(\d+)\.png$/);if(m)tiles.set(`${m[1]}/${m[2]}`,decode(new URL('../src/data/geography/dem/'+f,import.meta.url)))}
+function heightAt(e,n){const [lon,lat]=inv([e,n]),z=14,num=2**z,xf=(lon+180)/360*num,rad=lat*Math.PI/180,yf=(1-Math.asinh(Math.tan(rad))/Math.PI)/2*num,tx=Math.floor(xf),ty=Math.floor(yf),img=tiles.get(`${tx}/${ty}`);if(!img)return null;const px=(xf-tx)*256,py=(yf-ty)*256,x0=Math.max(0,Math.min(255,Math.floor(px))),y0=Math.max(0,Math.min(255,Math.floor(py))),x1=Math.min(255,x0+1),y1=Math.min(255,y0+1),fx=px-x0,fy=py-y0;function h(x,y){const i=(y*img.w+x)*img.channels,r=img.pix[i],g=img.pix[i+1],b=img.pix[i+2];return (r*256+g+b/256)-32768}return (h(x0,y0)*(1-fx)*(1-fy)+h(x1,y0)*fx*(1-fy)+h(x0,y1)*(1-fx)*fy+h(x1,y1)*fx*fy)}
+function hasTileAt(e,n){const [lon,lat]=inv([e,n]),num=2**14,tx=Math.floor((lon+180)/360*num),ty=Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*num);return tiles.has(`${tx}/${ty}`)}
+function inRing(p,ring){let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if(((a[1]>p[1])!==(b[1]>p[1]))&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
+function inLand(p,polygons){return polygons.some(polygon=>inRing(p,polygon[0])&&!polygon.slice(1).some(hole=>inRing(p,hole)))}
+for(const cell of data.cells){const step=10,width=cell.properties.widthMeters||1000,height=cell.properties.heightMeters||1000,columns=Math.ceil(width/step)+1,rows=Math.ceil(height/step)+1,values=[],x0=cell.properties.gridEasting,y0=cell.properties.gridNorthing,hasCoverage=[[0,0],[width,0],[0,height],[width,height],[width/2,height/2]].some(([x,y])=>hasTileAt(x0+x,y0+y));for(let y=0;y<rows;y++){const row=[];for(let x=0;x<columns;x++){const px=Math.min(width,x*step),py=Math.min(height,y*step);const h=hasCoverage&&inLand([px,py],cell.land)?heightAt(x0+px,y0+py):null;row.push(h!==null&&h<0?null:h)}values.push(row)}
+ // The regular 10 m grid already samples every merged cell; avoid a brute-force
+ // polygon scan when an entire cell has no valid Terrarium tile coverage.
+ const fallbackElevationMeters=null
+ cell.terrain={source:'AWS Terrain Tiles / Mapzen Terrarium z14',sampleSpacingMeters:step,width:columns,height:rows,heightsMeters:values,fallbackElevationMeters}}
+fs.writeFileSync(dataPath,JSON.stringify(data));const hs=data.cells.flatMap(c=>c.terrain.heightsMeters.flat().filter(Number.isFinite));console.log(JSON.stringify({cells:data.cells.length,samples:hs.length,minM:Math.min(...hs),maxM:Math.max(...hs),fallbackCells:data.cells.filter(c=>Number.isFinite(c.terrain.fallbackElevationMeters)).map(c=>({id:c.id,elevationM:c.terrain.fallbackElevationMeters})),bytes:fs.statSync(dataPath).size}))
+
+
+
+

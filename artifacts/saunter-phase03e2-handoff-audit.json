@@ -1,0 +1,180 @@
+{
+  "runs": [
+    {
+      "variant": "off",
+      "i": 1,
+      "file": "artifacts/saunter-phase03e2-off-run1-walk-benchmark.json",
+      "seconds": 60.0085,
+      "samples": 3824,
+      "walkFrames": 3824,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "distance": 108.01912338584354,
+      "lod": {
+        "transitions": 0,
+        "nearInstances": 0,
+        "midInstances": 66745,
+        "batches": 401,
+        "visible": 100
+      }
+    },
+    {
+      "variant": "on",
+      "i": 1,
+      "file": "artifacts/saunter-phase03e2-on-run1-walk-benchmark.json",
+      "seconds": 60.000299999999996,
+      "samples": 3952,
+      "walkFrames": 3952,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "distance": 108.0038149796301,
+      "lod": {
+        "transitions": 6,
+        "nearInstances": 269,
+        "midInstances": 66871,
+        "batches": 408,
+        "visible": 107
+      }
+    },
+    {
+      "variant": "off",
+      "i": 2,
+      "file": "artifacts/saunter-phase03e2-off-run2-walk-benchmark.json",
+      "seconds": 60.0004,
+      "samples": 4099,
+      "walkFrames": 4099,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "distance": 108.00393895851039,
+      "lod": {
+        "transitions": 0,
+        "nearInstances": 0,
+        "midInstances": 66745,
+        "batches": 401,
+        "visible": 96
+      }
+    },
+    {
+      "variant": "on",
+      "i": 2,
+      "file": "artifacts/saunter-phase03e2-on-run2-walk-benchmark.json",
+      "seconds": 60.0004,
+      "samples": 3803,
+      "walkFrames": 3803,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "distance": 108.0040077850074,
+      "lod": {
+        "transitions": 6,
+        "nearInstances": 269,
+        "midInstances": 66871,
+        "batches": 408,
+        "visible": 107
+      }
+    },
+    {
+      "variant": "off",
+      "i": 3,
+      "file": "artifacts/saunter-phase03e2-off-run3-walk-benchmark.json",
+      "seconds": 60.000400000000006,
+      "samples": 4258,
+      "walkFrames": 4258,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "distance": 108.00392350296829,
+      "lod": {
+        "transitions": 0,
+        "nearInstances": 0,
+        "midInstances": 66745,
+        "batches": 401,
+        "visible": 100
+      }
+    },
+    {
+      "variant": "on",
+      "i": 3,
+      "file": "artifacts/saunter-phase03e2-on-run3-walk-benchmark.json",
+      "seconds": 60.00039999999999,
+      "samples": 4208,
+      "walkFrames": 4208,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "distance": 108.00396485990753,
+      "lod": {
+        "transitions": 6,
+        "nearInstances": 269,
+        "midInstances": 66871,
+        "batches": 408,
+        "visible": 103
+      }
+    }
+  ],
+  "route": [
+    [
+      765.2040620763728,
+      411.451235699933
+    ],
+    [
+      733.7814938659722,
+      427.4801840977743
+    ],
+    [
+      723.6005217602942,
+      433.9994186195545
+    ],
+    [
+      714.065884578682,
+      442.40951328119263
+    ],
+    [
+      698.4379919301718,
+      459.49250892037526
+    ],
+    [
+      686.3513639757584,
+      471.0245549730025
+    ],
+    [
+      673.6697007922048,
+      483.134837185964
+    ]
+  ],
+  "frames": 48,
+  "currentSource": [
+    {
+      "path": "src/scene/architecture.ts",
+      "mtime": "2026-12-12T17:02:38.625Z",
+      "sha256": "fba9191cb155c39a38e4598210c46e18d7cca8c5be9dbc24bade18398922e717"
+    },
+    {
+      "path": "src/scene/buildingFacades.ts",
+      "mtime": "2026-12-12T17:11:25.651Z",
+      "sha256": "15df01f3dbacf31472b46ce4ff041d31de8df04137558cccc4233552e0191d29"
+    },
+    {
+      "path": "src/scene/buildingGeometry.ts",
+      "mtime": "2026-12-12T17:03:30.225Z",
+      "sha256": "f7ef2ad9c68e5e7c54317efdb5a799c9ba9511fea1d14a8dc49973c111c00a1a"
+    },
+    {
+      "path": "src/scene/residentialDetail.ts",
+      "mtime": "2026-12-12T17:01:54.697Z",
+      "sha256": "d573dd9e6ed236d1e6e73a1babd9097563b02a0faac335c33f87471239bb373c"
+    },
+    {
+      "path": "src/scene/livingSurfaces.ts",
+      "mtime": "2026-12-12T17:06:13.199Z",
+      "sha256": "255b36505a656c7f737f3062a211779022a49891b3825e59409d62f6636f59da"
+    },
+    {
+      "path": "src/scene/islandScene.ts",
+      "mtime": "2026-12-12T17:05:42.641Z",
+      "sha256": "1dfda6d99c8e494f32987f7e5f205b90e663cb0e8dd0183cb7b1d1bb89b67495"
+    },
+    {
+      "path": "src/scene/artProfile.ts",
+      "mtime": "2026-12-12T16:28:27.790Z",
+      "sha256": "ef068a413f3a1bd8831e02613693acde455768235d1f16688594528fcd8ff993"
+    },
+    {
+      "path": "scripts/capture-phase02.mjs",
+      "mtime": "2026-12-12T17:05:56.414Z",
+      "sha256": "ed053c3df17a3f155451a8805280cd9f9db7eef681339ca1b4a30136c1a9f198"
+    }
+  ],
+  "historicalVersionCheck": "Source mtime precedes captures and all runs; no historical commit/hash was recorded."
+}

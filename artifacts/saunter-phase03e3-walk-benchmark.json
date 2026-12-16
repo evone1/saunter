@@ -1,0 +1,6494 @@
+{
+  "off": {
+    "runs": [
+      {
+        "file": "artifacts/saunter-phase03e3-off-run1-walk-benchmark.json",
+        "fps": 73.23950233799823,
+        "low": 20.683495510740933,
+        "frame": 13.653833902161546,
+        "p95": 25,
+        "p99": 41.69999999999709,
+        "max": 75.09999999999854,
+        "draw": 155.38888888888889,
+        "triangles": 428101.02777777775,
+        "textures": 95.41666666666667,
+        "geometry": 210.25,
+        "meters": 108.0187154001448,
+        "seconds": 60.0086,
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "longFrames": [
+          {
+            "ms": 50,
+            "frame": 39
+          },
+          {
+            "ms": 50,
+            "frame": 190
+          },
+          {
+            "ms": 66.59999999999854,
+            "frame": 368
+          },
+          {
+            "ms": 58.299999999995634,
+            "frame": 735
+          },
+          {
+            "ms": 50,
+            "frame": 737
+          },
+          {
+            "ms": 66.69999999999709,
+            "frame": 937
+          },
+          {
+            "ms": 75.09999999999854,
+            "frame": 973
+          },
+          {
+            "ms": 50,
+            "frame": 1048
+          },
+          {
+            "ms": 58.5,
+            "frame": 1116
+          },
+          {
+            "ms": 50,
+            "frame": 1145
+          },
+          {
+            "ms": 50.099999999998545,
+            "frame": 1386
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 2407
+          },
+          {
+            "ms": 58.19999999999709,
+            "frame": 2595
+          },
+          {
+            "ms": 50,
+            "frame": 3148
+          },
+          {
+            "ms": 74.89999999999418,
+            "frame": 3275
+          },
+          {
+            "ms": 50,
+            "frame": 3484
+          },
+          {
+            "ms": 58.40000000000873,
+            "frame": 3588
+          },
+          {
+            "ms": 58.30000000000291,
+            "frame": 3944
+          },
+          {
+            "ms": 49.90000000000873,
+            "frame": 4142
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 4304
+          }
+        ],
+        "phase": [
+          {
+            "seconds": 1.6835,
+            "draw": 176,
+            "canopy": {
+              "core": 914,
+              "middle": 62,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 178
+          },
+          {
+            "seconds": 3.3915999999999986,
+            "draw": 181,
+            "canopy": {
+              "core": 914,
+              "middle": 60,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 183
+          },
+          {
+            "seconds": 5.158400000000001,
+            "draw": 184,
+            "canopy": {
+              "core": 914,
+              "middle": 60,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 186
+          },
+          {
+            "seconds": 6.833299999999996,
+            "draw": 186,
+            "canopy": {
+              "core": 905,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 187
+          },
+          {
+            "seconds": 8.45,
+            "draw": 187,
+            "canopy": {
+              "core": 905,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 188
+          },
+          {
+            "seconds": 10.133400000000002,
+            "draw": 188,
+            "canopy": {
+              "core": 920,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 189
+          },
+          {
+            "seconds": 11.9585,
+            "draw": 257,
+            "canopy": {
+              "core": 917,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 189
+          },
+          {
+            "seconds": 13.775199999999996,
+            "draw": 186,
+            "canopy": {
+              "core": 917,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 189
+          },
+          {
+            "seconds": 15.541900000000002,
+            "draw": 184,
+            "canopy": {
+              "core": 920,
+              "middle": 58,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 5
+            },
+            "geometry": 191
+          },
+          {
+            "seconds": 17.316699999999997,
+            "draw": 183,
+            "canopy": {
+              "core": 920,
+              "middle": 58,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 191
+          },
+          {
+            "seconds": 18.966699999999996,
+            "draw": 179,
+            "canopy": {
+              "core": 920,
+              "middle": 50,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 191
+          },
+          {
+            "seconds": 20.741799999999994,
+            "draw": 166,
+            "canopy": {
+              "core": 920,
+              "middle": 52,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 195
+          },
+          {
+            "seconds": 22.525199999999998,
+            "draw": 161,
+            "canopy": {
+              "core": 920,
+              "middle": 52,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 5
+            },
+            "geometry": 197
+          },
+          {
+            "seconds": 24.2585,
+            "draw": 168,
+            "canopy": {
+              "core": 920,
+              "middle": 50,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 205
+          },
+          {
+            "seconds": 25.9084,
+            "draw": 248,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 213
+          },
+          {
+            "seconds": 27.483400000000003,
+            "draw": 171,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 214
+          },
+          {
+            "seconds": 29.008499999999994,
+            "draw": 156,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 215
+          },
+          {
+            "seconds": 30.616799999999994,
+            "draw": 151,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 215
+          },
+          {
+            "seconds": 32.1586,
+            "draw": 148,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 217
+          },
+          {
+            "seconds": 33.75849999999999,
+            "draw": 143,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 222
+          },
+          {
+            "seconds": 35.4586,
+            "draw": 143,
+            "canopy": {
+              "core": 923,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 223
+          },
+          {
+            "seconds": 37.0501,
+            "draw": 139,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 223
+          },
+          {
+            "seconds": 38.8251,
+            "draw": 132,
+            "canopy": {
+              "core": 905,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 223
+          },
+          {
+            "seconds": 40.3836,
+            "draw": 126,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 223
+          },
+          {
+            "seconds": 42.000299999999996,
+            "draw": 122,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 224
+          },
+          {
+            "seconds": 43.46699999999999,
+            "draw": 122,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 224
+          },
+          {
+            "seconds": 45.066900000000004,
+            "draw": 113,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 46.525200000000005,
+            "draw": 110,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 48.0586,
+            "draw": 109,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 49.691900000000004,
+            "draw": 108,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 51.233599999999996,
+            "draw": 106,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 52.691900000000004,
+            "draw": 111,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 226
+          },
+          {
+            "seconds": 54.33370000000001,
+            "draw": 111,
+            "canopy": {
+              "core": 875,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 226
+          },
+          {
+            "seconds": 55.99199999999999,
+            "draw": 162,
+            "canopy": {
+              "core": 875,
+              "middle": 46,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 228
+          },
+          {
+            "seconds": 57.5337,
+            "draw": 121,
+            "canopy": {
+              "core": 865,
+              "middle": 46,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 234
+          },
+          {
+            "seconds": 59.0754,
+            "draw": 156,
+            "canopy": {
+              "core": 865,
+              "middle": 34,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 2
+            },
+            "geometry": 235
+          }
+        ]
+      },
+      {
+        "file": "artifacts/saunter-phase03e3-off-run2-walk-benchmark.json",
+        "fps": 71.73959775832503,
+        "low": 19.683278160507854,
+        "frame": 13.939303135888503,
+        "p95": 25,
+        "p99": 41.700000000004366,
+        "max": 66.80000000000291,
+        "draw": 183.22857142857143,
+        "triangles": 487743.97142857144,
+        "textures": 95.4,
+        "geometry": 209.82857142857142,
+        "meters": 108.01884594270766,
+        "seconds": 60.008700000000005,
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "longFrames": [
+          {
+            "ms": 50.10000000000582,
+            "frame": 73
+          },
+          {
+            "ms": 50,
+            "frame": 117
+          },
+          {
+            "ms": 50.099999999998545,
+            "frame": 181
+          },
+          {
+            "ms": 50.099999999998545,
+            "frame": 300
+          },
+          {
+            "ms": 49.900000000001455,
+            "frame": 302
+          },
+          {
+            "ms": 58.299999999995634,
+            "frame": 496
+          },
+          {
+            "ms": 58.400000000001455,
+            "frame": 600
+          },
+          {
+            "ms": 50,
+            "frame": 602
+          },
+          {
+            "ms": 50,
+            "frame": 722
+          },
+          {
+            "ms": 50,
+            "frame": 862
+          },
+          {
+            "ms": 66.69999999999709,
+            "frame": 964
+          },
+          {
+            "ms": 50,
+            "frame": 967
+          },
+          {
+            "ms": 50,
+            "frame": 1239
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 1325
+          },
+          {
+            "ms": 50,
+            "frame": 1665
+          },
+          {
+            "ms": 50,
+            "frame": 1892
+          },
+          {
+            "ms": 58.400000000001455,
+            "frame": 1963
+          },
+          {
+            "ms": 58.5,
+            "frame": 2299
+          },
+          {
+            "ms": 50,
+            "frame": 2451
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 2526
+          },
+          {
+            "ms": 50,
+            "frame": 2548
+          },
+          {
+            "ms": 58.40000000000873,
+            "frame": 2613
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 2784
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 2814
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 3023
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 3101
+          },
+          {
+            "ms": 50,
+            "frame": 3103
+          },
+          {
+            "ms": 50,
+            "frame": 3164
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 3219
+          },
+          {
+            "ms": 49.90000000000873,
+            "frame": 3221
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 3292
+          },
+          {
+            "ms": 50,
+            "frame": 3527
+          },
+          {
+            "ms": 66.80000000000291,
+            "frame": 3733
+          },
+          {
+            "ms": 50,
+            "frame": 3758
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 4045
+          }
+        ],
+        "phase": [
+          {
+            "seconds": 1.8417000000000043,
+            "draw": 237,
+            "canopy": {
+              "core": 914,
+              "middle": 60,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 178
+          },
+          {
+            "seconds": 3.5085,
+            "draw": 242,
+            "canopy": {
+              "core": 914,
+              "middle": 60,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 183
+          },
+          {
+            "seconds": 5.291700000000004,
+            "draw": 184,
+            "canopy": {
+              "core": 914,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 186
+          },
+          {
+            "seconds": 6.925,
+            "draw": 253,
+            "canopy": {
+              "core": 905,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 187
+          },
+          {
+            "seconds": 8.575,
+            "draw": 187,
+            "canopy": {
+              "core": 905,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 188
+          },
+          {
+            "seconds": 10.366800000000003,
+            "draw": 255,
+            "canopy": {
+              "core": 920,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 189
+          },
+          {
+            "seconds": 12.075099999999999,
+            "draw": 260,
+            "canopy": {
+              "core": 917,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 189
+          },
+          {
+            "seconds": 13.858400000000001,
+            "draw": 186,
+            "canopy": {
+              "core": 917,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 189
+          },
+          {
+            "seconds": 15.6085,
+            "draw": 184,
+            "canopy": {
+              "core": 920,
+              "middle": 58,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 5
+            },
+            "geometry": 191
+          },
+          {
+            "seconds": 17.3668,
+            "draw": 182,
+            "canopy": {
+              "core": 920,
+              "middle": 58,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 191
+          },
+          {
+            "seconds": 19.0585,
+            "draw": 176,
+            "canopy": {
+              "core": 920,
+              "middle": 50,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 191
+          },
+          {
+            "seconds": 20.850099999999998,
+            "draw": 167,
+            "canopy": {
+              "core": 920,
+              "middle": 52,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 196
+          },
+          {
+            "seconds": 22.466900000000003,
+            "draw": 241,
+            "canopy": {
+              "core": 920,
+              "middle": 52,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 5
+            },
+            "geometry": 197
+          },
+          {
+            "seconds": 24.075200000000006,
+            "draw": 168,
+            "canopy": {
+              "core": 920,
+              "middle": 50,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 205
+          },
+          {
+            "seconds": 25.675200000000004,
+            "draw": 249,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 213
+          },
+          {
+            "seconds": 27.4335,
+            "draw": 246,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 214
+          },
+          {
+            "seconds": 29.158500000000007,
+            "draw": 228,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 215
+          },
+          {
+            "seconds": 30.8669,
+            "draw": 151,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 215
+          },
+          {
+            "seconds": 32.48350000000001,
+            "draw": 224,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 218
+          },
+          {
+            "seconds": 34.1336,
+            "draw": 219,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 222
+          },
+          {
+            "seconds": 35.6586,
+            "draw": 142,
+            "canopy": {
+              "core": 923,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 223
+          },
+          {
+            "seconds": 37.3919,
+            "draw": 215,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 223
+          },
+          {
+            "seconds": 39.1169,
+            "draw": 205,
+            "canopy": {
+              "core": 905,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 223
+          },
+          {
+            "seconds": 40.8252,
+            "draw": 124,
+            "canopy": {
+              "core": 905,
+              "middle": 54,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 224
+          },
+          {
+            "seconds": 42.30029999999999,
+            "draw": 122,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 224
+          },
+          {
+            "seconds": 44.0836,
+            "draw": 182,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 224
+          },
+          {
+            "seconds": 45.7836,
+            "draw": 112,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 47.4169,
+            "draw": 110,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 49.108700000000006,
+            "draw": 108,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 50.775299999999994,
+            "draw": 106,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 52.2919,
+            "draw": 110,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 53.92529999999999,
+            "draw": 158,
+            "canopy": {
+              "core": 875,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 226
+          },
+          {
+            "seconds": 55.6004,
+            "draw": 159,
+            "canopy": {
+              "core": 875,
+              "middle": 46,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 228
+          },
+          {
+            "seconds": 57.092000000000006,
+            "draw": 164,
+            "canopy": {
+              "core": 865,
+              "middle": 46,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 233
+          },
+          {
+            "seconds": 58.6254,
+            "draw": 157,
+            "canopy": {
+              "core": 865,
+              "middle": 34,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 2
+            },
+            "geometry": 234
+          }
+        ]
+      },
+      {
+        "file": "artifacts/saunter-phase03e3-off-run3-walk-benchmark.json",
+        "fps": 74.91616722555182,
+        "low": 18.301610541728138,
+        "frame": 13.348253615127922,
+        "p95": 25,
+        "p99": 49.599999999998545,
+        "max": 83.5,
+        "draw": 164.1081081081081,
+        "triangles": 447685.64864864864,
+        "textures": 95.43243243243244,
+        "geometry": 210.51351351351352,
+        "meters": 108.00405201859702,
+        "seconds": 60.000400000000006,
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "longFrames": [
+          {
+            "ms": 66.59999999999854,
+            "frame": 20
+          },
+          {
+            "ms": 83.5,
+            "frame": 102
+          },
+          {
+            "ms": 58.299999999995634,
+            "frame": 153
+          },
+          {
+            "ms": 50,
+            "frame": 225
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 398
+          },
+          {
+            "ms": 50.19999999999709,
+            "frame": 446
+          },
+          {
+            "ms": 58.5,
+            "frame": 531
+          },
+          {
+            "ms": 58.299999999995634,
+            "frame": 821
+          },
+          {
+            "ms": 49.799999999995634,
+            "frame": 861
+          },
+          {
+            "ms": 50,
+            "frame": 969
+          },
+          {
+            "ms": 66.59999999999854,
+            "frame": 970
+          },
+          {
+            "ms": 49.900000000001455,
+            "frame": 1078
+          },
+          {
+            "ms": 49.900000000001455,
+            "frame": 1276
+          },
+          {
+            "ms": 50,
+            "frame": 1313
+          },
+          {
+            "ms": 50,
+            "frame": 1384
+          },
+          {
+            "ms": 49.599999999998545,
+            "frame": 1435
+          },
+          {
+            "ms": 50.099999999998545,
+            "frame": 1467
+          },
+          {
+            "ms": 49.900000000001455,
+            "frame": 1494
+          },
+          {
+            "ms": 50.19999999999709,
+            "frame": 1565
+          },
+          {
+            "ms": 50.099999999998545,
+            "frame": 1623
+          },
+          {
+            "ms": 49.89999999999418,
+            "frame": 1653
+          },
+          {
+            "ms": 58.400000000001455,
+            "frame": 1698
+          },
+          {
+            "ms": 58.599999999998545,
+            "frame": 1762
+          },
+          {
+            "ms": 49.80000000000291,
+            "frame": 2161
+          },
+          {
+            "ms": 50,
+            "frame": 2182
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 2450
+          },
+          {
+            "ms": 49.89999999999418,
+            "frame": 2541
+          },
+          {
+            "ms": 49.89999999999418,
+            "frame": 2932
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 2958
+          },
+          {
+            "ms": 50,
+            "frame": 3123
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 3183
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 3240
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 3265
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 3323
+          },
+          {
+            "ms": 50,
+            "frame": 3571
+          },
+          {
+            "ms": 75.09999999999127,
+            "frame": 3663
+          },
+          {
+            "ms": 58.40000000000873,
+            "frame": 3841
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 4111
+          },
+          {
+            "ms": 58.30000000000291,
+            "frame": 4199
+          },
+          {
+            "ms": 49.89999999999418,
+            "frame": 4201
+          },
+          {
+            "ms": 66.69999999999709,
+            "frame": 4266
+          },
+          {
+            "ms": 50,
+            "frame": 4300
+          },
+          {
+            "ms": 50,
+            "frame": 4327
+          },
+          {
+            "ms": 58.40000000000873,
+            "frame": 4372
+          },
+          {
+            "ms": 50,
+            "frame": 4405
+          }
+        ],
+        "phase": [
+          {
+            "seconds": 1.866800000000003,
+            "draw": 176,
+            "canopy": {
+              "core": 914,
+              "middle": 60,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 178
+          },
+          {
+            "seconds": 3.9917000000000042,
+            "draw": 242,
+            "canopy": {
+              "core": 914,
+              "middle": 60,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 183
+          },
+          {
+            "seconds": 5.616800000000003,
+            "draw": 184,
+            "canopy": {
+              "core": 905,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 186
+          },
+          {
+            "seconds": 7.400200000000004,
+            "draw": 254,
+            "canopy": {
+              "core": 905,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 188
+          },
+          {
+            "seconds": 9.183600000000006,
+            "draw": 187,
+            "canopy": {
+              "core": 905,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 188
+          },
+          {
+            "seconds": 10.7335,
+            "draw": 188,
+            "canopy": {
+              "core": 920,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 189
+          },
+          {
+            "seconds": 12.291800000000002,
+            "draw": 189,
+            "canopy": {
+              "core": 917,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 189
+          },
+          {
+            "seconds": 13.883400000000002,
+            "draw": 186,
+            "canopy": {
+              "core": 917,
+              "middle": 58,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 189
+          },
+          {
+            "seconds": 15.5835,
+            "draw": 184,
+            "canopy": {
+              "core": 920,
+              "middle": 58,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 5
+            },
+            "geometry": 191
+          },
+          {
+            "seconds": 17.175100000000008,
+            "draw": 183,
+            "canopy": {
+              "core": 920,
+              "middle": 58,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 191
+          },
+          {
+            "seconds": 18.891800000000003,
+            "draw": 179,
+            "canopy": {
+              "core": 920,
+              "middle": 50,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 191
+          },
+          {
+            "seconds": 20.5835,
+            "draw": 167,
+            "canopy": {
+              "core": 920,
+              "middle": 52,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 194
+          },
+          {
+            "seconds": 22.308600000000006,
+            "draw": 164,
+            "canopy": {
+              "core": 920,
+              "middle": 52,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 197
+          },
+          {
+            "seconds": 24.075300000000002,
+            "draw": 168,
+            "canopy": {
+              "core": 920,
+              "middle": 50,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 205
+          },
+          {
+            "seconds": 25.7335,
+            "draw": 249,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 213
+          },
+          {
+            "seconds": 27.1503,
+            "draw": 247,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 214
+          },
+          {
+            "seconds": 28.675300000000004,
+            "draw": 157,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 215
+          },
+          {
+            "seconds": 30.158600000000007,
+            "draw": 151,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 215
+          },
+          {
+            "seconds": 31.825300000000002,
+            "draw": 150,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 217
+          },
+          {
+            "seconds": 33.3585,
+            "draw": 146,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 218
+          },
+          {
+            "seconds": 34.983900000000006,
+            "draw": 144,
+            "canopy": {
+              "core": 923,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 223
+          },
+          {
+            "seconds": 36.7587,
+            "draw": 213,
+            "canopy": {
+              "core": 920,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 223
+          },
+          {
+            "seconds": 38.3837,
+            "draw": 133,
+            "canopy": {
+              "core": 905,
+              "middle": 48,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 223
+          },
+          {
+            "seconds": 39.933600000000006,
+            "draw": 127,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 223
+          },
+          {
+            "seconds": 41.475199999999994,
+            "draw": 122,
+            "canopy": {
+              "core": 905,
+              "middle": 54,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 224
+          },
+          {
+            "seconds": 42.842,
+            "draw": 187,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 224
+          },
+          {
+            "seconds": 44.433600000000006,
+            "draw": 116,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 224
+          },
+          {
+            "seconds": 46.017100000000006,
+            "draw": 172,
+            "canopy": {
+              "core": 905,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 47.53360000000001,
+            "draw": 110,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 48.992,
+            "draw": 109,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 50.475300000000004,
+            "draw": 107,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 51.77540000000001,
+            "draw": 108,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 225
+          },
+          {
+            "seconds": 53.167,
+            "draw": 162,
+            "canopy": {
+              "core": 893,
+              "middle": 50,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 226
+          },
+          {
+            "seconds": 54.6088,
+            "draw": 111,
+            "canopy": {
+              "core": 875,
+              "middle": 46,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 226
+          },
+          {
+            "seconds": 56.117,
+            "draw": 162,
+            "canopy": {
+              "core": 865,
+              "middle": 46,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 228
+          },
+          {
+            "seconds": 57.708800000000004,
+            "draw": 121,
+            "canopy": {
+              "core": 865,
+              "middle": 46,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 234
+          },
+          {
+            "seconds": 59.27540000000001,
+            "draw": 117,
+            "canopy": {
+              "core": 865,
+              "middle": 34,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 2
+            },
+            "geometry": 235
+          }
+        ]
+      }
+    ],
+    "stats": {
+      "fps": {
+        "avg": 73.29842244062503,
+        "min": 71.73959775832503,
+        "max": 74.91616722555182
+      },
+      "low": {
+        "avg": 19.556128070992308,
+        "min": 18.301610541728138,
+        "max": 20.683495510740933
+      },
+      "frame": {
+        "avg": 13.647130217725989,
+        "min": 13.348253615127922,
+        "max": 13.939303135888503
+      },
+      "p95": {
+        "avg": 25,
+        "min": 25,
+        "max": 25
+      },
+      "p99": {
+        "avg": 44.333333333333336,
+        "min": 41.69999999999709,
+        "max": 49.599999999998545
+      },
+      "max": {
+        "avg": 75.13333333333382,
+        "min": 66.80000000000291,
+        "max": 83.5
+      },
+      "draw": {
+        "avg": 167.5751894751895,
+        "min": 155.38888888888889,
+        "max": 183.22857142857143
+      },
+      "triangles": {
+        "avg": 454510.21595166594,
+        "min": 428101.02777777775,
+        "max": 487743.97142857144
+      },
+      "textures": {
+        "avg": 95.41636636636638,
+        "min": 95.4,
+        "max": 95.43243243243244
+      },
+      "geometry": {
+        "avg": 210.19736164736165,
+        "min": 209.82857142857142,
+        "max": 210.51351351351352
+      },
+      "meters": {
+        "avg": 108.01387112048316,
+        "min": 108.00405201859702,
+        "max": 108.01884594270766
+      },
+      "seconds": {
+        "avg": 60.005900000000004,
+        "min": 60.000400000000006,
+        "max": 60.008700000000005
+      }
+    }
+  },
+  "on": {
+    "runs": [
+      {
+        "file": "artifacts/saunter-phase03e3-on-run1-walk-benchmark.json",
+        "fps": 73.28272264397796,
+        "low": 18.12788398154238,
+        "frame": 13.645781214464408,
+        "p95": 25,
+        "p99": 50,
+        "max": 75.10000000000582,
+        "draw": 186.30555555555554,
+        "triangles": 473829.3888888889,
+        "textures": 99.38888888888889,
+        "geometry": 230.19444444444446,
+        "meters": 108.00430932929257,
+        "seconds": 60.0005,
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "longFrames": [
+          {
+            "ms": 58.30000000000291,
+            "frame": 14
+          },
+          {
+            "ms": 58.400000000001455,
+            "frame": 71
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 73
+          },
+          {
+            "ms": 50.099999999998545,
+            "frame": 156
+          },
+          {
+            "ms": 66.70000000000437,
+            "frame": 185
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 187
+          },
+          {
+            "ms": 50,
+            "frame": 254
+          },
+          {
+            "ms": 58.299999999995634,
+            "frame": 373
+          },
+          {
+            "ms": 50,
+            "frame": 511
+          },
+          {
+            "ms": 50.200000000004366,
+            "frame": 617
+          },
+          {
+            "ms": 58.400000000001455,
+            "frame": 672
+          },
+          {
+            "ms": 58.400000000001455,
+            "frame": 712
+          },
+          {
+            "ms": 58.400000000001455,
+            "frame": 743
+          },
+          {
+            "ms": 49.900000000001455,
+            "frame": 774
+          },
+          {
+            "ms": 50.099999999998545,
+            "frame": 823
+          },
+          {
+            "ms": 58.299999999995634,
+            "frame": 916
+          },
+          {
+            "ms": 74.90000000000146,
+            "frame": 996
+          },
+          {
+            "ms": 49.900000000001455,
+            "frame": 1032
+          },
+          {
+            "ms": 50,
+            "frame": 1094
+          },
+          {
+            "ms": 58.400000000001455,
+            "frame": 1127
+          },
+          {
+            "ms": 58.299999999995634,
+            "frame": 1355
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 1518
+          },
+          {
+            "ms": 58.5,
+            "frame": 1815
+          },
+          {
+            "ms": 50,
+            "frame": 1929
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 1953
+          },
+          {
+            "ms": 58.30000000000291,
+            "frame": 1987
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 2083
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 2111
+          },
+          {
+            "ms": 50,
+            "frame": 2158
+          },
+          {
+            "ms": 50,
+            "frame": 2495
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 2535
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 2561
+          },
+          {
+            "ms": 75.10000000000582,
+            "frame": 2663
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 2914
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 2966
+          },
+          {
+            "ms": 50,
+            "frame": 3005
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 3050
+          },
+          {
+            "ms": 50,
+            "frame": 3153
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 3216
+          },
+          {
+            "ms": 50,
+            "frame": 3410
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 3725
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 3758
+          },
+          {
+            "ms": 50,
+            "frame": 3790
+          },
+          {
+            "ms": 66.80000000000291,
+            "frame": 3828
+          },
+          {
+            "ms": 50,
+            "frame": 3937
+          },
+          {
+            "ms": 58.19999999999709,
+            "frame": 4024
+          },
+          {
+            "ms": 50,
+            "frame": 4075
+          },
+          {
+            "ms": 58.30000000000291,
+            "frame": 4210
+          },
+          {
+            "ms": 66.69999999999709,
+            "frame": 4211
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 4383
+          }
+        ],
+        "phase": [
+          {
+            "seconds": 1.8334000000000015,
+            "draw": 246,
+            "canopy": {
+              "core": 914,
+              "middle": 100,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 189,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 452,
+              "changes": 19,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 3.5751000000000057,
+            "draw": 252,
+            "canopy": {
+              "core": 914,
+              "middle": 100,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 195,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 488,
+              "changes": 20,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 5.216700000000005,
+            "draw": 195,
+            "canopy": {
+              "core": 914,
+              "middle": 98,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 199,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 631,
+              "changes": 21,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 6.766700000000005,
+            "draw": 195,
+            "canopy": {
+              "core": 905,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 200,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 631,
+              "changes": 21,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 8.366700000000005,
+            "draw": 266,
+            "canopy": {
+              "core": 905,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 202,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 10,
+              "instances": 667,
+              "changes": 22,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 10.091800000000003,
+            "draw": 200,
+            "canopy": {
+              "core": 905,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 203,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 11,
+              "instances": 753,
+              "changes": 23,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 11.9334,
+            "draw": 270,
+            "canopy": {
+              "core": 917,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 204,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 10,
+              "instances": 629,
+              "changes": 24,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 13.533400000000002,
+            "draw": 267,
+            "canopy": {
+              "core": 917,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 204,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 601,
+              "changes": 26,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 15.400200000000005,
+            "draw": 273,
+            "canopy": {
+              "core": 920,
+              "middle": 96,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 5
+            },
+            "geometry": 206,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 601,
+              "changes": 26,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 17.1335,
+            "draw": 193,
+            "canopy": {
+              "core": 920,
+              "middle": 96,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 206,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 601,
+              "changes": 26,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 18.666800000000002,
+            "draw": 188,
+            "canopy": {
+              "core": 920,
+              "middle": 100,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 207,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 458,
+              "changes": 27,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 20.2585,
+            "draw": 258,
+            "canopy": {
+              "core": 920,
+              "middle": 94,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 209,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 636,
+              "changes": 28,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 22.0585,
+            "draw": 174,
+            "canopy": {
+              "core": 920,
+              "middle": 94,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 214,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 636,
+              "changes": 28,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 23.675199999999997,
+            "draw": 177,
+            "canopy": {
+              "core": 920,
+              "middle": 88,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 223,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 609,
+              "changes": 30,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 25.1585,
+            "draw": 180,
+            "canopy": {
+              "core": 920,
+              "middle": 88,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 226,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 734,
+              "changes": 31,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 26.8835,
+            "draw": 185,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 234,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 723,
+              "changes": 33,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 28.600300000000004,
+            "draw": 241,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 235,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 691,
+              "changes": 34,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 30.39190000000001,
+            "draw": 161,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 235,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 723,
+              "changes": 35,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 32.075199999999995,
+            "draw": 156,
+            "canopy": {
+              "core": 920,
+              "middle": 90,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 237,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 474,
+              "changes": 37,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 33.5087,
+            "draw": 231,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 239,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 522,
+              "changes": 38,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 35.1753,
+            "draw": 152,
+            "canopy": {
+              "core": 923,
+              "middle": 86,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 244,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 490,
+              "changes": 39,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 36.95040000000001,
+            "draw": 224,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 247,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 10,
+              "instances": 652,
+              "changes": 42,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 38.51690000000001,
+            "draw": 219,
+            "canopy": {
+              "core": 905,
+              "middle": 76,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 247,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 604,
+              "changes": 43,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 40.083600000000004,
+            "draw": 211,
+            "canopy": {
+              "core": 905,
+              "middle": 78,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 247,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 604,
+              "changes": 43,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 41.76690000000001,
+            "draw": 197,
+            "canopy": {
+              "core": 905,
+              "middle": 80,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 248,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 568,
+              "changes": 44,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 43.5253,
+            "draw": 132,
+            "canopy": {
+              "core": 905,
+              "middle": 80,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 250,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 584,
+              "changes": 47,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 45.09190000000001,
+            "draw": 122,
+            "canopy": {
+              "core": 905,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 46.517,
+            "draw": 121,
+            "canopy": {
+              "core": 905,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 48.03360000000001,
+            "draw": 176,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 49.4587,
+            "draw": 117,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 50.8587,
+            "draw": 115,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 52.617,
+            "draw": 120,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 252,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 54.2587,
+            "draw": 119,
+            "canopy": {
+              "core": 875,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 252,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 444,
+              "changes": 49,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 55.833600000000004,
+            "draw": 120,
+            "canopy": {
+              "core": 875,
+              "middle": 70,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 255,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 444,
+              "changes": 51,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 57.4837,
+            "draw": 129,
+            "canopy": {
+              "core": 865,
+              "middle": 68,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 261,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 444,
+              "changes": 51,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 59.0088,
+            "draw": 125,
+            "canopy": {
+              "core": 865,
+              "middle": 54,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 2
+            },
+            "geometry": 262,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 434,
+              "changes": 53,
+              "source": "regional-template"
+            }
+          }
+        ]
+      },
+      {
+        "file": "artifacts/saunter-phase03e3-on-run2-walk-benchmark.json",
+        "fps": 73.68296491850873,
+        "low": 21.07136167821734,
+        "frame": 13.571657995928524,
+        "p95": 25,
+        "p99": 41.69999999999709,
+        "max": 75,
+        "draw": 175.19444444444446,
+        "triangles": 452835,
+        "textures": 99.41666666666667,
+        "geometry": 230.44444444444446,
+        "meters": 108.00401826334326,
+        "seconds": 60.0003,
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "longFrames": [
+          {
+            "ms": 58.39999999999418,
+            "frame": 16
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 105
+          },
+          {
+            "ms": 66.69999999999709,
+            "frame": 350
+          },
+          {
+            "ms": 58.400000000001455,
+            "frame": 399
+          },
+          {
+            "ms": 50.099999999998545,
+            "frame": 707
+          },
+          {
+            "ms": 75,
+            "frame": 1006
+          },
+          {
+            "ms": 50.099999999998545,
+            "frame": 1221
+          },
+          {
+            "ms": 49.900000000001455,
+            "frame": 1250
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 1381
+          },
+          {
+            "ms": 50,
+            "frame": 1489
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 1514
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 1557
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 1693
+          },
+          {
+            "ms": 50,
+            "frame": 2477
+          },
+          {
+            "ms": 50,
+            "frame": 2747
+          },
+          {
+            "ms": 66.69999999999709,
+            "frame": 2864
+          },
+          {
+            "ms": 50,
+            "frame": 2938
+          },
+          {
+            "ms": 50,
+            "frame": 2974
+          },
+          {
+            "ms": 49.90000000000873,
+            "frame": 2976
+          },
+          {
+            "ms": 49.90000000000873,
+            "frame": 3621
+          }
+        ],
+        "phase": [
+          {
+            "seconds": 1.75,
+            "draw": 185,
+            "canopy": {
+              "core": 917,
+              "middle": 102,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 189,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 452,
+              "changes": 19,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 3.4083000000000028,
+            "draw": 191,
+            "canopy": {
+              "core": 914,
+              "middle": 100,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 195,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 488,
+              "changes": 20,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 5.083400000000001,
+            "draw": 195,
+            "canopy": {
+              "core": 914,
+              "middle": 98,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 199,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 631,
+              "changes": 21,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 6.7666999999999975,
+            "draw": 195,
+            "canopy": {
+              "core": 905,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 200,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 631,
+              "changes": 21,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 8.5,
+            "draw": 199,
+            "canopy": {
+              "core": 905,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 202,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 10,
+              "instances": 667,
+              "changes": 22,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 10.224900000000002,
+            "draw": 267,
+            "canopy": {
+              "core": 905,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 203,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 11,
+              "instances": 753,
+              "changes": 23,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 11.800099999999999,
+            "draw": 199,
+            "canopy": {
+              "core": 917,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 204,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 10,
+              "instances": 629,
+              "changes": 24,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 13.466699999999998,
+            "draw": 196,
+            "canopy": {
+              "core": 917,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 204,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 601,
+              "changes": 26,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 15.3084,
+            "draw": 197,
+            "canopy": {
+              "core": 920,
+              "middle": 96,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 5
+            },
+            "geometry": 206,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 601,
+              "changes": 26,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 17,
+            "draw": 194,
+            "canopy": {
+              "core": 920,
+              "middle": 96,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 206,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 601,
+              "changes": 26,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 18.808300000000003,
+            "draw": 188,
+            "canopy": {
+              "core": 920,
+              "middle": 100,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 207,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 458,
+              "changes": 27,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 20.591699999999996,
+            "draw": 178,
+            "canopy": {
+              "core": 920,
+              "middle": 94,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 211,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 636,
+              "changes": 28,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 22.375199999999996,
+            "draw": 252,
+            "canopy": {
+              "core": 920,
+              "middle": 94,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 214,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 577,
+              "changes": 29,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 23.891699999999997,
+            "draw": 178,
+            "canopy": {
+              "core": 920,
+              "middle": 88,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 223,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 609,
+              "changes": 30,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 25.6085,
+            "draw": 185,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 232,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 734,
+              "changes": 31,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 27.275199999999998,
+            "draw": 257,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 234,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 691,
+              "changes": 34,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 29.025199999999998,
+            "draw": 165,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 235,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 691,
+              "changes": 34,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 30.558399999999995,
+            "draw": 161,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 235,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 723,
+              "changes": 35,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 32.216899999999995,
+            "draw": 233,
+            "canopy": {
+              "core": 920,
+              "middle": 90,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 237,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 474,
+              "changes": 37,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 33.7668,
+            "draw": 153,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 243,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 490,
+              "changes": 39,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 35.450100000000006,
+            "draw": 152,
+            "canopy": {
+              "core": 923,
+              "middle": 86,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 244,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 490,
+              "changes": 39,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 37.091800000000006,
+            "draw": 224,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 247,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 10,
+              "instances": 652,
+              "changes": 42,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 38.716800000000006,
+            "draw": 143,
+            "canopy": {
+              "core": 905,
+              "middle": 76,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 247,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 604,
+              "changes": 43,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 40.325199999999995,
+            "draw": 135,
+            "canopy": {
+              "core": 905,
+              "middle": 78,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 247,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 568,
+              "changes": 44,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 41.966899999999995,
+            "draw": 131,
+            "canopy": {
+              "core": 905,
+              "middle": 80,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 248,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 568,
+              "changes": 44,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 43.491899999999994,
+            "draw": 198,
+            "canopy": {
+              "core": 905,
+              "middle": 80,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 250,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 584,
+              "changes": 47,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 45.0335,
+            "draw": 123,
+            "canopy": {
+              "core": 905,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 46.5252,
+            "draw": 181,
+            "canopy": {
+              "core": 905,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 48.1752,
+            "draw": 118,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 49.792,
+            "draw": 117,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 51.3918,
+            "draw": 115,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 52.825300000000006,
+            "draw": 120,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 252,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 54.3003,
+            "draw": 166,
+            "canopy": {
+              "core": 875,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 252,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 444,
+              "changes": 49,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 55.75860000000001,
+            "draw": 119,
+            "canopy": {
+              "core": 875,
+              "middle": 70,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 254,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 444,
+              "changes": 51,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 57.200300000000006,
+            "draw": 172,
+            "canopy": {
+              "core": 865,
+              "middle": 70,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 260,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 444,
+              "changes": 51,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 58.717,
+            "draw": 125,
+            "canopy": {
+              "core": 865,
+              "middle": 54,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 2
+            },
+            "geometry": 261,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 6,
+              "instances": 358,
+              "changes": 52,
+              "source": "regional-template"
+            }
+          }
+        ]
+      },
+      {
+        "file": "artifacts/saunter-phase03e3-on-run3-walk-benchmark.json",
+        "fps": 70.81315158513158,
+        "low": 18.820028011204815,
+        "frame": 14.121670588235293,
+        "p95": 25,
+        "p99": 41.89999999999418,
+        "max": 66.80000000000291,
+        "draw": 177.57142857142858,
+        "triangles": 455304.3142857143,
+        "textures": 99.4,
+        "geometry": 230.11428571428573,
+        "meters": 108.03442172730597,
+        "seconds": 60.0171,
+        "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "longFrames": [
+          {
+            "ms": 58.5,
+            "frame": 187
+          },
+          {
+            "ms": 58.400000000001455,
+            "frame": 277
+          },
+          {
+            "ms": 58.19999999999709,
+            "frame": 326
+          },
+          {
+            "ms": 50,
+            "frame": 693
+          },
+          {
+            "ms": 49.900000000001455,
+            "frame": 695
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 749
+          },
+          {
+            "ms": 50,
+            "frame": 751
+          },
+          {
+            "ms": 50.19999999999709,
+            "frame": 924
+          },
+          {
+            "ms": 66.80000000000291,
+            "frame": 1004
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 1039
+          },
+          {
+            "ms": 50,
+            "frame": 1041
+          },
+          {
+            "ms": 50,
+            "frame": 1090
+          },
+          {
+            "ms": 50,
+            "frame": 1092
+          },
+          {
+            "ms": 58.30000000000291,
+            "frame": 1117
+          },
+          {
+            "ms": 49.799999999995634,
+            "frame": 1119
+          },
+          {
+            "ms": 50.099999999998545,
+            "frame": 1160
+          },
+          {
+            "ms": 58.400000000001455,
+            "frame": 1305
+          },
+          {
+            "ms": 50,
+            "frame": 1307
+          },
+          {
+            "ms": 58.5,
+            "frame": 1375
+          },
+          {
+            "ms": 49.90000000000873,
+            "frame": 1757
+          },
+          {
+            "ms": 58.30000000000291,
+            "frame": 1783
+          },
+          {
+            "ms": 58.30000000000291,
+            "frame": 1880
+          },
+          {
+            "ms": 50,
+            "frame": 1882
+          },
+          {
+            "ms": 58.30000000000291,
+            "frame": 2150
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 2183
+          },
+          {
+            "ms": 50,
+            "frame": 2186
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 2360
+          },
+          {
+            "ms": 58.30000000000291,
+            "frame": 2411
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 2456
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 2480
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 2516
+          },
+          {
+            "ms": 50,
+            "frame": 2598
+          },
+          {
+            "ms": 66.5,
+            "frame": 2629
+          },
+          {
+            "ms": 50.09999999999127,
+            "frame": 2952
+          },
+          {
+            "ms": 58.39999999999418,
+            "frame": 3302
+          },
+          {
+            "ms": 50,
+            "frame": 3304
+          },
+          {
+            "ms": 49.89999999999418,
+            "frame": 3391
+          },
+          {
+            "ms": 50.10000000000582,
+            "frame": 3451
+          },
+          {
+            "ms": 50,
+            "frame": 3698
+          },
+          {
+            "ms": 58.30000000000291,
+            "frame": 3729
+          }
+        ],
+        "phase": [
+          {
+            "seconds": 1.6417000000000044,
+            "draw": 185,
+            "canopy": {
+              "core": 917,
+              "middle": 102,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 189,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 452,
+              "changes": 19,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 3.391700000000004,
+            "draw": 190,
+            "canopy": {
+              "core": 914,
+              "middle": 100,
+              "near": 40,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 194,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 488,
+              "changes": 20,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 5.125,
+            "draw": 195,
+            "canopy": {
+              "core": 914,
+              "middle": 98,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 199,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 631,
+              "changes": 21,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 6.7250999999999985,
+            "draw": 195,
+            "canopy": {
+              "core": 905,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 199,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 631,
+              "changes": 21,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 8.317,
+            "draw": 266,
+            "canopy": {
+              "core": 905,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 202,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 10,
+              "instances": 667,
+              "changes": 22,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 10.175200000000004,
+            "draw": 200,
+            "canopy": {
+              "core": 905,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 203,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 11,
+              "instances": 753,
+              "changes": 23,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 11.875,
+            "draw": 199,
+            "canopy": {
+              "core": 917,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 204,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 10,
+              "instances": 629,
+              "changes": 24,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 13.591800000000003,
+            "draw": 196,
+            "canopy": {
+              "core": 917,
+              "middle": 96,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 204,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 601,
+              "changes": 26,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 15.4835,
+            "draw": 275,
+            "canopy": {
+              "core": 920,
+              "middle": 96,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 5
+            },
+            "geometry": 206,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 601,
+              "changes": 26,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 17.3334,
+            "draw": 194,
+            "canopy": {
+              "core": 920,
+              "middle": 100,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 207,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 601,
+              "changes": 26,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 19.091800000000003,
+            "draw": 268,
+            "canopy": {
+              "core": 920,
+              "middle": 92,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 208,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 636,
+              "changes": 28,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 20.833500000000008,
+            "draw": 178,
+            "canopy": {
+              "core": 920,
+              "middle": 94,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 212,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 636,
+              "changes": 28,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 22.541900000000002,
+            "draw": 252,
+            "canopy": {
+              "core": 920,
+              "middle": 94,
+              "near": 50,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 214,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 577,
+              "changes": 29,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 24.3586,
+            "draw": 178,
+            "canopy": {
+              "core": 920,
+              "middle": 88,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 223,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 609,
+              "changes": 30,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 26.091799999999996,
+            "draw": 185,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 232,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 734,
+              "changes": 31,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 27.7501,
+            "draw": 256,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 234,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 691,
+              "changes": 34,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 29.4836,
+            "draw": 237,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 235,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 691,
+              "changes": 34,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 31.108500000000006,
+            "draw": 160,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 25,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 235,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 652,
+              "changes": 36,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 32.69179999999999,
+            "draw": 156,
+            "canopy": {
+              "core": 920,
+              "middle": 90,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 238,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 522,
+              "changes": 38,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 34.358599999999996,
+            "draw": 151,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 243,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 490,
+              "changes": 39,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 36.150200000000005,
+            "draw": 149,
+            "canopy": {
+              "core": 923,
+              "middle": 86,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 244,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 490,
+              "changes": 39,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 37.967000000000006,
+            "draw": 221,
+            "canopy": {
+              "core": 920,
+              "middle": 86,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 247,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 604,
+              "changes": 43,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 39.625299999999996,
+            "draw": 139,
+            "canopy": {
+              "core": 905,
+              "middle": 76,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 247,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 9,
+              "instances": 604,
+              "changes": 43,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 41.1586,
+            "draw": 133,
+            "canopy": {
+              "core": 905,
+              "middle": 82,
+              "near": 35,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 248,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 568,
+              "changes": 44,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 42.7669,
+            "draw": 198,
+            "canopy": {
+              "core": 905,
+              "middle": 80,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 250,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 10,
+              "instances": 702,
+              "changes": 46,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 44.4337,
+            "draw": 125,
+            "canopy": {
+              "core": 905,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 250,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 46.17529999999999,
+            "draw": 121,
+            "canopy": {
+              "core": 905,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 47.8503,
+            "draw": 118,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 49.592000000000006,
+            "draw": 117,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 51.150400000000005,
+            "draw": 115,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 4
+            },
+            "geometry": 251,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 52.842000000000006,
+            "draw": 120,
+            "canopy": {
+              "core": 893,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 252,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 8,
+              "instances": 570,
+              "changes": 48,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 54.4254,
+            "draw": 119,
+            "canopy": {
+              "core": 875,
+              "middle": 74,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 252,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 444,
+              "changes": 49,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 56.04200000000001,
+            "draw": 170,
+            "canopy": {
+              "core": 875,
+              "middle": 70,
+              "near": 30,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 255,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 444,
+              "changes": 51,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 57.633700000000005,
+            "draw": 129,
+            "canopy": {
+              "core": 865,
+              "middle": 68,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 3
+            },
+            "geometry": 261,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 444,
+              "changes": 51,
+              "source": "regional-template"
+            }
+          },
+          {
+            "seconds": 59.31700000000001,
+            "draw": 125,
+            "canopy": {
+              "core": 865,
+              "middle": 54,
+              "near": 10,
+              "frustumCards": 0,
+              "submittedCards": 0,
+              "frustumPlants": 0,
+              "submittedPlants": 0,
+              "shadowBatches": 2
+            },
+            "geometry": 263,
+            "meadow": {
+              "sections": 945,
+              "totals": [
+                58830,
+                16223,
+                3576
+              ],
+              "visible": 7,
+              "instances": 434,
+              "changes": 53,
+              "source": "regional-template"
+            }
+          }
+        ]
+      }
+    ],
+    "stats": {
+      "fps": {
+        "avg": 72.59294638253942,
+        "min": 70.81315158513158,
+        "max": 73.68296491850873
+      },
+      "low": {
+        "avg": 19.33975789032151,
+        "min": 18.12788398154238,
+        "max": 21.07136167821734
+      },
+      "frame": {
+        "avg": 13.77970326620941,
+        "min": 13.571657995928524,
+        "max": 14.121670588235293
+      },
+      "p95": {
+        "avg": 25,
+        "min": 25,
+        "max": 25
+      },
+      "p99": {
+        "avg": 44.533333333330425,
+        "min": 41.69999999999709,
+        "max": 50
+      },
+      "max": {
+        "avg": 72.30000000000291,
+        "min": 66.80000000000291,
+        "max": 75.10000000000582
+      },
+      "draw": {
+        "avg": 179.69047619047618,
+        "min": 175.19444444444446,
+        "max": 186.30555555555554
+      },
+      "triangles": {
+        "avg": 460656.2343915344,
+        "min": 452835,
+        "max": 473829.3888888889
+      },
+      "textures": {
+        "avg": 99.40185185185184,
+        "min": 99.38888888888889,
+        "max": 99.41666666666667
+      },
+      "geometry": {
+        "avg": 230.2510582010582,
+        "min": 230.11428571428573,
+        "max": 230.44444444444446
+      },
+      "meters": {
+        "avg": 108.01424977331392,
+        "min": 108.00401826334326,
+        "max": 108.03442172730597
+      },
+      "seconds": {
+        "avg": 60.005966666666666,
+        "min": 60.0003,
+        "max": 60.0171
+      }
+    }
+  },
+  "quality": {
+    "performance": {
+      "file": "artifacts/saunter-phase03e3-short-performance-walk-benchmark.json",
+      "fps": 84.39999999999999,
+      "low": 33.68748380409483,
+      "frame": 11.848341232227488,
+      "p95": 16.80000000000291,
+      "p99": 17,
+      "max": 75,
+      "draw": 213.3,
+      "triangles": 479714.3,
+      "textures": 97.8,
+      "geometry": 196.7,
+      "meters": 27.001169015338807,
+      "seconds": 15,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "longFrames": [
+        {
+          "ms": 75,
+          "frame": 1203
+        }
+      ],
+      "phase": [
+        {
+          "seconds": 1.3917999999999957,
+          "draw": 245,
+          "canopy": {
+            "core": 917,
+            "middle": 80,
+            "near": 40,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 3
+          },
+          "geometry": 188,
+          "meadow": {
+            "sections": 941,
+            "totals": [
+              41231,
+              16223,
+              2738
+            ],
+            "visible": 6,
+            "instances": 365,
+            "changes": 16,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 2.733299999999996,
+          "draw": 184,
+          "canopy": {
+            "core": 914,
+            "middle": 78,
+            "near": 40,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 3
+          },
+          "geometry": 188,
+          "meadow": {
+            "sections": 941,
+            "totals": [
+              41231,
+              16223,
+              2738
+            ],
+            "visible": 6,
+            "instances": 365,
+            "changes": 16,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 4.191699999999997,
+          "draw": 191,
+          "canopy": {
+            "core": 914,
+            "middle": 78,
+            "near": 40,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 3
+          },
+          "geometry": 195,
+          "meadow": {
+            "sections": 941,
+            "totals": [
+              41231,
+              16223,
+              2738
+            ],
+            "visible": 6,
+            "instances": 365,
+            "changes": 16,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 5.608299999999995,
+          "draw": 192,
+          "canopy": {
+            "core": 905,
+            "middle": 75,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 3
+          },
+          "geometry": 196,
+          "meadow": {
+            "sections": 941,
+            "totals": [
+              41231,
+              16223,
+              2738
+            ],
+            "visible": 6,
+            "instances": 365,
+            "changes": 16,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 6.983299999999995,
+          "draw": 195,
+          "canopy": {
+            "core": 905,
+            "middle": 75,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 198,
+          "meadow": {
+            "sections": 941,
+            "totals": [
+              41231,
+              16223,
+              2738
+            ],
+            "visible": 7,
+            "instances": 367,
+            "changes": 17,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 8.341699999999998,
+          "draw": 196,
+          "canopy": {
+            "core": 905,
+            "middle": 75,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 199,
+          "meadow": {
+            "sections": 941,
+            "totals": [
+              41231,
+              16223,
+              2738
+            ],
+            "visible": 7,
+            "instances": 367,
+            "changes": 17,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 9.6834,
+          "draw": 196,
+          "canopy": {
+            "core": 905,
+            "middle": 75,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 199,
+          "meadow": {
+            "sections": 941,
+            "totals": [
+              41231,
+              16223,
+              2738
+            ],
+            "visible": 7,
+            "instances": 367,
+            "changes": 17,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 11.083299999999996,
+          "draw": 198,
+          "canopy": {
+            "core": 917,
+            "middle": 75,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 201,
+          "meadow": {
+            "sections": 941,
+            "totals": [
+              41231,
+              16223,
+              2738
+            ],
+            "visible": 8,
+            "instances": 399,
+            "changes": 18,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 12.391799999999996,
+          "draw": 269,
+          "canopy": {
+            "core": 917,
+            "middle": 75,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 201,
+          "meadow": {
+            "sections": 941,
+            "totals": [
+              41231,
+              16223,
+              2738
+            ],
+            "visible": 7,
+            "instances": 293,
+            "changes": 19,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 14.008400000000002,
+          "draw": 267,
+          "canopy": {
+            "core": 917,
+            "middle": 75,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 202,
+          "meadow": {
+            "sections": 941,
+            "totals": [
+              41231,
+              16223,
+              2738
+            ],
+            "visible": 6,
+            "instances": 390,
+            "changes": 22,
+            "source": "regional-template"
+          }
+        }
+      ]
+    },
+    "balanced": {
+      "file": "artifacts/saunter-phase03e3-short-balanced-walk-benchmark.json",
+      "fps": 75.35779963220595,
+      "low": 31.225604996097154,
+      "frame": 13.27002652519894,
+      "p95": 16.80000000000291,
+      "p99": 25,
+      "max": 75,
+      "draw": 195.55555555555554,
+      "triangles": 435587,
+      "textures": 97.88888888888889,
+      "geometry": 199.77777777777777,
+      "meters": 27.016338558747925,
+      "seconds": 15.008400000000002,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "longFrames": [
+        {
+          "ms": 50.099999999998545,
+          "frame": 543
+        },
+        {
+          "ms": 75,
+          "frame": 1064
+        }
+      ],
+      "phase": [
+        {
+          "seconds": 1.45,
+          "draw": 185,
+          "canopy": {
+            "core": 917,
+            "middle": 102,
+            "near": 40,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 3
+          },
+          "geometry": 189,
+          "meadow": {
+            "sections": 945,
+            "totals": [
+              58830,
+              16223,
+              3576
+            ],
+            "visible": 7,
+            "instances": 452,
+            "changes": 19,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 3.1167000000000042,
+          "draw": 190,
+          "canopy": {
+            "core": 914,
+            "middle": 100,
+            "near": 40,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 3
+          },
+          "geometry": 194,
+          "meadow": {
+            "sections": 945,
+            "totals": [
+              58830,
+              16223,
+              3576
+            ],
+            "visible": 8,
+            "instances": 488,
+            "changes": 20,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 4.591700000000005,
+          "draw": 194,
+          "canopy": {
+            "core": 914,
+            "middle": 98,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 3
+          },
+          "geometry": 198,
+          "meadow": {
+            "sections": 945,
+            "totals": [
+              58830,
+              16223,
+              3576
+            ],
+            "visible": 8,
+            "instances": 488,
+            "changes": 20,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 6.1,
+          "draw": 195,
+          "canopy": {
+            "core": 905,
+            "middle": 96,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 199,
+          "meadow": {
+            "sections": 945,
+            "totals": [
+              58830,
+              16223,
+              3576
+            ],
+            "visible": 9,
+            "instances": 631,
+            "changes": 21,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 7.766600000000006,
+          "draw": 199,
+          "canopy": {
+            "core": 905,
+            "middle": 96,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 202,
+          "meadow": {
+            "sections": 945,
+            "totals": [
+              58830,
+              16223,
+              3576
+            ],
+            "visible": 10,
+            "instances": 667,
+            "changes": 22,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 9.450100000000006,
+          "draw": 200,
+          "canopy": {
+            "core": 905,
+            "middle": 96,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 203,
+          "meadow": {
+            "sections": 945,
+            "totals": [
+              58830,
+              16223,
+              3576
+            ],
+            "visible": 11,
+            "instances": 753,
+            "changes": 23,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 11.233300000000003,
+          "draw": 200,
+          "canopy": {
+            "core": 917,
+            "middle": 96,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 204,
+          "meadow": {
+            "sections": 945,
+            "totals": [
+              58830,
+              16223,
+              3576
+            ],
+            "visible": 11,
+            "instances": 753,
+            "changes": 23,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 12.725,
+          "draw": 200,
+          "canopy": {
+            "core": 917,
+            "middle": 96,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 204,
+          "meadow": {
+            "sections": 945,
+            "totals": [
+              58830,
+              16223,
+              3576
+            ],
+            "visible": 9,
+            "instances": 604,
+            "changes": 25,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 14.349900000000002,
+          "draw": 197,
+          "canopy": {
+            "core": 920,
+            "middle": 96,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 205,
+          "meadow": {
+            "sections": 945,
+            "totals": [
+              58830,
+              16223,
+              3576
+            ],
+            "visible": 8,
+            "instances": 601,
+            "changes": 26,
+            "source": "regional-template"
+          }
+        }
+      ]
+    },
+    "high": {
+      "file": "artifacts/saunter-phase03e3-short-high-walk-benchmark.json",
+      "fps": 87.46666666666667,
+      "low": 46.296296296293846,
+      "frame": 11.432926829268293,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "max": 66.59999999999854,
+      "draw": 215.9,
+      "triangles": 481819.9,
+      "textures": 97.7,
+      "geometry": 202.8,
+      "meters": 27.00140519136554,
+      "seconds": 15,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "longFrames": [
+        {
+          "ms": 66.59999999999854,
+          "frame": 1250
+        }
+      ],
+      "phase": [
+        {
+          "seconds": 1.408300000000003,
+          "draw": 249,
+          "canopy": {
+            "core": 917,
+            "middle": 142,
+            "near": 40,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 3
+          },
+          "geometry": 194,
+          "meadow": {
+            "sections": 948,
+            "totals": [
+              80943,
+              16223,
+              4630
+            ],
+            "visible": 10,
+            "instances": 843,
+            "changes": 32,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 2.8,
+          "draw": 189,
+          "canopy": {
+            "core": 914,
+            "middle": 140,
+            "near": 40,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 3
+          },
+          "geometry": 195,
+          "meadow": {
+            "sections": 948,
+            "totals": [
+              80943,
+              16223,
+              4630
+            ],
+            "visible": 11,
+            "instances": 946,
+            "changes": 33,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 4.1501000000000055,
+          "draw": 194,
+          "canopy": {
+            "core": 914,
+            "middle": 140,
+            "near": 40,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 3
+          },
+          "geometry": 200,
+          "meadow": {
+            "sections": 948,
+            "totals": [
+              80943,
+              16223,
+              4630
+            ],
+            "visible": 11,
+            "instances": 946,
+            "changes": 33,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 5.5,
+          "draw": 197,
+          "canopy": {
+            "core": 914,
+            "middle": 134,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 3
+          },
+          "geometry": 203,
+          "meadow": {
+            "sections": 948,
+            "totals": [
+              80943,
+              16223,
+              4630
+            ],
+            "visible": 11,
+            "instances": 946,
+            "changes": 33,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 6.850100000000006,
+          "draw": 264,
+          "canopy": {
+            "core": 905,
+            "middle": 134,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 204,
+          "meadow": {
+            "sections": 948,
+            "totals": [
+              80943,
+              16223,
+              4630
+            ],
+            "visible": 11,
+            "instances": 946,
+            "changes": 33,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 8.2085,
+          "draw": 200,
+          "canopy": {
+            "core": 905,
+            "middle": 134,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 205,
+          "meadow": {
+            "sections": 948,
+            "totals": [
+              80943,
+              16223,
+              4630
+            ],
+            "visible": 11,
+            "instances": 946,
+            "changes": 33,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 9.55,
+          "draw": 267,
+          "canopy": {
+            "core": 905,
+            "middle": 134,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 205,
+          "meadow": {
+            "sections": 948,
+            "totals": [
+              80943,
+              16223,
+              4630
+            ],
+            "visible": 11,
+            "instances": 946,
+            "changes": 33,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 10.866800000000003,
+          "draw": 201,
+          "canopy": {
+            "core": 920,
+            "middle": 134,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 206,
+          "meadow": {
+            "sections": 948,
+            "totals": [
+              80943,
+              16223,
+              4630
+            ],
+            "visible": 11,
+            "instances": 946,
+            "changes": 33,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 12.266700000000004,
+          "draw": 200,
+          "canopy": {
+            "core": 917,
+            "middle": 134,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 208,
+          "meadow": {
+            "sections": 948,
+            "totals": [
+              80943,
+              16223,
+              4630
+            ],
+            "visible": 12,
+            "instances": 1186,
+            "changes": 36,
+            "source": "regional-template"
+          }
+        },
+        {
+          "seconds": 13.633400000000002,
+          "draw": 198,
+          "canopy": {
+            "core": 917,
+            "middle": 134,
+            "near": 30,
+            "frustumCards": 0,
+            "submittedCards": 0,
+            "frustumPlants": 0,
+            "submittedPlants": 0,
+            "shadowBatches": 4
+          },
+          "geometry": 208,
+          "meadow": {
+            "sections": 948,
+            "totals": [
+              80943,
+              16223,
+              4630
+            ],
+            "visible": 10,
+            "instances": 1145,
+            "changes": 38,
+            "source": "regional-template"
+          }
+        }
+      ]
+    }
+  },
+  "version": {
+    "src/scene/meadowVegetation.ts": {
+      "sha256": "9217027c871e75b282ca31708ec93bf5df7bc5e4464fbe6a1775aaf7eeea8595",
+      "modified": "2026-12-13T02:46:30.063Z"
+    },
+    "src/scene/canopyVegetation.ts": {
+      "sha256": "42ed215e0307281461b44ed1efd5226e959cebd4ba7de16d4d981e1f5e172ef6",
+      "modified": "2026-12-13T02:42:35.267Z"
+    },
+    "src/scene/landscape.ts": {
+      "sha256": "08fd514977bbbd54b19811fd62fd0c52bbc58aadb65559c05a7bf1a11f96b24d",
+      "modified": "2026-12-13T02:36:12.548Z"
+    },
+    "src/scene/islandScene.ts": {
+      "sha256": "342d841132c42462e66a886e2445f465d4ee22aee9a027127db7146a92be8e55",
+      "modified": "2026-12-13T02:36:12.970Z"
+    },
+    "src/scene/artProfile.ts": {
+      "sha256": "4816a7fb49f61f25345df535d20a962c428e4a2e855ddf01d7211aee8768b015",
+      "modified": "2026-12-13T02:34:31.590Z"
+    },
+    "public/assets/environment/manifest.json": {
+      "sha256": "74bddfe74641e1fd402c23a20163c9cc43b83bf0136fb43f605f8b59721e206d",
+      "modified": "2026-12-13T02:54:27.866Z"
+    },
+    "scripts/capture-phase02.mjs": {
+      "sha256": "3479a30eed61ddb4a4b5a7111fbe87f301aeb07b8ea015675ce9de8b2a8273e6",
+      "modified": "2026-12-13T02:43:53.575Z"
+    }
+  }
+}

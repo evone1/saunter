@@ -1,0 +1,476 @@
+{
+  "resolution": [
+    1440,
+    900
+  ],
+  "shots": [
+    {
+      "name": "port-approach",
+      "camera": [
+        517,
+        17,
+        -724
+      ],
+      "quaternion": [
+        -0.134976476236194,
+        0.1777441937906578,
+        0.024619953256209713,
+        0.9744650893378539
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 5.673478851689495,
+      "blocked": "",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 132,
+        "calls": 82,
+        "triangles": 399990,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "harbor-panorama",
+      "camera": [
+        592,
+        11.2395442195099,
+        -809
+      ],
+      "quaternion": [
+        -0.040011387316524656,
+        0.8151356462564494,
+        0.05671164752855097,
+        0.575097171025632
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 1.2395442195099002,
+      "blocked": "",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 133,
+        "calls": 92,
+        "triangles": 402923,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "quay-wall",
+      "camera": [
+        462.17332967122394,
+        6.67764368057251,
+        -762.1433512369791
+      ],
+      "quaternion": [
+        0.074340650866816,
+        0.8853622768129971,
+        0.1519998209010997,
+        -0.4330163517365572
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 5.328327799895162,
+      "blocked": "WATER_COLLISION",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 134,
+        "calls": 96,
+        "triangles": 415534,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "quay-waterline",
+      "camera": [
+        590,
+        6.334693671828378,
+        -788
+      ],
+      "quaternion": [
+        -0.0290273825769231,
+        0.6991261605006239,
+        0.02842894410170675,
+        0.7138429924721897
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 1.6346936718283782,
+      "blocked": "",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 135,
+        "calls": 82,
+        "triangles": 399801,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "breakwater-profile",
+      "camera": [
+        568,
+        3.2,
+        -839
+      ],
+      "quaternion": [
+        -0.005989401295364682,
+        0.9682790003134166,
+        0.02331805931834903,
+        0.24870901216843666
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 0.8677465370907089,
+      "blocked": "WATER_COLLISION",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 136,
+        "calls": 91,
+        "triangles": 413773,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "harbor-aerial",
+      "camera": [
+        650,
+        100,
+        -927
+      ],
+      "quaternion": [
+        -0.06412209981903062,
+        0.9355007182716484,
+        0.2590371236120987,
+        0.23157402924075607
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 0,
+      "blocked": "WATER_COLLISION",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 137,
+        "calls": 79,
+        "triangles": 375922,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "harbor-exit-horizon",
+      "camera": [
+        524,
+        8,
+        -838
+      ],
+      "quaternion": [
+        -0.019848817048540277,
+        0.4868319472350166,
+        0.011066237280602676,
+        0.8731999874058548
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 1.2748195308638344,
+      "blocked": "WATER_COLLISION",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 138,
+        "calls": 85,
+        "triangles": 402052,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "entrance-water",
+      "camera": [
+        540,
+        1.85,
+        -744
+      ],
+      "quaternion": [
+        0.010665924775611103,
+        0.6907910611556792,
+        -0.010192122844902531,
+        0.722903913745116
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 2.124958698417109,
+      "blocked": "WATER_COLLISION",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 139,
+        "calls": 101,
+        "triangles": 411909,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "quay-corner",
+      "camera": [
+        604,
+        5,
+        -744
+      ],
+      "quaternion": [
+        0.021660919073445126,
+        0.9383662321212679,
+        0.059828540122777184,
+        -0.33973543351585467
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 0.6836826559889788,
+      "blocked": "WATER_COLLISION",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 140,
+        "calls": 103,
+        "triangles": 441034,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "quay-cap",
+      "camera": [
+        612,
+        6,
+        -731
+      ],
+      "quaternion": [
+        -0.18374685928675125,
+        -0.7401496526702283,
+        -0.22413513607025667,
+        0.6067775738548375
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 0.21234738430031602,
+      "blocked": "WATER_COLLISION",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 141,
+        "calls": 77,
+        "triangles": 403848,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "quay-joint",
+      "camera": [
+        639,
+        3,
+        -724
+      ],
+      "quaternion": [
+        0,
+        0.9984999639297523,
+        0.05475237010654018,
+        0
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 0.48011142406470725,
+      "blocked": "WATER_COLLISION",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 142,
+        "calls": 131,
+        "triangles": 474943,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "pier-end",
+      "camera": [
+        499,
+        4,
+        -801
+      ],
+      "quaternion": [
+        0.032078019260876126,
+        0.8746559431771725,
+        0.05843566686049217,
+        -0.4801387867936928
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 2.778320815866485,
+      "blocked": "WATER_COLLISION",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 143,
+        "calls": 90,
+        "triangles": 408968,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "land-connection",
+      "camera": [
+        749,
+        8,
+        -635
+      ],
+      "quaternion": [
+        -0.09544671133600839,
+        0,
+        0,
+        0.9954345409393531
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 1.9575877951447103,
+      "blocked": "WATER_COLLISION",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 144,
+        "calls": 77,
+        "triangles": 394884,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "harbor-walking",
+      "camera": [
+        783,
+        5,
+        -651
+      ],
+      "quaternion": [
+        -0.047488718198252386,
+        0.4276384907843226,
+        0.022503912350422407,
+        0.9024210307680769
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 2.1102169871303764,
+      "blocked": "",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 145,
+        "calls": 83,
+        "triangles": 407876,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "port-far",
+      "camera": [
+        749,
+        80,
+        -908
+      ],
+      "quaternion": [
+        -0.0457185032268995,
+        0.9413321043590749,
+        0.14221185317548568,
+        0.30262101146814263
+      ],
+      "fov": 36,
+      "player": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "waterTime": 18,
+      "ground": 0,
+      "blocked": "WATER_COLLISION",
+      "oldWallTriangles": 1852,
+      "render": {
+        "frame": 146,
+        "calls": 80,
+        "triangles": 397957,
+        "points": 0,
+        "lines": 0
+      }
+    }
+  ],
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

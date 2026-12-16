@@ -1,0 +1,96 @@
+{
+  "tag": "probe",
+  "base": "http://127.0.0.1:5190/",
+  "environment": {
+    "browser": "HeadlessChrome 158 (ANGLE d3d11, GPU)",
+    "viewport": "1440x900 @1x",
+    "server": "vite dev",
+    "ocean": "default (B Balanced, no URL flags)",
+    "note": "Codex headless Chrome tabs on :9236/:9253 were still running during all runs"
+  },
+  "date": "2026-12-13T09:09:35.684Z",
+  "results": [
+    {
+      "tile": "harbor",
+      "id": "3826-E186000-N2472000",
+      "cache": "warm",
+      "run": 1,
+      "marks": {
+        "start": 7,
+        "coreWorldReady": 7404,
+        "playerReady": 7764,
+        "firstSceneFrame": 10033,
+        "timeToExplore": 10043,
+        "nearbyDetailReady": 21680,
+        "backgroundComplete": 21963
+      },
+      "requests": 96,
+      "transferKB": 28,
+      "decodedKB": 33875,
+      "longTasks": {
+        "count": 22,
+        "totalMs": 9354,
+        "maxMs": 1833,
+        "beforeExplore": 14,
+        "afterExplore": [
+          435,
+          84,
+          78,
+          51,
+          61,
+          89,
+          103,
+          172
+        ]
+      },
+      "playFrames": {
+        "count": 340,
+        "p50": 17,
+        "p95": 17,
+        "max": 250,
+        "over50": 1
+      },
+      "gpu": {
+        "geometries": 61,
+        "textures": 104,
+        "programs": 52,
+        "calls": 58,
+        "triangles": 302227
+      },
+      "heapMB": 505,
+      "stages": [
+        {
+          "id": "data",
+          "at": 0
+        },
+        {
+          "id": "terrain",
+          "at": 117
+        },
+        {
+          "id": "roads",
+          "at": 374
+        },
+        {
+          "id": "traveler",
+          "at": 3163
+        },
+        {
+          "id": "scenery",
+          "at": 7757
+        },
+        {
+          "id": "arrive",
+          "at": 8794
+        }
+      ],
+      "player": [
+        684.03,
+        1.04,
+        -723.16
+      ],
+      "error": null,
+      "wallMs": 28184
+    }
+  ]
+}

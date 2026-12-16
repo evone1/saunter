@@ -1,0 +1,335 @@
+{
+  "water-tank": {
+    "name": "屋頂水塔",
+    "path": "/assets/environment/models/water-tank.glb",
+    "category": "prop",
+    "nominalHeightMeters": 1.1,
+    "forward": "+Z",
+    "pivot": "bottom-center",
+    "material": "embedded",
+    "collision": "none",
+    "formats": [
+      "glb",
+      "gltf"
+    ],
+    "status": "ready",
+    "source": "Saunter Blender 5.3.1 procedural Python generation",
+    "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+    "fallback": null,
+    "fallbackSource": null,
+    "fallbackLicense": null,
+    "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+    "recommendedDimensionsMeters": {
+      "width": 0.95,
+      "height": 1.1,
+      "depth": 0.95
+    },
+    "dimensionsNote": "Recommended target; match reference scale for real features.",
+    "actualDimensionsMeters": {
+      "width": 0.95,
+      "height": 1.1,
+      "depth": 0.95
+    },
+    "triangleCount": 540,
+    "materialCount": 2,
+    "byteLength": 122356,
+    "materialSources": [
+      "metal"
+    ],
+    "script": "scripts/build-coastal-props.py",
+    "lod": {
+      "visibleDistanceMeters": 105
+    },
+    "proceduralPalette": "saunter-coastal-1",
+    "embeddedTextureCount": 1,
+    "vertexCount": 485,
+    "anchors": []
+  },
+  "air-conditioner": {
+    "name": "冷氣機",
+    "path": "/assets/environment/models/air-conditioner.glb",
+    "category": "prop",
+    "nominalHeightMeters": 0.5,
+    "forward": "+Z",
+    "pivot": "bottom-center",
+    "material": "embedded",
+    "collision": "none",
+    "formats": [
+      "glb",
+      "gltf"
+    ],
+    "status": "ready",
+    "source": "Saunter Blender 5.3.1 procedural Python generation",
+    "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+    "fallback": null,
+    "fallbackSource": null,
+    "fallbackLicense": null,
+    "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+    "recommendedDimensionsMeters": {
+      "width": 0.85,
+      "height": 0.5,
+      "depth": 0.31
+    },
+    "dimensionsNote": "Recommended target; match reference scale for real features.",
+    "actualDimensionsMeters": {
+      "width": 0.85,
+      "height": 0.5,
+      "depth": 0.31
+    },
+    "triangleCount": 604,
+    "materialCount": 3,
+    "byteLength": 305444,
+    "materialSources": [
+      "plaster",
+      "metal"
+    ],
+    "script": "scripts/build-coastal-props.py",
+    "lod": {
+      "visibleDistanceMeters": 75
+    },
+    "proceduralPalette": "saunter-coastal-1",
+    "embeddedTextureCount": 2,
+    "vertexCount": 1224,
+    "anchors": []
+  },
+  "utility-pole": {
+    "name": "電線桿",
+    "path": "/assets/environment/models/utility-pole.glb",
+    "category": "prop",
+    "nominalHeightMeters": 8,
+    "forward": "+Z",
+    "pivot": "bottom-center",
+    "material": "embedded",
+    "collision": "none",
+    "formats": [
+      "glb",
+      "gltf"
+    ],
+    "status": "ready",
+    "source": "Saunter Blender 5.3.1 procedural Python generation",
+    "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+    "fallback": null,
+    "fallbackSource": null,
+    "fallbackLicense": null,
+    "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+    "recommendedDimensionsMeters": {
+      "width": 0.35,
+      "height": 8,
+      "depth": 0.35
+    },
+    "dimensionsNote": "Recommended target; match reference scale for real features.",
+    "actualDimensionsMeters": {
+      "width": 1.42,
+      "height": 8,
+      "depth": 0.35
+    },
+    "triangleCount": 304,
+    "materialCount": 4,
+    "byteLength": 402776,
+    "materialSources": [
+      "concrete",
+      "metal",
+      "plaster"
+    ],
+    "script": "scripts/build-coastal-props.py",
+    "lod": {
+      "visibleDistanceMeters": 130
+    },
+    "proceduralPalette": "saunter-coastal-1",
+    "embeddedTextureCount": 3,
+    "vertexCount": 528,
+    "anchors": [
+      "WireAnchor_A",
+      "WireAnchor_B",
+      "WireAnchor_C",
+      "WireAnchor_D"
+    ]
+  },
+  "street-sign": {
+    "name": "路牌",
+    "path": "/assets/environment/models/street-sign.glb",
+    "category": "prop",
+    "nominalHeightMeters": 2,
+    "forward": "+Z",
+    "pivot": "bottom-center",
+    "material": "embedded",
+    "collision": "none",
+    "formats": [
+      "glb",
+      "gltf"
+    ],
+    "status": "ready",
+    "source": "Saunter Blender 5.3.1 procedural Python generation",
+    "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+    "fallback": null,
+    "fallbackSource": null,
+    "fallbackLicense": null,
+    "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+    "recommendedDimensionsMeters": {
+      "width": 0.65,
+      "height": 2,
+      "depth": 0.2
+    },
+    "dimensionsNote": "Recommended target; match reference scale for real features.",
+    "actualDimensionsMeters": {
+      "width": 0.65,
+      "height": 2,
+      "depth": 0.2
+    },
+    "triangleCount": 190,
+    "materialCount": 4,
+    "byteLength": 233296,
+    "materialSources": [
+      "metal",
+      "concrete"
+    ],
+    "script": "scripts/build-coastal-props.py",
+    "lod": {
+      "visibleDistanceMeters": 80
+    },
+    "proceduralPalette": "saunter-coastal-1",
+    "embeddedTextureCount": 2,
+    "vertexCount": 340,
+    "anchors": []
+  },
+  "bench": {
+    "name": "長椅",
+    "path": "/assets/environment/models/bench.glb",
+    "category": "prop",
+    "nominalHeightMeters": 0.85,
+    "forward": "+Z",
+    "pivot": "bottom-center",
+    "material": "embedded",
+    "collision": "none",
+    "formats": [
+      "glb",
+      "gltf"
+    ],
+    "status": "ready",
+    "source": "Saunter Blender 5.3.1 procedural Python generation",
+    "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+    "fallback": null,
+    "fallbackSource": null,
+    "fallbackLicense": null,
+    "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+    "recommendedDimensionsMeters": {
+      "width": 1.6,
+      "height": 0.85,
+      "depth": 0.55
+    },
+    "dimensionsNote": "Recommended target; match reference scale for real features.",
+    "actualDimensionsMeters": {
+      "width": 1.6,
+      "height": 0.85,
+      "depth": 0.55
+    },
+    "triangleCount": 576,
+    "materialCount": 3,
+    "byteLength": 438500,
+    "materialSources": [
+      "metal",
+      "wood"
+    ],
+    "script": "scripts/build-coastal-props.py",
+    "lod": {
+      "visibleDistanceMeters": 65
+    },
+    "proceduralPalette": "saunter-coastal-1",
+    "embeddedTextureCount": 2,
+    "vertexCount": 1248,
+    "anchors": []
+  },
+  "garden-wall": {
+    "name": "圍牆",
+    "path": "/assets/environment/models/garden-wall.glb",
+    "category": "prop",
+    "nominalHeightMeters": 1.2,
+    "forward": "+Z",
+    "pivot": "bottom-center",
+    "material": "embedded",
+    "collision": "none",
+    "formats": [
+      "glb",
+      "gltf"
+    ],
+    "status": "ready",
+    "source": "Saunter Blender 5.3.1 procedural Python generation",
+    "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+    "fallback": null,
+    "fallbackSource": null,
+    "fallbackLicense": null,
+    "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+    "recommendedDimensionsMeters": {
+      "width": 2,
+      "height": 1.2,
+      "depth": 0.2
+    },
+    "dimensionsNote": "Recommended target; match reference scale for real features.",
+    "actualDimensionsMeters": {
+      "width": 2,
+      "height": 1.2,
+      "depth": 0.2
+    },
+    "triangleCount": 112,
+    "materialCount": 2,
+    "byteLength": 292876,
+    "materialSources": [
+      "concrete",
+      "plaster"
+    ],
+    "script": "scripts/build-coastal-props.py",
+    "lod": {
+      "visibleDistanceMeters": 80
+    },
+    "proceduralPalette": "saunter-coastal-1",
+    "embeddedTextureCount": 2,
+    "vertexCount": 240,
+    "anchors": []
+  },
+  "port-fixture": {
+    "name": "港口設施",
+    "path": "/assets/environment/models/port-fixture.glb",
+    "category": "prop",
+    "nominalHeightMeters": 1.3,
+    "forward": "+Z",
+    "pivot": "bottom-center",
+    "material": "embedded",
+    "collision": "none",
+    "formats": [
+      "glb",
+      "gltf"
+    ],
+    "status": "ready",
+    "source": "Saunter Blender 5.3.1 procedural Python generation",
+    "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+    "fallback": null,
+    "fallbackSource": null,
+    "fallbackLicense": null,
+    "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+    "recommendedDimensionsMeters": {
+      "width": 0.7,
+      "height": 1.3,
+      "depth": 0.7
+    },
+    "dimensionsNote": "Recommended target; match reference scale for real features.",
+    "actualDimensionsMeters": {
+      "width": 0.7,
+      "height": 1.3,
+      "depth": 0.7
+    },
+    "triangleCount": 308,
+    "materialCount": 2,
+    "byteLength": 118136,
+    "materialSources": [
+      "metal"
+    ],
+    "script": "scripts/build-coastal-props.py",
+    "lod": {
+      "visibleDistanceMeters": 75
+    },
+    "proceduralPalette": "saunter-coastal-1",
+    "embeddedTextureCount": 1,
+    "vertexCount": 414,
+    "anchors": []
+  }
+}

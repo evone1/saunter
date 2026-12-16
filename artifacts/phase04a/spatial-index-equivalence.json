@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-13T08:56:44.359Z",
+  "result": [
+    {
+      "tile": "3826-E183000-N2469000",
+      "points": 4978,
+      "mismatches": 0,
+      "examples": [],
+      "ms": 590
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "points": 5746,
+      "mismatches": 0,
+      "examples": [],
+      "ms": 1166
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "points": 5007,
+      "mismatches": 0,
+      "examples": [],
+      "ms": 605
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "points": 5826,
+      "mismatches": 0,
+      "examples": [],
+      "ms": 2476
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "points": 5532,
+      "mismatches": 0,
+      "examples": [],
+      "ms": 1344
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "points": 4676,
+      "mismatches": 0,
+      "examples": [],
+      "ms": 415
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "points": 5966,
+      "mismatches": 0,
+      "examples": [],
+      "ms": 1513
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "points": 5340,
+      "mismatches": 0,
+      "examples": [],
+      "ms": 1147
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "points": 5380,
+      "mismatches": 0,
+      "examples": [],
+      "ms": 1384
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "points": 5400,
+      "mismatches": 0,
+      "examples": [],
+      "ms": 819
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "points": 5432,
+      "mismatches": 0,
+      "examples": [],
+      "ms": 3163
+    }
+  ],
+  "errors": []
+}

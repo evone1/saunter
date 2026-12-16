@@ -1,0 +1,89 @@
+// Builds data-src/phase04/schemas/phase04.schema.json from the Phase 04A proposal, extended for Phase 04B
+// (RegionProfile, BuildingRecipe, runtime-aligned BuildingOverride and StyleProfile, RegionProfile).
+// Usage: node scripts/phase04/build-schema.mjs
+import fs from 'node:fs'
+
+const base = JSON.parse(fs.readFileSync('artifacts/phase04a/feasibility/phase04-schemas.schema.json', 'utf8'))
+const d = structuredClone(base.$defs)
+const claim = value => ({ type: 'object', required: ['value', 'evidence'], properties: { value, evidence: { $ref: '#/$defs/EvidenceRef' }, confidence: { type: 'number', minimum: 0, maximum: 1 }, note: { type: 'string' } } })
+const num = { type: 'number' }, int = { type: 'integer' }, str = { type: 'string' }, bool = { type: 'boolean' }
+const pair = { type: 'array', items: num, minItems: 2, maxItems: 2 }
+const weighted = item => ({ type: 'array', minItems: 1, items: { type: 'object', required: ['value', 'weight'], properties: { value: item, weight: { type: 'number', exclusiveMinimum: 0 } } } })
+const hex = { type: 'string', pattern: '^#[0-9a-fA-F]{6}$' }
+
+d.EvidenceRef = { type: 'object', required: ['kind'], properties: { kind: { $ref: '#/$defs/Evidence' }, reference: str } }
+d.BuildingOverride = {
+  type: 'object', additionalProperties: false, properties: {
+    assetId: str, appearancePath: str, headingDegrees: num, offsetMeters: { type: 'array', items: num, minItems: 3, maxItems: 3 },
+    scale: { type: 'number', exclusiveMinimum: 0 }, reference: str, license: str,
+    groupIds: { type: 'array', items: { type: 'string', pattern: '^osm:(way|relation):[0-9]+$' }, uniqueItems: true },
+    bearingDegrees: { type: 'number', minimum: 0, exclusiveMaximum: 360 },
+    scale3: { type: 'array', items: { type: 'number', exclusiveMinimum: 0 }, minItems: 3, maxItems: 3 },
+    collision: { enum: ['footprint', 'proxy', 'none'] }, collisionProxyPath: str,
+    exclusionPolygon: { type: 'array', minItems: 3, items: pair },
+    precision: { type: 'object', additionalProperties: false, properties: { positionM: { type: 'number', minimum: 0 }, bearingDeg: { type: 'number', minimum: 0 }, method: { enum: ['surveyed', 'photogrammetry', 'manual-alignment', 'ai-estimated'] } } },
+    provenanceId: str,
+  },
+}
+d.StyleProfile = {
+  type: 'object', required: ['id', 'version', 'palette', 'textureSet', 'simplification', 'shading', 'lod'], properties: {
+    $type: { const: 'StyleProfile' }, schemaVersion: { const: 1 }, id: str, version: { type: 'string', pattern: '^[0-9]+\\.[0-9]+\\.[0-9]+$' },
+    runtimeArtProfile: str,
+    palette: { type: 'object', required: ['maxSaturation', 'wallLightness'], properties: { maxSaturation: { type: 'number', minimum: 0, maximum: 1 }, wallLightness: pair, shadowTint: hex, warmLight: hex } },
+    textureSet: { type: 'array', items: str, minItems: 1 },
+    simplification: { type: 'object', required: ['minFeatureM', 'ornamentPolicy'], properties: { minFeatureM: num, ornamentPolicy: { enum: ['keep', 'simplify', 'card'] } } },
+    shading: { type: 'object' }, lod: { type: 'object', required: ['nearDetailM', 'overviewUsesMassing'], properties: { nearDetailM: { type: 'number', minimum: 0 }, overviewUsesMassing: bool } },
+    generator: base.$defs.StyleProfile.properties.generator, bake: base.$defs.StyleProfile.properties.bake, outline: { type: 'object' },
+  },
+}
+const typology = {
+  type: 'object', required: ['label', 'module', 'storeys', 'roof', 'wallFinish'], properties: {
+    label: str, module: { enum: ['townhouse', 'shed', 'shelter', 'temple'] }, storeys: weighted(int), roof: weighted(str), wallFinish: weighted(str),
+    arcade: { type: 'object' }, balcony: { type: 'object' }, groundFloor: weighted(str), temple: { type: 'object' },
+  },
+}
+d.RegionProfile = {
+  type: 'object', required: ['$type', 'schemaVersion', 'id', 'label', 'evidenceDefault', 'sources', 'storeyHeightM', 'groundStoreyHeightM', 'palettes', 'typologyRules', 'typologies'],
+  properties: {
+    $type: { const: 'RegionProfile' }, schemaVersion: { const: 1 }, id: { type: 'string', pattern: '^[a-z0-9-]+$' }, label: str, climate: str, biome: str,
+    evidenceDefault: { enum: ['regional-template', 'data-inferred'] },
+    sources: { type: 'array', minItems: 1, items: { type: 'object', required: ['id', 'kind', 'license'], properties: { id: str, kind: str, license: str, note: str } } },
+    storeyHeightM: pair, groundStoreyHeightM: pair,
+    palettes: { type: 'object', additionalProperties: weighted(hex) },
+    typologyRules: { type: 'array', minItems: 1, items: { type: 'object', required: ['typology', 'priority', 'when'], properties: { typology: str, priority: num, when: { type: 'object' } } } },
+    typologies: { type: 'object', additionalProperties: typology },
+    streetFurniture: { type: 'array' }, vegetation: { type: 'object' },
+  },
+}
+d.BuildingRecipe = {
+  type: 'object',
+  required: ['schemaVersion', 'geographicFeatureId', 'tileId', 'regionProfileId', 'styleProfileId', 'seed', 'generator', 'footprint', 'typology', 'module', 'storeys', 'roof', 'palette'],
+  properties: {
+    $type: { const: 'BuildingRecipe' }, schemaVersion: { const: 1 }, geographicFeatureId: { type: 'string', pattern: '^osm:(way|relation):[0-9]+$' },
+    tileId: str, regionProfileId: str, styleProfileId: str, seed: int, generator: str, module: { enum: ['townhouse', 'shed', 'shelter', 'temple'] },
+    footprint: claim({ const: 'osm' }), typology: claim(str), storeys: claim({ type: 'integer', minimum: 1, maximum: 12 }),
+    groundStoreyHeightM: claim(num), storeyHeightM: claim(num), roof: claim(str), frontEdge: claim({ type: ['integer', 'null'] }),
+    arcade: claim({}), balconies: claim({}), groundFloor: claim(str), grilles: claim(bool), wallFinish: claim(str), palette: claim({ type: 'object' }),
+    rooftop: claim({}), airConditioners: claim(int), awning: claim(bool), pipes: claim(bool), signFrame: claim(bool), temple: claim({ type: 'object' }),
+  },
+}
+d.BuildingRecipeSet = {
+  type: 'object', required: ['$type', 'schemaVersion', 'tileId', 'regionProfileId', 'styleProfileId', 'generator', 'provenanceId', 'recipes'],
+  properties: { $type: { const: 'BuildingRecipeSet' }, schemaVersion: { const: 1 }, tileId: str, regionProfileId: str, styleProfileId: str, generator: str,
+    provenanceId: str, center: pair, radiusM: num, recipes: { type: 'object', additionalProperties: { $ref: '#/$defs/BuildingRecipe' } } },
+}
+// Phase 04B gate fields on existing records
+d.AssetProvenance.properties.inputs.items.properties.privacy = { enum: ['not-applicable', 'raw', 'blurred', 'cropped', 'rejected'] }
+d.AssetProvenance.properties.inputs.items.properties.allowsAIProcessing = { enum: ['yes', 'no', 'unclear'] }
+d.AssetProvenance.properties.tools.items.properties.outputTerms = { type: 'string', description: 'Terms attached to OUTPUTS (may differ from the code licence), e.g. weights licence.' }
+d.AssetProvenance.properties.tools.items.properties.weightsLicense = str
+d.ReconstructionAsset.properties.lodClass = { enum: ['landmark', 'building', 'prop'] }
+
+const schema = {
+  $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'https://saunter.local/schemas/phase04.schema.json',
+  title: 'Saunter Phase 04 data schemas (04B)', description: 'Extends the Phase 04A proposal. Each record type is a $defs entry; files name their type with $type or are validated by folder.',
+  $defs: d,
+}
+fs.mkdirSync('data-src/phase04/schemas', { recursive: true })
+fs.writeFileSync('data-src/phase04/schemas/phase04.schema.json', JSON.stringify(schema, null, 2) + '\n')
+console.log('wrote data-src/phase04/schemas/phase04.schema.json with', Object.keys(d).length, 'definitions')

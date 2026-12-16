@@ -1,0 +1,441 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Saunter Building Appearance v1 override",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "geographicFeatureId"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "geographicFeatureId": {
+      "pattern": "^osm:way:[0-9]+$",
+      "type": "string"
+    },
+    "type": {
+      "type": "object",
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "properties": {
+        "value": {
+          "enum": [
+            "bungalow",
+            "townhouse",
+            "guesthouse",
+            "shop",
+            "temple",
+            "harbor"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      }
+    },
+    "evidence": {
+      "$ref": "#/$defs/evidence"
+    },
+    "height": {
+      "type": "object",
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 2.1,
+          "maximum": 100
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      }
+    },
+    "floors": {
+      "type": "object",
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "properties": {
+        "value": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "type": "number",
+            "minimum": 1.5,
+            "maximum": 12
+          }
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      }
+    },
+    "roof": {
+      "type": "object",
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "properties": {
+        "value": {
+          "type": "object",
+          "required": [
+            "type",
+            "slopeDegrees",
+            "material",
+            "parapet"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "flat",
+                "shed",
+                "gabled",
+                "hipped"
+              ]
+            },
+            "slopeDegrees": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 65
+            },
+            "material": {
+              "type": "string"
+            },
+            "parapet": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "fieldEvidence": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/evidence"
+              }
+            }
+          }
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      }
+    },
+    "roofAttachments": {
+      "type": "object",
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attachment"
+          }
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      }
+    },
+    "facades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "edge"
+        ],
+        "properties": {
+          "edge": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "heading": {
+            "type": "object",
+            "required": [
+              "value",
+              "evidence"
+            ],
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "evidence": {
+                "$ref": "#/$defs/evidence"
+              }
+            }
+          },
+          "material": {
+            "type": "object",
+            "required": [
+              "value",
+              "evidence"
+            ],
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "evidence": {
+                "$ref": "#/$defs/evidence"
+              }
+            }
+          },
+          "texture": {
+            "type": "object",
+            "required": [
+              "value",
+              "evidence"
+            ],
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "^/assets/[\\w./-]+\\.(png|jpe?g|webp)$"
+              },
+              "evidence": {
+                "$ref": "#/$defs/evidence"
+              }
+            }
+          },
+          "openings": {
+            "type": "object",
+            "required": [
+              "value",
+              "evidence"
+            ],
+            "properties": {
+              "value": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/opening"
+                }
+              },
+              "evidence": {
+                "$ref": "#/$defs/evidence"
+              }
+            }
+          },
+          "attachments": {
+            "type": "object",
+            "required": [
+              "value",
+              "evidence"
+            ],
+            "properties": {
+              "value": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/attachment"
+                }
+              },
+              "evidence": {
+                "$ref": "#/$defs/evidence"
+              }
+            }
+          },
+          "trim": {
+            "type": "object",
+            "required": [
+              "value",
+              "evidence"
+            ],
+            "properties": {
+              "evidence": {
+                "$ref": "#/$defs/evidence"
+              },
+              "value": {
+                "type": "object",
+                "required": [
+                  "base",
+                  "accent",
+                  "cornice"
+                ],
+                "properties": {
+                  "base": {
+                    "type": "string"
+                  },
+                  "accent": {
+                    "type": "string"
+                  },
+                  "cornice": {
+                    "type": "boolean"
+                  },
+                  "vine": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "gis",
+            "photo-checked",
+            "measured",
+            "data-inferred",
+            "regional-template",
+            "unknown"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "photo-checked",
+                  "measured"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reference"
+            ]
+          }
+        }
+      ]
+    },
+    "opening": {
+      "type": "object",
+      "required": [
+        "kind",
+        "along",
+        "bottom",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "door",
+            "window",
+            "shutter",
+            "arcade"
+          ]
+        },
+        "along": {
+          "type": "number"
+        },
+        "bottom": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "style": {
+          "enum": [
+            "sliding",
+            "guarded",
+            "narrow",
+            "ribbon",
+            "casement",
+            "wood-door",
+            "metal-door",
+            "double-door",
+            "shop-glazing"
+          ]
+        },
+        "atlasCell": {"type":"string","pattern":"^[a-z][a-z0-9-]{1,45}$"},
+        "curtain": {
+          "type": "boolean"
+        }
+      }
+    },
+    "attachment": {
+      "type": "object",
+      "required": [
+        "kind",
+        "size"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "water-tank",
+            "air-conditioner",
+            "awning",
+            "sign",
+            "pipe",
+            "balcony",
+            "roof-vent"
+          ]
+        },
+        "assetId": {
+          "type": "string"
+        },
+        "size": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 50
+          }
+        },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "along": {
+          "type": "number"
+        },
+        "bottom": {
+          "type": "number"
+        },
+        "outward": {
+          "type": "number"
+        },
+        "headingDegrees": {
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "style": {
+          "enum": [
+            "masonry",
+            "glazed",
+            "metal-railing"
+          ]
+        }
+      }
+    }
+  }
+}

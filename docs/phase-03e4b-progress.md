@@ -1,0 +1,28 @@
+﻿# Phase 03E-4B 進度
+
+- 已確認工作區無 Git 中繼資料，原始場景檔、資產清單、Vite 設定、相機及實走腳本已備份。
+- 先拍攝 15 組 03E-4A 港區基準。原薄壁共 1,852 面，其中其他既有港池部分 312 面。首次修正 entrance-water 仍低於 DEM 約 0.27 m，保留初版於備份，最終相機改為 Y 2.65 m。
+- 白沙港 232294174 已接入新截面與三段 LOD。初拍發現直向 UV 超出貼圖導致拉線，已限定濕帶與乾壁的垂直取樣範圍。正更新正式驗收畫面。
+- 最終 15 組前後相機比較、近中遠景及截面／線框／UV／濕度圖已保存。近中遠為 3,612／1,806／1,204 三角形。TypeScript、場景、POI 及正式建置均通過。
+- 已執行固定相機比較與港池 On/Off 探針。開始專用 Radeon 880M 實走。期間暫停建置、截圖與軟體渲染。逐次檔案為 artifacts/saunter-phase03e4b-<route>-<variant>-run<n>-walk-benchmark.json。
+- 港池兩版比較 840 個探針，510 個為水域阻擋，通行與高度差異 0。新視覺結構在接地面與鏡頭障礙物清單的交集均為 0。港邊實走照片已保存。
+- 已落盤效能樣本 artifacts/saunter-phase03e4b-port-off-run1-walk-benchmark.json。
+- 已落盤效能樣本 artifacts/saunter-phase03e4b-port-on-run1-walk-benchmark.json。
+- 串行驗收命令已啟動，終端 session 38903。先完成白沙港 3 組、三民路及厚石礁岸各 1 組，之後才啟動軟體瀏覽器資源與 BVH 回歸。暫不需重跑已有效的樣本。
+- 已落盤效能樣本 artifacts/saunter-phase03e4b-port-off-run2-walk-benchmark.json。
+- 已落盤效能樣本 artifacts/saunter-phase03e4b-port-on-run2-walk-benchmark.json。
+- 已落盤效能樣本 artifacts/saunter-phase03e4b-port-off-run3-walk-benchmark.json。
+- 已落盤效能樣本 artifacts/saunter-phase03e4b-port-on-run3-walk-benchmark.json。
+- 白沙港主要路線 6 次均有有效 60 秒逐幀資料。3 次開啟版分別有 4,886／4,974／5,101 幀送繪新版港壁。對照／開啟平均 FPS 為 88.09／83.12，控制路線繼續採集中。
+- 已落盤效能樣本 artifacts/saunter-phase03e4b-street-off-run1-walk-benchmark.json。
+- 已落盤效能樣本 artifacts/saunter-phase03e4b-street-on-run1-walk-benchmark.json。
+- 三民路首組平均 FPS 接近，但開啟版 P99 33.4 → 41.7 ms，1% Low 23.35 → 19.47。遠景岸壁確實送繪，依規格需補兩組交錯樣本區分持續退化與單輪波動。
+- 已落盤效能樣本 artifacts/saunter-phase03e4b-reef-off-run1-walk-benchmark.json。
+- 已落盤效能樣本 artifacts/saunter-phase03e4b-reef-on-run1-walk-benchmark.json。
+- 十一圖幅、12 次跨圖幅切換、地球儀、兩種模式通過。兩次港壁送繪後離場各觀察到 6 個 Geometry、2 個 Material 和 2 張底色 Texture 釋放；厚石礁岸及植栽系統仍在。BVH 與角色綜合回歸正在收尾。
+- BVH 1,224 次零誤差、港池阻擋、行程保存與角色／道路／接縫／收藏／旅行冊回歸已完成。原驗收 session 38903 結束。三民路兩組補測單獨執行，session 87383。
+- 已落盤補測 artifacts/saunter-phase03e4b-street-off-run2-walk-benchmark.json。
+- 已落盤補測 artifacts/saunter-phase03e4b-street-on-run2-walk-benchmark.json。
+- 已落盤補測 artifacts/saunter-phase03e4b-street-off-run3-walk-benchmark.json。
+- 已落盤補測 artifacts/saunter-phase03e4b-street-on-run3-walk-benchmark.json。
+- 三民路補測完成，總計 14 筆有效 60 秒樣本。主線開啟 83.12 FPS，三民路開啟 64.93 FPS、P99 39.00 ms，較三民路對照 33.47 ms 多 5.53 ms。最終報告已更新，停在 Phase 03E-4B。

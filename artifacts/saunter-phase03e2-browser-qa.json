@@ -1,0 +1,137 @@
+{
+  "results": [
+    {
+      "id": "3826-E183000-N2469000",
+      "blocker": "",
+      "vrm": true,
+      "resources": {
+        "geometries": 40,
+        "textures": 70
+      },
+      "selected": 4
+    },
+    {
+      "id": "3826-E183000-N2470000",
+      "blocker": "",
+      "vrm": true,
+      "resources": {
+        "geometries": 43,
+        "textures": 69
+      },
+      "selected": 0
+    },
+    {
+      "id": "3826-E184000-N2469000",
+      "blocker": "",
+      "vrm": true,
+      "resources": {
+        "geometries": 42,
+        "textures": 73
+      },
+      "selected": 4
+    },
+    {
+      "id": "3826-E184000-N2470000",
+      "blocker": "",
+      "vrm": true,
+      "resources": {
+        "geometries": 39,
+        "textures": 67
+      },
+      "selected": 0
+    },
+    {
+      "id": "3826-E184000-N2471000",
+      "blocker": "",
+      "vrm": true,
+      "resources": {
+        "geometries": 40,
+        "textures": 69
+      },
+      "selected": 0
+    },
+    {
+      "id": "3826-E184000-N2472000",
+      "blocker": "",
+      "vrm": true,
+      "resources": {
+        "geometries": 49,
+        "textures": 71
+      },
+      "selected": 0
+    },
+    {
+      "id": "3826-E185000-N2470000",
+      "blocker": "",
+      "vrm": true,
+      "resources": {
+        "geometries": 50,
+        "textures": 73
+      },
+      "selected": 0
+    },
+    {
+      "id": "3826-E185000-N2471000",
+      "blocker": "",
+      "vrm": true,
+      "resources": {
+        "geometries": 39,
+        "textures": 69
+      },
+      "selected": 0
+    },
+    {
+      "id": "3826-E185000-N2472000",
+      "blocker": "",
+      "vrm": true,
+      "resources": {
+        "geometries": 39,
+        "textures": 69
+      },
+      "selected": 0
+    },
+    {
+      "id": "3826-E186000-N2471000",
+      "blocker": "",
+      "vrm": true,
+      "resources": {
+        "geometries": 37,
+        "textures": 66
+      },
+      "selected": 0
+    },
+    {
+      "id": "3826-E186000-N2472000",
+      "blocker": "",
+      "vrm": true,
+      "resources": {
+        "geometries": 55,
+        "textures": 79
+      },
+      "selected": 23
+    }
+  ],
+  "disposed": [
+    {
+      "geometry": {
+        "expected": 83,
+        "seen": 83
+      },
+      "material": {
+        "expected": 7,
+        "seen": 7
+      },
+      "texture": {
+        "expected": 4,
+        "seen": 4
+      }
+    }
+  ],
+  "camera": {
+    "desired": 6.5,
+    "actual": 4.533486517019765
+  },
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "fps": 2.2097748911926063,
+  "onePercentLow": 1.1764705882352942,
+  "frameTimeMs": 452.5347826086956,
+  "samples": 23,
+  "render": {
+    "frame": 55,
+    "calls": 113,
+    "triangles": 228264,
+    "points": 0,
+    "lines": 0
+  },
+  "textures": 76,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

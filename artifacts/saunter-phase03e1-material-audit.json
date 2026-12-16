@@ -1,0 +1,266 @@
+{
+  "output": "srgb",
+  "toneMapping": "ACES Filmic",
+  "baseColor": "srgb",
+  "normalAndRoughness": "linear data (NoColorSpace)",
+  "sky": {
+    "path": "/assets/environment/sky/summer-afternoon-band.webp",
+    "projection": "cloud-band"
+  },
+  "phase03Materials": [
+    {
+      "id": "plaster",
+      "baseColor": "/assets/environment/materials/plaster/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.87
+    },
+    {
+      "id": "tile",
+      "baseColor": "/assets/environment/materials/tile/base-color-runtime.webp",
+      "normalEnabled": true,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.64
+    },
+    {
+      "id": "metal",
+      "baseColor": "/assets/environment/materials/metal/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.77
+    },
+    {
+      "id": "brick",
+      "baseColor": "/assets/environment/materials/brick/base-color-runtime.webp",
+      "normalEnabled": true,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.89
+    },
+    {
+      "id": "wood",
+      "baseColor": "/assets/environment/materials/wood/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.82
+    },
+    {
+      "id": "asphalt",
+      "baseColor": "/assets/environment/materials/asphalt/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.94
+    },
+    {
+      "id": "concrete",
+      "baseColor": "/assets/environment/materials/concrete/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.9
+    },
+    {
+      "id": "grass",
+      "baseColor": "/assets/environment/materials/grass/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.96
+    },
+    {
+      "id": "soil",
+      "baseColor": "/assets/environment/materials/soil/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.94
+    },
+    {
+      "id": "sand",
+      "baseColor": "/assets/environment/materials/sand/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.95
+    },
+    {
+      "id": "rock",
+      "baseColor": "/assets/environment/materials/rock/base-color-runtime.webp",
+      "normalEnabled": true,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.93
+    },
+    {
+      "id": "bark",
+      "baseColor": "/assets/environment/materials/bark/base-color-runtime.webp",
+      "normalEnabled": true,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.91
+    },
+    {
+      "id": "paved-setts",
+      "baseColor": "/assets/environment/materials/paved-setts/base-color-phase03a-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "roughnessValue": 0.93
+    },
+    {
+      "id": "roof-red-tile",
+      "baseColor": "/assets/environment/materials/roof-red-tile/base-color-phase03c-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "roughnessValue": 0.91
+    },
+    {
+      "id": "roof-corrugated-metal",
+      "baseColor": "/assets/environment/materials/roof-corrugated-metal/base-color-phase03c-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "roughnessValue": 0.86
+    },
+    {
+      "id": "awning-fabric",
+      "baseColor": "/assets/environment/materials/awning-fabric/base-color-phase03c-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "roughnessValue": 0.96
+    },
+    {
+      "id": "ground-gravel",
+      "baseColor": "/assets/environment/materials/ground-gravel/base-color-phase03d-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "roughnessValue": 0.98
+    },
+    {
+      "id": "grass-meadow-blend",
+      "baseColor": "/assets/environment/materials/grass-meadow-blend/base-color-phase03d-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "roughnessValue": 0.97
+    },
+    {
+      "id": "port-quay-wall",
+      "baseColor": "/assets/environment/materials/port-quay-wall/base-color-phase03d-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "roughnessValue": 0.96
+    },
+    {
+      "id": "reef-cliff",
+      "baseColor": "/assets/environment/materials/reef-cliff/base-color-phase03d-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "roughnessValue": 0.95
+    }
+  ],
+  "traveler": {
+    "extensions": [
+      "KHR_texture_transform",
+      "KHR_materials_unlit",
+      "VRMC_vrm",
+      "VRMC_springBone",
+      "VRMC_materials_mtoon"
+    ],
+    "materialCounts": {
+      "MToon": 15
+    },
+    "observed": [
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      },
+      {
+        "type": "ShaderMaterial",
+        "toneMapped": true,
+        "map": "srgb"
+      }
+    ]
+  }
+}

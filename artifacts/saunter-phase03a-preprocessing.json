@@ -1,0 +1,355 @@
+{
+  "window-atlas": {
+    "sourceSize": [
+      1774,
+      887
+    ],
+    "size": [
+      4096,
+      2048
+    ],
+    "runtimeSize": [
+      2048,
+      1024
+    ],
+    "layout": [
+      4,
+      2
+    ],
+    "padding": 32,
+    "runtimePadding": 16,
+    "cells": {
+      "cloud-reflection": {
+        "label": "天空反射，無窗簾",
+        "sourceRect": [
+          19,
+          16,
+          434,
+          431
+        ],
+        "mode": "glazing",
+        "sourceAspect": 1.0,
+        "uv": [
+          0.0078125,
+          0.515625,
+          0.2421875,
+          0.984375
+        ]
+      },
+      "sheer-right": {
+        "label": "右側透光長簾與天空",
+        "sourceRect": [
+          461,
+          16,
+          876,
+          431
+        ],
+        "mode": "glazing",
+        "sourceAspect": 1.0,
+        "uv": [
+          0.2578125,
+          0.515625,
+          0.4921875,
+          0.984375
+        ]
+      },
+      "frosted-silhouette": {
+        "label": "磨砂玻璃與柔和室內輪廓",
+        "sourceRect": [
+          903,
+          16,
+          1318,
+          431
+        ],
+        "mode": "glazing",
+        "sourceAspect": 1.0,
+        "uv": [
+          0.5078125,
+          0.515625,
+          0.7421875,
+          0.984375
+        ]
+      },
+      "blue-side-curtain": {
+        "label": "深藍玻璃與右側直簾",
+        "sourceRect": [
+          1345,
+          16,
+          1759,
+          431
+        ],
+        "mode": "glazing",
+        "sourceAspect": 0.9975903614457832,
+        "uv": [
+          0.7578125,
+          0.515625,
+          0.9921875,
+          0.984375
+        ]
+      },
+      "swept-curtain": {
+        "label": "往右收束的弧形窗簾",
+        "sourceRect": [
+          19,
+          455,
+          434,
+          868
+        ],
+        "mode": "glazing",
+        "sourceAspect": 1.0048426150121066,
+        "uv": [
+          0.0078125,
+          0.015625,
+          0.2421875,
+          0.484375
+        ]
+      },
+      "muted-interior": {
+        "label": "深色室內與原圖暖燈",
+        "sourceRect": [
+          461,
+          455,
+          876,
+          868
+        ],
+        "mode": "glazing",
+        "sourceAspect": 1.0048426150121066,
+        "uv": [
+          0.2578125,
+          0.015625,
+          0.4921875,
+          0.484375
+        ]
+      },
+      "frosted-plain": {
+        "label": "柔霧磨砂玻璃",
+        "sourceRect": [
+          903,
+          455,
+          1318,
+          868
+        ],
+        "mode": "glazing",
+        "sourceAspect": 1.0048426150121066,
+        "uv": [
+          0.5078125,
+          0.015625,
+          0.7421875,
+          0.484375
+        ]
+      },
+      "wide-sheer": {
+        "label": "多片長簾與葉影",
+        "sourceRect": [
+          1345,
+          455,
+          1759,
+          868
+        ],
+        "mode": "glazing",
+        "sourceAspect": 1.0024213075060533,
+        "uv": [
+          0.7578125,
+          0.015625,
+          0.9921875,
+          0.484375
+        ]
+      }
+    },
+    "sourceHash": "0359e07dbace20ae4ce58b160b096145ad496634a60fcca15acbfe236fd5ab17"
+  },
+  "door-storefront-atlas": {
+    "sourceSize": [
+      1774,
+      887
+    ],
+    "size": [
+      4096,
+      4096
+    ],
+    "runtimeSize": [
+      2048,
+      2048
+    ],
+    "layout": [
+      4,
+      2
+    ],
+    "padding": 32,
+    "runtimePadding": 16,
+    "cells": {
+      "shutter-blue": {
+        "label": "藍灰色鐵捲門",
+        "sourceRect": [
+          44,
+          84,
+          400,
+          414
+        ],
+        "mode": "panel",
+        "sourceAspect": 1.0787878787878789,
+        "uv": [
+          0.0078125,
+          0.5078125,
+          0.2421875,
+          0.9921875
+        ]
+      },
+      "shutter-silver": {
+        "label": "銀灰色鐵捲門",
+        "sourceRect": [
+          484,
+          74,
+          845,
+          411
+        ],
+        "mode": "panel",
+        "sourceAspect": 1.0712166172106825,
+        "uv": [
+          0.2578125,
+          0.5078125,
+          0.4921875,
+          0.9921875
+        ]
+      },
+      "shutter-sliding-glass": {
+        "label": "半開鐵捲門與鋁框玻璃拉門",
+        "sourceRect": [
+          921,
+          26,
+          1293,
+          413
+        ],
+        "mode": "framed-insert",
+        "sourceAspect": 0.9612403100775194,
+        "uv": [
+          0.5078125,
+          0.5078125,
+          0.7421875,
+          0.9921875
+        ]
+      },
+      "arched-grille": {
+        "label": "雙扇拱形金屬格柵門",
+        "sourceRect": [
+          1385,
+          111,
+          1693,
+          414
+        ],
+        "mode": "framed-insert",
+        "sourceAspect": 1.0165016501650166,
+        "uv": [
+          0.7578125,
+          0.5078125,
+          0.9921875,
+          0.9921875
+        ]
+      },
+      "shop-display": {
+        "label": "玻璃店門與展示窗",
+        "sourceRect": [
+          40,
+          500,
+          408,
+          848
+        ],
+        "mode": "framed-insert",
+        "sourceAspect": 1.0574712643678161,
+        "uv": [
+          0.0078125,
+          0.0078125,
+          0.2421875,
+          0.4921875
+        ]
+      },
+      "diamond-grille": {
+        "label": "雙扇菱形金屬格柵門",
+        "sourceRect": [
+          485,
+          556,
+          845,
+          852
+        ],
+        "mode": "framed-insert",
+        "sourceAspect": 1.2162162162162162,
+        "uv": [
+          0.2578125,
+          0.0078125,
+          0.4921875,
+          0.4921875
+        ]
+      },
+      "metal-single": {
+        "label": "單扇金屬住宅門",
+        "sourceRect": [
+          1053,
+          550,
+          1203,
+          835
+        ],
+        "mode": "panel",
+        "sourceAspect": 0.5263157894736842,
+        "uv": [
+          0.5078125,
+          0.0078125,
+          0.7421875,
+          0.4921875
+        ]
+      },
+      "wood-double": {
+        "label": "木質雙開門",
+        "sourceRect": [
+          1382,
+          545,
+          1716,
+          853
+        ],
+        "mode": "panel",
+        "sourceAspect": 1.0844155844155845,
+        "uv": [
+          0.7578125,
+          0.0078125,
+          0.9921875,
+          0.4921875
+        ]
+      }
+    },
+    "sourceHash": "21b4cc11711acb70b0d45009d25dd14af7b1a6f6b7375ed142a5e3ac6c87d1b9"
+  },
+  "paved-setts": {
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "sourceRect": [
+      76,
+      404,
+      1215,
+      811
+    ],
+    "coverageMeters": [
+      1.84,
+      0.66
+    ],
+    "edgeBefore": [
+      36.68,
+      32.91
+    ],
+    "edgeAfter": [
+      0.0,
+      0.0
+    ],
+    "normalEnabled": false,
+    "roughnessEnabled": false,
+    "sourceHash": "b193696dc0796f1503d89610c0b519f3a4886b7084ec49f55123820db4138446"
+  }
+}

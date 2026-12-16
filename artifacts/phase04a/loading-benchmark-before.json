@@ -1,0 +1,917 @@
+{
+  "tag": "before",
+  "base": "http://127.0.0.1:5190/",
+  "environment": {
+    "browser": "HeadlessChrome 158 (ANGLE d3d11, GPU)",
+    "viewport": "1440x900 @1x",
+    "server": "vite dev",
+    "ocean": "default (B Balanced, no URL flags)",
+    "note": "Codex headless Chrome tabs on :9236/:9253 were still running during all runs"
+  },
+  "date": "2026-12-13T08:50:32.692Z",
+  "results": [
+    {
+      "tile": "harbor",
+      "id": "3826-E186000-N2472000",
+      "cache": "cold",
+      "run": 1,
+      "marks": {
+        "firstSceneFrame": 36956,
+        "coreWorldReady": 36956,
+        "playerReady": 36956,
+        "timeToExplore": 36956,
+        "nearbyDetailReady": 36956,
+        "backgroundComplete": 36956
+      },
+      "requests": 96,
+      "transferKB": 51404,
+      "decodedKB": 51376,
+      "longTasks": {
+        "count": 9,
+        "totalMs": 45381,
+        "maxMs": 24913,
+        "beforeExplore": 7,
+        "afterExplore": [
+          7331,
+          712
+        ]
+      },
+      "playFrames": {
+        "count": 328,
+        "p50": 17,
+        "p95": 17,
+        "max": 18,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 67,
+        "textures": 81,
+        "programs": 36,
+        "calls": 58,
+        "triangles": 302227
+      },
+      "heapMB": 251,
+      "stages": null,
+      "player": [
+        683.64,
+        1.04,
+        -723.44
+      ],
+      "error": null,
+      "wallMs": 52835
+    },
+    {
+      "tile": "harbor",
+      "id": "3826-E186000-N2472000",
+      "cache": "warm",
+      "run": 1,
+      "marks": {
+        "firstSceneFrame": 33103,
+        "coreWorldReady": 33103,
+        "playerReady": 33103,
+        "timeToExplore": 33103,
+        "nearbyDetailReady": 33103,
+        "backgroundComplete": 33103
+      },
+      "requests": 96,
+      "transferKB": 28,
+      "decodedKB": 33875,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 36293,
+        "maxMs": 21313,
+        "beforeExplore": 5,
+        "afterExplore": [
+          2196,
+          2248,
+          305
+        ]
+      },
+      "playFrames": {
+        "count": 344,
+        "p50": 17,
+        "p95": 17,
+        "max": 33,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 68,
+        "textures": 81,
+        "programs": 36,
+        "calls": 88,
+        "triangles": 410490
+      },
+      "heapMB": 259,
+      "stages": null,
+      "player": [
+        683.83,
+        1.04,
+        -723.31
+      ],
+      "error": null,
+      "wallMs": 43739
+    },
+    {
+      "tile": "reef",
+      "id": "3826-E184000-N2469000",
+      "cache": "cold",
+      "run": 1,
+      "marks": {
+        "firstSceneFrame": 16689,
+        "coreWorldReady": 16689,
+        "playerReady": 16689,
+        "timeToExplore": 16689,
+        "nearbyDetailReady": 16689,
+        "backgroundComplete": 16689
+      },
+      "requests": 86,
+      "transferKB": 47763,
+      "decodedKB": 47738,
+      "longTasks": {
+        "count": 9,
+        "totalMs": 20678,
+        "maxMs": 9343,
+        "beforeExplore": 7,
+        "afterExplore": [
+          2233,
+          1491
+        ]
+      },
+      "playFrames": {
+        "count": 322,
+        "p50": 17,
+        "p95": 17,
+        "max": 34,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 80,
+        "textures": 89,
+        "programs": 41,
+        "calls": 97,
+        "triangles": 181063
+      },
+      "heapMB": 198,
+      "stages": null,
+      "player": [
+        674.94,
+        5.55,
+        -755.89
+      ],
+      "error": null,
+      "wallMs": 27916
+    },
+    {
+      "tile": "reef",
+      "id": "3826-E184000-N2469000",
+      "cache": "warm",
+      "run": 1,
+      "marks": {
+        "firstSceneFrame": 15903,
+        "coreWorldReady": 15903,
+        "playerReady": 15903,
+        "timeToExplore": 15903,
+        "nearbyDetailReady": 15903,
+        "backgroundComplete": 15903
+      },
+      "requests": 86,
+      "transferKB": 25,
+      "decodedKB": 30238,
+      "longTasks": {
+        "count": 9,
+        "totalMs": 19359,
+        "maxMs": 9235,
+        "beforeExplore": 7,
+        "afterExplore": [
+          1979,
+          712
+        ]
+      },
+      "playFrames": {
+        "count": 323,
+        "p50": 17,
+        "p95": 17,
+        "max": 33,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 80,
+        "textures": 89,
+        "programs": 41,
+        "calls": 97,
+        "triangles": 181063
+      },
+      "heapMB": 207,
+      "stages": null,
+      "player": [
+        674.96,
+        5.56,
+        -755.91
+      ],
+      "error": null,
+      "wallMs": 26018
+    },
+    {
+      "tile": "cape",
+      "id": "3826-E183000-N2469000",
+      "cache": "cold",
+      "run": 1,
+      "marks": {
+        "firstSceneFrame": 13960,
+        "coreWorldReady": 13960,
+        "playerReady": 13960,
+        "timeToExplore": 13960,
+        "nearbyDetailReady": 13960,
+        "backgroundComplete": 13960
+      },
+      "requests": 93,
+      "transferKB": 49739,
+      "decodedKB": 49711,
+      "longTasks": {
+        "count": 9,
+        "totalMs": 17798,
+        "maxMs": 8506,
+        "beforeExplore": 6,
+        "afterExplore": [
+          1850,
+          1936,
+          1363
+        ]
+      },
+      "playFrames": {
+        "count": 327,
+        "p50": 17,
+        "p95": 17,
+        "max": 17,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 136,
+        "textures": 88,
+        "programs": 42,
+        "calls": 187,
+        "triangles": 240132
+      },
+      "heapMB": 205,
+      "stages": null,
+      "player": [
+        818.02,
+        16.14,
+        -584.22
+      ],
+      "error": null,
+      "wallMs": 24649
+    },
+    {
+      "tile": "cape",
+      "id": "3826-E183000-N2469000",
+      "cache": "warm",
+      "run": 1,
+      "marks": {
+        "firstSceneFrame": 14856,
+        "coreWorldReady": 14856,
+        "playerReady": 14856,
+        "timeToExplore": 14856,
+        "nearbyDetailReady": 14856,
+        "backgroundComplete": 14856
+      },
+      "requests": 93,
+      "transferKB": 27,
+      "decodedKB": 32211,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 18994,
+        "maxMs": 9201,
+        "beforeExplore": 6,
+        "afterExplore": [
+          2601,
+          912
+        ]
+      },
+      "playFrames": {
+        "count": 321,
+        "p50": 17,
+        "p95": 17,
+        "max": 34,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 136,
+        "textures": 88,
+        "programs": 42,
+        "calls": 187,
+        "triangles": 240132
+      },
+      "heapMB": 296,
+      "stages": null,
+      "player": [
+        818.02,
+        16.14,
+        -584.23
+      ],
+      "error": null,
+      "wallMs": 25999
+    },
+    {
+      "tile": "harbor",
+      "id": "3826-E186000-N2472000",
+      "cache": "cold",
+      "run": 2,
+      "marks": {
+        "firstSceneFrame": 37175,
+        "coreWorldReady": 37175,
+        "playerReady": 37175,
+        "timeToExplore": 37175,
+        "nearbyDetailReady": 37175,
+        "backgroundComplete": 37175
+      },
+      "requests": 96,
+      "transferKB": 51404,
+      "decodedKB": 51376,
+      "longTasks": {
+        "count": 9,
+        "totalMs": 40466,
+        "maxMs": 25089,
+        "beforeExplore": 7,
+        "afterExplore": [
+          2441,
+          324
+        ]
+      },
+      "playFrames": {
+        "count": 345,
+        "p50": 17,
+        "p95": 17,
+        "max": 33,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 68,
+        "textures": 81,
+        "programs": 36,
+        "calls": 58,
+        "triangles": 302227
+      },
+      "heapMB": 268,
+      "stages": null,
+      "player": [
+        683.83,
+        1.04,
+        -723.31
+      ],
+      "error": null,
+      "wallMs": 48080
+    },
+    {
+      "tile": "harbor",
+      "id": "3826-E186000-N2472000",
+      "cache": "warm",
+      "run": 2,
+      "marks": {
+        "firstSceneFrame": 31993,
+        "coreWorldReady": 31993,
+        "playerReady": 31993,
+        "timeToExplore": 31993,
+        "nearbyDetailReady": 31993,
+        "backgroundComplete": 31993
+      },
+      "requests": 96,
+      "transferKB": 28,
+      "decodedKB": 33875,
+      "longTasks": {
+        "count": 9,
+        "totalMs": 35408,
+        "maxMs": 20521,
+        "beforeExplore": 7,
+        "afterExplore": [
+          2275,
+          307
+        ]
+      },
+      "playFrames": {
+        "count": 347,
+        "p50": 17,
+        "p95": 17,
+        "max": 33,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 68,
+        "textures": 81,
+        "programs": 36,
+        "calls": 58,
+        "triangles": 302227
+      },
+      "heapMB": 242,
+      "stages": null,
+      "player": [
+        683.83,
+        1.04,
+        -723.31
+      ],
+      "error": null,
+      "wallMs": 42664
+    },
+    {
+      "tile": "reef",
+      "id": "3826-E184000-N2469000",
+      "cache": "cold",
+      "run": 2,
+      "marks": {
+        "firstSceneFrame": 16866,
+        "coreWorldReady": 16866,
+        "playerReady": 16866,
+        "timeToExplore": 16866,
+        "nearbyDetailReady": 16866,
+        "backgroundComplete": 16866
+      },
+      "requests": 86,
+      "transferKB": 47763,
+      "decodedKB": 47738,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 20180,
+        "maxMs": 9564,
+        "beforeExplore": 6,
+        "afterExplore": [
+          2111,
+          771
+        ]
+      },
+      "playFrames": {
+        "count": 328,
+        "p50": 17,
+        "p95": 17,
+        "max": 34,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 80,
+        "textures": 89,
+        "programs": 41,
+        "calls": 97,
+        "triangles": 181063
+      },
+      "heapMB": 186,
+      "stages": null,
+      "player": [
+        674.96,
+        5.56,
+        -755.91
+      ],
+      "error": null,
+      "wallMs": 27313
+    },
+    {
+      "tile": "reef",
+      "id": "3826-E184000-N2469000",
+      "cache": "warm",
+      "run": 2,
+      "marks": {
+        "firstSceneFrame": 16465,
+        "coreWorldReady": 16465,
+        "playerReady": 16465,
+        "timeToExplore": 16465,
+        "nearbyDetailReady": 16465,
+        "backgroundComplete": 16465
+      },
+      "requests": 86,
+      "transferKB": 25,
+      "decodedKB": 30238,
+      "longTasks": {
+        "count": 9,
+        "totalMs": 20018,
+        "maxMs": 9583,
+        "beforeExplore": 7,
+        "afterExplore": [
+          2027,
+          739
+        ]
+      },
+      "playFrames": {
+        "count": 327,
+        "p50": 17,
+        "p95": 17,
+        "max": 17,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 80,
+        "textures": 89,
+        "programs": 41,
+        "calls": 97,
+        "triangles": 181063
+      },
+      "heapMB": 312,
+      "stages": null,
+      "player": [
+        674.94,
+        5.55,
+        -755.89
+      ],
+      "error": null,
+      "wallMs": 26770
+    },
+    {
+      "tile": "cape",
+      "id": "3826-E183000-N2469000",
+      "cache": "cold",
+      "run": 2,
+      "marks": {
+        "firstSceneFrame": 14354,
+        "coreWorldReady": 14354,
+        "playerReady": 14354,
+        "timeToExplore": 14354,
+        "nearbyDetailReady": 14354,
+        "backgroundComplete": 14354
+      },
+      "requests": 93,
+      "transferKB": 49739,
+      "decodedKB": 49711,
+      "longTasks": {
+        "count": 9,
+        "totalMs": 17233,
+        "maxMs": 8416,
+        "beforeExplore": 7,
+        "afterExplore": [
+          2041,
+          794
+        ]
+      },
+      "playFrames": {
+        "count": 328,
+        "p50": 17,
+        "p95": 17,
+        "max": 33,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 136,
+        "textures": 88,
+        "programs": 42,
+        "calls": 187,
+        "triangles": 240132
+      },
+      "heapMB": 196,
+      "stages": null,
+      "player": [
+        818.02,
+        16.14,
+        -584.23
+      ],
+      "error": null,
+      "wallMs": 24599
+    },
+    {
+      "tile": "cape",
+      "id": "3826-E183000-N2469000",
+      "cache": "warm",
+      "run": 2,
+      "marks": {
+        "firstSceneFrame": 13602,
+        "coreWorldReady": 13602,
+        "playerReady": 13602,
+        "timeToExplore": 13602,
+        "nearbyDetailReady": 13602,
+        "backgroundComplete": 13602
+      },
+      "requests": 93,
+      "transferKB": 27,
+      "decodedKB": 32211,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 16901,
+        "maxMs": 8307,
+        "beforeExplore": 6,
+        "afterExplore": [
+          1958,
+          780
+        ]
+      },
+      "playFrames": {
+        "count": 328,
+        "p50": 17,
+        "p95": 17,
+        "max": 33,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 136,
+        "textures": 88,
+        "programs": 42,
+        "calls": 187,
+        "triangles": 240132
+      },
+      "heapMB": 299,
+      "stages": null,
+      "player": [
+        818.02,
+        16.14,
+        -584.23
+      ],
+      "error": null,
+      "wallMs": 23723
+    },
+    {
+      "tile": "harbor",
+      "id": "3826-E186000-N2472000",
+      "cache": "cold",
+      "run": 3,
+      "marks": {
+        "firstSceneFrame": 36241,
+        "coreWorldReady": 36241,
+        "playerReady": 36241,
+        "timeToExplore": 36241,
+        "nearbyDetailReady": 36241,
+        "backgroundComplete": 36241
+      },
+      "requests": 96,
+      "transferKB": 51404,
+      "decodedKB": 51376,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 39973,
+        "maxMs": 24850,
+        "beforeExplore": 6,
+        "afterExplore": [
+          2372,
+          310
+        ]
+      },
+      "playFrames": {
+        "count": 345,
+        "p50": 17,
+        "p95": 17,
+        "max": 17,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 67,
+        "textures": 81,
+        "programs": 36,
+        "calls": 58,
+        "triangles": 302227
+      },
+      "heapMB": 258,
+      "stages": null,
+      "player": [
+        683.83,
+        1.04,
+        -723.31
+      ],
+      "error": null,
+      "wallMs": 47049
+    },
+    {
+      "tile": "harbor",
+      "id": "3826-E186000-N2472000",
+      "cache": "warm",
+      "run": 3,
+      "marks": {
+        "firstSceneFrame": 33337,
+        "coreWorldReady": 33337,
+        "playerReady": 33337,
+        "timeToExplore": 33337,
+        "nearbyDetailReady": 33337,
+        "backgroundComplete": 33337
+      },
+      "requests": 96,
+      "transferKB": 28,
+      "decodedKB": 33875,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 36832,
+        "maxMs": 21342,
+        "beforeExplore": 6,
+        "afterExplore": [
+          2298,
+          290
+        ]
+      },
+      "playFrames": {
+        "count": 347,
+        "p50": 17,
+        "p95": 17,
+        "max": 33,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 68,
+        "textures": 81,
+        "programs": 36,
+        "calls": 58,
+        "triangles": 302227
+      },
+      "heapMB": 449,
+      "stages": null,
+      "player": [
+        683.85,
+        1.04,
+        -723.29
+      ],
+      "error": null,
+      "wallMs": 44055
+    },
+    {
+      "tile": "reef",
+      "id": "3826-E184000-N2469000",
+      "cache": "cold",
+      "run": 3,
+      "marks": {
+        "firstSceneFrame": 16797,
+        "coreWorldReady": 16797,
+        "playerReady": 16797,
+        "timeToExplore": 16797,
+        "nearbyDetailReady": 16797,
+        "backgroundComplete": 16797
+      },
+      "requests": 86,
+      "transferKB": 47763,
+      "decodedKB": 47738,
+      "longTasks": {
+        "count": 10,
+        "totalMs": 19927,
+        "maxMs": 9535,
+        "beforeExplore": 7,
+        "afterExplore": [
+          2028,
+          50,
+          728
+        ]
+      },
+      "playFrames": {
+        "count": 329,
+        "p50": 17,
+        "p95": 17,
+        "max": 33,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 80,
+        "textures": 89,
+        "programs": 41,
+        "calls": 97,
+        "triangles": 181063
+      },
+      "heapMB": 181,
+      "stages": null,
+      "player": [
+        674.96,
+        5.56,
+        -755.91
+      ],
+      "error": null,
+      "wallMs": 27082
+    },
+    {
+      "tile": "reef",
+      "id": "3826-E184000-N2469000",
+      "cache": "warm",
+      "run": 3,
+      "marks": {
+        "firstSceneFrame": 16421,
+        "coreWorldReady": 16421,
+        "playerReady": 16421,
+        "timeToExplore": 16421,
+        "nearbyDetailReady": 16421,
+        "backgroundComplete": 16421
+      },
+      "requests": 86,
+      "transferKB": 25,
+      "decodedKB": 30238,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 19804,
+        "maxMs": 9471,
+        "beforeExplore": 6,
+        "afterExplore": [
+          2021,
+          709
+        ]
+      },
+      "playFrames": {
+        "count": 326,
+        "p50": 17,
+        "p95": 17,
+        "max": 33,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 80,
+        "textures": 89,
+        "programs": 41,
+        "calls": 97,
+        "triangles": 181063
+      },
+      "heapMB": 303,
+      "stages": null,
+      "player": [
+        674.96,
+        5.56,
+        -755.91
+      ],
+      "error": null,
+      "wallMs": 26654
+    },
+    {
+      "tile": "cape",
+      "id": "3826-E183000-N2469000",
+      "cache": "cold",
+      "run": 3,
+      "marks": {
+        "firstSceneFrame": 14099,
+        "coreWorldReady": 14099,
+        "playerReady": 14099,
+        "timeToExplore": 14099,
+        "nearbyDetailReady": 14099,
+        "backgroundComplete": 14099
+      },
+      "requests": 93,
+      "transferKB": 49739,
+      "decodedKB": 49711,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 17212,
+        "maxMs": 8442,
+        "beforeExplore": 6,
+        "afterExplore": [
+          2037,
+          794
+        ]
+      },
+      "playFrames": {
+        "count": 322,
+        "p50": 17,
+        "p95": 17,
+        "max": 33,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 136,
+        "textures": 88,
+        "programs": 42,
+        "calls": 187,
+        "triangles": 240132
+      },
+      "heapMB": 192,
+      "stages": null,
+      "player": [
+        818.02,
+        16.14,
+        -584.22
+      ],
+      "error": null,
+      "wallMs": 24369
+    },
+    {
+      "tile": "cape",
+      "id": "3826-E183000-N2469000",
+      "cache": "warm",
+      "run": 3,
+      "marks": {
+        "firstSceneFrame": 14109,
+        "coreWorldReady": 14109,
+        "playerReady": 14109,
+        "timeToExplore": 14109,
+        "nearbyDetailReady": 14109,
+        "backgroundComplete": 14109
+      },
+      "requests": 93,
+      "transferKB": 27,
+      "decodedKB": 36874,
+      "longTasks": {
+        "count": 8,
+        "totalMs": 17461,
+        "maxMs": 8781,
+        "beforeExplore": 6,
+        "afterExplore": [
+          1967,
+          788
+        ]
+      },
+      "playFrames": {
+        "count": 326,
+        "p50": 17,
+        "p95": 17,
+        "max": 33,
+        "over50": 0
+      },
+      "gpu": {
+        "geometries": 136,
+        "textures": 88,
+        "programs": 42,
+        "calls": 187,
+        "triangles": 240132
+      },
+      "heapMB": 201,
+      "stages": null,
+      "player": [
+        818.03,
+        16.14,
+        -584.26
+      ],
+      "error": null,
+      "wallMs": 24314
+    }
+  ]
+}

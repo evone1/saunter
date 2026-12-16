@@ -1,0 +1,1036 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "saunter/phase04/schemas",
+ "title": "Saunter Phase 04 offline reconstruction schemas (proposal, Phase 04A)",
+ "description": "Design proposal only; not wired into the runtime. Bearings in degrees clockwise from north. ai-estimated must never be auto-promoted.",
+ "$defs": {
+  "Evidence": {
+   "enum": [
+    "gis",
+    "gis-traced",
+    "measured",
+    "photo-checked",
+    "ai-estimated",
+    "regional-template",
+    "data-inferred",
+    "manual",
+    "unknown"
+   ]
+  },
+  "Claim": {
+   "type": "object",
+   "required": [
+    "value",
+    "evidence"
+   ],
+   "properties": {
+    "value": {},
+    "evidence": {
+     "$ref": "#/$defs/Evidence"
+    },
+    "confidence": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "sourceIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "StreetImageRecord": {
+   "type": "object",
+   "required": [
+    "id",
+    "source",
+    "capturedAt",
+    "retrievedAt",
+    "author",
+    "license",
+    "licenseUrl",
+    "allowsDerivatives",
+    "shareAlike",
+    "allowsAIProcessing",
+    "width",
+    "height",
+    "privacy"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "source": {
+     "enum": [
+      "user",
+      "commons",
+      "mapillary",
+      "kartaview",
+      "nlsc",
+      "other"
+     ]
+    },
+    "sourceUrl": {
+     "type": "string"
+    },
+    "capturedAt": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "retrievedAt": {
+     "type": "string"
+    },
+    "author": {
+     "type": "string"
+    },
+    "license": {
+     "type": "string"
+    },
+    "licenseUrl": {
+     "type": "string"
+    },
+    "allowsDerivatives": {
+     "type": "boolean"
+    },
+    "shareAlike": {
+     "type": "boolean"
+    },
+    "allowsAIProcessing": {
+     "enum": [
+      "yes",
+      "no",
+      "unclear"
+     ]
+    },
+    "width": {
+     "type": "integer"
+    },
+    "height": {
+     "type": "integer"
+    },
+    "gps": {
+     "type": "object",
+     "required": [
+      "lat",
+      "lon"
+     ],
+     "properties": {
+      "lat": {
+       "type": "number"
+      },
+      "lon": {
+       "type": "number"
+      },
+      "alt": {
+       "type": "number"
+      },
+      "accuracyM": {
+       "type": "number"
+      }
+     }
+    },
+    "headingDeg": {
+     "type": "number"
+    },
+    "pitchDeg": {
+     "type": "number"
+    },
+    "camera": {
+     "type": "object",
+     "required": [],
+     "properties": {
+      "make": {
+       "type": "string"
+      },
+      "model": {
+       "type": "string"
+      },
+      "focalLengthMm": {
+       "type": "number"
+      },
+      "focal35mm": {
+       "type": "number"
+      },
+      "sensorWidthMm": {
+       "type": "number"
+      }
+     }
+    },
+    "sequenceId": {
+     "type": "string"
+    },
+    "sequenceIndex": {
+     "type": "integer"
+    },
+    "privacy": {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "raw",
+        "blurred",
+        "cropped",
+        "rejected"
+       ]
+      },
+      "method": {
+       "type": "string"
+      },
+      "checkedBy": {
+       "type": "string"
+      }
+     }
+    },
+    "storagePath": {
+     "type": "string"
+    },
+    "areaTags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "CameraPose": {
+   "type": "object",
+   "required": [
+    "imageId",
+    "crs",
+    "position",
+    "rotation",
+    "method",
+    "georegistration",
+    "evidence"
+   ],
+   "properties": {
+    "imageId": {
+     "type": "string"
+    },
+    "crs": {
+     "type": "string"
+    },
+    "position": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "rotation": {
+     "oneOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 4,
+       "maxItems": 4
+      },
+      {
+       "type": "object",
+       "required": [
+        "headingDeg"
+       ],
+       "properties": {
+        "headingDeg": {
+         "type": "number"
+        },
+        "pitchDeg": {
+         "type": "number"
+        },
+        "rollDeg": {
+         "type": "number"
+        }
+       }
+      }
+     ]
+    },
+    "intrinsics": {
+     "type": "object",
+     "required": [
+      "model"
+     ],
+     "properties": {
+      "fx": {
+       "type": "number"
+      },
+      "fy": {
+       "type": "number"
+      },
+      "cx": {
+       "type": "number"
+      },
+      "cy": {
+       "type": "number"
+      },
+      "k1": {
+       "type": "number"
+      },
+      "k2": {
+       "type": "number"
+      },
+      "model": {
+       "type": "string"
+      }
+     }
+    },
+    "method": {
+     "enum": [
+      "exif-gps",
+      "sfm-colmap",
+      "learned-mapanything",
+      "learned-vggt",
+      "manual"
+     ]
+    },
+    "reprojectionErrorPx": {
+     "type": "number"
+    },
+    "georegistration": {
+     "type": "object",
+     "required": [
+      "method"
+     ],
+     "properties": {
+      "method": {
+       "enum": [
+        "gps-prior",
+        "gcp",
+        "manual-align"
+       ]
+      },
+      "residualM": {
+       "type": "number"
+      }
+     }
+    },
+    "evidence": {
+     "$ref": "#/$defs/Evidence"
+    }
+   }
+  },
+  "SemanticObservation": {
+   "type": "object",
+   "required": [
+    "id",
+    "imageId",
+    "model",
+    "label",
+    "confidence",
+    "viewType",
+    "evidenceType",
+    "reviewed"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "imageId": {
+     "type": "string"
+    },
+    "model": {
+     "type": "object",
+     "required": [
+      "name",
+      "version",
+      "weightsLicense"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "version": {
+       "type": "string"
+      },
+      "weightsLicense": {
+       "type": "string"
+      }
+     }
+    },
+    "label": {
+     "type": "string"
+    },
+    "canonicalClass": {
+     "type": "string"
+    },
+    "instanceId": {
+     "type": "string"
+    },
+    "bbox": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 4,
+     "maxItems": 4
+    },
+    "maskPath": {
+     "type": "string"
+    },
+    "depth": {
+     "type": "object",
+     "required": [
+      "kind"
+     ],
+     "properties": {
+      "kind": {
+       "enum": [
+        "relative",
+        "metric"
+       ]
+      },
+      "medianM": {
+       "type": "number"
+      },
+      "scaleAnchoredBy": {
+       "type": "string"
+      }
+     }
+    },
+    "estimatedSizeM": {
+     "$ref": "#/$defs/Claim"
+    },
+    "estimatedHeadingDeg": {
+     "$ref": "#/$defs/Claim"
+    },
+    "worldPosition": {
+     "$ref": "#/$defs/Claim"
+    },
+    "confidence": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "viewType": {
+     "enum": [
+      "single-view",
+      "multi-view"
+     ]
+    },
+    "evidenceType": {
+     "enum": [
+      "single-view-ai",
+      "multi-view-ai",
+      "manual"
+     ]
+    },
+    "reviewed": {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "pending",
+        "accepted",
+        "rejected"
+       ]
+      },
+      "by": {
+       "type": "string"
+      },
+      "at": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "SceneObject": {
+   "type": "object",
+   "required": [
+    "id",
+    "kind",
+    "tileId",
+    "position",
+    "headingDeg",
+    "sizeM",
+    "collision",
+    "precision",
+    "provenanceId"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "building",
+      "building-part",
+      "street-furniture",
+      "vegetation",
+      "signage",
+      "vehicle",
+      "decoration"
+     ]
+    },
+    "gisRef": {
+     "type": "string"
+    },
+    "tileId": {
+     "type": "string"
+    },
+    "position": {
+     "$ref": "#/$defs/Claim"
+    },
+    "headingDeg": {
+     "$ref": "#/$defs/Claim"
+    },
+    "sizeM": {
+     "$ref": "#/$defs/Claim"
+    },
+    "attributes": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/Claim"
+     }
+    },
+    "observationIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "assetId": {
+     "type": "string"
+    },
+    "collision": {
+     "enum": [
+      "none",
+      "footprint",
+      "proxy-polygon",
+      "proxy-mesh"
+     ]
+    },
+    "exclusionPolygon": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "precision": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "provenanceId": {
+     "type": "string"
+    }
+   }
+  },
+  "ReconstructionAsset": {
+   "type": "object",
+   "required": [
+    "assetId",
+    "method",
+    "files",
+    "boundsM",
+    "pivot",
+    "forward",
+    "triangles",
+    "bytes",
+    "styleProfileId",
+    "provenanceId",
+    "status"
+   ],
+   "properties": {
+    "assetId": {
+     "type": "string"
+    },
+    "method": {
+     "enum": [
+      "procedural",
+      "photo-calibrated",
+      "photogrammetry",
+      "gaussian-splat",
+      "ai-image-to-3d",
+      "manual-model"
+     ]
+    },
+    "files": {
+     "type": "object",
+     "required": [
+      "glb"
+     ],
+     "properties": {
+      "glb": {
+       "type": "string"
+      },
+      "lod": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "path",
+         "maxDistanceM",
+         "triangles"
+        ],
+        "properties": {
+         "path": {
+          "type": "string"
+         },
+         "maxDistanceM": {
+          "type": "number"
+         },
+         "triangles": {
+          "type": "integer"
+         }
+        }
+       }
+      },
+      "textures": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "boundsM": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "pivot": {
+     "type": "string"
+    },
+    "forward": {
+     "type": "string"
+    },
+    "triangles": {
+     "type": "integer"
+    },
+    "bytes": {
+     "type": "integer"
+    },
+    "collisionProxy": {
+     "type": "object",
+     "required": [
+      "kind",
+      "path"
+     ],
+     "properties": {
+      "kind": {
+       "enum": [
+        "polygon",
+        "mesh"
+       ]
+      },
+      "path": {
+       "type": "string"
+      }
+     }
+    },
+    "aiEstimatedRegions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "styleProfileId": {
+     "type": "string"
+    },
+    "provenanceId": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "draft",
+      "review",
+      "ready",
+      "rejected"
+     ]
+    }
+   }
+  },
+  "BuildingOverride": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "assetId": {
+     "type": "string"
+    },
+    "appearancePath": {
+     "type": "string"
+    },
+    "headingDegrees": {
+     "type": "number"
+    },
+    "offsetMeters": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "scale": {
+     "type": "number"
+    },
+    "reference": {
+     "type": "string"
+    },
+    "license": {
+     "type": "string"
+    },
+    "groupIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "scale3": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "collision": {
+     "enum": [
+      "footprint",
+      "proxy-polygon",
+      "proxy-mesh"
+     ]
+    },
+    "collisionProxyPath": {
+     "type": "string"
+    },
+    "exclusionPolygon": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "precision": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "provenanceId": {
+     "type": "string"
+    }
+   }
+  },
+  "StreetSegment": {
+   "type": "object",
+   "required": [
+    "segmentId",
+    "osmWayId",
+    "visualOnly"
+   ],
+   "properties": {
+    "segmentId": {
+     "type": "string"
+    },
+    "osmWayId": {
+     "type": "integer"
+    },
+    "widthM": {
+     "$ref": "#/$defs/Claim"
+    },
+    "surface": {
+     "$ref": "#/$defs/Claim"
+    },
+    "curb": {
+     "$ref": "#/$defs/Claim"
+    },
+    "gutter": {
+     "$ref": "#/$defs/Claim"
+    },
+    "arcade": {
+     "$ref": "#/$defs/Claim"
+    },
+    "frontageObjects": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "visualOnly": {
+     "const": true
+    }
+   }
+  },
+  "SceneChunk": {
+   "type": "object",
+   "required": [
+    "chunkId",
+    "tileId",
+    "boundsLocal",
+    "assets",
+    "loadRadiusM",
+    "unloadRadiusM",
+    "budget"
+   ],
+   "properties": {
+    "chunkId": {
+     "type": "string"
+    },
+    "tileId": {
+     "type": "string"
+    },
+    "boundsLocal": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 4,
+     "maxItems": 4
+    },
+    "assets": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "loadRadiusM": {
+     "type": "number"
+    },
+    "unloadRadiusM": {
+     "type": "number"
+    },
+    "budget": {
+     "type": "object",
+     "required": [
+      "triangles",
+      "bytes",
+      "drawCalls"
+     ],
+     "properties": {
+      "triangles": {
+       "type": "integer"
+      },
+      "bytes": {
+       "type": "integer"
+      },
+      "drawCalls": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  },
+  "AssetProvenance": {
+   "type": "object",
+   "required": [
+    "id",
+    "inputs",
+    "licenseChain",
+    "outputLicense",
+    "attribution",
+    "tools",
+    "aiUsed",
+    "createdAt",
+    "createdBy"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "inputs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "kind",
+       "id",
+       "license"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "image",
+         "gis",
+         "model-output",
+         "manual"
+        ]
+       },
+       "id": {
+        "type": "string"
+       },
+       "license": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "licenseChain": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "outputLicense": {
+     "type": "string"
+    },
+    "attribution": {
+     "type": "string"
+    },
+    "tools": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "version",
+       "license"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "version": {
+        "type": "string"
+       },
+       "license": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "aiUsed": {
+     "type": "boolean"
+    },
+    "aiFields": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "createdAt": {
+     "type": "string"
+    },
+    "createdBy": {
+     "type": "string"
+    },
+    "reviewedBy": {
+     "type": "string"
+    },
+    "reviewedAt": {
+     "type": "string"
+    }
+   }
+  },
+  "StyleProfile": {
+   "type": "object",
+   "required": [
+    "id",
+    "palette",
+    "textureSet",
+    "simplification",
+    "version"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "palette": {
+     "type": "object"
+    },
+    "textureSet": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "simplification": {
+     "type": "object",
+     "required": [
+      "minFeatureM",
+      "ornamentPolicy"
+     ],
+     "properties": {
+      "minFeatureM": {
+       "type": "number"
+      },
+      "ornamentPolicy": {
+       "enum": [
+        "keep",
+        "simplify",
+        "card"
+       ]
+      }
+     }
+    },
+    "generator": {
+     "type": "object",
+     "required": [
+      "model",
+      "license",
+      "seed"
+     ],
+     "properties": {
+      "model": {
+       "type": "string"
+      },
+      "license": {
+       "type": "string"
+      },
+      "controlnet": {
+       "type": "string"
+      },
+      "seed": {
+       "type": "integer"
+      },
+      "promptTemplate": {
+       "type": "string"
+      },
+      "negativePrompt": {
+       "type": "string"
+      }
+     }
+    },
+    "bake": {
+     "type": "object",
+     "required": [],
+     "properties": {
+      "ao": {
+       "type": "boolean"
+      },
+      "curvature": {
+       "type": "boolean"
+      },
+      "outline": {
+       "type": "boolean"
+      }
+     }
+    },
+    "version": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

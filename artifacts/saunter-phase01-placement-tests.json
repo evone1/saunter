@@ -1,0 +1,95 @@
+[
+  {
+    "name": "3826-E183000-N2469000",
+    "port": [],
+    "parked": [
+      {
+        "asset": "scooter",
+        "paved": true,
+        "blocked": ""
+      },
+      {
+        "asset": "planter",
+        "paved": true,
+        "blocked": ""
+      },
+      {
+        "asset": "bicycle",
+        "paved": true,
+        "blocked": ""
+      },
+      {
+        "asset": "planter-concrete",
+        "paved": true,
+        "blocked": ""
+      },
+      {
+        "asset": "scooter",
+        "paved": true,
+        "blocked": ""
+      }
+    ],
+    "quay": true,
+    "boatMounted": false
+  },
+  {
+    "name": "3826-E184000-N2469000",
+    "port": [],
+    "parked": [],
+    "quay": false,
+    "boatMounted": false
+  },
+  {
+    "name": "3826-E186000-N2472000",
+    "boat": [
+      540.8999999999942,
+      758.4900000002235
+    ],
+    "boatBlocker": "WATER_COLLISION",
+    "port": [
+      {
+        "point": [
+          591.5,
+          803.5
+        ],
+        "block": ""
+      },
+      {
+        "point": [
+          596,
+          809.5
+        ],
+        "block": ""
+      }
+    ],
+    "parked": [
+      {
+        "asset": "scooter",
+        "paved": true,
+        "blocked": ""
+      },
+      {
+        "asset": "planter",
+        "paved": true,
+        "blocked": ""
+      },
+      {
+        "asset": "bicycle",
+        "paved": true,
+        "blocked": ""
+      },
+      {
+        "asset": "planter-concrete",
+        "paved": true,
+        "blocked": ""
+      },
+      {
+        "asset": "scooter",
+        "paved": true,
+        "blocked": ""
+      }
+    ],
+    "quay": true,
+    "boatMounted": true
+  }
+]

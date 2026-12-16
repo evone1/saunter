@@ -1,0 +1,53 @@
+{
+ "model": "depth-anything-v2-small.onnx",
+ "modelBytes": 99060839,
+ "input": "fuquan-temple-1024.jpg",
+ "inputSize": [
+  1280,
+  960
+ ],
+ "tensor": [
+  518,
+  392
+ ],
+ "onnxruntime": "1.24.4",
+ "runs": {
+  "DmlExecutionProvider": {
+   "activeProviders": [
+    "DmlExecutionProvider",
+    "CPUExecutionProvider"
+   ],
+   "sessionLoadS": 2.24,
+   "medianInferenceS": 0.971,
+   "allS": [
+    0.975,
+    0.971,
+    0.937,
+    0.949,
+    1.031
+   ]
+  },
+  "CPUExecutionProvider": {
+   "activeProviders": [
+    "CPUExecutionProvider"
+   ],
+   "sessionLoadS": 1.15,
+   "medianInferenceS": 0.974,
+   "allS": [
+    0.988,
+    1.01,
+    0.929,
+    0.935,
+    0.974
+   ]
+  }
+ },
+ "outputShape": [
+  392,
+  518
+ ],
+ "outputRange": [
+  0.0,
+  4.249651908874512
+ ]
+}

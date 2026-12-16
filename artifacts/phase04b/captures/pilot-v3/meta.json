@@ -1,0 +1,63 @@
+{
+ "label": "pilot-v3",
+ "query": "phase04b=pilot",
+ "url": "http://127.0.0.1:5190/?phase04b=pilot",
+ "explorableMs": 12938,
+ "poses": {
+  "temple-front": {
+   "calls": 120,
+   "triangles": 457949,
+   "geometries": 130,
+   "textures": 107
+  },
+  "temple-front-high": {
+   "calls": 122,
+   "triangles": 461932,
+   "geometries": 138,
+   "textures": 108
+  },
+  "temple-side": {
+   "calls": 87,
+   "triangles": 426238,
+   "geometries": 145,
+   "textures": 108
+  },
+  "temple-block": {
+   "calls": 89,
+   "triangles": 434317,
+   "geometries": 149,
+   "textures": 108
+  },
+  "street-third": {
+   "calls": 83,
+   "triangles": 421081,
+   "geometries": 151,
+   "textures": 108
+  },
+  "facade-close": {
+   "calls": 104,
+   "triangles": 447731,
+   "geometries": 168,
+   "textures": 108
+  },
+  "roofline": {
+   "calls": 84,
+   "triangles": 426180,
+   "geometries": 169,
+   "textures": 108
+  },
+  "street-edge": {
+   "calls": 92,
+   "triangles": 419610,
+   "geometries": 183,
+   "textures": 108
+  },
+  "overview": {
+   "calls": 109,
+   "triangles": 359117,
+   "geometries": 198,
+   "textures": 108
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "asset": "summer-afternoon.webp",
+    "sourceSize": [
+      1774,
+      887
+    ],
+    "mode": "RGB",
+    "output": "summer-afternoon-band.webp",
+    "outputSize": [
+      4096,
+      2048
+    ],
+    "seamMeanRgb": [
+      5.76,
+      0.96
+    ],
+    "projection": "wrapped cloud band with analytic zenith and horizon"
+  },
+  {
+    "asset": "grass-clump.webp",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "alphaBounds": [
+      15,
+      0,
+      1254,
+      1254
+    ],
+    "output": "grass-clump-runtime.webp",
+    "outputSize": [
+      1024,
+      1024
+    ],
+    "outputAlpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "leaf-clump.webp",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "alphaBounds": [
+      0,
+      15,
+      1248,
+      1254
+    ],
+    "output": "leaf-clump-runtime.webp",
+    "outputSize": [
+      1024,
+      1024
+    ],
+    "outputAlpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "asset": "wildflower-clump.webp",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "alphaBounds": [
+      0,
+      7,
+      1253,
+      1254
+    ],
+    "output": "wildflower-clump-runtime.webp",
+    "outputSize": [
+      1024,
+      1024
+    ],
+    "outputAlpha": [
+      0,
+      255
+    ]
+  }
+]

@@ -1,0 +1,157 @@
+﻿import * as THREE from 'three'
+import { loadGeography } from './geography'
+import {acceleratedRaycast,computeBoundsTree,disposeBoundsTree} from 'three-mesh-bvh'
+import { buildStructure, spawnFor, terrainGeometry } from './structure'
+import { buildArchitecture } from './architecture'
+import { buildEnvironment } from './environment'
+import { createMaterials, paintTerrain, blendVegetationGround } from './materials'
+import type { createModelLoader } from './landscape'
+import { dressLandscape } from './landscape'
+import { loadEnvironmentManifest } from './environmentAssets'
+import { getArtProfile } from './artProfile'
+import { buildLivingSurfaces } from './livingSurfaces'
+import { createSurfaceClassification } from './surfaces'
+import { attachmentAssetId, describeBuilding, readAppearance } from './buildingAppearance'
+import {streetSlice,streetSliceSpec,refineStreetFacade,planStreetGroves} from './streetSlice'
+import {paintStreetFrontage} from './facadeArt'
+import {addReefShelf} from './reefShelf'
+
+export async function loadIslandScene(tileId:string, models:ReturnType<typeof createModelLoader>, regionId='liu-qiu'){
+  const [geography,artAssets]=await Promise.all([loadGeography(tileId,regionId),loadEnvironmentManifest()])
+  const structure=buildStructure(geography,streetSliceSpec(tileId))
+  const slice=streetSlice(geography,structure)
+  const finishScope=slice?'street':['3826-E183000-N2469000','3826-E184000-N2469000'].includes(tileId)?'secondary':undefined
+  const core=getArtProfile(regionId)
+  const profile=slice?{...core,sunlight:'#fff4e4',shade:'#8a9dbd',skyLight:'#eff4ff',fillIntensity:1.12,
+    shadowSize:1536,fog:{...core.fog,walk:[175,900] as const}}:core
+  const overrides=artAssets?.buildingOverrides??{}
+  const placements=[...(geography.manifest.placements??[]),...(artAssets?.regionPlacements?.[tileId]??[])]
+  const appearances=new Map(await Promise.all(structure.buildings.map(async item=>{
+    const id=`osm:way:${item.id}`, override=overrides[id]
+    let input
+    if(override?.appearancePath&&/^\/assets\/[\w./-]+\.json$/.test(override.appearancePath)){
+      try{
+        const response=await fetch(override.appearancePath)
+        if(!response.ok)throw Error(`HTTP ${response.status}`)
+        input=readAppearance(await response.json(),id)
+        if(!input)throw Error('Invalid appearance description')
+      }catch(error){console.warn(`Using regional appearance for ${id}`,error)}
+    }
+    const appearance=describeBuilding(item,geography,input)
+    return [item.id,slice&&!input?paintStreetFrontage(refineStreetFacade(appearance,item,slice),item):appearance] as const
+  })))
+  const replacements=structure.buildings.flatMap(({id})=>{
+    const asset=overrides[`osm:way:${id}`]
+    return asset?.reference&&asset.assetId?[asset.assetId]:[]
+  })
+  const attachmentIds=[...appearances.values()].flatMap(a=>
+    [...a.roofAttachments.value,...a.facades.flatMap(face=>face.attachments.value)].map(attachmentAssetId))
+  const ids=[...geography.manifest.assets,...Object.values(profile.vegetation),'grass-clump','palm-distance','island-tree-distance',
+    'shore-boulder-pillar','shore-boulder-slab',...(slice?['palm-slice']:[]),
+    ...placements.map(item=>item.assetId),...replacements,...attachmentIds]
+  const [materials,assets]=await Promise.all([createMaterials(artAssets,profile,!!slice,[...appearances.values()].some(a=>
+    a.facades.some(f=>f.openings.value.some(o=>o.atlasCell))),!!finishScope),models.load(ids,artAssets)])
+  const {manifest,cell,height}=geography
+  const root=new THREE.Group()
+  root.name=manifest.sceneId
+  const spawn=spawnFor(geography,structure)
+  const environment=buildEnvironment(geography,structure,materials.sky,materials.skyProjection,profile)
+  root.add(environment.ocean,environment.sky)
+  paintTerrain(structure.terrain,geography,structure)
+  const terrain=new THREE.Mesh(structure.terrain,materials.land)
+  terrain.name='DEM surface clipped to the GIS land polygon'
+  terrain.receiveShadow=true
+  root.add(terrain)
+  if(tileId==='3826-E184000-N2469000'){
+    await addReefShelf(root,geography,structure,await materials.getMaterial('rock',1),[686,730],39)
+  }
+
+  // Adjacent tiles provide scenery only. Active-grid collision/progress and
+  // land tests continue to use the selected tile's exact boundaries.
+  for(const neighbor of geography.adjacent){
+    const {gridEasting,gridNorthing}=neighbor.properties
+    const offset=[gridEasting-manifest.sceneOrigin[0],gridNorthing-manifest.sceneOrigin[1]]
+    const geometry=terrainGeometry(neighbor,height,offset,true)
+    paintTerrain(geometry,geography,structure)
+    const preview=new THREE.Mesh(geometry,materials.land)
+    preview.name=`Low detail terrain preview: ${neighbor.id}`
+    preview.userData.environmentOnly=true
+    root.add(preview)
+  }
+
+  const roadMeshes=structure.roads.map(({surface,geometry})=>{
+    const mesh=new THREE.Mesh(geometry,materials.roads[surface])
+    mesh.name=`Joined GIS road network: ${surface}`
+    mesh.receiveShadow=true
+    root.add(mesh)
+    return mesh
+  })
+  const materialOverrides=new Map<string,THREE.Material>()
+  await Promise.all([...assets.keys()].map(async id=>{
+    const material=artAssets?.models[id]?.material
+    if(material&&material!=='embedded'&&artAssets?.materials[material]){
+      materialOverrides.set(id,await materials.getMaterial(material))
+    }
+  }))
+  const materialIds=new Set<string>()
+  const photoRequests=new Map<string,{id:string;path:string}>()
+  for(const appearance of appearances.values()){
+    materialIds.add(appearance.roof.value.material)
+    for(const face of appearance.facades){
+      materialIds.add(face.material.value)
+      if(face.trim){materialIds.add(face.trim.value.base);materialIds.add(face.trim.value.accent)}
+      if(face.texture?.evidence.reference&&overrides[appearance.geographicFeatureId]?.license)
+        photoRequests.set(`${face.material.value}:${face.texture.value}`,{id:face.material.value,path:face.texture.value})
+    }
+  }
+  const wallMaterials=new Map(await Promise.all([...materialIds].map(async id=>[id,await materials.getMaterial(id)] as const)))
+  const photoMaterials=new Map<string,THREE.Material>()
+  await Promise.all([...photoRequests].map(async ([key,{id,path}])=>{
+    const material=await materials.facadeTexture(id,path)
+    if(material)photoMaterials.set(key,material)
+  }))
+  const architecture=buildArchitecture(root,structure,materials,assets,overrides,appearances,
+    wallMaterials,photoMaterials,artAssets?.models??{},materialOverrides,profile,finishScope,height)
+  const living=await buildLivingSurfaces(root,geography,structure,materials,appearances,placements,slice)
+  const ground=createSurfaceClassification(geography,structure)
+  const isPaved=(point:number[])=>living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
+  const bark=await materials.getMaterial('bark')
+  const groves=slice?planStreetGroves(geography,structure,slice,isPaved):[]
+  const landscape=dressLandscape(root,geography,structure,assets,profile,artAssets,materials.cards,materialOverrides,bark,living.placements,isPaved,groves,appearances,materials.vegetationTextures)
+  if(materials.vegetationTextures.has('broadleaf-crown'))blendVegetationGround(structure.terrain,landscape.vegetationGround)
+  root.updateMatrixWorld(true)
+  const surfaces=[terrain,...roadMeshes.filter(mesh=>!mesh.name.endsWith('marking')),...(living.thresholds?[living.thresholds]:[])]
+  const indexedSurfaces=slice?surfaces.filter(mesh=>mesh.geometry.getAttribute('position').count>250):[]
+  for(const mesh of indexedSurfaces){
+    computeBoundsTree.call(mesh.geometry,{indirect:true})
+    mesh.raycast=acceleratedRaycast
+  }
+
+  const materialSet=new Set<THREE.Material>()
+  root.traverse(node=>{
+    if(node instanceof THREE.Mesh&&!node.userData.sharedMaterial){
+      for(const material of Array.isArray(node.material)?node.material:[node.material])materialSet.add(material)
+    }
+  })
+  return {
+    root,cell,manifest,height,structure,spawn,profile,appearances,living,slice,groves,vegetationStats:landscape.vegetationStats,
+    facadeFinishes:architecture.facadeFinishes,
+    surfaces,
+    cameraObstacles:[terrain,...architecture.blockers],
+    update(seconds:number,camera:THREE.Camera,overview:boolean){
+      environment.update(seconds)
+      architecture.update(camera,overview)
+      landscape.update(seconds,overview,camera)
+    },
+    dispose(){
+      for(const mesh of indexedSurfaces)disposeBoundsTree.call(mesh.geometry)
+      root.traverse(node=>{if(node instanceof THREE.Mesh&&!node.userData.sharedGeometry)node.geometry.dispose()})
+      for(const material of materialSet)material.dispose()
+      environment.dispose()
+      architecture.dispose()
+      landscape.dispose()
+      living.dispose()
+      materials.dispose()
+    },
+  }
+}

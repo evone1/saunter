@@ -1,0 +1,168 @@
+{
+  "resolution": [
+    1440,
+    900
+  ],
+  "shots": [
+    {
+      "name": "harbor-panorama",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        592,
+        11.2395442195099,
+        -809
+      ],
+      "quaternion": [
+        -0.040011387316524656,
+        0.8151356462564494,
+        0.05671164752855097,
+        0.575097171025632
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 1.2395442195099002,
+      "render": {
+        "frame": 108,
+        "calls": 93,
+        "triangles": 404683,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "harbor-exit-horizon",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        524,
+        8,
+        -838
+      ],
+      "quaternion": [
+        -0.019848817048540277,
+        0.4868319472350166,
+        0.011066237280602676,
+        0.8731999874058548
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 1.2748195308638344,
+      "render": {
+        "frame": 109,
+        "calls": 86,
+        "triangles": 403812,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": null
+      }
+    },
+    {
+      "name": "reef-shallow",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        704,
+        4.8,
+        -742
+      ],
+      "quaternion": [
+        -0.08958939414187776,
+        0.8074693328253062,
+        0.12712779021808268,
+        0.5690391392147057
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 3.109576028530295,
+      "render": {
+        "frame": 143,
+        "calls": 117,
+        "triangles": 200374,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    }
+  ],
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

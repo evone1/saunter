@@ -1,0 +1,32 @@
+{
+  "$type": "Bundle",
+  "note": "No provenance record.",
+  "expect": "block",
+  "expectCodes": [
+    "provenance.unknown"
+  ],
+  "records": [
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "fx-noprov",
+      "method": "procedural",
+      "lodClass": "building",
+      "files": {
+        "glb": "data-src/phase04/fixtures/glb/good-building.glb",
+        "textures": []
+      },
+      "boundsM": [
+        6,
+        8,
+        10
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 10,
+      "bytes": 1956,
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-nowhere",
+      "status": "ready"
+    }
+  ]
+}

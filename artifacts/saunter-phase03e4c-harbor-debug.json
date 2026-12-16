@@ -1,0 +1,61 @@
+{
+  "resolution": [
+    1440,
+    900
+  ],
+  "shots": [
+    {
+      "name": "harbor-panorama",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        592,
+        11.2395442195099,
+        -809
+      ],
+      "quaternion": [
+        -0.040011387316524656,
+        0.8151356462564494,
+        0.05671164752855097,
+        0.575097171025632
+      ],
+      "p": [
+        785.4813019646713,
+        2.0604138668339456,
+        -651.9838885444558
+      ],
+      "fov": 36,
+      "time": 18,
+      "ground": 1.2395442195099002,
+      "render": {
+        "frame": 40,
+        "calls": 93,
+        "triangles": 404683,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 305,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": "harbor-mask",
+        "contact": null
+      }
+    }
+  ],
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

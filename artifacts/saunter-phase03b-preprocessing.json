@@ -1,0 +1,626 @@
+{
+  "broadleaf-branch": {
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "alpha": true,
+    "layout": [
+      2,
+      2
+    ],
+    "padding": 32,
+    "runtimePadding": 16,
+    "cells": {
+      "fan-dense": {
+        "uv": [
+          0.015625,
+          0.546875,
+          0.484375,
+          0.9541015625
+        ],
+        "pivot": [
+          0.06,
+          0.12
+        ],
+        "sourceRect": [
+          14,
+          39,
+          607,
+          554
+        ],
+        "aspect": 1.1511,
+        "direction": "source orientation"
+      },
+      "open-fork": {
+        "uv": [
+          0.515625,
+          0.5439453125,
+          0.984375,
+          0.95703125
+        ],
+        "pivot": [
+          0.15,
+          0.07
+        ],
+        "sourceRect": [
+          659,
+          50,
+          1240,
+          562
+        ],
+        "aspect": 1.1348,
+        "direction": "source orientation"
+      },
+      "fan-upright": {
+        "uv": [
+          0.015625,
+          0.04296875,
+          0.484375,
+          0.45703125
+        ],
+        "pivot": [
+          0.14,
+          0.08
+        ],
+        "sourceRect": [
+          27,
+          645,
+          607,
+          1158
+        ],
+        "aspect": 1.1321,
+        "direction": "source orientation"
+      },
+      "open-horizontal": {
+        "uv": [
+          0.515625,
+          0.064453125,
+          0.984375,
+          0.4365234375
+        ],
+        "pivot": [
+          0.08,
+          0.17
+        ],
+        "sourceRect": [
+          645,
+          675,
+          1234,
+          1143
+        ],
+        "aspect": 1.2598,
+        "direction": "source orientation"
+      }
+    },
+    "sourceHash": "61347d99290438f28d9f7963690c36f6a16c81aa3556fbee8609a44513a51da8"
+  },
+  "broadleaf-crown": {
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "alpha": true,
+    "layout": [
+      2,
+      2
+    ],
+    "padding": 32,
+    "runtimePadding": 16,
+    "cells": {
+      "sunlit": {
+        "uv": [
+          0.015625,
+          0.525390625,
+          0.484375,
+          0.9755859375
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "sourceRect": [
+          10,
+          13,
+          613,
+          593
+        ],
+        "aspect": 1.0412,
+        "direction": "source orientation"
+      },
+      "deep-green": {
+        "uv": [
+          0.515625,
+          0.5283203125,
+          0.984375,
+          0.97265625
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "sourceRect": [
+          630,
+          11,
+          1245,
+          594
+        ],
+        "aspect": 1.0549,
+        "direction": "source orientation"
+      },
+      "open-layer": {
+        "uv": [
+          0.015625,
+          0.0234375,
+          0.484375,
+          0.4765625
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "sourceRect": [
+          10,
+          640,
+          609,
+          1219
+        ],
+        "aspect": 1.0345,
+        "direction": "source orientation"
+      },
+      "rounded": {
+        "uv": [
+          0.515625,
+          0.0302734375,
+          0.984375,
+          0.4697265625
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "sourceRect": [
+          639,
+          639,
+          1248,
+          1210
+        ],
+        "aspect": 1.0667,
+        "direction": "source orientation"
+      }
+    },
+    "sourceHash": "fd2d2b97a8b5ca0d1ce44142edddb9822f5b20ae7ebffef6fabca05a56692ef0"
+  },
+  "palm-frond": {
+    "sourceSize": [
+      1774,
+      887
+    ],
+    "size": [
+      4096,
+      2048
+    ],
+    "runtimeSize": [
+      2048,
+      1024
+    ],
+    "alpha": true,
+    "layout": [
+      4,
+      1
+    ],
+    "padding": 32,
+    "runtimePadding": 16,
+    "cells": {
+      "swept-right": {
+        "uv": [
+          0.0078125,
+          0.2548828125,
+          0.2421875,
+          0.74609375
+        ],
+        "pivot": [
+          0.52543,
+          0.01245
+        ],
+        "sourceRect": [
+          9,
+          261,
+          395,
+          659
+        ],
+        "aspect": 0.9543,
+        "direction": "stem-to-top"
+      },
+      "drooping-fan": {
+        "uv": [
+          0.2578125,
+          0.2158203125,
+          0.4921875,
+          0.7841796875
+        ],
+        "pivot": [
+          0.65091,
+          0.15429
+        ],
+        "sourceRect": [
+          450,
+          274,
+          887,
+          637
+        ],
+        "aspect": 0.8247,
+        "direction": "stem-to-top"
+      },
+      "arched-right": {
+        "uv": [
+          0.5078125,
+          0.2275390625,
+          0.7421875,
+          0.7734375
+        ],
+        "pivot": [
+          0.44358,
+          0.07756
+        ],
+        "sourceRect": [
+          887,
+          247,
+          1330,
+          581
+        ],
+        "aspect": 0.8587,
+        "direction": "stem-to-top"
+      },
+      "drooping-long": {
+        "uv": [
+          0.7578125,
+          0.2763671875,
+          0.9921875,
+          0.7236328125
+        ],
+        "pivot": [
+          0.62926,
+          0.20379
+        ],
+        "sourceRect": [
+          1330,
+          254,
+          1753,
+          687
+        ],
+        "aspect": 1.048,
+        "direction": "stem-to-top"
+      }
+    },
+    "sourceHash": "de3bdd0c10748011c92b51692f704c2f74bc7bc35a49ff5ea64a20a46255a8c5"
+  },
+  "vine-decal": {
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "alpha": true,
+    "layout": [
+      2,
+      2
+    ],
+    "padding": 32,
+    "runtimePadding": 16,
+    "cells": {
+      "hanging-dense": {
+        "uv": [
+          0.0224609375,
+          0.515625,
+          0.4765625,
+          0.984375
+        ],
+        "pivot": [
+          0.43,
+          0.94
+        ],
+        "sourceRect": [
+          45,
+          46,
+          588,
+          606
+        ],
+        "aspect": 0.9688,
+        "direction": "source orientation"
+      },
+      "arch": {
+        "uv": [
+          0.515625,
+          0.5205078125,
+          0.984375,
+          0.9794921875
+        ],
+        "pivot": [
+          0.48,
+          0.92
+        ],
+        "sourceRect": [
+          666,
+          70,
+          1208,
+          601
+        ],
+        "aspect": 1.0213,
+        "direction": "source orientation"
+      },
+      "corner": {
+        "uv": [
+          0.0380859375,
+          0.015625,
+          0.4609375,
+          0.484375
+        ],
+        "pivot": [
+          0.2,
+          0.92
+        ],
+        "sourceRect": [
+          53,
+          649,
+          573,
+          1225
+        ],
+        "aspect": 0.9021,
+        "direction": "source orientation"
+      },
+      "flowering-drape": {
+        "uv": [
+          0.515625,
+          0.0263671875,
+          0.984375,
+          0.474609375
+        ],
+        "pivot": [
+          0.51,
+          0.94
+        ],
+        "sourceRect": [
+          633,
+          654,
+          1204,
+          1200
+        ],
+        "aspect": 1.0458,
+        "direction": "source orientation"
+      }
+    },
+    "sourceHash": "605eb888c521a297e1730597fe9a3441e2226af8fb14fbcb5d05db16018e2f98"
+  },
+  "bougainvillea-cards": {
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "alpha": true,
+    "layout": [
+      2,
+      2
+    ],
+    "padding": 32,
+    "runtimePadding": 16,
+    "cells": {
+      "magenta-upright": {
+        "uv": [
+          0.015625,
+          0.529296875,
+          0.484375,
+          0.9716796875
+        ],
+        "pivot": [
+          0.49,
+          0.22
+        ],
+        "sourceRect": [
+          33,
+          56,
+          627,
+          617
+        ],
+        "aspect": 1.0596,
+        "direction": "source orientation"
+      },
+      "pink-drape": {
+        "uv": [
+          0.515625,
+          0.5556640625,
+          0.984375,
+          0.9443359375
+        ],
+        "pivot": [
+          0.48,
+          0.23
+        ],
+        "sourceRect": [
+          627,
+          89,
+          1222,
+          583
+        ],
+        "aspect": 1.206,
+        "direction": "source orientation"
+      },
+      "pink-cream": {
+        "uv": [
+          0.015625,
+          0.0302734375,
+          0.484375,
+          0.470703125
+        ],
+        "pivot": [
+          0.47,
+          0.14
+        ],
+        "sourceRect": [
+          22,
+          667,
+          593,
+          1204
+        ],
+        "aspect": 1.0643,
+        "direction": "source orientation"
+      },
+      "magenta-arching": {
+        "uv": [
+          0.515625,
+          0.025390625,
+          0.984375,
+          0.4755859375
+        ],
+        "pivot": [
+          0.52,
+          0.19
+        ],
+        "sourceRect": [
+          633,
+          639,
+          1235,
+          1218
+        ],
+        "aspect": 1.0412,
+        "direction": "source orientation"
+      }
+    },
+    "sourceHash": "bc7df0d8a8a4d921ddc80723b7707d6a97fe936e4b7478883227ff437ad10e0e"
+  },
+  "fern-cards": {
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "alpha": true,
+    "layout": [
+      2,
+      2
+    ],
+    "padding": 32,
+    "runtimePadding": 16,
+    "cells": {
+      "radiating": {
+        "uv": [
+          0.015625,
+          0.5771484375,
+          0.484375,
+          0.923828125
+        ],
+        "pivot": [
+          0.5,
+          0.045
+        ],
+        "sourceRect": [
+          31,
+          97,
+          600,
+          518
+        ],
+        "aspect": 1.3521,
+        "direction": "source orientation"
+      },
+      "strap-leaf": {
+        "uv": [
+          0.515625,
+          0.58203125,
+          0.984375,
+          0.91796875
+        ],
+        "pivot": [
+          0.5,
+          0.045
+        ],
+        "sourceRect": [
+          634,
+          96,
+          1237,
+          528
+        ],
+        "aspect": 1.3953,
+        "direction": "source orientation"
+      },
+      "fine-fronds": {
+        "uv": [
+          0.015625,
+          0.087890625,
+          0.484375,
+          0.4130859375
+        ],
+        "pivot": [
+          0.5,
+          0.045
+        ],
+        "sourceRect": [
+          30,
+          726,
+          627,
+          1140
+        ],
+        "aspect": 1.4414,
+        "direction": "source orientation"
+      },
+      "arching": {
+        "uv": [
+          0.515625,
+          0.1044921875,
+          0.984375,
+          0.396484375
+        ],
+        "pivot": [
+          0.5,
+          0.045
+        ],
+        "sourceRect": [
+          627,
+          775,
+          1208,
+          1137
+        ],
+        "aspect": 1.6054,
+        "direction": "source orientation"
+      }
+    },
+    "sourceHash": "a5e6681b778ca36c6042d35f830185d80f33afa22ec164a9c8a0190c7f9f354d"
+  }
+}

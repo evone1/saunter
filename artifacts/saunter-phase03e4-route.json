@@ -1,0 +1,51 @@
+{
+  "route": {
+    "tile": "3826-E186000-N2472000",
+    "origin": [
+      186000,
+      2472000
+    ],
+    "segment": "232294157:5",
+    "interval": [
+      1,
+      243
+    ],
+    "start": [
+      785.4813019646713,
+      651.9838885444558
+    ],
+    "end": [
+      693.7967766864382,
+      716.3107711403429
+    ],
+    "stepMeters": 0.5,
+    "usableEnd": 117,
+    "heading": 0.9589898911049513,
+    "validation": "All centerline probes pass gridBlockReason in the saved interval"
+  },
+  "trace": {
+    "meters": 5.103780831684629,
+    "elapsedMs": 2803.0999999046326,
+    "state": "walk",
+    "end": [
+      781.3034099661826,
+      2.0211904271920385,
+      -654.9151440346201
+    ],
+    "camera": [
+      786.6243868796508,
+      5.048065174564016,
+      -651.181887455395
+    ],
+    "quaternion": [
+      -0.08448230247417168,
+      0.4592349416216461,
+      0.04392818430589813,
+      0.8831966505744986
+    ],
+    "fov": 36
+  },
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

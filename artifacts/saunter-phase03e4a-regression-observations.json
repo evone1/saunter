@@ -1,0 +1,21 @@
+﻿{
+  "source": "Existing Phase 02 browser regression run against the Phase 03E-4A default in the local Vite app. The prior test printed these readings to the terminal.",
+  "inputAndCollision": {
+    "stationaryJumpHeightMeters": 0.899072,
+    "walkingJumpHeightMeters": 0.940117,
+    "runningJumpHeightMeters": 1.029190,
+    "movingJumpDistanceMeters": { "walk": 2.7, "run": 6.75 },
+    "feetOnLanding": true,
+    "buildingBlock": true,
+    "oceanBlock": true,
+    "typingDoesNotJump": true
+  },
+  "seamAndPersistence": {
+    "roadExploration": true,
+    "demSeamSamples": 61,
+    "maxDemSeamDifferenceMeters": 0,
+    "openedPoi": true,
+    "favorite": true,
+    "journal": true
+  }
+}

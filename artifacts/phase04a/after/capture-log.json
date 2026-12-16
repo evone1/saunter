@@ -1,0 +1,204 @@
+{
+  "tag": "after",
+  "base": "http://127.0.0.1:5190/",
+  "date": "2026-12-13T10:03:58.225Z",
+  "steps": [
+    {
+      "name": "home",
+      "ok": true
+    },
+    {
+      "name": "home-last-visit-crop",
+      "ok": true
+    },
+    {
+      "name": "search-typing",
+      "ok": true
+    },
+    {
+      "name": "search-enter",
+      "ok": true
+    },
+    {
+      "name": "search-card-hover",
+      "ok": true
+    },
+    {
+      "name": "enter-from-card",
+      "ok": true
+    },
+    {
+      "name": "island-ready",
+      "ok": true
+    },
+    {
+      "name": "nav-hover",
+      "ok": true
+    },
+    {
+      "name": "sources-open",
+      "ok": true
+    },
+    {
+      "name": "grid-list",
+      "ok": true
+    },
+    {
+      "name": "grid-list-hover",
+      "ok": true
+    },
+    {
+      "name": "postcard-size",
+      "rect": {
+        "x": 106.546875,
+        "y": 299.5625,
+        "width": 365.1875,
+        "height": 396.265625
+      }
+    },
+    {
+      "name": "postcard",
+      "ok": true
+    },
+    {
+      "name": "postcard-open-size",
+      "rect": {
+        "x": 106.546875,
+        "y": 299.5625,
+        "width": 365.1875,
+        "height": 468.046875
+      }
+    },
+    {
+      "name": "postcard-gis-open",
+      "ok": true
+    },
+    {
+      "name": "help-island",
+      "ok": true
+    },
+    {
+      "name": "grid-loading",
+      "ok": true
+    },
+    {
+      "name": "grid-help-walk",
+      "ok": true
+    },
+    {
+      "name": "grid-back-hover",
+      "ok": true
+    },
+    {
+      "name": "layout-1920x1080",
+      "overflow": {
+        "scrollW": 1920,
+        "clientW": 1920,
+        "list": {
+          "top": 237.59375,
+          "bottom": 928.8125
+        },
+        "postcard": {
+          "top": 301.1875,
+          "bottom": 697.84375,
+          "right": 508.078125,
+          "width": 366
+        },
+        "lastVisit": null
+      }
+    },
+    {
+      "name": "responsive-1920x1080",
+      "ok": true
+    },
+    {
+      "name": "layout-1440x900",
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "list": {
+          "top": 198,
+          "bottom": 774
+        },
+        "postcard": {
+          "top": 299.5625,
+          "bottom": 695.828125,
+          "right": 471.734375,
+          "width": 365.1875
+        },
+        "lastVisit": null
+      }
+    },
+    {
+      "name": "responsive-1440x900",
+      "ok": true
+    },
+    {
+      "name": "layout-1366x768",
+      "overflow": {
+        "scrollW": 1366,
+        "clientW": 1366,
+        "list": {
+          "top": 168.953125,
+          "bottom": 660.484375
+        },
+        "postcard": {
+          "top": 280.9375,
+          "bottom": 668.140625,
+          "right": 447.40625,
+          "width": 346.328125
+        },
+        "lastVisit": null
+      }
+    },
+    {
+      "name": "responsive-1366x768",
+      "ok": true
+    },
+    {
+      "name": "layout-1280x720",
+      "overflow": {
+        "scrollW": 1280,
+        "clientW": 1280,
+        "list": {
+          "top": 158.390625,
+          "bottom": 619.203125
+        },
+        "postcard": {
+          "top": 240.734375,
+          "bottom": 576.3125,
+          "right": 399.90625,
+          "width": 305.1875
+        },
+        "lastVisit": null
+      }
+    },
+    {
+      "name": "responsive-1280x720",
+      "ok": true
+    },
+    {
+      "name": "layout-1024x768",
+      "overflow": {
+        "scrollW": 1024,
+        "clientW": 1024,
+        "list": {
+          "top": 168.953125,
+          "bottom": 660.484375
+        },
+        "postcard": {
+          "top": 275.890625,
+          "bottom": 648.5,
+          "right": 391.765625,
+          "width": 316
+        },
+        "lastVisit": null
+      }
+    },
+    {
+      "name": "responsive-1024x768",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

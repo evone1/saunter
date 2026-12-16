@@ -1,0 +1,67 @@
+{
+  "$type": "Bundle",
+  "note": "Image AI-processing permission unclear.",
+  "expect": "block",
+  "expectCodes": [
+    "license.ai-processing"
+  ],
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-fixture",
+      "inputs": [
+        {
+          "kind": "image",
+          "id": "commons:File:Y.jpg",
+          "license": "CC-BY-4.0",
+          "privacy": "blurred",
+          "allowsAIProcessing": "unclear"
+        }
+      ],
+      "licenseChain": [
+        "CC-BY-4.0"
+      ],
+      "outputLicense": "CC-BY-4.0",
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "tools": [
+        {
+          "name": "local-sd",
+          "version": "1",
+          "license": "MIT",
+          "weightsLicense": "CreativeML-OpenRAIL-M",
+          "outputTerms": "OpenRAIL-M use restrictions, commercial ok"
+        }
+      ],
+      "aiUsed": true,
+      "createdAt": "2026-12-16",
+      "createdBy": "phase04b-fixtures",
+      "reviewedBy": "fixture-reviewer",
+      "reviewedAt": "2026-12-16",
+      "aiFields": [
+        "texture"
+      ]
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "fx-ai",
+      "method": "procedural",
+      "lodClass": "building",
+      "files": {
+        "glb": "data-src/phase04/fixtures/glb/good-building.glb",
+        "textures": []
+      },
+      "boundsM": [
+        6,
+        8,
+        10
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 10,
+      "bytes": 1956,
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-fixture",
+      "status": "ready"
+    }
+  ]
+}

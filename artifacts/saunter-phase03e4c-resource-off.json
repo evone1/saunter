@@ -1,0 +1,98 @@
+[
+  {
+    "tile": "3826-E186000-N2472000",
+    "style": "a",
+    "drawn": 1,
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "a",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 192,
+        "height": 192,
+        "origin": [
+          -210,
+          -210
+        ]
+      },
+      "contact": null
+    },
+    "memory": {
+      "geometries": 68,
+      "textures": 82
+    },
+    "traveler": true,
+    "reef": false,
+    "port": true,
+    "meadow": true
+  },
+  {
+    "tile": "3826-E184000-N2469000",
+    "style": "a",
+    "drawn": 1,
+    "old": {
+      "geometry": {
+        "count": 1,
+        "name": ""
+      },
+      "material": {
+        "count": 1,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 1,
+        "name": ""
+      }
+    },
+    "seen": {
+      "geometry": {
+        "count": 0,
+        "name": ""
+      },
+      "material": {
+        "count": 0,
+        "name": "Painted coastal water"
+      },
+      "shore": {
+        "count": 0,
+        "name": ""
+      }
+    },
+    "stats": {
+      "style": "a",
+      "seaLevel": -0.24,
+      "provenance": "regional-inference",
+      "shore": {
+        "width": 192,
+        "height": 192,
+        "origin": [
+          -210,
+          -210
+        ]
+      },
+      "contact": null
+    },
+    "memory": {
+      "geometries": 88,
+      "textures": 89
+    },
+    "traveler": true,
+    "reef": true,
+    "port": false,
+    "meadow": true
+  }
+]

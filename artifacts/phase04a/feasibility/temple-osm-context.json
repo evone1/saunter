@@ -1,0 +1,454 @@
+{
+ "tile": "3826-E186000-N2472000",
+ "templeLocal": [
+  632.2,
+  600.7
+ ],
+ "radii": {
+  "50": {
+   "buildings": 13,
+   "withHeight": 0,
+   "withLevels": 0,
+   "places": 8,
+   "roads": 11
+  },
+  "100": {
+   "buildings": 35,
+   "withHeight": 0,
+   "withLevels": 0,
+   "places": 21,
+   "roads": 24
+  },
+  "250": {
+   "buildings": 142,
+   "withHeight": 0,
+   "withLevels": 0,
+   "places": 39,
+   "roads": 63
+  },
+  "500": {
+   "buildings": 392,
+   "withHeight": 1,
+   "withLevels": 1,
+   "places": 103,
+   "roads": 138
+  }
+ },
+ "nearestBuildings": [
+  {
+   "osmId": 1211555070,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 5.1,
+   "areaM2": 208
+  },
+  {
+   "osmId": 727901180,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 8,
+   "areaM2": 98
+  },
+  {
+   "osmId": 727901179,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 8.9,
+   "areaM2": 75
+  },
+  {
+   "osmId": 727901178,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 14.2,
+   "areaM2": 108
+  },
+  {
+   "osmId": 727901181,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 14.8,
+   "areaM2": 97
+  },
+  {
+   "osmId": 727901177,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 22.9,
+   "areaM2": 63
+  },
+  {
+   "osmId": 727901150,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 26,
+   "areaM2": 389
+  },
+  {
+   "osmId": 727901176,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 28.6,
+   "areaM2": 110
+  },
+  {
+   "osmId": 727901151,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 31.3,
+   "areaM2": 507
+  },
+  {
+   "osmId": 727901175,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 36,
+   "areaM2": 125
+  },
+  {
+   "osmId": 727901152,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 37,
+   "areaM2": 560
+  },
+  {
+   "osmId": 727901174,
+   "building": "yes",
+   "levels": null,
+   "heightM": null,
+   "roof": "",
+   "dist": 40.9,
+   "areaM2": 122
+  }
+ ],
+ "nearestPlaces": [
+  {
+   "osmId": 7262704177,
+   "tags": {
+    "amenity": "place_of_worship",
+    "name": "城隍廟",
+    "name:zh": "城隍廟",
+    "name:zh-Hans": "城隍庙",
+    "name:zh-Hant": "城隍廟"
+   },
+   "dist": 0
+  },
+  {
+   "osmId": 1211555070,
+   "tags": {
+    "amenity": "shelter",
+    "building": "yes"
+   },
+   "dist": 4
+  },
+  {
+   "osmId": 727901180,
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "玉勅鳳邑琉球城隍廟",
+    "name:zh": "玉勅鳳邑琉球城隍廟",
+    "name:zh-Hans": "玉敕凤邑琉球城隍庙",
+    "name:zh-Hant": "玉勅鳳邑琉球城隍廟"
+   },
+   "dist": 6
+  },
+  {
+   "osmId": 11240351252,
+   "tags": {
+    "name": "機車出租",
+    "name:zh": "機車出租",
+    "name:zh-Hans": "机车出租",
+    "name:zh-Hant": "機車出租",
+    "shop": "motorcycle"
+   },
+   "dist": 27
+  },
+  {
+   "osmId": 11240351253,
+   "tags": {
+    "name": "機車出租",
+    "name:zh": "機車出租",
+    "name:zh-Hans": "机车出租",
+    "name:zh-Hant": "機車出租",
+    "shop": "motorcycle"
+   },
+   "dist": 33
+  },
+  {
+   "osmId": 547243761,
+   "tags": {
+    "amenity": "parking",
+    "parking": "surface"
+   },
+   "dist": 34
+  },
+  {
+   "osmId": 6315733076,
+   "tags": {
+    "name": "藍鯨號-觀光船",
+    "name:zh": "藍鯨號-觀光船",
+    "name:zh-Hans": "蓝鲸号-观光船",
+    "name:zh-Hant": "藍鯨號-觀光船",
+    "tourism": "attraction"
+   },
+   "dist": 37
+  },
+  {
+   "osmId": 6315733079,
+   "tags": {
+    "name": "探索拉美-玻璃船",
+    "name:zh": "探索拉美-玻璃船",
+    "name:zh-Hans": "探索拉美-玻璃船",
+    "name:zh-Hant": "探索拉美-玻璃船",
+    "tourism": "attraction"
+   },
+   "dist": 40
+  },
+  {
+   "osmId": 6315733081,
+   "tags": {
+    "name": "和春機車出租",
+    "name:zh": "和春機車出租",
+    "name:zh-Hans": "和春机车出租",
+    "name:zh-Hant": "和春機車出租",
+    "shop": "motorcycle"
+   },
+   "dist": 58
+  },
+  {
+   "osmId": 727901160,
+   "tags": {
+    "amenity": "toilets",
+    "building": "yes"
+   },
+   "dist": 65
+  },
+  {
+   "osmId": 3938771518,
+   "tags": {
+    "amenity": "toilets",
+    "fee": "no"
+   },
+   "dist": 66
+  },
+  {
+   "osmId": 3938799088,
+   "tags": {
+    "addr:city": "屏東縣",
+    "addr:country": "TW",
+    "addr:district": "琉球鄉",
+    "addr:full": "屏東縣琉球鄉三民路160號",
+    "addr:housenumber": "160",
+    "addr:province": "台灣省",
+    "addr:street": "三民路",
+    "amenity": "restaurant",
+    "cuisine": "seafood",
+    "name": "真饌海鮮樓",
+    "name:zh": "真饌海鮮樓",
+    "name:zh-Hans": "真馔海鲜楼",
+    "name:zh-Hant": "真饌海鮮樓",
+    "phone": "+886 8 861 2772"
+   },
+   "dist": 68
+  },
+  {
+   "osmId": 5287564555,
+   "tags": {
+    "amenity": "toilets"
+   },
+   "dist": 71
+  },
+  {
+   "osmId": 12194506214,
+   "tags": {
+    "addr:city": "屏東縣",
+    "addr:country": "TW",
+    "addr:district": "琉球鄉",
+    "addr:full": "929屏東縣琉球鄉三民路199號",
+    "addr:housenumber": "199",
+    "addr:postcode": "929",
+    "addr:province": "台灣省",
+    "addr:street": "三民路",
+    "branch": "三民店",
+    "name": "寶哥手作麻花捲",
+    "name:zh": "寶哥手作麻花捲",
+    "name:zh-Hans": "宝哥手作麻花卷",
+    "name:zh-Hant": "寶哥手作麻花捲",
+    "opening_hours": "08:00-18:00",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:notes": "yes",
+    "shop": "pastry"
+   },
+   "dist": 71
+  },
+  {
+   "osmId": 6861080701,
+   "tags": {
+    "amenity": "drinking_water"
+   },
+   "dist": 82
+  },
+  {
+   "osmId": 6315733075,
+   "tags": {
+    "name": "賢濱民宿",
+    "name:zh": "賢濱民宿",
+    "name:zh-Hans": "贤滨民宿",
+    "name:zh-Hant": "賢濱民宿",
+    "tourism": "hotel"
+   },
+   "dist": 84
+  },
+  {
+   "osmId": 3938771517,
+   "tags": {
+    "addr:city": "屏東縣",
+    "addr:country": "TW",
+    "addr:district": "琉球鄉",
+    "addr:full": "屏東縣琉球鄉三民路97號",
+    "addr:housenumber": "97",
+    "addr:province": "台灣省",
+    "addr:street": "三民路",
+    "amenity": "cafe",
+    "cuisine": "tea",
+    "name": "晴石嶼",
+    "name:en": "Cingshihyu",
+    "name:zh": "晴石嶼",
+    "name:zh-Hans": "晴石屿",
+    "name:zh-Hant": "晴石嶼",
+    "opening_hours": "Mo-Su 09:30-21:00",
+    "phone": "+886 8 861 3770"
+   },
+   "dist": 85
+  },
+  {
+   "osmId": 5287570319,
+   "tags": {
+    "addr:city": "屏東縣",
+    "addr:country": "TW",
+    "addr:district": "琉球鄉",
+    "addr:full": "929屏東縣琉球鄉三民路360號",
+    "addr:housenumber": "360",
+    "addr:postcode": "929",
+    "addr:province": "台灣省",
+    "addr:street": "三民路",
+    "air_conditioning": "yes",
+    "branch": "小琉球新天地",
+    "contact:facebook": "https://www.facebook.com/Liuqiu.Vivi.Square",
+    "duty_free": "yes",
+    "email": "pv.service@profond.com.tw",
+    "name": "澎坊免稅商店",
+    "name:zh": "澎坊免稅商店",
+    "name:zh-Hans": "澎坊免税商店",
+    "name:zh-Hant": "澎坊免稅商店",
+    "opening_hours": "07:00-20:00",
+    "operator": "澎坊股份有限公司",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:notes": "yes",
+    "shop": "yes",
+    "website": "https://www.profond.com.tw/tw/vivisquare-liquiu"
+   },
+   "dist": 91
+  },
+  {
+   "osmId": 12198922345,
+   "tags": {
+    "addr:city": "屏東縣",
+    "addr:country": "TW",
+    "addr:district": "琉球鄉",
+    "addr:full": "929屏東縣琉球鄉三民路191號",
+    "addr:housenumber": "191",
+    "addr:postcode": "929",
+    "addr:province": "台灣省",
+    "addr:street": "三民路",
+    "amenity": "restaurant",
+    "cuisine": "regional",
+    "highchair": "no",
+    "name": "旺來在地食堂",
+    "name:zh": "旺來在地食堂",
+    "name:zh-Hans": "旺来在地食堂",
+    "name:zh-Hant": "旺來在地食堂",
+    "opening_hours": "09:30-15:00",
+    "outdoor_seating": "yes",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:notes": "yes",
+    "phone": "+886 8 8614457",
+    "takeaway": "yes"
+   },
+   "dist": 95
+  },
+  {
+   "osmId": 1211216869,
+   "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "緣‧素食鹹酥雞"
+   },
+   "dist": 96
+  },
+  {
+   "osmId": 940496209,
+   "tags": {
+    "information": "map",
+    "map_size": "region",
+    "map_type": "street",
+    "tourism": "information"
+   },
+   "dist": 99
+  },
+  {
+   "osmId": 4362231989,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "小蝌蚪",
+    "name:zh": "小蝌蚪",
+    "name:zh-Hans": "小蝌蚪",
+    "name:zh-Hant": "小蝌蚪"
+   },
+   "dist": 103
+  }
+ ],
+ "roadsNear": [
+  "三民路|tertiary|paving_stones|w=null",
+  "觀光港路|residential||w=null",
+  "(無名)|residential||w=null",
+  "(無名)|service||w=null",
+  "(無名)|steps|concrete|w=null",
+  "(無名)|residential|concrete|w=null",
+  "(無名)|footway||w=null",
+  "(無名)|footway|concrete|w=null",
+  "三民路|residential|paving_stones|w=null",
+  "觀光港路|tertiary||w=null",
+  "(無名)|track||w=null",
+  "(無名)|service|concrete|w=null"
+ ]
+}

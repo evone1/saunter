@@ -1,0 +1,759 @@
+[
+  {
+    "tile": "3826-E186000-N2472000",
+    "thresholds": 2688,
+    "priorThresholds": 2688,
+    "placements": [
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E186000-N2472000:utility-pole:1",
+        "position": [
+          708.98,
+          453.45
+        ],
+        "heading": -0.83,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E186000-N2472000:utility-pole:2",
+        "position": [
+          751.17,
+          422.76
+        ],
+        "heading": -0.472,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "street-sign",
+        "sourceId": "styling:3826-E186000-N2472000:street-sign:3",
+        "position": [
+          730.69,
+          433.86
+        ],
+        "heading": -0.57,
+        "height": 2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "bench",
+        "sourceId": "styling:3826-E186000-N2472000:bench:4",
+        "position": [
+          703.52,
+          448.45
+        ],
+        "heading": 2.312,
+        "height": 0.85,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E186000-N2472000:garden-wall:5",
+        "position": [
+          722.89,
+          441.29
+        ],
+        "heading": 2.419,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E186000-N2472000:garden-wall:6",
+        "position": [
+          721.39,
+          442.62
+        ],
+        "heading": 2.419,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "port-fixture",
+        "sourceId": "styling:3826-E186000-N2472000:port-fixture:7",
+        "position": [
+          591.5,
+          803.5
+        ],
+        "heading": 0,
+        "height": 0.65,
+        "provenance": "decoration",
+        "referenceId": "osm:way:232294174"
+      },
+      {
+        "assetId": "port-fixture",
+        "sourceId": "styling:3826-E186000-N2472000:port-fixture:8",
+        "position": [
+          596,
+          809.5
+        ],
+        "heading": 0,
+        "height": 0.65,
+        "provenance": "decoration",
+        "referenceId": "osm:way:232294174"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E186000-N2472000:scooter:0",
+        "position": [
+          726.8776102948956,
+          437.16455196749365
+        ],
+        "heading": 2.3177990599303753,
+        "height": 1.2,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "planter",
+        "sourceId": "island-props:3826-E186000-N2472000:planter:1",
+        "position": [
+          720.2262077233014,
+          441.20312526545126
+        ],
+        "heading": -0.848,
+        "height": 0.9,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "bicycle",
+        "sourceId": "island-props:3826-E186000-N2472000:bicycle:2",
+        "position": [
+          733.2525130953621,
+          432.00511992030937
+        ],
+        "heading": 2.240768831093168,
+        "height": 1.1,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "planter-concrete",
+        "sourceId": "island-props:3826-E186000-N2472000:planter-concrete:3",
+        "position": [
+          713.9834808910327,
+          446.8614680133508
+        ],
+        "heading": -0.7409,
+        "height": 0.88,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "mailbox",
+        "sourceId": "island-props:3826-E186000-N2472000:mailbox:4",
+        "position": [
+          725.89,
+          428.14
+        ],
+        "heading": -1.0012,
+        "height": 1.4,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E186000-N2472000:scooter:5",
+        "position": [
+          734.1228991799273,
+          422.7034049576637
+        ],
+        "heading": -1.0990939194824363,
+        "height": 1.2,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "island-props:3826-E186000-N2472000:utility-pole:6",
+        "position": [
+          715.09,
+          426.55
+        ],
+        "heading": -0.83,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "fishing-boat",
+        "sourceId": "island-props:3826-E186000-N2472000:fishing-boat:7",
+        "position": [
+          540.8999999999942,
+          758.4900000002235
+        ],
+        "heading": 0.48,
+        "height": 3.2,
+        "provenance": "decoration",
+        "referenceId": "osm:way:232294174"
+      }
+    ],
+    "before": [
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E186000-N2472000:utility-pole:1",
+        "position": [
+          708.98,
+          453.45
+        ],
+        "heading": -0.83,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E186000-N2472000:utility-pole:2",
+        "position": [
+          751.17,
+          422.76
+        ],
+        "heading": -0.472,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "street-sign",
+        "sourceId": "styling:3826-E186000-N2472000:street-sign:3",
+        "position": [
+          730.69,
+          433.86
+        ],
+        "heading": -0.57,
+        "height": 2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "bench",
+        "sourceId": "styling:3826-E186000-N2472000:bench:4",
+        "position": [
+          703.52,
+          448.45
+        ],
+        "heading": 2.312,
+        "height": 0.85,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E186000-N2472000:garden-wall:5",
+        "position": [
+          722.89,
+          441.29
+        ],
+        "heading": 2.419,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E186000-N2472000:garden-wall:6",
+        "position": [
+          721.39,
+          442.62
+        ],
+        "heading": 2.419,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "port-fixture",
+        "sourceId": "styling:3826-E186000-N2472000:port-fixture:7",
+        "position": [
+          591.5,
+          803.5
+        ],
+        "heading": 0,
+        "height": 0.65,
+        "provenance": "decoration",
+        "referenceId": "osm:way:232294174"
+      },
+      {
+        "assetId": "port-fixture",
+        "sourceId": "styling:3826-E186000-N2472000:port-fixture:8",
+        "position": [
+          596,
+          809.5
+        ],
+        "heading": 0,
+        "height": 0.65,
+        "provenance": "decoration",
+        "referenceId": "osm:way:232294174"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E186000-N2472000:scooter:0",
+        "position": [
+          724.682721762274,
+          438.571582108087
+        ],
+        "heading": -0.848,
+        "height": 1.2,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "planter",
+        "sourceId": "island-props:3826-E186000-N2472000:planter:1",
+        "position": [
+          720.7762077233014,
+          440.65312526545125
+        ],
+        "heading": -0.848,
+        "height": 0.9,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "bicycle",
+        "sourceId": "island-props:3826-E186000-N2472000:bicycle:2",
+        "position": [
+          727.9776102948955,
+          435.5145519674936
+        ],
+        "heading": -1.0012,
+        "height": 1.1,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "planter-concrete",
+        "sourceId": "island-props:3826-E186000-N2472000:planter-concrete:3",
+        "position": [
+          714.5334808910327,
+          446.3114680133508
+        ],
+        "heading": -0.7409,
+        "height": 0.88,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "mailbox",
+        "sourceId": "island-props:3826-E186000-N2472000:mailbox:4",
+        "position": [
+          725.89,
+          428.14
+        ],
+        "heading": -1.0012,
+        "height": 1.4,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E186000-N2472000:scooter:5",
+        "position": [
+          734.1228991799273,
+          422.7034049576637
+        ],
+        "heading": -1.0990939194824363,
+        "height": 1.2,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "island-props:3826-E186000-N2472000:utility-pole:6",
+        "position": [
+          715.09,
+          426.55
+        ],
+        "heading": -0.83,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "fishing-boat",
+        "sourceId": "island-props:3826-E186000-N2472000:fishing-boat:7",
+        "position": [
+          540.8999999999942,
+          758.4900000002235
+        ],
+        "heading": 0.48,
+        "height": 3.2,
+        "provenance": "decoration",
+        "referenceId": "osm:way:232294174"
+      }
+    ]
+  },
+  {
+    "tile": "3826-E183000-N2469000",
+    "thresholds": 240,
+    "priorThresholds": 240,
+    "placements": [
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E183000-N2469000:utility-pole:1",
+        "position": [
+          836.84,
+          589.33
+        ],
+        "heading": 2.595,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E183000-N2469000:utility-pole:2",
+        "position": [
+          820.47,
+          570.55
+        ],
+        "heading": -1.6,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "street-sign",
+        "sourceId": "styling:3826-E183000-N2469000:street-sign:3",
+        "position": [
+          841.98,
+          597.78
+        ],
+        "heading": -0.547,
+        "height": 2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "bench",
+        "sourceId": "styling:3826-E183000-N2469000:bench:4",
+        "position": [
+          825.15,
+          625.18
+        ],
+        "heading": 1.33,
+        "height": 0.85,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E183000-N2469000:garden-wall:5",
+        "position": [
+          763.97,
+          587.07
+        ],
+        "heading": 0.834,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E183000-N2469000:garden-wall:6",
+        "position": [
+          765.31,
+          588.56
+        ],
+        "heading": 0.834,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E183000-N2469000:scooter:0",
+        "position": [
+          823.9994707074716,
+          587.9492482736042
+        ],
+        "heading": -2.8584891967981014,
+        "height": 1.2,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "planter",
+        "sourceId": "island-props:3826-E183000-N2469000:planter:1",
+        "position": [
+          798.0531465953912,
+          577.3827320360398
+        ],
+        "heading": -2.8585,
+        "height": 0.9,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "bicycle",
+        "sourceId": "island-props:3826-E183000-N2469000:bicycle:2",
+        "position": [
+          826.4576354886548,
+          596.3989480261724
+        ],
+        "heading": -2.8584891967981014,
+        "height": 1.1,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "planter-concrete",
+        "sourceId": "island-props:3826-E183000-N2469000:planter-concrete:3",
+        "position": [
+          796.9531465953913,
+          578.4827320360397
+        ],
+        "heading": -2.8585,
+        "height": 0.88,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "mailbox",
+        "sourceId": "island-props:3826-E183000-N2469000:mailbox:4",
+        "position": [
+          831.75,
+          593.95
+        ],
+        "heading": 2.1175,
+        "height": 1.4,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E183000-N2469000:scooter:5",
+        "position": [
+          833.5223816751082,
+          603.4011060728769
+        ],
+        "heading": 2.1174984523793463,
+        "height": 1.2,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "island-props:3826-E183000-N2469000:utility-pole:6",
+        "position": [
+          818.35,
+          600.74
+        ],
+        "heading": 2.595,
+        "height": 8,
+        "provenance": "decoration"
+      }
+    ],
+    "before": [
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E183000-N2469000:utility-pole:1",
+        "position": [
+          836.84,
+          589.33
+        ],
+        "heading": 2.595,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E183000-N2469000:utility-pole:2",
+        "position": [
+          820.47,
+          570.55
+        ],
+        "heading": -1.6,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "street-sign",
+        "sourceId": "styling:3826-E183000-N2469000:street-sign:3",
+        "position": [
+          841.98,
+          597.78
+        ],
+        "heading": -0.547,
+        "height": 2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "bench",
+        "sourceId": "styling:3826-E183000-N2469000:bench:4",
+        "position": [
+          825.15,
+          625.18
+        ],
+        "heading": 1.33,
+        "height": 0.85,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E183000-N2469000:garden-wall:5",
+        "position": [
+          763.97,
+          587.07
+        ],
+        "heading": 0.834,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E183000-N2469000:garden-wall:6",
+        "position": [
+          765.31,
+          588.56
+        ],
+        "heading": 0.834,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E183000-N2469000:scooter:0",
+        "position": [
+          823.9994707074716,
+          587.9492482736042
+        ],
+        "heading": -2.8584891967981014,
+        "height": 1.2,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "planter",
+        "sourceId": "island-props:3826-E183000-N2469000:planter:1",
+        "position": [
+          815.1609749504569,
+          591.3640459764592
+        ],
+        "heading": -2.8585,
+        "height": 0.9,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "bicycle",
+        "sourceId": "island-props:3826-E183000-N2469000:bicycle:2",
+        "position": [
+          826.4576354886548,
+          596.3989480261724
+        ],
+        "heading": -2.8584891967981014,
+        "height": 1.1,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "planter-concrete",
+        "sourceId": "island-props:3826-E183000-N2469000:planter-concrete:3",
+        "position": [
+          816.2609749504568,
+          590.8140459764593
+        ],
+        "heading": -2.8585,
+        "height": 0.88,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "mailbox",
+        "sourceId": "island-props:3826-E183000-N2469000:mailbox:4",
+        "position": [
+          831.75,
+          593.95
+        ],
+        "heading": 2.1175,
+        "height": 1.4,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E183000-N2469000:scooter:5",
+        "position": [
+          833.5223816751082,
+          603.4011060728769
+        ],
+        "heading": 2.1174984523793463,
+        "height": 1.2,
+        "provenance": "decoration",
+        "coordinates": "tile"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "island-props:3826-E183000-N2469000:utility-pole:6",
+        "position": [
+          818.35,
+          600.74
+        ],
+        "heading": 2.595,
+        "height": 8,
+        "provenance": "decoration"
+      }
+    ]
+  },
+  {
+    "tile": "3826-E184000-N2469000",
+    "thresholds": 0,
+    "priorThresholds": 0,
+    "placements": [
+      {
+        "assetId": "palm",
+        "sourceId": "island-props:3826-E184000-N2469000:palm:0",
+        "position": [
+          670,
+          747
+        ],
+        "heading": 0.8,
+        "height": 5.6,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "palm",
+        "sourceId": "island-props:3826-E184000-N2469000:palm:1",
+        "position": [
+          664,
+          757
+        ],
+        "heading": 2.58,
+        "height": 5.88,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "palm",
+        "sourceId": "island-props:3826-E184000-N2469000:palm:2",
+        "position": [
+          680,
+          753
+        ],
+        "heading": 4.36,
+        "height": 6.16,
+        "provenance": "decoration"
+      }
+    ],
+    "before": [
+      {
+        "assetId": "palm",
+        "sourceId": "island-props:3826-E184000-N2469000:palm:0",
+        "position": [
+          670,
+          747
+        ],
+        "heading": 0.8,
+        "height": 5.6,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "palm",
+        "sourceId": "island-props:3826-E184000-N2469000:palm:1",
+        "position": [
+          664,
+          757
+        ],
+        "heading": 2.58,
+        "height": 5.88,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "palm",
+        "sourceId": "island-props:3826-E184000-N2469000:palm:2",
+        "position": [
+          680,
+          753
+        ],
+        "heading": 4.36,
+        "height": 6.16,
+        "provenance": "decoration"
+      }
+    ]
+  }
+]

@@ -1,0 +1,940 @@
+{
+  "resolution": [
+    1440,
+    900
+  ],
+  "results": [
+    {
+      "name": "balcony",
+      "camera": [
+        723,
+        11.537180590572557,
+        -434
+      ],
+      "quaternion": [
+        0.1399297516262944,
+        -0.3273473489509177,
+        0.049084706511203044,
+        0.9331956222203995
+      ],
+      "fov": 36,
+      "player": [
+        714.1,
+        9.05876581773174,
+        -442.4
+      ],
+      "profile": {
+        "id": "painted-coast-v1",
+        "sky": "/assets/materials/summer-sky.jpg",
+        "sunlight": "#fff4e4",
+        "shade": "#8a9dbd",
+        "skyLight": "#eff4ff",
+        "sunIntensity": 2.28,
+        "fillIntensity": 1.12,
+        "sunOffset": [
+          -38,
+          43,
+          27
+        ],
+        "shadowSize": 1536,
+        "shadowExtent": 36,
+        "shadowBias": -0.00017,
+        "shadowNormalBias": 0.035,
+        "exposure": 0.97,
+        "toneMapping": 4,
+        "outputColorSpace": "srgb",
+        "renderVariant": "a",
+        "groundTint": "#ffffff",
+        "meadowTint": "#ffffff",
+        "contact": {
+          "color": "#4c5360",
+          "opacity": 1
+        },
+        "waterHighlights": 1,
+        "waterSkyReflection": 0,
+        "shadowType": 1,
+        "deepWater": "#205d91",
+        "shallowWater": "#62cbb9",
+        "horizon": "#b9d7e8",
+        "zenith": "#4c8fce",
+        "waveSpeed": [
+          0.054,
+          -0.026
+        ],
+        "foamWidth": 8.5,
+        "waterHaze": [
+          470,
+          1570
+        ],
+        "fog": {
+          "overview": [
+            3500,
+            6500
+          ],
+          "walk": [
+            175,
+            900
+          ]
+        },
+        "walls": [
+          "plaster",
+          "tile",
+          "tile",
+          "brick",
+          "metal"
+        ],
+        "roofs": [
+          "metal",
+          "metal",
+          "concrete"
+        ],
+        "terrain": {
+          "grass": "grass",
+          "rock": "rock",
+          "soil": "soil",
+          "sand": "sand"
+        },
+        "vegetation": {
+          "tree": "island-tree",
+          "shrub": "coastal-shrub",
+          "groundcover": "sorrel",
+          "palm": "palm",
+          "flower": "wildflower",
+          "planter": "planter"
+        },
+        "detail": {
+          "architecture": 210,
+          "tree": 225,
+          "groundcover": 85,
+          "prop": 155
+        },
+        "cards": {
+          "cell": 44,
+          "near": 58,
+          "far": 102,
+          "maxPerCell": 58,
+          "shoulderMax": 5.4,
+          "heights": [
+            [
+              0.29,
+              0.88
+            ],
+            [
+              0.42,
+              0.98
+            ],
+            [
+              0.22,
+              0.43
+            ]
+          ]
+        }
+      },
+      "vrm": [
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        }
+      ],
+      "draws": 198,
+      "triangles": 536008,
+      "timerQuery": true
+    },
+    {
+      "name": "canopy",
+      "camera": [
+        714,
+        10.715234119765846,
+        -445
+      ],
+      "quaternion": [
+        0.035410912476463254,
+        0.48740100951990684,
+        -0.019787447708292754,
+        0.8722355072511961
+      ],
+      "fov": 36,
+      "player": [
+        714.1,
+        9.05876581773174,
+        -442.4
+      ],
+      "profile": {
+        "id": "painted-coast-v1",
+        "sky": "/assets/materials/summer-sky.jpg",
+        "sunlight": "#fff4e4",
+        "shade": "#8a9dbd",
+        "skyLight": "#eff4ff",
+        "sunIntensity": 2.28,
+        "fillIntensity": 1.12,
+        "sunOffset": [
+          -38,
+          43,
+          27
+        ],
+        "shadowSize": 1536,
+        "shadowExtent": 36,
+        "shadowBias": -0.00017,
+        "shadowNormalBias": 0.035,
+        "exposure": 0.97,
+        "toneMapping": 4,
+        "outputColorSpace": "srgb",
+        "renderVariant": "a",
+        "groundTint": "#ffffff",
+        "meadowTint": "#ffffff",
+        "contact": {
+          "color": "#4c5360",
+          "opacity": 1
+        },
+        "waterHighlights": 1,
+        "waterSkyReflection": 0,
+        "shadowType": 1,
+        "deepWater": "#205d91",
+        "shallowWater": "#62cbb9",
+        "horizon": "#b9d7e8",
+        "zenith": "#4c8fce",
+        "waveSpeed": [
+          0.054,
+          -0.026
+        ],
+        "foamWidth": 8.5,
+        "waterHaze": [
+          470,
+          1570
+        ],
+        "fog": {
+          "overview": [
+            3500,
+            6500
+          ],
+          "walk": [
+            175,
+            900
+          ]
+        },
+        "walls": [
+          "plaster",
+          "tile",
+          "tile",
+          "brick",
+          "metal"
+        ],
+        "roofs": [
+          "metal",
+          "metal",
+          "concrete"
+        ],
+        "terrain": {
+          "grass": "grass",
+          "rock": "rock",
+          "soil": "soil",
+          "sand": "sand"
+        },
+        "vegetation": {
+          "tree": "island-tree",
+          "shrub": "coastal-shrub",
+          "groundcover": "sorrel",
+          "palm": "palm",
+          "flower": "wildflower",
+          "planter": "planter"
+        },
+        "detail": {
+          "architecture": 210,
+          "tree": 225,
+          "groundcover": 85,
+          "prop": 155
+        },
+        "cards": {
+          "cell": 44,
+          "near": 58,
+          "far": 102,
+          "maxPerCell": 58,
+          "shoulderMax": 5.4,
+          "heights": [
+            [
+              0.29,
+              0.88
+            ],
+            [
+              0.42,
+              0.98
+            ],
+            [
+              0.22,
+              0.43
+            ]
+          ]
+        }
+      },
+      "vrm": [
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        }
+      ],
+      "draws": 207,
+      "triangles": 567959,
+      "timerQuery": true
+    },
+    {
+      "name": "distance",
+      "camera": [
+        690,
+        11.573140299350083,
+        -461
+      ],
+      "quaternion": [
+        0.04007522662550648,
+        0.3962547502493036,
+        -0.01731540939067089,
+        0.9171021348319989
+      ],
+      "fov": 36,
+      "player": [
+        714.1,
+        9.05876581773174,
+        -442.4
+      ],
+      "profile": {
+        "id": "painted-coast-v1",
+        "sky": "/assets/materials/summer-sky.jpg",
+        "sunlight": "#fff4e4",
+        "shade": "#8a9dbd",
+        "skyLight": "#eff4ff",
+        "sunIntensity": 2.28,
+        "fillIntensity": 1.12,
+        "sunOffset": [
+          -38,
+          43,
+          27
+        ],
+        "shadowSize": 1536,
+        "shadowExtent": 36,
+        "shadowBias": -0.00017,
+        "shadowNormalBias": 0.035,
+        "exposure": 0.97,
+        "toneMapping": 4,
+        "outputColorSpace": "srgb",
+        "renderVariant": "a",
+        "groundTint": "#ffffff",
+        "meadowTint": "#ffffff",
+        "contact": {
+          "color": "#4c5360",
+          "opacity": 1
+        },
+        "waterHighlights": 1,
+        "waterSkyReflection": 0,
+        "shadowType": 1,
+        "deepWater": "#205d91",
+        "shallowWater": "#62cbb9",
+        "horizon": "#b9d7e8",
+        "zenith": "#4c8fce",
+        "waveSpeed": [
+          0.054,
+          -0.026
+        ],
+        "foamWidth": 8.5,
+        "waterHaze": [
+          470,
+          1570
+        ],
+        "fog": {
+          "overview": [
+            3500,
+            6500
+          ],
+          "walk": [
+            175,
+            900
+          ]
+        },
+        "walls": [
+          "plaster",
+          "tile",
+          "tile",
+          "brick",
+          "metal"
+        ],
+        "roofs": [
+          "metal",
+          "metal",
+          "concrete"
+        ],
+        "terrain": {
+          "grass": "grass",
+          "rock": "rock",
+          "soil": "soil",
+          "sand": "sand"
+        },
+        "vegetation": {
+          "tree": "island-tree",
+          "shrub": "coastal-shrub",
+          "groundcover": "sorrel",
+          "palm": "palm",
+          "flower": "wildflower",
+          "planter": "planter"
+        },
+        "detail": {
+          "architecture": 210,
+          "tree": 225,
+          "groundcover": 85,
+          "prop": 155
+        },
+        "cards": {
+          "cell": 44,
+          "near": 58,
+          "far": 102,
+          "maxPerCell": 58,
+          "shoulderMax": 5.4,
+          "heights": [
+            [
+              0.29,
+              0.88
+            ],
+            [
+              0.42,
+              0.98
+            ],
+            [
+              0.22,
+              0.43
+            ]
+          ]
+        }
+      },
+      "vrm": [
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        }
+      ],
+      "draws": 143,
+      "triangles": 509855,
+      "timerQuery": true
+    },
+    {
+      "name": "palm",
+      "camera": [
+        675.48,
+        8.255031772045328,
+        -748.88
+      ],
+      "quaternion": [
+        0.055149552368461835,
+        0.45875152230634114,
+        -0.028542607943412165,
+        0.8863920617802042
+      ],
+      "fov": 36,
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "profile": {
+        "id": "painted-coast-v1",
+        "sky": "/assets/materials/summer-sky.jpg",
+        "sunlight": "#fff5e8",
+        "shade": "#879ab9",
+        "skyLight": "#ebf3ff",
+        "sunIntensity": 2.28,
+        "fillIntensity": 1.08,
+        "sunOffset": [
+          -38,
+          43,
+          27
+        ],
+        "shadowSize": 2048,
+        "shadowExtent": 36,
+        "shadowBias": -0.00017,
+        "shadowNormalBias": 0.035,
+        "exposure": 0.97,
+        "toneMapping": 4,
+        "outputColorSpace": "srgb",
+        "renderVariant": "a",
+        "groundTint": "#ffffff",
+        "meadowTint": "#ffffff",
+        "contact": {
+          "color": "#4c5360",
+          "opacity": 1
+        },
+        "waterHighlights": 1,
+        "waterSkyReflection": 0,
+        "shadowType": 1,
+        "deepWater": "#205d91",
+        "shallowWater": "#62cbb9",
+        "horizon": "#b9d7e8",
+        "zenith": "#4c8fce",
+        "waveSpeed": [
+          0.054,
+          -0.026
+        ],
+        "foamWidth": 8.5,
+        "waterHaze": [
+          470,
+          1570
+        ],
+        "fog": {
+          "overview": [
+            3500,
+            6500
+          ],
+          "walk": [
+            290,
+            1300
+          ]
+        },
+        "walls": [
+          "plaster",
+          "tile",
+          "tile",
+          "brick",
+          "metal"
+        ],
+        "roofs": [
+          "metal",
+          "metal",
+          "concrete"
+        ],
+        "terrain": {
+          "grass": "grass",
+          "rock": "rock",
+          "soil": "soil",
+          "sand": "sand"
+        },
+        "vegetation": {
+          "tree": "island-tree",
+          "shrub": "coastal-shrub",
+          "groundcover": "sorrel",
+          "palm": "palm",
+          "flower": "wildflower",
+          "planter": "planter"
+        },
+        "detail": {
+          "architecture": 210,
+          "tree": 225,
+          "groundcover": 85,
+          "prop": 155
+        },
+        "cards": {
+          "cell": 44,
+          "near": 58,
+          "far": 102,
+          "maxPerCell": 58,
+          "shoulderMax": 5.4,
+          "heights": [
+            [
+              0.29,
+              0.88
+            ],
+            [
+              0.42,
+              0.98
+            ],
+            [
+              0.22,
+              0.43
+            ]
+          ]
+        }
+      },
+      "vrm": [
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        },
+        {
+          "type": "ShaderMaterial",
+          "toneMapped": true,
+          "map": "srgb"
+        }
+      ],
+      "draws": 104,
+      "triangles": 177655,
+      "timerQuery": true
+    }
+  ],
+  "tiles": [],
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

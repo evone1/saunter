@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-13T10:18:01.616Z",
+  "rows": [
+    {
+      "tile": "3826-E186000-N2472000",
+      "meshGroups": 56,
+      "meshDiff": 0,
+      "diff": [],
+      "diffDeferred": [],
+      "scalar": [],
+      "beforeMs": 39751,
+      "afterMs": 11280,
+      "deferredMs": 11899
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "meshGroups": 41,
+      "meshDiff": 0,
+      "diff": [],
+      "diffDeferred": [],
+      "scalar": [],
+      "beforeMs": 8702,
+      "afterMs": 4750,
+      "deferredMs": 4579
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "meshGroups": 50,
+      "meshDiff": 0,
+      "diff": [],
+      "diffDeferred": [],
+      "scalar": [],
+      "beforeMs": 6471,
+      "afterMs": 2985,
+      "deferredMs": 4148
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "meshGroups": 37,
+      "meshDiff": 0,
+      "diff": [],
+      "diffDeferred": [],
+      "scalar": [],
+      "beforeMs": 6634,
+      "afterMs": 3253,
+      "deferredMs": 3289
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "meshGroups": 41,
+      "meshDiff": 0,
+      "diff": [],
+      "diffDeferred": [],
+      "scalar": [],
+      "beforeMs": 20378,
+      "afterMs": 7050,
+      "deferredMs": 6769
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "meshGroups": 40,
+      "meshDiff": 0,
+      "diff": [],
+      "diffDeferred": [],
+      "scalar": [],
+      "beforeMs": 15642,
+      "afterMs": 6805,
+      "deferredMs": 6976
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "meshGroups": 36,
+      "meshDiff": 0,
+      "diff": [],
+      "diffDeferred": [],
+      "scalar": [],
+      "beforeMs": 5220,
+      "afterMs": 3029,
+      "deferredMs": 4051
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "meshGroups": 42,
+      "meshDiff": 0,
+      "diff": [],
+      "diffDeferred": [],
+      "scalar": [],
+      "beforeMs": 11300,
+      "afterMs": 4273,
+      "deferredMs": 4882
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "meshGroups": 37,
+      "meshDiff": 0,
+      "diff": [],
+      "diffDeferred": [],
+      "scalar": [],
+      "beforeMs": 16981,
+      "afterMs": 7559,
+      "deferredMs": 7645
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "meshGroups": 34,
+      "meshDiff": 0,
+      "diff": [],
+      "diffDeferred": [],
+      "scalar": [],
+      "beforeMs": 17270,
+      "afterMs": 7838,
+      "deferredMs": 8488
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "meshGroups": 37,
+      "meshDiff": 0,
+      "diff": [],
+      "diffDeferred": [],
+      "scalar": [],
+      "beforeMs": 11821,
+      "afterMs": 5342,
+      "deferredMs": 5316
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,100 @@
+{
+  "$type": "Bundle",
+  "note": "Measured needs a reference.",
+  "expect": "block",
+  "expectCodes": [
+    "evidence.unreferenced"
+  ],
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-fixture",
+      "inputs": [
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        },
+        {
+          "kind": "manual",
+          "id": "phase04b-modeling",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "ODbL-1.0",
+        "project-owned"
+      ],
+      "outputLicense": "project-owned",
+      "attribution": "© OpenStreetMap contributors (ODbL)",
+      "tools": [
+        {
+          "name": "saunter-phase04b-procedural",
+          "version": "1",
+          "license": "project-owned",
+          "kind": "deterministic"
+        }
+      ],
+      "aiUsed": false,
+      "createdAt": "2026-12-16",
+      "createdBy": "phase04b-fixtures",
+      "reviewedBy": "fixture-reviewer",
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "$type": "BuildingRecipeSet",
+      "schemaVersion": 1,
+      "tileId": "3826-E186000-N2472000",
+      "regionProfileId": "taiwan-subtropical-island-v1",
+      "styleProfileId": "painted-coast-v1",
+      "generator": "saunter-phase04b-procedural-v1",
+      "provenanceId": "prov-fixture",
+      "recipes": {
+        "osm:way:1": {
+          "$type": "BuildingRecipe",
+          "schemaVersion": 1,
+          "geographicFeatureId": "osm:way:1",
+          "tileId": "3826-E186000-N2472000",
+          "regionProfileId": "taiwan-subtropical-island-v1",
+          "styleProfileId": "painted-coast-v1",
+          "seed": 1234,
+          "generator": "saunter-phase04b-procedural-v1",
+          "module": "townhouse",
+          "footprint": {
+            "value": "osm",
+            "evidence": {
+              "kind": "gis",
+              "reference": "osm-2026-12-09"
+            }
+          },
+          "typology": {
+            "value": "street-house",
+            "evidence": {
+              "kind": "data-inferred"
+            }
+          },
+          "storeys": {
+            "value": 4,
+            "evidence": {
+              "kind": "measured"
+            }
+          },
+          "roof": {
+            "value": "flat-parapet",
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "palette": {
+            "value": {
+              "wall": "#efe6d6"
+            },
+            "evidence": {
+              "kind": "regional-template"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

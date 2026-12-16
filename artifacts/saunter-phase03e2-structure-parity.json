@@ -1,0 +1,29 @@
+[
+  {
+    "tile": "3826-E186000-N2472000",
+    "verifiedGeography": 23,
+    "changedFacades": 23,
+    "originalThresholdVertices": 2688,
+    "finalThresholdVertices": 2688,
+    "placedBefore": 16,
+    "placedAfter": 16
+  },
+  {
+    "tile": "3826-E183000-N2469000",
+    "verifiedGeography": 4,
+    "changedFacades": 4,
+    "originalThresholdVertices": 240,
+    "finalThresholdVertices": 240,
+    "placedBefore": 13,
+    "placedAfter": 13
+  },
+  {
+    "tile": "3826-E184000-N2469000",
+    "verifiedGeography": 4,
+    "changedFacades": 4,
+    "originalThresholdVertices": 0,
+    "finalThresholdVertices": 0,
+    "placedBefore": 3,
+    "placedAfter": 3
+  }
+]

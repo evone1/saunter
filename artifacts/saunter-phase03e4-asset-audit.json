@@ -1,0 +1,2620 @@
+{
+  "runtimeObservation": "Requests are successful downloads, not proof of a rendered instance. Mesh evidence appears by tile in baseline JSON.",
+  "files": [
+    {
+      "path": "public/assets/environment/appearances/example-529085445.json",
+      "bytes": 1795
+    },
+    {
+      "path": "public/assets/environment/atlases/door-storefront-atlas/base-color-phase03a-runtime.webp",
+      "bytes": 395454
+    },
+    {
+      "path": "public/assets/environment/atlases/door-storefront-atlas/base-color-phase03a.webp",
+      "bytes": 858722
+    },
+    {
+      "path": "public/assets/environment/atlases/door-storefront-atlas/base-color.webp",
+      "bytes": 158288
+    },
+    {
+      "path": "public/assets/environment/atlases/window-atlas/base-color-phase03a-runtime.webp",
+      "bytes": 108732
+    },
+    {
+      "path": "public/assets/environment/atlases/window-atlas/base-color-phase03a.webp",
+      "bytes": 252454
+    },
+    {
+      "path": "public/assets/environment/atlases/window-atlas/base-color.webp",
+      "bytes": 44486
+    },
+    {
+      "path": "public/assets/environment/cards/ivy-vine/base-color-phase03e3-runtime.webp",
+      "bytes": 142214
+    },
+    {
+      "path": "public/assets/environment/cards/ivy-vine/base-color-phase03e3.webp",
+      "bytes": 451308
+    },
+    {
+      "path": "public/assets/environment/cards/ivy-vine/base-color.webp",
+      "bytes": 810524
+    },
+    {
+      "path": "public/assets/environment/cards/leafy-branch/base-color-phase03e3-runtime.webp",
+      "bytes": 309206
+    },
+    {
+      "path": "public/assets/environment/cards/leafy-branch/base-color-phase03e3.webp",
+      "bytes": 1042978
+    },
+    {
+      "path": "public/assets/environment/cards/leafy-branch/base-color.webp",
+      "bytes": 833058
+    },
+    {
+      "path": "public/assets/environment/cards/palm-frond/base-color-phase03e3-runtime.webp",
+      "bytes": 465624
+    },
+    {
+      "path": "public/assets/environment/cards/palm-frond/base-color-phase03e3.webp",
+      "bytes": 1617416
+    },
+    {
+      "path": "public/assets/environment/cards/palm-frond/base-color.webp",
+      "bytes": 687930
+    },
+    {
+      "path": "public/assets/environment/cards/roadside-weeds/base-color-phase03e3-runtime.webp",
+      "bytes": 810346
+    },
+    {
+      "path": "public/assets/environment/cards/roadside-weeds/base-color-phase03e3.webp",
+      "bytes": 2648608
+    },
+    {
+      "path": "public/assets/environment/cards/roadside-weeds/base-color.webp",
+      "bytes": 820738
+    },
+    {
+      "path": "public/assets/environment/cards/shrub-clumps/base-color-phase03e3-runtime.webp",
+      "bytes": 510664
+    },
+    {
+      "path": "public/assets/environment/cards/shrub-clumps/base-color-phase03e3.webp",
+      "bytes": 1710904
+    },
+    {
+      "path": "public/assets/environment/cards/shrub-clumps/base-color.webp",
+      "bytes": 748480
+    },
+    {
+      "path": "public/assets/environment/cards/wildflower-clumps/base-color-phase03e3-runtime.webp",
+      "bytes": 975578
+    },
+    {
+      "path": "public/assets/environment/cards/wildflower-clumps/base-color-phase03e3.webp",
+      "bytes": 3108496
+    },
+    {
+      "path": "public/assets/environment/cards/wildflower-clumps/base-color.webp",
+      "bytes": 765438
+    },
+    {
+      "path": "public/assets/environment/decals/road-detail-decal/base-color-phase03d-runtime.webp",
+      "bytes": 344380
+    },
+    {
+      "path": "public/assets/environment/decals/road-detail-decal/base-color-phase03d.webp",
+      "bytes": 1023158
+    },
+    {
+      "path": "public/assets/environment/decals/road-detail-decal/base-color.webp",
+      "bytes": 359958
+    },
+    {
+      "path": "public/assets/environment/decals/wall-weathering-decal/base-color-phase03c-runtime.webp",
+      "bytes": 669530
+    },
+    {
+      "path": "public/assets/environment/decals/wall-weathering-decal/base-color-phase03c.webp",
+      "bytes": 1949952
+    },
+    {
+      "path": "public/assets/environment/decals/wall-weathering-decal/base-color.webp",
+      "bytes": 430218
+    },
+    {
+      "path": "public/assets/environment/manifest.json",
+      "bytes": 159080
+    },
+    {
+      "path": "public/assets/environment/materials/asphalt/base-color-runtime.webp",
+      "bytes": 118778
+    },
+    {
+      "path": "public/assets/environment/materials/asphalt/base-color.webp",
+      "bytes": 403132
+    },
+    {
+      "path": "public/assets/environment/materials/asphalt/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/materials/awning-fabric/base-color-phase03c-runtime.webp",
+      "bytes": 66880
+    },
+    {
+      "path": "public/assets/environment/materials/awning-fabric/base-color-phase03c.webp",
+      "bytes": 372178
+    },
+    {
+      "path": "public/assets/environment/materials/awning-fabric/base-color.webp",
+      "bytes": 275798
+    },
+    {
+      "path": "public/assets/environment/materials/bark/base-color-runtime.webp",
+      "bytes": 301526
+    },
+    {
+      "path": "public/assets/environment/materials/bark/base-color.webp",
+      "bytes": 900934
+    },
+    {
+      "path": "public/assets/environment/materials/bark/normal.png",
+      "bytes": 1042976
+    },
+    {
+      "path": "public/assets/environment/materials/bark/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/materials/brick/base-color-runtime.webp",
+      "bytes": 221674
+    },
+    {
+      "path": "public/assets/environment/materials/brick/base-color.webp",
+      "bytes": 666300
+    },
+    {
+      "path": "public/assets/environment/materials/brick/normal.png",
+      "bytes": 371752
+    },
+    {
+      "path": "public/assets/environment/materials/brick/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/materials/concrete/base-color-runtime.webp",
+      "bytes": 119858
+    },
+    {
+      "path": "public/assets/environment/materials/concrete/base-color.webp",
+      "bytes": 442872
+    },
+    {
+      "path": "public/assets/environment/materials/concrete/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/materials/grass/base-color-runtime.webp",
+      "bytes": 273694
+    },
+    {
+      "path": "public/assets/environment/materials/grass/base-color.webp",
+      "bytes": 899518
+    },
+    {
+      "path": "public/assets/environment/materials/grass/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/materials/grass-meadow-blend/base-color-phase03d-runtime.webp",
+      "bytes": 313652
+    },
+    {
+      "path": "public/assets/environment/materials/grass-meadow-blend/base-color-phase03d.webp",
+      "bytes": 728288
+    },
+    {
+      "path": "public/assets/environment/materials/grass-meadow-blend/base-color.webp",
+      "bytes": 210694
+    },
+    {
+      "path": "public/assets/environment/materials/ground-gravel/base-color-phase03d-runtime.webp",
+      "bytes": 245452
+    },
+    {
+      "path": "public/assets/environment/materials/ground-gravel/base-color-phase03d.webp",
+      "bytes": 540492
+    },
+    {
+      "path": "public/assets/environment/materials/ground-gravel/base-color.webp",
+      "bytes": 154366
+    },
+    {
+      "path": "public/assets/environment/materials/metal/base-color-runtime.webp",
+      "bytes": 96966
+    },
+    {
+      "path": "public/assets/environment/materials/metal/base-color.webp",
+      "bytes": 342142
+    },
+    {
+      "path": "public/assets/environment/materials/metal/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/materials/paved-setts/base-color-phase03a-runtime.webp",
+      "bytes": 295522
+    },
+    {
+      "path": "public/assets/environment/materials/paved-setts/base-color-phase03a.webp",
+      "bytes": 630398
+    },
+    {
+      "path": "public/assets/environment/materials/paved-setts/base-color.webp",
+      "bytes": 329430
+    },
+    {
+      "path": "public/assets/environment/materials/plaster/base-color-runtime.webp",
+      "bytes": 162110
+    },
+    {
+      "path": "public/assets/environment/materials/plaster/base-color.webp",
+      "bytes": 577624
+    },
+    {
+      "path": "public/assets/environment/materials/plaster/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/materials/port-quay-wall/base-color-phase03d-runtime.webp",
+      "bytes": 306110
+    },
+    {
+      "path": "public/assets/environment/materials/port-quay-wall/base-color-phase03d.webp",
+      "bytes": 735612
+    },
+    {
+      "path": "public/assets/environment/materials/port-quay-wall/base-color.webp",
+      "bytes": 203560
+    },
+    {
+      "path": "public/assets/environment/materials/reef-cliff/base-color-phase03d-runtime.webp",
+      "bytes": 430300
+    },
+    {
+      "path": "public/assets/environment/materials/reef-cliff/base-color-phase03d.webp",
+      "bytes": 993882
+    },
+    {
+      "path": "public/assets/environment/materials/reef-cliff/base-color.webp",
+      "bytes": 297720
+    },
+    {
+      "path": "public/assets/environment/materials/rock/base-color-runtime.webp",
+      "bytes": 301976
+    },
+    {
+      "path": "public/assets/environment/materials/rock/base-color.webp",
+      "bytes": 899882
+    },
+    {
+      "path": "public/assets/environment/materials/rock/normal.png",
+      "bytes": 914569
+    },
+    {
+      "path": "public/assets/environment/materials/rock/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/materials/roof-corrugated-metal/base-color-phase03c-runtime.webp",
+      "bytes": 70516
+    },
+    {
+      "path": "public/assets/environment/materials/roof-corrugated-metal/base-color-phase03c.webp",
+      "bytes": 161144
+    },
+    {
+      "path": "public/assets/environment/materials/roof-corrugated-metal/base-color.webp",
+      "bytes": 39082
+    },
+    {
+      "path": "public/assets/environment/materials/roof-red-tile/base-color-phase03c-runtime.webp",
+      "bytes": 184052
+    },
+    {
+      "path": "public/assets/environment/materials/roof-red-tile/base-color-phase03c.webp",
+      "bytes": 475108
+    },
+    {
+      "path": "public/assets/environment/materials/roof-red-tile/base-color.png",
+      "bytes": 2114284
+    },
+    {
+      "path": "public/assets/environment/materials/sand/base-color-runtime.webp",
+      "bytes": 83320
+    },
+    {
+      "path": "public/assets/environment/materials/sand/base-color.webp",
+      "bytes": 292598
+    },
+    {
+      "path": "public/assets/environment/materials/sand/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/materials/soil/base-color-runtime.webp",
+      "bytes": 241672
+    },
+    {
+      "path": "public/assets/environment/materials/soil/base-color.webp",
+      "bytes": 802042
+    },
+    {
+      "path": "public/assets/environment/materials/soil/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/materials/tile/base-color-runtime.webp",
+      "bytes": 147462
+    },
+    {
+      "path": "public/assets/environment/materials/tile/base-color.webp",
+      "bytes": 425082
+    },
+    {
+      "path": "public/assets/environment/materials/tile/normal.png",
+      "bytes": 214895
+    },
+    {
+      "path": "public/assets/environment/materials/tile/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/materials/wood/base-color-runtime.webp",
+      "bytes": 294592
+    },
+    {
+      "path": "public/assets/environment/materials/wood/base-color.webp",
+      "bytes": 884272
+    },
+    {
+      "path": "public/assets/environment/materials/wood/roughness.webp",
+      "bytes": 44
+    },
+    {
+      "path": "public/assets/environment/models/air-conditioner.glb",
+      "bytes": 305444
+    },
+    {
+      "path": "public/assets/environment/models/bench.glb",
+      "bytes": 438500
+    },
+    {
+      "path": "public/assets/environment/models/bicycle.glb",
+      "bytes": 130204
+    },
+    {
+      "path": "public/assets/environment/models/fishing-boat.glb",
+      "bytes": 441876
+    },
+    {
+      "path": "public/assets/environment/models/garden-wall.glb",
+      "bytes": 292876
+    },
+    {
+      "path": "public/assets/environment/models/island-tree-distance.glb",
+      "bytes": 459060
+    },
+    {
+      "path": "public/assets/environment/models/mailbox.glb",
+      "bytes": 191432
+    },
+    {
+      "path": "public/assets/environment/models/palm-distance.glb",
+      "bytes": 357824
+    },
+    {
+      "path": "public/assets/environment/models/palm-slice.glb",
+      "bytes": 479076
+    },
+    {
+      "path": "public/assets/environment/models/palm.glb",
+      "bytes": 457168
+    },
+    {
+      "path": "public/assets/environment/models/planter-concrete.glb",
+      "bytes": 409536
+    },
+    {
+      "path": "public/assets/environment/models/planter.glb",
+      "bytes": 289516
+    },
+    {
+      "path": "public/assets/environment/models/port-fixture.glb",
+      "bytes": 118136
+    },
+    {
+      "path": "public/assets/environment/models/scooter.glb",
+      "bytes": 126144
+    },
+    {
+      "path": "public/assets/environment/models/shore-boulder-pillar.glb",
+      "bytes": 1234988
+    },
+    {
+      "path": "public/assets/environment/models/shore-boulder-slab.glb",
+      "bytes": 1234888
+    },
+    {
+      "path": "public/assets/environment/models/shore-boulder.glb",
+      "bytes": 1234560
+    },
+    {
+      "path": "public/assets/environment/models/street-sign.glb",
+      "bytes": 233296
+    },
+    {
+      "path": "public/assets/environment/models/utility-pole.glb",
+      "bytes": 402776
+    },
+    {
+      "path": "public/assets/environment/models/water-tank.glb",
+      "bytes": 122356
+    },
+    {
+      "path": "public/assets/environment/sky/summer-afternoon-band.webp",
+      "bytes": 526156
+    },
+    {
+      "path": "public/assets/environment/sky/summer-afternoon.webp",
+      "bytes": 98318
+    },
+    {
+      "path": "public/assets/environment/vegetation/bougainvillea-cards-phase03b-runtime.webp",
+      "bytes": 847774
+    },
+    {
+      "path": "public/assets/environment/vegetation/bougainvillea-cards-phase03b.webp",
+      "bytes": 2404592
+    },
+    {
+      "path": "public/assets/environment/vegetation/bougainvillea-cards.webp",
+      "bytes": 460810
+    },
+    {
+      "path": "public/assets/environment/vegetation/broadleaf-branch-phase03b-runtime.webp",
+      "bytes": 761814
+    },
+    {
+      "path": "public/assets/environment/vegetation/broadleaf-branch-phase03b.webp",
+      "bytes": 2092592
+    },
+    {
+      "path": "public/assets/environment/vegetation/broadleaf-branch.webp",
+      "bytes": 512924
+    },
+    {
+      "path": "public/assets/environment/vegetation/broadleaf-crown-phase03b-runtime.webp",
+      "bytes": 949090
+    },
+    {
+      "path": "public/assets/environment/vegetation/broadleaf-crown-phase03b.webp",
+      "bytes": 2631952
+    },
+    {
+      "path": "public/assets/environment/vegetation/broadleaf-crown.webp",
+      "bytes": 453006
+    },
+    {
+      "path": "public/assets/environment/vegetation/fern-cards-phase03b-runtime.webp",
+      "bytes": 703530
+    },
+    {
+      "path": "public/assets/environment/vegetation/fern-cards-phase03b.webp",
+      "bytes": 2041830
+    },
+    {
+      "path": "public/assets/environment/vegetation/fern-cards.webp",
+      "bytes": 478608
+    },
+    {
+      "path": "public/assets/environment/vegetation/grass-clump-runtime.webp",
+      "bytes": 391710
+    },
+    {
+      "path": "public/assets/environment/vegetation/grass-clump.webp",
+      "bytes": 438362
+    },
+    {
+      "path": "public/assets/environment/vegetation/leaf-clump-runtime.webp",
+      "bytes": 400064
+    },
+    {
+      "path": "public/assets/environment/vegetation/leaf-clump.webp",
+      "bytes": 424418
+    },
+    {
+      "path": "public/assets/environment/vegetation/palm-frond-phase03b-runtime.webp",
+      "bytes": 577172
+    },
+    {
+      "path": "public/assets/environment/vegetation/palm-frond-phase03b.webp",
+      "bytes": 1608576
+    },
+    {
+      "path": "public/assets/environment/vegetation/palm-frond.webp",
+      "bytes": 255120
+    },
+    {
+      "path": "public/assets/environment/vegetation/vine-decal-phase03b-runtime.webp",
+      "bytes": 728318
+    },
+    {
+      "path": "public/assets/environment/vegetation/vine-decal-phase03b.webp",
+      "bytes": 2112688
+    },
+    {
+      "path": "public/assets/environment/vegetation/vine-decal.webp",
+      "bytes": 476974
+    },
+    {
+      "path": "public/assets/environment/vegetation/wildflower-clump-runtime.webp",
+      "bytes": 482194
+    },
+    {
+      "path": "public/assets/environment/vegetation/wildflower-clump.webp",
+      "bytes": 550646
+    }
+  ],
+  "groups": {
+    "materials": [
+      {
+        "id": "plaster",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 3,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/plaster/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 577624
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/plaster/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 162110
+          },
+          "normal": {
+            "url": "/assets/environment/materials/plaster/normal.png",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/plaster/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          },
+          "fallback": {
+            "url": "/assets/materials/coastal-plaster-basecolor.jpg",
+            "exists": true,
+            "http": null,
+            "bytes": 328188
+          }
+        }
+      },
+      {
+        "id": "tile",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 1.2,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/tile/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 425082
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/tile/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 147462
+          },
+          "normal": {
+            "url": "/assets/environment/materials/tile/normal.png",
+            "exists": true,
+            "http": 200,
+            "bytes": 214895
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/tile/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          },
+          "fallback": {
+            "url": "/assets/materials/coastal-plaster-basecolor.jpg",
+            "exists": true,
+            "http": null,
+            "bytes": 328188
+          }
+        }
+      },
+      {
+        "id": "metal",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 2,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/metal/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 342142
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/metal/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 96966
+          },
+          "normal": {
+            "url": "/assets/environment/materials/metal/normal.png",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/metal/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          }
+        }
+      },
+      {
+        "id": "brick",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 2,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/brick/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 666300
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/brick/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 221674
+          },
+          "normal": {
+            "url": "/assets/environment/materials/brick/normal.png",
+            "exists": true,
+            "http": 200,
+            "bytes": 371752
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/brick/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          },
+          "fallback": {
+            "url": "/assets/materials/coastal-plaster-basecolor.jpg",
+            "exists": true,
+            "http": null,
+            "bytes": 328188
+          }
+        }
+      },
+      {
+        "id": "wood",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 2,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/wood/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 884272
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/wood/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 294592
+          },
+          "normal": {
+            "url": "/assets/environment/materials/wood/normal.png",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/wood/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          }
+        }
+      },
+      {
+        "id": "asphalt",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 7,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/asphalt/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 403132
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/asphalt/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 118778
+          },
+          "normal": {
+            "url": "/assets/environment/materials/asphalt/normal.png",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/asphalt/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          },
+          "fallback": {
+            "url": "/assets/materials/asphalt-basecolor.jpg",
+            "exists": true,
+            "http": null,
+            "bytes": 402549
+          }
+        }
+      },
+      {
+        "id": "concrete",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 4,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/concrete/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 442872
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/concrete/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 119858
+          },
+          "normal": {
+            "url": "/assets/environment/materials/concrete/normal.png",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/concrete/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          }
+        }
+      },
+      {
+        "id": "grass",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 7,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/grass/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 899518
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/grass/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 273694
+          },
+          "normal": {
+            "url": "/assets/environment/materials/grass/normal.png",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/grass/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          },
+          "fallback": {
+            "url": "/assets/materials/grass-basecolor.jpg",
+            "exists": true,
+            "http": null,
+            "bytes": 499531
+          }
+        }
+      },
+      {
+        "id": "soil",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 5,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/soil/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 802042
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/soil/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 241672
+          },
+          "normal": {
+            "url": "/assets/environment/materials/soil/normal.png",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/soil/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          }
+        }
+      },
+      {
+        "id": "sand",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 6,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/sand/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 292598
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/sand/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 83320
+          },
+          "normal": {
+            "url": "/assets/environment/materials/sand/normal.png",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/sand/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          }
+        }
+      },
+      {
+        "id": "rock",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 5,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/rock/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 899882
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/rock/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 301976
+          },
+          "normal": {
+            "url": "/assets/environment/materials/rock/normal.png",
+            "exists": true,
+            "http": 200,
+            "bytes": 914569
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/rock/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          },
+          "fallback": {
+            "url": "/assets/materials/coastal-rock-basecolor.jpg",
+            "exists": true,
+            "http": null,
+            "bytes": 416838
+          }
+        }
+      },
+      {
+        "id": "bark",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "coverage": 2,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/bark/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 900934
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/bark/base-color-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 301526
+          },
+          "normal": {
+            "url": "/assets/environment/materials/bark/normal.png",
+            "exists": true,
+            "http": 200,
+            "bytes": 1042976
+          },
+          "roughness": {
+            "url": "/assets/environment/materials/bark/roughness.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 44
+          }
+        }
+      },
+      {
+        "id": "paved-setts",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for use in Saunter; no separate license asserted",
+        "coverage": 1.84,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/paved-setts/base-color-phase03a.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 630398
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/paved-setts/base-color-phase03a-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 295522
+          },
+          "fallback": {
+            "url": "/assets/environment/materials/tile/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 425082
+          },
+          "original": {
+            "url": "/assets/environment/materials/paved-setts/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 329430
+          }
+        }
+      },
+      {
+        "id": "roof-red-tile",
+        "status": "ready",
+        "source": "Project artwork supplied by the Saunter user",
+        "license": "User supplied for integration in Saunter; no separate license asserted",
+        "coverage": 3.05,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/roof-red-tile/base-color-phase03c.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 475108
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/roof-red-tile/base-color-phase03c-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 184052
+          },
+          "fallback": {
+            "url": "/assets/environment/materials/tile/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 425082
+          },
+          "original": {
+            "url": "/assets/environment/materials/roof-red-tile/base-color.png",
+            "exists": true,
+            "http": null,
+            "bytes": 2114284
+          }
+        }
+      },
+      {
+        "id": "roof-corrugated-metal",
+        "status": "ready",
+        "source": "Project artwork supplied by the Saunter user",
+        "license": "User supplied for integration in Saunter; no separate license asserted",
+        "coverage": 1.65,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/roof-corrugated-metal/base-color-phase03c.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 161144
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/roof-corrugated-metal/base-color-phase03c-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 70516
+          },
+          "fallback": {
+            "url": "/assets/environment/materials/metal/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 342142
+          },
+          "original": {
+            "url": "/assets/environment/materials/roof-corrugated-metal/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 39082
+          }
+        }
+      },
+      {
+        "id": "awning-fabric",
+        "status": "ready",
+        "source": "Project artwork supplied by the Saunter user",
+        "license": "User supplied for integration in Saunter; no separate license asserted",
+        "coverage": 1.38,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/awning-fabric/base-color-phase03c.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 372178
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/awning-fabric/base-color-phase03c-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 66880
+          },
+          "original": {
+            "url": "/assets/environment/materials/awning-fabric/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 275798
+          }
+        }
+      },
+      {
+        "id": "ground-gravel",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for integration in Saunter; no separate license asserted",
+        "coverage": 4,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/ground-gravel/base-color-phase03d.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 540492
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/ground-gravel/base-color-phase03d-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 245452
+          },
+          "fallback": {
+            "url": "/assets/environment/materials/rock/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 899882
+          },
+          "original": {
+            "url": "/assets/environment/materials/ground-gravel/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 154366
+          }
+        }
+      },
+      {
+        "id": "grass-meadow-blend",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for integration in Saunter; no separate license asserted",
+        "coverage": 7,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/grass-meadow-blend/base-color-phase03d.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 728288
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/grass-meadow-blend/base-color-phase03d-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 313652
+          },
+          "fallback": {
+            "url": "/assets/environment/materials/grass/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 899518
+          },
+          "original": {
+            "url": "/assets/environment/materials/grass-meadow-blend/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 210694
+          }
+        }
+      },
+      {
+        "id": "port-quay-wall",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for integration in Saunter; no separate license asserted",
+        "coverage": 4,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/port-quay-wall/base-color-phase03d.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 735612
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/port-quay-wall/base-color-phase03d-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 306110
+          },
+          "fallback": {
+            "url": "/assets/environment/materials/concrete/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 442872
+          },
+          "original": {
+            "url": "/assets/environment/materials/port-quay-wall/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 203560
+          }
+        }
+      },
+      {
+        "id": "reef-cliff",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for integration in Saunter; no separate license asserted",
+        "coverage": 4,
+        "entries": {
+          "baseColor": {
+            "url": "/assets/environment/materials/reef-cliff/base-color-phase03d.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 993882
+          },
+          "runtimeBaseColor": {
+            "url": "/assets/environment/materials/reef-cliff/base-color-phase03d-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 430300
+          },
+          "fallback": {
+            "url": "/assets/environment/materials/rock/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 899882
+          },
+          "original": {
+            "url": "/assets/environment/materials/reef-cliff/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 297720
+          }
+        }
+      }
+    ],
+    "cards": [
+      {
+        "id": "grass",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/vegetation/grass-clump-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 391710
+          },
+          "original": {
+            "url": "/assets/environment/vegetation/grass-clump.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 438362
+          }
+        }
+      },
+      {
+        "id": "flower",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/vegetation/wildflower-clump-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 482194
+          },
+          "original": {
+            "url": "/assets/environment/vegetation/wildflower-clump.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 550646
+          }
+        }
+      },
+      {
+        "id": "leaf",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/vegetation/leaf-clump-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 400064
+          },
+          "original": {
+            "url": "/assets/environment/vegetation/leaf-clump.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 424418
+          }
+        }
+      }
+    ],
+    "vegetationAtlases": [
+      {
+        "id": "broadleaf-branch",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for use in Saunter; no separate license asserted",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/vegetation/broadleaf-branch-phase03b.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 2092592
+          },
+          "runtimePath": {
+            "url": "/assets/environment/vegetation/broadleaf-branch-phase03b-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 761814
+          },
+          "original": {
+            "url": "/assets/environment/vegetation/broadleaf-branch.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 512924
+          }
+        }
+      },
+      {
+        "id": "broadleaf-crown",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for use in Saunter; no separate license asserted",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/vegetation/broadleaf-crown-phase03b.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 2631952
+          },
+          "runtimePath": {
+            "url": "/assets/environment/vegetation/broadleaf-crown-phase03b-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 949090
+          },
+          "original": {
+            "url": "/assets/environment/vegetation/broadleaf-crown.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 453006
+          }
+        }
+      },
+      {
+        "id": "palm-frond",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for use in Saunter; no separate license asserted",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/vegetation/palm-frond-phase03b.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 1608576
+          },
+          "runtimePath": {
+            "url": "/assets/environment/vegetation/palm-frond-phase03b-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 577172
+          },
+          "original": {
+            "url": "/assets/environment/vegetation/palm-frond.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 255120
+          }
+        }
+      },
+      {
+        "id": "vine-decal",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for use in Saunter; no separate license asserted",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/vegetation/vine-decal-phase03b.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 2112688
+          },
+          "runtimePath": {
+            "url": "/assets/environment/vegetation/vine-decal-phase03b-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 728318
+          },
+          "original": {
+            "url": "/assets/environment/vegetation/vine-decal.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 476974
+          }
+        }
+      },
+      {
+        "id": "bougainvillea-cards",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for use in Saunter; no separate license asserted",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/vegetation/bougainvillea-cards-phase03b.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 2404592
+          },
+          "runtimePath": {
+            "url": "/assets/environment/vegetation/bougainvillea-cards-phase03b-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 847774
+          },
+          "original": {
+            "url": "/assets/environment/vegetation/bougainvillea-cards.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 460810
+          }
+        }
+      },
+      {
+        "id": "fern-cards",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for use in Saunter; no separate license asserted",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/vegetation/fern-cards-phase03b.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 2041830
+          },
+          "runtimePath": {
+            "url": "/assets/environment/vegetation/fern-cards-phase03b-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 703530
+          },
+          "original": {
+            "url": "/assets/environment/vegetation/fern-cards.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 478608
+          }
+        }
+      },
+      {
+        "id": "grass-blade-atlas",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/cards/shrub-clumps/base-color-phase03e3.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 1710904
+          },
+          "runtimePath": {
+            "url": "/assets/environment/cards/shrub-clumps/base-color-phase03e3-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 510664
+          },
+          "original": {
+            "url": "/assets/environment/cards/shrub-clumps/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 748480
+          }
+        }
+      },
+      {
+        "id": "roadside-weed-atlas",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/cards/roadside-weeds/base-color-phase03e3.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 2648608
+          },
+          "runtimePath": {
+            "url": "/assets/environment/cards/roadside-weeds/base-color-phase03e3-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 810346
+          },
+          "original": {
+            "url": "/assets/environment/cards/roadside-weeds/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 820738
+          }
+        }
+      },
+      {
+        "id": "wildflower-atlas",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/cards/wildflower-clumps/base-color-phase03e3.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 3108496
+          },
+          "runtimePath": {
+            "url": "/assets/environment/cards/wildflower-clumps/base-color-phase03e3-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 975578
+          },
+          "original": {
+            "url": "/assets/environment/cards/wildflower-clumps/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 765438
+          }
+        }
+      },
+      {
+        "id": "broadleaf-side-cluster",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/cards/leafy-branch/base-color-phase03e3.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 1042978
+          },
+          "runtimePath": {
+            "url": "/assets/environment/cards/leafy-branch/base-color-phase03e3-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 309206
+          },
+          "original": {
+            "url": "/assets/environment/cards/leafy-branch/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 833058
+          }
+        }
+      },
+      {
+        "id": "palm-single-frond",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/cards/palm-frond/base-color-phase03e3.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 1617416
+          },
+          "runtimePath": {
+            "url": "/assets/environment/cards/palm-frond/base-color-phase03e3-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 465624
+          },
+          "original": {
+            "url": "/assets/environment/cards/palm-frond/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 687930
+          }
+        }
+      },
+      {
+        "id": "creeping-vine-atlas",
+        "status": "ready",
+        "source": "使用者透過 ChatGPT 生成並提供給 Saunter 的專案美術素材",
+        "license": "依使用者指示用於 Saunter 專案；未確認其他授權",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/cards/ivy-vine/base-color-phase03e3.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 451308
+          },
+          "runtimePath": {
+            "url": "/assets/environment/cards/ivy-vine/base-color-phase03e3-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 142214
+          },
+          "original": {
+            "url": "/assets/environment/cards/ivy-vine/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 810524
+          }
+        }
+      }
+    ],
+    "models": [
+      {
+        "id": "island-tree",
+        "status": "placeholder",
+        "source": null,
+        "license": null,
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 6,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/island-tree.glb",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "fallback": {
+            "url": "/assets/models/island-tree/saunter-tree.glb",
+            "exists": true,
+            "http": null,
+            "bytes": 1060256,
+            "model": {
+              "bytes": 1060256,
+              "triangles": 10577,
+              "verticesInPrimitives": 22650,
+              "primitives": 3,
+              "materials": 3,
+              "embeddedImages": [
+                "image/jpeg",
+                "image/png",
+                "image/jpeg"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "palm",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 6,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/palm.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 457168,
+            "model": {
+              "bytes": 457168,
+              "triangles": 3644,
+              "verticesInPrimitives": 4075,
+              "primitives": 3,
+              "materials": 3,
+              "embeddedImages": [
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "coastal-shrub",
+        "status": "placeholder",
+        "source": null,
+        "license": null,
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 1,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/coastal-shrub.glb",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "fallback": {
+            "url": "/assets/models/shrub_02/saunter-shrub.glb",
+            "exists": true,
+            "http": null,
+            "bytes": 555468,
+            "model": {
+              "bytes": 555468,
+              "triangles": 3818,
+              "verticesInPrimitives": 4152,
+              "primitives": 4,
+              "materials": 1,
+              "embeddedImages": [
+                "image/jpeg"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "sorrel",
+        "status": "placeholder",
+        "source": null,
+        "license": null,
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 0.5,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/sorrel.glb",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "fallback": {
+            "url": "/assets/models/shrub_sorrel_01/shrub_sorrel_01.gltf",
+            "exists": true,
+            "http": null,
+            "bytes": 17428,
+            "model": {
+              "bytes": 17428,
+              "triangles": 3319,
+              "verticesInPrimitives": 2844,
+              "primitives": 11,
+              "materials": 1,
+              "embeddedImages": [
+                "image/jpeg",
+                "image/jpeg",
+                "image/jpeg"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "grass-clump",
+        "status": "missing",
+        "source": null,
+        "license": null,
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 0.65,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/grass-clump.glb",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          }
+        }
+      },
+      {
+        "id": "wildflower",
+        "status": "missing",
+        "source": null,
+        "license": null,
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 0.4,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/wildflower.glb",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          }
+        }
+      },
+      {
+        "id": "planter",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 0.9,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/planter.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 289516,
+            "model": {
+              "bytes": 289516,
+              "triangles": 1316,
+              "verticesInPrimitives": 1111,
+              "primitives": 4,
+              "materials": 4,
+              "embeddedImages": [
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "scooter",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 1.2,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/scooter.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 126144,
+            "model": {
+              "bytes": 126144,
+              "triangles": 3336,
+              "verticesInPrimitives": 3129,
+              "primitives": 6,
+              "materials": 6,
+              "embeddedImages": []
+            }
+          }
+        }
+      },
+      {
+        "id": "bicycle",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 1.1,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/bicycle.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 130204,
+            "model": {
+              "bytes": 130204,
+              "triangles": 3270,
+              "verticesInPrimitives": 3297,
+              "primitives": 5,
+              "materials": 5,
+              "embeddedImages": []
+            }
+          }
+        }
+      },
+      {
+        "id": "utility-pole",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 8,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/utility-pole.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 402776,
+            "model": {
+              "bytes": 402776,
+              "triangles": 304,
+              "verticesInPrimitives": 528,
+              "primitives": 4,
+              "materials": 4,
+              "embeddedImages": [
+                "image/webp",
+                "image/webp",
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "street-lamp",
+        "status": "placeholder",
+        "source": null,
+        "license": null,
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 5.5,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/street-lamp.glb",
+            "exists": false,
+            "http": null,
+            "bytes": null
+          },
+          "fallback": {
+            "url": "/assets/models/street_lamp_01/saunter-lamp.glb",
+            "exists": true,
+            "http": null,
+            "bytes": 703288,
+            "model": {
+              "bytes": 703288,
+              "triangles": 2659,
+              "verticesInPrimitives": 2130,
+              "primitives": 3,
+              "materials": 3,
+              "embeddedImages": [
+                "image/jpeg",
+                "image/jpeg"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "street-sign",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 2,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/street-sign.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 233296,
+            "model": {
+              "bytes": 233296,
+              "triangles": 190,
+              "verticesInPrimitives": 340,
+              "primitives": 4,
+              "materials": 4,
+              "embeddedImages": [
+                "image/webp",
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "mailbox",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 1.4,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/mailbox.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 191432,
+            "model": {
+              "bytes": 191432,
+              "triangles": 1004,
+              "verticesInPrimitives": 1881,
+              "primitives": 5,
+              "materials": 5,
+              "embeddedImages": [
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "bench",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 0.85,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/bench.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 438500,
+            "model": {
+              "bytes": 438500,
+              "triangles": 576,
+              "verticesInPrimitives": 1248,
+              "primitives": 3,
+              "materials": 3,
+              "embeddedImages": [
+                "image/webp",
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "water-tank",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 1.1,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/water-tank.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 122356,
+            "model": {
+              "bytes": 122356,
+              "triangles": 540,
+              "verticesInPrimitives": 485,
+              "primitives": 2,
+              "materials": 2,
+              "embeddedImages": [
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "air-conditioner",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 0.5,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/air-conditioner.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 305444,
+            "model": {
+              "bytes": 305444,
+              "triangles": 604,
+              "verticesInPrimitives": 1224,
+              "primitives": 3,
+              "materials": 3,
+              "embeddedImages": [
+                "image/webp",
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "garden-wall",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 1.2,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/garden-wall.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 292876,
+            "model": {
+              "bytes": 292876,
+              "triangles": 112,
+              "verticesInPrimitives": 240,
+              "primitives": 2,
+              "materials": 2,
+              "embeddedImages": [
+                "image/webp",
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "fishing-boat",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 3.2,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/fishing-boat.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 441876,
+            "model": {
+              "bytes": 441876,
+              "triangles": 2998,
+              "verticesInPrimitives": 3844,
+              "primitives": 6,
+              "materials": 6,
+              "embeddedImages": [
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "port-fixture",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 1.3,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/port-fixture.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 118136,
+            "model": {
+              "bytes": 118136,
+              "triangles": 308,
+              "verticesInPrimitives": 414,
+              "primitives": 2,
+              "materials": 2,
+              "embeddedImages": [
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "shore-boulder",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 1.4,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/shore-boulder.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 1234560,
+            "model": {
+              "bytes": 1234560,
+              "triangles": 380,
+              "verticesInPrimitives": 437,
+              "primitives": 1,
+              "materials": 1,
+              "embeddedImages": [
+                "image/png",
+                "image/webp"
+              ]
+            }
+          },
+          "fallback": {
+            "url": "/assets/models/namaqualand_boulder_02/saunter-coast.glb",
+            "exists": true,
+            "http": null,
+            "bytes": 1137632,
+            "model": {
+              "bytes": 1137632,
+              "triangles": 4197,
+              "verticesInPrimitives": 3146,
+              "primitives": 1,
+              "materials": 1,
+              "embeddedImages": [
+                "image/jpeg"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "palm-distance",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 6,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/palm-distance.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 357824,
+            "model": {
+              "bytes": 357824,
+              "triangles": 1238,
+              "verticesInPrimitives": 1422,
+              "primitives": 3,
+              "materials": 3,
+              "embeddedImages": [
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "shore-boulder-pillar",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 1.9,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/shore-boulder-pillar.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 1234988,
+            "model": {
+              "bytes": 1234988,
+              "triangles": 380,
+              "verticesInPrimitives": 450,
+              "primitives": 1,
+              "materials": 1,
+              "embeddedImages": [
+                "image/png",
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "shore-boulder-slab",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 0.84,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/shore-boulder-slab.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 1234888,
+            "model": {
+              "bytes": 1234888,
+              "triangles": 380,
+              "verticesInPrimitives": 447,
+              "primitives": 1,
+              "materials": 1,
+              "embeddedImages": [
+                "image/png",
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "planter-concrete",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 0.88,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/planter-concrete.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 409536,
+            "model": {
+              "bytes": 409536,
+              "triangles": 1316,
+              "verticesInPrimitives": 1111,
+              "primitives": 4,
+              "materials": 4,
+              "embeddedImages": [
+                "image/webp",
+                "image/webp"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "island-tree-distance",
+        "status": "ready",
+        "source": "Saunter meshoptimizer derivative of Poly Haven Island Tree 01 (Rob Tuytel; Rico Cilliers)",
+        "license": "CC0-1.0",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 6,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/island-tree-distance.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 459060,
+            "model": {
+              "bytes": 459060,
+              "triangles": 2569,
+              "verticesInPrimitives": 5365,
+              "primitives": 3,
+              "materials": 3,
+              "embeddedImages": [
+                "image/jpeg",
+                "image/png",
+                "image/jpeg"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "palm-slice",
+        "status": "ready",
+        "source": "Saunter Blender 5.3.1 procedural Python generation",
+        "license": "Generated for use in Saunter; embedded bark retains the documented usage basis of the user-provided artwork.",
+        "material": "embedded",
+        "collision": "none",
+        "nominalHeightMeters": 6,
+        "entries": {
+          "path": {
+            "url": "/assets/environment/models/palm-slice.glb",
+            "exists": true,
+            "http": 200,
+            "bytes": 479076,
+            "model": {
+              "bytes": 479076,
+              "triangles": 4166,
+              "verticesInPrimitives": 4660,
+              "primitives": 3,
+              "materials": 3,
+              "embeddedImages": [
+                "image/webp"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "atlases": [
+      {
+        "id": "window-atlas",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for use in Saunter; no separate license asserted",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/atlases/window-atlas/base-color-phase03a.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 252454
+          },
+          "runtimePath": {
+            "url": "/assets/environment/atlases/window-atlas/base-color-phase03a-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 108732
+          },
+          "original": {
+            "url": "/assets/environment/atlases/window-atlas/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 44486
+          }
+        }
+      },
+      {
+        "id": "door-storefront-atlas",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for use in Saunter; no separate license asserted",
+        "entries": {
+          "path": {
+            "url": "/assets/environment/atlases/door-storefront-atlas/base-color-phase03a.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 858722
+          },
+          "runtimePath": {
+            "url": "/assets/environment/atlases/door-storefront-atlas/base-color-phase03a-runtime.webp",
+            "exists": true,
+            "http": 200,
+            "bytes": 395454
+          },
+          "original": {
+            "url": "/assets/environment/atlases/door-storefront-atlas/base-color.webp",
+            "exists": true,
+            "http": null,
+            "bytes": 158288
+          }
+        }
+      }
+    ],
+    "decals": [
+      {
+        "id": "wallWeathering",
+        "status": "ready",
+        "source": "Project artwork supplied by the Saunter user",
+        "license": "User supplied for integration in Saunter; no separate license asserted",
+        "paths": [
+          {
+            "url": "/assets/environment/decals/wall-weathering-decal/base-color-phase03c.webp",
+            "exists": true,
+            "http": null
+          },
+          {
+            "url": "/assets/environment/decals/wall-weathering-decal/base-color-phase03c-runtime.webp",
+            "exists": true,
+            "http": 200
+          }
+        ]
+      },
+      {
+        "id": "roadDetail",
+        "status": "ready",
+        "source": "User-provided artwork generated with ChatGPT for Saunter",
+        "license": "User supplied for integration in Saunter; no separate license asserted",
+        "paths": [
+          {
+            "url": "/assets/environment/decals/road-detail-decal/base-color-phase03d.webp",
+            "exists": true,
+            "http": null
+          },
+          {
+            "url": "/assets/environment/decals/road-detail-decal/base-color-phase03d-runtime.webp",
+            "exists": true,
+            "http": 200
+          }
+        ]
+      }
+    ]
+  },
+  "geography": {
+    "coastlineRings": 1,
+    "landUse": {
+      "wood": 27,
+      "forest": 1,
+      "beach": 10,
+      "grass": 21,
+      "orchard": 4,
+      "industrial": 2,
+      "shingle": 2,
+      "paved": 1
+    },
+    "basinWays": [
+      {
+        "id": "osm:way:232294174",
+        "points": 57,
+        "name": "白沙觀光港 (白沙尾漁港)"
+      },
+      {
+        "id": "osm:way:232294175",
+        "points": 27,
+        "name": "大福漁港"
+      },
+      {
+        "id": "osm:way:232300644",
+        "points": 17,
+        "name": "漁福漁港"
+      },
+      {
+        "id": "osm:way:232303293",
+        "points": 9,
+        "name": "海子口"
+      }
+    ],
+    "piers": [],
+    "tiles": [
+      {
+        "tileId": "3826-E183000-N2469000",
+        "spacing": 10,
+        "source": "AWS Terrain Tiles / Mapzen Terrarium z14",
+        "columns": 101,
+        "rows": 101,
+        "nullSamples": 6626,
+        "landPolygons": 1,
+        "holeCount": 0
+      },
+      {
+        "tileId": "3826-E183000-N2470000",
+        "spacing": 10,
+        "source": "AWS Terrain Tiles / Mapzen Terrarium z14",
+        "columns": 101,
+        "rows": 101,
+        "nullSamples": 7587,
+        "landPolygons": 1,
+        "holeCount": 0
+      },
+      {
+        "tileId": "3826-E184000-N2469000",
+        "spacing": 10,
+        "source": "AWS Terrain Tiles / Mapzen Terrarium z14",
+        "columns": 201,
+        "rows": 101,
+        "nullSamples": 16030,
+        "landPolygons": 1,
+        "holeCount": 0
+      },
+      {
+        "tileId": "3826-E184000-N2470000",
+        "spacing": 10,
+        "source": "AWS Terrain Tiles / Mapzen Terrarium z14",
+        "columns": 101,
+        "rows": 101,
+        "nullSamples": 448,
+        "landPolygons": 1,
+        "holeCount": 0
+      },
+      {
+        "tileId": "3826-E184000-N2471000",
+        "spacing": 10,
+        "source": "AWS Terrain Tiles / Mapzen Terrarium z14",
+        "columns": 101,
+        "rows": 101,
+        "nullSamples": 2713,
+        "landPolygons": 1,
+        "holeCount": 0
+      },
+      {
+        "tileId": "3826-E184000-N2472000",
+        "spacing": 10,
+        "source": "AWS Terrain Tiles / Mapzen Terrarium z14",
+        "columns": 101,
+        "rows": 101,
+        "nullSamples": 6672,
+        "landPolygons": 1,
+        "holeCount": 0
+      },
+      {
+        "tileId": "3826-E185000-N2470000",
+        "spacing": 10,
+        "source": "AWS Terrain Tiles / Mapzen Terrarium z14",
+        "columns": 101,
+        "rows": 101,
+        "nullSamples": 5678,
+        "landPolygons": 1,
+        "holeCount": 0
+      },
+      {
+        "tileId": "3826-E185000-N2471000",
+        "spacing": 10,
+        "source": "AWS Terrain Tiles / Mapzen Terrarium z14",
+        "columns": 101,
+        "rows": 101,
+        "nullSamples": 222,
+        "landPolygons": 1,
+        "holeCount": 0
+      },
+      {
+        "tileId": "3826-E185000-N2472000",
+        "spacing": 10,
+        "source": "AWS Terrain Tiles / Mapzen Terrarium z14",
+        "columns": 101,
+        "rows": 201,
+        "nullSamples": 11236,
+        "landPolygons": 1,
+        "holeCount": 0
+      },
+      {
+        "tileId": "3826-E186000-N2471000",
+        "spacing": 10,
+        "source": "AWS Terrain Tiles / Mapzen Terrarium z14",
+        "columns": 201,
+        "rows": 101,
+        "nullSamples": 13740,
+        "landPolygons": 1,
+        "holeCount": 0
+      },
+      {
+        "tileId": "3826-E186000-N2472000",
+        "spacing": 10,
+        "source": "AWS Terrain Tiles / Mapzen Terrarium z14",
+        "columns": 201,
+        "rows": 201,
+        "nullSamples": 31273,
+        "landPolygons": 1,
+        "holeCount": 0
+      }
+    ]
+  }
+}

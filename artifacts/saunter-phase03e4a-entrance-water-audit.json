@@ -1,0 +1,104 @@
+{
+  "result": {
+    "camera": [
+      497,
+      3,
+      -702
+    ],
+    "gridHeight": 9.146740281537248,
+    "blockReason": "",
+    "terrain": [
+      "DEM surface clipped to the GIS land polygon"
+    ],
+    "samples": [
+      {
+        "screen": [
+          345,
+          144
+        ],
+        "normal": null,
+        "anySide": 25.42533549887173,
+        "hit": [
+          493.4959055488892,
+          7.464502488551739,
+          -726.7838097321134
+        ],
+        "landHeight": 7.464502514306103
+      },
+      {
+        "screen": [
+          516,
+          150
+        ],
+        "normal": null,
+        "anySide": 24.40839530421026,
+        "hit": [
+          496.44601684317263,
+          7.289708491875955,
+          -726.022099513641
+        ],
+        "landHeight": 7.2897085416523
+      },
+      {
+        "screen": [
+          751,
+          154
+        ],
+        "normal": null,
+        "anySide": 23.39517111463409,
+        "hit": [
+          500.31522688048045,
+          7.089474810372052,
+          -724.7951639167013
+        ],
+        "landHeight": 7.089474885494725
+      },
+      {
+        "screen": [
+          975,
+          122
+        ],
+        "normal": null,
+        "anySide": 21.485855937063125,
+        "hit": [
+          503.2885844309093,
+          7.154692629199784,
+          -722.1204930446654
+        ],
+        "landHeight": 7.154692676816527
+      },
+      {
+        "screen": [
+          1017,
+          128
+        ],
+        "normal": null,
+        "anySide": 21.698717048814185,
+        "hit": [
+          503.9441356165762,
+          7.087061886519175,
+          -722.1471890654468
+        ],
+        "landHeight": 7.087061942745747
+      },
+      {
+        "screen": [
+          1256,
+          110
+        ],
+        "normal": null,
+        "anySide": 21.1698838814367,
+        "hit": [
+          506.75697629802,
+          7.051856479197323,
+          -720.34524069467
+        ],
+        "landHeight": 7.05185652672253
+      }
+    ]
+  },
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
+    "THREE.WARNING: Multiple instances of Three.js being imported."
+  ]
+}

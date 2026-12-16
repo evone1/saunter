@@ -1,0 +1,662 @@
+[
+  {
+    "size": "1920x1080",
+    "tile": "3826-E183000-N2469000",
+    "closed": {
+      "column": {
+        "top": 112,
+        "bottom": 1052,
+        "height": 940,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 940,
+        "clientH": 940,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 142,
+        "top": 301,
+        "width": 348,
+        "height": 377,
+        "bottom": 679
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 1080
+    },
+    "open": {
+      "column": {
+        "top": 112,
+        "bottom": 1052,
+        "height": 940,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 940,
+        "clientH": 940,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 142,
+        "top": 301,
+        "width": 348,
+        "height": 495,
+        "bottom": 797
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 1080
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  },
+  {
+    "size": "1920x1080",
+    "tile": "3826-E186000-N2472000",
+    "closed": {
+      "column": {
+        "top": 112,
+        "bottom": 1052,
+        "height": 940,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 940,
+        "clientH": 940,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 142,
+        "top": 301,
+        "width": 348,
+        "height": 377,
+        "bottom": 679
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 1080
+    },
+    "open": {
+      "column": {
+        "top": 112,
+        "bottom": 1052,
+        "height": 940,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 940,
+        "clientH": 940,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 142,
+        "top": 301,
+        "width": 348,
+        "height": 495,
+        "bottom": 797
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 1080
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  },
+  {
+    "size": "1920x1080",
+    "tile": "3826-E185000-N2471000",
+    "closed": {
+      "column": {
+        "top": 112,
+        "bottom": 1052,
+        "height": 940,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 940,
+        "clientH": 940,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 142,
+        "top": 301,
+        "width": 348,
+        "height": 377,
+        "bottom": 679
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 1080
+    },
+    "open": {
+      "column": {
+        "top": 112,
+        "bottom": 1052,
+        "height": 940,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 940,
+        "clientH": 940,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 142,
+        "top": 301,
+        "width": 348,
+        "height": 495,
+        "bottom": 797
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 1080
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  },
+  {
+    "size": "1440x900",
+    "tile": "3826-E183000-N2469000",
+    "closed": {
+      "column": {
+        "top": 112,
+        "bottom": 873,
+        "height": 761,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 761,
+        "clientH": 761,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 107,
+        "top": 300,
+        "width": 348,
+        "height": 377,
+        "bottom": 677
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 900
+    },
+    "open": {
+      "column": {
+        "top": 112,
+        "bottom": 873,
+        "height": 761,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 761,
+        "clientH": 761,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 107,
+        "top": 300,
+        "width": 348,
+        "height": 495,
+        "bottom": 795
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 900
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  },
+  {
+    "size": "1440x900",
+    "tile": "3826-E186000-N2472000",
+    "closed": {
+      "column": {
+        "top": 112,
+        "bottom": 873,
+        "height": 761,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 761,
+        "clientH": 761,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 107,
+        "top": 300,
+        "width": 348,
+        "height": 377,
+        "bottom": 677
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 900
+    },
+    "open": {
+      "column": {
+        "top": 112,
+        "bottom": 873,
+        "height": 761,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 761,
+        "clientH": 761,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 107,
+        "top": 300,
+        "width": 348,
+        "height": 495,
+        "bottom": 795
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 900
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  },
+  {
+    "size": "1440x900",
+    "tile": "3826-E185000-N2471000",
+    "closed": {
+      "column": {
+        "top": 112,
+        "bottom": 873,
+        "height": 761,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 761,
+        "clientH": 761,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 107,
+        "top": 300,
+        "width": 348,
+        "height": 377,
+        "bottom": 677
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 900
+    },
+    "open": {
+      "column": {
+        "top": 112,
+        "bottom": 873,
+        "height": 761,
+        "clientW": 350,
+        "offsetW": 350,
+        "scrollH": 761,
+        "clientH": 761,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 107,
+        "top": 300,
+        "width": 348,
+        "height": 495,
+        "bottom": 795
+      },
+      "img": 336,
+      "title": "21px",
+      "scrollbar": 0,
+      "viewport": 900
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  },
+  {
+    "size": "1366x768",
+    "tile": "3826-E183000-N2469000",
+    "closed": {
+      "column": {
+        "top": 100,
+        "bottom": 745,
+        "height": 645,
+        "clientW": 328,
+        "offsetW": 328,
+        "scrollH": 645,
+        "clientH": 645,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 101,
+        "top": 281,
+        "width": 325.8,
+        "height": 352,
+        "bottom": 633
+      },
+      "img": 313.8,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 768
+    },
+    "open": {
+      "column": {
+        "top": 100,
+        "bottom": 745,
+        "height": 645,
+        "clientW": 328,
+        "offsetW": 328,
+        "scrollH": 645,
+        "clientH": 645,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 101,
+        "top": 281,
+        "width": 325.8,
+        "height": 462,
+        "bottom": 743
+      },
+      "img": 313.8,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 768
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  },
+  {
+    "size": "1366x768",
+    "tile": "3826-E186000-N2472000",
+    "closed": {
+      "column": {
+        "top": 100,
+        "bottom": 745,
+        "height": 645,
+        "clientW": 328,
+        "offsetW": 328,
+        "scrollH": 645,
+        "clientH": 645,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 101,
+        "top": 281,
+        "width": 325.8,
+        "height": 352,
+        "bottom": 633
+      },
+      "img": 313.8,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 768
+    },
+    "open": {
+      "column": {
+        "top": 100,
+        "bottom": 745,
+        "height": 645,
+        "clientW": 328,
+        "offsetW": 328,
+        "scrollH": 645,
+        "clientH": 645,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 101,
+        "top": 281,
+        "width": 325.8,
+        "height": 462,
+        "bottom": 743
+      },
+      "img": 313.8,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 768
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  },
+  {
+    "size": "1366x768",
+    "tile": "3826-E185000-N2471000",
+    "closed": {
+      "column": {
+        "top": 100,
+        "bottom": 745,
+        "height": 645,
+        "clientW": 328,
+        "offsetW": 328,
+        "scrollH": 645,
+        "clientH": 645,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 101,
+        "top": 281,
+        "width": 325.8,
+        "height": 352,
+        "bottom": 633
+      },
+      "img": 313.8,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 768
+    },
+    "open": {
+      "column": {
+        "top": 100,
+        "bottom": 745,
+        "height": 645,
+        "clientW": 328,
+        "offsetW": 328,
+        "scrollH": 645,
+        "clientH": 645,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 101,
+        "top": 281,
+        "width": 325.8,
+        "height": 462,
+        "bottom": 743
+      },
+      "img": 313.8,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 768
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  },
+  {
+    "size": "1280x720",
+    "tile": "3826-E183000-N2469000",
+    "closed": {
+      "column": {
+        "top": 92,
+        "bottom": 705,
+        "height": 613,
+        "clientW": 307,
+        "offsetW": 307,
+        "scrollH": 613,
+        "clientH": 613,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 95,
+        "top": 241,
+        "width": 305.2,
+        "height": 326,
+        "bottom": 566
+      },
+      "img": 293.2,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 720
+    },
+    "open": {
+      "column": {
+        "top": 92,
+        "bottom": 705,
+        "height": 613,
+        "clientW": 307,
+        "offsetW": 307,
+        "scrollH": 613,
+        "clientH": 613,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 95,
+        "top": 241,
+        "width": 305.2,
+        "height": 436,
+        "bottom": 676
+      },
+      "img": 293.2,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 720
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  },
+  {
+    "size": "1280x720",
+    "tile": "3826-E186000-N2472000",
+    "closed": {
+      "column": {
+        "top": 92,
+        "bottom": 705,
+        "height": 613,
+        "clientW": 307,
+        "offsetW": 307,
+        "scrollH": 613,
+        "clientH": 613,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 95,
+        "top": 241,
+        "width": 305.2,
+        "height": 326,
+        "bottom": 566
+      },
+      "img": 293.2,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 720
+    },
+    "open": {
+      "column": {
+        "top": 92,
+        "bottom": 705,
+        "height": 613,
+        "clientW": 307,
+        "offsetW": 307,
+        "scrollH": 613,
+        "clientH": 613,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 95,
+        "top": 241,
+        "width": 305.2,
+        "height": 436,
+        "bottom": 676
+      },
+      "img": 293.2,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 720
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  },
+  {
+    "size": "1280x720",
+    "tile": "3826-E185000-N2471000",
+    "closed": {
+      "column": {
+        "top": 92,
+        "bottom": 705,
+        "height": 613,
+        "clientW": 307,
+        "offsetW": 307,
+        "scrollH": 613,
+        "clientH": 613,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 95,
+        "top": 241,
+        "width": 305.2,
+        "height": 326,
+        "bottom": 566
+      },
+      "img": 293.2,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 720
+    },
+    "open": {
+      "column": {
+        "top": 92,
+        "bottom": 705,
+        "height": 613,
+        "clientW": 307,
+        "offsetW": 307,
+        "scrollH": 613,
+        "clientH": 613,
+        "overflowY": "auto",
+        "maxHeight": "none"
+      },
+      "card": {
+        "left": 95,
+        "top": 241,
+        "width": 305.2,
+        "height": 436,
+        "bottom": 676
+      },
+      "img": 293.2,
+      "title": "19px",
+      "scrollbar": 0,
+      "viewport": 720
+    },
+    "sameWidth": true,
+    "scrollbarOpen": false,
+    "cardFits": true
+  }
+]

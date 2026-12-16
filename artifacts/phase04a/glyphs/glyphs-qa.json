@@ -1,0 +1,1279 @@
+{
+  "date": "2026-12-13T17:55:56.884Z",
+  "base": "http://127.0.0.1:5190/",
+  "checks": [
+    {
+      "name": "last-visit-1920x1080",
+      "pass": true,
+      "detail": {
+        "normal": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "2px solid rgb(255, 255, 255)",
+          "radius": "0px",
+          "shadow": "none",
+          "blur": "none",
+          "transform": "none",
+          "lines": [
+            "上次造訪",
+            "小琉球 ↗",
+            "22.34° N, 120.37° E",
+            "1 / 11 片"
+          ],
+          "coords": "22.34° N, 120.37° E",
+          "placeColor": "rgb(47, 74, 60)",
+          "arrow": "none",
+          "width": 380,
+          "searchWidth": 380,
+          "bottom": 756,
+          "inView": true,
+          "docScroll": false,
+          "fill": "25.375px"
+        },
+        "hover": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "2px solid rgb(255, 255, 255)",
+          "radius": "0px",
+          "shadow": "none",
+          "blur": "none",
+          "transform": "none",
+          "lines": [
+            "上次造訪",
+            "小琉球 ↗",
+            "22.34° N, 120.37° E",
+            "1 / 11 片"
+          ],
+          "coords": "22.34° N, 120.37° E",
+          "placeColor": "rgb(31, 58, 48)",
+          "arrow": "matrix(1, 0, 0, 1, 3, -3)",
+          "width": 380,
+          "searchWidth": 380,
+          "bottom": 756,
+          "inView": true,
+          "docScroll": false,
+          "fill": "25.375px"
+        },
+        "expected": {
+          "name": "小琉球",
+          "count": "1 / 11 片"
+        },
+        "mode": "island",
+        "pass": true
+      }
+    },
+    {
+      "name": "last-visit-1440x900",
+      "pass": true,
+      "detail": {
+        "normal": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "2px solid rgb(255, 255, 255)",
+          "radius": "0px",
+          "shadow": "none",
+          "blur": "none",
+          "transform": "none",
+          "lines": [
+            "上次造訪",
+            "小琉球 ↗",
+            "22.34° N, 120.37° E",
+            "1 / 11 片"
+          ],
+          "coords": "22.34° N, 120.37° E",
+          "placeColor": "rgb(47, 74, 60)",
+          "arrow": "none",
+          "width": 380,
+          "searchWidth": 380,
+          "bottom": 685,
+          "inView": true,
+          "docScroll": false,
+          "fill": "25.375px"
+        },
+        "hover": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "2px solid rgb(255, 255, 255)",
+          "radius": "0px",
+          "shadow": "none",
+          "blur": "none",
+          "transform": "none",
+          "lines": [
+            "上次造訪",
+            "小琉球 ↗",
+            "22.34° N, 120.37° E",
+            "1 / 11 片"
+          ],
+          "coords": "22.34° N, 120.37° E",
+          "placeColor": "rgb(31, 58, 48)",
+          "arrow": "matrix(1, 0, 0, 1, 3, -3)",
+          "width": 380,
+          "searchWidth": 380,
+          "bottom": 685,
+          "inView": true,
+          "docScroll": false,
+          "fill": "25.375px"
+        },
+        "expected": {
+          "name": "小琉球",
+          "count": "1 / 11 片"
+        },
+        "mode": "island",
+        "pass": true
+      }
+    },
+    {
+      "name": "last-visit-1280x720",
+      "pass": true,
+      "detail": {
+        "normal": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "2px solid rgb(255, 255, 255)",
+          "radius": "0px",
+          "shadow": "none",
+          "blur": "none",
+          "transform": "none",
+          "lines": [
+            "上次造訪",
+            "小琉球 ↗",
+            "22.34° N, 120.37° E",
+            "1 / 11 片"
+          ],
+          "coords": "22.34° N, 120.37° E",
+          "placeColor": "rgb(47, 74, 60)",
+          "arrow": "none",
+          "width": 380,
+          "searchWidth": 380,
+          "bottom": 557,
+          "inView": true,
+          "docScroll": false,
+          "fill": "25.375px"
+        },
+        "hover": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "2px solid rgb(255, 255, 255)",
+          "radius": "0px",
+          "shadow": "none",
+          "blur": "none",
+          "transform": "none",
+          "lines": [
+            "上次造訪",
+            "小琉球 ↗",
+            "22.34° N, 120.37° E",
+            "1 / 11 片"
+          ],
+          "coords": "22.34° N, 120.37° E",
+          "placeColor": "rgb(31, 58, 48)",
+          "arrow": "matrix(1, 0, 0, 1, 3, -3)",
+          "width": 380,
+          "searchWidth": 380,
+          "bottom": 557,
+          "inView": true,
+          "docScroll": false,
+          "fill": "25.375px"
+        },
+        "expected": {
+          "name": "小琉球",
+          "count": "1 / 11 片"
+        },
+        "mode": "island",
+        "pass": true
+      }
+    },
+    {
+      "name": "last-visit-1024x700",
+      "pass": true,
+      "detail": {
+        "normal": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "2px solid rgb(255, 255, 255)",
+          "radius": "0px",
+          "shadow": "none",
+          "blur": "none",
+          "transform": "none",
+          "lines": [
+            "上次造訪",
+            "小琉球 ↗",
+            "22.34° N, 120.37° E",
+            "1 / 11 片"
+          ],
+          "coords": "22.34° N, 120.37° E",
+          "placeColor": "rgb(47, 74, 60)",
+          "arrow": "none",
+          "width": 380,
+          "searchWidth": 380,
+          "bottom": 526,
+          "inView": true,
+          "docScroll": false,
+          "fill": "25.375px"
+        },
+        "hover": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "2px solid rgb(255, 255, 255)",
+          "radius": "0px",
+          "shadow": "none",
+          "blur": "none",
+          "transform": "none",
+          "lines": [
+            "上次造訪",
+            "小琉球 ↗",
+            "22.34° N, 120.37° E",
+            "1 / 11 片"
+          ],
+          "coords": "22.34° N, 120.37° E",
+          "placeColor": "rgb(31, 58, 48)",
+          "arrow": "matrix(1, 0, 0, 1, 3, -3)",
+          "width": 380,
+          "searchWidth": 380,
+          "bottom": 526,
+          "inView": true,
+          "docScroll": false,
+          "fill": "25.375px"
+        },
+        "expected": {
+          "name": "小琉球",
+          "count": "1 / 11 片"
+        },
+        "mode": "island",
+        "pass": true
+      }
+    },
+    {
+      "name": "guide-world",
+      "pass": true,
+      "detail": {
+        "a": {
+          "panel": {
+            "w": 400,
+            "h": 274,
+            "inView": true,
+            "scroll": false
+          },
+          "rows": [
+            {
+              "kind": "glyph-mouse-left-rotate",
+              "name": "滑鼠拖曳",
+              "action": "旋轉地球",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                639,
+                639,
+                639
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-mouse-wheel",
+              "name": "滑鼠滾輪",
+              "action": "縮放",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                692,
+                692,
+                692
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-mouse-left-click",
+              "name": "單擊地球",
+              "action": "選取國家或地區",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                745,
+                745,
+                745
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-control-rail",
+              "name": "右側控制按鈕",
+              "action": "縮放、旋轉或重設視角",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": null,
+              "centres": [
+                798,
+                798,
+                798
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        "hovers": [
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, 0, -1.5)",
+            "rect": 612
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 665
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, -1, -1)",
+            "rect": 718
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": null,
+            "rect": 771
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "name": "guide-island",
+      "pass": true,
+      "detail": {
+        "a": {
+          "panel": {
+            "w": 400,
+            "h": 433,
+            "inView": true,
+            "scroll": false
+          },
+          "rows": [
+            {
+              "kind": "glyph-mouse-left-drag",
+              "name": "滑鼠拖曳",
+              "action": "移動地圖",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                480,
+                480,
+                480
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-mouse-wheel",
+              "name": "滑鼠滾輪",
+              "action": "縮放",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                533,
+                533,
+                533
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-mouse-right-drag",
+              "name": "右鍵拖曳",
+              "action": "調整俯仰與方位",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                586,
+                586,
+                586
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-mouse-left-click",
+              "name": "單擊拼圖",
+              "action": "選取區域",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                639,
+                639,
+                639
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-mouse-left-double",
+              "name": "雙擊拼圖",
+              "action": "進入 3D 探索",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                692,
+                692,
+                692
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-postcard",
+              "name": "點擊明信片地名",
+              "action": "進入 3D 探索",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": null,
+              "centres": [
+                745,
+                745,
+                745
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-control-rail",
+              "name": "右側控制按鈕",
+              "action": "縮放、旋轉或重設視角",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": null,
+              "centres": [
+                798,
+                798,
+                798
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        "hovers": [
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, 0, -1.5)",
+            "rect": 453
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 506
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, 0, -1.5)",
+            "rect": 559
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, -1, -1)",
+            "rect": 612
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, -1, -1)",
+            "rect": 665
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": "matrix(1, 0, 0, 1, 1.2, -1.2)",
+            "rect": 718
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": null,
+            "rect": 771
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "name": "guide-overview",
+      "pass": true,
+      "detail": {
+        "a": {
+          "panel": {
+            "w": 400,
+            "h": 221,
+            "inView": true,
+            "scroll": false
+          },
+          "rows": [
+            {
+              "kind": "glyph-mouse-left-rotate",
+              "name": "滑鼠拖曳",
+              "action": "旋轉與調整俯仰",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                692,
+                692,
+                692
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-mouse-wheel",
+              "name": "滑鼠滾輪",
+              "action": "縮放",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                745,
+                745,
+                745
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-control-rail",
+              "name": "右側控制按鈕",
+              "action": "縮放、旋轉或重設視角",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": null,
+              "centres": [
+                798,
+                798,
+                798
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        "hovers": [
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, 0, -1.5)",
+            "rect": 665
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 718
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": null,
+            "rect": 771
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "name": "guide-walk",
+      "pass": true,
+      "detail": {
+        "a": {
+          "panel": {
+            "w": 400,
+            "h": 433,
+            "inView": true,
+            "scroll": false
+          },
+          "rows": [
+            {
+              "kind": "glyph-keys-wasd",
+              "name": "W A S D",
+              "action": "角色移動",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": [
+                15,
+                15
+              ],
+              "centres": [
+                480,
+                480,
+                480
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-keys-arrows",
+              "name": "方向鍵",
+              "action": "角色移動",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": [
+                15,
+                15
+              ],
+              "centres": [
+                533,
+                533,
+                533
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-keys-double-arrow",
+              "name": "連按兩下方向",
+              "action": "跑步",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": [
+                15,
+                15
+              ],
+              "centres": [
+                586,
+                586,
+                586
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-key-space",
+              "name": "Space",
+              "action": "跳躍",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": [
+                50,
+                16
+              ],
+              "centres": [
+                639,
+                639,
+                639
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-mouse-left-rotate",
+              "name": "滑鼠拖曳",
+              "action": "轉向與調整俯仰",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                692,
+                692,
+                692
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-mouse-wheel",
+              "name": "滑鼠滾輪",
+              "action": "縮放",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                745,
+                745,
+                745
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-key-e",
+              "name": "E",
+              "action": "查看附近景點",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": [
+                17,
+                17
+              ],
+              "centres": [
+                798,
+                798,
+                798
+              ],
+              "columns": [
+                1028,
+                1108,
+                1252
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        "hovers": [
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 453
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 506
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 559
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 612
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, 0, -1.5)",
+            "rect": 665
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 718
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 771
+          }
+        ],
+        "pass": true,
+        "keys": {
+          "glyph-keys-wasd": [
+            15,
+            15
+          ],
+          "glyph-keys-arrows": [
+            15,
+            15
+          ],
+          "glyph-keys-double-arrow": [
+            15,
+            15
+          ],
+          "glyph-key-space": [
+            50,
+            16
+          ],
+          "glyph-mouse-left-rotate": null,
+          "glyph-mouse-wheel": null,
+          "glyph-key-e": [
+            17,
+            17
+          ]
+        }
+      }
+    },
+    {
+      "name": "guide-walk-1280x720",
+      "pass": true,
+      "detail": {
+        "a": {
+          "panel": {
+            "w": 400,
+            "h": 433,
+            "inView": true,
+            "scroll": false
+          },
+          "rows": [
+            {
+              "kind": "glyph-keys-wasd",
+              "name": "W A S D",
+              "action": "角色移動",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": [
+                15,
+                15
+              ],
+              "centres": [
+                300,
+                300,
+                300
+              ],
+              "columns": [
+                873,
+                953,
+                1097
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-keys-arrows",
+              "name": "方向鍵",
+              "action": "角色移動",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": [
+                15,
+                15
+              ],
+              "centres": [
+                353,
+                353,
+                353
+              ],
+              "columns": [
+                873,
+                953,
+                1097
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-keys-double-arrow",
+              "name": "連按兩下方向",
+              "action": "跑步",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": [
+                15,
+                15
+              ],
+              "centres": [
+                406,
+                406,
+                406
+              ],
+              "columns": [
+                873,
+                953,
+                1097
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-key-space",
+              "name": "Space",
+              "action": "跳躍",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": [
+                50,
+                16
+              ],
+              "centres": [
+                459,
+                459,
+                459
+              ],
+              "columns": [
+                873,
+                953,
+                1097
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-mouse-left-rotate",
+              "name": "滑鼠拖曳",
+              "action": "轉向與調整俯仰",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                512,
+                512,
+                512
+              ],
+              "columns": [
+                873,
+                953,
+                1097
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-mouse-wheel",
+              "name": "滑鼠滾輪",
+              "action": "縮放",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": [
+                20,
+                28
+              ],
+              "key": null,
+              "centres": [
+                565,
+                565,
+                565
+              ],
+              "columns": [
+                873,
+                953,
+                1097
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "kind": "glyph-key-e",
+              "name": "E",
+              "action": "查看附近景點",
+              "glyph": [
+                68,
+                46
+              ],
+              "mouse": null,
+              "key": [
+                17,
+                17
+              ],
+              "centres": [
+                618,
+                618,
+                618
+              ],
+              "columns": [
+                873,
+                953,
+                1097
+              ],
+              "bg": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        "hovers": [
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 273
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 326
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 379
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 432
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, 0, -1.5)",
+            "rect": 485
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": "1",
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 538
+          },
+          {
+            "bg": "rgba(0, 0, 0, 0)",
+            "opacity": "1",
+            "hot": null,
+            "moved": "matrix(1, 0, 0, 1, 0, 1)",
+            "rect": 591
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "name": "walk-still-works",
+      "pass": true,
+      "detail": {
+        "before": {
+          "gridId": "3826-E186000-N2472000",
+          "position": [
+            689.6356868228177,
+            1.1192463310349283,
+            -719.230238065822
+          ],
+          "localEastNorth": [
+            689.6356868228177,
+            719.230238065822
+          ],
+          "roadDistance": 0,
+          "reason": "READY",
+          "grade": 0.01279602956465604
+        },
+        "after": {
+          "gridId": "3826-E186000-N2472000",
+          "position": [
+            686.0504516672386,
+            1.0370023438360352,
+            -721.7456789238239
+          ],
+          "localEastNorth": [
+            686.0504516672386,
+            721.7456789238239
+          ],
+          "roadDistance": 1.888333326744189e-12,
+          "reason": "WALKABLE",
+          "grade": 0.011957219756024564
+        },
+        "pass": true
+      }
+    }
+  ],
+  "errors": []
+}

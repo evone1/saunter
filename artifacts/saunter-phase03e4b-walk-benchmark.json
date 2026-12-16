@@ -1,0 +1,4040 @@
+{
+  "complete": true,
+  "protocol": {
+    "warmupSeconds": 3.2,
+    "sampleSeconds": 60,
+    "resolution": [
+      1440,
+      900
+    ],
+    "gpu": "AMD Radeon 880M / ANGLE D3D11",
+    "profile": "Existing default lighting and vegetation",
+    "switch": "phase03e4b query parameter; route and sample identity encoded in filenames"
+  },
+  "groups": {
+    "reef": {
+      "off": {
+        "count": 1,
+        "statistics": {
+          "fps": {
+            "mean": 68.54954300304665,
+            "min": 68.54954300304665,
+            "max": 68.54954300304665
+          },
+          "onePercentLow": {
+            "mean": 19.82067012741863,
+            "min": 19.82067012741863,
+            "max": 19.82067012741863
+          },
+          "frameTimeMs": {
+            "mean": 14.587989302212495,
+            "min": 14.587989302212495,
+            "max": 14.587989302212495
+          },
+          "p95": {
+            "mean": 25,
+            "min": 25,
+            "max": 25
+          },
+          "p99": {
+            "mean": 41.599999999998545,
+            "min": 41.599999999998545,
+            "max": 41.599999999998545
+          },
+          "longestFrameMs": {
+            "mean": 166.5,
+            "min": 166.5,
+            "max": 166.5
+          },
+          "drawCalls": {
+            "mean": 114.23529411764706,
+            "min": 114.23529411764706,
+            "max": 114.23529411764706
+          },
+          "triangles": {
+            "mean": 190311.5,
+            "min": 190311.5,
+            "max": 190311.5
+          },
+          "textures": {
+            "mean": 91.3529411764706,
+            "min": 91.3529411764706,
+            "max": 91.3529411764706
+          },
+          "geometries": {
+            "mean": 130.8235294117647,
+            "min": 130.8235294117647,
+            "max": 130.8235294117647
+          },
+          "frameTimeStdDevMs": {
+            "mean": 6.5413529924569,
+            "min": 6.5413529924569,
+            "max": 6.5413529924569
+          },
+          "coveredMeters": {
+            "mean": 107.8904160573125,
+            "min": 107.8904160573125,
+            "max": 107.8904160573125
+          }
+        }
+      },
+      "on": {
+        "count": 1,
+        "statistics": {
+          "fps": {
+            "mean": 69.78976416792204,
+            "min": 69.78976416792204,
+            "max": 69.78976416792204
+          },
+          "onePercentLow": {
+            "mean": 22.690437601296864,
+            "min": 22.690437601296864,
+            "max": 22.690437601296864
+          },
+          "frameTimeMs": {
+            "mean": 14.328748806112703,
+            "min": 14.328748806112703,
+            "max": 14.328748806112703
+          },
+          "p95": {
+            "mean": 24.900000000001455,
+            "min": 24.900000000001455,
+            "max": 24.900000000001455
+          },
+          "p99": {
+            "mean": 33.39999999999418,
+            "min": 33.39999999999418,
+            "max": 33.39999999999418
+          },
+          "longestFrameMs": {
+            "mean": 100,
+            "min": 100,
+            "max": 100
+          },
+          "drawCalls": {
+            "mean": 114.47058823529412,
+            "min": 114.47058823529412,
+            "max": 114.47058823529412
+          },
+          "triangles": {
+            "mean": 190611.5294117647,
+            "min": 190611.5294117647,
+            "max": 190611.5294117647
+          },
+          "textures": {
+            "mean": 91.3529411764706,
+            "min": 91.3529411764706,
+            "max": 91.3529411764706
+          },
+          "geometries": {
+            "mean": 130.2941176470588,
+            "min": 130.2941176470588,
+            "max": 130.2941176470588
+          },
+          "frameTimeStdDevMs": {
+            "mean": 5.8009179576034064,
+            "min": 5.8009179576034064,
+            "max": 5.8009179576034064
+          },
+          "coveredMeters": {
+            "mean": 108.02521720877823,
+            "min": 108.02521720877823,
+            "max": 108.02521720877823
+          }
+        }
+      }
+    },
+    "port": {
+      "off": {
+        "count": 3,
+        "statistics": {
+          "fps": {
+            "mean": 88.08607926585466,
+            "min": 83.77132610992425,
+            "max": 92.4493836707755
+          },
+          "onePercentLow": {
+            "mean": 26.18726241058417,
+            "min": 25.786989733858857,
+            "max": 26.457771321851926
+          },
+          "frameTimeMs": {
+            "mean": 11.370926973044275,
+            "min": 10.81672976383631,
+            "max": 11.93725880246668
+          },
+          "p95": {
+            "mean": 16.80000000000291,
+            "min": 16.80000000000291,
+            "max": 16.80000000000291
+          },
+          "p99": {
+            "mean": 27.90000000000388,
+            "min": 25.19999999999709,
+            "max": 33.30000000000291
+          },
+          "longestFrameMs": {
+            "mean": 55.866666666663754,
+            "min": 50.19999999999709,
+            "max": 59
+          },
+          "drawCalls": {
+            "mean": 61.28869822295061,
+            "min": 59.73170731707317,
+            "max": 63.59090909090909
+          },
+          "triangles": {
+            "mean": 327277.72433240147,
+            "min": 322109.60975609755,
+            "max": 335345.95454545453
+          },
+          "textures": {
+            "mean": 83,
+            "min": 83,
+            "max": 83
+          },
+          "geometries": {
+            "mean": 73.31878434396992,
+            "min": 73.2439024390244,
+            "max": 73.38636363636364
+          },
+          "frameTimeStdDevMs": {
+            "mean": 5.124919334854051,
+            "min": 4.884595851453636,
+            "max": 5.294011043015518
+          },
+          "coveredMeters": {
+            "mean": 108.37940135942945,
+            "min": 108.36108301947235,
+            "max": 108.38857101413886
+          }
+        }
+      },
+      "on": {
+        "count": 3,
+        "statistics": {
+          "fps": {
+            "mean": 83.116018097861,
+            "min": 81.43279044806367,
+            "max": 85.0158165085016
+          },
+          "onePercentLow": {
+            "mean": 27.244336441005885,
+            "min": 25.162296814452226,
+            "max": 28.767686256092173
+          },
+          "frameTimeMs": {
+            "mean": 12.035129747011878,
+            "min": 11.762517153499312,
+            "max": 12.28006549324601
+          },
+          "p95": {
+            "mean": 16.833333333333332,
+            "min": 16.80000000000291,
+            "max": 16.89999999999418
+          },
+          "p99": {
+            "mean": 30.633333333331393,
+            "min": 25.19999999999709,
+            "max": 33.39999999999418
+          },
+          "longestFrameMs": {
+            "mean": 61.233333333337214,
+            "min": 58.30000000000291,
+            "max": 66.60000000000582
+          },
+          "drawCalls": {
+            "mean": 62.45155826558266,
+            "min": 61.875,
+            "max": 63.146341463414636
+          },
+          "triangles": {
+            "mean": 329248.0392663569,
+            "min": 327287.925,
+            "max": 331860.0975609756
+          },
+          "textures": {
+            "mean": 83,
+            "min": 83,
+            "max": 83
+          },
+          "geometries": {
+            "mean": 77.35766550522648,
+            "min": 77.35,
+            "max": 77.36585365853658
+          },
+          "frameTimeStdDevMs": {
+            "mean": 5.341586304025864,
+            "min": 5.071012270545409,
+            "max": 5.665965079086896
+          },
+          "coveredMeters": {
+            "mean": 108.35697318064022,
+            "min": 108.34788151456702,
+            "max": 108.36170182314628
+          }
+        }
+      }
+    },
+    "street": {
+      "off": {
+        "count": 3,
+        "statistics": {
+          "fps": {
+            "mean": 66.40757011583376,
+            "min": 64.7663428349525,
+            "max": 67.99025473015534
+          },
+          "onePercentLow": {
+            "mean": 22.396694677104108,
+            "min": 21.11769250579449,
+            "max": 23.347701149424555
+          },
+          "frameTimeMs": {
+            "mean": 15.06445645069149,
+            "min": 14.70799019607843,
+            "max": 15.440118373648994
+          },
+          "p95": {
+            "mean": 25.06666666666327,
+            "min": 25,
+            "max": 25.099999999998545
+          },
+          "p99": {
+            "mean": 33.466666666669575,
+            "min": 33.40000000000873,
+            "max": 33.5
+          },
+          "longestFrameMs": {
+            "mean": 97.39999999999418,
+            "min": 66.80000000000291,
+            "max": 158.29999999998836
+          },
+          "drawCalls": {
+            "mean": 178.24413250148544,
+            "min": 170.15151515151516,
+            "max": 183.2058823529412
+          },
+          "triangles": {
+            "mean": 457754.5585078728,
+            "min": 440236.0303030303,
+            "max": 467920.17647058825
+          },
+          "textures": {
+            "mean": 99.4241867201426,
+            "min": 99.40625,
+            "max": 99.45454545454545
+          },
+          "geometries": {
+            "mean": 230.62654114676172,
+            "min": 229.96875,
+            "max": 230.96969696969697
+          },
+          "frameTimeStdDevMs": {
+            "mean": 6.291192968210434,
+            "min": 6.247141297590358,
+            "max": 6.3352103182552035
+          },
+          "coveredMeters": {
+            "mean": 107.97434889579604,
+            "min": 107.8997500888273,
+            "max": 108.01897895791753
+          }
+        }
+      },
+      "on": {
+        "count": 3,
+        "statistics": {
+          "fps": {
+            "mean": 64.92998763482693,
+            "min": 63.940728594353814,
+            "max": 66.86622089186072
+          },
+          "onePercentLow": {
+            "mean": 20.14830561532756,
+            "min": 19.314580031695122,
+            "max": 21.65759864772077
+          },
+          "frameTimeMs": {
+            "mean": 15.407955494880952,
+            "min": 14.955234297108674,
+            "max": 15.63948397185301
+          },
+          "p95": {
+            "mean": 25.10000000000097,
+            "min": 25.09999999999127,
+            "max": 25.10000000000582
+          },
+          "p99": {
+            "mean": 38.99999999999758,
+            "min": 33.5,
+            "max": 41.799999999995634
+          },
+          "longestFrameMs": {
+            "mean": 74.96666666666958,
+            "min": 66.5,
+            "max": 83.30000000000291
+          },
+          "drawCalls": {
+            "mean": 183.28347996089929,
+            "min": 176.8181818181818,
+            "max": 188.19354838709677
+          },
+          "triangles": {
+            "mean": 466029.9006190941,
+            "min": 452071.1212121212,
+            "max": 476803.6129032258
+          },
+          "textures": {
+            "mean": 99.39947865754317,
+            "min": 99.38709677419355,
+            "max": 99.42424242424242
+          },
+          "geometries": {
+            "mean": 236.4512870641903,
+            "min": 236.32258064516128,
+            "max": 236.51612903225808
+          },
+          "frameTimeStdDevMs": {
+            "mean": 6.65523481164571,
+            "min": 6.128645782109837,
+            "max": 6.937947497394352
+          },
+          "coveredMeters": {
+            "mean": 108.0090997297036,
+            "min": 108.0039977047925,
+            "max": 108.01914990749235
+          }
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "path": "saunter-phase03e4b-port-off-run1-walk-benchmark.json",
+      "route": "port",
+      "variant": "off",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0086,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 5027,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 83.77132610992425,
+        "onePercentLow": 26.457771321851926,
+        "frameTimeMs": 11.93725880246668,
+        "p95": 16.80000000000291,
+        "p99": 25.19999999999709,
+        "longestFrameMs": 58.39999999999418,
+        "drawCalls": 59.73170731707317,
+        "triangles": 322109.60975609755,
+        "textures": 83,
+        "geometries": 73.2439024390244,
+        "frameTimeStdDevMs": 5.196151110093003,
+        "coveredMeters": 108.38857101413886
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 0,
+      "portSubmittedTriangles": 0,
+      "portTimeline": [
+        {
+          "seconds": 1.5165999999999986,
+          "triangles": 0
+        },
+        {
+          "seconds": 3,
+          "triangles": 0
+        },
+        {
+          "seconds": 4.449900000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 5.816699999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 7.199900000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 8.6,
+          "triangles": 0
+        },
+        {
+          "seconds": 10.0249,
+          "triangles": 0
+        },
+        {
+          "seconds": 11.433299999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 12.766799999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 14.266699999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 15.708400000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 17.158699999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 18.7416,
+          "triangles": 0
+        },
+        {
+          "seconds": 20.124999999999993,
+          "triangles": 0
+        },
+        {
+          "seconds": 21.516599999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 23.0001,
+          "triangles": 0
+        },
+        {
+          "seconds": 24.441799999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 25.874999999999993,
+          "triangles": 0
+        },
+        {
+          "seconds": 27.2501,
+          "triangles": 0
+        },
+        {
+          "seconds": 28.625200000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 30.158499999999993,
+          "triangles": 0
+        },
+        {
+          "seconds": 31.608400000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 33.09179999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 34.4752,
+          "triangles": 0
+        },
+        {
+          "seconds": 35.916700000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 37.40849999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 38.900200000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 40.3252,
+          "triangles": 0
+        },
+        {
+          "seconds": 41.73349999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 43.150200000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 44.583400000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 45.941900000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 47.300200000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 48.708400000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 50.1669,
+          "triangles": 0
+        },
+        {
+          "seconds": 51.666999999999994,
+          "triangles": 0
+        },
+        {
+          "seconds": 53.0836,
+          "triangles": 0
+        },
+        {
+          "seconds": 54.4752,
+          "triangles": 0
+        },
+        {
+          "seconds": 55.8336,
+          "triangles": 0
+        },
+        {
+          "seconds": 57.2169,
+          "triangles": 0
+        },
+        {
+          "seconds": 58.7003,
+          "triangles": 0
+        }
+      ],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4b-port-off-run2-walk-benchmark.json",
+      "route": "port",
+      "variant": "off",
+      "round": 2,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.000400000000006,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 5547,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 92.4493836707755,
+        "onePercentLow": 26.31702617604173,
+        "frameTimeMs": 10.81672976383631,
+        "p95": 16.80000000000291,
+        "p99": 25.20000000001164,
+        "longestFrameMs": 50.19999999999709,
+        "drawCalls": 60.54347826086956,
+        "triangles": 324377.60869565216,
+        "textures": 83,
+        "geometries": 73.32608695652173,
+        "frameTimeStdDevMs": 4.884595851453636,
+        "coveredMeters": 108.36108301947235
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 0,
+      "portSubmittedTriangles": 0,
+      "portTimeline": [
+        {
+          "seconds": 1.4085,
+          "triangles": 0
+        },
+        {
+          "seconds": 2.7833000000000028,
+          "triangles": 0
+        },
+        {
+          "seconds": 4.133400000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 5.333400000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 6.541700000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 7.750100000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 9,
+          "triangles": 0
+        },
+        {
+          "seconds": 10.366700000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 11.6,
+          "triangles": 0
+        },
+        {
+          "seconds": 12.941800000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 14.25,
+          "triangles": 0
+        },
+        {
+          "seconds": 15.525100000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 16.858400000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 18.166700000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 19.425100000000008,
+          "triangles": 0
+        },
+        {
+          "seconds": 20.766800000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 22.1335,
+          "triangles": 0
+        },
+        {
+          "seconds": 23.466800000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 24.7085,
+          "triangles": 0
+        },
+        {
+          "seconds": 25.933600000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 27.250100000000007,
+          "triangles": 0
+        },
+        {
+          "seconds": 28.425199999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 29.625199999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 30.8085,
+          "triangles": 0
+        },
+        {
+          "seconds": 32.11690000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 33.4335,
+          "triangles": 0
+        },
+        {
+          "seconds": 34.700199999999995,
+          "triangles": 0
+        },
+        {
+          "seconds": 35.9085,
+          "triangles": 0
+        },
+        {
+          "seconds": 37.1835,
+          "triangles": 0
+        },
+        {
+          "seconds": 38.541900000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 39.817,
+          "triangles": 0
+        },
+        {
+          "seconds": 41.208600000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 42.5335,
+          "triangles": 0
+        },
+        {
+          "seconds": 43.9002,
+          "triangles": 0
+        },
+        {
+          "seconds": 45.1253,
+          "triangles": 0
+        },
+        {
+          "seconds": 46.3753,
+          "triangles": 0
+        },
+        {
+          "seconds": 47.6753,
+          "triangles": 0
+        },
+        {
+          "seconds": 49.02540000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 50.292,
+          "triangles": 0
+        },
+        {
+          "seconds": 51.708600000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 53.10040000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 54.450300000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 55.80040000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 57.10040000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 58.417,
+          "triangles": 0
+        },
+        {
+          "seconds": 59.708600000000004,
+          "triangles": 0
+        }
+      ],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4b-port-off-run3-walk-benchmark.json",
+      "route": "port",
+      "variant": "off",
+      "round": 3,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0085,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 5283,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 88.03752801686427,
+        "onePercentLow": 25.786989733858857,
+        "frameTimeMs": 11.358792352829832,
+        "p95": 16.80000000000291,
+        "p99": 33.30000000000291,
+        "longestFrameMs": 59,
+        "drawCalls": 63.59090909090909,
+        "triangles": 335345.95454545453,
+        "textures": 83,
+        "geometries": 73.38636363636364,
+        "frameTimeStdDevMs": 5.294011043015518,
+        "coveredMeters": 108.38855004467715
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 0,
+      "portSubmittedTriangles": 0,
+      "portTimeline": [
+        {
+          "seconds": 1.408100000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 2.8082000000000042,
+          "triangles": 0
+        },
+        {
+          "seconds": 4.216400000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 5.574800000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 7.0665,
+          "triangles": 0
+        },
+        {
+          "seconds": 8.433100000000007,
+          "triangles": 0
+        },
+        {
+          "seconds": 9.7664,
+          "triangles": 0
+        },
+        {
+          "seconds": 11.233200000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 12.658100000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 14.283100000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 15.6415,
+          "triangles": 0
+        },
+        {
+          "seconds": 16.974800000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 18.32490000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 19.7165,
+          "triangles": 0
+        },
+        {
+          "seconds": 21.0082,
+          "triangles": 0
+        },
+        {
+          "seconds": 22.249800000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 23.608199999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 24.9665,
+          "triangles": 0
+        },
+        {
+          "seconds": 26.39990000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 27.708100000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 29.049900000000008,
+          "triangles": 0
+        },
+        {
+          "seconds": 30.34990000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 31.64990000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 32.8083,
+          "triangles": 0
+        },
+        {
+          "seconds": 34.008199999999995,
+          "triangles": 0
+        },
+        {
+          "seconds": 35.3082,
+          "triangles": 0
+        },
+        {
+          "seconds": 36.5583,
+          "triangles": 0
+        },
+        {
+          "seconds": 37.8583,
+          "triangles": 0
+        },
+        {
+          "seconds": 39.1835,
+          "triangles": 0
+        },
+        {
+          "seconds": 40.44160000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 41.766600000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 43.125,
+          "triangles": 0
+        },
+        {
+          "seconds": 44.366699999999994,
+          "triangles": 0
+        },
+        {
+          "seconds": 45.616600000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 46.867,
+          "triangles": 0
+        },
+        {
+          "seconds": 48.1251,
+          "triangles": 0
+        },
+        {
+          "seconds": 49.6918,
+          "triangles": 0
+        },
+        {
+          "seconds": 51.158300000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 52.50840000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 53.933400000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 55.38340000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 56.9333,
+          "triangles": 0
+        },
+        {
+          "seconds": 58.4585,
+          "triangles": 0
+        },
+        {
+          "seconds": 59.96690000000001,
+          "triangles": 0
+        }
+      ],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4b-port-on-run1-walk-benchmark.json",
+      "route": "port",
+      "variant": "on",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0004,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 4886,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 81.43279044806367,
+        "onePercentLow": 28.767686256092173,
+        "frameTimeMs": 12.28006549324601,
+        "p95": 16.80000000000291,
+        "p99": 25.19999999999709,
+        "longestFrameMs": 58.80000000000291,
+        "drawCalls": 61.875,
+        "triangles": 327287.925,
+        "textures": 83,
+        "geometries": 77.35,
+        "frameTimeStdDevMs": 5.071012270545409,
+        "coveredMeters": 108.34788151456702
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 4886,
+      "portSubmittedTriangles": 17648232,
+      "portTimeline": [
+        {
+          "seconds": 1.5000999999999984,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 2.9000999999999983,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 4.3916999999999975,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 5.875,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 7.3917999999999955,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 8.808299999999996,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 10.3085,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 11.758400000000002,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 13.1585,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 14.566799999999995,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 16.100199999999997,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 17.5417,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 18.9836,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 20.491799999999994,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 22.0334,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 23.775200000000005,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 25.2419,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 26.625200000000003,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 28.158499999999993,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 29.616799999999994,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 31.066799999999997,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 32.550599999999996,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 34.0169,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 35.525200000000005,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 37.0337,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 38.53379999999999,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 40.0086,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 41.3919,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 42.8252,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 44.2586,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 45.758700000000005,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 47.150299999999994,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 48.6586,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 50.0753,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 51.483700000000006,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 52.92529999999999,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 54.3921,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 55.86699999999999,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 57.4754,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 58.942099999999996,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        }
+      ],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4b-port-on-run2-walk-benchmark.json",
+      "route": "port",
+      "variant": "on",
+      "round": 2,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.00039999999999,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 4974,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 82.89944733701776,
+        "onePercentLow": 25.162296814452226,
+        "frameTimeMs": 12.062806594290308,
+        "p95": 16.89999999999418,
+        "p99": 33.39999999999418,
+        "longestFrameMs": 66.60000000000582,
+        "drawCalls": 63.146341463414636,
+        "triangles": 331860.0975609756,
+        "textures": 83,
+        "geometries": 77.36585365853658,
+        "frameTimeStdDevMs": 5.665965079086896,
+        "coveredMeters": 108.36133620420738
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 4974,
+      "portSubmittedTriangles": 17966088,
+      "portTimeline": [
+        {
+          "seconds": 1.483300000000003,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 2.85,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 4.3,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 5.6499000000000015,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 7.1000999999999985,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 8.616699999999996,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 10.075,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 11.5584,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 13.116699999999996,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 14.583400000000001,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 16.158399999999993,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 17.700300000000002,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 19.358399999999993,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 20.833399999999994,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 22.183399999999995,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 23.550100000000008,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 24.941800000000004,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 26.341699999999996,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 27.716800000000003,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 29.091899999999995,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 30.633399999999995,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 31.9085,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 33.225199999999994,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 34.65860000000001,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 36.16689999999999,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 37.616800000000005,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 39.075100000000006,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 40.466899999999995,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 41.9252,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 43.366800000000005,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 44.7336,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 46.1335,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 47.492,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 48.89189999999999,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 50.3586,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 51.741899999999994,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 53.091899999999995,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 54.5252,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 56.083600000000004,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 57.683600000000006,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 59.22539999999999,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        }
+      ],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4b-port-on-run3-walk-benchmark.json",
+      "route": "port",
+      "variant": "on",
+      "round": 3,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.00059999999999,
+      "valid": true,
+      "course": [
+        [
+          785.4813019646713,
+          651.9838885444558
+        ],
+        [
+          693.7967766864382,
+          716.3107711403429
+        ]
+      ],
+      "walkFrames": 5101,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 85.0158165085016,
+        "onePercentLow": 27.803026252473256,
+        "frameTimeMs": 11.762517153499312,
+        "p95": 16.80000000000291,
+        "p99": 33.30000000000291,
+        "longestFrameMs": 58.30000000000291,
+        "drawCalls": 62.333333333333336,
+        "triangles": 328596.09523809527,
+        "textures": 83,
+        "geometries": 77.35714285714286,
+        "frameTimeStdDevMs": 5.287781562445288,
+        "coveredMeters": 108.36170182314628
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 5101,
+      "portSubmittedTriangles": 18424812,
+      "portTimeline": [
+        {
+          "seconds": 1.4583999999999941,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 2.95,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 4.358399999999994,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 5.7,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 7.05,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 8.392,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 9.758299999999995,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 11.1001,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 12.466899999999994,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 13.85,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 15.141699999999997,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 16.4501,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 17.816899999999993,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 19.266800000000003,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 20.5752,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 21.941800000000004,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 23.308399999999995,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 24.800199999999997,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 26.341800000000003,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 27.766800000000003,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 29.166899999999995,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 30.541899999999995,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 31.958699999999997,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 33.341800000000006,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 34.6919,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 36.1918,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 37.66689999999999,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 39.1503,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 40.64189999999999,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 42.100300000000004,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 43.450300000000006,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 44.866899999999994,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 46.292,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 47.66689999999999,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 49.10859999999999,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 50.5669,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 51.9837,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 53.492,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 54.967,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 56.442,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 57.842,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        },
+        {
+          "seconds": 59.341899999999995,
+          "lod": 0,
+          "switches": 2,
+          "triangles": 3612
+        }
+      ],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4b-reef-off-run1-walk-benchmark.json",
+      "route": "reef",
+      "variant": "off",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.00039999999999,
+      "valid": true,
+      "course": [
+        [
+          657.3850480039197,
+          744.9291841119156
+        ],
+        [
+          680.1113586219493,
+          759.1231653721444
+        ]
+      ],
+      "walkFrames": 4113,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 68.54954300304665,
+        "onePercentLow": 19.82067012741863,
+        "frameTimeMs": 14.587989302212495,
+        "p95": 25,
+        "p99": 41.599999999998545,
+        "longestFrameMs": 166.5,
+        "drawCalls": 114.23529411764706,
+        "triangles": 190311.5,
+        "textures": 91.3529411764706,
+        "geometries": 130.8235294117647,
+        "frameTimeStdDevMs": 6.5413529924569,
+        "coveredMeters": 107.8904160573125
+      },
+      "visibleReefLOD": [
+        0
+      ],
+      "portVisibleFrames": 0,
+      "portSubmittedTriangles": 0,
+      "portTimeline": [
+        {
+          "seconds": 1.8250999999999986,
+          "triangles": 0
+        },
+        {
+          "seconds": 3.6669000000000014,
+          "triangles": 0
+        },
+        {
+          "seconds": 5.416900000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 7.141800000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 8.891800000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 10.5584,
+          "triangles": 0
+        },
+        {
+          "seconds": 12.275300000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 14.0835,
+          "triangles": 0
+        },
+        {
+          "seconds": 15.7835,
+          "triangles": 0
+        },
+        {
+          "seconds": 17.5835,
+          "triangles": 0
+        },
+        {
+          "seconds": 19.342,
+          "triangles": 0
+        },
+        {
+          "seconds": 21.141800000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 22.8252,
+          "triangles": 0
+        },
+        {
+          "seconds": 24.750199999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 26.758599999999998,
+          "triangles": 0
+        },
+        {
+          "seconds": 28.583699999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 30.2669,
+          "triangles": 0
+        },
+        {
+          "seconds": 32.042,
+          "triangles": 0
+        },
+        {
+          "seconds": 33.775400000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 35.517,
+          "triangles": 0
+        },
+        {
+          "seconds": 37.2254,
+          "triangles": 0
+        },
+        {
+          "seconds": 38.8505,
+          "triangles": 0
+        },
+        {
+          "seconds": 40.542,
+          "triangles": 0
+        },
+        {
+          "seconds": 42.3003,
+          "triangles": 0
+        },
+        {
+          "seconds": 43.97539999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 45.717,
+          "triangles": 0
+        },
+        {
+          "seconds": 47.517100000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 49.175399999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 51.00039999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 52.72539999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 54.4505,
+          "triangles": 0
+        },
+        {
+          "seconds": 56.183699999999995,
+          "triangles": 0
+        },
+        {
+          "seconds": 57.9005,
+          "triangles": 0
+        },
+        {
+          "seconds": 59.5671,
+          "triangles": 0
+        }
+      ],
+      "reefSwitches": 2,
+      "reefTimeline": [
+        {
+          "seconds": 1.8250999999999986,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 3.6669000000000014,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 5.416900000000002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 7.141800000000003,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 8.891800000000003,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 10.5584,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 12.275300000000003,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 14.0835,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 15.7835,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 17.5835,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 19.342,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 21.141800000000003,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 22.8252,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 24.750199999999996,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 26.758599999999998,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 28.583699999999997,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 30.2669,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 32.042,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 33.775400000000005,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 35.517,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 37.2254,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 38.8505,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 40.542,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 42.3003,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 43.97539999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 45.717,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 47.517100000000006,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 49.175399999999996,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 51.00039999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 52.72539999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 54.4505,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 56.183699999999995,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 57.9005,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 59.5671,
+          "lod": 0,
+          "switches": 2
+        }
+      ]
+    },
+    {
+      "path": "saunter-phase03e4b-reef-on-run1-walk-benchmark.json",
+      "route": "reef",
+      "variant": "on",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0088,
+      "valid": true,
+      "course": [
+        [
+          657.3850480039197,
+          744.9291841119156
+        ],
+        [
+          680.1113586219493,
+          759.1231653721444
+        ]
+      ],
+      "walkFrames": 4188,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 69.78976416792204,
+        "onePercentLow": 22.690437601296864,
+        "frameTimeMs": 14.328748806112703,
+        "p95": 24.900000000001455,
+        "p99": 33.39999999999418,
+        "longestFrameMs": 100,
+        "drawCalls": 114.47058823529412,
+        "triangles": 190611.5294117647,
+        "textures": 91.3529411764706,
+        "geometries": 130.2941176470588,
+        "frameTimeStdDevMs": 5.8009179576034064,
+        "coveredMeters": 108.02521720877823
+      },
+      "visibleReefLOD": [
+        0
+      ],
+      "portVisibleFrames": 0,
+      "portSubmittedTriangles": 0,
+      "portTimeline": [
+        {
+          "seconds": 1.7917000000000007,
+          "triangles": 0
+        },
+        {
+          "seconds": 3.5167000000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 5.225100000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 6.8668,
+          "triangles": 0
+        },
+        {
+          "seconds": 8.525100000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 10.225200000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 11.908399999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 13.716899999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 15.525100000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 17.2668,
+          "triangles": 0
+        },
+        {
+          "seconds": 19.1002,
+          "triangles": 0
+        },
+        {
+          "seconds": 20.7752,
+          "triangles": 0
+        },
+        {
+          "seconds": 22.491899999999998,
+          "triangles": 0
+        },
+        {
+          "seconds": 24.233700000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 26.083500000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 27.933500000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 29.7003,
+          "triangles": 0
+        },
+        {
+          "seconds": 31.4168,
+          "triangles": 0
+        },
+        {
+          "seconds": 33.14189999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 34.825199999999995,
+          "triangles": 0
+        },
+        {
+          "seconds": 36.491899999999994,
+          "triangles": 0
+        },
+        {
+          "seconds": 38.12539999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 39.7337,
+          "triangles": 0
+        },
+        {
+          "seconds": 41.342,
+          "triangles": 0
+        },
+        {
+          "seconds": 43.0669,
+          "triangles": 0
+        },
+        {
+          "seconds": 44.841899999999995,
+          "triangles": 0
+        },
+        {
+          "seconds": 46.542,
+          "triangles": 0
+        },
+        {
+          "seconds": 48.2587,
+          "triangles": 0
+        },
+        {
+          "seconds": 49.87539999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 51.542,
+          "triangles": 0
+        },
+        {
+          "seconds": 53.26709999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 54.9837,
+          "triangles": 0
+        },
+        {
+          "seconds": 56.7505,
+          "triangles": 0
+        },
+        {
+          "seconds": 58.433899999999994,
+          "triangles": 0
+        }
+      ],
+      "reefSwitches": 2,
+      "reefTimeline": [
+        {
+          "seconds": 1.7917000000000007,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 3.5167000000000006,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 5.225100000000002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 6.8668,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 8.525100000000002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 10.225200000000001,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 11.908399999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 13.716899999999997,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 15.525100000000002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 17.2668,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 19.1002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 20.7752,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 22.491899999999998,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 24.233700000000002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 26.083500000000004,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 27.933500000000002,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 29.7003,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 31.4168,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 33.14189999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 34.825199999999995,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 36.491899999999994,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 38.12539999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 39.7337,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 41.342,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 43.0669,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 44.841899999999995,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 46.542,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 48.2587,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 49.87539999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 51.542,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 53.26709999999999,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 54.9837,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 56.7505,
+          "lod": 0,
+          "switches": 2
+        },
+        {
+          "seconds": 58.433899999999994,
+          "lod": 0,
+          "switches": 2
+        }
+      ]
+    },
+    {
+      "path": "saunter-phase03e4b-street-off-run1-walk-benchmark.json",
+      "route": "street",
+      "variant": "off",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.000299999999996,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 3886,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 64.7663428349525,
+        "onePercentLow": 23.347701149424555,
+        "frameTimeMs": 15.440118373648994,
+        "p95": 25.09999999999127,
+        "p99": 33.40000000000873,
+        "longestFrameMs": 158.29999999998836,
+        "drawCalls": 181.375,
+        "triangles": 465107.46875,
+        "textures": 99.40625,
+        "geometries": 229.96875,
+        "frameTimeStdDevMs": 6.2912272887857394,
+        "coveredMeters": 107.8997500888273
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 0,
+      "portSubmittedTriangles": 0,
+      "portTimeline": [
+        {
+          "seconds": 1.9165999999999985,
+          "triangles": 0
+        },
+        {
+          "seconds": 3.8084000000000016,
+          "triangles": 0
+        },
+        {
+          "seconds": 5.591699999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 7.516599999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 9.466599999999998,
+          "triangles": 0
+        },
+        {
+          "seconds": 11.425099999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 13.408400000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 15.375,
+          "triangles": 0
+        },
+        {
+          "seconds": 17.266699999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 19.141799999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 21.183400000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 23.0334,
+          "triangles": 0
+        },
+        {
+          "seconds": 24.866700000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 26.8334,
+          "triangles": 0
+        },
+        {
+          "seconds": 28.816700000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 30.658499999999993,
+          "triangles": 0
+        },
+        {
+          "seconds": 32.458499999999994,
+          "triangles": 0
+        },
+        {
+          "seconds": 34.25020000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 36.1584,
+          "triangles": 0
+        },
+        {
+          "seconds": 37.9501,
+          "triangles": 0
+        },
+        {
+          "seconds": 39.8252,
+          "triangles": 0
+        },
+        {
+          "seconds": 41.691900000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 43.566900000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 45.333499999999994,
+          "triangles": 0
+        },
+        {
+          "seconds": 47.1836,
+          "triangles": 0
+        },
+        {
+          "seconds": 48.9336,
+          "triangles": 0
+        },
+        {
+          "seconds": 50.6419,
+          "triangles": 0
+        },
+        {
+          "seconds": 52.275200000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 53.9502,
+          "triangles": 0
+        },
+        {
+          "seconds": 55.70870000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 57.500299999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 59.275299999999994,
+          "triangles": 0
+        }
+      ],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4b-street-off-run2-walk-benchmark.json",
+      "route": "street",
+      "variant": "off",
+      "round": 2,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0086,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 4080,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 67.99025473015534,
+        "onePercentLow": 21.11769250579449,
+        "frameTimeMs": 14.70799019607843,
+        "p95": 25,
+        "p99": 33.5,
+        "longestFrameMs": 66.80000000000291,
+        "drawCalls": 183.2058823529412,
+        "triangles": 467920.17647058825,
+        "textures": 99.41176470588235,
+        "geometries": 230.94117647058823,
+        "frameTimeStdDevMs": 6.247141297590358,
+        "coveredMeters": 108.01897895791753
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 0,
+      "portSubmittedTriangles": 0,
+      "portTimeline": [
+        {
+          "seconds": 1.7832000000000043,
+          "triangles": 0
+        },
+        {
+          "seconds": 3.5998000000000028,
+          "triangles": 0
+        },
+        {
+          "seconds": 5.416599999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 7.191599999999998,
+          "triangles": 0
+        },
+        {
+          "seconds": 9.05,
+          "triangles": 0
+        },
+        {
+          "seconds": 10.891599999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 12.833200000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 14.7,
+          "triangles": 0
+        },
+        {
+          "seconds": 16.566599999999998,
+          "triangles": 0
+        },
+        {
+          "seconds": 18.433300000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 20.233400000000003,
+          "triangles": 0
+        },
+        {
+          "seconds": 21.958299999999994,
+          "triangles": 0
+        },
+        {
+          "seconds": 23.700000000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 25.541700000000006,
+          "triangles": 0
+        },
+        {
+          "seconds": 27.391700000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 29.066700000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 30.808400000000002,
+          "triangles": 0
+        },
+        {
+          "seconds": 32.500099999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 34.2417,
+          "triangles": 0
+        },
+        {
+          "seconds": 35.95850000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 37.69179999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 39.375099999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 41.1084,
+          "triangles": 0
+        },
+        {
+          "seconds": 42.98350000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 44.7002,
+          "triangles": 0
+        },
+        {
+          "seconds": 46.416799999999995,
+          "triangles": 0
+        },
+        {
+          "seconds": 48.05850000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 49.87520000000001,
+          "triangles": 0
+        },
+        {
+          "seconds": 51.516799999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 53.2251,
+          "triangles": 0
+        },
+        {
+          "seconds": 54.8668,
+          "triangles": 0
+        },
+        {
+          "seconds": 56.6419,
+          "triangles": 0
+        },
+        {
+          "seconds": 58.441900000000004,
+          "triangles": 0
+        },
+        {
+          "seconds": 60.0086,
+          "triangles": 0
+        }
+      ],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4b-street-off-run3-walk-benchmark.json",
+      "route": "street",
+      "variant": "off",
+      "round": 3,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0005,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 3988,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 66.46611278239348,
+        "onePercentLow": 22.724690376093285,
+        "frameTimeMs": 15.045260782347041,
+        "p95": 25.099999999998545,
+        "p99": 33.5,
+        "longestFrameMs": 67.09999999999127,
+        "drawCalls": 170.15151515151516,
+        "triangles": 440236.0303030303,
+        "textures": 99.45454545454545,
+        "geometries": 230.96969696969697,
+        "frameTimeStdDevMs": 6.3352103182552035,
+        "coveredMeters": 108.00431764064331
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 0,
+      "portSubmittedTriangles": 0,
+      "portTimeline": [
+        {
+          "seconds": 2.1332999999999958,
+          "triangles": 0
+        },
+        {
+          "seconds": 4.25,
+          "triangles": 0
+        },
+        {
+          "seconds": 6.141599999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 8.041599999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 9.708299999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 11.541699999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 13.474899999999995,
+          "triangles": 0
+        },
+        {
+          "seconds": 15.425,
+          "triangles": 0
+        },
+        {
+          "seconds": 17.233199999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 19.008399999999995,
+          "triangles": 0
+        },
+        {
+          "seconds": 20.808399999999995,
+          "triangles": 0
+        },
+        {
+          "seconds": 22.64159999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 24.4918,
+          "triangles": 0
+        },
+        {
+          "seconds": 26.316699999999997,
+          "triangles": 0
+        },
+        {
+          "seconds": 28.116699999999998,
+          "triangles": 0
+        },
+        {
+          "seconds": 29.8333,
+          "triangles": 0
+        },
+        {
+          "seconds": 31.55,
+          "triangles": 0
+        },
+        {
+          "seconds": 33.35009999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 35.358399999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 37.358399999999996,
+          "triangles": 0
+        },
+        {
+          "seconds": 39.200199999999995,
+          "triangles": 0
+        },
+        {
+          "seconds": 41.116800000000005,
+          "triangles": 0
+        },
+        {
+          "seconds": 42.741899999999994,
+          "triangles": 0
+        },
+        {
+          "seconds": 44.53359999999999,
+          "triangles": 0
+        },
+        {
+          "seconds": 46.2752,
+          "triangles": 0
+        },
+        {
+          "seconds": 47.9085,
+          "triangles": 0
+        },
+        {
+          "seconds": 49.5835,
+          "triangles": 0
+        },
+        {
+          "seconds": 51.2668,
+          "triangles": 0
+        },
+        {
+          "seconds": 52.950199999999995,
+          "triangles": 0
+        },
+        {
+          "seconds": 54.741899999999994,
+          "triangles": 0
+        },
+        {
+          "seconds": 56.3002,
+          "triangles": 0
+        },
+        {
+          "seconds": 57.991899999999994,
+          "triangles": 0
+        },
+        {
+          "seconds": 59.642,
+          "triangles": 0
+        }
+      ],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4b-street-on-run1-walk-benchmark.json",
+      "route": "street",
+      "variant": "on",
+      "round": 1,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.008700000000005,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 3837,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 63.940728594353814,
+        "onePercentLow": 19.472738166566778,
+        "frameTimeMs": 15.63948397185301,
+        "p95": 25.10000000000582,
+        "p99": 41.69999999999709,
+        "longestFrameMs": 83.30000000000291,
+        "drawCalls": 184.83870967741936,
+        "triangles": 469214.96774193546,
+        "textures": 99.38709677419355,
+        "geometries": 236.51612903225808,
+        "frameTimeStdDevMs": 6.89911115543294,
+        "coveredMeters": 108.01914990749235
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 3837,
+      "portSubmittedTriangles": 6929622,
+      "portTimeline": [
+        {
+          "seconds": 1.95,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 3.891800000000003,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 5.666599999999999,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 8.050200000000004,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 10.075200000000004,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 12.033400000000002,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 13.991700000000005,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 15.941800000000002,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 17.891799999999996,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 19.766799999999996,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 21.725099999999998,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 23.591799999999996,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 25.516799999999996,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 27.500200000000003,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 29.450200000000006,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 31.383599999999998,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 33.4001,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 35.175200000000004,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 37.08350000000001,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 38.842000000000006,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 40.791799999999995,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 42.6169,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 44.3669,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 46.0086,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 47.900299999999994,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 49.5836,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 51.4169,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 53.2671,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 54.9254,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 56.64200000000001,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 58.3254,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        }
+      ],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4b-street-on-run2-walk-benchmark.json",
+      "route": "street",
+      "variant": "on",
+      "round": 2,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0003,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 3839,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 63.98301341826624,
+        "onePercentLow": 19.314580031695122,
+        "frameTimeMs": 15.629148215681168,
+        "p95": 25.10000000000582,
+        "p99": 41.799999999995634,
+        "longestFrameMs": 75.10000000000582,
+        "drawCalls": 188.19354838709677,
+        "triangles": 476803.6129032258,
+        "textures": 99.38709677419355,
+        "geometries": 236.32258064516128,
+        "frameTimeStdDevMs": 6.937947497394352,
+        "coveredMeters": 108.0039977047925
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 3839,
+      "portSubmittedTriangles": 6933234,
+      "portTimeline": [
+        {
+          "seconds": 2,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 3.95,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 6.108400000000001,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 8.025,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 9.858300000000003,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 11.733300000000003,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 13.75,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 15.766699999999997,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 17.775,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 19.658300000000004,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 21.741699999999998,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 23.766800000000003,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 25.775100000000005,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 27.708600000000004,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 29.575100000000006,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 31.558399999999995,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 33.383399999999995,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 35.1835,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 37.0418,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 38.841800000000006,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 40.6335,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 42.458600000000004,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 44.2835,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 46.1585,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 47.80010000000001,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 49.6085,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 51.241800000000005,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 52.917,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 54.6502,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 56.491899999999994,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 58.192,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        }
+      ],
+      "reefTimeline": []
+    },
+    {
+      "path": "saunter-phase03e4b-street-on-run3-walk-benchmark.json",
+      "route": "street",
+      "variant": "on",
+      "round": 3,
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1440,
+        900
+      ],
+      "seconds": 60.0004,
+      "valid": true,
+      "course": [
+        [
+          765.2040620763728,
+          411.451235699933
+        ],
+        [
+          733.7814938659722,
+          427.4801840977743
+        ],
+        [
+          723.6005217602942,
+          433.9994186195545
+        ],
+        [
+          714.065884578682,
+          442.40951328119263
+        ],
+        [
+          698.4379919301718,
+          459.49250892037526
+        ],
+        [
+          686.3513639757584,
+          471.0245549730025
+        ],
+        [
+          673.6697007922048,
+          483.134837185964
+        ]
+      ],
+      "walkFrames": 4012,
+      "errors": [
+        "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+      ],
+      "metrics": {
+        "fps": 66.86622089186072,
+        "onePercentLow": 21.65759864772077,
+        "frameTimeMs": 14.955234297108674,
+        "p95": 25.09999999999127,
+        "p99": 33.5,
+        "longestFrameMs": 66.5,
+        "drawCalls": 176.8181818181818,
+        "triangles": 452071.1212121212,
+        "textures": 99.42424242424242,
+        "geometries": 236.5151515151515,
+        "frameTimeStdDevMs": 6.128645782109837,
+        "coveredMeters": 108.00415157682596
+      },
+      "visibleReefLOD": [],
+      "portVisibleFrames": 4012,
+      "portSubmittedTriangles": 7245672,
+      "portTimeline": [
+        {
+          "seconds": 1.8417999999999957,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 3.6000999999999985,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 5.433299999999996,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 7.541799999999996,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 9.6001,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 11.591699999999998,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 13.3501,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 15.175099999999999,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 16.966699999999996,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 18.766799999999996,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 20.600200000000005,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 22.383499999999994,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 24.266799999999996,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 26.0586,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 27.966900000000003,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 29.733499999999992,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 31.4836,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 33.23349999999999,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 34.88349999999999,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 36.71679999999999,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 38.4586,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 40.21699999999999,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 41.95870000000001,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 43.7669,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 45.5086,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 47.2003,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 48.858700000000006,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 50.425200000000004,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 52.1421,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 53.95870000000001,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 55.691900000000004,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 57.4753,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        },
+        {
+          "seconds": 59.233700000000006,
+          "lod": 1,
+          "switches": 3,
+          "triangles": 1806
+        }
+      ],
+      "reefTimeline": []
+    }
+  ]
+}

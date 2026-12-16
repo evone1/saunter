@@ -1,0 +1,368 @@
+{
+  "resolution": [
+    1440,
+    900
+  ],
+  "shots": [
+    {
+      "name": "far",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        789,
+        22,
+        -765
+      ],
+      "quaternion": [
+        -0.05988610154137911,
+        0.8104336240217677,
+        0.08416467252879886,
+        0.5766518046405817
+      ],
+      "player": [
+        668.7482033129345,
+        5.55600528917659,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 2,
+        "switches": 1,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 23,
+        "calls": 109,
+        "triangles": 171693,
+        "points": 0,
+        "lines": 0
+      }
+    }
+  ],
+  "tiles": [
+    {
+      "id": "3826-E184000-N2469000",
+      "spawn": [
+        668.7482033129345,
+        752.02617474203
+      ],
+      "geometry": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 2,
+        "switches": 1,
+        "collision": "visual only"
+      },
+      "baseline": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 0,
+        "collision": "visual only"
+      },
+      "candidates": [
+        {
+          "id": "232321618:2",
+          "a": [
+            653.7966831694939,
+            742.6880291760899
+          ],
+          "b": [
+            683.6997234563751,
+            761.36432030797
+          ],
+          "length": 35.2561437034963,
+          "dist": 27.978149736862225
+        },
+        {
+          "id": "232321618:1",
+          "a": [
+            646.0204514671932,
+            735.777937584091
+          ],
+          "b": [
+            653.7966831694939,
+            742.6880291760899
+          ],
+          "length": 10.402843135301094,
+          "dist": 37.25371786965114
+        },
+        {
+          "id": "232321618:3",
+          "a": [
+            683.6997234563751,
+            761.36432030797
+          ],
+          "b": [
+            668.6556801896077,
+            785.1460309000686
+          ],
+          "length": 28.140593392796486,
+          "dist": 44.35637223683441
+        },
+        {
+          "id": "1561275826:5",
+          "a": [
+            668.6556801896077,
+            785.1460309000686
+          ],
+          "b": [
+            619.962819166889,
+            742.2545650107786
+          ],
+          "length": 64.88969533531441,
+          "dist": 53.60810334898043
+        },
+        {
+          "id": "232321618:0",
+          "a": [
+            619.962819166889,
+            742.2545650107786
+          ],
+          "b": [
+            646.0204514671932,
+            735.777937584091
+          ],
+          "length": 26.850454445353094,
+          "dist": 53.76968954550567
+        },
+        {
+          "id": "1561275826:4",
+          "a": [
+            690.0483553376689,
+            803.6366591271944
+          ],
+          "b": [
+            668.6556801896077,
+            785.1460309000686
+          ],
+          "length": 28.276313094607303,
+          "dist": 64.73361553690252
+        },
+        {
+          "id": "1561275826:6",
+          "a": [
+            619.962819166889,
+            742.2545650107786
+          ],
+          "b": [
+            573.9611060775933,
+            702.4191471729428
+          ],
+          "length": 60.85242905147539,
+          "dist": 89.36719686014574
+        },
+        {
+          "id": "1561275826:3",
+          "a": [
+            820.6951112056267,
+            883.7883557528257
+          ],
+          "b": [
+            690.0483553376689,
+            803.6366591271944
+          ],
+          "length": 153.2738375939906,
+          "dist": 133.20274668867378
+        },
+        {
+          "id": "1561275826:7",
+          "a": [
+            573.9611060775933,
+            702.4191471729428
+          ],
+          "b": [
+            543.352785268944,
+            675.3415910177864
+          ],
+          "length": 40.86640857796093,
+          "dist": 133.81732896375678
+        },
+        {
+          "id": "1223217936:0",
+          "a": [
+            543.352785268944,
+            675.3415910177864
+          ],
+          "b": [
+            530.2663535307511,
+            694.2541231303476
+          ],
+          "length": 22.998664451377174,
+          "dist": 155.88783887062962
+        },
+        {
+          "id": "1561273286:0",
+          "a": [
+            523.6521379171172,
+            716.1955525195226
+          ],
+          "b": [
+            530.2663535307511,
+            694.2541231303476
+          ],
+          "length": 22.916678900394615,
+          "dist": 160.9589083632861
+        },
+        {
+          "id": "1223217936:1",
+          "a": [
+            530.2663535307511,
+            694.2541231303476
+          ],
+          "b": [
+            507.67048142576823,
+            676.3556500836276
+          ],
+          "length": 28.825835175913035,
+          "dist": 172.90807592744534
+        }
+      ]
+    }
+  ],
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "resolution": [
+    1440,
+    900
+  ],
+  "shots": [
+    {
+      "name": "street",
+      "camera": [
+        717,
+        11.150015730216996,
+        -440
+      ],
+      "quaternion": [
+        0.01173910332881548,
+        0.8781571737041526,
+        0.02157816837852618,
+        -0.47774109554694816
+      ],
+      "fov": 36
+    },
+    {
+      "name": "entry",
+      "camera": [
+        721,
+        10.800584626567264,
+        -437
+      ],
+      "quaternion": [
+        -0.03719256418549531,
+        -0.38237321416109105,
+        -0.015405664505064002,
+        0.9231305995158983
+      ],
+      "fov": 36
+    },
+    {
+      "name": "wall",
+      "camera": [
+        720,
+        11.81880460882684,
+        -439
+      ],
+      "quaternion": [
+        -0.11160577563648592,
+        -0.3619949518619289,
+        -0.043702803494490024,
+        0.9244424647525556
+      ],
+      "fov": 36
+    },
+    {
+      "name": "awning",
+      "camera": [
+        728,
+        11.14429625042136,
+        -429.8
+      ],
+      "quaternion": [
+        0.02367468486289466,
+        0.22968493512566718,
+        -0.005588834973528496,
+        0.9729609985999436
+      ],
+      "fov": 36
+    },
+    {
+      "name": "roofs",
+      "camera": [
+        760,
+        28.121015986118437,
+        -404
+      ],
+      "quaternion": [
+        -0.08360378619621821,
+        0.45268466342199487,
+        0.042681253807658935,
+        0.8867160272655381
+      ],
+      "fov": 36
+    },
+    {
+      "name": "walking",
+      "camera": [
+        710.4767107183897,
+        12.101139048027221,
+        -445.72594112232383
+      ],
+      "quaternion": [
+        0.03831252579015173,
+        0.9113236053895144,
+        0.08717279688277368,
+        -0.40052757721668836
+      ],
+      "fov": 36
+    }
+  ],
+  "tiles": [],
+  "requests": [],
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

@@ -1,0 +1,3154 @@
+{
+  "schemaVersion": 1,
+  "materials": {
+    "plaster": {
+      "name": "暖白水泥牆",
+      "purpose": "環境表面",
+      "baseColor": "/assets/environment/materials/plaster/base-color.webp",
+      "normal": "/assets/environment/materials/plaster/normal.png",
+      "roughness": "/assets/environment/materials/plaster/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 3,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": false,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": "/assets/materials/coastal-plaster-basecolor.jpg",
+      "fallbackSource": "Saunter 既有專案貼圖",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/plaster/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.87,
+      "original": "source-assets/environment/materials/plaster/base-color.webp",
+      "normalMethod": null,
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "tile": {
+      "name": "台灣磁磚外牆",
+      "purpose": "環境表面",
+      "baseColor": "/assets/environment/materials/tile/base-color.webp",
+      "normal": "/assets/environment/materials/tile/normal.png",
+      "roughness": "/assets/environment/materials/tile/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 1.2,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": true,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": "/assets/materials/coastal-plaster-basecolor.jpg",
+      "fallbackSource": "Saunter 既有牆面貼圖，暫用色調",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/tile/base-color-runtime.webp",
+      "normalEnabled": true,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.64,
+      "original": "source-assets/environment/materials/tile/base-color.webp",
+      "normalMethod": "由手繪紋理近似表面結構，非量測深度",
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "metal": {
+      "name": "褪色鐵皮",
+      "purpose": "環境表面",
+      "baseColor": "/assets/environment/materials/metal/base-color.webp",
+      "normal": "/assets/environment/materials/metal/normal.png",
+      "roughness": "/assets/environment/materials/metal/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 2,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": true,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": null,
+      "fallbackSource": "Saunter 參數材質",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/metal/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.77,
+      "original": "source-assets/environment/materials/metal/base-color.webp",
+      "normalMethod": null,
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "brick": {
+      "name": "磚牆",
+      "purpose": "環境表面",
+      "baseColor": "/assets/environment/materials/brick/base-color.webp",
+      "normal": "/assets/environment/materials/brick/normal.png",
+      "roughness": "/assets/environment/materials/brick/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 2,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": true,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": "/assets/materials/coastal-plaster-basecolor.jpg",
+      "fallbackSource": "Saunter 既有牆面貼圖，暫用色調",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/brick/base-color-runtime.webp",
+      "normalEnabled": true,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.89,
+      "original": "source-assets/environment/materials/brick/base-color.webp",
+      "normalMethod": "由手繪紋理近似表面結構，非量測深度",
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "wood": {
+      "name": "木材",
+      "purpose": "環境表面",
+      "baseColor": "/assets/environment/materials/wood/base-color.webp",
+      "normal": "/assets/environment/materials/wood/normal.png",
+      "roughness": "/assets/environment/materials/wood/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 2,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": false,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": null,
+      "fallbackSource": "Saunter 參數材質",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/wood/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.82,
+      "original": "source-assets/environment/materials/wood/base-color.webp",
+      "normalMethod": null,
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "asphalt": {
+      "name": "柏油",
+      "purpose": "環境表面",
+      "baseColor": "/assets/environment/materials/asphalt/base-color.webp",
+      "normal": "/assets/environment/materials/asphalt/normal.png",
+      "roughness": "/assets/environment/materials/asphalt/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 7,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": false,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": "/assets/materials/asphalt-basecolor.jpg",
+      "fallbackSource": "Saunter 既有專案貼圖",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/asphalt/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.94,
+      "original": "source-assets/environment/materials/asphalt/base-color.webp",
+      "normalMethod": null,
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "concrete": {
+      "name": "混凝土",
+      "purpose": "環境表面",
+      "baseColor": "/assets/environment/materials/concrete/base-color.webp",
+      "normal": "/assets/environment/materials/concrete/normal.png",
+      "roughness": "/assets/environment/materials/concrete/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 4,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": false,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": null,
+      "fallbackSource": "Saunter 參數材質",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/concrete/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.9,
+      "original": "source-assets/environment/materials/concrete/base-color.webp",
+      "normalMethod": null,
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "grass": {
+      "name": "草地",
+      "purpose": "環境表面",
+      "baseColor": "/assets/environment/materials/grass/base-color.webp",
+      "normal": "/assets/environment/materials/grass/normal.png",
+      "roughness": "/assets/environment/materials/grass/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 7,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": false,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": "/assets/materials/grass-basecolor.jpg",
+      "fallbackSource": "Saunter 既有專案貼圖",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/grass/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.96,
+      "original": "source-assets/environment/materials/grass/base-color.webp",
+      "normalMethod": null,
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "soil": {
+      "name": "土壤",
+      "purpose": "環境表面",
+      "baseColor": "/assets/environment/materials/soil/base-color.webp",
+      "normal": "/assets/environment/materials/soil/normal.png",
+      "roughness": "/assets/environment/materials/soil/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 5,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": false,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": null,
+      "fallbackSource": "Saunter 參數材質",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/soil/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.94,
+      "original": "source-assets/environment/materials/soil/base-color.webp",
+      "normalMethod": null,
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "sand": {
+      "name": "沙地",
+      "purpose": "環境表面",
+      "baseColor": "/assets/environment/materials/sand/base-color.webp",
+      "normal": "/assets/environment/materials/sand/normal.png",
+      "roughness": "/assets/environment/materials/sand/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 6,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": false,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": null,
+      "fallbackSource": "Saunter 參數材質",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/sand/base-color-runtime.webp",
+      "normalEnabled": false,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.95,
+      "original": "source-assets/environment/materials/sand/base-color.webp",
+      "normalMethod": null,
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "rock": {
+      "name": "珊瑚礁岩石",
+      "purpose": "環境表面",
+      "baseColor": "/assets/environment/materials/rock/base-color.webp",
+      "normal": "/assets/environment/materials/rock/normal.png",
+      "roughness": "/assets/environment/materials/rock/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 5,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": true,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": "/assets/materials/coastal-rock-basecolor.jpg",
+      "fallbackSource": "Saunter 既有專案貼圖",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/rock/base-color-runtime.webp",
+      "normalEnabled": true,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.93,
+      "original": "source-assets/environment/materials/rock/base-color.webp",
+      "normalMethod": "由手繪紋理近似表面結構，非量測深度",
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "bark": {
+      "name": "樹皮",
+      "purpose": "樹皮子材質",
+      "baseColor": "/assets/environment/materials/bark/base-color.webp",
+      "normal": "/assets/environment/materials/bark/normal.png",
+      "roughness": "/assets/environment/materials/bark/roughness.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "coverageMeters": 2,
+      "transparent": false,
+      "seamless": true,
+      "normalRecommended": true,
+      "roughnessRecommended": true,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "fallback": null,
+      "fallbackSource": "Saunter 參數材質",
+      "fallbackLicense": "Saunter project",
+      "runtimeBaseColor": "/assets/environment/materials/bark/base-color-runtime.webp",
+      "normalEnabled": true,
+      "roughnessEnabled": true,
+      "roughnessValue": 0.91,
+      "original": "source-assets/environment/materials/bark/base-color.webp",
+      "normalMethod": "由手繪紋理近似表面結構，非量測深度",
+      "roughnessMethod": "依材質特性設定常數粗糙度"
+    },
+    "paved-setts": {
+      "status": "ready",
+      "source": "User-provided artwork generated with ChatGPT for Saunter",
+      "license": "User supplied for use in Saunter; no separate license asserted",
+      "original": "/assets/environment/materials/paved-setts/base-color.webp",
+      "baseColor": "/assets/environment/materials/paved-setts/base-color-phase03a.webp",
+      "runtimeBaseColor": "/assets/environment/materials/paved-setts/base-color-phase03a-runtime.webp",
+      "coverageMeters": 1.84,
+      "coverageMetersY": 0.66,
+      "size": [
+        2048,
+        2048
+      ],
+      "runtimeSize": [
+        1024,
+        1024
+      ],
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "roughnessValue": 0.93,
+      "fallback": "/assets/environment/materials/tile/base-color.webp"
+    },
+    "roof-red-tile": {
+      "status": "ready",
+      "source": "Project artwork supplied by the Saunter user",
+      "license": "User supplied for integration in Saunter; no separate license asserted",
+      "original": "/assets/environment/materials/roof-red-tile/base-color.png",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "runtimeSize": [
+        1024,
+        1024
+      ],
+      "sourceHash": "1ebb6524b09593f875a0144dba110c3e8a52845838e9b1361001e8d0bba09ed3",
+      "baseColor": "/assets/environment/materials/roof-red-tile/base-color-phase03c.webp",
+      "runtimeBaseColor": "/assets/environment/materials/roof-red-tile/base-color-phase03c-runtime.webp",
+      "coverageMeters": 3.05,
+      "coverageMetersY": 3.1,
+      "roughnessValue": 0.91,
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "fallback": "/assets/environment/materials/tile/base-color.webp"
+    },
+    "roof-corrugated-metal": {
+      "status": "ready",
+      "source": "Project artwork supplied by the Saunter user",
+      "license": "User supplied for integration in Saunter; no separate license asserted",
+      "original": "/assets/environment/materials/roof-corrugated-metal/base-color.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "runtimeSize": [
+        1024,
+        1024
+      ],
+      "sourceHash": "b34664ed40daa625c4a0300149d75b8694d9edaeac1c0b78771ccc382b5b0d86",
+      "baseColor": "/assets/environment/materials/roof-corrugated-metal/base-color-phase03c.webp",
+      "runtimeBaseColor": "/assets/environment/materials/roof-corrugated-metal/base-color-phase03c-runtime.webp",
+      "coverageMeters": 1.65,
+      "coverageMetersY": 1.9,
+      "roughnessValue": 0.86,
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "fallback": "/assets/environment/materials/metal/base-color.webp"
+    },
+    "awning-fabric": {
+      "status": "ready",
+      "source": "Project artwork supplied by the Saunter user",
+      "license": "User supplied for integration in Saunter; no separate license asserted",
+      "original": "/assets/environment/materials/awning-fabric/base-color.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "runtimeSize": [
+        512,
+        512
+      ],
+      "sourceHash": "80a0603a4151a6c4fedab82045070d40cfb963f115018c316bd956201f56f49c",
+      "baseColor": "/assets/environment/materials/awning-fabric/base-color-phase03c.webp",
+      "runtimeBaseColor": "/assets/environment/materials/awning-fabric/base-color-phase03c-runtime.webp",
+      "coverageMeters": 1.38,
+      "coverageMetersY": 1.5,
+      "roughnessValue": 0.96,
+      "normalEnabled": false,
+      "roughnessEnabled": false,
+      "fallback": null
+    }
+  },
+  "sky": {
+    "name": "夏日午後積雲全景",
+    "purpose": "天空穹頂",
+    "path": "/assets/environment/sky/summer-afternoon-band.webp",
+    "size": [
+      4096,
+      2048
+    ],
+    "transparent": false,
+    "seamlessHorizontal": true,
+    "status": "ready",
+    "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+    "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+    "fallback": "/assets/materials/summer-sky.jpg",
+    "fallbackSource": "Saunter 既有夏日天空圖",
+    "fallbackLicense": "Saunter project",
+    "assetId": "summer-afternoon",
+    "original": "/assets/environment/sky/summer-afternoon.webp",
+    "sourceSize": [
+      1774,
+      887
+    ],
+    "projection": "cloud-band",
+    "dimensions": "Celestial background sampled by viewing angle; no physical size"
+  },
+  "cards": {
+    "grass": {
+      "name": "草叢",
+      "purpose": "交叉裁切植栽卡片",
+      "path": "/assets/environment/vegetation/grass-clump-runtime.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "seamless": false,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "assetId": "grass-clump",
+      "original": "/assets/environment/vegetation/grass-clump.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "worldHeightMeters": [
+        0.29,
+        0.88
+      ],
+      "worldWidthMeters": [
+        0.24,
+        1.09
+      ],
+      "pivot": "bottom-center",
+      "fallback": "existing grass geometry or registered GLB"
+    },
+    "flower": {
+      "name": "野花",
+      "purpose": "交叉裁切植栽卡片",
+      "path": "/assets/environment/vegetation/wildflower-clump-runtime.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "seamless": false,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "assetId": "wildflower-clump",
+      "original": "/assets/environment/vegetation/wildflower-clump.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "worldHeightMeters": [
+        0.22,
+        0.43
+      ],
+      "worldWidthMeters": [
+        0.18,
+        0.53
+      ],
+      "pivot": "bottom-center",
+      "fallback": null
+    },
+    "leaf": {
+      "name": "葉片",
+      "purpose": "交叉裁切植栽卡片",
+      "path": "/assets/environment/vegetation/leaf-clump-runtime.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "transparent": true,
+      "seamless": false,
+      "status": "ready",
+      "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+      "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+      "assetId": "leaf-clump",
+      "original": "/assets/environment/vegetation/leaf-clump.webp",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "worldHeightMeters": [
+        0.42,
+        0.98
+      ],
+      "worldWidthMeters": [
+        0.35,
+        1.21
+      ],
+      "pivot": "bottom-center",
+      "fallback": "existing coastal shrub GLB"
+    }
+  },
+  "models": {
+    "island-tree": {
+      "name": "亞熱帶闊葉樹",
+      "path": "/assets/environment/models/island-tree.glb",
+      "category": "vegetation",
+      "nominalHeightMeters": 6,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "placeholder",
+      "source": null,
+      "license": null,
+      "fallback": "/assets/models/island-tree/saunter-tree.glb",
+      "fallbackSource": "https://polyhaven.com/a/island_tree_01",
+      "fallbackLicense": "CC0-1.0",
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 6,
+        "height": 6,
+        "depth": 6
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features."
+    },
+    "palm": {
+      "name": "棕櫚",
+      "path": "/assets/environment/models/palm.glb",
+      "category": "vegetation",
+      "nominalHeightMeters": 6,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 4,
+        "height": 6,
+        "depth": 4
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 4,
+        "height": 6,
+        "depth": 4
+      },
+      "triangleCount": 3644,
+      "materialCount": 3,
+      "byteLength": 457168,
+      "materialSources": [
+        "bark"
+      ],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 56,
+        "farAssetId": "palm-distance"
+      },
+      "proceduralPalette": "saunter-island-2"
+    },
+    "coastal-shrub": {
+      "name": "海岸灌木",
+      "path": "/assets/environment/models/coastal-shrub.glb",
+      "category": "vegetation",
+      "nominalHeightMeters": 1,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "placeholder",
+      "source": null,
+      "license": null,
+      "fallback": "/assets/models/shrub_02/saunter-shrub.glb",
+      "fallbackSource": "https://polyhaven.com/a/shrub_02",
+      "fallbackLicense": "CC0-1.0",
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 1.2,
+        "height": 1,
+        "depth": 1.2
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features."
+    },
+    "sorrel": {
+      "name": "海岸地被",
+      "path": "/assets/environment/models/sorrel.glb",
+      "category": "vegetation",
+      "nominalHeightMeters": 0.5,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "placeholder",
+      "source": null,
+      "license": null,
+      "fallback": "/assets/models/shrub_sorrel_01/shrub_sorrel_01.gltf",
+      "fallbackSource": "https://polyhaven.com/a/shrub_sorrel_01",
+      "fallbackLicense": "CC0-1.0",
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.55,
+        "height": 0.5,
+        "depth": 0.55
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features."
+    },
+    "grass-clump": {
+      "name": "草叢",
+      "path": "/assets/environment/models/grass-clump.glb",
+      "category": "vegetation",
+      "nominalHeightMeters": 0.65,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.55,
+        "height": 0.65,
+        "depth": 0.55
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features."
+    },
+    "wildflower": {
+      "name": "野花",
+      "path": "/assets/environment/models/wildflower.glb",
+      "category": "vegetation",
+      "nominalHeightMeters": 0.4,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "missing",
+      "source": null,
+      "license": null,
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.45,
+        "height": 0.4,
+        "depth": 0.45
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features."
+    },
+    "planter": {
+      "name": "盆栽",
+      "path": "/assets/environment/models/planter.glb",
+      "category": "vegetation",
+      "nominalHeightMeters": 0.9,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.6,
+        "height": 0.9,
+        "depth": 0.6
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 0.6,
+        "height": 0.9,
+        "depth": 0.6
+      },
+      "triangleCount": 1316,
+      "materialCount": 4,
+      "byteLength": 289516,
+      "materialSources": [
+        "soil"
+      ],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 58
+      },
+      "proceduralPalette": "saunter-island-2"
+    },
+    "scooter": {
+      "name": "機車",
+      "path": "/assets/environment/models/scooter.glb",
+      "category": "prop",
+      "nominalHeightMeters": 1.2,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.7,
+        "height": 1.2,
+        "depth": 1.9
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 0.7,
+        "height": 1.2,
+        "depth": 1.9
+      },
+      "triangleCount": 3336,
+      "materialCount": 6,
+      "byteLength": 126144,
+      "materialSources": [],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 72
+      },
+      "proceduralPalette": "saunter-island-2"
+    },
+    "bicycle": {
+      "name": "腳踏車",
+      "path": "/assets/environment/models/bicycle.glb",
+      "category": "prop",
+      "nominalHeightMeters": 1.1,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.58,
+        "height": 1.1,
+        "depth": 1.8
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 0.58,
+        "height": 1.1,
+        "depth": 1.8
+      },
+      "triangleCount": 3270,
+      "materialCount": 5,
+      "byteLength": 130204,
+      "materialSources": [],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 70
+      },
+      "proceduralPalette": "saunter-island-2"
+    },
+    "utility-pole": {
+      "name": "電線桿",
+      "path": "/assets/environment/models/utility-pole.glb",
+      "category": "prop",
+      "nominalHeightMeters": 8,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.35,
+        "height": 8,
+        "depth": 0.35
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 1.42,
+        "height": 8,
+        "depth": 0.35
+      },
+      "triangleCount": 304,
+      "materialCount": 4,
+      "byteLength": 402776,
+      "materialSources": [
+        "concrete",
+        "metal",
+        "plaster"
+      ],
+      "script": "scripts/build-coastal-props.py",
+      "lod": {
+        "visibleDistanceMeters": 130
+      },
+      "proceduralPalette": "saunter-coastal-1"
+    },
+    "street-lamp": {
+      "name": "路燈",
+      "path": "/assets/environment/models/street-lamp.glb",
+      "category": "prop",
+      "nominalHeightMeters": 5.5,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "placeholder",
+      "source": null,
+      "license": null,
+      "fallback": "/assets/models/street_lamp_01/saunter-lamp.glb",
+      "fallbackSource": "https://polyhaven.com/a/street_lamp_01",
+      "fallbackLicense": "CC0-1.0",
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 1.4,
+        "height": 5.5,
+        "depth": 0.4
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features."
+    },
+    "street-sign": {
+      "name": "路牌",
+      "path": "/assets/environment/models/street-sign.glb",
+      "category": "prop",
+      "nominalHeightMeters": 2,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.65,
+        "height": 2,
+        "depth": 0.2
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 0.65,
+        "height": 2,
+        "depth": 0.2
+      },
+      "triangleCount": 190,
+      "materialCount": 4,
+      "byteLength": 233296,
+      "materialSources": [
+        "metal",
+        "concrete"
+      ],
+      "script": "scripts/build-coastal-props.py",
+      "lod": {
+        "visibleDistanceMeters": 80
+      },
+      "proceduralPalette": "saunter-coastal-1"
+    },
+    "mailbox": {
+      "name": "郵筒",
+      "path": "/assets/environment/models/mailbox.glb",
+      "category": "prop",
+      "nominalHeightMeters": 1.4,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.55,
+        "height": 1.4,
+        "depth": 0.45
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 0.55,
+        "height": 1.4,
+        "depth": 0.45
+      },
+      "triangleCount": 1004,
+      "materialCount": 5,
+      "byteLength": 191432,
+      "materialSources": [
+        "concrete"
+      ],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 70
+      },
+      "proceduralPalette": "saunter-island-2"
+    },
+    "bench": {
+      "name": "長椅",
+      "path": "/assets/environment/models/bench.glb",
+      "category": "prop",
+      "nominalHeightMeters": 0.85,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 1.6,
+        "height": 0.85,
+        "depth": 0.55
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 1.6,
+        "height": 0.85,
+        "depth": 0.55
+      },
+      "triangleCount": 576,
+      "materialCount": 3,
+      "byteLength": 438500,
+      "materialSources": [
+        "metal",
+        "wood"
+      ],
+      "script": "scripts/build-coastal-props.py",
+      "lod": {
+        "visibleDistanceMeters": 65
+      },
+      "proceduralPalette": "saunter-coastal-1"
+    },
+    "water-tank": {
+      "name": "屋頂水塔",
+      "path": "/assets/environment/models/water-tank.glb",
+      "category": "prop",
+      "nominalHeightMeters": 1.1,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.95,
+        "height": 1.1,
+        "depth": 0.95
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 0.95,
+        "height": 1.1,
+        "depth": 0.95
+      },
+      "triangleCount": 540,
+      "materialCount": 2,
+      "byteLength": 122356,
+      "materialSources": [
+        "metal"
+      ],
+      "script": "scripts/build-coastal-props.py",
+      "lod": {
+        "visibleDistanceMeters": 105
+      },
+      "proceduralPalette": "saunter-coastal-1"
+    },
+    "air-conditioner": {
+      "name": "冷氣機",
+      "path": "/assets/environment/models/air-conditioner.glb",
+      "category": "prop",
+      "nominalHeightMeters": 0.5,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.85,
+        "height": 0.5,
+        "depth": 0.31
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 0.85,
+        "height": 0.5,
+        "depth": 0.31
+      },
+      "triangleCount": 604,
+      "materialCount": 3,
+      "byteLength": 305444,
+      "materialSources": [
+        "plaster",
+        "metal"
+      ],
+      "script": "scripts/build-coastal-props.py",
+      "lod": {
+        "visibleDistanceMeters": 75
+      },
+      "proceduralPalette": "saunter-coastal-1"
+    },
+    "garden-wall": {
+      "name": "圍牆",
+      "path": "/assets/environment/models/garden-wall.glb",
+      "category": "prop",
+      "nominalHeightMeters": 1.2,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 2,
+        "height": 1.2,
+        "depth": 0.2
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 2,
+        "height": 1.2,
+        "depth": 0.2
+      },
+      "triangleCount": 112,
+      "materialCount": 2,
+      "byteLength": 292876,
+      "materialSources": [
+        "concrete",
+        "plaster"
+      ],
+      "script": "scripts/build-coastal-props.py",
+      "lod": {
+        "visibleDistanceMeters": 80
+      },
+      "proceduralPalette": "saunter-coastal-1"
+    },
+    "fishing-boat": {
+      "name": "漁船",
+      "path": "/assets/environment/models/fishing-boat.glb",
+      "category": "prop",
+      "nominalHeightMeters": 3.2,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 2.7,
+        "height": 3.2,
+        "depth": 7.5
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 2.7,
+        "height": 3.2,
+        "depth": 7.5
+      },
+      "triangleCount": 2998,
+      "materialCount": 6,
+      "byteLength": 441876,
+      "materialSources": [
+        "wood"
+      ],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 180
+      },
+      "proceduralPalette": "saunter-island-2",
+      "waterlineMeters": 0.54
+    },
+    "port-fixture": {
+      "name": "港口設施",
+      "path": "/assets/environment/models/port-fixture.glb",
+      "category": "prop",
+      "nominalHeightMeters": 1.3,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.7,
+        "height": 1.3,
+        "depth": 0.7
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 0.7,
+        "height": 1.3,
+        "depth": 0.7
+      },
+      "triangleCount": 308,
+      "materialCount": 2,
+      "byteLength": 118136,
+      "materialSources": [
+        "metal"
+      ],
+      "script": "scripts/build-coastal-props.py",
+      "lod": {
+        "visibleDistanceMeters": 75
+      },
+      "proceduralPalette": "saunter-coastal-1"
+    },
+    "shore-boulder": {
+      "name": "珊瑚礁岩石",
+      "path": "/assets/environment/models/shore-boulder.glb",
+      "category": "rock",
+      "nominalHeightMeters": 1.4,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": "/assets/models/namaqualand_boulder_02/saunter-coast.glb",
+      "fallbackSource": "https://polyhaven.com/a/namaqualand_boulder_02",
+      "fallbackLicense": "CC0-1.0",
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 2.3,
+        "height": 1.4,
+        "depth": 1.8
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 2.3,
+        "height": 1.4,
+        "depth": 1.8
+      },
+      "triangleCount": 380,
+      "materialCount": 1,
+      "byteLength": 1234560,
+      "materialSources": [
+        "rock"
+      ],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 96
+      },
+      "proceduralPalette": "saunter-island-2"
+    },
+    "palm-distance": {
+      "name": "palm-distance",
+      "path": "/assets/environment/models/palm-distance.glb",
+      "category": "vegetation",
+      "nominalHeightMeters": 6,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 4,
+        "height": 6,
+        "depth": 4
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 4,
+        "height": 6,
+        "depth": 4
+      },
+      "triangleCount": 1238,
+      "materialCount": 3,
+      "byteLength": 357824,
+      "materialSources": [
+        "bark"
+      ],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 145
+      },
+      "proceduralPalette": "saunter-island-2",
+      "variantOf": "palm"
+    },
+    "shore-boulder-pillar": {
+      "name": "shore-boulder-pillar",
+      "path": "/assets/environment/models/shore-boulder-pillar.glb",
+      "category": "rock",
+      "nominalHeightMeters": 1.9,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 1.28,
+        "height": 1.9,
+        "depth": 1.1
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 1.28,
+        "height": 1.9,
+        "depth": 1.1
+      },
+      "triangleCount": 380,
+      "materialCount": 1,
+      "byteLength": 1234988,
+      "materialSources": [
+        "rock"
+      ],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 96
+      },
+      "proceduralPalette": "saunter-island-2",
+      "variantOf": "shore-boulder"
+    },
+    "shore-boulder-slab": {
+      "name": "shore-boulder-slab",
+      "path": "/assets/environment/models/shore-boulder-slab.glb",
+      "category": "rock",
+      "nominalHeightMeters": 0.84,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 2.9,
+        "height": 0.84,
+        "depth": 2.05
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 2.9,
+        "height": 0.84,
+        "depth": 2.05
+      },
+      "triangleCount": 380,
+      "materialCount": 1,
+      "byteLength": 1234888,
+      "materialSources": [
+        "rock"
+      ],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 96
+      },
+      "proceduralPalette": "saunter-island-2",
+      "variantOf": "shore-boulder"
+    },
+    "planter-concrete": {
+      "name": "planter-concrete",
+      "path": "/assets/environment/models/planter-concrete.glb",
+      "category": "vegetation",
+      "nominalHeightMeters": 0.88,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 0.72,
+        "height": 0.88,
+        "depth": 0.72
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 0.72,
+        "height": 0.88,
+        "depth": 0.72
+      },
+      "triangleCount": 1316,
+      "materialCount": 4,
+      "byteLength": 409536,
+      "materialSources": [
+        "concrete",
+        "soil"
+      ],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 58
+      },
+      "proceduralPalette": "saunter-island-2",
+      "variantOf": "planter"
+    },
+    "island-tree-distance": {
+      "name": "island-tree-distance",
+      "path": "/assets/environment/models/island-tree-distance.glb",
+      "category": "vegetation",
+      "nominalHeightMeters": 6,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter meshoptimizer derivative of Poly Haven Island Tree 01 (Rob Tuytel; Rico Cilliers)",
+      "license": "CC0-1.0",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 6,
+        "height": 6,
+        "depth": 6
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "variantOf": "island-tree",
+      "triangleCount": 2569,
+      "materialCount": 3,
+      "byteLength": 459060,
+      "actualDimensionsMeters": {
+        "width": 4.467,
+        "height": 4.947,
+        "depth": 4.373
+      },
+      "lod": {
+        "visibleDistanceMeters": 205
+      },
+      "sourceUrl": "https://polyhaven.com/a/island_tree_01",
+      "script": "scripts/pack-scene-asset.mjs"
+    },
+    "palm-slice": {
+      "name": "palm-slice",
+      "path": "/assets/environment/models/palm-slice.glb",
+      "category": "vegetation",
+      "nominalHeightMeters": 6,
+      "forward": "+Z",
+      "pivot": "bottom-center",
+      "material": "embedded",
+      "collision": "none",
+      "formats": [
+        "glb",
+        "gltf"
+      ],
+      "status": "ready",
+      "source": "Saunter Blender 5.3.1 procedural Python generation",
+      "license": "Generated for use in Saunter; embedded bark retains the documented usage basis of the user-provided artwork.",
+      "fallback": null,
+      "fallbackSource": null,
+      "fallbackLicense": null,
+      "composition": "單件模型，公尺尺度；植栽保留透明葉片，樞紐置於底部中心。",
+      "recommendedDimensionsMeters": {
+        "width": 4,
+        "height": 6,
+        "depth": 4
+      },
+      "dimensionsNote": "Recommended target; match reference scale for real features.",
+      "actualDimensionsMeters": {
+        "width": 4.65,
+        "height": 6,
+        "depth": 4.4
+      },
+      "triangleCount": 4166,
+      "materialCount": 3,
+      "byteLength": 479076,
+      "materialSources": [
+        "bark"
+      ],
+      "script": "scripts/build-island-props.py",
+      "lod": {
+        "visibleDistanceMeters": 62
+      },
+      "proceduralPalette": "saunter-island-2",
+      "variantOf": "palm"
+    }
+  },
+  "buildingOverrides": {},
+  "regionPlacements": {
+    "3826-E183000-N2469000": [
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E183000-N2469000:utility-pole:1",
+        "position": [
+          836.84,
+          589.33
+        ],
+        "heading": 2.595,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E183000-N2469000:utility-pole:2",
+        "position": [
+          820.47,
+          570.55
+        ],
+        "heading": -1.6,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "street-sign",
+        "sourceId": "styling:3826-E183000-N2469000:street-sign:3",
+        "position": [
+          841.98,
+          597.78
+        ],
+        "heading": -0.547,
+        "height": 2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "bench",
+        "sourceId": "styling:3826-E183000-N2469000:bench:4",
+        "position": [
+          825.15,
+          625.18
+        ],
+        "heading": 1.33,
+        "height": 0.85,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E183000-N2469000:garden-wall:5",
+        "position": [
+          763.97,
+          587.07
+        ],
+        "heading": 0.834,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E183000-N2469000:garden-wall:6",
+        "position": [
+          765.31,
+          588.56
+        ],
+        "heading": 0.834,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E183000-N2469000:scooter:0",
+        "position": [
+          825.44,
+          588.26
+        ],
+        "heading": -2.8585,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "planter",
+        "sourceId": "island-props:3826-E183000-N2469000:planter:1",
+        "position": [
+          814.79,
+          591.36
+        ],
+        "heading": -2.8585,
+        "height": 0.9,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "bicycle",
+        "sourceId": "island-props:3826-E183000-N2469000:bicycle:2",
+        "position": [
+          826.67,
+          595.71
+        ],
+        "heading": -2.8585,
+        "height": 1.1,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "planter-concrete",
+        "sourceId": "island-props:3826-E183000-N2469000:planter-concrete:3",
+        "position": [
+          812.69,
+          584.16
+        ],
+        "heading": -2.8585,
+        "height": 0.88,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "mailbox",
+        "sourceId": "island-props:3826-E183000-N2469000:mailbox:4",
+        "position": [
+          831.75,
+          593.95
+        ],
+        "heading": 2.1175,
+        "height": 1.4,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E183000-N2469000:scooter:5",
+        "position": [
+          830.23,
+          605.87
+        ],
+        "heading": 2.1175,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "island-props:3826-E183000-N2469000:utility-pole:6",
+        "position": [
+          818.35,
+          600.74
+        ],
+        "heading": 2.595,
+        "height": 8,
+        "provenance": "decoration"
+      }
+    ],
+    "3826-E184000-N2472000": [
+      {
+        "assetId": "bench",
+        "sourceId": "osm:node:957800691",
+        "position": [
+          920.06,
+          423.54
+        ],
+        "heading": 0,
+        "height": 0.85,
+        "provenance": "gis",
+        "referenceId": "osm:node:957800691"
+      }
+    ],
+    "3826-E186000-N2472000": [
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E186000-N2472000:utility-pole:1",
+        "position": [
+          708.98,
+          453.45
+        ],
+        "heading": -0.83,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "styling:3826-E186000-N2472000:utility-pole:2",
+        "position": [
+          751.17,
+          422.76
+        ],
+        "heading": -0.472,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "street-sign",
+        "sourceId": "styling:3826-E186000-N2472000:street-sign:3",
+        "position": [
+          730.69,
+          433.86
+        ],
+        "heading": -0.57,
+        "height": 2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "bench",
+        "sourceId": "styling:3826-E186000-N2472000:bench:4",
+        "position": [
+          703.52,
+          448.45
+        ],
+        "heading": 2.312,
+        "height": 0.85,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E186000-N2472000:garden-wall:5",
+        "position": [
+          722.89,
+          441.29
+        ],
+        "heading": 2.419,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "garden-wall",
+        "sourceId": "styling:3826-E186000-N2472000:garden-wall:6",
+        "position": [
+          721.39,
+          442.62
+        ],
+        "heading": 2.419,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "port-fixture",
+        "sourceId": "styling:3826-E186000-N2472000:port-fixture:7",
+        "position": [
+          591.5,
+          803.5
+        ],
+        "heading": 0,
+        "height": 0.65,
+        "provenance": "decoration",
+        "referenceId": "osm:way:232294174"
+      },
+      {
+        "assetId": "port-fixture",
+        "sourceId": "styling:3826-E186000-N2472000:port-fixture:8",
+        "position": [
+          596,
+          809.5
+        ],
+        "heading": 0,
+        "height": 0.65,
+        "provenance": "decoration",
+        "referenceId": "osm:way:232294174"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E186000-N2472000:scooter:0",
+        "position": [
+          725.08,
+          438.7
+        ],
+        "heading": -0.848,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "planter",
+        "sourceId": "island-props:3826-E186000-N2472000:planter:1",
+        "position": [
+          714.78,
+          434.58
+        ],
+        "heading": -0.848,
+        "height": 0.9,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "bicycle",
+        "sourceId": "island-props:3826-E186000-N2472000:bicycle:2",
+        "position": [
+          727.78,
+          435.72
+        ],
+        "heading": -1.0012,
+        "height": 1.1,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "planter-concrete",
+        "sourceId": "island-props:3826-E186000-N2472000:planter-concrete:3",
+        "position": [
+          709.4,
+          440.85
+        ],
+        "heading": -0.7409,
+        "height": 0.88,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "mailbox",
+        "sourceId": "island-props:3826-E186000-N2472000:mailbox:4",
+        "position": [
+          725.89,
+          428.14
+        ],
+        "heading": -1.0012,
+        "height": 1.4,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "scooter",
+        "sourceId": "island-props:3826-E186000-N2472000:scooter:5",
+        "position": [
+          732.79,
+          423.83
+        ],
+        "heading": -1.0991,
+        "height": 1.2,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "utility-pole",
+        "sourceId": "island-props:3826-E186000-N2472000:utility-pole:6",
+        "position": [
+          715.09,
+          426.55
+        ],
+        "heading": -0.83,
+        "height": 8,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "fishing-boat",
+        "sourceId": "island-props:3826-E186000-N2472000:fishing-boat:7",
+        "position": [
+          528,
+          916
+        ],
+        "heading": 0.48,
+        "height": 3.2,
+        "provenance": "decoration",
+        "referenceId": "osm:way:232294174"
+      }
+    ],
+    "3826-E184000-N2469000": [
+      {
+        "assetId": "palm",
+        "sourceId": "island-props:3826-E184000-N2469000:palm:0",
+        "position": [
+          670,
+          747
+        ],
+        "heading": 0.8,
+        "height": 5.6,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "palm",
+        "sourceId": "island-props:3826-E184000-N2469000:palm:1",
+        "position": [
+          664,
+          757
+        ],
+        "heading": 2.58,
+        "height": 5.88,
+        "provenance": "decoration"
+      },
+      {
+        "assetId": "palm",
+        "sourceId": "island-props:3826-E184000-N2469000:palm:2",
+        "position": [
+          680,
+          753
+        ],
+        "heading": 4.36,
+        "height": 6.16,
+        "provenance": "decoration"
+      }
+    ]
+  },
+  "atlases": {
+    "window-atlas": {
+      "status": "ready",
+      "source": "User-provided artwork generated with ChatGPT for Saunter",
+      "license": "User supplied for use in Saunter; no separate license asserted",
+      "sourceSize": [
+        1774,
+        887
+      ],
+      "size": [
+        4096,
+        2048
+      ],
+      "runtimeSize": [
+        2048,
+        1024
+      ],
+      "layout": [
+        4,
+        2
+      ],
+      "padding": 32,
+      "runtimePadding": 16,
+      "cells": {
+        "cloud-reflection": {
+          "label": "天空反射，無窗簾",
+          "sourceRect": [
+            19,
+            16,
+            434,
+            431
+          ],
+          "mode": "glazing",
+          "sourceAspect": 1,
+          "uv": [
+            0.0078125,
+            0.515625,
+            0.2421875,
+            0.984375
+          ]
+        },
+        "sheer-right": {
+          "label": "右側透光長簾與天空",
+          "sourceRect": [
+            461,
+            16,
+            876,
+            431
+          ],
+          "mode": "glazing",
+          "sourceAspect": 1,
+          "uv": [
+            0.2578125,
+            0.515625,
+            0.4921875,
+            0.984375
+          ]
+        },
+        "frosted-silhouette": {
+          "label": "磨砂玻璃與柔和室內輪廓",
+          "sourceRect": [
+            903,
+            16,
+            1318,
+            431
+          ],
+          "mode": "glazing",
+          "sourceAspect": 1,
+          "uv": [
+            0.5078125,
+            0.515625,
+            0.7421875,
+            0.984375
+          ]
+        },
+        "blue-side-curtain": {
+          "label": "深藍玻璃與右側直簾",
+          "sourceRect": [
+            1345,
+            16,
+            1759,
+            431
+          ],
+          "mode": "glazing",
+          "sourceAspect": 0.9975903614457832,
+          "uv": [
+            0.7578125,
+            0.515625,
+            0.9921875,
+            0.984375
+          ]
+        },
+        "swept-curtain": {
+          "label": "往右收束的弧形窗簾",
+          "sourceRect": [
+            19,
+            455,
+            434,
+            868
+          ],
+          "mode": "glazing",
+          "sourceAspect": 1.0048426150121066,
+          "uv": [
+            0.0078125,
+            0.015625,
+            0.2421875,
+            0.484375
+          ]
+        },
+        "muted-interior": {
+          "label": "深色室內與原圖暖燈",
+          "sourceRect": [
+            461,
+            455,
+            876,
+            868
+          ],
+          "mode": "glazing",
+          "sourceAspect": 1.0048426150121066,
+          "uv": [
+            0.2578125,
+            0.015625,
+            0.4921875,
+            0.484375
+          ]
+        },
+        "frosted-plain": {
+          "label": "柔霧磨砂玻璃",
+          "sourceRect": [
+            903,
+            455,
+            1318,
+            868
+          ],
+          "mode": "glazing",
+          "sourceAspect": 1.0048426150121066,
+          "uv": [
+            0.5078125,
+            0.015625,
+            0.7421875,
+            0.484375
+          ]
+        },
+        "wide-sheer": {
+          "label": "多片長簾與葉影",
+          "sourceRect": [
+            1345,
+            455,
+            1759,
+            868
+          ],
+          "mode": "glazing",
+          "sourceAspect": 1.0024213075060533,
+          "uv": [
+            0.7578125,
+            0.015625,
+            0.9921875,
+            0.484375
+          ]
+        }
+      },
+      "sourceHash": "0359e07dbace20ae4ce58b160b096145ad496634a60fcca15acbfe236fd5ab17",
+      "original": "/assets/environment/atlases/window-atlas/base-color.webp",
+      "path": "/assets/environment/atlases/window-atlas/base-color-phase03a.webp",
+      "runtimePath": "/assets/environment/atlases/window-atlas/base-color-phase03a-runtime.webp",
+      "fallback": null,
+      "fallbackMode": "procedural facade backing"
+    },
+    "door-storefront-atlas": {
+      "status": "ready",
+      "source": "User-provided artwork generated with ChatGPT for Saunter",
+      "license": "User supplied for use in Saunter; no separate license asserted",
+      "sourceSize": [
+        1774,
+        887
+      ],
+      "size": [
+        4096,
+        4096
+      ],
+      "runtimeSize": [
+        2048,
+        2048
+      ],
+      "layout": [
+        4,
+        2
+      ],
+      "padding": 32,
+      "runtimePadding": 16,
+      "cells": {
+        "shutter-blue": {
+          "label": "藍灰色鐵捲門",
+          "sourceRect": [
+            44,
+            84,
+            400,
+            414
+          ],
+          "mode": "panel",
+          "sourceAspect": 1.0787878787878789,
+          "uv": [
+            0.0078125,
+            0.5078125,
+            0.2421875,
+            0.9921875
+          ]
+        },
+        "shutter-silver": {
+          "label": "銀灰色鐵捲門",
+          "sourceRect": [
+            484,
+            74,
+            845,
+            411
+          ],
+          "mode": "panel",
+          "sourceAspect": 1.0712166172106825,
+          "uv": [
+            0.2578125,
+            0.5078125,
+            0.4921875,
+            0.9921875
+          ]
+        },
+        "shutter-sliding-glass": {
+          "label": "半開鐵捲門與鋁框玻璃拉門",
+          "sourceRect": [
+            921,
+            26,
+            1293,
+            413
+          ],
+          "mode": "framed-insert",
+          "sourceAspect": 0.9612403100775194,
+          "uv": [
+            0.5078125,
+            0.5078125,
+            0.7421875,
+            0.9921875
+          ]
+        },
+        "arched-grille": {
+          "label": "雙扇拱形金屬格柵門",
+          "sourceRect": [
+            1385,
+            111,
+            1693,
+            414
+          ],
+          "mode": "framed-insert",
+          "sourceAspect": 1.0165016501650166,
+          "uv": [
+            0.7578125,
+            0.5078125,
+            0.9921875,
+            0.9921875
+          ]
+        },
+        "shop-display": {
+          "label": "玻璃店門與展示窗",
+          "sourceRect": [
+            40,
+            500,
+            408,
+            848
+          ],
+          "mode": "framed-insert",
+          "sourceAspect": 1.0574712643678161,
+          "uv": [
+            0.0078125,
+            0.0078125,
+            0.2421875,
+            0.4921875
+          ]
+        },
+        "diamond-grille": {
+          "label": "雙扇菱形金屬格柵門",
+          "sourceRect": [
+            485,
+            556,
+            845,
+            852
+          ],
+          "mode": "framed-insert",
+          "sourceAspect": 1.2162162162162162,
+          "uv": [
+            0.2578125,
+            0.0078125,
+            0.4921875,
+            0.4921875
+          ]
+        },
+        "metal-single": {
+          "label": "單扇金屬住宅門",
+          "sourceRect": [
+            1053,
+            550,
+            1203,
+            835
+          ],
+          "mode": "panel",
+          "sourceAspect": 0.5263157894736842,
+          "uv": [
+            0.5078125,
+            0.0078125,
+            0.7421875,
+            0.4921875
+          ]
+        },
+        "wood-double": {
+          "label": "木質雙開門",
+          "sourceRect": [
+            1382,
+            545,
+            1716,
+            853
+          ],
+          "mode": "panel",
+          "sourceAspect": 1.0844155844155845,
+          "uv": [
+            0.7578125,
+            0.0078125,
+            0.9921875,
+            0.4921875
+          ]
+        }
+      },
+      "sourceHash": "21b4cc11711acb70b0d45009d25dd14af7b1a6f6b7375ed142a5e3ac6c87d1b9",
+      "original": "/assets/environment/atlases/door-storefront-atlas/base-color.webp",
+      "path": "/assets/environment/atlases/door-storefront-atlas/base-color-phase03a.webp",
+      "runtimePath": "/assets/environment/atlases/door-storefront-atlas/base-color-phase03a-runtime.webp",
+      "fallback": null,
+      "fallbackMode": "procedural facade backing"
+    }
+  },
+  "vegetationAtlases": {
+    "broadleaf-branch": {
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "runtimeSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "layout": [
+        2,
+        2
+      ],
+      "padding": 32,
+      "runtimePadding": 16,
+      "cells": {
+        "fan-dense": {
+          "uv": [
+            0.015625,
+            0.546875,
+            0.484375,
+            0.9541015625
+          ],
+          "pivot": [
+            0.06,
+            0.12
+          ],
+          "sourceRect": [
+            14,
+            39,
+            607,
+            554
+          ],
+          "aspect": 1.1511,
+          "direction": "source orientation"
+        },
+        "open-fork": {
+          "uv": [
+            0.515625,
+            0.5439453125,
+            0.984375,
+            0.95703125
+          ],
+          "pivot": [
+            0.15,
+            0.07
+          ],
+          "sourceRect": [
+            659,
+            50,
+            1240,
+            562
+          ],
+          "aspect": 1.1348,
+          "direction": "source orientation"
+        },
+        "fan-upright": {
+          "uv": [
+            0.015625,
+            0.04296875,
+            0.484375,
+            0.45703125
+          ],
+          "pivot": [
+            0.14,
+            0.08
+          ],
+          "sourceRect": [
+            27,
+            645,
+            607,
+            1158
+          ],
+          "aspect": 1.1321,
+          "direction": "source orientation"
+        },
+        "open-horizontal": {
+          "uv": [
+            0.515625,
+            0.064453125,
+            0.984375,
+            0.4365234375
+          ],
+          "pivot": [
+            0.08,
+            0.17
+          ],
+          "sourceRect": [
+            645,
+            675,
+            1234,
+            1143
+          ],
+          "aspect": 1.2598,
+          "direction": "source orientation"
+        }
+      },
+      "sourceHash": "61347d99290438f28d9f7963690c36f6a16c81aa3556fbee8609a44513a51da8",
+      "original": "/assets/environment/vegetation/broadleaf-branch.webp",
+      "path": "/assets/environment/vegetation/broadleaf-branch-phase03b.webp",
+      "runtimePath": "/assets/environment/vegetation/broadleaf-branch-phase03b-runtime.webp",
+      "source": "User-provided artwork generated with ChatGPT for Saunter",
+      "license": "User supplied for use in Saunter; no separate license asserted",
+      "status": "ready",
+      "fallback": "legacy tree foliage",
+      "nominalSizeMeters": [
+        0.65,
+        2.1
+      ],
+      "lod": {
+        "visibleDistanceMeters": 42
+      },
+      "shadowPolicy": "receiver-only",
+      "collisionPolicy": "visual-only",
+      "placementProvenance": "regional inference unless source tree position is mapped"
+    },
+    "broadleaf-crown": {
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "runtimeSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "layout": [
+        2,
+        2
+      ],
+      "padding": 32,
+      "runtimePadding": 16,
+      "cells": {
+        "sunlit": {
+          "uv": [
+            0.015625,
+            0.525390625,
+            0.484375,
+            0.9755859375
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "sourceRect": [
+            10,
+            13,
+            613,
+            593
+          ],
+          "aspect": 1.0412,
+          "direction": "source orientation"
+        },
+        "deep-green": {
+          "uv": [
+            0.515625,
+            0.5283203125,
+            0.984375,
+            0.97265625
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "sourceRect": [
+            630,
+            11,
+            1245,
+            594
+          ],
+          "aspect": 1.0549,
+          "direction": "source orientation"
+        },
+        "open-layer": {
+          "uv": [
+            0.015625,
+            0.0234375,
+            0.484375,
+            0.4765625
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "sourceRect": [
+            10,
+            640,
+            609,
+            1219
+          ],
+          "aspect": 1.0345,
+          "direction": "source orientation"
+        },
+        "rounded": {
+          "uv": [
+            0.515625,
+            0.0302734375,
+            0.984375,
+            0.4697265625
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "sourceRect": [
+            639,
+            639,
+            1248,
+            1210
+          ],
+          "aspect": 1.0667,
+          "direction": "source orientation"
+        }
+      },
+      "sourceHash": "fd2d2b97a8b5ca0d1ce44142edddb9822f5b20ae7ebffef6fabca05a56692ef0",
+      "original": "/assets/environment/vegetation/broadleaf-crown.webp",
+      "path": "/assets/environment/vegetation/broadleaf-crown-phase03b.webp",
+      "runtimePath": "/assets/environment/vegetation/broadleaf-crown-phase03b-runtime.webp",
+      "source": "User-provided artwork generated with ChatGPT for Saunter",
+      "license": "User supplied for use in Saunter; no separate license asserted",
+      "status": "ready",
+      "fallback": "legacy tree foliage",
+      "nominalSizeMeters": [
+        1.5,
+        5.5
+      ],
+      "lod": {
+        "visibleDistanceMeters": 286
+      },
+      "shadowPolicy": "near core",
+      "collisionPolicy": "visual-only",
+      "placementProvenance": "regional inference unless source tree position is mapped"
+    },
+    "palm-frond": {
+      "sourceSize": [
+        1774,
+        887
+      ],
+      "size": [
+        4096,
+        2048
+      ],
+      "runtimeSize": [
+        2048,
+        1024
+      ],
+      "alpha": true,
+      "layout": [
+        4,
+        1
+      ],
+      "padding": 32,
+      "runtimePadding": 16,
+      "cells": {
+        "swept-right": {
+          "uv": [
+            0.0078125,
+            0.2548828125,
+            0.2421875,
+            0.74609375
+          ],
+          "pivot": [
+            0.52543,
+            0.01245
+          ],
+          "sourceRect": [
+            9,
+            261,
+            395,
+            659
+          ],
+          "aspect": 0.9543,
+          "direction": "stem-to-top"
+        },
+        "drooping-fan": {
+          "uv": [
+            0.2578125,
+            0.2158203125,
+            0.4921875,
+            0.7841796875
+          ],
+          "pivot": [
+            0.65091,
+            0.15429
+          ],
+          "sourceRect": [
+            450,
+            274,
+            887,
+            637
+          ],
+          "aspect": 0.8247,
+          "direction": "stem-to-top"
+        },
+        "arched-right": {
+          "uv": [
+            0.5078125,
+            0.2275390625,
+            0.7421875,
+            0.7734375
+          ],
+          "pivot": [
+            0.44358,
+            0.07756
+          ],
+          "sourceRect": [
+            887,
+            247,
+            1330,
+            581
+          ],
+          "aspect": 0.8587,
+          "direction": "stem-to-top"
+        },
+        "drooping-long": {
+          "uv": [
+            0.7578125,
+            0.2763671875,
+            0.9921875,
+            0.7236328125
+          ],
+          "pivot": [
+            0.62926,
+            0.20379
+          ],
+          "sourceRect": [
+            1330,
+            254,
+            1753,
+            687
+          ],
+          "aspect": 1.048,
+          "direction": "stem-to-top"
+        }
+      },
+      "sourceHash": "de3bdd0c10748011c92b51692f704c2f74bc7bc35a49ff5ea64a20a46255a8c5",
+      "original": "/assets/environment/vegetation/palm-frond.webp",
+      "path": "/assets/environment/vegetation/palm-frond-phase03b.webp",
+      "runtimePath": "/assets/environment/vegetation/palm-frond-phase03b-runtime.webp",
+      "source": "User-provided artwork generated with ChatGPT for Saunter",
+      "license": "User supplied for use in Saunter; no separate license asserted",
+      "status": "ready",
+      "fallback": "embedded palm GLB foliage",
+      "nominalSizeMeters": [
+        1.7,
+        3.7
+      ],
+      "lod": {
+        "visibleDistanceMeters": 210
+      },
+      "shadowPolicy": "near core",
+      "collisionPolicy": "visual-only",
+      "placementProvenance": "regional inference unless source tree position is mapped"
+    },
+    "vine-decal": {
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "runtimeSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "layout": [
+        2,
+        2
+      ],
+      "padding": 32,
+      "runtimePadding": 16,
+      "cells": {
+        "hanging-dense": {
+          "uv": [
+            0.0224609375,
+            0.515625,
+            0.4765625,
+            0.984375
+          ],
+          "pivot": [
+            0.43,
+            0.94
+          ],
+          "sourceRect": [
+            45,
+            46,
+            588,
+            606
+          ],
+          "aspect": 0.9688,
+          "direction": "source orientation"
+        },
+        "arch": {
+          "uv": [
+            0.515625,
+            0.5205078125,
+            0.984375,
+            0.9794921875
+          ],
+          "pivot": [
+            0.48,
+            0.92
+          ],
+          "sourceRect": [
+            666,
+            70,
+            1208,
+            601
+          ],
+          "aspect": 1.0213,
+          "direction": "source orientation"
+        },
+        "corner": {
+          "uv": [
+            0.0380859375,
+            0.015625,
+            0.4609375,
+            0.484375
+          ],
+          "pivot": [
+            0.2,
+            0.92
+          ],
+          "sourceRect": [
+            53,
+            649,
+            573,
+            1225
+          ],
+          "aspect": 0.9021,
+          "direction": "source orientation"
+        },
+        "flowering-drape": {
+          "uv": [
+            0.515625,
+            0.0263671875,
+            0.984375,
+            0.474609375
+          ],
+          "pivot": [
+            0.51,
+            0.94
+          ],
+          "sourceRect": [
+            633,
+            654,
+            1204,
+            1200
+          ],
+          "aspect": 1.0458,
+          "direction": "source orientation"
+        }
+      },
+      "sourceHash": "605eb888c521a297e1730597fe9a3441e2226af8fb14fbcb5d05db16018e2f98",
+      "original": "/assets/environment/vegetation/vine-decal.webp",
+      "path": "/assets/environment/vegetation/vine-decal-phase03b.webp",
+      "runtimePath": "/assets/environment/vegetation/vine-decal-phase03b-runtime.webp",
+      "source": "User-provided artwork generated with ChatGPT for Saunter",
+      "license": "User supplied for use in Saunter; no separate license asserted",
+      "status": "ready",
+      "fallback": null,
+      "nominalSizeMeters": [
+        1.03,
+        1.13
+      ],
+      "lod": {
+        "visibleDistanceMeters": 57
+      },
+      "shadowPolicy": "receiver-only",
+      "collisionPolicy": "visual-only",
+      "placementProvenance": "regional inference unless source tree position is mapped"
+    },
+    "bougainvillea-cards": {
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "runtimeSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "layout": [
+        2,
+        2
+      ],
+      "padding": 32,
+      "runtimePadding": 16,
+      "cells": {
+        "magenta-upright": {
+          "uv": [
+            0.015625,
+            0.529296875,
+            0.484375,
+            0.9716796875
+          ],
+          "pivot": [
+            0.49,
+            0.22
+          ],
+          "sourceRect": [
+            33,
+            56,
+            627,
+            617
+          ],
+          "aspect": 1.0596,
+          "direction": "source orientation"
+        },
+        "pink-drape": {
+          "uv": [
+            0.515625,
+            0.5556640625,
+            0.984375,
+            0.9443359375
+          ],
+          "pivot": [
+            0.48,
+            0.23
+          ],
+          "sourceRect": [
+            627,
+            89,
+            1222,
+            583
+          ],
+          "aspect": 1.206,
+          "direction": "source orientation"
+        },
+        "pink-cream": {
+          "uv": [
+            0.015625,
+            0.0302734375,
+            0.484375,
+            0.470703125
+          ],
+          "pivot": [
+            0.47,
+            0.14
+          ],
+          "sourceRect": [
+            22,
+            667,
+            593,
+            1204
+          ],
+          "aspect": 1.0643,
+          "direction": "source orientation"
+        },
+        "magenta-arching": {
+          "uv": [
+            0.515625,
+            0.025390625,
+            0.984375,
+            0.4755859375
+          ],
+          "pivot": [
+            0.52,
+            0.19
+          ],
+          "sourceRect": [
+            633,
+            639,
+            1235,
+            1218
+          ],
+          "aspect": 1.0412,
+          "direction": "source orientation"
+        }
+      },
+      "sourceHash": "bc7df0d8a8a4d921ddc80723b7707d6a97fe936e4b7478883227ff437ad10e0e",
+      "original": "/assets/environment/vegetation/bougainvillea-cards.webp",
+      "path": "/assets/environment/vegetation/bougainvillea-cards-phase03b.webp",
+      "runtimePath": "/assets/environment/vegetation/bougainvillea-cards-phase03b-runtime.webp",
+      "source": "User-provided artwork generated with ChatGPT for Saunter",
+      "license": "User supplied for use in Saunter; no separate license asserted",
+      "status": "ready",
+      "fallback": null,
+      "nominalSizeMeters": [
+        0.61,
+        1.09
+      ],
+      "lod": {
+        "visibleDistanceMeters": 66
+      },
+      "shadowPolicy": "receiver-only",
+      "collisionPolicy": "visual-only",
+      "placementProvenance": "regional inference unless source tree position is mapped"
+    },
+    "fern-cards": {
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "runtimeSize": [
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "layout": [
+        2,
+        2
+      ],
+      "padding": 32,
+      "runtimePadding": 16,
+      "cells": {
+        "radiating": {
+          "uv": [
+            0.015625,
+            0.5771484375,
+            0.484375,
+            0.923828125
+          ],
+          "pivot": [
+            0.5,
+            0.045
+          ],
+          "sourceRect": [
+            31,
+            97,
+            600,
+            518
+          ],
+          "aspect": 1.3521,
+          "direction": "source orientation"
+        },
+        "strap-leaf": {
+          "uv": [
+            0.515625,
+            0.58203125,
+            0.984375,
+            0.91796875
+          ],
+          "pivot": [
+            0.5,
+            0.045
+          ],
+          "sourceRect": [
+            634,
+            96,
+            1237,
+            528
+          ],
+          "aspect": 1.3953,
+          "direction": "source orientation"
+        },
+        "fine-fronds": {
+          "uv": [
+            0.015625,
+            0.087890625,
+            0.484375,
+            0.4130859375
+          ],
+          "pivot": [
+            0.5,
+            0.045
+          ],
+          "sourceRect": [
+            30,
+            726,
+            627,
+            1140
+          ],
+          "aspect": 1.4414,
+          "direction": "source orientation"
+        },
+        "arching": {
+          "uv": [
+            0.515625,
+            0.1044921875,
+            0.984375,
+            0.396484375
+          ],
+          "pivot": [
+            0.5,
+            0.045
+          ],
+          "sourceRect": [
+            627,
+            775,
+            1208,
+            1137
+          ],
+          "aspect": 1.6054,
+          "direction": "source orientation"
+        }
+      },
+      "sourceHash": "a5e6681b778ca36c6042d35f830185d80f33afa22ec164a9c8a0190c7f9f354d",
+      "original": "/assets/environment/vegetation/fern-cards.webp",
+      "path": "/assets/environment/vegetation/fern-cards-phase03b.webp",
+      "runtimePath": "/assets/environment/vegetation/fern-cards-phase03b-runtime.webp",
+      "source": "User-provided artwork generated with ChatGPT for Saunter",
+      "license": "User supplied for use in Saunter; no separate license asserted",
+      "status": "ready",
+      "fallback": null,
+      "nominalSizeMeters": [
+        0.31,
+        0.68
+      ],
+      "lod": {
+        "visibleDistanceMeters": 53
+      },
+      "shadowPolicy": "receiver-only",
+      "collisionPolicy": "visual-only",
+      "placementProvenance": "regional inference unless source tree position is mapped"
+    }
+  },
+  "wallWeathering": {
+    "status": "ready",
+    "source": "Project artwork supplied by the Saunter user",
+    "license": "User supplied for integration in Saunter; no separate license asserted",
+    "original": "/assets/environment/decals/wall-weathering-decal/base-color.webp",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "size": [
+      2048,
+      2048
+    ],
+    "runtimeSize": [
+      1024,
+      1024
+    ],
+    "sourceHash": "3e31129e5fc9955e2f6187af55b47d8e7d36d1393ac5025f2e4b1f350eeb8e95",
+    "path": "/assets/environment/decals/wall-weathering-decal/base-color-phase03c.webp",
+    "runtimePath": "/assets/environment/decals/wall-weathering-decal/base-color-phase03c-runtime.webp",
+    "fallback": null,
+    "layout": [
+      2,
+      2
+    ],
+    "padding": 32,
+    "runtimePadding": 16,
+    "cells": {
+      "foot-moss": {
+        "uv": [
+          0.015625,
+          0.515625,
+          0.484375,
+          0.984375
+        ],
+        "sourceAspect": 1,
+        "pivot": [
+          0.5,
+          0
+        ],
+        "sourceRect": [
+          0,
+          0,
+          627,
+          627
+        ]
+      },
+      "rain-streak": {
+        "uv": [
+          0.515625,
+          0.515625,
+          0.984375,
+          0.984375
+        ],
+        "sourceAspect": 1,
+        "pivot": [
+          0.5,
+          1
+        ],
+        "sourceRect": [
+          627,
+          0,
+          1254,
+          627
+        ]
+      },
+      "fine-crackle": {
+        "uv": [
+          0.015625,
+          0.015625,
+          0.484375,
+          0.484375
+        ],
+        "sourceAspect": 1,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "sourceRect": [
+          0,
+          627,
+          627,
+          1254
+        ]
+      },
+      "plaster-wear": {
+        "uv": [
+          0.515625,
+          0.015625,
+          0.984375,
+          0.484375
+        ],
+        "sourceAspect": 1,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "sourceRect": [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      }
+    },
+    "alpha": true
+  }
+}

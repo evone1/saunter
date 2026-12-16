@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "strict": true,
+    "jsx": "preserve", "resolveJsonModule": true, "isolatedModules": true, "esModuleInterop": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"], "skipLibCheck": true, "noEmit": true,
+    "types": ["vite/client"],
+    "ignoreDeprecations": "6.0", "baseUrl": "../..",
+    "paths": {
+      "three": ["C:/Users/sxdhw/AppData/Local/Temp/saunter-phase04a-types/node_modules/@types/three/index.d.ts"],
+      "three/addons/*": ["C:/Users/sxdhw/AppData/Local/Temp/saunter-phase04a-types/node_modules/@types/three/examples/jsm/*"],
+      "three/examples/jsm/*": ["C:/Users/sxdhw/AppData/Local/Temp/saunter-phase04a-types/node_modules/@types/three/examples/jsm/*"],
+      "three/src/*": ["C:/Users/sxdhw/AppData/Local/Temp/saunter-phase04a-types/node_modules/@types/three/src/*"]
+    }
+  },
+  "include": ["../phase04a-baseline-source/src/**/*.ts", "../phase04a-baseline-source/src/**/*.vue"]
+}

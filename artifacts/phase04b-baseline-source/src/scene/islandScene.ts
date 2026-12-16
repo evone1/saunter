@@ -1,0 +1,303 @@
+import * as THREE from 'three'
+import { loadGeography } from './geography'
+import {acceleratedRaycast,computeBoundsTree,disposeBoundsTree} from 'three-mesh-bvh'
+import { buildStructure, spawnFor, terrainGeometry } from './structure'
+import { buildArchitecture } from './architecture'
+import { buildEnvironment } from './environment'
+import type {OceanOptions} from './oceanDetail'
+import { createMaterials, paintTerrain, blendVegetationGround } from './materials'
+import type { createModelLoader } from './landscape'
+import { dressLandscapeSteps } from './landscape'
+import { runSync, runSliced, yieldFrame } from './timeSlice'
+import { loadEnvironmentManifest } from './environmentAssets'
+import { getExplorationArtProfile, meadowQuality } from './artProfile'
+import {dressMeadowSteps} from './meadowVegetation'
+import { buildLivingSurfaces } from './livingSurfaces'
+import { createSurfaceClassification } from './surfaces'
+import { attachmentAssetId, describeBuilding, readAppearance } from './buildingAppearance'
+import {streetSlice,streetSliceSpec,refineStreetFacade,planStreetGroves} from './streetSlice'
+import {paintStreetFrontage} from './facadeArt'
+import {addReefShelf} from './reefShelf'
+import {dressRoadDetails,dressRoadDetailsSteps,paintTerrainDetail} from './groundArt'
+import {residentialDetail,residentialFront,type ResidentialDetail} from './residentialDetail'
+
+// Phase 04A: staged loading. Stage ids are reported to the loading UI in the
+// order they actually run; `deferDetails` moves purely visual dressing
+// (landscape planting, meadow grass, road decals, neighbour previews) into
+// `finishDetails()`, which the caller runs after the traveller can explore.
+export type SceneStage='data'|'terrain'|'roads'|'traveler'|'scenery'|'arrive'
+export type SceneLoadHooks={
+  stage?:(stage:SceneStage,detail?:{done:number;total:number})=>void
+  alive?:()=>boolean
+  deferDetails?:boolean
+}
+export class SceneLoadCancelled extends Error{constructor(){super('Scene load superseded');this.name='SceneLoadCancelled'}}
+const nextFrame=()=>yieldFrame(true)
+const measure=(name:string,start:number)=>{try{performance.measure(`saunter:${name}`,{start,end:performance.now()})}catch{/* optional */}}
+
+export async function loadIslandScene(tileId:string, models:ReturnType<typeof createModelLoader>, regionId='liu-qiu',hooks:SceneLoadHooks={}){
+  const staged=!!hooks.stage
+  let clock=performance.now()
+  const step=async(name:string,next?:SceneStage)=>{
+    measure(name,clock)
+    if(hooks.alive&&!hooks.alive())throw new SceneLoadCancelled()
+    if(next)hooks.stage?.(next)
+    if(staged)await nextFrame()
+    clock=performance.now()
+  }
+  hooks.stage?.('data')
+  const [geography,artAssets]=await Promise.all([loadGeography(tileId,regionId),loadEnvironmentManifest()])
+  await step('data','terrain')
+  const testMode=import.meta.env.DEV?new URLSearchParams(location.search).get('phase03d'):null
+  const dev=import.meta.env.DEV?new URLSearchParams(location.search):new URLSearchParams()
+  const qualityName=dev.get('vegetation-quality')
+  const meadow=dev.get('phase03e3')==='off'?undefined:meadowQuality[qualityName==='high'||qualityName==='performance'?qualityName:'balanced']
+  const useGroundArt=testMode!=='off'
+  const structure=buildStructure(geography,streetSliceSpec(tileId),useGroundArt)
+  await step('structure','roads')
+  const slice=streetSlice(geography,structure)
+  const finishScope=slice?'street':['3826-E183000-N2469000','3826-E184000-N2469000'].includes(tileId)?'secondary':undefined
+  const profile=getExplorationArtProfile(regionId,!!slice,import.meta.env.DEV?location.search:'')
+  const overrides=artAssets?.buildingOverrides??{}
+  const useResidential=!import.meta.env.DEV||new URLSearchParams(location.search).get('phase03e2')!=='off'
+  const residential=new Map<number,ResidentialDetail>()
+  const spawn=spawnFor(geography,structure)
+  const nearSpawn=(b:typeof structure.buildings[number])=>
+    Math.hypot(b.ring[0][0]-spawn.point[0],b.ring[0][1]-spawn.point[1])
+  const secondary=new Set(!slice&&finishScope?structure.buildings.filter(b=>b.front&&b.front.distance<10)
+    .sort((a,b)=>nearSpawn(a)-nearSpawn(b))
+    .slice(0,4).map(b=>b.id):[])
+  const placements=[...(geography.manifest.placements??[]),...(artAssets?.regionPlacements?.[tileId]??[])]
+  const appearances=new Map(await Promise.all(structure.buildings.map(async item=>{
+    const id=`osm:way:${item.id}`, override=overrides[id]
+    let input
+    if(override?.appearancePath&&/^\/assets\/[\w./-]+\.json$/.test(override.appearancePath)){
+      try{
+        const response=await fetch(override.appearancePath)
+        if(!response.ok)throw Error(`HTTP ${response.status}`)
+        input=readAppearance(await response.json(),id)
+        if(!input)throw Error('Invalid appearance description')
+      }catch(error){console.warn(`Using regional appearance for ${id}`,error)}
+    }
+    const appearance=describeBuilding(item,geography,input)
+    const regional=slice&&!input?paintStreetFrontage(refineStreetFacade(appearance,item,slice),item):appearance
+    if(!useResidential||input||override?.assetId||!item.front||
+      !(regional.facades.some(f=>f.trim&&f.edge===item.front?.index)||secondary.has(item.id)))return [item.id,regional] as const
+    const detail=residentialDetail(item,regional)
+    residential.set(item.id,detail)
+    return [item.id,residentialFront(item,regional,detail)] as const
+  })))
+  const replacements=structure.buildings.flatMap(({id})=>{
+    const asset=overrides[`osm:way:${id}`]
+    return asset?.reference&&asset.assetId?[asset.assetId]:[]
+  })
+  const attachmentIds=[...appearances.values()].flatMap(a=>
+    [...a.roofAttachments.value,...a.facades.flatMap(face=>face.attachments.value)].map(attachmentAssetId))
+  const ids=[...geography.manifest.assets,...Object.values(profile.vegetation),'grass-clump','palm-distance','island-tree-distance',
+    'shore-boulder-pillar','shore-boulder-slab',...(slice?['palm-slice']:[]),
+    ...placements.map(item=>item.assetId),...replacements,...attachmentIds]
+  await step('appearances')
+  if(hooks.alive&&!hooks.alive())throw new SceneLoadCancelled()
+  const [materials,assets]=await Promise.all([createMaterials(artAssets,profile,!!slice||useGroundArt,[...appearances.values()].some(a=>
+    a.facades.some(f=>f.openings.value.some(o=>o.atlasCell))),!!finishScope,useGroundArt?{
+      origin:geography.manifest.sceneOrigin,shore:!!finishScope,roads:!!finishScope&&testMode!=='no-decals',debug:testMode==='weights',
+    }:undefined,!!meadow),models.load(ids,artAssets)])
+  const {manifest,cell,height}=geography
+  const root=new THREE.Group()
+  root.name=manifest.sceneId
+  const waterStyle=dev.get('ocean-style'),waterQuality=dev.get('ocean-quality')
+  const oceanOptions:OceanOptions|undefined=dev.get('phase03e4c')==='off'||waterStyle==='a'?undefined:{
+    style:waterStyle==='c'?'c':'b',
+    quality:waterQuality==='performance'||waterQuality==='high'?waterQuality:'balanced',
+    debug:dev.get('ocean-debug'),foam:dev.get('ocean-foam')!=='off',
+    caustics:dev.get('ocean-caustics')!=='off',seabed:dev.get('ocean-seabed')!=='off',
+    sand:dev.get('ocean-seabed')==='off'?null:materials.seabed.sand,
+    rubble:materials.seabed.rubble,
+  }
+  measure('materials-models',clock);clock=performance.now()
+  const environment=buildEnvironment(geography,structure,materials.sky,materials.skyProjection,profile,oceanOptions)
+  root.add(environment.ocean,environment.sky)
+  paintTerrain(structure.terrain,geography,structure)
+  const terrainAudit=materials.groundArt.enabled?paintTerrainDetail(structure.terrain,geography,structure):null
+  const terrain=new THREE.Mesh(structure.terrain,materials.land)
+  terrain.name='DEM surface clipped to the GIS land polygon'
+  terrain.receiveShadow=true
+  root.add(terrain)
+  const reefAudit=tileId==='3826-E184000-N2469000'?
+    await addReefShelf(root,geography,structure,await materials.getMaterial('rock',1),[686,730],39,materials.groundArt.reefCliff,
+      dev.get('phase03e4a')==='off'?undefined:{debug:dev.get('reef-debug'),models:assets}):null
+  const reef=reefAudit&&'audit' in reefAudit?reefAudit:null
+  if(reef)environment.attachReef(root.getObjectByName('Phase 03E-4A reef relief'))
+
+  // Adjacent tiles provide scenery only. Active-grid collision/progress and
+  // land tests continue to use the selected tile's exact boundaries.
+  const addNeighbourPreviews=(target:THREE.Object3D)=>{for(const neighbor of geography.adjacent){
+    const {gridEasting,gridNorthing}=neighbor.properties
+    const offset=[gridEasting-manifest.sceneOrigin[0],gridNorthing-manifest.sceneOrigin[1]]
+    const geometry=terrainGeometry(neighbor,height,offset,true)
+    paintTerrain(geometry,geography,structure)
+    if(materials.groundArt.enabled)paintTerrainDetail(geometry,geography,structure)
+    const preview=new THREE.Mesh(geometry,materials.land)
+    preview.name=`Low detail terrain preview: ${neighbor.id}`
+    preview.userData.environmentOnly=true
+    target.add(preview)
+  }}
+  if(!hooks.deferDetails)addNeighbourPreviews(root)
+  await step('terrain-ocean')
+
+  const roadMeshes=structure.roads.map(({surface,geometry})=>{
+    const mesh=new THREE.Mesh(geometry,materials.roads[surface])
+    mesh.name=`Joined GIS road network: ${surface}`
+    mesh.receiveShadow=true
+    root.add(mesh)
+    return mesh
+  })
+  const materialOverrides=new Map<string,THREE.Material>()
+  await Promise.all([...assets.keys()].map(async id=>{
+    const material=artAssets?.models[id]?.material
+    if(material&&material!=='embedded'&&artAssets?.materials[material]){
+      materialOverrides.set(id,await materials.getMaterial(material))
+    }
+  }))
+  const materialIds=new Set<string>()
+  const photoRequests=new Map<string,{id:string;path:string}>()
+  for(const appearance of appearances.values()){
+    materialIds.add(appearance.roof.value.material)
+    for(const face of appearance.facades){
+      materialIds.add(face.material.value)
+      if(face.trim){materialIds.add(face.trim.value.base);materialIds.add(face.trim.value.accent)}
+      if(face.texture?.evidence.reference&&overrides[appearance.geographicFeatureId]?.license)
+        photoRequests.set(`${face.material.value}:${face.texture.value}`,{id:face.material.value,path:face.texture.value})
+    }
+  }
+  const wallMaterials=new Map(await Promise.all([...materialIds].map(async id=>[id,await materials.getMaterial(id)] as const)))
+  const photoMaterials=new Map<string,THREE.Material>()
+  await Promise.all([...photoRequests].map(async ([key,{id,path}])=>{
+    const material=await materials.facadeTexture(id,path)
+    if(material)photoMaterials.set(key,material)
+  }))
+  const architecture=buildArchitecture(root,structure,materials,assets,overrides,appearances,
+    wallMaterials,photoMaterials,artAssets?.models??{},materialOverrides,profile,finishScope,height,residential)
+  await step('architecture','traveler')
+  const living=await buildLivingSurfaces(root,geography,structure,materials,appearances,placements,slice,residential,
+    dev.get('phase03e4b')==='off'?undefined:{debug:dev.get('port-debug')})
+  const ground=createSurfaceClassification(geography,structure)
+  const isPaved=(point:number[])=>living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
+  const bark=await materials.getMaterial('bark')
+  const groves=slice?planStreetGroves(geography,structure,slice,isPaved):[]
+  // Collision-relevant ground for the traveller: terrain, roads and thresholds.
+  const surfaces=[terrain,...roadMeshes.filter(mesh=>!mesh.name.endsWith('marking')),...(living.thresholds?[living.thresholds]:[])]
+  const indexedSurfaces=slice?surfaces.filter(mesh=>mesh.geometry.getAttribute('position').count>250):[]
+  for(const mesh of indexedSurfaces){
+    computeBoundsTree.call(mesh.geometry,{indirect:true})
+    mesh.raycast=acceleratedRaycast
+  }
+  await step('living-ground-bvh')
+
+  // --- Purely visual dressing: built now, or later through finishDetails(). ---
+  let landscape:(ReturnType<typeof dressLandscapeSteps> extends Generator<unknown,infer R,unknown>?R:never)|undefined
+  let vegetation:(ReturnType<typeof dressMeadowSteps> extends Generator<unknown,infer R,unknown>?R:never)|undefined
+  let roadArt:ReturnType<typeof dressRoadDetails>|undefined
+  const surfaceAudit={terrain:terrainAudit,reef:reef?.audit()??reefAudit,decals:[] as ReturnType<typeof dressRoadDetails>['placements'],
+    quay:root.children.filter(n=>n.name==='Inferred quay face on mapped water boundary').length}
+  const materialSet=new Set<THREE.Material>()
+  const collectMaterials=(node:THREE.Object3D)=>node.traverse(child=>{
+    if(child instanceof THREE.Mesh&&!child.userData.sharedMaterial){
+      for(const material of Array.isArray(child.material)?child.material:[child.material])materialSet.add(material)
+    }
+  })
+  let disposed=false,detailsDone=false
+  const details=new THREE.Group()
+  details.name='Phase 04A scenery details'
+  const nearbySteps=(target:THREE.Group)=>dressLandscapeSteps(target,geography,structure,assets,profile,artAssets,materials.cards,materialOverrides,bark,living.placements,isPaved,groves,appearances,materials.vegetationTextures,meadow)
+  const grassSteps=(target:THREE.Group)=>dressMeadowSteps(target,geography,structure,artAssets?.vegetationAtlases,materials.vegetationTextures,meadow,p=>{
+      if(living.isPaved(p))return false
+      const value=ground(p,false).surface
+      return value==='grass'||value==='soil'||value==='gravel'
+    },dev.get('vegetation-debug')==='density')
+  const blendGround=()=>{if(landscape&&materials.vegetationTextures.has('broadleaf-crown'))blendVegetationGround(structure.terrain,landscape.vegetationGround)}
+  const roadSteps=(target:THREE.Group)=>dressRoadDetailsSteps(target,geography,structure,roadMeshes.find(m=>m.name.endsWith('asphalt')),materials.groundArt.roadDecal)
+  const dressRoads=(target:THREE.Group)=>{
+    roadArt=runSync(roadSteps(target))
+    surfaceAudit.decals=roadArt.placements
+  }
+  if(!hooks.deferDetails){
+    landscape=runSync(nearbySteps(root));vegetation=runSync(grassSteps(root));blendGround()
+    root.updateMatrixWorld(true);dressRoads(root)
+    collectMaterials(root);detailsDone=true
+  }else{
+    root.updateMatrixWorld(true)
+    collectMaterials(root)
+  }
+  measure('scenery-inline',clock)
+
+  const scene={
+    root,cell,manifest,height,structure,spawn,profile,appearances,living,slice,groves,
+    get vegetationStats(){return landscape?.vegetationStats},
+    facadeFinishes:architecture.facadeFinishes,residential,buildingLod:architecture.stats,
+    surfaceAudit,get meadowStats(){return vegetation?.stats},reefStats:reef?.audit,portStats:living.quay?.stats,oceanStats:environment.stats,
+    surfaces,
+    cameraObstacles:[terrain,...architecture.blockers],
+    get detailsReady(){return detailsDone},
+    /** Builds the deferred visual detail, one part per animation frame, nearest
+     *  to the traveller first. `prepare` may compile/upload a part before it is
+     *  attached (avoids a first-draw stall). Safe to call once. */
+    async finishDetails(options:{prepare?:(part:THREE.Object3D)=>Promise<void>;progress?:(done:number,total:number,name:string)=>void;budgetMs?:number}={}){
+      if(detailsDone)return
+      const budget=options.budgetMs??6,stop=()=>disposed
+      const parts:[string,(g:THREE.Group)=>void|Promise<void>][]=[
+        ['nearby-planting',async g=>{landscape=await runSliced(nearbySteps(g),budget,stop)}],
+        ['meadow',async g=>{vegetation=await runSliced(grassSteps(g),budget,stop);if(!disposed){const t=performance.now();blendGround();measure('detail:blend-ground',t)}}],
+        ['road-details',async g=>{const art=await runSliced(roadSteps(g),budget,stop);if(art){roadArt=art;surfaceAudit.decals=art.placements}}],
+        ['neighbour-previews',addNeighbourPreviews],
+      ]
+      root.add(details)
+      for(let i=0;i<parts.length;i++){
+        await nextFrame()
+        if(disposed)return
+        const [name,build]=parts[i],start=performance.now()
+        const part=new THREE.Group();part.name=`Phase 04A ${name}`
+        await build(part)
+        if(disposed){disposePart(part);return}
+        part.updateMatrixWorld(true)
+        if(name==='meadow'){
+          // meadow sections attach/detach themselves at runtime under `part`
+        }
+        collectMaterials(part)
+        if(options.prepare)await options.prepare(part)
+        if(disposed){disposePart(part);return}
+        details.add(part)
+        measure(`detail:${name}`,start)
+        options.progress?.(i+1,parts.length,name)
+      }
+      detailsDone=true
+    },
+    update(seconds:number,camera:THREE.Camera,overview:boolean){
+      environment.update(seconds)
+      architecture.update(camera,overview)
+      landscape?.update(seconds,overview,camera)
+      roadArt?.update(camera,overview)
+      reef?.update(camera,overview)
+      living.quay?.update(camera,overview)
+      vegetation?.update(seconds,camera,overview)
+    },
+    dispose(){
+      disposed=true
+      for(const mesh of indexedSurfaces)disposeBoundsTree.call(mesh.geometry)
+      collectMaterials(root)
+      root.traverse(node=>{if(node instanceof THREE.Mesh&&!node.userData.sharedGeometry)node.geometry.dispose()})
+      for(const material of materialSet)material.dispose()
+      environment.dispose()
+      architecture.dispose()
+      landscape?.dispose()
+      vegetation?.dispose()
+      reef?.dispose()
+      living.dispose()
+      materials.dispose()
+    },
+  }
+  function disposePart(part:THREE.Object3D){
+    part.traverse(node=>{if(node instanceof THREE.Mesh&&!node.userData.sharedGeometry)node.geometry.dispose()})
+  }
+  return scene
+}

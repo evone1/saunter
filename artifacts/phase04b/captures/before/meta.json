@@ -1,0 +1,57 @@
+{
+ "label": "before",
+ "query": "",
+ "url": "http://127.0.0.1:5190/",
+ "explorableMs": 14985,
+ "poses": {
+  "temple-front": {
+   "calls": 78,
+   "triangles": 347807,
+   "geometries": 86,
+   "textures": 103
+  },
+  "temple-side": {
+   "calls": 85,
+   "triangles": 337270,
+   "geometries": 111,
+   "textures": 108
+  },
+  "temple-block": {
+   "calls": 97,
+   "triangles": 369877,
+   "geometries": 127,
+   "textures": 108
+  },
+  "street-third": {
+   "calls": 101,
+   "triangles": 368157,
+   "geometries": 132,
+   "textures": 108
+  },
+  "facade-close": {
+   "calls": 96,
+   "triangles": 355729,
+   "geometries": 148,
+   "textures": 108
+  },
+  "roofline": {
+   "calls": 98,
+   "triangles": 367741,
+   "geometries": 151,
+   "textures": 108
+  },
+  "street-edge": {
+   "calls": 112,
+   "triangles": 381228,
+   "geometries": 179,
+   "textures": 108
+  },
+  "overview": {
+   "calls": 103,
+   "triangles": 358778,
+   "geometries": 207,
+   "textures": 108
+  }
+ },
+ "errors": []
+}

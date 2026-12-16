@@ -1,0 +1,68 @@
+{
+  "resolution": [
+    1440,
+    900
+  ],
+  "shots": [
+    {
+      "name": "reef-bed",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        726,
+        24,
+        -728
+      ],
+      "quaternion": [
+        -0.3071191840268703,
+        0.6242446552425536,
+        0.2921468841681511,
+        0.6562367067412608
+      ],
+      "p": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "time": 26,
+      "ground": 0,
+      "render": {
+        "frame": 99,
+        "calls": 80,
+        "triangles": 159631,
+        "points": 0,
+        "lines": 0
+      },
+      "ocean": {
+        "style": "b",
+        "quality": "balanced",
+        "seaLevel": -0.24,
+        "provenance": "regional-inference",
+        "shore": {
+          "width": 305,
+          "height": 180,
+          "step": 8,
+          "origin": [
+            -220,
+            -220
+          ]
+        },
+        "bed": true,
+        "foam": true,
+        "caustics": true,
+        "debug": null,
+        "contact": {
+          "segments": 486,
+          "resolution": [
+            126,
+            183
+          ],
+          "step": 0.32
+        }
+      }
+    }
+  ],
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}

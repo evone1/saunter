@@ -1,0 +1,32 @@
+src/App.vue(19,15): error TS2352: Conversion of type '{ metadata: { source: string; license: string; projection: string; gridSizeMeters: number; coordinates: string; mergeThresholdM2: number; mergedFragments: { fragment: string; into: string; areaM2: number; sharedBoundaryM: number; }[]; heightPolicy: string; }; cells: { ...; }[]; }' to type '{ metadata: { boundaryAreaM2: number; gridSizeMeters: number; osmSnapshot: string; mergeThresholdM2: number; mergedFragments: { fragment: string; into: string; areaM2: number; sharedBoundaryM: number; }[]; }; cells: { ...; }[]; }' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Types of property 'metadata' are incompatible.
+    Type '{ source: string; license: string; projection: string; gridSizeMeters: number; coordinates: string; mergeThresholdM2: number; mergedFragments: { fragment: string; into: string; areaM2: number; sharedBoundaryM: number; }[]; heightPolicy: string; }' is missing the following properties from type '{ boundaryAreaM2: number; gridSizeMeters: number; osmSnapshot: string; mergeThresholdM2: number; mergedFragments: { fragment: string; into: string; areaM2: number; sharedBoundaryM: number; }[]; }': boundaryAreaM2, osmSnapshot
+src/components/SceneCanvas.vue(7,1): error TS2578: Unused '@ts-expect-error' directive.
+src/components/SceneCanvas.vue(76,30): error TS2345: Argument of type '{ ready: Promise<void>; readonly supported: boolean; decodeGltfBuffer: (target: Uint8Array, count: number, size: number, source: Uint8Array, mode: string, filter?: string) => void; }' is not assignable to parameter of type '{ supported: boolean; ready: Promise<void>; decodeVertexBuffer: (target: Uint8Array<ArrayBufferLike>, count: number, size: number, source: Uint8Array<ArrayBufferLike>, filter?: string | undefined) => void; ... 4 more ...; decodeGltfBufferAsync: (count: number, size: number, source: Uint8Array<...>, mode: string, fil...'.
+  Type '{ ready: Promise<void>; readonly supported: boolean; decodeGltfBuffer: (target: Uint8Array<ArrayBufferLike>, count: number, size: number, source: Uint8Array<...>, mode: string, filter?: string | undefined) => void; }' is missing the following properties from type '{ supported: boolean; ready: Promise<void>; decodeVertexBuffer: (target: Uint8Array<ArrayBufferLike>, count: number, size: number, source: Uint8Array<ArrayBufferLike>, filter?: string | undefined) => void; ... 4 more ...; decodeGltfBufferAsync: (count: number, size: number, source: Uint8Array<...>, mode: string, fil...': decodeVertexBuffer, decodeIndexBuffer, decodeIndexSequence, useWorkers, decodeGltfBufferAsync
+src/components/SceneCanvas.vue(109,395): error TS2724: '"C:/Users/sxdhw/OneDrive/Desktop/Saunter/node_modules/maplibre-gl/dist/maplibre-gl"' has no exported member named 'RasterDemSourceSpecification'. Did you mean 'RasterDEMSourceSpecification'?
+src/data/poiCatalog.ts(6,30): error TS7016: Could not find a declaration file for module '../../scripts/project-twd97.mjs'. 'C:/Users/sxdhw/OneDrive/Desktop/Saunter/scripts/project-twd97.mjs' implicitly has an 'any' type.
+src/scene/landscape.ts(56,94): error TS2339: Property 'isSkinnedMesh' does not exist on type 'Mesh<BufferGeometry<NormalBufferAttributes, BufferGeometryEventMap>, Material | Material[], Object3DEventMap>'.
+src/scene/landscape.ts(443,36): error TS7006: Parameter 'shader' implicitly has an 'any' type.
+src/scene/livingSurfaces.ts(228,22): error TS2345: Argument of type 'number[] | [number, number, (number | undefined)?]' is not assignable to parameter of type 'Point'.
+  Type '[number, number, (number | undefined)?]' is not assignable to type 'number[]'.
+    Type 'number | undefined' is not assignable to type 'number'.
+      Type 'undefined' is not assignable to type 'number'.
+src/scene/livingSurfaces.ts(236,23): error TS2345: Argument of type 'number[] | [number, number, (number | undefined)?]' is not assignable to parameter of type 'Point'.
+  Type '[number, number, (number | undefined)?]' is not assignable to type 'number[]'.
+    Type 'number | undefined' is not assignable to type 'number'.
+      Type 'undefined' is not assignable to type 'number'.
+src/scene/livingSurfaces.ts(249,56): error TS2345: Argument of type 'number[] | [number, number, (number | undefined)?]' is not assignable to parameter of type 'Point'.
+  Type '[number, number, (number | undefined)?]' is not assignable to type 'number[]'.
+    Type 'number | undefined' is not assignable to type 'number'.
+      Type 'undefined' is not assignable to type 'number'.
+src/scene/livingSurfaces.ts(251,68): error TS2345: Argument of type 'number[] | [number, number, (number | undefined)?]' is not assignable to parameter of type 'Point'.
+  Type '[number, number, (number | undefined)?]' is not assignable to type 'number[]'.
+    Type 'number | undefined' is not assignable to type 'number'.
+      Type 'undefined' is not assignable to type 'number'.
+src/scene/livingSurfaces.ts(257,28): error TS2345: Argument of type 'number[] | [number, number, (number | undefined)?]' is not assignable to parameter of type 'Point'.
+  Type '[number, number, (number | undefined)?]' is not assignable to type 'number[]'.
+    Type 'number | undefined' is not assignable to type 'number'.
+      Type 'undefined' is not assignable to type 'number'.
+src/scene/portQuay.ts(95,9): error TS7034: Variable 'stats' implicitly has type 'any[]' in some locations where its type cannot be determined.
+src/scene/portQuay.ts(185,68): error TS7005: Variable 'stats' implicitly has an 'any[]' type.

@@ -1,0 +1,2150 @@
+{
+  "resolution": [
+    1440,
+    900
+  ],
+  "shots": [
+    {
+      "name": "reef-shelf",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        673,
+        7.426358590772892,
+        -750
+      ],
+      "quaternion": [
+        0.02864837760366676,
+        0.9538774824871217,
+        0.09664138116950513,
+        -0.28276750575403664
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 2,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 93,
+        "calls": 87,
+        "triangles": 167425,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "reef-side",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        700.629150390625,
+        1.26,
+        -730.6624450683594
+      ],
+      "quaternion": [
+        -0.11708645636323647,
+        0.6973455110175298,
+        0.11708645636323646,
+        0.69734551101753
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 2,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 94,
+        "calls": 100,
+        "triangles": 195774,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "reef-edge",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        687,
+        3.473943400408462,
+        -722
+      ],
+      "quaternion": [
+        -0.0421121120191347,
+        0.13261328965706828,
+        0.005639573340637513,
+        0.9902567751043937
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 2,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 95,
+        "calls": 121,
+        "triangles": 188219,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "reef-high",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        673,
+        12.526358590772894,
+        -750
+      ],
+      "quaternion": [
+        0.032164480581266176,
+        0.9669626212484763,
+        0.15670291674791736,
+        -0.19847652551349343
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 2,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 96,
+        "calls": 87,
+        "triangles": 167165,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "reef-coastal-walk",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        673,
+        12.526358590772894,
+        -750
+      ],
+      "quaternion": [
+        0.032164480581266176,
+        0.9669626212484763,
+        0.15670291674791736,
+        -0.19847652551349343
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 2,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 97,
+        "calls": 87,
+        "triangles": 167165,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "reef-shallow",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        704,
+        4.8,
+        -742
+      ],
+      "quaternion": [
+        -0.08958939414187776,
+        0.8074693328253062,
+        0.12712779021808268,
+        0.5690391392147057
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 2,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 98,
+        "calls": 117,
+        "triangles": 200374,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "coast-seam-east",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        -26,
+        6,
+        -329
+      ],
+      "quaternion": [
+        -0.06825665674371359,
+        -0.7801870887137594,
+        -0.08648221592493466,
+        0.6157677823199524
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 2,
+        "switches": 3,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 99,
+        "calls": 77,
+        "triangles": 158524,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "front",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        703,
+        2.1,
+        -734
+      ],
+      "quaternion": [
+        -0.045094071727225966,
+        0.7756629730695426,
+        0.055780790370474904,
+        0.6270581953292876
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 4,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 100,
+        "calls": 122,
+        "triangles": 203487,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "side",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        701,
+        1.6,
+        -744
+      ],
+      "quaternion": [
+        -0.013774281374841537,
+        0.9609687116219937,
+        0.048665117238505626,
+        0.2719946889561168
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 4,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 101,
+        "calls": 108,
+        "triangles": 201442,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "angle",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        711,
+        4.1,
+        -737
+      ],
+      "quaternion": [
+        -0.04747668737896136,
+        0.8365350257811249,
+        0.07342676150949148,
+        0.5408915099085226
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 4,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 102,
+        "calls": 124,
+        "triangles": 204764,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "joint",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        698,
+        1.7,
+        -730
+      ],
+      "quaternion": [
+        -0.05264693973405531,
+        0.8184072011826404,
+        0.07596955868368009,
+        0.5671565735689245
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 4,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 103,
+        "calls": 121,
+        "triangles": 204144,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "top",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        702,
+        7.8,
+        -731
+      ],
+      "quaternion": [
+        -0.1506098219994162,
+        0.8075848847182886,
+        0.2338976830264475,
+        0.5200146241854283
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 4,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 104,
+        "calls": 88,
+        "triangles": 192900,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "undercut",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        700.6,
+        0.69,
+        -730.7
+      ],
+      "quaternion": [
+        -0.07641258616044547,
+        0.7029659427570246,
+        0.07641258616044547,
+        0.7029659427570247
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 4,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 105,
+        "calls": 109,
+        "triangles": 196853,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "waterline",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        700.7,
+        0.28,
+        -731
+      ],
+      "quaternion": [
+        -0.04276347352404492,
+        0.7058125001246139,
+        0.042763473524044915,
+        0.705812500124614
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 4,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 106,
+        "calls": 116,
+        "triangles": 198391,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "land-join",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        692,
+        2,
+        -719
+      ],
+      "quaternion": [
+        -0.12859109675143945,
+        0.137526988629337,
+        0.01800981893675306,
+        0.9819502551843823
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 4,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 107,
+        "calls": 100,
+        "triangles": 175540,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "low",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        705,
+        0.63,
+        -734
+      ],
+      "quaternion": [
+        -0.014892858757408456,
+        0.7944674393148464,
+        0.019498481083538313,
+        0.606810925957977
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 4,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 108,
+        "calls": 124,
+        "triangles": 204047,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "middle",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        721,
+        7,
+        -743
+      ],
+      "quaternion": [
+        -0.05693082304516893,
+        0.8207276754863382,
+        0.08308510076811446,
+        0.5623716121111944
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 1,
+        "switches": 5,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 109,
+        "calls": 119,
+        "triangles": 180244,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "far",
+      "tile": "3826-E184000-N2469000",
+      "camera": [
+        776,
+        20,
+        -765
+      ],
+      "quaternion": [
+        -0.05953591073412223,
+        0.8233847883569262,
+        0.08793650254286814,
+        0.5574586416551516
+      ],
+      "player": [
+        668.7482033129345,
+        5.476798753989048,
+        -752.02617474203
+      ],
+      "fov": 36,
+      "reef": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 1,
+        "switches": 5,
+        "collision": "visual only"
+      },
+      "render": {
+        "frame": 110,
+        "calls": 120,
+        "triangles": 181602,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "coast-seam-west",
+      "tile": "3826-E183000-N2469000",
+      "camera": [
+        974,
+        6,
+        -329
+      ],
+      "quaternion": [
+        -0.06825665674371359,
+        -0.7801870887137594,
+        -0.08648221592493466,
+        0.6157677823199524
+      ],
+      "player": [
+        820.0679116355459,
+        16.577514813614453,
+        -591.2604609087575
+      ],
+      "fov": 36,
+      "render": {
+        "frame": 112,
+        "calls": 46,
+        "triangles": 113093,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "name": "entrance-water",
+      "tile": "3826-E186000-N2472000",
+      "camera": [
+        497,
+        3,
+        -702
+      ],
+      "quaternion": [
+        -0.01737265362401225,
+        -0.06105033107466536,
+        -0.0010627499016744712,
+        0.9979829249763646
+      ],
+      "player": [
+        689.6356868228177,
+        1.038693511813037,
+        -719.230238065822
+      ],
+      "fov": 36,
+      "render": {
+        "frame": 118,
+        "calls": 81,
+        "triangles": 395132,
+        "points": 0,
+        "lines": 0
+      }
+    }
+  ],
+  "tiles": [
+    {
+      "id": "3826-E184000-N2469000",
+      "spawn": [
+        668.7482033129345,
+        752.02617474203
+      ],
+      "geometry": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 2,
+        "switches": 1,
+        "collision": "visual only"
+      },
+      "baseline": {
+        "source": "regional-inference",
+        "originalTriangles": 266,
+        "searchRadiusMeters": 39,
+        "outlineBevelMaxMeters": 0.23,
+        "wallInsetMaxMeters": 0.17,
+        "materialBatches": 2,
+        "stats": [
+          {
+            "top": 768,
+            "wall": 1824,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 512,
+            "wall": 912,
+            "sections": 228,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 228
+          },
+          {
+            "top": 128,
+            "wall": 228,
+            "sections": 114,
+            "min": -0.47,
+            "max": 0.4948652131936365,
+            "degenerate": 0,
+            "duplicate": 0,
+            "sharedBoundary": 114
+          }
+        ],
+        "anchors": [
+          {
+            "id": "shore-boulder-slab",
+            "local": [
+              716.0027585513801,
+              0.2948652131936365,
+              -747.6329955934835
+            ],
+            "embedded": 0.2
+          }
+        ],
+        "lod": 0,
+        "switches": 0,
+        "collision": "visual only"
+      },
+      "candidates": [
+        {
+          "id": "232321618:2",
+          "a": [
+            653.7966831694939,
+            742.6880291760899
+          ],
+          "b": [
+            683.6997234563751,
+            761.36432030797
+          ],
+          "length": 35.2561437034963,
+          "dist": 27.978149736862225
+        },
+        {
+          "id": "232321618:1",
+          "a": [
+            646.0204514671932,
+            735.777937584091
+          ],
+          "b": [
+            653.7966831694939,
+            742.6880291760899
+          ],
+          "length": 10.402843135301094,
+          "dist": 37.25371786965114
+        },
+        {
+          "id": "232321618:3",
+          "a": [
+            683.6997234563751,
+            761.36432030797
+          ],
+          "b": [
+            668.6556801896077,
+            785.1460309000686
+          ],
+          "length": 28.140593392796486,
+          "dist": 44.35637223683441
+        },
+        {
+          "id": "1561275826:5",
+          "a": [
+            668.6556801896077,
+            785.1460309000686
+          ],
+          "b": [
+            619.962819166889,
+            742.2545650107786
+          ],
+          "length": 64.88969533531441,
+          "dist": 53.60810334898043
+        },
+        {
+          "id": "232321618:0",
+          "a": [
+            619.962819166889,
+            742.2545650107786
+          ],
+          "b": [
+            646.0204514671932,
+            735.777937584091
+          ],
+          "length": 26.850454445353094,
+          "dist": 53.76968954550567
+        },
+        {
+          "id": "1561275826:4",
+          "a": [
+            690.0483553376689,
+            803.6366591271944
+          ],
+          "b": [
+            668.6556801896077,
+            785.1460309000686
+          ],
+          "length": 28.276313094607303,
+          "dist": 64.73361553690252
+        },
+        {
+          "id": "1561275826:6",
+          "a": [
+            619.962819166889,
+            742.2545650107786
+          ],
+          "b": [
+            573.9611060775933,
+            702.4191471729428
+          ],
+          "length": 60.85242905147539,
+          "dist": 89.36719686014574
+        },
+        {
+          "id": "1561275826:3",
+          "a": [
+            820.6951112056267,
+            883.7883557528257
+          ],
+          "b": [
+            690.0483553376689,
+            803.6366591271944
+          ],
+          "length": 153.2738375939906,
+          "dist": 133.20274668867378
+        },
+        {
+          "id": "1561275826:7",
+          "a": [
+            573.9611060775933,
+            702.4191471729428
+          ],
+          "b": [
+            543.352785268944,
+            675.3415910177864
+          ],
+          "length": 40.86640857796093,
+          "dist": 133.81732896375678
+        },
+        {
+          "id": "1223217936:0",
+          "a": [
+            543.352785268944,
+            675.3415910177864
+          ],
+          "b": [
+            530.2663535307511,
+            694.2541231303476
+          ],
+          "length": 22.998664451377174,
+          "dist": 155.88783887062962
+        },
+        {
+          "id": "1561273286:0",
+          "a": [
+            523.6521379171172,
+            716.1955525195226
+          ],
+          "b": [
+            530.2663535307511,
+            694.2541231303476
+          ],
+          "length": 22.916678900394615,
+          "dist": 160.9589083632861
+        },
+        {
+          "id": "1223217936:1",
+          "a": [
+            530.2663535307511,
+            694.2541231303476
+          ],
+          "b": [
+            507.67048142576823,
+            676.3556500836276
+          ],
+          "length": 28.825835175913035,
+          "dist": 172.90807592744534
+        }
+      ]
+    },
+    {
+      "id": "3826-E183000-N2469000",
+      "spawn": [
+        820.0679116355459,
+        591.2604609087575
+      ],
+      "baseline": null,
+      "candidates": [
+        {
+          "id": "232300712:0",
+          "a": [
+            657.5548093455727,
+            721.3200778681785
+          ],
+          "b": [
+            644.6358958186465,
+            702.0084549360909
+          ],
+          "length": 23.234394913303195,
+          "dist": 39.42757332044579
+        },
+        {
+          "id": "232333491:3",
+          "a": [
+            727.3132324026374,
+            746.1250112997368
+          ],
+          "b": [
+            731.3960872469179,
+            732.388071637135
+          ],
+          "length": 14.33084836893571,
+          "dist": 44.331818014593765
+        },
+        {
+          "id": "690060951:0",
+          "a": [
+            726.8810266193468,
+            765.560081130825
+          ],
+          "b": [
+            648.8159274545906,
+            788.2387068709359
+          ],
+          "length": 81.29255668917817,
+          "dist": 46.93580749285154
+        },
+        {
+          "id": "232333491:2",
+          "a": [
+            726.8810266193468,
+            765.560081130825
+          ],
+          "b": [
+            727.3132324026374,
+            746.1250112997368
+          ],
+          "length": 19.439875029906542,
+          "dist": 48.54700041127346
+        },
+        {
+          "id": "232333491:4",
+          "a": [
+            731.3960872469179,
+            732.388071637135
+          ],
+          "b": [
+            742.6422583218664,
+            700.1064243610017
+          ],
+          "length": 34.18451571556474,
+          "dist": 52.84027043082567
+        },
+        {
+          "id": "232300712:1",
+          "a": [
+            644.6358958186465,
+            702.0084549360909
+          ],
+          "b": [
+            639.2131095742807,
+            689.0429099374451
+          ],
+          "length": 14.0538951100395,
+          "dist": 55.956483395622826
+        },
+        {
+          "id": "232333491:1",
+          "a": [
+            732.5862638684921,
+            777.1403172374703
+          ],
+          "b": [
+            726.8810266193468,
+            765.560081130825
+          ],
+          "length": 12.909360958416444,
+          "dist": 60.18696452629658
+        },
+        {
+          "id": "232300712:2",
+          "a": [
+            639.2131095742807,
+            689.0429099374451
+          ],
+          "b": [
+            639.6822078624391,
+            683.0946708670817
+          ],
+          "length": 5.96670773895874,
+          "dist": 64.0083717612201
+        },
+        {
+          "id": "232300712:3",
+          "a": [
+            639.6822078624391,
+            683.0946708670817
+          ],
+          "b": [
+            639.6521306526556,
+            676.0523304212838
+          ],
+          "length": 7.042404674049141,
+          "dist": 68.48038435852268
+        },
+        {
+          "id": "690060950:7",
+          "a": [
+            651.3233178162482,
+            793.9970662859268
+          ],
+          "b": [
+            719.8994799850625,
+            804.9656775593758
+          ],
+          "length": 69.44782538763582,
+          "dist": 69.48245861415822
+        },
+        {
+          "id": "232333491:5",
+          "a": [
+            742.6422583218664,
+            700.1064243610017
+          ],
+          "b": [
+            746.3675553090288,
+            684.6546902055852
+          ],
+          "length": 15.894462118996856,
+          "dist": 69.55606797253402
+        },
+        {
+          "id": "232333491:0",
+          "a": [
+            740.1938546818565,
+            785.4791077976115
+          ],
+          "b": [
+            732.5862638684921,
+            777.1403172374703
+          ],
+          "length": 11.287642180255627,
+          "dist": 71.91553846275694
+        }
+      ]
+    },
+    {
+      "id": "3826-E186000-N2472000",
+      "spawn": [
+        689.6356868228177,
+        719.230238065822
+      ],
+      "baseline": null,
+      "candidates": [
+        {
+          "id": "232294157:5",
+          "a": [
+            789.5743611288781,
+            649.1121527142823
+          ],
+          "b": [
+            589.6970125167572,
+            789.3483234173618
+          ],
+          "length": 244.16620990971407,
+          "dist": 11.366881313380482
+        },
+        {
+          "id": "1562228616:1",
+          "a": [
+            613.113670373772,
+            722.4268403109163
+          ],
+          "b": [
+            598.9389940641122,
+            701.822457913775
+          ],
+          "length": 25.00923874193812,
+          "dist": 81.94702988950718
+        },
+        {
+          "id": "843351542:0",
+          "a": [
+            586.1116888632532,
+            741.2395368772559
+          ],
+          "b": [
+            613.113670373772,
+            722.4268403109163
+          ],
+          "length": 32.90933845569621,
+          "dist": 86.40676885010357
+        },
+        {
+          "id": "232294168:11",
+          "a": [
+            582.4636243200512,
+            677.7837750161998
+          ],
+          "b": [
+            649.4093645183311,
+            631.1807159269229
+          ],
+          "length": 81.56946271230574,
+          "dist": 103.0137178403418
+        },
+        {
+          "id": "1562228616:2",
+          "a": [
+            598.9389940641122,
+            701.822457913775
+          ],
+          "b": [
+            582.4636243200512,
+            677.7837750161998
+          ],
+          "length": 29.14268490811538,
+          "dist": 103.42934745820736
+        },
+        {
+          "id": "547242144:0",
+          "a": [
+            567.6437231691671,
+            723.6092308447696
+          ],
+          "b": [
+            598.9389940641122,
+            701.822457913775
+          ],
+          "length": 38.13210530687652,
+          "dist": 104.15280625281905
+        },
+        {
+          "id": "1211216859:1",
+          "a": [
+            659.9089762243966,
+            624.5383226675913
+          ],
+          "b": [
+            649.4093645183311,
+            631.1807159269229
+          ],
+          "length": 12.424300148892126,
+          "dist": 106.84065424733508
+        },
+        {
+          "id": "232294170:0",
+          "a": [
+            610.2085355912568,
+            651.704127269797
+          ],
+          "b": [
+            641.6698512068251,
+            630.1714496412314
+          ],
+          "length": 38.12440932156367,
+          "dist": 107.42149698618307
+        },
+        {
+          "id": "232294169:0",
+          "a": [
+            597.0200624990975,
+            660.7271726359613
+          ],
+          "b": [
+            610.2085355912568,
+            651.704127269797
+          ],
+          "length": 15.97971120460153,
+          "dist": 110.59626591207115
+        },
+        {
+          "id": "232294158:0",
+          "a": [
+            639.0443511408521,
+            615.2889327891171
+          ],
+          "b": [
+            649.4093645183311,
+            631.1807159269229
+          ],
+          "length": 18.973198823982397,
+          "dist": 114.6464048134611
+        },
+        {
+          "id": "232294170:1",
+          "a": [
+            641.6698512068251,
+            630.1714496412314
+          ],
+          "b": [
+            634.0000018411665,
+            618.4764200868085
+          ],
+          "length": 13.985717914026425,
+          "dist": 116.13485715138575
+        },
+        {
+          "id": "232294157:7",
+          "a": [
+            588.7780085208942,
+            793.8255881476216
+          ],
+          "b": [
+            604.8020491520292,
+            818.3533350047655
+          ],
+          "length": 29.29812697147037,
+          "dist": 117.2519727678574
+        }
+      ]
+    }
+  ],
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+  ]
+}
