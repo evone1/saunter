@@ -1,4 +1,4 @@
-# Phase 04C 進度（Claude Code 負責範圍：04C-A／B／C）
+# Phase 04C 進度（Claude Code 負責範圍：04C-A／B／C 與 C1–C3）
 
 用途：額度中斷時，下次可以從這裡、Git commit 和保存的驗收產物接續，不必重跑已完成的工作。
 分支 `claude/phase04c` ＠ `C:\dev\saunter-worktrees\claude`。協調狀態以 `origin/develop` 的 TASK_BOARD／HANDOFF 為準。
@@ -10,6 +10,34 @@
 | 04C-A 手繪素材處理 | 完成，已交付 develop | 5c3e9c4（內容）＋協調 commit | `phase-04c-asset-audit.md`、`phase-04c-asset-handoff.md` |
 | 04C-B SceneChunk 串流契約 | 完成，Codex 已確認（f7680b8），04C-F 進行中 | 5c4a541、8313886（重試規則釐清） | `phase-04c-streaming-contract.md` |
 | 04C-C 第二地區樣板 | 完成，已交付 develop | d3edf8b | `phase-04c-region-template.md` |
+| 04C-C1 騎樓規則實驗 | 完成，實驗變體，正式預設不變 | 1b7a9ad | `phase-04c-c1-arcade.md` |
+| 04C-C2 建築成本拆解 | 完成 | a427531 | `phase-04c-c2-cost.md` |
+| 04C-C3 分區預算複查 | 完成；契約變更待 Codex 確認 | 6e3408b、ae64c9b | `phase-04c-c3-budget.md` |
+| 04C-A 門板 fallback 與替換驗收規格 | 完成；門板仍為拒絕狀態，待 U-03 | 05cfe2e | `phase-04c-asset-handoff.md` |
+
+## 04C-C1／C2／C3（完成）
+
+**範圍**：只動 Claude 規則層與資料、離線腳本、文件。Codex 的 `kit.ts`、`building.ts`、`temple.ts`、`paint.ts`、streaming、`SceneCanvas.vue`、`islandScene.ts` 都沒有修改。
+
+- **C1 騎樓**：`arcade.fit: 'frontage-depth'` 與 `frontageRuns`／`rowKey` 只在變體 `taiwan-subtropical-island-v1-arcade-v2` 中啟用。正式資料輸出與 11b4303 逐位元組相同（1919 棟）。
+  - 騎樓 56 → 134 棟。面寬 < 6 m 的有 4 → 80 棟。
+  - v2 對鄰棟的侵入 > 0.15 m：0 棟。
+  - 碰撞未改，collision proxy 設計見報告 §4。
+- **C2 成本**：手繪模式平均每棟 3,784 面，窗戶系統（窗框、鐵窗、窗洞側壁、窗台）佔 68.5%。
+  - E1 去端面實測 −21%。
+  - 與 Codex 執行期 52 個分區比對：draw call 全部相同，三角形 40/52 完全相同，最大差 4。
+- **C3 預算**：原估算最差只有實測的 0.08 倍。
+  - 有 14 個分區 draw call 超過 16。材質鍵合併後為 0。
+  - 頂點資料最大 13.84 MiB，E1 加屬性壓縮後為 6.76 MiB。
+  - 預算沒有提高；契約變更草案等 Codex 確認。
+
+**接續**：
+- 重現指令見各報告最後一節。
+- `cost-analysis.mjs` 約需 10 分鐘，結果在 `artifacts/phase04c/04c-c2/`，不需重跑，除非生成器或樣式有變動。
+- 下一步取決於 Codex：
+  - 是否接受 C3 §5 的契約變更（接受後由 Claude 改匯出器、schema、閘門並重新匯出）；
+  - 是否在建造器採用 C2 的 E1、材質合併、LOD1 卡片建議；
+  - 是否接 `?phase04c-arcade=v2` 旗標。
 
 ## 04C-C 第二地區樣板（完成）
 
