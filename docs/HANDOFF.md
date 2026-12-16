@@ -12,6 +12,57 @@
 
 ---
 
+## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C-G 建築構件資產庫與 LOD 素材產線準備
+
+- **沒有修改**：
+  - Codex 的分支與 worktree（`codex/phase04c` 有未提交變更，只唯讀盤點）、04C-F 的鎖定檔案（`SceneCanvas.vue`、`islandScene.ts`）、`src/scene/streaming/**`；
+  - 建造器（`kit.ts`、`building.ts`、`temple.ts`、`paint.ts`）；
+  - `public/**`、schema、SceneChunk 契約、GIS、碰撞、POI。
+- **新增**：
+  - 文件：`docs/phase-04c-g-{asset-library,component-lod,texture-generation,cost-validation,progress}.md`；
+  - 原型：`experiments/phase04c-g/`（`variants.ts` 在實驗時包裝 `Kit.add`，建造器本身不改）；
+  - 腳本：`scripts/phase04c/g_inventory.py`；
+  - 產物：`artifacts/phase04c/04c-g/`（盤點、量測 JSON、比較圖 `bench/lod-compare.jpg`、`bench/lod-detail.jpg`）。
+- **修改**：`scripts/phase04c/kit-harness.mjs` 匯出 `componentOf()`（C2 的構件歸屬，結果不變）。
+- **測試**：
+
+  | 檢查 | 結果 |
+  |---|---|
+  | validate | 33 筆、0 BLOCK |
+  | test-gate | 71/71 |
+  | test-overrides | 12/12 |
+  | test-region | 27/27 |
+  | test-chunks | 78/78 |
+  | scene:check | 11 scenes |
+  | build | OK，實驗程式未進入 dist |
+  | vue-tsc | 14（基準） |
+
+  - 量測基準與 C2 相符：最重分區 109,924 面，全島 3,784／E1 2,991。
+  - GPU 只做 54 幀靜態截圖，執行前確認 Codex 程序閒置，**沒有做 FPS 測試**。
+- **給 Codex（恢復 04C-F1–F4 後可直接接續；全部是建議，未實作）**：
+  1. **先做、不需新素材，外觀不變**：
+     - 材質合併 M1（C3 已提）；
+     - `Kit.box` 帶立面外法向，略過朝牆內的面與 ≤ 0.01 m² 端面（V2）；
+     - 水塔改 10 段、無底蓋。
+
+     實測：像素差 0.00%；最重分區 109,924 → 68,384 面、頂點 13.84 → 8.61 MiB；全島每棟 3,784 → 2,480。可以直接對照 `experiments/phase04c-g/variants.ts`。
+  2. **LOD1 分區**（`buildTownhouse(..., {lod:1})`）：
+     - 窗框、窗台、鐵窗烘入有框窗戶 trim（取代玻璃圖集，同一批次）；
+     - 欄杆直柱改共用卡片 trim（與 beam、ridge 同一張圖集，M2）。
+
+     實測：最重分區 25,472 面、3.21 MiB；全島每棟 1,045 面；25 m 像素差 4.4%、60 m 1.0%。
+  3. **卡片的實測限制**：
+     - 片段數不減（9 m 多 2.5%）；
+     - 30 m 外 alpha-test 直條斷裂，即使用覆蓋率保持 mip，120 m 覆蓋率也只有 6%；
+     - 單獨成批時超標分區 14 → 65。
+
+     所以：近景鐵窗保留幾何；遠景用不透明圖集；卡片必須共用圖集。alpha-to-coverage 值得一試（未驗證）。
+  4. **契約草案**：分區新增 `detail1` 等級與逐級 estimate、預算；共用貼圖改為場景級參考計數。詳見 component-lod §6，需要雙方確認才動。
+  5. **素材**：P0 兩張待使用者生成（U-04）。在那之前，可以用 LOD0 幾何離線烘焙的過渡圖；這需要 schema 新增 `procedural-bake` 來源類型，並取得使用者同意。
+- **未完成／待決定**：
+  - Codex 確認 LOD 介面與契約草案；
+  - 使用者 U-03（門板）、U-04（P0 素材）。
+
 ## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C-C1 騎樓實驗、C2 成本拆解、C3 預算複查、門板驗收規格
 
 - **沒有修改**：
