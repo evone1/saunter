@@ -1,3 +1,9 @@
+import {segmentIndex} from './geography'
+import {createChunkStreamer} from './streaming/streamer'
+import {buildingBuilder,loadIndex,validOwners} from './streaming/buildings'
+import {createCache} from './streaming/cache'
+import {createMassing} from './streaming/massing'
+import type {StreamView} from './streaming/types'
 import * as THREE from 'three'
 import { loadGeography } from './geography'
 import {acceleratedRaycast,computeBoundsTree,disposeBoundsTree} from 'three-mesh-bvh'
@@ -21,7 +27,7 @@ import { attachmentAssetId, describeBuilding, readAppearance } from './buildingA
 import {streetSlice,streetSliceSpec,refineStreetFacade,planStreetGroves} from './streetSlice'
 import {paintStreetFrontage} from './facadeArt'
 import {addReefShelf} from './reefShelf'
-import {dressRoadDetails,dressRoadDetailsSteps,paintTerrainDetail} from './groundArt'
+import {dressRoadDetails,dressRoadDetailsSteps,paintTerrainDetail,terrainDetailSteps} from './groundArt'
 import {residentialDetail,residentialFront,type ResidentialDetail} from './residentialDetail'
 
 // Phase 04A: staged loading. Stage ids are reported to the loading UI in the
@@ -32,6 +38,7 @@ export type SceneStage='data'|'terrain'|'roads'|'traveler'|'scenery'|'arrive'
 export type SceneLoadHooks={
   stage?:(stage:SceneStage,detail?:{done:number;total:number})=>void
   alive?:()=>boolean
+  prepareChunk?:(object:THREE.Object3D,signal:AbortSignal)=>Promise<void>
   deferDetails?:boolean
 }
 export class SceneLoadCancelled extends Error{constructor(){super('Scene load superseded');this.name='SceneLoadCancelled'}}
@@ -41,9 +48,10 @@ const measure=(name:string,start:number)=>{try{performance.measure(`saunter:${na
 export async function loadIslandScene(tileId:string, models:ReturnType<typeof createModelLoader>, regionId='liu-qiu',hooks:SceneLoadHooks={}){
   const staged=!!hooks.stage
   let clock=performance.now()
+  const lifetime=new AbortController()
   const step=async(name:string,next?:SceneStage)=>{
     measure(name,clock)
-    if(hooks.alive&&!hooks.alive())throw new SceneLoadCancelled()
+    if(hooks.alive&&!hooks.alive()){lifetime.abort();throw new SceneLoadCancelled()}
     if(next)hooks.stage?.(next)
     if(staged)await nextFrame()
     clock=performance.now()
@@ -53,11 +61,21 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   await step('data','terrain')
   const testMode=import.meta.env.DEV?new URLSearchParams(location.search).get('phase03d'):null
   const dev=import.meta.env.DEV?new URLSearchParams(location.search):new URLSearchParams()
+  const streamRequested=dev.get('phase04b')==='tile'&&dev.get('phase04c-stream')==='on'
+  const pendingIndex=streamRequested?loadIndex(tileId,lifetime.signal):undefined
   const qualityName=dev.get('vegetation-quality')
   const meadow=dev.get('phase03e3')==='off'?undefined:meadowQuality[qualityName==='high'||qualityName==='performance'?qualityName:'balanced']
   const useGroundArt=testMode!=='off'
   const structure=buildStructure(geography,streetSliceSpec(tileId),useGroundArt)
   await step('structure','roads')
+  const candidate=await pendingIndex
+  const index=candidate&&validOwners(candidate,structure)?candidate:undefined
+  if(candidate&&!index)console.warn('SceneChunk ownership mismatch, using legacy tile')
+  const deferred=!!index&&!!hooks.deferDetails
+  if(index){
+    structure.coastDistance=segmentIndex(structure.coast.flatMap(r=>r.slice(1).map((b,i)=>[r[i],b] as const)))
+  }
+  const streamPaint=!!index&&dev.get('phase04e')==='on'&&tileId==='3826-E186000-N2472000'
   const slice=streetSlice(geography,structure)
   const finishScope=slice?'street':['3826-E183000-N2469000','3826-E184000-N2469000'].includes(tileId)?'secondary':undefined
   const profile=getExplorationArtProfile(regionId,!!slice,import.meta.env.DEV?location.search:'')
@@ -103,7 +121,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   if(hooks.alive&&!hooks.alive())throw new SceneLoadCancelled()
   const paintedPilot=dev.get('phase04e')==='on'&&dev.get('phase04b')==='pilot'&&
     tileId==='3826-E186000-N2472000'&&Number(dev.get('phase04b-radius')??100)===100
-  const [materials,assets]=await Promise.all([createMaterials(artAssets,profile,!!slice||useGroundArt,paintedPilot||[...appearances.values()].some(a=>
+  const [materials,assets]=await Promise.all([createMaterials(artAssets,profile,!!slice||useGroundArt,streamPaint||paintedPilot||[...appearances.values()].some(a=>
     a.facades.some(f=>f.openings.value.some(o=>o.atlasCell))),!!finishScope,useGroundArt?{
       origin:geography.manifest.sceneOrigin,shore:!!finishScope,roads:!!finishScope&&testMode!=='no-decals',debug:testMode==='weights',
     }:undefined,!!meadow),models.load(ids,artAssets)])
@@ -123,7 +141,9 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const environment=buildEnvironment(geography,structure,materials.sky,materials.skyProjection,profile,oceanOptions)
   root.add(environment.ocean,environment.sky)
   paintTerrain(structure.terrain,geography,structure)
-  const terrainAudit=materials.groundArt.enabled?paintTerrainDetail(structure.terrain,geography,structure):null
+  if(deferred&&materials.groundArt.enabled)structure.terrain.setAttribute('terrainDetail',
+    new THREE.BufferAttribute(new Float32Array(structure.terrain.attributes.position.count*3),3))
+  const terrainAudit=materials.groundArt.enabled&&!deferred?paintTerrainDetail(structure.terrain,geography,structure):null
   const terrain=new THREE.Mesh(structure.terrain,materials.land)
   terrain.name='DEM surface clipped to the GIS land polygon'
   terrain.receiveShadow=true
@@ -183,17 +203,31 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   }))
   // Phase 04B pilot (development flag only): ?phase04b=pilot (City God temple block) or ?phase04b=tile (whole tile).
   const phase04bMode=dev.get('phase04b')
-  const phase04b=phase04bMode==='pilot'||phase04bMode==='tile'?await createPhase04b(geography,structure,materials,{
+  const phase04b=!index&&(phase04bMode==='pilot'||phase04bMode==='tile')?await createPhase04b(geography,structure,materials,{
     mode:phase04bMode,center:[632.2,600.7],radius:Number(dev.get('phase04b-radius')??100),fresh:dev.has('phase04b-fresh')}).catch(error=>{console.warn('Phase 04B disabled',error);return undefined}):undefined
   const disposePaint=paintedPilot&&phase04b?
     await loadPaint(phase04b.style,materials.facadeAtlases.get('window-atlas')):undefined
+  const massing=index?createMassing(index,structure):undefined
+  const detailRoot=new THREE.Group()
+  detailRoot.name='SceneChunk detail'
+  if(massing)root.add(massing.group,detailRoot)
+  const built=massing?buildingBuilder(geography,structure,materials,streamPaint,massing.failed,lifetime.signal,
+    dev.get('chunk-failure')==='on'):undefined
+  const streaming=index&&massing&&built?createChunkStreamer({index,root:detailRoot,massing,builders:[built.builder],
+    resources:createCache(30),signal:lifetime.signal,prepare:(o,signal)=>hooks.prepareChunk?.(o,signal)??Promise.resolve()}):undefined
   const architecture=buildArchitecture(root,structure,materials,assets,overrides,appearances,
-    wallMaterials,photoMaterials,artAssets?.models??{},materialOverrides,profile,finishScope,height,residential,phase04b)
+    wallMaterials,photoMaterials,artAssets?.models??{},materialOverrides,profile,finishScope,height,residential,streaming?{handles:()=>true,add:()=>{}}:phase04b)
   const phase04bScene=phase04b?.finish(root)
-  const paving=disposePaint&&phase04bScene?paintForecourt(geography,structure,phase04bScene.recipes,materials.land):undefined
+  const paintedRecipes=disposePaint&&phase04bScene?phase04bScene.recipes:streamPaint?
+    await fetch('/assets/phase04/pilot/'+tileId+'.json',{signal:lifetime.signal}).then(async r=>{
+      if(!r.ok)return
+      const data=await r.json()
+      return new Map(Object.entries(data.recipes).map(([id,value])=>[Number(id.split(':').pop()),value as import('./phase04b/types').BuildingRecipe]))
+    }).catch(()=>undefined):undefined
+  const paving=paintedRecipes?paintForecourt(geography,structure,paintedRecipes,materials.land):undefined
   await step('architecture','traveler')
   const living=await buildLivingSurfaces(root,geography,structure,materials,appearances,placements,slice,residential,
-    dev.get('phase03e4b')==='off'?undefined:{debug:dev.get('port-debug')})
+    dev.get('phase03e4b')==='off'?undefined:{debug:dev.get('port-debug')},deferred)
   const ground=createSurfaceClassification(geography,structure)
   const isPaved=(point:number[])=>paving?.isPaved(point)||living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
   const bark=await materials.getMaterial('bark')
@@ -245,7 +279,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   measure('scenery-inline',clock)
 
   const scene={
-    root,cell,manifest,height,structure,spawn,profile,appearances,living,slice,groves,
+    root,cell,manifest,height,structure,spawn,profile,appearances,living,slice,groves,streaming,chunkTimings:built?.timings,
     get vegetationStats(){return landscape?.vegetationStats},
     phase04b:phase04bScene?{stats:phase04bScene.stats,recipes:phase04bScene.recipes}:undefined,
     facadeFinishes:architecture.facadeFinishes,residential,buildingLod:architecture.stats,
@@ -258,13 +292,19 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
      *  attached (avoids a first-draw stall). Safe to call once. */
     async finishDetails(options:{prepare?:(part:THREE.Object3D)=>Promise<void>;progress?:(done:number,total:number,name:string)=>void;budgetMs?:number}={}){
       if(detailsDone)return
-      const budget=options.budgetMs??6,stop=()=>disposed
+      const budget=options.budgetMs??(streaming?3:6),stop=()=>disposed
       const parts:[string,(g:THREE.Group)=>void|Promise<void>][]=[
         ['nearby-planting',async g=>{landscape=await runSliced(nearbySteps(g),budget,stop)}],
         ['meadow',async g=>{vegetation=await runSliced(grassSteps(g),budget,stop);if(!disposed){const t=performance.now();blendGround();measure('detail:blend-ground',t)}}],
         ['road-details',async g=>{const art=await runSliced(roadSteps(g),budget,stop);if(art){roadArt=art;surfaceAudit.decals=art.placements}}],
         ['neighbour-previews',addNeighbourPreviews],
       ]
+      if(deferred){
+        parts.unshift(['paving',async g=>{await runSliced(living.visualSteps(g),budget,stop)}])
+        if(materials.groundArt.enabled)parts.unshift(['terrain-detail',async ()=>{
+          surfaceAudit.terrain=await runSliced(terrainDetailSteps(structure.terrain,geography,structure),budget,stop)??null
+        }])
+      }
       root.add(details)
       for(let i=0;i<parts.length;i++){
         await nextFrame()
@@ -286,7 +326,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
       }
       detailsDone=true
     },
-    update(seconds:number,camera:THREE.Camera,overview:boolean){
+    update(seconds:number,camera:THREE.Camera,overview:boolean,viewer?:StreamView){
+      if(viewer)streaming?.update(viewer,seconds)
       environment.update(seconds)
       architecture.update(camera,overview)
       phase04bScene?.update(camera,overview)
@@ -297,6 +338,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
       vegetation?.update(seconds,camera,overview)
     },
     dispose(){
+      if(disposed)return
+      lifetime.abort()
       disposed=true
       for(const mesh of indexedSurfaces)disposeBoundsTree.call(mesh.geometry)
       collectMaterials(root)

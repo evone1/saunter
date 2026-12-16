@@ -1,0 +1,9 @@
+# Phase 04C-F 串流與首次探索
+
+## 2026-12-16｜契約確認與執行期
+
+- 基準 b7ccffb。f7680b8 在 HANDOFF 確認 04C-B，登記共用模組鎖。Claude 的契約、匯出器、測試、配方與原始 GIS 均未改動。執行 export-chunks.mjs --publish，11 個索引與 data-src 一致。契約與 TypeScript 策略各 78/78。
+- 新增 src/scene/streaming，包含分區排程、量體、快取、建築產生器、Worker。建築歸屬沿用完整足印面積質心，跨格鄰牆查詢仍用整格。先整格建立碰撞、門檻、地形、道路及量體。每格共用圖幅 Kit 材質，幾何資料用 transferable 傳回；切換時同步隱藏量體，離開範圍先還原量體再延遲釋放。
+- 開發模式 phase04b=tile&phase04c-stream=on，另加 phase04e=on 才開白沙港全格手繪。索引缺失回一次建立。chunk-failure=on 僅供故障測試。關閉用 phase04c-stream=off，移除參數回正式版。04B pilot 與 04C-E 原型仍獨立。
+- 首輪 CPU 側錄見 artifacts/phase04c/04c-f/profile-*.json，熱點有紋理上傳、岸距查詢、地表裁切、角色蒙皮。將地表視覺網格和細部上色分幀延後，整格碰撞保持同步。地表邊界用完整含洞線段索引，只有整個包圍圓在陸地內才略過土地裁切。
+- 測試使用 5183 和 9253，SAUNTER_DEV_URL=http://127.0.0.1:5183/、SAUNTER_CDP_PORT=9253。node scripts/phase04c/benchmark-f.mjs 按輪、設定與測項即時落盤，完成標記 complete=true 的檔不重跑。probe-* 為短測，不進入驗收。正式建置通過，vue-tsc 暫為 11 項。尚待三輪量測、快速取消與卸載、跨圖幅、碰撞、UI、最終結論。

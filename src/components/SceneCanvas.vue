@@ -469,6 +469,19 @@ async function prepareForDraw(object:THREE.Object3D,progress?:(done:number,total
   }
   progress?.(done,textures.size)
 }
+const streamStatus=ref('')
+const lastViewer=new THREE.Vector2()
+let lastStreamTick=0
+function streamView(timestamp:number){
+  if(!islandGeneration?.streaming||!player)return
+  const x=player.position.x,n=-player.position.z,ms=timestamp-lastStreamTick
+  const velocity:[number,number]=[0,0]
+  if(ms>0&&ms<200&&Math.hypot(x-lastViewer.x,n-lastViewer.y)<1){
+    velocity[0]=(x-lastViewer.x)*1000/ms;velocity[1]=(n-lastViewer.y)*1000/ms
+  }
+  lastStreamTick=timestamp;lastViewer.set(x,n)
+  return {position:[x,n] as [number,number],velocity,overview:props.gridView==='overview',frameMs:ms}
+}
 async function buildGeographicGridScene(){
   const load=++gridLoad
   gridError.value=''
@@ -492,7 +505,35 @@ async function buildGridSceneData(load:number){
  // when the spawn needs it.
  const travelerReady=loadTravelerAsset()
  travelerReady.catch(()=>{})
- const assembled=await loadIslandScene(props.selectedGridId,sceneModels,'liu-qiu',{stage:id=>{if(isCurrent())setLoadStage(id)},alive:isCurrent,deferDetails:true})
+ const compiled=new WeakSet<THREE.Material>()
+ const uploaded=new WeakSet<THREE.Texture>()
+ async function prepareChunk(object:THREE.Object3D,signal:AbortSignal){
+   if(signal.aborted||!isCurrent())return
+   // Compile unseen materials in small batches. The first call discovers shadow
+   // programs, so leave the rest for the next animation frame.
+   const pending=object.children.filter(o=>o instanceof THREE.Mesh&&!compiled.has(o.material))
+   for(let i=0;i<pending.length;i+=2){
+     if(signal.aborted||!isCurrent())return
+     const part=new THREE.Group()
+     for(const o of pending.slice(i,i+2))part.add(o.clone(false))
+     await renderer.compileAsync(part,camera,scene)
+     for(const m of part.children)if(m instanceof THREE.Mesh)compiled.add(m.material)
+     if(i+2<pending.length)await frameDone()
+   }
+   const textures=new Set<THREE.Texture>()
+   object.traverse(node=>{
+     if(node instanceof THREE.Mesh)for(const value of Object.values(node.material))
+       if(value instanceof THREE.Texture&&!uploaded.has(value))textures.add(value)
+   })
+   let count=0,bytes=0
+   for(const tex of textures){
+     const size=(tex.image?.width??0)*(tex.image?.height??0)*4
+     if(count>=2||bytes+size>4194304){await frameDone();count=0;bytes=0}
+     if(signal.aborted||!isCurrent())return
+     renderer.initTexture(tex);uploaded.add(tex);bytes+=size;count++
+   }
+ }
+ const assembled=await loadIslandScene(props.selectedGridId,sceneModels,'liu-qiu',{prepareChunk,stage:id=>{if(isCurrent())setLoadStage(id)},alive:isCurrent,deferDetails:true})
  if(!isCurrent()||props.selectedGridId!==assembled.cell.id){assembled.dispose();return}
  markLoad('coreWorldReady')
  setLoadStage('traveler')
@@ -564,13 +605,25 @@ async function buildGridSceneData(load:number){
  Object.assign(loadView,{status:'ready',progress:1,background:true})
  publishLoad()
  const generation=assembled
+ streamStatus.value=''
+ let backgroundDone=false
+ const streaming=assembled.streaming
+ if(streaming){
+   streaming.onProgress(p=>{
+     if(!isCurrent())return
+     loadView.background=!backgroundDone||!p.settled
+     streamStatus.value='分區 '+p.nearReady+'/'+p.nearWanted+'，失敗 '+p.failed
+   })
+   streaming.start([start[0],start[1]])
+ }
  void assembled.finishDetails({
    prepare:part=>prepareForDraw(part,undefined,()=>isCurrent()&&islandGeneration===generation),
    progress:(done,total,name)=>{if(name==='meadow'&&islandGeneration===generation)markLoad('nearbyDetailReady')},
  }).then(()=>{
    if(!isCurrent()||islandGeneration!==generation)return
    markLoad('backgroundComplete')
-   loadView.background=false
+   backgroundDone=true
+   loadView.background=streaming?!streaming.progress().settled:false
    finishGridDiagnostics()
  }).catch(error=>{console.warn('Background scenery detail failed',error);if(islandGeneration===generation){loadView.background=false;finishGridDiagnostics()}})
  function finishGridDiagnostics(){
@@ -672,7 +725,7 @@ function animate(timestamp=performance.now()){
  if(props.mode==='grid'&&gridPlayerCollider&&player)gridPlayerCollider.position.copy(player.position).add(new THREE.Vector3(0,.35,0))
  if(props.mode==='grid'&&props.gridView==='overview'&&activeGridScene){const horizontal=cameraDistance*Math.cos(cameraPitch),offset=new THREE.Vector3(Math.sin(cameraYaw)*horizontal,cameraDistance*Math.sin(cameraPitch),Math.cos(cameraYaw)*horizontal);camera.position.lerp(gridOverviewTarget.clone().add(offset),.12);camera.lookAt(gridOverviewTarget)}
  if(props.mode==='island'&&island){island.rotation.y+=.0006}
- if(gridCameraHelper&&debugGIS.value)gridCameraHelper.update();islandGeneration?.update(timestamp/1000,camera,props.gridView==='overview');if(poiInteraction&&player&&host.value){
+ if(gridCameraHelper&&debugGIS.value)gridCameraHelper.update();islandGeneration?.update(timestamp/1000,camera,props.gridView==='overview',streamView(timestamp));if(poiInteraction&&player&&host.value){
    poiMarkers.value=poiInteraction.update(timestamp,camera,player.position,host.value.clientWidth,host.value.clientHeight,{
      overview:props.gridView==='overview',show:props.showPois,paused:props.poiPaused,grounded:!airborne,
      selected:props.selectedPoi,route:props.poiRoute,
@@ -790,7 +843,7 @@ function gridMovementSnapshot(){return{gridId:activeGridScene?.id||'',position:p
 const debugGridTools=import.meta.env.DEV?{findWalkablePoints:findGridWalkablePoints,placePlayer:debugPlaceGridPlayer,walk:debugWalkGrid,findMergedBoundaryCrossing,findBuildingApproachCase,findCoastApproachCase,probe:(east:number,north:number)=>gridBlockReason([east,north])}:undefined
 defineExpose({loadView,islandLoad,retryIsland,retryGridScene,resetMovement,focusIslandAt,gridError,gridDiagnostics,debugGIS,movementDiagnostic,gridMovementSnapshot,debugGridTools,gridAvatarStatus})
 </script>
-<template>   <div ref="host" class="scene-canvas">     <div ref="mapHost" class="geographic-map" v-show="mode === 'island'"></div>     <Teleport to="body">       <div v-if="mode === 'grid' && debugGIS && gridDiagnostics" class="gis-debug-panel">         <b>GIS 移動診斷 · {{ gridDiagnostics.gridId }}（F3 切換）</b>         <small>地形：{{ gridDiagnostics.terrainVertices }} 頂點 / {{ gridDiagnostics.terrainTriangles }} 三角形；高程樣本 {{ gridDiagnostics.terrainSamples }}，缺值 {{ gridDiagnostics.terrainNull }}，回退高度 {{ gridDiagnostics.terrainFallback === null ? '無' : gridDiagnostics.terrainFallback.toFixed(2) + 'm' }}</small>         <small>道路：{{ gridDiagnostics.roadWays }} 條 / {{ gridDiagnostics.roadMeshes }} 個網格；建物：{{ gridDiagnostics.buildingInput }} 棟 / {{ gridDiagnostics.buildingMeshes }} 個網格；失敗 {{ gridDiagnostics.buildingFailures }} 棟</small>         <small>陸地範圍 {{ gridDiagnostics.landRange }} · 場景範圍 {{ gridDiagnostics.sceneBounds }}</small>         <small>出生位置 {{ gridDiagnostics.spawn }} · {{ gridDiagnostics.camera }}</small>         <small>移動判定：<strong>{{ movementDiagnostic.reason }}</strong> · 預計位置 {{ movementDiagnostic.candidate }} · 坡度 {{ movementDiagnostic.grade }} · 道路距離 {{ movementDiagnostic.roadDistance }}</small>         <small>WASD / 方向鍵移動；F3 顯示診斷；可行走陸地不受道路資料限制</small>         <small>Render {{ gridDiagnostics.drawCalls }} calls · {{ gridDiagnostics.geometries }} geometries · {{ gridDiagnostics.triangles }} triangles</small>         <small v-if="gridError" class="grid-scene-error">{{ gridError }}</small>       </div>     </Teleport>     <PoiMarkers v-if="mode==='grid' && showPois" :markers="poiMarkers" :favorites="favorites" :visited="poiVisited" :route="poiRoute" :selected="poiPaused?selectedPoi:''" @open="openScenePoi" />
+<template>   <div ref="host" class="scene-canvas">     <div ref="mapHost" class="geographic-map" v-show="mode === 'island'"></div>     <Teleport to="body">       <div v-if="mode === 'grid' && debugGIS && gridDiagnostics" class="gis-debug-panel"><small v-if="streamStatus">{{ streamStatus }}</small>         <b>GIS 移動診斷 · {{ gridDiagnostics.gridId }}（F3 切換）</b>         <small>地形：{{ gridDiagnostics.terrainVertices }} 頂點 / {{ gridDiagnostics.terrainTriangles }} 三角形；高程樣本 {{ gridDiagnostics.terrainSamples }}，缺值 {{ gridDiagnostics.terrainNull }}，回退高度 {{ gridDiagnostics.terrainFallback === null ? '無' : gridDiagnostics.terrainFallback.toFixed(2) + 'm' }}</small>         <small>道路：{{ gridDiagnostics.roadWays }} 條 / {{ gridDiagnostics.roadMeshes }} 個網格；建物：{{ gridDiagnostics.buildingInput }} 棟 / {{ gridDiagnostics.buildingMeshes }} 個網格；失敗 {{ gridDiagnostics.buildingFailures }} 棟</small>         <small>陸地範圍 {{ gridDiagnostics.landRange }} · 場景範圍 {{ gridDiagnostics.sceneBounds }}</small>         <small>出生位置 {{ gridDiagnostics.spawn }} · {{ gridDiagnostics.camera }}</small>         <small>移動判定：<strong>{{ movementDiagnostic.reason }}</strong> · 預計位置 {{ movementDiagnostic.candidate }} · 坡度 {{ movementDiagnostic.grade }} · 道路距離 {{ movementDiagnostic.roadDistance }}</small>         <small>WASD / 方向鍵移動；F3 顯示診斷；可行走陸地不受道路資料限制</small>         <small>Render {{ gridDiagnostics.drawCalls }} calls · {{ gridDiagnostics.geometries }} geometries · {{ gridDiagnostics.triangles }} triangles</small>         <small v-if="gridError" class="grid-scene-error">{{ gridError }}</small>       </div>     </Teleport>     <PoiMarkers v-if="mode==='grid' && showPois" :markers="poiMarkers" :favorites="favorites" :visited="poiVisited" :route="poiRoute" :selected="poiPaused?selectedPoi:''" @open="openScenePoi" />
     <div class="view-controls" :class="{'is-waiting':mode==='grid'&&loadView.status!=='ready'}" :aria-hidden="mode==='grid'&&loadView.status!=='ready'" @pointerdown.stop @click.stop>
       <button v-if="mode==='grid'" class="poi-toggle" type="button" :aria-pressed="showPois"
         :title="showPois?'隱藏景點':'顯示景點'" :aria-label="showPois?'隱藏景點':'顯示景點'" @click="emit('toggle-pois')"><PoiIcon/></button>       <button title="放大" @click="adjustView('in')">＋</button>       <button title="縮小" @click="adjustView('out')">−</button>       <i></i>       <button title="向左旋轉" @click="adjustView('left')">↶</button>       <button title="向右旋轉" @click="adjustView('right')">↷</button>       <button title="重設視角" @click="adjustView('reset')"><svg class="view-reset-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1.25"/></svg></button>     </div>   </div> </template>

@@ -12,7 +12,7 @@ type Palette={near:Map<string,THREE.Material>;far:Map<string,THREE.Material>;win
 export const paintings=new WeakMap<StyleProfile,Palette>()
 
 // One palette per pilot. The style object is unique to this scene generation.
-export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshStandardMaterial;cells:FacadeAtlas['cells']}){
+export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshStandardMaterial;cells:FacadeAtlas['cells']},streamed=false){
   const maps:THREE.Texture[]=[]
   const palette:Palette={near:new Map(),far:new Map(),windows:atlas?.cells??{}}
   const dispose=()=>{
@@ -27,10 +27,11 @@ export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshSt
     if(manifest.styleProfileId!==style.id)throw Error('Style mismatch')
     const loader=new THREE.TextureLoader()
     const tasks=Object.entries(ids).flatMap(([key,id])=>{
-      const levels:('near'|'far')[]=key==='ridge'||key==='beam'?['near']:['near','far']
+      const levels:('near'|'far')[]=streamed||key==='ridge'||key==='beam'?['near']:['near','far']
       return levels.map(async level=>{
         const entry=manifest.textures['p04-'+id+'-v1']
-        const map=await loader.loadAsync(entry[level])
+        const compact=streamed&&(key==='beam'||key==='ridge')
+        const map=await loader.loadAsync(entry[compact?'far':level])
         maps.push(map)
         map.colorSpace=THREE.SRGBColorSpace
         map.wrapS=entry.wrapS==='repeat'?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping
