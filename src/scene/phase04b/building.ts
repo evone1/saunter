@@ -383,7 +383,8 @@ export function buildShelter(kit:Kit,low:Kit,input:BuildInput){
   for(let i=0;i<nu;i++)for(const s of [-1,1]){
     const p=C(-hl+2*hl*i/(nu-1),s*hw)
     kit.box(temple?(paintings.has(kit.style)?'ornament':'plaster'):'metal',v3(p[0],p[1],(input.foundation+h)/2),ax,.22,h-input.foundation,.22,post,'flat')
-    kit.box('stone',v3(p[0],p[1],input.base+.1),ax,.36,.2,.36,'#a7a39a','flat')
+    const foot=paintings.has(kit.style)?Math.max(.2,input.base+.2-input.foundation):.2
+    kit.box('stone',v3(p[0],p[1],input.base+.2-foot/2),ax,.36,foot,.36,'#a7a39a','flat')
   }
   for(const s of [-1,1]){const p=C(0,s*hw);kit.box('metal',v3(p[0],p[1],h-.12),ax,2*hl+.2,.24,.14,post,'flat')}
   for(let i=0;i<nu;i++){const p=C(-hl+2*hl*i/(nu-1),0);kit.box('metal',v3(p[0],p[1],h-.1),cr,2*hw+.2,.18,.12,post,'flat')}
@@ -393,7 +394,7 @@ export function buildShelter(kit:Kit,low:Kit,input:BuildInput){
       panel(kit,'beam',[v3(...a,h-.24),v3(...b,h-.24),v3(...b,h),v3(...a,h)],[0,.22,Math.round(2*hl*.56/(2.15*.24)),.78])
     }
   }
-  kit.polygon('stone',ring,input.base+.06,'#c9c2b4')
+  if(!paintings.has(kit.style))kit.polygon('stone',ring,input.base+.06,'#c9c2b4')
   pitchedRoof(kit,ring,h,temple?'gabled-tile':'gabled-metal',temple?'tile-roof':'metal-roof',temple?'#e48d63':pal.accent??'#7d9a9c',temple?'plaster':'metal-wall',temple?'#c4533f':pal.accent??'#7d9a9c',rng(r.seed),
     temple?{key:'wood',tint:'#d9b48c'}:{key:'metal-wall',tint:'#c9cfcc'})
   low.polygon('metal-roof',ring,h+.4,pal.accent??'#7d9a9c')

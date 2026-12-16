@@ -7,3 +7,9 @@
 - 修改 islandScene.ts、phase04b/{paint,kit,building,temple}.ts，新增 scripts/phase04c/capture-e.mjs。未改 Kit 公開介面。
 - artifacts/phase04c/04c-e/{before,pilot} 保存首輪相機與縮圖。兩版 35 棟、0 失敗。初測 vue-tsc 14 個既有錯誤。檢視後補上拜亭兩側封簷與收邊。
 - 下一步為地表遮罩、補拍被拜亭遮住的主殿、效能與回歸。執行腳本前設 SAUNTER_DEV_URL=http://127.0.0.1:5183/、SAUNTER_CDP_PORT=9253。
+
+## 廟埕與街屋前地坪
+
+- 接續 783c84c，修改 islandScene.ts、phase04b/building.ts，新增 phase04b/forecourt.ts。地形 shader 混入 regional-inference 遮罩，不增加碰撞面。保留明確地表、港水與道路。沿街路緣與排水槽是視覺暗帶。
+- 第一輪會把開放式拜亭視為室內，柱腳旁仍殘留草帶。修正後廟埕遮罩 6,405 格，街屋 10,454 格，每格邊長約 0.266 m。以實際瀏覽器確認柱腳旁的草帶已消失。型別初檢 14 個既有錯誤。
+- 首輪彩繪卡在主殿脊線旁與原幾何燕尾並列，下一步收掉重複尾端，補拍樑帶與屋脊，交錯量測並跑回歸。
