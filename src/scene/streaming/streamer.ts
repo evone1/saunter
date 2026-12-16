@@ -52,7 +52,7 @@ export function createChunkStreamer({index,root,massing,builders,resources,signa
     failures++
     record(id,'failed',performance.now()-t.began)
     clear(id);move(t,'fail')
-    t.retryAt=now+(retryDelayS(t.attempts++)??0)
+    t.retryAt=now+(retryDelayS(++t.attempts)??0)
     if(t.attempts>=3){move(t,'abandon');t.abandoned=true}
   }
   function stats(){

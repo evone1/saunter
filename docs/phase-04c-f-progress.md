@@ -12,3 +12,8 @@
 - 在 1ba65c6 完成三輪九組的 perf、白沙港 52 區覆蓋、故障注入與正式版回歸。比較 04B 整格與串流冷載 17.19 → 9.99 秒，P99 與長幀未過。初次跨幅測試發現兩幅退回一次建立，保留 lifecycle-before-fragments.json 和 resources-before-fragments.json。
 - src/scene/streaming/buildings.ts、islandScene.ts 新增只讀執行期篩選，與 buildStructure 對 <0.05 m² 碎片的規則相同，白沙港不經篩選。reefShelf.ts 僅補裁切型別。相同 vue-tsc 基準 14，現在 9。npm run build 通過。原索引與來源未改。
 - 重跑 lifecycle-f、regress-f stream。UI 初次 26/27，轉場時搜尋輸入未送達，留檔 ui-before-wait.json，下一步重測 UI、確認卸載及更新驗收結論。
+
+## 2026-12-16｜同步重試契約
+
+- 825068c 已修正兩張圖幅，回歸 11/11 實際啟用串流。2dadd6c 整合 cfea16f，policy.ts、streamer.ts 的 retryDelayS 改用第 1 次失敗起算，重試間隔維持 1 秒、4 秒，第 3 次放棄。手繪街區正常路徑未改排程。
+- 78/78 契約及 TS 策略、27/27 地區、66/66 Gate、32 筆零阻擋。故障注入 7 區共 21 次失敗，保留量體。scene:check、build 通過，vue-tsc 9 項。待彙總硬性門檻與釋放鎖定。

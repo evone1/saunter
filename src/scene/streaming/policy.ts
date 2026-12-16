@@ -96,5 +96,5 @@ export function frameBudget(index:SceneChunkIndex, { moving, lastFrameMs }:{movi
   return moving ? f.buildMsMoving : f.buildMsIdle
 }
 
-/** Retry back-off after a failed build: 1 s, 4 s, 16 s, then abandon (chunk stays on massing). */
-export const retryDelayS = (attempt:number) => attempt >= 3 ? null : 4 ** attempt
+/** Retry back-off after a failed build: 1 s, 4 s, then abandon (chunk stays on massing). */
+export const retryDelayS = (failures:number) => failures >= 3 ? null : 4 ** (failures - 1)
