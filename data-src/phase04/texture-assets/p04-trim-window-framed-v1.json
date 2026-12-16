@@ -1,0 +1,1170 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-trim-window-framed-v1",
+  "label": "有框窗戶 trim（7 種窗＋鐵窗合成 9 格）",
+  "kind": "trim",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-trim-window-framed-v1",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-trim-window-framed-v1.png",
+    "sha256": "a45169b9ccff9fe4c529a442adb58c30f12397a7a317dfe32801b4576a0c6c6c",
+    "size": [
+      1254,
+      1254
+    ],
+    "format": "png",
+    "alpha": true
+  },
+  "derivedFrom": [
+    "p04-trim-ironwork-v1"
+  ],
+  "processing": [
+    {
+      "step": "segment",
+      "params": {
+        "windows": 8,
+        "method": "connected components of alpha > 127, row-major"
+      }
+    },
+    {
+      "step": "core-crop",
+      "params": {
+        "rule": "shrink each edge until >= 98% of its pixels have alpha >= 200"
+      },
+      "note": "drops the soft halo and the sill / cap overhang ends so every cell is a full rectangle"
+    },
+    {
+      "step": "exclude",
+      "params": {
+        "cells": [
+          "awning-open"
+        ]
+      },
+      "note": "open top-hung sash is drawn in perspective (spec: orthographic); not packed"
+    },
+    {
+      "step": "flatten",
+      "params": {
+        "alpha": "set to 255 after colour bleed from alpha >= 200"
+      }
+    },
+    {
+      "step": "grille-composite",
+      "params": {
+        "vbar": [
+          "alu-slider",
+          "alu-slider-transom",
+          "wood-4pane",
+          "louvre",
+          "alu-transom-large",
+          "enclosed-balcony",
+          "alu-tall-narrow"
+        ],
+        "hbar": [
+          "alu-slider",
+          "alu-slider-transom"
+        ],
+        "scale": "world metres of both cells (window heightM, grille pitch)"
+      },
+      "note": "derived from p04-trim-ironwork-v1"
+    },
+    {
+      "step": "atlas-pack",
+      "params": {
+        "size": [
+          2048,
+          2048
+        ],
+        "slotPx": 512,
+        "contentFitPx": 384,
+        "paddingPx": 64,
+        "padding": "clamp",
+        "resize": "lanczos per channel"
+      }
+    },
+    {
+      "step": "encode",
+      "params": {
+        "format": "webp",
+        "quality": 90,
+        "alpha": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-trim-window-framed-v1/base-color.webp",
+      "sha256": "6ce7d581d7e266a16d9284cbd6e7163ee18813123452af44ad015a96587c67e7",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 276108
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-trim-window-framed-v1/base-color-far.webp",
+      "sha256": "cc525abe45e72e506a31fd8967b02a27e0914e9d6157ca4d3dd74bac1f847145",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 96002
+    }
+  ],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "townhouse.window (LOD1 framed window, replaces glazing atlas in the window batch)",
+      "townhouse.window (LOD0 only for types without geometry: wood-4pane, louvre)"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "nearFar": {
+      "near": "base-color.webp：LOD0 卡片、LOD1 近端（< 約 90 m）",
+      "far": "base-color-far.webp：半解析度＝mip level 1；低畫質設定或只用 LOD1（≥ 40 m）時可只載入 far"
+    },
+    "notes": [
+      "一個窗洞：寬 / 高比接近 cells[].moduleM 的格子，或依寬度重複整數個模組；UV 對應 cells[].content。",
+      "不透明，和既有 window 批次共用（取代玻璃圖集時批次不增加）。"
+    ]
+  },
+  "atlasLayout": {
+    "slotPx": 512,
+    "paddingPx": 64,
+    "paddingMode": "clamp",
+    "maxMipLevel": 6,
+    "mipFilter": "box",
+    "notes": [
+      "slots 512 px aligned to their size; content fitted in 384 px (aspect kept); padding ≥ 64 px → bleed-free to mip level 6 (slot 8 px, padding 1 px)",
+      "runtime must cap the chain at maxMipLevel (WebGL2: upload levels 0..maxMipLevel via texture.mipmaps, or TEXTURE_MAX_LEVEL)"
+    ]
+  },
+  "cells": [
+    {
+      "id": "alu-slider",
+      "label": "鋁框雙扇橫拉窗",
+      "slot": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        64,
+        85,
+        384,
+        341
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper"
+      ],
+      "sourceBox": [
+        31,
+        263,
+        335,
+        533
+      ],
+      "measured": {
+        "componentBox": [
+          29,
+          262,
+          336,
+          534
+        ],
+        "aspect": 1.126,
+        "trimmedFromComponentPx": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "semiTransparentInsideCore": 82020,
+        "frame": {
+          "leftPx": 20,
+          "rightPx": 20,
+          "topPx": 27,
+          "bottomPx": 33,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          161,
+          177,
+          172
+        ]
+      }
+    },
+    {
+      "id": "alu-slider-transom",
+      "label": "鋁框橫拉窗＋上氣窗",
+      "slot": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        608,
+        64,
+        320,
+        384
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached"
+      ],
+      "sourceBox": [
+        368,
+        208,
+        651,
+        548
+      ],
+      "measured": {
+        "componentBox": [
+          367,
+          207,
+          652,
+          549
+        ],
+        "aspect": 0.832,
+        "trimmedFromComponentPx": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "semiTransparentInsideCore": 96217,
+        "frame": {
+          "leftPx": 17,
+          "rightPx": 18,
+          "topPx": 24,
+          "bottomPx": 30,
+          "leftRightDiffPct": 5.6
+        },
+        "meanRGB": [
+          163,
+          179,
+          176
+        ]
+      }
+    },
+    {
+      "id": "wood-4pane",
+      "label": "木框四分格窗",
+      "slot": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1113,
+        64,
+        334,
+        384
+      ],
+      "moduleM": [
+        1.045,
+        1.2
+      ],
+      "tags": [
+        "old-house",
+        "detached",
+        "temple-annex"
+      ],
+      "sourceBox": [
+        685,
+        237,
+        955,
+        547
+      ],
+      "measured": {
+        "componentBox": [
+          681,
+          236,
+          960,
+          547
+        ],
+        "aspect": 0.871,
+        "trimmedFromComponentPx": [
+          4,
+          1,
+          5,
+          0
+        ],
+        "semiTransparentInsideCore": 83439,
+        "frame": {
+          "leftPx": 27,
+          "rightPx": 27,
+          "topPx": 42,
+          "bottomPx": 36,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          164,
+          159,
+          139
+        ]
+      }
+    },
+    {
+      "id": "louvre",
+      "label": "玻璃百葉窗（浴室）",
+      "slot": [
+        1536,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1660,
+        64,
+        264,
+        384
+      ],
+      "moduleM": [
+        0.55,
+        0.8
+      ],
+      "tags": [
+        "bathroom",
+        "small-opening"
+      ],
+      "sourceBox": [
+        996,
+        225,
+        1219,
+        549
+      ],
+      "measured": {
+        "componentBox": [
+          994,
+          225,
+          1221,
+          550
+        ],
+        "aspect": 0.688,
+        "trimmedFromComponentPx": [
+          2,
+          0,
+          2,
+          1
+        ],
+        "semiTransparentInsideCore": 72240,
+        "frame": {
+          "leftPx": 30,
+          "rightPx": 27,
+          "topPx": 27,
+          "bottomPx": 28,
+          "leftRightDiffPct": 10.0
+        },
+        "meanRGB": [
+          163,
+          176,
+          168
+        ]
+      }
+    },
+    {
+      "id": "alu-transom-large",
+      "label": "大片固定窗＋三格氣窗",
+      "slot": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        126,
+        576,
+        260,
+        384
+      ],
+      "moduleM": [
+        1.219,
+        1.8
+      ],
+      "tags": [
+        "detached",
+        "ground-floor",
+        "large-block"
+      ],
+      "sourceBox": [
+        36,
+        662,
+        304,
+        1058
+      ],
+      "measured": {
+        "componentBox": [
+          30,
+          659,
+          308,
+          1059
+        ],
+        "aspect": 0.677,
+        "trimmedFromComponentPx": [
+          6,
+          3,
+          4,
+          1
+        ],
+        "semiTransparentInsideCore": 106125,
+        "frame": {
+          "leftPx": 12,
+          "rightPx": 12,
+          "topPx": 11,
+          "bottomPx": 54,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          162,
+          178,
+          168
+        ]
+      }
+    },
+    {
+      "id": "enclosed-balcony",
+      "label": "封閉陽台鋁窗（含下方鋁板）",
+      "slot": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        576,
+        604,
+        384,
+        327
+      ],
+      "moduleM": [
+        2.583,
+        2.2
+      ],
+      "tags": [
+        "balcony-enclosure",
+        "townhouse"
+      ],
+      "sourceBox": [
+        343,
+        710,
+        728,
+        1038
+      ],
+      "measured": {
+        "componentBox": [
+          331,
+          700,
+          740,
+          1047
+        ],
+        "aspect": 1.174,
+        "trimmedFromComponentPx": [
+          12,
+          10,
+          12,
+          9
+        ],
+        "semiTransparentInsideCore": 126175,
+        "frame": {
+          "leftPx": 22,
+          "rightPx": 24,
+          "topPx": 46,
+          "bottomPx": 131,
+          "leftRightDiffPct": 8.3
+        },
+        "meanRGB": [
+          181,
+          185,
+          173
+        ]
+      }
+    },
+    {
+      "id": "alu-tall-narrow",
+      "label": "細長鋁窗",
+      "slot": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        1210,
+        576,
+        140,
+        384
+      ],
+      "moduleM": [
+        0.657,
+        1.8
+      ],
+      "tags": [
+        "townhouse",
+        "stair"
+      ],
+      "sourceBox": [
+        771,
+        677,
+        906,
+        1047
+      ],
+      "measured": {
+        "componentBox": [
+          766,
+          676,
+          911,
+          1047
+        ],
+        "aspect": 0.365,
+        "trimmedFromComponentPx": [
+          5,
+          1,
+          5,
+          0
+        ],
+        "semiTransparentInsideCore": 49790,
+        "frame": {
+          "leftPx": 27,
+          "rightPx": 27,
+          "topPx": 35,
+          "bottomPx": 46,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          183,
+          188,
+          175
+        ]
+      }
+    },
+    {
+      "id": "alu-slider-vbar",
+      "label": "鋁框雙扇橫拉窗＋直條鐵窗",
+      "slot": [
+        1536,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        1600,
+        597,
+        384,
+        341
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "grille-vbar"
+      ],
+      "sourceBox": [
+        31,
+        263,
+        335,
+        533
+      ],
+      "measured": {
+        "componentBox": [
+          29,
+          262,
+          336,
+          534
+        ],
+        "aspect": 1.126,
+        "trimmedFromComponentPx": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "semiTransparentInsideCore": 82020,
+        "frame": {
+          "leftPx": 20,
+          "rightPx": 20,
+          "topPx": 27,
+          "bottomPx": 33,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          161,
+          177,
+          172
+        ]
+      }
+    },
+    {
+      "id": "alu-slider-transom-vbar",
+      "label": "鋁框橫拉窗＋上氣窗＋直條鐵窗",
+      "slot": [
+        0,
+        1024,
+        512,
+        512
+      ],
+      "content": [
+        96,
+        1088,
+        320,
+        384
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached",
+        "grille-vbar"
+      ],
+      "sourceBox": [
+        368,
+        208,
+        651,
+        548
+      ],
+      "measured": {
+        "componentBox": [
+          367,
+          207,
+          652,
+          549
+        ],
+        "aspect": 0.832,
+        "trimmedFromComponentPx": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "semiTransparentInsideCore": 96217,
+        "frame": {
+          "leftPx": 17,
+          "rightPx": 18,
+          "topPx": 24,
+          "bottomPx": 30,
+          "leftRightDiffPct": 5.6
+        },
+        "meanRGB": [
+          163,
+          179,
+          176
+        ]
+      }
+    },
+    {
+      "id": "wood-4pane-vbar",
+      "label": "木框四分格窗＋直條鐵窗",
+      "slot": [
+        512,
+        1024,
+        512,
+        512
+      ],
+      "content": [
+        601,
+        1088,
+        334,
+        384
+      ],
+      "moduleM": [
+        1.045,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "old-house",
+        "detached",
+        "temple-annex",
+        "grille-vbar"
+      ],
+      "sourceBox": [
+        685,
+        237,
+        955,
+        547
+      ],
+      "measured": {
+        "componentBox": [
+          681,
+          236,
+          960,
+          547
+        ],
+        "aspect": 0.871,
+        "trimmedFromComponentPx": [
+          4,
+          1,
+          5,
+          0
+        ],
+        "semiTransparentInsideCore": 83439,
+        "frame": {
+          "leftPx": 27,
+          "rightPx": 27,
+          "topPx": 42,
+          "bottomPx": 36,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          164,
+          159,
+          139
+        ]
+      }
+    },
+    {
+      "id": "louvre-vbar",
+      "label": "玻璃百葉窗（浴室）＋直條鐵窗",
+      "slot": [
+        1024,
+        1024,
+        512,
+        512
+      ],
+      "content": [
+        1148,
+        1088,
+        264,
+        384
+      ],
+      "moduleM": [
+        0.55,
+        0.8
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "bathroom",
+        "small-opening",
+        "grille-vbar"
+      ],
+      "sourceBox": [
+        996,
+        225,
+        1219,
+        549
+      ],
+      "measured": {
+        "componentBox": [
+          994,
+          225,
+          1221,
+          550
+        ],
+        "aspect": 0.688,
+        "trimmedFromComponentPx": [
+          2,
+          0,
+          2,
+          1
+        ],
+        "semiTransparentInsideCore": 72240,
+        "frame": {
+          "leftPx": 30,
+          "rightPx": 27,
+          "topPx": 27,
+          "bottomPx": 28,
+          "leftRightDiffPct": 10.0
+        },
+        "meanRGB": [
+          163,
+          176,
+          168
+        ]
+      }
+    },
+    {
+      "id": "alu-transom-large-vbar",
+      "label": "大片固定窗＋三格氣窗＋直條鐵窗",
+      "slot": [
+        1536,
+        1024,
+        512,
+        512
+      ],
+      "content": [
+        1662,
+        1088,
+        260,
+        384
+      ],
+      "moduleM": [
+        1.219,
+        1.8
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "detached",
+        "ground-floor",
+        "large-block",
+        "grille-vbar"
+      ],
+      "sourceBox": [
+        36,
+        662,
+        304,
+        1058
+      ],
+      "measured": {
+        "componentBox": [
+          30,
+          659,
+          308,
+          1059
+        ],
+        "aspect": 0.677,
+        "trimmedFromComponentPx": [
+          6,
+          3,
+          4,
+          1
+        ],
+        "semiTransparentInsideCore": 106125,
+        "frame": {
+          "leftPx": 12,
+          "rightPx": 12,
+          "topPx": 11,
+          "bottomPx": 54,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          162,
+          178,
+          168
+        ]
+      }
+    },
+    {
+      "id": "enclosed-balcony-vbar",
+      "label": "封閉陽台鋁窗（含下方鋁板）＋直條鐵窗",
+      "slot": [
+        0,
+        1536,
+        512,
+        512
+      ],
+      "content": [
+        64,
+        1628,
+        384,
+        327
+      ],
+      "moduleM": [
+        2.583,
+        2.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "balcony-enclosure",
+        "townhouse",
+        "grille-vbar"
+      ],
+      "sourceBox": [
+        343,
+        710,
+        728,
+        1038
+      ],
+      "measured": {
+        "componentBox": [
+          331,
+          700,
+          740,
+          1047
+        ],
+        "aspect": 1.174,
+        "trimmedFromComponentPx": [
+          12,
+          10,
+          12,
+          9
+        ],
+        "semiTransparentInsideCore": 126175,
+        "frame": {
+          "leftPx": 22,
+          "rightPx": 24,
+          "topPx": 46,
+          "bottomPx": 131,
+          "leftRightDiffPct": 8.3
+        },
+        "meanRGB": [
+          181,
+          185,
+          173
+        ]
+      }
+    },
+    {
+      "id": "alu-tall-narrow-vbar",
+      "label": "細長鋁窗＋直條鐵窗",
+      "slot": [
+        512,
+        1536,
+        512,
+        512
+      ],
+      "content": [
+        698,
+        1600,
+        140,
+        384
+      ],
+      "moduleM": [
+        0.657,
+        1.8
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "stair",
+        "grille-vbar"
+      ],
+      "sourceBox": [
+        771,
+        677,
+        906,
+        1047
+      ],
+      "measured": {
+        "componentBox": [
+          766,
+          676,
+          911,
+          1047
+        ],
+        "aspect": 0.365,
+        "trimmedFromComponentPx": [
+          5,
+          1,
+          5,
+          0
+        ],
+        "semiTransparentInsideCore": 49790,
+        "frame": {
+          "leftPx": 27,
+          "rightPx": 27,
+          "topPx": 35,
+          "bottomPx": 46,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          183,
+          188,
+          175
+        ]
+      }
+    },
+    {
+      "id": "alu-slider-hbar",
+      "label": "鋁框雙扇橫拉窗＋橫條鐵窗",
+      "slot": [
+        1024,
+        1536,
+        512,
+        512
+      ],
+      "content": [
+        1088,
+        1621,
+        384,
+        341
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "grille-hbar"
+      ],
+      "sourceBox": [
+        31,
+        263,
+        335,
+        533
+      ],
+      "measured": {
+        "componentBox": [
+          29,
+          262,
+          336,
+          534
+        ],
+        "aspect": 1.126,
+        "trimmedFromComponentPx": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "semiTransparentInsideCore": 82020,
+        "frame": {
+          "leftPx": 20,
+          "rightPx": 20,
+          "topPx": 27,
+          "bottomPx": 33,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          161,
+          177,
+          172
+        ]
+      }
+    },
+    {
+      "id": "alu-slider-transom-hbar",
+      "label": "鋁框橫拉窗＋上氣窗＋橫條鐵窗",
+      "slot": [
+        1536,
+        1536,
+        512,
+        512
+      ],
+      "content": [
+        1632,
+        1600,
+        320,
+        384
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached",
+        "grille-hbar"
+      ],
+      "sourceBox": [
+        368,
+        208,
+        651,
+        548
+      ],
+      "measured": {
+        "componentBox": [
+          367,
+          207,
+          652,
+          549
+        ],
+        "aspect": 0.832,
+        "trimmedFromComponentPx": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "semiTransparentInsideCore": 96217,
+        "frame": {
+          "leftPx": 17,
+          "rightPx": 18,
+          "topPx": 24,
+          "bottomPx": 30,
+          "leftRightDiffPct": 5.6
+        },
+        "meanRGB": [
+          163,
+          179,
+          176
+        ]
+      }
+    }
+  ],
+  "review": {
+    "visual": "pass-with-notes",
+    "seamless": "not-applicable",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass",
+    "notes": [
+      "8 扇窗皆正面、乾淨、手繪質感一致；玻璃映天空、無文字、無人物。",
+      "缺項：規格的「古銅色四分格窗」與「玻璃店面」沒有畫；多了「大片固定窗＋氣窗」與「推射窗」。店面需另行補（P1 店面圖集）。",
+      "排除：推射窗（開啟）有透視，不符正交要求，不打包。",
+      "偏差：木窗為褐色（規格淡綠）；格子是整扇窗而非窗扇模組；部分窗有窗台／頂蓋（已在核心裁切時切除外挑兩端）。",
+      "原圖有零散半透明斑點與淡光暈，裁切到不透明核心後全部排除。",
+      "左右窗框寬度差見 cells[].measured.frame（自動量測，玻璃偵測為近似值）。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C-G2 visual + metric acceptance; user acceptance pending)",
+    "reviewedAt": "2026-12-17",
+    "previews": [
+      "artifacts/phase04c/04c-g2/validation/windows-cells.jpg",
+      "artifacts/phase04c/04c-g2/validation/windows-atlas.jpg",
+      "artifacts/phase04c/04c-g2/validation/windows-alpha-source.png"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實建物、街屋或廟宇的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "所有玻璃使用同一種天空反射，大量重複時可見；可由 colorMultiplier 或選格權重分散。",
+    "不含窗簾與室內光變化（規格要求的「淡色窗簾」「室內暖光」未畫）。"
+  ]
+}

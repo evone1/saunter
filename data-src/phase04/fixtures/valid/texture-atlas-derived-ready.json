@@ -1,0 +1,241 @@
+{
+  "$type": "Bundle",
+  "note": "Atlas composited from a ready trim (derivedFrom)",
+  "expect": "pass",
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-fixture-tex",
+      "assetKind": "produced-work",
+      "inputs": [
+        {
+          "kind": "manual",
+          "id": "text-prompt-spec",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "project-owned"
+      ],
+      "outputLicense": "project-owned",
+      "attribution": "AI-generated fixture",
+      "aiUsed": true,
+      "aiFields": [
+        "texture"
+      ],
+      "tools": [
+        {
+          "name": "ChatGPT image generation (OpenAI)",
+          "version": "not recorded",
+          "license": "proprietary-service",
+          "kind": "generative",
+          "outputTerms": "user owns output under the service terms"
+        }
+      ],
+      "generation": {
+        "service": "ChatGPT",
+        "promptStatus": "requested-spec-only",
+        "requestedPrompt": "tileable brick",
+        "dateStatus": "missing",
+        "referenceImages": "none"
+      },
+      "createdAt": "2026-12-16",
+      "createdBy": "make-texture-fixtures",
+      "reviewedBy": "fixture reviewer",
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "$type": "TextureAsset",
+      "schemaVersion": 1,
+      "assetId": "p04-trim-fixture-v1",
+      "kind": "trim",
+      "status": "ready",
+      "provenanceId": "prov-fixture-tex",
+      "styleProfileId": "painted-coast-v1",
+      "depicts": "generic-regional-motif",
+      "colorSpace": "srgb",
+      "source": {
+        "path": "data-src/phase04/fixtures/textures/source-rgba.png",
+        "sha256": "5add00e2549e30b2ba76f66b6d8dcbd959d3567ca579d757c09b42148cf138fe",
+        "size": [
+          16,
+          8
+        ],
+        "format": "png",
+        "alpha": true
+      },
+      "outputs": [
+        {
+          "role": "near",
+          "path": "data-src/phase04/fixtures/textures/output-rgba.png",
+          "sha256": "497bb754a6f22179c486e7d569c66e2babdee2aa02e1dc061766d88f40015918",
+          "size": [
+            8,
+            4
+          ],
+          "format": "png",
+          "alpha": true,
+          "bytes": 94
+        }
+      ],
+      "usage": {
+        "wrapS": "clamp",
+        "wrapT": "clamp",
+        "worldSizeM": [
+          4,
+          2
+        ],
+        "alphaMode": "alpha-test",
+        "alphaTest": 0.5,
+        "colorMultiplier": "#ffffff",
+        "surfaces": [
+          "ridge"
+        ]
+      },
+      "review": {
+        "visual": "pass",
+        "seamless": "not-applicable",
+        "alphaEdges": "pass",
+        "reviewedBy": "fixture reviewer",
+        "reviewedAt": "2026-12-16"
+      },
+      "atlasLayout": {
+        "slotPx": 4,
+        "paddingPx": 1,
+        "paddingMode": "clamp",
+        "maxMipLevel": 0,
+        "mipFilter": "coverage-preserving"
+      },
+      "cells": [
+        {
+          "id": "a",
+          "slot": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "content": [
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "b",
+          "slot": [
+            4,
+            0,
+            4,
+            4
+          ],
+          "content": [
+            5,
+            1,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "$type": "TextureAsset",
+      "schemaVersion": 1,
+      "assetId": "p04-atlas-fixture-v1",
+      "kind": "atlas",
+      "status": "ready",
+      "provenanceId": "prov-fixture-tex",
+      "styleProfileId": "painted-coast-v1",
+      "depicts": "generic-regional-motif",
+      "colorSpace": "srgb",
+      "source": {
+        "path": "data-src/phase04/fixtures/textures/source-rgba.png",
+        "sha256": "5add00e2549e30b2ba76f66b6d8dcbd959d3567ca579d757c09b42148cf138fe",
+        "size": [
+          16,
+          8
+        ],
+        "format": "png",
+        "alpha": true
+      },
+      "outputs": [
+        {
+          "role": "near",
+          "path": "data-src/phase04/fixtures/textures/output-rgba.png",
+          "sha256": "497bb754a6f22179c486e7d569c66e2babdee2aa02e1dc061766d88f40015918",
+          "size": [
+            8,
+            4
+          ],
+          "format": "png",
+          "alpha": true,
+          "bytes": 94
+        }
+      ],
+      "usage": {
+        "wrapS": "clamp",
+        "wrapT": "clamp",
+        "worldSizeM": [
+          4,
+          2
+        ],
+        "alphaMode": "alpha-test",
+        "alphaTest": 0.5,
+        "colorMultiplier": "#ffffff",
+        "surfaces": [
+          "ridge"
+        ]
+      },
+      "review": {
+        "visual": "pass",
+        "seamless": "not-applicable",
+        "alphaEdges": "pass",
+        "reviewedBy": "fixture reviewer",
+        "reviewedAt": "2026-12-16"
+      },
+      "derivedFrom": [
+        "p04-trim-fixture-v1"
+      ],
+      "atlasLayout": {
+        "slotPx": 4,
+        "paddingPx": 1,
+        "paddingMode": "clamp",
+        "maxMipLevel": 0,
+        "mipFilter": "coverage-preserving"
+      },
+      "cells": [
+        {
+          "id": "a",
+          "slot": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "content": [
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "b",
+          "slot": [
+            4,
+            0,
+            4,
+            4
+          ],
+          "content": [
+            5,
+            1,
+            2,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

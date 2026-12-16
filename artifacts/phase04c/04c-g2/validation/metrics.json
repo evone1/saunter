@@ -1,0 +1,790 @@
+{
+  "generatedBy": "scripts/phase04c/g2_process.py",
+  "date": "2026-12-17",
+  "sources": {
+    "p04-trim-ironwork-v1": {
+      "path": "data-src/phase04/images/incoming/p04-trim-ironwork-v1.png",
+      "sha256": "a340f5bbea1aa05e98828f7978bdef1a33447a63efb6efe456ea15298aef2171",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha": {
+        "transparentPct": 60.21,
+        "opaque255Pct": 0.14,
+        "near240to254Pct": 20.11,
+        "faint1to15Pct": 14.95,
+        "mid16to223Pct": 3.81
+      },
+      "c2pa": {
+        "manifestId": "urn:c2pa:f26f8b5c-4b63-4c9c-af06-3bab3a738740",
+        "claimGenerator": "OpenAI Media Service API",
+        "actions": [
+          {
+            "action": "c2pa.created",
+            "when": "2026-12-16T16:54:16"
+          },
+          {
+            "action": "c2pa.converted",
+            "when": "2026-12-16T16:54:16"
+          },
+          {
+            "action": "c2pa.watermarked.unbound",
+            "when": "2026-12-16T16:54:16"
+          }
+        ],
+        "signer": "OpenAI OpCo, LLC / OpenAI Media Service"
+      }
+    },
+    "p04-trim-window-framed-v1": {
+      "path": "data-src/phase04/images/incoming/p04-trim-window-framed-v1.png",
+      "sha256": "a45169b9ccff9fe4c529a442adb58c30f12397a7a317dfe32801b4576a0c6c6c",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha": {
+        "transparentPct": 51.29,
+        "opaque255Pct": 0.05,
+        "near240to254Pct": 43.04,
+        "faint1to15Pct": 4.52,
+        "mid16to223Pct": 0.93
+      },
+      "c2pa": {
+        "manifestId": "urn:c2pa:01f053ca-0092-4617-870d-3cf51df4a794",
+        "claimGenerator": "OpenAI Media Service API",
+        "actions": [
+          {
+            "action": "c2pa.created",
+            "when": "2026-12-16T16:54:29"
+          },
+          {
+            "action": "c2pa.converted",
+            "when": "2026-12-16T16:54:29"
+          },
+          {
+            "action": "c2pa.watermarked.unbound",
+            "when": "2026-12-16T16:54:29"
+          }
+        ],
+        "signer": "OpenAI OpCo, LLC / OpenAI Media Service"
+      }
+    },
+    "p04-card-temple-door-v2": {
+      "path": "data-src/phase04/images/incoming/p04-card-temple-door-v2.png",
+      "sha256": "73349e16a8c7f18742a06cb1721eb47761c810a94efde4059779798e1e7d6a82",
+      "size": [
+        887,
+        1774
+      ],
+      "alpha": {
+        "transparentPct": 32.42,
+        "opaque255Pct": 0.0,
+        "near240to254Pct": 65.73,
+        "faint1to15Pct": 1.33,
+        "mid16to223Pct": 0.43
+      },
+      "c2pa": {
+        "manifestId": "urn:c2pa:29f24842-8062-4eeb-bc04-0da01412fd7a",
+        "claimGenerator": "OpenAI Media Service API",
+        "actions": [
+          {
+            "action": "c2pa.created",
+            "when": "2026-12-16T16:54:06"
+          },
+          {
+            "action": "c2pa.converted",
+            "when": "2026-12-16T16:54:06"
+          },
+          {
+            "action": "c2pa.watermarked.unbound",
+            "when": "2026-12-16T16:54:06"
+          }
+        ],
+        "signer": "OpenAI OpCo, LLC / OpenAI Media Service"
+      }
+    }
+  },
+  "p04-trim-ironwork-v1": {
+    "cleanup": {
+      "pixelsDropped": 220277,
+      "pixelsSnapped": 328597,
+      "specksRemoved": 39
+    },
+    "cells": [
+      {
+        "id": "grille-vbar",
+        "moduleM": [
+          0.75,
+          1.4
+        ],
+        "sourceBox": [
+          62,
+          164,
+          356,
+          573
+        ],
+        "modulePx": [
+          294,
+          409
+        ],
+        "seamMismatchPct": 0.98,
+        "seamStepRatio": 0.2,
+        "edgeWidthPxBefore": 1.57,
+        "edgeWidthPxAfter": 1.35,
+        "alphaBefore": {
+          "transparentPct": 41.33,
+          "opaque255Pct": 0.28,
+          "near240to254Pct": 29.16,
+          "faint1to15Pct": 21.68,
+          "mid16to223Pct": 6.48
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 32588,
+          "pixelsSnapped": 45444,
+          "specksRemoved": 0
+        },
+        "meanRGB": [
+          85,
+          97,
+          83
+        ],
+        "barPx": 15.0,
+        "pitchPx": 49.5,
+        "barToPitch": 0.303,
+        "specBarToPitch": 0.176,
+        "barWidthMAtSpecPitch": 0.0379,
+        "barDeviationPct": 72.2,
+        "pitches": 6
+      },
+      {
+        "id": "grille-hbar",
+        "moduleM": [
+          0.67,
+          0.44
+        ],
+        "sourceBox": [
+          442,
+          241,
+          803,
+          485
+        ],
+        "modulePx": [
+          361,
+          244
+        ],
+        "seamMismatchPct": 0.0,
+        "seamStepRatio": 0.0,
+        "edgeWidthPxBefore": 1.76,
+        "edgeWidthPxAfter": 1.26,
+        "alphaBefore": {
+          "transparentPct": 38.81,
+          "opaque255Pct": 0.14,
+          "near240to254Pct": 27.23,
+          "faint1to15Pct": 26.3,
+          "mid16to223Pct": 6.37
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 33749,
+          "pixelsSnapped": 36408,
+          "specksRemoved": 3
+        },
+        "meanRGB": [
+          84,
+          96,
+          83
+        ],
+        "barPx": 16.0,
+        "pitchPx": 59.2,
+        "barToPitch": 0.27,
+        "specBarToPitch": 0.227,
+        "barWidthMAtSpecPitch": 0.0297,
+        "barDeviationPct": 18.8,
+        "pitches": 4,
+        "verticalRepeatHint": "4 pitches per module (cut at outer bar centres): repeat round(openingHeight / 0.44) times in V",
+        "seamMismatchPctV": 0.0
+      },
+      {
+        "id": "grille-floral",
+        "moduleM": [
+          1.163,
+          1.4
+        ],
+        "sourceBox": [
+          875,
+          169,
+          1204,
+          565
+        ],
+        "modulePx": [
+          329,
+          396
+        ],
+        "seamMismatchPct": 0.0,
+        "seamStepRatio": 0.16,
+        "edgeWidthPxBefore": 1.65,
+        "edgeWidthPxAfter": 1.4,
+        "alphaBefore": {
+          "transparentPct": 42.93,
+          "opaque255Pct": 0.27,
+          "near240to254Pct": 24.44,
+          "faint1to15Pct": 24.85,
+          "mid16to223Pct": 6.08
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 38326,
+          "pixelsSnapped": 39892,
+          "specksRemoved": 2
+        },
+        "meanRGB": [
+          81,
+          93,
+          78
+        ]
+      },
+      {
+        "id": "rail-vbar",
+        "moduleM": [
+          0.84,
+          0.9
+        ],
+        "sourceBox": [
+          48,
+          730,
+          360,
+          1108
+        ],
+        "modulePx": [
+          312,
+          378
+        ],
+        "seamMismatchPct": 0.26,
+        "seamStepRatio": 0.03,
+        "edgeWidthPxBefore": 1.55,
+        "edgeWidthPxAfter": 1.3,
+        "alphaBefore": {
+          "transparentPct": 37.22,
+          "opaque255Pct": 0.35,
+          "near240to254Pct": 27.11,
+          "faint1to15Pct": 28.12,
+          "mid16to223Pct": 6.14
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 40351,
+          "pixelsSnapped": 40432,
+          "specksRemoved": 4
+        },
+        "meanRGB": [
+          87,
+          100,
+          87
+        ],
+        "barPx": 13.0,
+        "pitchPx": 52.0,
+        "barToPitch": 0.25,
+        "specBarToPitch": 0.157,
+        "barWidthMAtSpecPitch": 0.035,
+        "barDeviationPct": 59.1,
+        "pitches": 6,
+        "topRailPx": 24,
+        "contentNoTopRail": [
+          1633,
+          88,
+          317,
+          360
+        ]
+      },
+      {
+        "id": "rail-castiron",
+        "moduleM": [
+          0.822,
+          0.9
+        ],
+        "sourceBox": [
+          446,
+          727,
+          795,
+          1109
+        ],
+        "modulePx": [
+          349,
+          382
+        ],
+        "seamMismatchPct": 0.26,
+        "seamStepRatio": 0.04,
+        "edgeWidthPxBefore": 1.8,
+        "edgeWidthPxAfter": 1.62,
+        "alphaBefore": {
+          "transparentPct": 27.7,
+          "opaque255Pct": 0.1,
+          "near240to254Pct": 36.74,
+          "faint1to15Pct": 25.37,
+          "mid16to223Pct": 7.97
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 41581,
+          "pixelsSnapped": 63695,
+          "specksRemoved": 11
+        },
+        "meanRGB": [
+          86,
+          100,
+          87
+        ],
+        "topRailPx": 21,
+        "contentNoTopRail": [
+          80,
+          597,
+          351,
+          363
+        ]
+      },
+      {
+        "id": "rail-breezeblock",
+        "moduleM": [
+          0.805,
+          0.9
+        ],
+        "sourceBox": [
+          870,
+          716,
+          1218,
+          1105
+        ],
+        "modulePx": [
+          348,
+          389
+        ],
+        "seamMismatchPct": 0.0,
+        "seamStepRatio": 0.05,
+        "edgeWidthPxBefore": 1.7,
+        "edgeWidthPxAfter": 1.48,
+        "alphaBefore": {
+          "transparentPct": 5.12,
+          "opaque255Pct": 0.28,
+          "near240to254Pct": 64.74,
+          "faint1to15Pct": 21.65,
+          "mid16to223Pct": 6.93
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 33682,
+          "pixelsSnapped": 102726,
+          "specksRemoved": 19
+        },
+        "meanRGB": [
+          180,
+          174,
+          161
+        ]
+      }
+    ],
+    "mipAlphaScale": {
+      "grille-vbar": [
+        1.306,
+        1.0,
+        1.0,
+        1.0,
+        1.128,
+        1.157
+      ],
+      "grille-hbar": [
+        1.068,
+        1.0,
+        1.173,
+        1.0,
+        1.464,
+        1.462
+      ],
+      "grille-floral": [
+        1.126,
+        1.008,
+        1.214,
+        1.0,
+        1.133,
+        1.462
+      ],
+      "rail-vbar": [
+        1.061,
+        1.111,
+        1.062,
+        1.014,
+        1.206,
+        1.434
+      ],
+      "rail-castiron": [
+        1.0,
+        1.032,
+        1.0,
+        1.0,
+        1.031,
+        1.083
+      ],
+      "rail-breezeblock": [
+        1.0,
+        1.0,
+        1.0,
+        1.101,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "p04-trim-window-framed-v1": {
+    "cleanup": {
+      "pixelsDropped": 71134
+    },
+    "cells": [
+      {
+        "id": "alu-slider",
+        "excluded": false,
+        "moduleM": [
+          1.351,
+          1.2
+        ],
+        "sourceBox": [
+          31,
+          263,
+          335,
+          533
+        ],
+        "componentBox": [
+          29,
+          262,
+          336,
+          534
+        ],
+        "aspect": 1.126,
+        "trimmedFromComponentPx": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "semiTransparentInsideCore": 82020,
+        "frame": {
+          "leftPx": 20,
+          "rightPx": 20,
+          "topPx": 27,
+          "bottomPx": 33,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          161,
+          177,
+          172
+        ]
+      },
+      {
+        "id": "alu-slider-transom",
+        "excluded": false,
+        "moduleM": [
+          1.248,
+          1.5
+        ],
+        "sourceBox": [
+          368,
+          208,
+          651,
+          548
+        ],
+        "componentBox": [
+          367,
+          207,
+          652,
+          549
+        ],
+        "aspect": 0.832,
+        "trimmedFromComponentPx": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "semiTransparentInsideCore": 96217,
+        "frame": {
+          "leftPx": 17,
+          "rightPx": 18,
+          "topPx": 24,
+          "bottomPx": 30,
+          "leftRightDiffPct": 5.6
+        },
+        "meanRGB": [
+          163,
+          179,
+          176
+        ]
+      },
+      {
+        "id": "wood-4pane",
+        "excluded": false,
+        "moduleM": [
+          1.045,
+          1.2
+        ],
+        "sourceBox": [
+          685,
+          237,
+          955,
+          547
+        ],
+        "componentBox": [
+          681,
+          236,
+          960,
+          547
+        ],
+        "aspect": 0.871,
+        "trimmedFromComponentPx": [
+          4,
+          1,
+          5,
+          0
+        ],
+        "semiTransparentInsideCore": 83439,
+        "frame": {
+          "leftPx": 27,
+          "rightPx": 27,
+          "topPx": 42,
+          "bottomPx": 36,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          164,
+          159,
+          139
+        ]
+      },
+      {
+        "id": "louvre",
+        "excluded": false,
+        "moduleM": [
+          0.55,
+          0.8
+        ],
+        "sourceBox": [
+          996,
+          225,
+          1219,
+          549
+        ],
+        "componentBox": [
+          994,
+          225,
+          1221,
+          550
+        ],
+        "aspect": 0.688,
+        "trimmedFromComponentPx": [
+          2,
+          0,
+          2,
+          1
+        ],
+        "semiTransparentInsideCore": 72240,
+        "frame": {
+          "leftPx": 30,
+          "rightPx": 27,
+          "topPx": 27,
+          "bottomPx": 28,
+          "leftRightDiffPct": 10.0
+        },
+        "meanRGB": [
+          163,
+          176,
+          168
+        ]
+      },
+      {
+        "id": "alu-transom-large",
+        "excluded": false,
+        "moduleM": [
+          1.219,
+          1.8
+        ],
+        "sourceBox": [
+          36,
+          662,
+          304,
+          1058
+        ],
+        "componentBox": [
+          30,
+          659,
+          308,
+          1059
+        ],
+        "aspect": 0.677,
+        "trimmedFromComponentPx": [
+          6,
+          3,
+          4,
+          1
+        ],
+        "semiTransparentInsideCore": 106125,
+        "frame": {
+          "leftPx": 12,
+          "rightPx": 12,
+          "topPx": 11,
+          "bottomPx": 54,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          162,
+          178,
+          168
+        ]
+      },
+      {
+        "id": "enclosed-balcony",
+        "excluded": false,
+        "moduleM": [
+          2.583,
+          2.2
+        ],
+        "sourceBox": [
+          343,
+          710,
+          728,
+          1038
+        ],
+        "componentBox": [
+          331,
+          700,
+          740,
+          1047
+        ],
+        "aspect": 1.174,
+        "trimmedFromComponentPx": [
+          12,
+          10,
+          12,
+          9
+        ],
+        "semiTransparentInsideCore": 126175,
+        "frame": {
+          "leftPx": 22,
+          "rightPx": 24,
+          "topPx": 46,
+          "bottomPx": 131,
+          "leftRightDiffPct": 8.3
+        },
+        "meanRGB": [
+          181,
+          185,
+          173
+        ]
+      },
+      {
+        "id": "alu-tall-narrow",
+        "excluded": false,
+        "moduleM": [
+          0.657,
+          1.8
+        ],
+        "sourceBox": [
+          771,
+          677,
+          906,
+          1047
+        ],
+        "componentBox": [
+          766,
+          676,
+          911,
+          1047
+        ],
+        "aspect": 0.365,
+        "trimmedFromComponentPx": [
+          5,
+          1,
+          5,
+          0
+        ],
+        "semiTransparentInsideCore": 49790,
+        "frame": {
+          "leftPx": 27,
+          "rightPx": 27,
+          "topPx": 35,
+          "bottomPx": 46,
+          "leftRightDiffPct": 0.0
+        },
+        "meanRGB": [
+          183,
+          188,
+          175
+        ]
+      },
+      {
+        "id": "awning-open",
+        "excluded": true,
+        "moduleM": [
+          1.162,
+          0.9
+        ],
+        "sourceBox": [
+          956,
+          772,
+          1222,
+          978
+        ],
+        "componentBox": [
+          948,
+          768,
+          1230,
+          982
+        ],
+        "aspect": 1.291,
+        "trimmedFromComponentPx": [
+          8,
+          4,
+          8,
+          4
+        ],
+        "semiTransparentInsideCore": 54746,
+        "frame": {
+          "leftPx": 30,
+          "rightPx": 28,
+          "topPx": 39,
+          "bottomPx": 31,
+          "leftRightDiffPct": 6.7
+        },
+        "meanRGB": [
+          168,
+          173,
+          160
+        ]
+      }
+    ]
+  },
+  "p04-card-temple-door-v2": {
+    "size": [
+      887,
+      1774
+    ],
+    "alpha": {
+      "transparentPct": 32.42,
+      "opaque255Pct": 0.0,
+      "near240to254Pct": 65.73,
+      "faint1to15Pct": 1.33,
+      "mid16to223Pct": 0.43
+    },
+    "opaqueBox": [
+      143,
+      18,
+      742,
+      1755
+    ]
+  }
+}

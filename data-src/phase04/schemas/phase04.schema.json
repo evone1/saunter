@@ -1109,8 +1109,55 @@
             "dateStatus": {
               "enum": [
                 "recorded",
+                "c2pa-unverified",
                 "missing"
-              ]
+              ],
+              "description": "c2pa-unverified (04C-G2): generatedAt was read from a C2PA manifest embedded in the source file; its signature was not verified."
+            },
+            "c2pa": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "manifestId",
+                "claimGenerator",
+                "signatureVerified"
+              ],
+              "description": "Facts read from the C2PA manifest embedded in the source image (04C-G2).",
+              "properties": {
+                "manifestId": {
+                  "type": "string"
+                },
+                "claimGenerator": {
+                  "type": "string"
+                },
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "action"
+                    ],
+                    "properties": {
+                      "action": {
+                        "type": "string"
+                      },
+                      "when": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "signer": {
+                  "type": "string"
+                },
+                "signatureVerified": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
             },
             "firstSeen": {
               "type": "string",
@@ -2184,7 +2231,7 @@
         },
         "assetId": {
           "type": "string",
-          "pattern": "^p04-(tex|card)-[a-z0-9-]+-v[0-9]+$"
+          "pattern": "^p04-(tex|card|trim|atlas)-[a-z0-9-]+-v[0-9]+$"
         },
         "label": {
           "type": "string"
@@ -2193,8 +2240,11 @@
           "enum": [
             "tileable",
             "strip",
-            "card"
-          ]
+            "card",
+            "trim",
+            "atlas"
+          ],
+          "description": "trim (04C-G2): sheet of cells cut from one source; atlas: cells from several TextureAssets (derivedFrom). Both clamp; cells are addressed by UV rect, one quad per module."
         },
         "status": {
           "enum": [
@@ -2482,6 +2532,153 @@
               "type": "array",
               "items": {
                 "type": "string"
+              }
+            }
+          }
+        },
+        "derivedFrom": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^p04-(tex|card|trim|atlas)-[a-z0-9-]+-v[0-9]+$"
+          },
+          "description": "Other TextureAssets whose pixels are composited into this one (04C-G2)."
+        },
+        "atlasLayout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "slotPx",
+            "paddingPx",
+            "paddingMode",
+            "maxMipLevel",
+            "mipFilter"
+          ],
+          "description": "Pixel layout of a trim / atlas near output (04C-G2). Slots are power-of-two squares aligned to their size, so box-filtered mips never mix slots down to maxMipLevel.",
+          "properties": {
+            "slotPx": {
+              "type": "integer"
+            },
+            "paddingPx": {
+              "type": "integer"
+            },
+            "paddingMode": {
+              "enum": [
+                "wrap-u-clamp-v",
+                "wrap-u-per-cell-v",
+                "clamp"
+              ],
+              "description": "wrap-u-per-cell-v: U wraps, V as given by cells[].padV"
+            },
+            "maxMipLevel": {
+              "type": "integer"
+            },
+            "mipFilter": {
+              "enum": [
+                "box",
+                "coverage-preserving"
+              ]
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "slot",
+              "content"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "[x, y, w, h] px in the near output"
+              },
+              "content": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "[x, y, w, h] px: the part a quad maps (UV rect); the rest of the slot is padding"
+              },
+              "sourceBox": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "[x0, y0, x1, y1] px in the source image"
+              },
+              "derivedFrom": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "moduleM": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "stretchV": {
+                "type": "boolean"
+              },
+              "padV": {
+                "enum": [
+                  "clamp",
+                  "wrap",
+                  "transparent"
+                ]
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "excluded": {
+                "type": "boolean"
+              },
+              "mipAlphaScale": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "measured": {
+                "type": "object"
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               }
             }
           }

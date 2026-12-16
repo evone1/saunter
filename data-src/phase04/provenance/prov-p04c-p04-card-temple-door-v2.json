@@ -1,0 +1,72 @@
+{
+  "$type": "AssetProvenance",
+  "id": "prov-p04c-p04-card-temple-door-v2",
+  "assetKind": "produced-work",
+  "inputs": [
+    {
+      "kind": "manual",
+      "id": "text-prompt-spec:data-src/phase04/texture-assets/p04-card-door-god-panel-v1.json#regeneration",
+      "license": "project-owned"
+    }
+  ],
+  "licenseChain": [
+    "project-owned"
+  ],
+  "outputLicense": "project-owned",
+  "attribution": "AI-generated image (OpenAI image generation, per the embedded C2PA manifest), supplied by the Saunter project owner. Not a photograph of any real place.",
+  "tools": [
+    {
+      "name": "OpenAI image generation (C2PA claim_generator: OpenAI Media Service API)",
+      "version": "not recorded",
+      "license": "proprietary-service",
+      "kind": "generative",
+      "outputTerms": "OpenAI Terms of Use: as between the user and OpenAI the user owns the output, subject to the usage policies; the terms version accepted at generation time was not recorded"
+    },
+    {
+      "name": "saunter-phase04c-g2-process",
+      "version": "scripts/phase04c/g2_process.py",
+      "license": "project-owned",
+      "kind": "deterministic"
+    }
+  ],
+  "aiUsed": true,
+  "aiFields": [
+    "texture"
+  ],
+  "generation": {
+    "service": "OpenAI image generation (product / UI not recorded; C2PA claim_generator \"OpenAI Media Service API\")",
+    "promptStatus": "requested-spec-only",
+    "requestedPrompt": "Front orthographic view of a single tall red lacquered wooden Taiwanese temple door leaf, portrait 1:2, filling the whole frame. A regular grid of round golden door studs (7 rows by 5 columns), a pair of round bronze door-knocker rings at mid height, a thin carved gold border, and small painted auspicious cloud and peony scroll panels at the top and bottom only. No human or deity figure. Flat even lighting, no cast shadows, no perspective, muted warm vermilion red, soft hand-painted gouache in the style of a Japanese animated film background.",
+    "requestedNegative": "people, deity, guardian figure, face, weapon, halberd, guandao, sword, text, calligraphy, couplets, plaque, temple name, perspective, cast shadow, photorealistic, background outside the door",
+    "generatedAt": "2026-12-16T16:54:06Z",
+    "dateStatus": "c2pa-unverified",
+    "c2pa": {
+      "manifestId": "urn:c2pa:29f24842-8062-4eeb-bc04-0da01412fd7a",
+      "claimGenerator": "OpenAI Media Service API",
+      "actions": [
+        {
+          "action": "c2pa.created",
+          "when": "2026-12-16T16:54:06Z"
+        },
+        {
+          "action": "c2pa.converted",
+          "when": "2026-12-16T16:54:06Z"
+        },
+        {
+          "action": "c2pa.watermarked.unbound",
+          "when": "2026-12-16T16:54:06Z"
+        }
+      ],
+      "signer": "OpenAI OpCo, LLC / OpenAI Media Service",
+      "signatureVerified": false,
+      "note": "Read from the caBX chunk of the source PNG with a byte scan; no C2PA SDK was available, so the signature chain and the hash binding were not verified. Processed WebP outputs do not carry the manifest."
+    },
+    "firstSeen": "untracked file in data-src/phase04/images/incoming/ at the start of Phase 04C-G2 (2026-12-17); committed in 04C-G2",
+    "referenceImages": "not-recorded",
+    "note": "The prompt actually typed and whether any reference image was uploaded were not provided to the repository; requestedPrompt is the project spec, not evidence of the typed prompt. The time is the C2PA c2pa.created action of the file, which may be the export time rather than the moment of generation. Requested prompt = regeneration.prompt of p04-card-door-god-panel-v1 (U-03)."
+  },
+  "createdAt": "2026-12-17",
+  "createdBy": "scripts/phase04c/g2_process.py",
+  "reviewedBy": "Claude Code (Phase 04C-G2 visual + metric acceptance; user acceptance pending)",
+  "reviewedAt": "2026-12-17"
+}

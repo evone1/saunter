@@ -1,0 +1,72 @@
+{
+  "$type": "AssetProvenance",
+  "id": "prov-p04c-p04-trim-ironwork-v1",
+  "assetKind": "produced-work",
+  "inputs": [
+    {
+      "kind": "manual",
+      "id": "text-prompt-spec:docs/phase-04c-g-texture-generation.md/p04-trim-ironwork-v1",
+      "license": "project-owned"
+    }
+  ],
+  "licenseChain": [
+    "project-owned"
+  ],
+  "outputLicense": "project-owned",
+  "attribution": "AI-generated image (OpenAI image generation, per the embedded C2PA manifest), supplied by the Saunter project owner. Not a photograph of any real place.",
+  "tools": [
+    {
+      "name": "OpenAI image generation (C2PA claim_generator: OpenAI Media Service API)",
+      "version": "not recorded",
+      "license": "proprietary-service",
+      "kind": "generative",
+      "outputTerms": "OpenAI Terms of Use: as between the user and OpenAI the user owns the output, subject to the usage policies; the terms version accepted at generation time was not recorded"
+    },
+    {
+      "name": "saunter-phase04c-g2-process",
+      "version": "scripts/phase04c/g2_process.py",
+      "license": "project-owned",
+      "kind": "deterministic"
+    }
+  ],
+  "aiUsed": true,
+  "aiFields": [
+    "texture"
+  ],
+  "generation": {
+    "service": "OpenAI image generation (product / UI not recorded; C2PA claim_generator \"OpenAI Media Service API\")",
+    "promptStatus": "requested-spec-only",
+    "requestedPrompt": "Hand-painted background art for a Japanese-anime-style exploration game, gouache and watercolor brushwork with soft visible strokes, gentle bright summer daylight, natural materials with light, believable wear, muted warm whites, soft blue-grey, brick red and low-saturation green, Taiwanese coastal town architecture.\nA clean reference sheet of six separate architectural ironwork patterns, arranged in a 3-by-2 grid with generous empty space between the panels, each panel shown as a flat orthographic front elevation with no perspective, on a fully transparent background (if transparency is not possible, on a perfectly flat solid pure blue #0000FF background).\nEach pattern runs continuously from the left edge to the right edge of its panel so it can repeat horizontally.\nTop row, left: a Taiwanese window security grille with thin vertical iron bars evenly spaced and three horizontal flat bars at top, middle and bottom.\nTop row, middle: a window security grille made of evenly spaced horizontal flat iron bars between two vertical side frames.\nTop row, right: a traditional 1970s Taiwanese decorative iron window grille with a repeating geometric motif of diamonds, sunburst rays and interlocking rings, no characters or symbols.\nBottom row, left: a simple balcony railing infill of thin vertical iron posts evenly spaced with one bottom rail, no top handrail.\nBottom row, middle: a traditional decorative cast-iron balcony railing infill with repeating scroll and leaf patterns inside simple rectangular frames, no top handrail.\nBottom row, right: a light grey-white concrete breeze-block balustrade of repeating pierced tiles with round, four-petal and cross-shaped openings.\nIronwork painted in dark blue-grey and soft graphite tones with subtle paint wear and a few warm rust touches; concrete in pale warm grey. Even, soft, shadowless lighting.",
+    "requestedNegative": "see docs/phase-04c-g-texture-generation.md §1 (shared negatives) plus: No wall behind the patterns, no windows or glass behind the grilles, no plants, no cast shadows on a background, no 3D perspective, no thick black outlines, no rust-heavy grunge, no blue color inside the patterns.",
+    "generatedAt": "2026-12-16T16:54:16Z",
+    "dateStatus": "c2pa-unverified",
+    "c2pa": {
+      "manifestId": "urn:c2pa:f26f8b5c-4b63-4c9c-af06-3bab3a738740",
+      "claimGenerator": "OpenAI Media Service API",
+      "actions": [
+        {
+          "action": "c2pa.created",
+          "when": "2026-12-16T16:54:16Z"
+        },
+        {
+          "action": "c2pa.converted",
+          "when": "2026-12-16T16:54:16Z"
+        },
+        {
+          "action": "c2pa.watermarked.unbound",
+          "when": "2026-12-16T16:54:16Z"
+        }
+      ],
+      "signer": "OpenAI OpCo, LLC / OpenAI Media Service",
+      "signatureVerified": false,
+      "note": "Read from the caBX chunk of the source PNG with a byte scan; no C2PA SDK was available, so the signature chain and the hash binding were not verified. Processed WebP outputs do not carry the manifest."
+    },
+    "firstSeen": "untracked file in data-src/phase04/images/incoming/ at the start of Phase 04C-G2 (2026-12-17); committed in 04C-G2",
+    "referenceImages": "not-recorded",
+    "note": "The prompt actually typed and whether any reference image was uploaded were not provided to the repository; requestedPrompt is the project spec, not evidence of the typed prompt. The time is the C2PA c2pa.created action of the file, which may be the export time rather than the moment of generation. "
+  },
+  "createdAt": "2026-12-17",
+  "createdBy": "scripts/phase04c/g2_process.py",
+  "reviewedBy": "Claude Code (Phase 04C-G2 visual + metric acceptance; user acceptance pending)",
+  "reviewedAt": "2026-12-17"
+}
