@@ -8,8 +8,34 @@
 | 子階段 | 狀態 | Commit | 主要文件 |
 |---|---|---|---|
 | 04C-A 手繪素材處理 | 完成，已交付 develop | 5c3e9c4（內容）＋協調 commit | `phase-04c-asset-audit.md`、`phase-04c-asset-handoff.md` |
-| 04C-B SceneChunk 串流契約 | 進行中 | — | `phase-04c-streaming-contract.md`（預定） |
+| 04C-B SceneChunk 串流契約 | 完成，已交付 develop，等 Codex 確認 | 5c4a541（內容）＋協調 commit | `phase-04c-streaming-contract.md` |
 | 04C-C 第二地區樣板 | 未開始 | — | — |
+
+## 04C-B SceneChunk 串流契約（完成，等 Codex 確認）
+
+**已完成**
+- 實測載入階段（`probe-load-stages.mjs`）：
+  - 正式版約 10 s 可探索，建築只占 0.5 s。
+  - `?phase04b=tile` 為 13.4 s、3.46M 三角形、heap 1.2 GB。
+  - 結論：高細節建築必須串流，碰撞與量體必須整格建立。
+- 分區大小評估（`chunk-density.mjs`）：選 125 m detail 加 250 m group。
+- `SceneChunkIndex` schema、11 個圖幅索引（1921 棟，以完整外框質心唯一歸屬）。
+- 閘門 `gateChunkIndex`：從 GIS 重算所有權。
+- 參考排程 `chunk-policy.mjs` 與 78 項測試。
+- 契約文件包含 TS 介面、狀態機、預算、12 項驗收標準和 Codex 指引。
+
+**測試**
+- `test-chunks` 78/78。
+- `test-gate` 59/59。
+- `validate` 31 筆、0 BLOCK。
+- vue-tsc 14（合併 04C-E 後）。
+- 重跑 `export-chunks` 無差異。
+
+**已知事項**
+- 成本模型（每棟 3010 三角形、6.5 ms）是在 04C-E 之前量測的。04C-E 加入 paint 與 forecourt 之後，Codex 在 04C-F 應重新量測並告知，由 Claude 更新 `COST` 後重新匯出。
+- 索引尚未 `--publish` 到 `public/`，等契約確認後再發佈。
+
+**接續方式**：若 Codex 要求修改欄位，改 `export-chunks.mjs` 與 `build-schema.mjs`，再重跑匯出、`make-fixtures`、`test-chunks` 和 `test-gate`。
 
 ## 04C-A 手繪素材處理（完成）
 
