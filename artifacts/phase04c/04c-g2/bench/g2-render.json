@@ -1,0 +1,5913 @@
+{
+ "generatedBy": "experiments/phase04c-g2/bench-capture.mjs",
+ "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "viewport": [
+  1440,
+  900
+ ],
+ "fov": 36,
+ "sets": {
+  "chunk": {
+   "target": "osm:way:679329442",
+   "buildings": 30
+  },
+  "temple": {
+   "target": "osm:way:727901180",
+   "buildings": 1
+  },
+  "detached": {
+   "target": "osm:way:529085949",
+   "buildings": 1
+  },
+  "large": {
+   "target": "osm:way:1223119405",
+   "buildings": 1
+  }
+ },
+ "labels": {
+  "full": "V0 原始幾何",
+  "trim": "V2 精簡幾何",
+  "g2card": "新鐵件 trim（卡片）",
+  "g2atlas": "新窗戶 trim（LOD1）",
+  "g2shared": "共用圖集 B（單一材質）",
+  "lod2": "V6 量體"
+ },
+ "distances": [
+  5,
+  10,
+  15,
+  25,
+  30,
+  40,
+  60,
+  80,
+  120
+ ],
+ "renders": [
+  {
+   "set": "chunk",
+   "variant": "full",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 9040,
+   "textures": 3,
+   "diff": null,
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "full",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 9078,
+   "textures": 3,
+   "diff": null,
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "full",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 9078,
+   "textures": 3,
+   "diff": null,
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "full",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 9078,
+   "textures": 3,
+   "diff": null,
+   "rect": [
+    0,
+    87,
+    1440,
+    755
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "full",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 9078,
+   "textures": 3,
+   "diff": null,
+   "rect": [
+    110,
+    142,
+    1330,
+    704
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "full",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 9078,
+   "textures": 3,
+   "diff": null,
+   "rect": [
+    266,
+    213,
+    1174,
+    640
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "full",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 9078,
+   "textures": 3,
+   "diff": null,
+   "rect": [
+    419,
+    290,
+    1021,
+    576
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "full",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 9078,
+   "textures": 3,
+   "diff": null,
+   "rect": [
+    494,
+    329,
+    946,
+    545
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "full",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 9078,
+   "textures": 3,
+   "diff": null,
+   "rect": [
+    569,
+    369,
+    871,
+    513
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "trim",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 5086,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "trim",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 5112,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 0.002,
+    "pctOver24": 0.001
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "trim",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 5112,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0.001
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "trim",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 5112,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0.001
+   },
+   "rect": [
+    0,
+    87,
+    1440,
+    755
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "trim",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 5112,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0.002
+   },
+   "rect": [
+    110,
+    142,
+    1330,
+    704
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "trim",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 5112,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 0.003,
+    "pctOver24": 0.002
+   },
+   "rect": [
+    266,
+    213,
+    1174,
+    640
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "trim",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 5112,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 0.004,
+    "pctOver24": 0.004
+   },
+   "rect": [
+    419,
+    290,
+    1021,
+    576
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "trim",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 5112,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 0.003,
+    "pctOver24": 0.003
+   },
+   "rect": [
+    494,
+    329,
+    946,
+    545
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "trim",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 5112,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0.001
+   },
+   "rect": [
+    569,
+    369,
+    871,
+    513
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2card",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 2240,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 5.125,
+    "pctOver24": 6.117
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 2266,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 10.502,
+    "pctOver24": 12.091
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2card",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 2266,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 9.321,
+    "pctOver24": 10.446
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2card",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 2266,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 5.686,
+    "pctOver24": 6.703
+   },
+   "rect": [
+    0,
+    87,
+    1440,
+    755
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2card",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 2266,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 3.892,
+    "pctOver24": 4.834
+   },
+   "rect": [
+    110,
+    142,
+    1330,
+    704
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 2266,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 2.252,
+    "pctOver24": 2.92
+   },
+   "rect": [
+    266,
+    213,
+    1174,
+    640
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2card",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 2266,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.903,
+    "pctOver24": 1.391
+   },
+   "rect": [
+    419,
+    290,
+    1021,
+    576
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2card",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 2266,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.454,
+    "pctOver24": 0.768
+   },
+   "rect": [
+    494,
+    329,
+    946,
+    545
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2card",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 2266,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.202,
+    "pctOver24": 0.382
+   },
+   "rect": [
+    569,
+    369,
+    871,
+    513
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2atlas",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 1286,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 5.838,
+    "pctOver24": 6.98
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2atlas",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 13.056,
+    "pctOver24": 15.549
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2atlas",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 13.366,
+    "pctOver24": 16.49
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2atlas",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 8.24,
+    "pctOver24": 10.704
+   },
+   "rect": [
+    0,
+    87,
+    1440,
+    755
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2atlas",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 5.694,
+    "pctOver24": 7.675
+   },
+   "rect": [
+    110,
+    142,
+    1330,
+    704
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2atlas",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 3.253,
+    "pctOver24": 4.52
+   },
+   "rect": [
+    266,
+    213,
+    1174,
+    640
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2atlas",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 1.323,
+    "pctOver24": 2.037
+   },
+   "rect": [
+    419,
+    290,
+    1021,
+    576
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2atlas",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.706,
+    "pctOver24": 1.165
+   },
+   "rect": [
+    494,
+    329,
+    946,
+    545
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2atlas",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.313,
+    "pctOver24": 0.564
+   },
+   "rect": [
+    569,
+    369,
+    871,
+    513
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2shared",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 1286,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 5.812,
+    "pctOver24": 6.975
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2shared",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 13.002,
+    "pctOver24": 15.508
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2shared",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 13.248,
+    "pctOver24": 16.409
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2shared",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 8.207,
+    "pctOver24": 10.647
+   },
+   "rect": [
+    0,
+    87,
+    1440,
+    755
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2shared",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 5.655,
+    "pctOver24": 7.618
+   },
+   "rect": [
+    110,
+    142,
+    1330,
+    704
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2shared",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 3.253,
+    "pctOver24": 4.499
+   },
+   "rect": [
+    266,
+    213,
+    1174,
+    640
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2shared",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 1.299,
+    "pctOver24": 2.001
+   },
+   "rect": [
+    419,
+    290,
+    1021,
+    576
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2shared",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 0.669,
+    "pctOver24": 1.126
+   },
+   "rect": [
+    494,
+    329,
+    946,
+    545
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2shared",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1312,
+   "textures": 3,
+   "diff": {
+    "meanAbs": 0.279,
+    "pctOver24": 0.538
+   },
+   "rect": [
+    569,
+    369,
+    871,
+    513
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "lod2",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 37.935,
+    "pctOver24": 35.588
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "lod2",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 40.285,
+    "pctOver24": 39.123
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "lod2",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 42.566,
+    "pctOver24": 38.295
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "lod2",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 29.954,
+    "pctOver24": 28.676
+   },
+   "rect": [
+    0,
+    87,
+    1440,
+    755
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "lod2",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 20.885,
+    "pctOver24": 20.268
+   },
+   "rect": [
+    110,
+    142,
+    1330,
+    704
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "lod2",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 11.73,
+    "pctOver24": 11.485
+   },
+   "rect": [
+    266,
+    213,
+    1174,
+    640
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "lod2",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 5.157,
+    "pctOver24": 5.235
+   },
+   "rect": [
+    419,
+    290,
+    1021,
+    576
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "lod2",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 2.889,
+    "pctOver24": 3.053
+   },
+   "rect": [
+    494,
+    329,
+    946,
+    545
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "lod2",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 1.266,
+    "pctOver24": 1.306
+   },
+   "rect": [
+    569,
+    369,
+    871,
+    513
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "full",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8280,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "full",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8280,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    221,
+    0,
+    1219,
+    702
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "full",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8280,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    387,
+    82,
+    1053,
+    618
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "full",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8280,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    520,
+    229,
+    920,
+    551
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "full",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8280,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    553,
+    266,
+    887,
+    534
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "full",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8280,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    595,
+    311,
+    845,
+    513
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "full",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8280,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    636,
+    357,
+    804,
+    492
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "full",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8280,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    657,
+    380,
+    783,
+    482
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "full",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8280,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    678,
+    402,
+    763,
+    471
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "trim",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "trim",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    221,
+    0,
+    1219,
+    702
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "trim",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    387,
+    82,
+    1053,
+    618
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "trim",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    520,
+    229,
+    920,
+    551
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "trim",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    553,
+    266,
+    887,
+    534
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "trim",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    595,
+    311,
+    845,
+    513
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "trim",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    636,
+    357,
+    804,
+    492
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "trim",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    657,
+    380,
+    783,
+    482
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "trim",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    678,
+    402,
+    763,
+    471
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2card",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    221,
+    0,
+    1219,
+    702
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2card",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    387,
+    82,
+    1053,
+    618
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2card",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    520,
+    229,
+    920,
+    551
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2card",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    553,
+    266,
+    887,
+    534
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    595,
+    311,
+    845,
+    513
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2card",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    636,
+    357,
+    804,
+    492
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2card",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    657,
+    380,
+    783,
+    482
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2card",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    678,
+    402,
+    763,
+    471
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2atlas",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2atlas",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    221,
+    0,
+    1219,
+    702
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2atlas",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    387,
+    82,
+    1053,
+    618
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2atlas",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    520,
+    229,
+    920,
+    551
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2atlas",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    553,
+    266,
+    887,
+    534
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2atlas",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    595,
+    311,
+    845,
+    513
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2atlas",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    636,
+    357,
+    804,
+    492
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2atlas",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    657,
+    380,
+    783,
+    482
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2atlas",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    678,
+    402,
+    763,
+    471
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2shared",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2shared",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    221,
+    0,
+    1219,
+    702
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2shared",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    387,
+    82,
+    1053,
+    618
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2shared",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    520,
+    229,
+    920,
+    551
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2shared",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    553,
+    266,
+    887,
+    534
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2shared",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    595,
+    311,
+    845,
+    513
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2shared",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    636,
+    357,
+    804,
+    492
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2shared",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    657,
+    380,
+    783,
+    482
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "g2shared",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 10,
+   "triangles": 8144,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    678,
+    402,
+    763,
+    471
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "lod2",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 47.07,
+    "pctOver24": 67.303
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "lod2",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 31.493,
+    "pctOver24": 44.176
+   },
+   "rect": [
+    221,
+    0,
+    1219,
+    702
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "lod2",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 27.631,
+    "pctOver24": 27.782
+   },
+   "rect": [
+    387,
+    82,
+    1053,
+    618
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "lod2",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 15.033,
+    "pctOver24": 13.056
+   },
+   "rect": [
+    520,
+    229,
+    920,
+    551
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "lod2",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 11.208,
+    "pctOver24": 9.376
+   },
+   "rect": [
+    553,
+    266,
+    887,
+    534
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "lod2",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 7.301,
+    "pctOver24": 5.725
+   },
+   "rect": [
+    595,
+    311,
+    845,
+    513
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "lod2",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 3.807,
+    "pctOver24": 2.734
+   },
+   "rect": [
+    636,
+    357,
+    804,
+    492
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "lod2",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 2.324,
+    "pctOver24": 1.62
+   },
+   "rect": [
+    657,
+    380,
+    783,
+    482
+   ]
+  },
+  {
+   "set": "temple",
+   "variant": "lod2",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 1.088,
+    "pctOver24": 0.768
+   },
+   "rect": [
+    678,
+    402,
+    763,
+    471
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "full",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 10688,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "full",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 10714,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "full",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 10714,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "full",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 10714,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "full",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 10714,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "full",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 10714,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "full",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 10714,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "full",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 10714,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "full",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 10714,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "trim",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 11,
+   "triangles": 6030,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0.001
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "trim",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 6056,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0.001
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "trim",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 6056,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.002,
+    "pctOver24": 0.002
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "trim",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 6056,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.01,
+    "pctOver24": 0.001
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "trim",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 6056,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "trim",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 6056,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0.001
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "trim",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 6056,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "trim",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 6056,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "trim",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 6056,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 2888,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 8.738,
+    "pctOver24": 9.213
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 12.332,
+    "pctOver24": 11.875
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 10.39,
+    "pctOver24": 10.357
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 5.646,
+    "pctOver24": 5.929
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 3.881,
+    "pctOver24": 4.164
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 2.173,
+    "pctOver24": 2.483
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.872,
+    "pctOver24": 1.204
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.46,
+    "pctOver24": 0.7
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.211,
+    "pctOver24": 0.37
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2atlas",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1106,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 9.627,
+    "pctOver24": 10.293
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2atlas",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 16.417,
+    "pctOver24": 18.433
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2atlas",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 14.765,
+    "pctOver24": 17.506
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2atlas",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 8.207,
+    "pctOver24": 10.128
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2atlas",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 5.679,
+    "pctOver24": 7.136
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2atlas",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 3.18,
+    "pctOver24": 4.176
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2atlas",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 1.306,
+    "pctOver24": 1.942
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2atlas",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.711,
+    "pctOver24": 1.11
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2atlas",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.323,
+    "pctOver24": 0.55
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2shared",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 1106,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 9.48,
+    "pctOver24": 10.203
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2shared",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 16.284,
+    "pctOver24": 18.339
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2shared",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 14.671,
+    "pctOver24": 17.393
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2shared",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 8.22,
+    "pctOver24": 10.085
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2shared",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 5.691,
+    "pctOver24": 7.108
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2shared",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 3.216,
+    "pctOver24": 4.184
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2shared",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 1.27,
+    "pctOver24": 1.907
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2shared",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.678,
+    "pctOver24": 1.081
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2shared",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 1132,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.28,
+    "pctOver24": 0.523
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "lod2",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 49.489,
+    "pctOver24": 44.629
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "lod2",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 56.195,
+    "pctOver24": 52.95
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "lod2",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 49.244,
+    "pctOver24": 48.755
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "lod2",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 31.159,
+    "pctOver24": 30.876
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "lod2",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 22.891,
+    "pctOver24": 22.354
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "lod2",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 13.931,
+    "pctOver24": 13.238
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "lod2",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 6.637,
+    "pctOver24": 6.345
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "lod2",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 3.888,
+    "pctOver24": 3.703
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "lod2",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 12,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 1.793,
+    "pctOver24": 1.691
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "full",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 35092,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "full",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 35092,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "full",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 35104,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    0,
+    1197,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "full",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 35104,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    87,
+    996,
+    755
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "full",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 35104,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    142,
+    948,
+    704
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "full",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 35104,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    213,
+    890,
+    640
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "full",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 35104,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    290,
+    833,
+    576
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "full",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 35104,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    329,
+    805,
+    545
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "full",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 35104,
+   "textures": 4,
+   "diff": null,
+   "rect": [
+    0,
+    369,
+    777,
+    513
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "trim",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 20984,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.003,
+    "pctOver24": 0.004
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "trim",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 20984,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "trim",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 20996,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.012,
+    "pctOver24": 0.009
+   },
+   "rect": [
+    0,
+    0,
+    1197,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "trim",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 20996,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0.001
+   },
+   "rect": [
+    0,
+    87,
+    996,
+    755
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "trim",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 20996,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    0,
+    142,
+    948,
+    704
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "trim",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 20996,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.002,
+    "pctOver24": 0
+   },
+   "rect": [
+    0,
+    213,
+    890,
+    640
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "trim",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 20996,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    0,
+    290,
+    833,
+    576
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "trim",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 20996,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    0,
+    329,
+    805,
+    545
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "trim",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 20996,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "rect": [
+    0,
+    369,
+    777,
+    513
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2card",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 14448,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.602,
+    "pctOver24": 0.913
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 14448,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 2.372,
+    "pctOver24": 3.551
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2card",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 14,
+   "triangles": 14460,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 1.12,
+    "pctOver24": 1.732
+   },
+   "rect": [
+    0,
+    0,
+    1197,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2card",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 14,
+   "triangles": 14460,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.475,
+    "pctOver24": 0.763
+   },
+   "rect": [
+    0,
+    87,
+    996,
+    755
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2card",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 14,
+   "triangles": 14460,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.343,
+    "pctOver24": 0.571
+   },
+   "rect": [
+    0,
+    142,
+    948,
+    704
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 14,
+   "triangles": 14460,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.252,
+    "pctOver24": 0.417
+   },
+   "rect": [
+    0,
+    213,
+    890,
+    640
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2card",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 14,
+   "triangles": 14460,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.129,
+    "pctOver24": 0.225
+   },
+   "rect": [
+    0,
+    290,
+    833,
+    576
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2card",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 14,
+   "triangles": 14460,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.074,
+    "pctOver24": 0.129
+   },
+   "rect": [
+    0,
+    329,
+    805,
+    545
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2card",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 14,
+   "triangles": 14460,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.044,
+    "pctOver24": 0.068
+   },
+   "rect": [
+    0,
+    369,
+    777,
+    513
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2atlas",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 4262,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 2.59,
+    "pctOver24": 3.732
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2atlas",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 4262,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 6.142,
+    "pctOver24": 9.641
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2atlas",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 3.962,
+    "pctOver24": 6.767
+   },
+   "rect": [
+    0,
+    0,
+    1197,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2atlas",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 1.653,
+    "pctOver24": 2.943
+   },
+   "rect": [
+    0,
+    87,
+    996,
+    755
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2atlas",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 1.194,
+    "pctOver24": 2.112
+   },
+   "rect": [
+    0,
+    142,
+    948,
+    704
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2atlas",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.782,
+    "pctOver24": 1.389
+   },
+   "rect": [
+    0,
+    213,
+    890,
+    640
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2atlas",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.415,
+    "pctOver24": 0.741
+   },
+   "rect": [
+    0,
+    290,
+    833,
+    576
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2atlas",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.294,
+    "pctOver24": 0.533
+   },
+   "rect": [
+    0,
+    329,
+    805,
+    545
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2atlas",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.173,
+    "pctOver24": 0.315
+   },
+   "rect": [
+    0,
+    369,
+    777,
+    513
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2shared",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 4262,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 2.572,
+    "pctOver24": 3.712
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2shared",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 4262,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 6.105,
+    "pctOver24": 9.59
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2shared",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 3.925,
+    "pctOver24": 6.734
+   },
+   "rect": [
+    0,
+    0,
+    1197,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2shared",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 1.643,
+    "pctOver24": 2.938
+   },
+   "rect": [
+    0,
+    87,
+    996,
+    755
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2shared",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 1.19,
+    "pctOver24": 2.117
+   },
+   "rect": [
+    0,
+    142,
+    948,
+    704
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2shared",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.783,
+    "pctOver24": 1.387
+   },
+   "rect": [
+    0,
+    213,
+    890,
+    640
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2shared",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.417,
+    "pctOver24": 0.746
+   },
+   "rect": [
+    0,
+    290,
+    833,
+    576
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2shared",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.298,
+    "pctOver24": 0.54
+   },
+   "rect": [
+    0,
+    329,
+    805,
+    545
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "g2shared",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 4274,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 0.176,
+    "pctOver24": 0.323
+   },
+   "rect": [
+    0,
+    369,
+    777,
+    513
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "lod2",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 54,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 38.198,
+    "pctOver24": 42.128
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "lod2",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 54,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 30.164,
+    "pctOver24": 29.118
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "lod2",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 54,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 24.171,
+    "pctOver24": 23.362
+   },
+   "rect": [
+    0,
+    0,
+    1197,
+    900
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "lod2",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 54,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 12.951,
+    "pctOver24": 11.741
+   },
+   "rect": [
+    0,
+    87,
+    996,
+    755
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "lod2",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 54,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 9.794,
+    "pctOver24": 8.694
+   },
+   "rect": [
+    0,
+    142,
+    948,
+    704
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "lod2",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 54,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 6.564,
+    "pctOver24": 5.69
+   },
+   "rect": [
+    0,
+    213,
+    890,
+    640
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "lod2",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 54,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 4.563,
+    "pctOver24": 3.692
+   },
+   "rect": [
+    0,
+    290,
+    833,
+    576
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "lod2",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 54,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 4.281,
+    "pctOver24": 3.258
+   },
+   "rect": [
+    0,
+    329,
+    805,
+    545
+   ]
+  },
+  {
+   "set": "large",
+   "variant": "lod2",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 3,
+   "triangles": 54,
+   "textures": 2,
+   "diff": {
+    "meanAbs": 3.529,
+    "pctOver24": 2.511
+   },
+   "rect": [
+    0,
+    369,
+    777,
+    513
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "full",
+   "distance": "aerial",
+   "method": "coverage",
+   "all": true,
+   "calls": 14,
+   "triangles": 48001,
+   "textures": 5,
+   "diff": null,
+   "rect": [
+    538,
+    258,
+    943,
+    533
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "trim",
+   "distance": "aerial",
+   "method": "coverage",
+   "all": true,
+   "calls": 14,
+   "triangles": 30211,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.024,
+    "pctOver24": 0.008
+   },
+   "rect": [
+    538,
+    258,
+    943,
+    533
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2card",
+   "distance": "aerial",
+   "method": "coverage",
+   "all": true,
+   "calls": 15,
+   "triangles": 21979,
+   "textures": 6,
+   "diff": {
+    "meanAbs": 0.418,
+    "pctOver24": 0.59
+   },
+   "rect": [
+    538,
+    258,
+    943,
+    533
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2atlas",
+   "distance": "aerial",
+   "method": "coverage",
+   "all": true,
+   "calls": 15,
+   "triangles": 12113,
+   "textures": 6,
+   "diff": {
+    "meanAbs": 0.824,
+    "pctOver24": 1.22
+   },
+   "rect": [
+    538,
+    258,
+    943,
+    533
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "g2shared",
+   "distance": "aerial",
+   "method": "coverage",
+   "all": true,
+   "calls": 15,
+   "triangles": 12113,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.8,
+    "pctOver24": 1.21
+   },
+   "rect": [
+    538,
+    258,
+    943,
+    533
+   ]
+  },
+  {
+   "set": "chunk",
+   "variant": "lod2",
+   "distance": "aerial",
+   "method": "coverage",
+   "all": true,
+   "calls": 5,
+   "triangles": 167,
+   "textures": 4,
+   "diff": {
+    "meanAbs": 5.991,
+    "pctOver24": 7.872
+   },
+   "rect": [
+    538,
+    258,
+    943,
+    533
+   ]
+  }
+ ],
+ "coverage": {
+  "detached": {
+   "5": {
+    "geometry": 97462,
+    "gl": 96026,
+    "gl03": 101258,
+    "box6": 96027,
+    "coverage": 96097,
+    "cov03": 101329,
+    "thick": 96097,
+    "a2c": 93803
+   },
+   "10": {
+    "geometry": 119503,
+    "gl": 113898,
+    "gl03": 125872,
+    "box6": 113930,
+    "coverage": 116060,
+    "cov03": 128475,
+    "thick": 116060,
+    "a2c": 108032
+   },
+   "15": {
+    "geometry": 102123,
+    "gl": 93171,
+    "gl03": 106420,
+    "box6": 93208,
+    "coverage": 96109,
+    "cov03": 109840,
+    "thick": 96109,
+    "a2c": 86109
+   },
+   "25": {
+    "geometry": 61963,
+    "gl": 51632,
+    "gl03": 62745,
+    "box6": 51661,
+    "coverage": 53860,
+    "cov03": 64974,
+    "thick": 67619,
+    "a2c": 44690
+   },
+   "30": {
+    "geometry": 43606,
+    "gl": 35930,
+    "gl03": 45292,
+    "box6": 35948,
+    "coverage": 37694,
+    "cov03": 47572,
+    "thick": 54498,
+    "a2c": 31127
+   },
+   "40": {
+    "geometry": 26809,
+    "gl": 19899,
+    "gl03": 26839,
+    "box6": 19922,
+    "coverage": 21032,
+    "cov03": 27769,
+    "thick": 35005,
+    "a2c": 16051
+   },
+   "60": {
+    "geometry": 15489,
+    "gl": 6345,
+    "gl03": 14952,
+    "box6": 6373,
+    "coverage": 7649,
+    "cov03": 15602,
+    "thick": 22550,
+    "a2c": 3172
+   },
+   "80": {
+    "geometry": 9320,
+    "gl": 2311,
+    "gl03": 8242,
+    "box6": 2336,
+    "coverage": 3252,
+    "cov03": 9154,
+    "thick": 16729,
+    "a2c": 1115
+   },
+   "120": {
+    "geometry": 5454,
+    "gl": 438,
+    "gl03": 3707,
+    "box6": 441,
+    "coverage": 1348,
+    "cov03": 5356,
+    "thick": 7899,
+    "a2c": 166
+   }
+  },
+  "chunk": {
+   "5": {
+    "geometry": 68955,
+    "gl": 65360,
+    "gl03": 68831,
+    "box6": 65361,
+    "coverage": 65534,
+    "cov03": 68905,
+    "thick": 65534,
+    "a2c": 63261
+   },
+   "10": {
+    "geometry": 119540,
+    "gl": 110597,
+    "gl03": 119296,
+    "box6": 110618,
+    "coverage": 112355,
+    "cov03": 121204,
+    "thick": 112355,
+    "a2c": 104813
+   },
+   "15": {
+    "geometry": 96831,
+    "gl": 89029,
+    "gl03": 101864,
+    "box6": 89074,
+    "coverage": 91897,
+    "cov03": 104153,
+    "thick": 91897,
+    "a2c": 80571
+   },
+   "25": {
+    "geometry": 69331,
+    "gl": 58012,
+    "gl03": 70812,
+    "box6": 58068,
+    "coverage": 60599,
+    "cov03": 73007,
+    "thick": 74866,
+    "a2c": 51026
+   },
+   "30": {
+    "geometry": 50805,
+    "gl": 39766,
+    "gl03": 51052,
+    "box6": 39805,
+    "coverage": 41714,
+    "cov03": 52930,
+    "thick": 61776,
+    "a2c": 34707
+   },
+   "40": {
+    "geometry": 30980,
+    "gl": 22721,
+    "gl03": 30752,
+    "box6": 22753,
+    "coverage": 23996,
+    "cov03": 32184,
+    "thick": 40541,
+    "a2c": 18403
+   },
+   "60": {
+    "geometry": 16828,
+    "gl": 7283,
+    "gl03": 15749,
+    "box6": 7313,
+    "coverage": 8301,
+    "cov03": 16551,
+    "thick": 25652,
+    "a2c": 4074
+   },
+   "80": {
+    "geometry": 10799,
+    "gl": 2479,
+    "gl03": 9879,
+    "box6": 2505,
+    "coverage": 3503,
+    "cov03": 11052,
+    "thick": 18885,
+    "a2c": 1091
+   },
+   "120": {
+    "geometry": 5877,
+    "gl": 696,
+    "gl03": 4171,
+    "box6": 700,
+    "coverage": 1700,
+    "cov03": 5834,
+    "thick": 8776,
+    "a2c": 273
+   }
+  }
+ },
+ "methods": [
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 5,
+   "method": "gl",
+   "all": false,
+   "calls": 12,
+   "triangles": 2888,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 8.677,
+    "pctOver24": 9.199
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "gl",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 12.138,
+    "pctOver24": 11.785
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 15,
+   "method": "gl",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 10.111,
+    "pctOver24": 10.195
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 25,
+   "method": "gl",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 5.397,
+    "pctOver24": 5.799
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 30,
+   "method": "gl",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 3.679,
+    "pctOver24": 4.047
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "gl",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 2.02,
+    "pctOver24": 2.38
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 60,
+   "method": "gl",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.764,
+    "pctOver24": 1.124
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 80,
+   "method": "gl",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.391,
+    "pctOver24": 0.659
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 120,
+   "method": "gl",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.16,
+    "pctOver24": 0.336
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 5,
+   "method": "gl03",
+   "all": false,
+   "calls": 12,
+   "triangles": 2888,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 8.942,
+    "pctOver24": 9.318
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "gl03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 12.789,
+    "pctOver24": 12.2
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 15,
+   "method": "gl03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 10.785,
+    "pctOver24": 10.682
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 25,
+   "method": "gl03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 5.864,
+    "pctOver24": 6.186
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 30,
+   "method": "gl03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 4.062,
+    "pctOver24": 4.373
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "gl03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 2.287,
+    "pctOver24": 2.595
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 60,
+   "method": "gl03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 1.159,
+    "pctOver24": 1.484
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 80,
+   "method": "gl03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.611,
+    "pctOver24": 0.862
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 120,
+   "method": "gl03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.289,
+    "pctOver24": 0.436
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 5,
+   "method": "box6",
+   "all": false,
+   "calls": 12,
+   "triangles": 2888,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 8.684,
+    "pctOver24": 9.202
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "box6",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 12.196,
+    "pctOver24": 11.803
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 15,
+   "method": "box6",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 10.209,
+    "pctOver24": 10.237
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 25,
+   "method": "box6",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 5.523,
+    "pctOver24": 5.842
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 30,
+   "method": "box6",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 3.782,
+    "pctOver24": 4.092
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "box6",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 2.104,
+    "pctOver24": 2.431
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 60,
+   "method": "box6",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.803,
+    "pctOver24": 1.151
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 80,
+   "method": "box6",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.407,
+    "pctOver24": 0.664
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 120,
+   "method": "box6",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.162,
+    "pctOver24": 0.338
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 5,
+   "method": "coverage",
+   "all": false,
+   "calls": 12,
+   "triangles": 2888,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 8.738,
+    "pctOver24": 9.213
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 12.332,
+    "pctOver24": 11.875
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 15,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 10.39,
+    "pctOver24": 10.357
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 25,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 5.646,
+    "pctOver24": 5.929
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 30,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 3.881,
+    "pctOver24": 4.164
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 2.173,
+    "pctOver24": 2.483
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 60,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.872,
+    "pctOver24": 1.204
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 80,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.46,
+    "pctOver24": 0.7
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 120,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.211,
+    "pctOver24": 0.37
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 5,
+   "method": "cov03",
+   "all": false,
+   "calls": 12,
+   "triangles": 2888,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 9.075,
+    "pctOver24": 9.304
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "cov03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 13.173,
+    "pctOver24": 12.353
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 15,
+   "method": "cov03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 11.311,
+    "pctOver24": 10.966
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 25,
+   "method": "cov03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 6.291,
+    "pctOver24": 6.413
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 30,
+   "method": "cov03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 4.45,
+    "pctOver24": 4.601
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "cov03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 2.537,
+    "pctOver24": 2.779
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 60,
+   "method": "cov03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 1.348,
+    "pctOver24": 1.579
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 80,
+   "method": "cov03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.756,
+    "pctOver24": 0.94
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 120,
+   "method": "cov03",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.402,
+    "pctOver24": 0.509
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 5,
+   "method": "thick",
+   "all": false,
+   "calls": 12,
+   "triangles": 2888,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 8.976,
+    "pctOver24": 9.124
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "thick",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 12.681,
+    "pctOver24": 11.862
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 15,
+   "method": "thick",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 10.66,
+    "pctOver24": 10.366
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 25,
+   "method": "thick",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 6.599,
+    "pctOver24": 6.575
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 30,
+   "method": "thick",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 5.002,
+    "pctOver24": 4.96
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "thick",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 3.126,
+    "pctOver24": 3.165
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 60,
+   "method": "thick",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 2.044,
+    "pctOver24": 1.971
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 80,
+   "method": "thick",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 1.375,
+    "pctOver24": 1.254
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 120,
+   "method": "thick",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.602,
+    "pctOver24": 0.568
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 5,
+   "method": "a2c",
+   "all": false,
+   "calls": 12,
+   "triangles": 2888,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 8.57,
+    "pctOver24": 9.17
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "a2c",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 11.575,
+    "pctOver24": 11.55
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 15,
+   "method": "a2c",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 9.247,
+    "pctOver24": 9.836
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 25,
+   "method": "a2c",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 4.692,
+    "pctOver24": 5.478
+   },
+   "rect": [
+    34,
+    87,
+    1406,
+    755
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 30,
+   "method": "a2c",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 3.105,
+    "pctOver24": 3.8
+   },
+   "rect": [
+    152,
+    142,
+    1288,
+    704
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "a2c",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 1.548,
+    "pctOver24": 2.14
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 60,
+   "method": "a2c",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.58,
+    "pctOver24": 0.977
+   },
+   "rect": [
+    439,
+    290,
+    1001,
+    576
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 80,
+   "method": "a2c",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.31,
+    "pctOver24": 0.598
+   },
+   "rect": [
+    510,
+    329,
+    930,
+    545
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 120,
+   "method": "a2c",
+   "all": false,
+   "calls": 13,
+   "triangles": 2914,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 0.147,
+    "pctOver24": 0.326
+   },
+   "rect": [
+    580,
+    369,
+    860,
+    513
+   ]
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2918,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 14.837,
+    "pctOver24": 14.165
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ],
+   "railing": "rail-castiron"
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2918,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 2.769,
+    "pctOver24": 2.949
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ],
+   "railing": "rail-castiron"
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 10,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2922,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 12.64,
+    "pctOver24": 17.919
+   },
+   "rect": [
+    0,
+    0,
+    1440,
+    900
+   ],
+   "railing": "rail-breezeblock"
+  },
+  {
+   "set": "detached",
+   "variant": "g2card",
+   "distance": 40,
+   "method": "coverage",
+   "all": false,
+   "calls": 13,
+   "triangles": 2922,
+   "textures": 5,
+   "diff": {
+    "meanAbs": 1.875,
+    "pctOver24": 3.157
+   },
+   "rect": [
+    297,
+    213,
+    1143,
+    640
+   ],
+   "railing": "rail-breezeblock"
+  }
+ ],
+ "errors": {
+  "page": [],
+  "gl": 0
+ }
+}

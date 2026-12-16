@@ -37,6 +37,14 @@ export type Hook = {
   hole: { kind: 'window' | 'other'; panels: Pending[]; grille: boolean } | null
   last: string
   mask?: boolean                   // bench mask pass: route grille / railing thin members to their own batch
+  g2?: G2Mapper                    // 04C-G2: real trims (per-module quads, cell selection); G behaviour when absent
+}
+/** 04C-G2 (experiments/phase04c-g2): map card runs and window panels onto the real trims of lod-trim-contract-v1. */
+export type G2Mapper = {
+  /** quads for a card run: [[s0, s1, y0, y1, u0, v0, u1, v1], ...] in run coordinates */
+  card: (kind: 'grille' | 'railing', s0: number, s1: number, y0: number, y1: number) => number[][]
+  /** quads for a window panel of size w x h (m): [[x0, x1, y0, y1, u0, v0, u1, v1], ...] with x, y in 0..1 of the panel */
+  window: (w: number, h: number, grille: boolean) => number[][]
 }
 
 // ---------------------------------------------------------------- geometry helpers
@@ -178,6 +186,18 @@ function flushRun(kit: any, h: Hook) {
   const rec: CardRec = { kind, origin: origin.toArray() as V3, u: U.toArray() as V3, out: out.toArray() as V3, s0, s1, y0, y1, spacing, firstBar: bars[0] ?? s0 }
   h.cards.push(rec)
   const P = (s: number, y: number) => U.clone().multiplyScalar(s).add(out.clone().multiplyScalar(plane)).setY(y)
+  if (h.g2) {
+    const pos: number[] = [], uvs: number[] = []
+    for (const [a0, a1, b0, b1, u0, v0, u1, v1] of h.g2.card(kind, s0, s1, y0, y1)) {
+      const q = [P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)], t = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]
+      for (const i of [0, 1, 2, 0, 2, 3]) { pos.push(...q[i].toArray()); uvs.push(...t[i]) }
+    }
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2))
+    g.userData.paintRole = 'ironwork'
+    kit.__g = undefined; kit.add('ornament', g, null, '#ffffff', 'flat', 'keep'); kit.__g = h
+    g.dispose(); return
+  }
   const [vb, vt] = TRIM.strips[kind], period = TRIM.bars * spacing
   const uOf = (s: number) => (s - rec.firstBar) / period
   const g = new THREE.BufferGeometry()
@@ -196,6 +216,23 @@ function flushHole(kit: any, h: Hook, original: Function) {
   const hole = h.hole; h.hole = null
   if (!hole) return
   for (const p of hole.panels) {
+    if (h.g2) {
+      // panel quad (6 vertices, non-indexed): corners from positions; split into modules with the trim cells' UVs
+      const a = p.geometry.getAttribute('position') as THREE.BufferAttribute
+      const v = [0, 1, 2, 5].map(i => new THREE.Vector3(a.getX(i), a.getY(i), a.getZ(i)))   // bl, br, tr, tl
+      const w = v[0].distanceTo(v[1]), ht = v[0].distanceTo(v[3])
+      const pos: number[] = [], uvs: number[] = []
+      const at = (x: number, y: number) => v[0].clone().add(v[1].clone().sub(v[0]).multiplyScalar(x)).add(v[3].clone().sub(v[0]).multiplyScalar(y))
+      for (const [x0, x1, y0, y1, u0, v0, u1, v1] of h.g2.window(w, ht, hole.grille)) {
+        const q = [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)], t = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]
+        for (const i of [0, 1, 2, 0, 2, 3]) { pos.push(...q[i].toArray()); uvs.push(...t[i]) }
+      }
+      const g = new THREE.BufferGeometry()
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2))
+      g.userData.paintRole = 'window-framed'
+      original.call(kit, 'ornament', g, null, '#ffffff', 'flat', 'keep')
+      g.dispose(); p.geometry.dispose(); continue
+    }
     // remap the glazing cell (4 x 2 atlas) to the framed atlas (4 x 4): row block 0 plain, 1 with grille
     const cx = Math.min(3, Math.floor(p.uv[0] * 4)), cy = Math.min(1, Math.floor(p.uv[1] * 2))
     const row = (hole.grille ? 2 : 0) + cy, l = cx / FRAMED.cols + FRAMED.pad, r = (cx + 1) / FRAMED.cols - FRAMED.pad
@@ -214,7 +251,7 @@ export function finish(kit: any) {
   flushRun(kit, h)
   flushHole(kit, h, kit.constructor.prototype.__g04)
 }
-export function hook(variant: Variant, ring: Pt[], comps: string[] = [], attribute?: () => string): Hook {
-  return { variant, ring, comps, i: 0, attribute, cards: [], run: null, hole: null, last: '' }
+export function hook(variant: Variant, ring: Pt[], comps: string[] = [], attribute?: () => string, g2?: G2Mapper): Hook {
+  return { variant, ring, comps, i: 0, attribute, cards: [], run: null, hole: null, last: '', g2 }
 }
 export type { KitLike }
