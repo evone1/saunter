@@ -1,0 +1,880 @@
+{
+  "stats": {
+    "mode": "pilot",
+    "buildings": 35,
+    "failed": 0,
+    "nearTriangles": 127946,
+    "lowTriangles": 449,
+    "nearMeshes": 15,
+    "lowMeshes": 6,
+    "buildMs": 1199,
+    "regionProfile": "taiwan-subtropical-island-v1",
+    "styleProfile": "painted-coast-v1",
+    "published": true
+  },
+  "poses": {
+    "temple-front": {
+      "camera": [
+        641,
+        10.254437060737796,
+        -619
+      ],
+      "q": [
+        0.009071453897880244,
+        0.9780760307826674,
+        -0.04361543459648543,
+        0.20342733493206147
+      ],
+      "fov": 55,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "temple-front-high": {
+      "camera": [
+        648,
+        15.228929415264169,
+        -629
+      ],
+      "q": [
+        -0.01054635101174462,
+        0.9708732664897752,
+        0.04350147846654531,
+        0.2353752244120772
+      ],
+      "fov": 50,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "temple-side": {
+      "camera": [
+        660,
+        9.483912702956074,
+        -588
+      ],
+      "q": [
+        0.04328250169308158,
+        0.6013098541854386,
+        -0.0326480521746344,
+        0.7971745034783021
+      ],
+      "fov": 52,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "temple-block": {
+      "camera": [
+        690,
+        38.49470605858877,
+        -665
+      ],
+      "q": [
+        -0.05411255029507365,
+        0.9205476749540855,
+        0.1377995789172701,
+        0.3614900912714117
+      ],
+      "fov": 45,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "street-third": {
+      "camera": [
+        672,
+        8.155814246371817,
+        -593
+      ],
+      "q": [
+        0.02670405952431052,
+        0.476288020312732,
+        -0.014473528393149212,
+        0.8787645486063679
+      ],
+      "fov": 55,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "facade-close": {
+      "camera": [
+        614,
+        12.318844983882974,
+        -636
+      ],
+      "q": [
+        0.02909178148882075,
+        0.9063083787197057,
+        -0.06325195167299395,
+        0.4168428739007331
+      ],
+      "fov": 55,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "roofline": {
+      "camera": [
+        662,
+        19.056373271722403,
+        -642
+      ],
+      "q": [
+        -0.012584667246536252,
+        0.8830974889414266,
+        0.023725463327498687,
+        0.4684202745030753
+      ],
+      "fov": 48,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "street-edge": {
+      "camera": [
+        590,
+        12.184573998219637,
+        -556
+      ],
+      "q": [
+        0.002660356918417471,
+        -0.4537756228561196,
+        0.0013547191655659788,
+        0.8911109758826842
+      ],
+      "fov": 55,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "row-variants": {
+      "camera": [
+        632,
+        15.508090985902065,
+        -664
+      ],
+      "q": [
+        -0.00032040785003591604,
+        0.9385994348292276,
+        0.0008716753892702724,
+        0.3450075918861496
+      ],
+      "fov": 55,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "overview": {
+      "camera": [
+        782,
+        150.25365387913098,
+        -400
+      ],
+      "q": [
+        -0.2412366801908661,
+        0.3058330815858164,
+        0.0804122267302887,
+        0.9174992447574494
+      ],
+      "fov": 40,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B massing"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:concrete",
+        "phase04b:plaster",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:metal-roof"
+      ]
+    },
+    "beam": {
+      "camera": [
+        638,
+        12.636814331700503,
+        -614
+      ],
+      "q": [
+        0.012604480845021979,
+        0.9717832764112608,
+        -0.05339343768060709,
+        0.22940691263052546
+      ],
+      "fov": 33,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "door": {
+      "camera": [
+        638,
+        10.536814331700503,
+        -614
+      ],
+      "q": [
+        0.006507061919488289,
+        0.9728585723237584,
+        -0.027564356624752658,
+        0.2296607555618025
+      ],
+      "fov": 39,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "tiles": {
+      "camera": [
+        640,
+        19.659159420578128,
+        -617
+      ],
+      "q": [
+        -0.036817790028571856,
+        0.9631457418136475,
+        0.18408895014285934,
+        0.19262914836272949
+      ],
+      "fov": 32,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "brick": {
+      "camera": [
+        646,
+        10.383135905320213,
+        -600
+      ],
+      "q": [
+        0.024882575518437634,
+        0.8376175943885855,
+        -0.03828836112192175,
+        0.5443451335401517
+      ],
+      "fov": 31,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "lane": {
+      "camera": [
+        655,
+        9.02262097704272,
+        -606
+      ],
+      "q": [
+        0.03976970040587185,
+        0.4822064143907722,
+        -0.021919813557692108,
+        0.8748799155447667
+      ],
+      "fov": 55,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B near"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:plaster",
+        "#5e808d",
+        "phase04b:metal",
+        "phase04b:trim",
+        "#3c5059",
+        "phase04b:stone",
+        "phase04b:concrete",
+        "phase04b:wood",
+        "phase04b:metal-wall",
+        "phase04b:metal-roof",
+        "phase04b:awning",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:ornament"
+      ]
+    },
+    "distant": {
+      "camera": [
+        850,
+        90,
+        -865
+      ],
+      "q": [
+        -0.03808459140389863,
+        0.9353318791068989,
+        0.1062430370828711,
+        0.33528533653496273
+      ],
+      "fov": 21,
+      "time": 18,
+      "lights": [
+        [
+          1.17,
+          15595007,
+          0,
+          1,
+          0
+        ],
+        [
+          2.06,
+          16775404,
+          649.6356868228177,
+          43.11924633103493,
+          -693.230238065822
+        ]
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "lod": [
+        "Phase 04B massing"
+      ],
+      "materials": [
+        "phase04b:tile",
+        "phase04b:concrete",
+        "phase04b:plaster",
+        "phase04b:tile-roof",
+        "phase04b:brick",
+        "phase04b:metal-roof"
+      ]
+    }
+  },
+  "errors": []
+}

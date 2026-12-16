@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { loadGeography } from './geography'
 import {acceleratedRaycast,computeBoundsTree,disposeBoundsTree} from 'three-mesh-bvh'
 import { buildStructure, spawnFor, terrainGeometry } from './structure'
+import { loadPaint } from './phase04b/paint'
 import { createPhase04b } from './phase04b'
 import { buildArchitecture } from './architecture'
 import { buildEnvironment } from './environment'
@@ -99,7 +100,9 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     ...placements.map(item=>item.assetId),...replacements,...attachmentIds]
   await step('appearances')
   if(hooks.alive&&!hooks.alive())throw new SceneLoadCancelled()
-  const [materials,assets]=await Promise.all([createMaterials(artAssets,profile,!!slice||useGroundArt,[...appearances.values()].some(a=>
+  const paintedPilot=dev.get('phase04e')==='on'&&dev.get('phase04b')==='pilot'&&
+    tileId==='3826-E186000-N2472000'&&Number(dev.get('phase04b-radius')??100)===100
+  const [materials,assets]=await Promise.all([createMaterials(artAssets,profile,!!slice||useGroundArt,paintedPilot||[...appearances.values()].some(a=>
     a.facades.some(f=>f.openings.value.some(o=>o.atlasCell))),!!finishScope,useGroundArt?{
       origin:geography.manifest.sceneOrigin,shore:!!finishScope,roads:!!finishScope&&testMode!=='no-decals',debug:testMode==='weights',
     }:undefined,!!meadow),models.load(ids,artAssets)])
@@ -181,6 +184,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const phase04bMode=dev.get('phase04b')
   const phase04b=phase04bMode==='pilot'||phase04bMode==='tile'?await createPhase04b(geography,structure,materials,{
     mode:phase04bMode,center:[632.2,600.7],radius:Number(dev.get('phase04b-radius')??100),fresh:dev.has('phase04b-fresh')}).catch(error=>{console.warn('Phase 04B disabled',error);return undefined}):undefined
+  const disposePaint=paintedPilot&&phase04b?
+    await loadPaint(phase04b.style,materials.facadeAtlases.get('window-atlas')):undefined
   const architecture=buildArchitecture(root,structure,materials,assets,overrides,appearances,
     wallMaterials,photoMaterials,artAssets?.models??{},materialOverrides,profile,finishScope,height,residential,phase04b)
   const phase04bScene=phase04b?.finish(root)
@@ -301,6 +306,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
       vegetation?.dispose()
       reef?.dispose()
       living.dispose()
+      disposePaint?.()
       materials.dispose()
     },
   }
