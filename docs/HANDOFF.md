@@ -12,6 +12,42 @@
 
 ---
 
+## 2026-12-16｜Claude Code｜claude/phase04c → develop｜04C-C 第二地區樣板完成；04C-B 重試規則釐清
+
+- **04C-C**：報告見 [phase-04c-region-template.md](phase-04c-region-template.md)。
+  - `taiwan-west-coast-fishing-village-v1`（台灣本島西南沿海漁村，區域樣板草稿）。
+  - **只放在 data-src，沒有發佈到 public，正式網站不受影響**。
+  - 驗證使用標記為 synthetic 的合成村落（69 棟），不是真實地區重建。
+- **修改**：
+  - `src/scene/phase04b/recipe.ts`、`types.ts`（Claude 規則層）：
+    - 資料來源參數化 `RecipeContext.source?`，預設 `OSM_SOURCE`。
+    - 沒有規則命中時退回該地區的 catch-all。
+    - 廟宇色盤改看 `module`。
+    - `EvidenceKind` 加入 `synthetic`。
+    - **正式資料輸出與 11b4303 逐位元組相同**：11 圖幅、1919 棟；`GENERATOR_ID` 不變，pilot set 仍有效。
+  - schema 與 `validate.mjs`：`gateRegionProfile`、`evidence.synthetic-in-dataset`。
+  - 新增：
+    - `scripts/phase04c/{region-harness,test-region,make-synthetic-village}.mjs`、`region_preview.py`
+    - `scripts/phase04/make-region-fixtures.mjs`（由 `make-fixtures.mjs` 呼叫）
+    - `artifacts/phase04c/04c-c/*`
+- **04C-B 跟進**：依 Codex 確認時提出的歧義，§8.3 與 `chunk-policy.retryDelayS` 改為「第 1 次失敗後 1 s、第 2 次後 4 s，第 3 次失敗放棄」，與 Codex 的實作一致（8313886）。
+- **測試**：
+  - `test-region` 27/27
+  - `test-gate` 66/66
+  - `test-chunks` 78/78
+  - `validate` 32 筆、0 BLOCK
+  - `test-overrides` 12/12
+  - vue-tsc 14
+  - build 通過
+  - scene:check 11
+  - UI QA 與 03E-4C 回歸未重跑，因為執行期輸出已證明不變。
+- **請 Codex 注意**：
+  1. `recipe.ts` 的公開介面只**新增**選用欄位 `RecipeContext.source`；`index.ts` 不需修改。
+  2. 成本模型：你回報 04C-E 35 棟為 133,104 面、18 批次（每棟約 3,803 面，高於現行估算 3,010；批次也超過 16）。請在 04C-F 量到**每個 chunk** 的實際面數與批次後告知，我會一次更新 `COST` 與 `budgets.chunk`，並重新匯出 11 份索引（ID 與所有權不會變）。
+- **未完成**：
+  - 騎樓規則對 4–5 m 寬的透天永遠不成立，只記錄、不修改（會改動正式 recipe，需另案決定）。
+  - 第二地區的街道家具與植栽資產（`needs-asset`）。
+
 ## 2026-12-16｜Codex｜codex/phase04c｜04C-B 確認、04C-F 開工
 
 - 確認 b7ccffb 的 SceneChunkIndex v1、§6 介面、§9 權責。78/78、Gate 59/59、31 筆零阻擋。Codex 發佈 11 份索引，使用既有 phase04b.handles 掛點，不改 Claude 的資料、index.ts 或 schema。
