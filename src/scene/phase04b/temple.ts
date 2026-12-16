@@ -3,12 +3,14 @@
 // and optional ornaments (ridge finial, ridge dragons, lanterns, incense burner, stone lions, blank plaque frame).
 import * as THREE from 'three'
 import { Kit, v3 } from './kit'
+import { paintings, panel } from './paint'
 import { rng } from './seed'
 import type { Pt } from './recipe'
 import type { BuildInput } from './building'
 
 export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
   const r=input.recipe,t=r.temple!.value,pal=r.palette.value,random=rng(r.seed^0x7e3)
+  const painted=paintings.has(kit.style)
   const ring=input.ring
   // frame: f = front (outward of the front edge), s = along the facade
   const fa=ring[t.frontEdge],fb=ring[(t.frontEdge+1)%ring.length]
@@ -23,7 +25,7 @@ export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
   const base=input.base,P=t.platformM,floor=base+P,wallH=t.wallHeightM,eave=floor+wallH
   const D=Math.min(t.porticoDepthM,L*.3)
   kit.setFrame(floor,eave,1);low.setFrame(floor,eave,1)
-  const wall=pal.wall,accent=pal.accent??'#2f7d6d',roofC=pal.roof,stone='#b9b3a6',gold='#d9a33c',wood='#8e3b2f'
+  const wall=pal.wall,accent=pal.accent??'#2f7d6d',roofC=pal.roof,stone='#b9b3a6',gold='#d9a33c',wood=painted?'#cb5843':'#8e3b2f'
   const hl=L/2,hw=W/2
   // --- platform and steps
   kit.box('stone',F(0,0,(input.foundation+floor)/2),AX_S,W+.6,floor-input.foundation,L+.6,stone,'flat')
@@ -58,7 +60,7 @@ export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
     if(hw>left)kit.quad('brick',F(fw,left,y0),F(fw,hw,y0),F(fw,hw,y1),F(fw,left,y1),wall)
   }
   // keep the slab between front wall and portico edge
-  kit.box('stone',F(fw+.05,0,floor+.4),AX_S,W,.8,.1,stone,'flat')
+  if(!painted)kit.box('stone',F(fw+.05,0,floor+.4),AX_S,W,.8,.1,stone,'flat')
   for(const d of doors){
     kit.quad('wood',F(fw-.15,d.c-d.w/2,floor),F(fw-.15,d.c+d.w/2,floor),F(fw-.15,d.c+d.w/2,floor+d.h),F(fw-.15,d.c-d.w/2,floor+d.h),wood,'flat')
     // reveals
@@ -97,6 +99,15 @@ export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
   kit.box('wood',F(colU,0,beamY-.3),AX_S,W+.1,.18,.26,gold,'flat')
   kit.box('wood',F(colU,0,beamY-.5),AX_S,W+.1,.22,.24,'#2d6a92','flat')
   for(const v of [-hw,hw]){kit.box('brick',F(hl-D/2,v-Math.sign(v)*.12,floor+wallH/2),AX_F,D,wallH,.24,wall);kit.box('stone',F(hl-D/2,v-Math.sign(v)*.12,floor+.45),AX_F,D+.02,.9,.28,stone,'flat')}
+  if(painted){
+    const edge=hw+.035,face=colU+.156
+    panel(kit,'beam',[F(face,-edge,beamY-.15),F(face,edge,beamY-.15),
+      F(face,edge,beamY+.15),F(face,-edge,beamY+.15)],[0,0,Math.round(2*edge/(2.15*.3)),1])
+    // Lower fascia stays visible beneath the neighbouring pavilion ceiling.
+    const fascia=colU+.126
+    panel(kit,'beam',[F(fascia,-edge,beamY-.61),F(fascia,edge,beamY-.61),
+      F(fascia,edge,beamY-.39),F(fascia,-edge,beamY-.39)],[0,.22,Math.round(2*edge*.56/(2.15*.22)),.78])
+  }
   // bracket band under the eaves (斗拱, abstracted)
   for(let v=-hw+.3;v<=hw-.29;v+=.42)kit.box('ornament',F(colU+.05,v,eave-.06),AX_S,.22,.14,.36,((Math.round((v+hw)/.42))%2)?gold:'#b6463a','flat')
   // portico ceiling
@@ -116,16 +127,26 @@ export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
         const y=R.ridgeY-H*(2*tt-tt*tt)+sweep*a**3+upturn*tt**3*a**4+dy
         return F(R.uRidge+(uEnd-R.uRidge)*tt,vv,y)
       }
-      const pos:number[]=[],under:number[]=[]
+      const pos:number[]=[],under:number[]=[],uv:number[]=[]
+      const slope=Array.from({length:M+1},(_,j)=>{
+        const distances=[0]
+        for(let i=1;i<=N;i++)distances.push(distances[i-1]+pt(i-1,j).distanceTo(pt(i,j)))
+        return distances
+      })
       for(let i=0;i<N;i++)for(let j=0;j<M;j++){
         const q=[pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1)]
         const ord=side>0?[0,3,2,0,2,1]:[0,1,2,0,2,3]
-        for(const k of ord)pos.push(...q[k].toArray())
+        for(const k of ord){
+          pos.push(...q[k].toArray())
+          const col=j+Number(k>=2),row=i+Number(k===1||k===2)
+          uv.push(2*hv*col/M,-slope[col][row])
+        }
         const d=[pt(i,j,-.14),pt(i+1,j,-.14),pt(i+1,j+1,-.14),pt(i,j+1,-.14)]
         for(const k of [...ord].reverse())under.push(...d[k].toArray())
       }
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3))
-      kit.add('tile-roof',g,null,roofC,'roof');g.dispose()
+      if(painted)g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2))
+      kit.add('tile-roof',g,null,roofC,'roof',painted?'keep':'world');g.dispose()
       const gu=new THREE.BufferGeometry();gu.setAttribute('position',new THREE.Float32BufferAttribute(under,3))
       kit.add('wood',gu,null,'#7a3a2e','soffit');gu.dispose()
       // eave edge trim (green glazed edge)
@@ -161,6 +182,7 @@ export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
       const va=-hv-sw+2*(hv+sw)*k/segs,vb=-hv-sw+2*(hv+sw)*(k+1)/segs
       const a=ridgePt(va),b=ridgePt(vb),dir=b.clone().sub(a),len=dir.length();dir.normalize()
       const end=Math.abs((va+vb)/2)>hv
+      if(painted&&R===mainRoof&&end)continue
       const up=new THREE.Vector3(0,1,0).sub(dir.clone().multiplyScalar(dir.y)).normalize(),side=dir.clone().cross(up).normalize()
       const m=new THREE.Matrix4().makeBasis(dir,up,side).scale(new THREE.Vector3(len+.03,end?.22:.34,end?.16:.3)).setPosition(a.clone().add(b).multiplyScalar(.5))
       const bx=new THREE.BoxGeometry(1,1,1)
@@ -173,7 +195,12 @@ export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
     }
     // ridge ornaments on the main hall only
     if(R===mainRoof){
-      if(t.ornaments.ridgeFinial){
+      if(painted){
+        // Regional motif, inset into the solid ridge so the alpha padding sits below its crown.
+        const width=2*hv,height=width*.31,y=R.ridgeY+.30-height*.025
+        panel(kit,'ridge',[F(R.uRidge,-width/2,y),F(R.uRidge,width/2,y),
+          F(R.uRidge,width/2,y+height),F(R.uRidge,-width/2,y+height)])
+      }else if(t.ornaments.ridgeFinial){
         const prof=[[0,0],[.28,.05],[.34,.25],[.2,.45],[.32,.7],[.18,1.0],[.08,1.25],[0,1.35]].map(([x,y])=>new THREE.Vector2(x,y))
         const lathe=new THREE.LatheGeometry(prof,12)
         kit.add('ornament',lathe,new THREE.Matrix4().makeTranslation(F(R.uRidge,0,R.ridgeY+.32)),gold,'flat');lathe.dispose()

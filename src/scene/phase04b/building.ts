@@ -1,6 +1,7 @@
 // Phase 04B modular building generator (townhouse / shophouse / guesthouse / bungalow / shed / open shelter).
 // Geometry follows the GIS footprint exactly; all appearance choices come from the BuildingRecipe.
 import * as THREE from 'three'
+import { paintings, panel } from './paint'
 import { Kit, v3, type MatKey } from './kit'
 import { rng, type Random } from './seed'
 import { obb, type Pt } from './recipe'
@@ -47,9 +48,19 @@ function fillHole(kit:Kit,e:Edge,h:Hole,r:Recipe,random:Random,offset=0){
   const center=(u:number,y:number,o:number)=>P(u,y,o)
   const inner=-depth+.04
   if(h.kind==='window'||h.kind==='glazing'||h.kind==='balcony-door'){
-    kit.quad('glass',P(h.l,h.b,inner),P(h.r,h.b,inner),P(h.r,h.t,inner),P(h.l,h.t,inner),'#ffffff','flat',true)
+    const windows=paintings.get(kit.style)?.windows
+    const cells=windows?Object.values(windows).filter(c=>c.mode==='glazing'):[]
+    if(h.kind==='window'&&cells.length){
+      const count=Math.max(1,Math.round(w/ht))
+      for(let i=0;i<count;i++){
+        const l=h.l+w*i/count,r=h.l+w*(i+1)/count
+        const cell=cells[Math.abs(Math.round(e.a[0]*7+e.a[1]*13+mid*5+h.b*3)+i)%cells.length]
+        panel(kit,'window',[P(l,h.b,inner),P(r,h.b,inner),P(r,h.t,inner),P(l,h.t,inner)],cell.uv)
+      }
+      kit.box('trim',center(mid,h.b-.035,.045),ax,w+.14,.07,.18,pal.trim,'flat')
+    }else kit.quad('glass',P(h.l,h.b,inner),P(h.r,h.b,inner),P(h.r,h.t,inner),P(h.l,h.t,inner),'#ffffff','flat',true)
     const frame=h.kind==='glazing'?'#5e6b70':pal.trim==='#faf7ef'&&random()<.5?'#8d979a':'#dcd8cc'
-    const t=.06
+    const t=paintings.has(kit.style)?.045:.06
     kit.box('metal',center(mid,h.t-t/2,inner+.03),ax,w,t,.06,frame,'flat')
     kit.box('metal',center(mid,h.b+t/2,inner+.03),ax,w,t,.06,frame,'flat')
     kit.box('metal',center(h.l+t/2,(h.b+h.t)/2,inner+.03),ax,t,ht,.06,frame,'flat')
@@ -78,10 +89,11 @@ function fillHole(kit:Kit,e:Edge,h:Hole,r:Recipe,random:Random,offset=0){
     }
     kit.box('stone',center(mid,h.b-.06,.18),ax,w+.3,.14,.42,'#bdb7ab','flat') // step
   }else if(h.kind==='shutter'){
+    const painted=paintings.has(kit.style)
     const open=h.open??0, sb=h.b+ht*open
     if(open>0)kit.quad('dark',P(h.l,h.b,-.9),P(h.r,h.b,-.9),P(h.r,sb,-.9),P(h.l,sb,-.9),'#ffffff','flat')
     kit.quad('metal',P(h.l,sb,inner),P(h.r,sb,inner),P(h.r,h.t,inner),P(h.l,h.t,inner),pal.shutter,'flat')
-    for(let y=sb+.18;y<h.t-.05;y+=.24)kit.box('metal',center(mid,y,inner+.015),ax,w,.03,.03,shade(pal.shutter,.82),'flat')
+    for(let y=sb+.18;y<h.t-.05;y+=painted?.16:.24)kit.box('metal',center(mid,y,inner+.015),ax,w,painted?.018:.03,.03,shade(pal.shutter,.82),'flat')
     kit.box('metal',center(mid,h.t-.18,inner+.08),ax,w+.12,.36,.2,shade(pal.shutter,.9),'flat') // roller box
     kit.box('metal',center(mid,sb+.03,inner+.03),ax,w,.06,.05,shade(pal.shutter,.7),'flat')
   }else if(h.kind==='open'){
@@ -179,7 +191,7 @@ function pitchedRoof(kit:Kit,ring:Pt[],top:number,kind:string,roofKey:MatKey,roo
       const p=s>0?[C(u,-box.width/2,top),C(u,box.width/2,top),C(u,0,ridge-.05)]:[C(u,box.width/2,top),C(u,-box.width/2,top),C(u,0,ridge-.05)]
       g.setAttribute('position',new THREE.Float32BufferAttribute(p.flatMap(q=>q.toArray()),3))
       kit.add(wallKey,g,null,wallTint);g.dispose()
-      kit.quad(roofKey,C(u*(hl/(box.length/2)),-hw,y-thick),C(u*(hl/(box.length/2)),0,ridge-thick),C(u*(hl/(box.length/2)),0,ridge),C(u*(hl/(box.length/2)),-hw,y),shade(roofTint,.8),'flat')
+      if(!ceiling||!paintings.has(kit.style))kit.quad(roofKey,C(u*(hl/(box.length/2)),-hw,y-thick),C(u*(hl/(box.length/2)),0,ridge-thick),C(u*(hl/(box.length/2)),0,ridge),C(u*(hl/(box.length/2)),-hw,y),shade(roofTint,.8),'flat')
     }
   }
   // soffit under the eaves; open pavilions get a sloped, light ceiling instead of a flat dark plane
@@ -189,8 +201,17 @@ function pitchedRoof(kit:Kit,ring:Pt[],top:number,kind:string,roofKey:MatKey,roo
   }else kit.quad(roofKey,C(-hl,hw,y-thick),C(hl,hw,y-thick),C(hl,-hw,y-thick),C(-hl,-hw,y-thick),shade(roofTint,.62),'soffit')
   const ax=new THREE.Vector3(box.axis[0],0,-box.axis[1])
   kit.box(roofKey,C(0,0,ridge+.06),ax,2*(kind.startsWith('hipped')?Math.max(.4,hl-hw):hl)+.1,.16,.26,shade(roofTint,.82),'roof')
+  if(paintings.has(kit.style)&&roofKey==='tile-roof'){
+    for(const side of [-1,1]){
+      kit.box('ornament',C(0,side*hw,y-.055),ax,2*hl+.04,.15,.12,ceiling?'#45817a':'#995841','flat')
+      if(ceiling){
+        const end=side*hl
+        for(const v of [-hw,hw])kit.quad('ornament',C(end,v,y),C(end,0,ridge),C(end,0,ridge-thick),C(end,v,y-thick),'#53847a','flat')
+      }
+    }
+  }
   // tile courses as subtle ridges (tile roofs only)
-  if(roofKey==='tile-roof')for(let v=.5;v<hw-.2;v+=.62)for(const s of [-1,1])
+  if(roofKey==='tile-roof'&&!paintings.has(kit.style))for(let v=.5;v<hw-.2;v+=.62)for(const s of [-1,1])
     kit.box('tile-roof',C(0,s*v,y+(hw-v)*slope+.03),ax,2*hl-.1,.05,.07,shade(roofTint,.9),'roof')
   void random
 }
@@ -253,7 +274,8 @@ export function buildTownhouse(kit:Kit,low:Kit,input:BuildInput){
   }
   // --- balconies
   if(r.balconies.value&&front!==null){
-    const e=E[front],{depthM:d,railing}=r.balconies.value
+    const e=E[front],{depthM,railing}=r.balconies.value
+    const d=paintings.has(kit.style)?Math.min(1.35,depthM):depthM
     for(const s of balconies){
       if(s>=S)continue
       const y=input.base+gH+(s-1)*sH
@@ -284,9 +306,11 @@ export function buildTownhouse(kit:Kit,low:Kit,input:BuildInput){
     const e=E[front],ax=axis3(e)
     if(r.awning.value){
       const L=Math.min(e.len-.4,5.5),y=input.base+Math.min(gH-.25,3.0),u0=(e.len-L)/2
-      kit.quad('awning',v3(...along(e,u0,0),y+.05),v3(...along(e,u0+L,0),y+.05),v3(...along(e,u0+L,1.25),y-.45),v3(...along(e,u0,1.25),y-.45),pal.awning,'roof')
-      kit.quad('awning',v3(...along(e,u0+L,1.25),y-.45),v3(...along(e,u0+L,0),y+.05),v3(...along(e,u0,0),y+.05),v3(...along(e,u0,1.25),y-.45),shade(pal.awning,.7),'soffit')
-      const vm=along(e,e.len/2,1.25);kit.box('awning',v3(vm[0],vm[1],y-.58),ax,L,.26,.02,shade(pal.awning,.92),'flat')
+      const painted=paintings.has(kit.style)
+      const reach=painted?Math.min(1.15,L*.33):1.25,edge=y-(painted?.32:.45),valance=painted?.18:.26
+      kit.quad('awning',v3(...along(e,u0,0),y+.05),v3(...along(e,u0+L,0),y+.05),v3(...along(e,u0+L,reach),edge),v3(...along(e,u0,reach),edge),pal.awning,'roof')
+      kit.quad('awning',v3(...along(e,u0+L,reach),edge),v3(...along(e,u0+L,0),y+.05),v3(...along(e,u0,0),y+.05),v3(...along(e,u0,reach),edge),shade(pal.awning,.7),'soffit')
+      const vm=along(e,e.len/2,reach);kit.box('awning',v3(vm[0],vm[1],edge-valance/2),ax,L,valance,.02,shade(pal.awning,.92),'flat')
     }
     if(r.signFrame.value&&S>1){
       const L=Math.min(e.len-.6,4.8),y=input.base+gH-.38,m=along(e,e.len/2,.08)
@@ -358,12 +382,19 @@ export function buildShelter(kit:Kit,low:Kit,input:BuildInput){
   const post=temple?'#b84a3c':'#7f8a8a'
   for(let i=0;i<nu;i++)for(const s of [-1,1]){
     const p=C(-hl+2*hl*i/(nu-1),s*hw)
-    kit.box(temple?'plaster':'metal',v3(p[0],p[1],(input.foundation+h)/2),ax,.22,h-input.foundation,.22,post,'flat')
-    kit.box('stone',v3(p[0],p[1],input.base+.1),ax,.36,.2,.36,'#a7a39a','flat')
+    kit.box(temple?(paintings.has(kit.style)?'ornament':'plaster'):'metal',v3(p[0],p[1],(input.foundation+h)/2),ax,.22,h-input.foundation,.22,post,'flat')
+    const foot=paintings.has(kit.style)?Math.max(.2,input.base+.2-input.foundation):.2
+    kit.box('stone',v3(p[0],p[1],input.base+.2-foot/2),ax,.36,foot,.36,'#a7a39a','flat')
   }
   for(const s of [-1,1]){const p=C(0,s*hw);kit.box('metal',v3(p[0],p[1],h-.12),ax,2*hl+.2,.24,.14,post,'flat')}
   for(let i=0;i<nu;i++){const p=C(-hl+2*hl*i/(nu-1),0);kit.box('metal',v3(p[0],p[1],h-.1),cr,2*hw+.2,.18,.12,post,'flat')}
-  kit.polygon('stone',ring,input.base+.06,'#c9c2b4')
+  if(temple&&paintings.has(kit.style)){
+    for(const side of [-1,1]){
+      const a=C(-hl,side*(hw+.075)),b=C(hl,side*(hw+.075))
+      panel(kit,'beam',[v3(...a,h-.24),v3(...b,h-.24),v3(...b,h),v3(...a,h)],[0,.22,Math.round(2*hl*.56/(2.15*.24)),.78])
+    }
+  }
+  if(!paintings.has(kit.style))kit.polygon('stone',ring,input.base+.06,'#c9c2b4')
   pitchedRoof(kit,ring,h,temple?'gabled-tile':'gabled-metal',temple?'tile-roof':'metal-roof',temple?'#e48d63':pal.accent??'#7d9a9c',temple?'plaster':'metal-wall',temple?'#c4533f':pal.accent??'#7d9a9c',rng(r.seed),
     temple?{key:'wood',tint:'#d9b48c'}:{key:'metal-wall',tint:'#c9cfcc'})
   low.polygon('metal-roof',ring,h+.4,pal.accent??'#7d9a9c')

@@ -1,5 +1,6 @@
 // Phase 04B geometry kit: collects triangles per material with world-metre UVs and painted vertex shading.
 import * as THREE from 'three'
+import { paintings } from './paint'
 import type { StyleProfile } from './types'
 
 export type MatKey='plaster'|'tile'|'brick'|'concrete'|'metal-wall'|'tile-roof'|'metal-roof'|'wood'|'metal'|'glass'|'dark'|'trim'|'awning'|'stone'|'ornament'
@@ -15,6 +16,7 @@ export const v3=(e:number,n:number,h:number)=>new THREE.Vector3(e,h,-n)
 
 export class Kit{
   readonly parts=new Map<MatKey,Buffers>()
+  private details=new Map<string,Buffers>()
   base=0; eave=3; private jitter=1
   constructor(readonly style:StyleProfile){}
   setFrame(base:number,eave:number,jitter=1){this.base=base;this.eave=eave;this.jitter=jitter}
@@ -35,22 +37,30 @@ export class Kit{
     const g=geometry.index?geometry.toNonIndexed():geometry
     const p=g.getAttribute('position'),src=g.getAttribute('uv')
     const normalMatrix=matrix?new THREE.Matrix3().getNormalMatrix(matrix):null
-    const out=this.buf(key)
-    color.set(tint).multiplyScalar(this.jitter)
+    const paint=paintings.get(this.style),role=geometry.userData.paintRole as string|undefined
+    if(role&&!this.details.has(role))this.details.set(role,{pos:[],nor:[],uv:[],col:[]})
+    const out=role?this.details.get(role)!:this.buf(key)
+    const painted=paint?.near.has(key)
+    color.set(painted?'#ffffff':tint).multiplyScalar(this.jitter)
     for(let i=0;i<p.count;i+=3){
       a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1);cc.fromBufferAttribute(p,i+2)
       if(matrix){a.applyMatrix4(matrix);b.applyMatrix4(matrix);cc.applyMatrix4(matrix)}
       tmpN.subVectors(cc,b).cross(tmp.subVectors(a,b)).normalize()
       if(!Number.isFinite(tmpN.x))continue
       const horizontal=Math.abs(tmpN.y)>.7
+      const target=horizontal&&painted&&key==='plaster'?this.buf('trim'):out
       const tx=-tmpN.z,tz=tmpN.x,tl=Math.hypot(tx,tz)||1
       for(const [k,v] of [[0,a],[1,b],[2,cc]] as const){
-        out.pos.push(v.x,v.y,v.z);out.nor.push(tmpN.x,tmpN.y,tmpN.z)
-        if(uv==='keep'&&src)out.uv.push(src.getX(i+k),src.getY(i+k))
-        else if(horizontal)out.uv.push(v.x,v.z)
-        else out.uv.push((v.x*tx+v.z*tz)/tl,v.y)
+        target.pos.push(v.x,v.y,v.z);target.nor.push(tmpN.x,tmpN.y,tmpN.z)
+        if(uv==='keep'&&src)target.uv.push(src.getX(i+k),src.getY(i+k))
+        else if(painted&&key==='tile-roof'&&Math.abs(tmpN.y)<.9999&&Math.abs(tmpN.y)>.1){
+          // Tangent along the eave, bitangent up the slope on planar roofs.
+          target.uv.push((v.x*tx+v.z*tz)/tl,v.y/tl)
+        }
+        else if(horizontal)target.uv.push(v.x,v.z)
+        else target.uv.push((v.x*tx+v.z*tz)/tl,v.y)
         const f=this.shadeFactor(v.y,shade)
-        out.col.push(color.r*f,color.g*f,color.b*f)
+        target.col.push(color.r*f,color.g*f,color.b*f)
       }
     }
     if(g!==geometry)g.dispose()
@@ -85,10 +95,13 @@ export class Kit{
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3))
     this.add(key,g,null,tint,shade);g.dispose()
   }
-  triangles(){let n=0;for(const p of this.parts.values())n+=p.pos.length/9;return n}
+  triangles(){let n=0;for(const p of [...this.parts.values(),...this.details.values()])n+=p.pos.length/9;return n}
   build(materials:ReadonlyMap<MatKey,THREE.Material>,name:string){
     const group=new THREE.Group();group.name=name
-    for(const [key,p] of this.parts){
+    const palette=paintings.get(this.style)?.[name.endsWith('massing')?'far':'near']
+    const batches=new Map<string,Buffers>(this.parts)
+    for(const [key,p] of this.details)batches.set(key,p)
+    for(const [key,p] of batches){
       if(!p.pos.length)continue
       const g=new THREE.BufferGeometry()
       g.setAttribute('position',new THREE.Float32BufferAttribute(p.pos,3))
@@ -96,11 +109,12 @@ export class Kit{
       g.setAttribute('uv',new THREE.Float32BufferAttribute(p.uv,2))
       g.setAttribute('color',new THREE.Float32BufferAttribute(p.col,3))
       g.computeBoundingSphere()
-      const mesh=new THREE.Mesh(g,materials.get(key)!)
+      const mesh=new THREE.Mesh(g,palette?.get(key)??materials.get(key as MatKey)!)
       mesh.name=`${name}:${key}`
       mesh.castShadow=key!=='glass'&&key!=='dark';mesh.receiveShadow=true
       group.add(mesh)
     }
+    this.details.clear()
     this.parts.clear() // release the JS number[] build buffers (the Float32 attributes now own the data)
     return group
   }

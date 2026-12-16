@@ -1,0 +1,32 @@
+{
+  "stats": {
+    "mode": "pilot",
+    "buildings": 35,
+    "failed": 0,
+    "nearTriangles": 133104,
+    "lowTriangles": 449,
+    "nearMeshes": 18,
+    "lowMeshes": 6,
+    "buildMs": 1360,
+    "regionProfile": "taiwan-subtropical-island-v1",
+    "styleProfile": "painted-coast-v1",
+    "published": true
+  },
+  "hasBeam": true,
+  "ocean": "balanced",
+  "paving": true,
+  "camera": [
+    631.803934518302,
+    12.442168846130372,
+    -615.1723402775116
+  ],
+  "quaternion": [
+    0.017183547532794528,
+    0.9659602332205635,
+    -0.06655668494604224,
+    0.2493907801416404
+  ],
+  "fov": 19,
+  "time": 18,
+  "errors": []
+}

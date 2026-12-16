@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import { loadGeography } from './geography'
 import {acceleratedRaycast,computeBoundsTree,disposeBoundsTree} from 'three-mesh-bvh'
 import { buildStructure, spawnFor, terrainGeometry } from './structure'
+import { paintForecourt } from './phase04b/forecourt'
+import { loadPaint } from './phase04b/paint'
 import { createPhase04b } from './phase04b'
 import { buildArchitecture } from './architecture'
 import { buildEnvironment } from './environment'
@@ -99,7 +101,9 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     ...placements.map(item=>item.assetId),...replacements,...attachmentIds]
   await step('appearances')
   if(hooks.alive&&!hooks.alive())throw new SceneLoadCancelled()
-  const [materials,assets]=await Promise.all([createMaterials(artAssets,profile,!!slice||useGroundArt,[...appearances.values()].some(a=>
+  const paintedPilot=dev.get('phase04e')==='on'&&dev.get('phase04b')==='pilot'&&
+    tileId==='3826-E186000-N2472000'&&Number(dev.get('phase04b-radius')??100)===100
+  const [materials,assets]=await Promise.all([createMaterials(artAssets,profile,!!slice||useGroundArt,paintedPilot||[...appearances.values()].some(a=>
     a.facades.some(f=>f.openings.value.some(o=>o.atlasCell))),!!finishScope,useGroundArt?{
       origin:geography.manifest.sceneOrigin,shore:!!finishScope,roads:!!finishScope&&testMode!=='no-decals',debug:testMode==='weights',
     }:undefined,!!meadow),models.load(ids,artAssets)])
@@ -181,14 +185,17 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const phase04bMode=dev.get('phase04b')
   const phase04b=phase04bMode==='pilot'||phase04bMode==='tile'?await createPhase04b(geography,structure,materials,{
     mode:phase04bMode,center:[632.2,600.7],radius:Number(dev.get('phase04b-radius')??100),fresh:dev.has('phase04b-fresh')}).catch(error=>{console.warn('Phase 04B disabled',error);return undefined}):undefined
+  const disposePaint=paintedPilot&&phase04b?
+    await loadPaint(phase04b.style,materials.facadeAtlases.get('window-atlas')):undefined
   const architecture=buildArchitecture(root,structure,materials,assets,overrides,appearances,
     wallMaterials,photoMaterials,artAssets?.models??{},materialOverrides,profile,finishScope,height,residential,phase04b)
   const phase04bScene=phase04b?.finish(root)
+  const paving=disposePaint&&phase04bScene?paintForecourt(geography,structure,phase04bScene.recipes,materials.land):undefined
   await step('architecture','traveler')
   const living=await buildLivingSurfaces(root,geography,structure,materials,appearances,placements,slice,residential,
     dev.get('phase03e4b')==='off'?undefined:{debug:dev.get('port-debug')})
   const ground=createSurfaceClassification(geography,structure)
-  const isPaved=(point:number[])=>living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
+  const isPaved=(point:number[])=>paving?.isPaved(point)||living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
   const bark=await materials.getMaterial('bark')
   const groves=slice?planStreetGroves(geography,structure,slice,isPaved):[]
   // Collision-relevant ground for the traveller: terrain, roads and thresholds.
@@ -217,7 +224,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   details.name='Phase 04A scenery details'
   const nearbySteps=(target:THREE.Group)=>dressLandscapeSteps(target,geography,structure,assets,profile,artAssets,materials.cards,materialOverrides,bark,living.placements,isPaved,groves,appearances,materials.vegetationTextures,meadow)
   const grassSteps=(target:THREE.Group)=>dressMeadowSteps(target,geography,structure,artAssets?.vegetationAtlases,materials.vegetationTextures,meadow,p=>{
-      if(living.isPaved(p))return false
+      if(paving?.isPaved(p)||living.isPaved(p))return false
       const value=ground(p,false).surface
       return value==='grass'||value==='soil'||value==='gravel'
     },dev.get('vegetation-debug')==='density')
@@ -301,6 +308,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
       vegetation?.dispose()
       reef?.dispose()
       living.dispose()
+      paving?.dispose()
+      disposePaint?.()
       materials.dispose()
     },
   }
