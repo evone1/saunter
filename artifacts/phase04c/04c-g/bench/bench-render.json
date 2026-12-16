@@ -1,0 +1,950 @@
+{
+ "generatedBy": "experiments/phase04c-g/bench-capture.mjs",
+ "views": {
+  "near": "9 m 正面（街道近景）",
+  "oblique": "約 11 m、56° 斜看",
+  "mid": "25 m 正面",
+  "grazing": "31 m、75° 掠角",
+  "far": "60 m 正面",
+  "veryfar": "120 m",
+  "aerial": "俯瞰（約 93 m，含同側街廓）"
+ },
+ "variants": [
+  "full",
+  "e1",
+  "trim",
+  "ribbon",
+  "card",
+  "atlas",
+  "lod2"
+ ],
+ "target": "osm:way:679329442",
+ "chunk": "3826-c125-E184750-N2471375",
+ "rects": {
+  "near": [
+   0,
+   0,
+   1440,
+   900
+  ],
+  "oblique": [
+   0,
+   0,
+   1440,
+   900
+  ],
+  "mid": [
+   0,
+   32,
+   1440,
+   702
+  ],
+  "grazing": [
+   612,
+   0,
+   1288,
+   682
+  ],
+  "far": [
+   418,
+   255,
+   1022,
+   543
+  ],
+  "veryfar": [
+   571,
+   353,
+   871,
+   497
+  ],
+  "aerial": [
+   538,
+   258,
+   943,
+   533
+  ]
+ },
+ "renders": [
+  {
+   "variant": "full",
+   "view": "near",
+   "mips": "default",
+   "buildMs": 47.6,
+   "calls": 10,
+   "triangles": 9040,
+   "diff": null,
+   "fragments": 4408746,
+   "coveredPixels": 1296000,
+   "overdraw": 3.402,
+   "maxLayers": 18
+  },
+  {
+   "variant": "full",
+   "view": "oblique",
+   "mips": "default",
+   "buildMs": 47.6,
+   "calls": 11,
+   "triangles": 9078,
+   "diff": null,
+   "fragments": 3389328,
+   "coveredPixels": 960444,
+   "overdraw": 3.529,
+   "maxLayers": 21
+  },
+  {
+   "variant": "full",
+   "view": "mid",
+   "mips": "default",
+   "buildMs": 47.6,
+   "calls": 11,
+   "triangles": 9078,
+   "diff": null,
+   "fragments": 2633517,
+   "coveredPixels": 877132,
+   "overdraw": 3.002,
+   "maxLayers": 16
+  },
+  {
+   "variant": "full",
+   "view": "grazing",
+   "mips": "default",
+   "buildMs": 47.6,
+   "calls": 11,
+   "triangles": 9078,
+   "diff": null,
+   "fragments": 1275104,
+   "coveredPixels": 417082,
+   "overdraw": 3.057,
+   "maxLayers": 20
+  },
+  {
+   "variant": "full",
+   "view": "far",
+   "mips": "default",
+   "buildMs": 47.6,
+   "calls": 11,
+   "triangles": 9078,
+   "diff": null,
+   "fragments": 447526,
+   "coveredPixels": 158284,
+   "overdraw": 2.827,
+   "maxLayers": 14
+  },
+  {
+   "variant": "full",
+   "view": "veryfar",
+   "mips": "default",
+   "buildMs": 47.6,
+   "calls": 11,
+   "triangles": 9078,
+   "diff": null,
+   "fragments": 110519,
+   "coveredPixels": 39081,
+   "overdraw": 2.828,
+   "maxLayers": 12
+  },
+  {
+   "variant": "full",
+   "view": "aerial",
+   "mips": "default",
+   "buildMs": 139.5,
+   "calls": 14,
+   "triangles": 48001,
+   "diff": null,
+   "fragments": 1382397,
+   "coveredPixels": 277356,
+   "overdraw": 4.984,
+   "maxLayers": 27
+  },
+  {
+   "variant": "e1",
+   "view": "near",
+   "mips": "default",
+   "buildMs": 23.4,
+   "calls": 10,
+   "triangles": 6500,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0
+   },
+   "fragments": 4406182,
+   "coveredPixels": 1296000,
+   "overdraw": 3.4,
+   "maxLayers": 18
+  },
+  {
+   "variant": "e1",
+   "view": "oblique",
+   "mips": "default",
+   "buildMs": 23.4,
+   "calls": 11,
+   "triangles": 6526,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0
+   },
+   "fragments": 3385573,
+   "coveredPixels": 960444,
+   "overdraw": 3.525,
+   "maxLayers": 21
+  },
+  {
+   "variant": "e1",
+   "view": "mid",
+   "mips": "default",
+   "buildMs": 23.4,
+   "calls": 11,
+   "triangles": 6526,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "fragments": 2632921,
+   "coveredPixels": 877132,
+   "overdraw": 3.002,
+   "maxLayers": 16
+  },
+  {
+   "variant": "e1",
+   "view": "grazing",
+   "mips": "default",
+   "buildMs": 23.4,
+   "calls": 11,
+   "triangles": 6526,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "fragments": 1274115,
+   "coveredPixels": 417082,
+   "overdraw": 3.055,
+   "maxLayers": 20
+  },
+  {
+   "variant": "e1",
+   "view": "far",
+   "mips": "default",
+   "buildMs": 23.4,
+   "calls": 11,
+   "triangles": 6526,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "fragments": 447478,
+   "coveredPixels": 158284,
+   "overdraw": 2.827,
+   "maxLayers": 14
+  },
+  {
+   "variant": "e1",
+   "view": "veryfar",
+   "mips": "default",
+   "buildMs": 23.4,
+   "calls": 11,
+   "triangles": 6526,
+   "diff": {
+    "meanAbs": 0,
+    "pctOver24": 0
+   },
+   "fragments": 110501,
+   "coveredPixels": 39081,
+   "overdraw": 2.827,
+   "maxLayers": 12
+  },
+  {
+   "variant": "e1",
+   "view": "aerial",
+   "mips": "default",
+   "buildMs": 131.1,
+   "calls": 14,
+   "triangles": 37105,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0
+   },
+   "fragments": 1381681,
+   "coveredPixels": 277356,
+   "overdraw": 4.982,
+   "maxLayers": 27
+  },
+  {
+   "variant": "trim",
+   "view": "near",
+   "mips": "default",
+   "buildMs": 15.8,
+   "calls": 10,
+   "triangles": 5086,
+   "diff": {
+    "meanAbs": 0.002,
+    "pctOver24": 0.001
+   },
+   "fragments": 4222757,
+   "coveredPixels": 1296000,
+   "overdraw": 3.258,
+   "maxLayers": 14
+  },
+  {
+   "variant": "trim",
+   "view": "oblique",
+   "mips": "default",
+   "buildMs": 15.8,
+   "calls": 11,
+   "triangles": 5112,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0
+   },
+   "fragments": 3258408,
+   "coveredPixels": 960444,
+   "overdraw": 3.393,
+   "maxLayers": 20
+  },
+  {
+   "variant": "trim",
+   "view": "mid",
+   "mips": "default",
+   "buildMs": 15.8,
+   "calls": 11,
+   "triangles": 5112,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0.001
+   },
+   "fragments": 2542776,
+   "coveredPixels": 877132,
+   "overdraw": 2.899,
+   "maxLayers": 14
+  },
+  {
+   "variant": "trim",
+   "view": "grazing",
+   "mips": "default",
+   "buildMs": 15.8,
+   "calls": 11,
+   "triangles": 5112,
+   "diff": {
+    "meanAbs": 0.001,
+    "pctOver24": 0.001
+   },
+   "fragments": 1252575,
+   "coveredPixels": 417082,
+   "overdraw": 3.003,
+   "maxLayers": 19
+  },
+  {
+   "variant": "trim",
+   "view": "far",
+   "mips": "default",
+   "buildMs": 15.8,
+   "calls": 11,
+   "triangles": 5112,
+   "diff": {
+    "meanAbs": 0.005,
+    "pctOver24": 0.004
+   },
+   "fragments": 432335,
+   "coveredPixels": 158258,
+   "overdraw": 2.732,
+   "maxLayers": 12
+  },
+  {
+   "variant": "trim",
+   "view": "veryfar",
+   "mips": "default",
+   "buildMs": 15.8,
+   "calls": 11,
+   "triangles": 5112,
+   "diff": {
+    "meanAbs": 0.002,
+    "pctOver24": 0.002
+   },
+   "fragments": 106552,
+   "coveredPixels": 39080,
+   "overdraw": 2.727,
+   "maxLayers": 11
+  },
+  {
+   "variant": "trim",
+   "view": "aerial",
+   "mips": "default",
+   "buildMs": 83.2,
+   "calls": 14,
+   "triangles": 30211,
+   "diff": {
+    "meanAbs": 0.024,
+    "pctOver24": 0.008
+   },
+   "fragments": 1357392,
+   "coveredPixels": 277352,
+   "overdraw": 4.894,
+   "maxLayers": 27
+  },
+  {
+   "variant": "ribbon",
+   "view": "near",
+   "mips": "default",
+   "buildMs": 9.6,
+   "calls": 10,
+   "triangles": 3050,
+   "diff": {
+    "meanAbs": 2.863,
+    "pctOver24": 3.318
+   },
+   "fragments": 4136991,
+   "coveredPixels": 1296000,
+   "overdraw": 3.192,
+   "maxLayers": 14
+  },
+  {
+   "variant": "ribbon",
+   "view": "oblique",
+   "mips": "default",
+   "buildMs": 9.6,
+   "calls": 11,
+   "triangles": 3076,
+   "diff": {
+    "meanAbs": 5.078,
+    "pctOver24": 5.872
+   },
+   "fragments": 3087354,
+   "coveredPixels": 956965,
+   "overdraw": 3.226,
+   "maxLayers": 20
+  },
+  {
+   "variant": "ribbon",
+   "view": "mid",
+   "mips": "default",
+   "buildMs": 9.6,
+   "calls": 11,
+   "triangles": 3076,
+   "diff": {
+    "meanAbs": 0.878,
+    "pctOver24": 1.658
+   },
+   "fragments": 2517768,
+   "coveredPixels": 876965,
+   "overdraw": 2.871,
+   "maxLayers": 13
+  },
+  {
+   "variant": "ribbon",
+   "view": "grazing",
+   "mips": "default",
+   "buildMs": 9.6,
+   "calls": 11,
+   "triangles": 3076,
+   "diff": {
+    "meanAbs": 1.6,
+    "pctOver24": 2.029
+   },
+   "fragments": 1200159,
+   "coveredPixels": 415960,
+   "overdraw": 2.885,
+   "maxLayers": 18
+  },
+  {
+   "variant": "ribbon",
+   "view": "far",
+   "mips": "default",
+   "buildMs": 9.6,
+   "calls": 11,
+   "triangles": 3076,
+   "diff": {
+    "meanAbs": 0.065,
+    "pctOver24": 0.103
+   },
+   "fragments": 430781,
+   "coveredPixels": 158258,
+   "overdraw": 2.722,
+   "maxLayers": 12
+  },
+  {
+   "variant": "ribbon",
+   "view": "veryfar",
+   "mips": "default",
+   "buildMs": 9.6,
+   "calls": 11,
+   "triangles": 3076,
+   "diff": {
+    "meanAbs": 0.017,
+    "pctOver24": 0.028
+   },
+   "fragments": 106175,
+   "coveredPixels": 39080,
+   "overdraw": 2.717,
+   "maxLayers": 10
+  },
+  {
+   "variant": "ribbon",
+   "view": "aerial",
+   "mips": "default",
+   "buildMs": 73.8,
+   "calls": 14,
+   "triangles": 24339,
+   "diff": {
+    "meanAbs": 0.198,
+    "pctOver24": 0.367
+   },
+   "fragments": 1348735,
+   "coveredPixels": 277271,
+   "overdraw": 4.864,
+   "maxLayers": 27
+  },
+  {
+   "variant": "card",
+   "view": "near",
+   "mips": "default",
+   "buildMs": 9.1,
+   "calls": 11,
+   "triangles": 2100,
+   "diff": {
+    "meanAbs": 2.468,
+    "pctOver24": 3.242
+   },
+   "fragments": 4520886,
+   "coveredPixels": 1296000,
+   "overdraw": 3.488,
+   "maxLayers": 14
+  },
+  {
+   "variant": "card",
+   "view": "oblique",
+   "mips": "default",
+   "buildMs": 9.1,
+   "calls": 12,
+   "triangles": 2126,
+   "diff": {
+    "meanAbs": 4.826,
+    "pctOver24": 5.628
+   },
+   "fragments": 3336468,
+   "coveredPixels": 961344,
+   "overdraw": 3.471,
+   "maxLayers": 20
+  },
+  {
+   "variant": "card",
+   "view": "mid",
+   "mips": "default",
+   "buildMs": 9.1,
+   "calls": 12,
+   "triangles": 2126,
+   "diff": {
+    "meanAbs": 1.279,
+    "pctOver24": 2.381
+   },
+   "fragments": 2678881,
+   "coveredPixels": 877720,
+   "overdraw": 3.052,
+   "maxLayers": 15
+  },
+  {
+   "variant": "card",
+   "view": "grazing",
+   "mips": "default",
+   "buildMs": 9.1,
+   "calls": 12,
+   "triangles": 2126,
+   "diff": {
+    "meanAbs": 1.84,
+    "pctOver24": 2.114
+   },
+   "fragments": 1238131,
+   "coveredPixels": 417047,
+   "overdraw": 2.969,
+   "maxLayers": 18
+  },
+  {
+   "variant": "card",
+   "view": "far",
+   "mips": "default",
+   "buildMs": 9.1,
+   "calls": 12,
+   "triangles": 2126,
+   "diff": {
+    "meanAbs": 0.492,
+    "pctOver24": 0.868
+   },
+   "fragments": 460100,
+   "coveredPixels": 158258,
+   "overdraw": 2.907,
+   "maxLayers": 12
+  },
+  {
+   "variant": "card",
+   "view": "veryfar",
+   "mips": "default",
+   "buildMs": 9.1,
+   "calls": 12,
+   "triangles": 2126,
+   "diff": {
+    "meanAbs": 0.141,
+    "pctOver24": 0.345
+   },
+   "fragments": 112940,
+   "coveredPixels": 39080,
+   "overdraw": 2.89,
+   "maxLayers": 10
+  },
+  {
+   "variant": "card",
+   "view": "aerial",
+   "mips": "default",
+   "buildMs": 90.7,
+   "calls": 15,
+   "triangles": 21653,
+   "diff": {
+    "meanAbs": 0.342,
+    "pctOver24": 0.543
+   },
+   "fragments": 1369460,
+   "coveredPixels": 277422,
+   "overdraw": 4.936,
+   "maxLayers": 28
+  },
+  {
+   "variant": "atlas",
+   "view": "near",
+   "mips": "default",
+   "buildMs": 7.9,
+   "calls": 11,
+   "triangles": 1170,
+   "diff": {
+    "meanAbs": 6.035,
+    "pctOver24": 7.551
+   },
+   "fragments": 4287307,
+   "coveredPixels": 1296000,
+   "overdraw": 3.308,
+   "maxLayers": 13
+  },
+  {
+   "variant": "atlas",
+   "view": "oblique",
+   "mips": "default",
+   "buildMs": 7.9,
+   "calls": 12,
+   "triangles": 1196,
+   "diff": {
+    "meanAbs": 7.36,
+    "pctOver24": 8.676
+   },
+   "fragments": 3089827,
+   "coveredPixels": 961344,
+   "overdraw": 3.214,
+   "maxLayers": 20
+  },
+  {
+   "variant": "atlas",
+   "view": "mid",
+   "mips": "default",
+   "buildMs": 7.9,
+   "calls": 12,
+   "triangles": 1196,
+   "diff": {
+    "meanAbs": 2.881,
+    "pctOver24": 4.422
+   },
+   "fragments": 2563417,
+   "coveredPixels": 877720,
+   "overdraw": 2.921,
+   "maxLayers": 13
+  },
+  {
+   "variant": "atlas",
+   "view": "grazing",
+   "mips": "default",
+   "buildMs": 7.9,
+   "calls": 12,
+   "triangles": 1196,
+   "diff": {
+    "meanAbs": 2.382,
+    "pctOver24": 2.642
+   },
+   "fragments": 1179442,
+   "coveredPixels": 417047,
+   "overdraw": 2.828,
+   "maxLayers": 18
+  },
+  {
+   "variant": "atlas",
+   "view": "far",
+   "mips": "default",
+   "buildMs": 7.9,
+   "calls": 12,
+   "triangles": 1196,
+   "diff": {
+    "meanAbs": 0.649,
+    "pctOver24": 1.01
+   },
+   "fragments": 442785,
+   "coveredPixels": 158258,
+   "overdraw": 2.798,
+   "maxLayers": 12
+  },
+  {
+   "variant": "atlas",
+   "view": "veryfar",
+   "mips": "default",
+   "buildMs": 7.9,
+   "calls": 12,
+   "triangles": 1196,
+   "diff": {
+    "meanAbs": 0.17,
+    "pctOver24": 0.362
+   },
+   "fragments": 108755,
+   "coveredPixels": 39080,
+   "overdraw": 2.783,
+   "maxLayers": 10
+  },
+  {
+   "variant": "atlas",
+   "view": "aerial",
+   "mips": "default",
+   "buildMs": 42.7,
+   "calls": 15,
+   "triangles": 11777,
+   "diff": {
+    "meanAbs": 0.501,
+    "pctOver24": 0.759
+   },
+   "fragments": 1324320,
+   "coveredPixels": 277419,
+   "overdraw": 4.774,
+   "maxLayers": 28
+  },
+  {
+   "variant": "lod2",
+   "view": "near",
+   "mips": "default",
+   "buildMs": 9.9,
+   "calls": 3,
+   "triangles": 12,
+   "diff": {
+    "meanAbs": 50.923,
+    "pctOver24": 49.053
+   },
+   "fragments": 2495499,
+   "coveredPixels": 1296000,
+   "overdraw": 1.926,
+   "maxLayers": 2
+  },
+  {
+   "variant": "lod2",
+   "view": "oblique",
+   "mips": "default",
+   "buildMs": 9.9,
+   "calls": 3,
+   "triangles": 12,
+   "diff": {
+    "meanAbs": 36.964,
+    "pctOver24": 33.258
+   },
+   "fragments": 1838079,
+   "coveredPixels": 949765,
+   "overdraw": 1.935,
+   "maxLayers": 2
+  },
+  {
+   "variant": "lod2",
+   "view": "mid",
+   "mips": "default",
+   "buildMs": 9.9,
+   "calls": 3,
+   "triangles": 12,
+   "diff": {
+    "meanAbs": 30.142,
+    "pctOver24": 28.878
+   },
+   "fragments": 1564375,
+   "coveredPixels": 851160,
+   "overdraw": 1.838,
+   "maxLayers": 2
+  },
+  {
+   "variant": "lod2",
+   "view": "grazing",
+   "mips": "default",
+   "buildMs": 9.9,
+   "calls": 3,
+   "triangles": 12,
+   "diff": {
+    "meanAbs": 10.731,
+    "pctOver24": 8.92
+   },
+   "fragments": 771292,
+   "coveredPixels": 412303,
+   "overdraw": 1.871,
+   "maxLayers": 2
+  },
+  {
+   "variant": "lod2",
+   "view": "far",
+   "mips": "default",
+   "buildMs": 9.9,
+   "calls": 3,
+   "triangles": 12,
+   "diff": {
+    "meanAbs": 5.25,
+    "pctOver24": 5.337
+   },
+   "fragments": 275856,
+   "coveredPixels": 145163,
+   "overdraw": 1.9,
+   "maxLayers": 2
+  },
+  {
+   "variant": "lod2",
+   "view": "veryfar",
+   "mips": "default",
+   "buildMs": 9.9,
+   "calls": 3,
+   "triangles": 12,
+   "diff": {
+    "meanAbs": 1.243,
+    "pctOver24": 1.256
+   },
+   "fragments": 68091,
+   "coveredPixels": 34978,
+   "overdraw": 1.947,
+   "maxLayers": 2
+  },
+  {
+   "variant": "lod2",
+   "view": "aerial",
+   "mips": "default",
+   "buildMs": 78.3,
+   "calls": 5,
+   "triangles": 167,
+   "diff": {
+    "meanAbs": 5.991,
+    "pctOver24": 7.873
+   },
+   "fragments": 793981,
+   "coveredPixels": 269005,
+   "overdraw": 2.952,
+   "maxLayers": 9
+  },
+  {
+   "variant": "card",
+   "view": "mid",
+   "mips": "coverage",
+   "buildMs": 15.7,
+   "calls": 12,
+   "triangles": 2126,
+   "diff": {
+    "meanAbs": 1.253,
+    "pctOver24": 2.364
+   },
+   "fragments": 2678881,
+   "coveredPixels": 877720,
+   "overdraw": 3.052,
+   "maxLayers": 15
+  },
+  {
+   "variant": "card",
+   "view": "grazing",
+   "mips": "coverage",
+   "buildMs": 15.7,
+   "calls": 12,
+   "triangles": 2126,
+   "diff": {
+    "meanAbs": 1.704,
+    "pctOver24": 1.993
+   },
+   "fragments": 1238131,
+   "coveredPixels": 417047,
+   "overdraw": 2.969,
+   "maxLayers": 18
+  },
+  {
+   "variant": "card",
+   "view": "far",
+   "mips": "coverage",
+   "buildMs": 15.7,
+   "calls": 12,
+   "triangles": 2126,
+   "diff": {
+    "meanAbs": 0.454,
+    "pctOver24": 0.868
+   },
+   "fragments": 460100,
+   "coveredPixels": 158258,
+   "overdraw": 2.907,
+   "maxLayers": 12
+  },
+  {
+   "variant": "card",
+   "view": "veryfar",
+   "mips": "coverage",
+   "buildMs": 15.7,
+   "calls": 12,
+   "triangles": 2126,
+   "diff": {
+    "meanAbs": 0.137,
+    "pctOver24": 0.34
+   },
+   "fragments": 112940,
+   "coveredPixels": 39080,
+   "overdraw": 2.89,
+   "maxLayers": 10
+  },
+  {
+   "variant": "card",
+   "view": "aerial",
+   "mips": "coverage",
+   "buildMs": 71.2,
+   "calls": 15,
+   "triangles": 21653,
+   "diff": {
+    "meanAbs": 0.327,
+    "pctOver24": 0.527
+   },
+   "fragments": 1369460,
+   "coveredPixels": 277422,
+   "overdraw": 4.936,
+   "maxLayers": 28
+  }
+ ],
+ "coverage": {
+  "near": {
+   "full": 135749,
+   "card-default": 88700,
+   "card-coverage": 88743
+  },
+  "oblique": {
+   "full": 140540,
+   "card-default": 54228,
+   "card-coverage": 56669
+  },
+  "mid": {
+   "full": 71765,
+   "card-default": 40656,
+   "card-coverage": 40711
+  },
+  "grazing": {
+   "full": 37584,
+   "card-default": 3418,
+   "card-coverage": 5346
+  },
+  "far": {
+   "full": 16805,
+   "card-default": 3336,
+   "card-coverage": 7519
+  },
+  "veryfar": {
+   "full": 6088,
+   "card-default": 78,
+   "card-coverage": 341
+  },
+  "aerial": {
+   "full": 7541,
+   "card-default": 372,
+   "card-coverage": 691
+  }
+ },
+ "errors": []
+}

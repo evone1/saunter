@@ -46,6 +46,11 @@ const TEMPLE = sections('temple.ts', [
   ['temple-ornaments', /\/\/ ridge ornaments on the main hall only/], ['temple-ornaments', /\/\/ --- lanterns/], ['temple-other', /\/\/ --- low detail/],
 ])
 const FRAME = /phase04b[\\/](building|temple)\.ts:(\d+)/
+/** Component of the builder line that is currently calling Kit (needs a bundle with inline source maps). */
+export function componentOf(stack = new Error().stack) {
+  const m = FRAME.exec(stack.split('\n').slice(2).find(l => FRAME.test(l)) ?? '')
+  return !m ? 'other' : m[1] === 'temple' ? TEMPLE(+m[2]) : BUILDING(+m[2])
+}
 
 /** Patch Kit.add to record (component, batch key, triangles) for the kit currently being measured. */
 // Experiment E1 (harness only): for thin box members, drop the two smallest faces (end caps < 1 cm^2 ... 100 cm^2).
@@ -69,8 +74,7 @@ export function instrument(mod) {
     if (this.__experiment?.capless) geometry = capless(geometry, rest[0], this.__experiment.capless)
     if (this.__log) {
       const g = geometry, n = (g.index ? g.index.count : g.getAttribute('position').count) / 3
-      const m = FRAME.exec(new Error().stack.split('\n').slice(2).find(l => FRAME.test(l)) ?? '')
-      const comp = !m ? 'other' : m[1] === 'temple' ? TEMPLE(+m[2]) : BUILDING(+m[2])
+      const comp = componentOf(new Error().stack)
       const batch = g.userData?.paintRole ?? key
       this.__log.push([comp, batch, n])
       if (this.__capture?.has(comp)) {
