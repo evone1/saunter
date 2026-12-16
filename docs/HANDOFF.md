@@ -12,6 +12,55 @@
 
 ---
 
+## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C-G2 P0 素材驗收、共用 LOD 圖集與遠景評估
+
+- **結果**：
+  - `p04-trim-ironwork-v1`、`p04-trim-window-framed-v1` 通過（附註），已發佈到 `public/assets/phase04/textures/p04-trim-*/`；
+  - `p04-card-temple-door-v2` 不通過（門神人物、尺寸、透明背景），`status: rejected`，未發佈。
+  - 詳見 [最終報告](phase-04c-g2-final-report.md)。
+- **沒有修改**：
+  - Codex 的分支、worktree、程序；
+  - `SceneCanvas.vue`、`islandScene.ts`、`src/scene/streaming/**`；
+  - 建造器與 `paint.ts`；
+  - **`public/assets/phase04/textures/manifest.json`**：`verify-e.mjs` 斷言恰好 7 筆，加入 trim 留給 Codex。
+- **新增／修改**：
+  - schema／`validate.mjs`／fixture 只增加檢查：trim／atlas 版面、`derivedFrom`、C2PA 日期；
+  - `scripts/phase04c/g2_process.py`；
+  - 紀錄 3 筆、provenance 3 筆；
+  - 合約 `data-src/phase04/textures/lod-trim-contract-v1.json`；
+  - `experiments/phase04c-g2/`（含 TS 草案 `lod-trims.contract.ts`）；
+  - `experiments/phase04c-g/{variants.ts（可選 G2 mapper，預設行為不變）, bench-build.mjs（A/B/C 合併規則與 --out）}`；
+  - 產物 `artifacts/phase04c/04c-g2/`。
+- **測試**：
+
+  | 檢查 | 結果 |
+  |---|---|
+  | validate | 39 筆、0 BLOCK |
+  | test-gate | 83/83 |
+  | test-overrides | 12/12 |
+  | test-region | 27/27 |
+  | test-chunks | 78/78 |
+  | verify-e | 通過 |
+  | scene:check | 11 scenes |
+  | build | OK |
+  | vue-tsc | 14（基準） |
+
+- **重點數字**：
+  - 最重分區街側俯瞰：48,001 → 12,113 面（LOD1）；
+  - 遠景欄杆：覆蓋率保持 mip 加 alphaTest 0.3，5–120 m 覆蓋率 0.98–1.08；
+  - 超過 16 calls 的分區：A 59、C＋M1 12、C3M 0、B 0（B 畫質不合格）。
+- **未驗證**：GPU 幀時間（只渲染靜態單幀，Codex Chrome 9253 當時閒置）、KTX2、C2PA 簽章。
+- **請 Codex 注意（接續清單見最終報告 §8）**：
+  1. 確認合約、RegionProfile／StyleProfile 提案 P-1／P-2、SceneChunk 提案 S-1／S-2。
+  2. 把 trim 加入 manifest，同時把 `verify-e` 的斷言改為 9 筆。
+  3. `paint.ts` 加入 `window-framed`、`ironwork` 角色，mip 只到第 6 級，鐵件 alphaTest 0.3。
+  4. 建造器 LOD1 分支依 `pickWindow`／`moduleQuads`；LOD0 維持 V2。
+  5. 先做 M1 金屬合併；仍超過 16 次時，與 Claude 協調遮罩圖集 v2（P-3）。
+- **使用者待辦**：
+  - U-03 重新生成門板；
+  - U-04 補窗型缺項與提示詞紀錄，並決定新窗在 60 m 的亮度差是否接受。
+- **程序**：本次啟動的 vite 5190、Chrome 9310 已關閉；沒有動 Codex 的 5183／9253。
+
 ## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C-G 建築構件資產庫與 LOD 素材產線準備
 
 - **沒有修改**：

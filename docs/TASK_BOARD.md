@@ -16,6 +16,7 @@
 | 04C-C2 | 建築生成成本拆解：以真實建造器逐元件量測三角形與材質批次；各類型、最重分區；LOD 與共用、合併、實例化建議 | Claude | 完成（[報告](phase-04c-c2-cost.md)；建造器修改只提建議） | — | `scripts/phase04c/{kit-harness,cost-analysis}.mjs`、`artifacts/phase04c/04c-c2/` | — | `claude/phase04c` |
 | 04C-C3 | SceneChunk 預算複查：實測與估算對照、125／250 m、最重分區、各地區樣板；契約變更草案 | Claude | 完成（[報告](phase-04c-c3-budget.md)）；契約變更**待 Codex 確認**，data-src 未改 | 04C-C2 | `scripts/phase04c/budget-review.mjs`、`artifacts/phase04c/04c-c3/` | — | `claude/phase04c` |
 | 04C-G | 建築構件美術資產庫與 LOD 素材產線準備：盤點現有素材；構件庫與 LOD0／1／2 規格；需要使用者生成的素材清單與提示詞；`experiments/phase04c-g/` 獨立原型與成本驗證；給 Codex 的整合建議。**不接正式執行期，不進 04D** | Claude | 完成（[進度](phase-04c-g-progress.md)；實驗與規格，未接執行期；契約與建造器建議待 Codex 確認；P0 素材待 U-04） | 04C-C2、C3 | `docs/phase-04c-g-*.md`、`experiments/phase04c-g/`、`scripts/phase04c/g-*`、`artifacts/phase04c/04c-g/` | —（不碰 SceneCanvas.vue、islandScene.ts、phase04b 建造器、streaming） | `claude/phase04c` |
+| 04C-G2 | P0 素材驗收與處理、共用 LOD 圖集（A/B/C 比較）、遠景鐵件評估、真實素材畫面比較、給 Codex 的交付契約。**不接正式執行期，不進 04D** | Claude | 完成（[最終報告](phase-04c-g2-final-report.md)；鐵件與窗戶 trim 通過並發佈，門板 v2 不通過；runtime manifest 與建造器接入待 Codex） | 04C-G、U-04 | `scripts/phase04c/g2_process.py`、schema／validate／fixtures（只增加）、`data-src/phase04/{texture-assets,provenance,textures}/`、`public/assets/phase04/textures/p04-trim-*`、`experiments/phase04c-g2/`、`artifacts/phase04c/04c-g2/` | —（不碰 SceneCanvas.vue、islandScene.ts、建造器、paint.ts、manifest.json） | `claude/phase04c` |
 | 04C-F | SceneChunk 執行期實作：依 04C-B 契約實作分區載入、預載、延遲卸載、LOD、資源釋放；優化首次可探索時間；驗證整張圖塊的效能（平均 FPS ≥ 60，並檢查 P99、1% low、長幀、記憶體） | Codex | F1–F4 優化中 | 04C-B | src/scene/streaming、islandScene.ts、SceneCanvas.vue、地表及驗收腳本 | Codex 鎖定 SceneCanvas.vue、islandScene.ts 至 F1–F4 交接 | `codex/phase04c` |
 
 **交付順序**
@@ -27,8 +28,8 @@
 | ID | 任務 | 狀態 |
 |---|---|---|
 | U-02 | 確認 `traveler.vrm` 的使用授權（維持本機保留，不推送） | 進行中 |
-| U-03 | 重新生成廟門門板（門釘版，提示詞見 `phase-04c-asset-audit.md` §6），並確認 8 張圖生成時是否只用文字、有無提示詞或日期紀錄 | 待辦 |
-| U-04 | 生成 04C-G 的 P0 素材：`p04-trim-ironwork-v1`（鐵窗、窗花、欄杆、花格）與 `p04-trim-window-framed-v1`（有框窗戶），規格與提示詞見 `phase-04c-g-texture-generation.md` §2–3；請保留提示詞原文與日期。P1、P2 可延後 | 待辦 |
+| U-03 | 重新生成廟門門板。v2（2026-12-17）**不通過**：畫了門神人物、887×1774、透明背景。新提示詞見 `data-src/phase04/texture-assets/p04-card-temple-door-v2.json` 的 `regeneration`（1024×2048、不透明、門板填滿、無人物）。另請確認是否只用文字生成、有無提示詞原文 | 待辦 |
+| U-04 | 04C-G 的 P0 素材：`p04-trim-ironwork-v1`、`p04-trim-window-framed-v1` 已收到並通過（2026-12-17，附註見 `phase-04c-g2-asset-validation.md`）。尚缺：古銅四分格窗、玻璃店面（可併入 P1 店面圖集）；請補提示詞原文與是否上傳參考圖。也請決定新窗 trim 的明亮感在 60 m 與原玻璃圖集差 2%（是否接受） | 部分完成 |
 
 ## 3. 已完成
 
