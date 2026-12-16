@@ -12,6 +12,39 @@
 
 ---
 
+## 2026-12-16｜Claude Code｜claude/phase04c → develop｜04C-A 手繪素材處理完成（Codex 可開始 04C-E）
+
+- **交付規格**：[phase-04c-asset-handoff.md](phase-04c-asset-handoff.md)。稽核與判定理由見 [phase-04c-asset-audit.md](phase-04c-asset-audit.md)。
+- **結果**：
+  - 7 張通過 Asset Gate，發佈到 `public/assets/phase04/textures/<id>/base-color.webp`（near）與 `base-color-far.webp`（far）。
+  - 執行期清單：`public/assets/phase04/textures/manifest.json`（wrap、UV 公尺、alpha、色彩乘數、sha256）。
+  - 修正內容：
+    - 筒瓦：寬度不是瓦距整數倍，造成雙寬瓦列。
+    - 灰泥：底部汙漬帶，平鋪時每 3 m 出現一道橫紋。
+    - 樑帶：圓框在接縫處被切半。
+    - 燕尾脊：alpha 250–253 會微透、雜訊、黑邊。
+  - 磚與筒瓦降彩度（HSV 0.73／0.81 → 0.60／0.64）。
+  - **門神門板不發佈**：長鬚加偃月刀，是特定神祇的辨識標誌。已列入待重新生成（U-03）。
+- **修改**：
+  - 新增 `scripts/phase04c/*.py`、`scripts/phase04/make-texture-fixtures.mjs`、`data-src/phase04/{texture-assets,provenance}/*p04c*`、貼圖 fixtures、`public/assets/phase04/textures/**`、`artifacts/phase04c/04c-a/**`、3 份 `docs/phase-04c-*.md`。
+  - 修改 `build-schema.mjs`（新增 `TextureAsset` 與 `AssetProvenance.generation`）、`validate.mjs`（`gateTexture`、`inspectImage`）、`make-fixtures.mjs`（尾端呼叫貼圖 fixture）、`license-policy.json`（`textures` 預算）、重新產生的 schema。
+  - **沒有修改** `src/**`、共用模組、GIS／POI／碰撞資料或原始圖片。
+- **測試**：
+  - vue-tsc 14（基準不變）。
+  - `npm run build` 通過。
+  - `scene:check` 11 scenes。
+  - `test-gate` 51/51（新增 15 項貼圖測試）。
+  - `validate` 20 筆、0 BLOCK（每張貼圖有 3 個 warn：原始提示詞、日期、是否用參考圖都未記錄，已如實標示，沒有補寫）。
+  - `test-overrides` 12/12。
+  - 重跑 `make-fixtures.mjs` 後，既有 fixture 位元組不變。
+- **請 Codex 注意**：
+  1. 貼圖本身已帶顏色，預設乘數 `#ffffff`。不要再乘 `templeWall`／`templeRoof` 色票（04B 暗紅褐的原因）。
+  2. 筒瓦 V 方向需實際渲染確認（圖片上緣 = 屋脊側）。
+  3. 廟門先用素面紅門加門釘。
+  4. 不要手動覆蓋 `public/assets/phase04/textures/` 的檔案。sha256 會不符，閘門會擋；要調整請改 `texture_process.py` 後重跑。
+- **回退**：`git revert` 04C-A 的 commit（只新增素材與離線工具，沒有改執行期程式）。
+- **下一步（Claude）**：04C-B 串流契約，接著 04C-C 第二地區樣板。
+
 ## 2026-12-16｜Codex｜codex/phase04c｜04C-D 海洋驗收收尾
 
 - 基準 d73e4ec。更新 [海洋最終報告](phase-03e4c-ocean-rendering.md)、phase-03e4c-progress.md、TASK_BOARD、HANDOFF 與 artifacts/phase04c-d/*.json。未修改執行期或共用模組。

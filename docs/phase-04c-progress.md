@@ -7,8 +7,8 @@
 
 | 子階段 | 狀態 | Commit | 主要文件 |
 |---|---|---|---|
-| 04C-A 手繪素材處理 | 完成，已交付 develop | 見 HANDOFF 04C-A 一筆 | `phase-04c-asset-audit.md`、`phase-04c-asset-handoff.md` |
-| 04C-B SceneChunk 串流契約 | 未開始 | — | `phase-04c-streaming-contract.md`（預定） |
+| 04C-A 手繪素材處理 | 完成，已交付 develop | 5c3e9c4（內容）＋協調 commit | `phase-04c-asset-audit.md`、`phase-04c-asset-handoff.md` |
+| 04C-B SceneChunk 串流契約 | 進行中 | — | `phase-04c-streaming-contract.md`（預定） |
 | 04C-C 第二地區樣板 | 未開始 | — | — |
 
 ## 04C-A 手繪素材處理（完成）
