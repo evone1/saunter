@@ -150,7 +150,7 @@ stateDiagram-v2
   retiring --> ready: request（在遲滯時間內回來，不重建）
   retiring --> disposing: expire（minDwellS 之後）
   disposing --> idle: disposed（釋放幾何、release 資源）
-  failed --> queued: retry（1 s／4 s／16 s）
+  failed --> queued: retry（第 1 次失敗後 1 s、第 2 次後 4 s）
   failed --> idle: abandon（第 3 次失敗；停在量體）
 ```
 
@@ -325,7 +325,7 @@ export function createChunkStreamer(input: {
 ### 8.3 載入失敗與 fallback
 
 - 單棟失敗：沿用 04B 的 try/catch，計入 `failed`。該棟在 chunk 內保留量體，chunk 本身不算失敗。
-- chunk 失敗（例外、資源 404）：進入 `failed`，量體保持可見，依 1／4／16 s 重試；第 3 次失敗後放棄，停在量體。記錄在 `stats()` 與 F3 診斷面板。
+- chunk 失敗（例外、資源 404）：進入 `failed`，量體保持可見，第 1 次失敗後 1 s、第 2 次失敗後 4 s 重試；**第 3 次失敗即放棄**，停在量體（共最多 3 次建立；2026-12-16 依 Codex 確認時提出的歧義修正，與驗收 #11 一致）。記錄在 `stats()` 與 F3 診斷面板。
 - 索引缺少或格式錯誤時：**不啟用串流**，退回現有行為（正式版建築，或 04B 一次建立），並顯示 console 警告。
 - 總開關：`?phase04c-stream=off` 強制關閉。串流在驗收前只會在 `?phase04b=tile` 底下啟用。
 

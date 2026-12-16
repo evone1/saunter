@@ -97,4 +97,5 @@ export function frameBudget(index, { moving, lastFrameMs }) {
 }
 
 /** Retry back-off after a failed build: 1 s, 4 s, 16 s, then abandon (chunk stays on massing). */
-export const retryDelayS = attempt => attempt >= 3 ? null : 4 ** attempt
+/** failures = failed builds so far (1-based). 1st failure -> retry in 1 s, 2nd -> 4 s, 3rd -> abandon (stay on massing). */
+export const retryDelayS = failures => failures >= 3 ? null : 4 ** (failures - 1)
