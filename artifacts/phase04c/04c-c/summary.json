@@ -1,0 +1,251 @@
+{
+ "generator": "saunter-phase04b-procedural-v1",
+ "baseRev": "11b4303",
+ "style": "painted-coast-v1",
+ "harness": {
+  "pilotMatches": 35,
+  "pilotSize": 35
+ },
+ "regression": {
+  "tiles": 11,
+  "buildings": 1919,
+  "identical": 1919
+ },
+ "synthetic": {
+  "fixture": "data-src/phase04/fixtures/region-c/synthetic-fishing-village.json",
+  "village": {
+   "buildings": 69,
+   "typology": {
+    "fishery-shed": 12,
+    "harbor-shelter": 3,
+    "street-house": 35,
+    "shophouse": 4,
+    "guesthouse": 1,
+    "temple": 1,
+    "brick-courtyard": 4,
+    "detached-house": 8,
+    "civic-block": 1
+   },
+   "module": {
+    "shed": 12,
+    "shelter": 3,
+    "townhouse": 53,
+    "temple": 1
+   },
+   "roof": {
+    "gabled-metal": 11,
+    "shed-metal": 3,
+    "flat-addition": 23,
+    "flat-parapet": 26,
+    "temple-swallowtail": 1,
+    "temple-canopy": 1,
+    "gabled-tile": 4
+   },
+   "storeys": {
+    "1": 20,
+    "2": 20,
+    "3": 22,
+    "4": 6,
+    "5": 1
+   },
+   "wallFinish": {
+    "metal": 12,
+    "tile": 32,
+    "plaster": 16,
+    "brick": 5,
+    "concrete": 4
+   },
+   "groundFloor": {
+    "open": 12,
+    "garage-shutter": 24,
+    "residential": 23,
+    "shop-shutter": 5,
+    "shop-glazing": 5
+   },
+   "meanStoreys": 2.25,
+   "arcadeShare": 0,
+   "balconyShare": 0.362,
+   "flatAdditionShare": 0.333,
+   "evidence": {
+    "synthetic": 22,
+    "regional-template": 47
+   }
+  },
+  "island": {
+   "buildings": 69,
+   "typology": {
+    "metal-shed": 11,
+    "detached-house": 13,
+    "open-shelter": 3,
+    "street-house": 35,
+    "shophouse": 4,
+    "guesthouse": 1,
+    "temple": 1,
+    "large-block": 1
+   },
+   "module": {
+    "shed": 11,
+    "townhouse": 54,
+    "shelter": 3,
+    "temple": 1
+   },
+   "roof": {
+    "shed-metal": 8,
+    "gabled-metal": 5,
+    "flat-addition": 17,
+    "flat-parapet": 33,
+    "gabled-tile": 4,
+    "temple-swallowtail": 1,
+    "temple-canopy": 1
+   },
+   "storeys": {
+    "1": 17,
+    "2": 16,
+    "3": 29,
+    "4": 6,
+    "5": 1
+   },
+   "wallFinish": {
+    "metal": 11,
+    "plaster": 30,
+    "tile": 21,
+    "brick": 3,
+    "concrete": 4
+   },
+   "groundFloor": {
+    "garage-shutter": 23,
+    "open": 6,
+    "shop-shutter": 12,
+    "residential": 24,
+    "shop-glazing": 4
+   },
+   "meanStoreys": 2.39,
+   "arcadeShare": 0,
+   "balconyShare": 0.406,
+   "flatAdditionShare": 0.246,
+   "evidence": {
+    "synthetic": 17,
+    "regional-template": 52
+   }
+  },
+  "typologyChanged": 20
+ },
+ "realGisCross": {
+  "note": "robustness only, not a reconstruction claim",
+  "island": {
+   "buildings": 1919,
+   "typology": {
+    "large-block": 162,
+    "detached-house": 991,
+    "temple": 33,
+    "street-house": 428,
+    "metal-shed": 156,
+    "open-shelter": 16,
+    "bungalow": 70,
+    "shophouse": 33,
+    "guesthouse": 30
+   },
+   "module": {
+    "townhouse": 1714,
+    "temple": 33,
+    "shed": 156,
+    "shelter": 16
+   },
+   "roof": {
+    "flat-parapet": 1067,
+    "hipped-tile": 68,
+    "flat-addition": 349,
+    "gabled-tile": 221,
+    "temple-swallowtail": 33,
+    "shed-metal": 97,
+    "gabled-metal": 79,
+    "temple-canopy": 5
+   },
+   "storeys": {
+    "1": 480,
+    "2": 659,
+    "3": 671,
+    "4": 109
+   },
+   "wallFinish": {
+    "plaster": 927,
+    "tile": 569,
+    "brick": 223,
+    "metal": 139,
+    "concrete": 61
+   },
+   "groundFloor": {
+    "shop-shutter": 211,
+    "residential": 968,
+    "garage-shutter": 521,
+    "open": 92,
+    "shop-glazing": 127
+   },
+   "meanStoreys": 2.21,
+   "arcadeShare": 0.029,
+   "balconyShare": 0.342,
+   "flatAdditionShare": 0.182,
+   "evidence": {
+    "regional-template": 1786,
+    "data-inferred": 133
+   }
+  },
+  "village": {
+   "buildings": 1919,
+   "typology": {
+    "civic-block": 162,
+    "detached-house": 991,
+    "temple": 33,
+    "street-house": 428,
+    "fishery-shed": 156,
+    "harbor-shelter": 16,
+    "bungalow": 70,
+    "shophouse": 33,
+    "guesthouse": 30
+   },
+   "module": {
+    "townhouse": 1714,
+    "temple": 33,
+    "shed": 156,
+    "shelter": 16
+   },
+   "roof": {
+    "flat-parapet": 965,
+    "flat-addition": 612,
+    "temple-swallowtail": 33,
+    "gabled-tile": 115,
+    "gabled-metal": 99,
+    "shed-metal": 90,
+    "temple-canopy": 5
+   },
+   "storeys": {
+    "1": 400,
+    "2": 712,
+    "3": 721,
+    "4": 86
+   },
+   "wallFinish": {
+    "concrete": 125,
+    "tile": 894,
+    "plaster": 702,
+    "brick": 59,
+    "metal": 139
+   },
+   "groundFloor": {
+    "shop-glazing": 147,
+    "garage-shutter": 778,
+    "residential": 789,
+    "open": 118,
+    "shop-shutter": 87
+   },
+   "meanStoreys": 2.26,
+   "arcadeShare": 0.02,
+   "balconyShare": 0.301,
+   "flatAdditionShare": 0.319,
+   "evidence": {
+    "regional-template": 1786,
+    "data-inferred": 133
+   }
+  }
+ }
+}

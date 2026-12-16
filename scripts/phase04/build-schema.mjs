@@ -11,6 +11,8 @@ const pair = { type: 'array', items: num, minItems: 2, maxItems: 2 }
 const weighted = item => ({ type: 'array', minItems: 1, items: { type: 'object', required: ['value', 'weight'], properties: { value: item, weight: { type: 'number', exclusiveMinimum: 0 } } } })
 const hex = { type: 'string', pattern: '^#[0-9a-fA-F]{6}$' }
 
+// 04C-C: clearly labelled synthetic test data (never a real reconstruction; blocked from recipe datasets by the gate)
+d.Evidence = { enum: [...base.$defs.Evidence.enum.filter(k => k !== 'unknown'), 'synthetic', 'unknown'] }
 d.EvidenceRef = { type: 'object', required: ['kind'], properties: { kind: { $ref: '#/$defs/Evidence' }, reference: str } }
 d.BuildingOverride = {
   type: 'object', additionalProperties: false, properties: {
@@ -59,9 +61,9 @@ d.BuildingRecipe = {
   type: 'object',
   required: ['schemaVersion', 'geographicFeatureId', 'tileId', 'regionProfileId', 'styleProfileId', 'seed', 'generator', 'footprint', 'typology', 'module', 'storeys', 'roof', 'palette'],
   properties: {
-    $type: { const: 'BuildingRecipe' }, schemaVersion: { const: 1 }, geographicFeatureId: { type: 'string', pattern: '^osm:(way|relation):[0-9]+$' },
+    $type: { const: 'BuildingRecipe' }, schemaVersion: { const: 1 }, geographicFeatureId: { type: 'string', pattern: '^(osm:(way|relation)|synthetic:way):[0-9]+$' },
     tileId: str, regionProfileId: str, styleProfileId: str, seed: int, generator: str, module: { enum: ['townhouse', 'shed', 'shelter', 'temple'] },
-    footprint: claim({ const: 'osm' }), typology: claim(str), storeys: claim({ type: 'integer', minimum: 1, maximum: 12 }),
+    footprint: claim({ enum: ['osm', 'synthetic'] }), typology: claim(str), storeys: claim({ type: 'integer', minimum: 1, maximum: 12 }),
     groundStoreyHeightM: claim(num), storeyHeightM: claim(num), roof: claim(str), frontEdge: claim({ type: ['integer', 'null'] }),
     arcade: claim({}), balconies: claim({}), groundFloor: claim(str), grilles: claim(bool), wallFinish: claim(str), palette: claim({ type: 'object' }),
     rooftop: claim({}), airConditioners: claim(int), awning: claim(bool), pipes: claim(bool), signFrame: claim(bool), temple: claim({ type: 'object' }),

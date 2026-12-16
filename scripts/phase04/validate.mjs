@@ -163,6 +163,28 @@ function gateEvidence(record, type, ctx, out) {
   })
 }
 
+// 04C-C: a RegionProfile must be usable by the generic recipe generator without silent fallbacks.
+const RULE_KEYS = ['tags', 'poiKinds', 'areaM2', 'frontageMaxM', 'partyWalls']
+const ROOF_KINDS = ['flat-parapet', 'flat-addition', 'gabled-tile', 'hipped-tile', 'shed-metal', 'gabled-metal', 'temple-swallowtail', 'temple-canopy']
+const BASE_PALETTES = ['wall', 'trim', 'plinth', 'door', 'shutter', 'tileRoof', 'awning', 'tank', 'metalRoof']
+function gateRegionProfile(region, out) {
+  const types = region.typologies ?? {}, rules = region.typologyRules ?? []
+  if (!rules.some(r => r.when && !Object.keys(r.when).length)) issue(out, 'block', 'region.no-fallback', `${region.id}: no catch-all rule (when: {})`)
+  for (const r of rules) {
+    if (!types[r.typology]) issue(out, 'block', 'region.unknown-typology', `${region.id}: rule -> "${r.typology}" is not defined`)
+    for (const k of Object.keys(r.when ?? {})) if (!RULE_KEYS.includes(k)) issue(out, 'block', 'region.unknown-condition', `${region.id}: rule "${r.typology}" has unknown condition "${k}" (ignored by the generator)`)
+  }
+  const used = new Set(rules.map(r => r.typology))
+  for (const id of Object.keys(types)) if (!used.has(id)) issue(out, 'warn', 'region.unused-typology', `${region.id}: typology "${id}" is never selected`)
+  const need = new Set(BASE_PALETTES)
+  for (const [id, t] of Object.entries(types)) {
+    for (const r of t.roof ?? []) if (!ROOF_KINDS.includes(r.value)) issue(out, 'block', 'region.unknown-roof', `${region.id}/${id}: roof "${r.value}"`)
+    if (t.module === 'temple') { ['templeWall', 'templeRoof', 'templeAccent'].forEach(k => need.add(k)); if (!t.temple) issue(out, 'block', 'region.temple-spec', `${region.id}/${id}: temple module without temple block`) }
+    if ((t.wallFinish ?? []).some(w => w.value === 'tile')) need.add('tileWall')
+  }
+  for (const k of need) if (!region.palettes?.[k]?.length) issue(out, 'block', 'region.palette-missing', `${region.id}: palette "${k}" is used by the generator but missing (would fall back to grey)`)
+}
+
 function gateAsset(asset, ctx, out) {
   const budget = POLICY.budgets[asset.lodClass ?? 'building']
   const g = POLICY.geometry
@@ -350,12 +372,14 @@ export function validateBundle(records, resolve = p => path.resolve(ROOT, p)) {
     if (type === 'ReconstructionAsset') gateAsset(record, { provenanceById, resolve }, out)
     if (type === 'TextureAsset') gateTexture(record, { provenanceById, resolve }, out)
     if (type === 'SceneChunkIndex') gateChunkIndex(record, { resolve }, out)
+    if (type === 'RegionProfile') gateRegionProfile(record, out)
     if (type === 'BuildingRecipeSet') {
       const prov = provenanceById.get(record.provenanceId)
       if (!prov) issue(out, 'block', 'provenance.unknown', `recipe set ${record.tileId}: provenance ${record.provenanceId} not found`)
       for (const [fid, recipe] of Object.entries(record.recipes ?? {})) {
         if (recipe.geographicFeatureId !== fid) issue(out, 'block', 'id.mismatch', `recipe key ${fid} != ${recipe.geographicFeatureId}`)
         gateEvidence(recipe, `BuildingRecipe[${fid}]`, { provenance: prov, previous: previous?.recipes?.[fid] }, out)
+        if (JSON.stringify(recipe).includes('"kind":"synthetic"')) issue(out, 'block', 'evidence.synthetic-in-dataset', `${fid}: synthetic test data must not enter a recipe dataset`)
       }
     }
     if (['ReconstructionAsset', 'SceneObject', 'BuildingRecipe'].includes(type)) gateEvidence(record, type, { provenance: provenanceById.get(record.provenanceId), previous }, out)

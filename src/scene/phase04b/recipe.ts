@@ -8,15 +8,17 @@ export type RecipeInput={
   id:number; tileId:string; ring:Pt[]; buildingTag:string; levels?:number|null; heightM?:number|null
   front?:{index:number;distance:number}
 }
+/** Where the footprints and tags came from. Synthetic test data is labelled as such in every derived field. */
+export type RecipeSource={id:string;kind:'gis'|'synthetic';namespace:'osm:way'|'synthetic:way'}
+export const OSM_SOURCE:RecipeSource={id:'osm-2026-12-09',kind:'gis',namespace:'osm:way'}
 export type RecipeContext={
   places:{osmId:number;tags:Record<string,string>;center:Pt}[]
   neighbours:Pt[][]                       // other footprints near this one (for party walls)
   roadDistance?:(p:Pt)=>number
+  source?:RecipeSource                    // default: the OSM extract used by every production tile
 }
 export const GENERATOR_ID='saunter-phase04b-procedural-v1'
 
-const gis:Evidence={kind:'gis',reference:'osm-2026-12-09'}
-const inferred:Evidence={kind:'data-inferred'}
 const regional:Evidence={kind:'regional-template'}
 const c=<T>(value:T,evidence:Evidence=regional,note?:string):Claim<T>=>note?{value,evidence,note}:{value,evidence}
 
@@ -80,7 +82,13 @@ export function buildRecipe(input:RecipeInput,ctx:RecipeContext,region:RegionPro
   const ring=input.ring
   const area=Math.abs(signedArea(ring))
   const box=obb(ring)
-  const seed=hashKey(`osm:way:${input.id}`)
+  const source=ctx.source??OSM_SOURCE
+  const synthetic=source.kind==='synthetic'
+  const featureId=`${source.namespace}:${input.id}`
+  const gis:Evidence={kind:source.kind,reference:source.id}
+  const inferred:Evidence=synthetic?{kind:'synthetic',reference:source.id}:{kind:'data-inferred'}
+  const tagInferred:Evidence=synthetic?inferred:{kind:'data-inferred',reference:source.id}
+  const seed=hashKey(featureId)
   const random=rng(seed)
   // --- GIS facts
   const tags:Record<string,string[]>={building:[input.buildingTag]}
@@ -106,9 +114,11 @@ export function buildRecipe(input:RecipeInput,ctx:RecipeContext,region:RegionPro
   // --- typology from region rules (highest priority match)
   const rules=[...region.typologyRules].sort((a,b)=>b.priority-a.priority)
   const rule=rules.find(r=>matches(r,{tags,kinds,area,frontage,partyWalls}))
-  const typologyId=rule?.typology??'bungalow'
+  // fallback = the region's catch-all rule (gated: every RegionProfile must have one)
+  const typologyId=rule?.typology??region.typologyRules.find(r=>!Object.keys(r.when).length)?.typology??'bungalow'
   const spec=region.typologies[typologyId]
-  const typeEvidence:Evidence=rule&&(rule.when.tags||rule.when.poiKinds)?{kind:'data-inferred',reference:'osm-2026-12-09'}:regional
+  if(!spec)throw Error(`RegionProfile ${region.id}: typology "${typologyId}" is not defined`)
+  const typeEvidence:Evidence=rule&&(rule.when.tags||rule.when.poiKinds)?tagInferred:regional
   // --- storeys / heights
   let storeys:Claim<number>
   if(input.levels)storeys=c(input.levels,gis)
@@ -139,12 +149,13 @@ export function buildRecipe(input:RecipeInput,ctx:RecipeContext,region:RegionPro
       railing:pick(random,spec.balcony.railing)},regional):c(null)
   if(balcony.value&&!balcony.value.storeys.length)balcony.value.storeys=[1]
   const finish=pick(random,spec.wallFinish)
+  const templeType=spec.module==='temple'
   const pal=(name:string)=>pick(random,region.palettes[name]??[{value:'#eeeeee',weight:1}])
   const palette=c({
-    wall:finish==='tile'?pal('tileWall'):typologyId==='temple'?pal('templeWall'):pal('wall'),
+    wall:finish==='tile'?pal('tileWall'):templeType?pal('templeWall'):pal('wall'),
     trim:pal('trim'),plinth:pal('plinth'),door:pal('door'),shutter:pal('shutter'),
-    roof:typologyId==='temple'?pal('templeRoof'):pal('tileRoof'),awning:pal('awning'),tank:pal('tank'),
-    accent:typologyId==='temple'?pal('templeAccent'):pal('metalRoof'),
+    roof:templeType?pal('templeRoof'):pal('tileRoof'),awning:pal('awning'),tank:pal('tank'),
+    accent:templeType?pal('templeAccent'):pal('metalRoof'),
   },regional)
   let roof=pick(random,spec.roof)
   const rect=area/box.area
@@ -153,11 +164,11 @@ export function buildRecipe(input:RecipeInput,ctx:RecipeContext,region:RegionPro
   if(forecourt)roof='temple-canopy'
   if(['gabled-tile','hipped-tile','gabled-metal','shed-metal'].includes(roof)&&rect<.82)roof=storeys.value>1?'flat-parapet':roof==='shed-metal'?'flat-parapet':roof
   const recipe:BuildingRecipe={
-    $type:'BuildingRecipe',schemaVersion:1,geographicFeatureId:`osm:way:${input.id}`,tileId:input.tileId,
+    $type:'BuildingRecipe',schemaVersion:1,geographicFeatureId:featureId,tileId:input.tileId,
     regionProfileId:region.id,styleProfileId:style.id,seed,generator:GENERATOR_ID,
-    footprint:c('osm',gis),typology:c(typologyId,typeEvidence),module:spec.module,
+    footprint:c(synthetic?'synthetic':'osm',gis),typology:c(typologyId,typeEvidence),module:spec.module,
     storeys,groundStoreyHeightM:c(+groundH.toFixed(2),regional),storeyHeightM:c(+storeyH.toFixed(2),regional),
-    roof:c(roof,forecourt?{kind:'data-inferred',reference:'osm-2026-12-09'}:regional),frontEdge,arcade,balconies:balcony,
+    roof:c(roof,forecourt?tagInferred:regional),frontEdge,arcade,balconies:balcony,
     groundFloor:c(kinds.some(k=>['shop','food','cafe','restaurant'].includes(k))&&spec.groundFloor.some(g=>g.value.startsWith('shop'))?
       (random()<.5?'shop-glazing':'shop-shutter'):pick(random,spec.groundFloor),kinds.length?inferred:regional),
     grilles:c(random()<spec.grilles),wallFinish:c(finish),palette,

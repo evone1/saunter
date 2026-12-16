@@ -126,3 +126,4 @@ console.log('fixtures written:', fs.readdirSync(path.join(DIR, 'valid')).length,
 // Phase 04C-A: TextureAsset fixtures live in the same folders (the rmSync above removed them)
 await import('./make-texture-fixtures.mjs')
 await import('./make-chunk-fixtures.mjs')
+await import('./make-region-fixtures.mjs')
