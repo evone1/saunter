@@ -15,6 +15,7 @@
 | 04C-C1 | 騎樓規則實驗：分析 4–5 m 街屋沒有騎樓的原因；以面寬與實際深度判斷、同排連續段一致；不改足跡、道路、碰撞 | Claude | 完成（[報告](phase-04c-c1-arcade.md)；只在 data-src 變體 `arcade-v2`，正式預設不變） | — | `src/scene/phase04b/{types,recipe}.ts`、`data-src/phase04/region-variants/`、schema／validate、`scripts/phase04c/arcade-*` | — | `claude/phase04c` |
 | 04C-C2 | 建築生成成本拆解：以真實建造器逐元件量測三角形與材質批次；各類型、最重分區；LOD 與共用、合併、實例化建議 | Claude | 完成（[報告](phase-04c-c2-cost.md)；建造器修改只提建議） | — | `scripts/phase04c/{kit-harness,cost-analysis}.mjs`、`artifacts/phase04c/04c-c2/` | — | `claude/phase04c` |
 | 04C-C3 | SceneChunk 預算複查：實測與估算對照、125／250 m、最重分區、各地區樣板；契約變更草案 | Claude | 完成（[報告](phase-04c-c3-budget.md)）；契約變更**待 Codex 確認**，data-src 未改 | 04C-C2 | `scripts/phase04c/budget-review.mjs`、`artifacts/phase04c/04c-c3/` | — | `claude/phase04c` |
+| 04C-G | 建築構件美術資產庫與 LOD 素材產線準備：盤點現有素材；構件庫與 LOD0／1／2 規格；需要使用者生成的素材清單與提示詞；`experiments/phase04c-g/` 獨立原型與成本驗證；給 Codex 的整合建議。**不接正式執行期，不進 04D** | Claude | 進行中 | 04C-C2、C3 | `docs/phase-04c-g-*.md`、`experiments/phase04c-g/`、`scripts/phase04c/g-*`、`artifacts/phase04c/04c-g/` | —（不碰 SceneCanvas.vue、islandScene.ts、phase04b 建造器、streaming） | `claude/phase04c` |
 | 04C-F | SceneChunk 執行期實作：依 04C-B 契約實作分區載入、預載、延遲卸載、LOD、資源釋放；優化首次可探索時間；驗證整張圖塊的效能（平均 FPS ≥ 60，並檢查 P99、1% low、長幀、記憶體） | Codex | F1–F4 優化中 | 04C-B | src/scene/streaming、islandScene.ts、SceneCanvas.vue、地表及驗收腳本 | Codex 鎖定 SceneCanvas.vue、islandScene.ts 至 F1–F4 交接 | `codex/phase04c` |
 
 **交付順序**
