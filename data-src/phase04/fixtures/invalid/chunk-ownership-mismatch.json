@@ -1,0 +1,178 @@
+{
+  "$type": "Bundle",
+  "note": "Building moved to a chunk its centroid is not in",
+  "expect": "block",
+  "expectCodes": [
+    "chunk.ownership-mismatch"
+  ],
+  "records": [
+    {
+      "$type": "SceneChunkIndex",
+      "schemaVersion": 1,
+      "tileId": "fixture-E900000-N2900000",
+      "crs": "EPSG:3826",
+      "tileOrigin": [
+        900000,
+        2900000
+      ],
+      "tileSizeM": [
+        1000,
+        1000
+      ],
+      "grid": {
+        "detailSizeM": 125,
+        "groupSizeM": 250,
+        "anchor": [
+          0,
+          0
+        ]
+      },
+      "ownership": "footprint-area-centroid, absolute EPSG:3826 rounded to 1 mm, half-open cells",
+      "source": {
+        "path": "data-src/phase04/fixtures/chunk-tiles/tile-fixture.json",
+        "buildingsSha256": "8e1f4fc9d718920f8f70b215eeac833b89a7f9d6e4d697fda818f882484c8a5d",
+        "buildings": 3,
+        "duplicateIds": [],
+        "wholeBuildingsPath": "data-src/phase04/fixtures/chunk-tiles/no-catalog.json",
+        "fragmentsOwnedByWholeRing": 0
+      },
+      "generator": "scripts/phase04c/export-chunks.mjs@1",
+      "cost": {
+        "trianglesPerBuilding": 3010,
+        "buildMsPerBuilding": 6.5,
+        "drawCallsPerChunk": 15,
+        "source": "artifacts/phase04c/04c-b/load-stages.json (phase04b-tile, harbor)"
+      },
+      "radii": {
+        "nearLoadM": 150,
+        "nearUnloadM": 200,
+        "midLoadM": 400,
+        "midUnloadM": 480,
+        "lookaheadS": 2.5,
+        "minDwellS": 3
+      },
+      "budgets": {
+        "chunk": {
+          "triangles": 160000,
+          "drawCalls": 16,
+          "buildMs": 300
+        },
+        "frame": {
+          "buildMsMoving": 4,
+          "buildMsIdle": 8,
+          "attachPerFrame": 1,
+          "textureUploadsPerFrame": 2,
+          "textureUploadBytesPerFrame": 4194304
+        },
+        "scene": {
+          "nearTriangles": 900000,
+          "drawCalls": 300,
+          "gpuTextureMB": 256
+        }
+      },
+      "chunks": [
+        {
+          "chunkId": "3826-c125-E900000-N2900000",
+          "level": "detail",
+          "groupId": "3826-c250-E900000-N2900000",
+          "cell": [
+            900000,
+            2900000,
+            900125,
+            2900125
+          ],
+          "cellLocal": [
+            0,
+            0,
+            125,
+            125
+          ],
+          "visualBoundsLocal": [
+            8,
+            8,
+            20,
+            20
+          ],
+          "buildings": [],
+          "counts": {
+            "buildings": 0
+          },
+          "estimate": {
+            "triangles": 3010,
+            "buildMs": 7,
+            "drawCalls": 15
+          }
+        },
+        {
+          "chunkId": "3826-c125-E900125-N2900000",
+          "level": "detail",
+          "groupId": "3826-c250-E900000-N2900000",
+          "cell": [
+            900125,
+            2900000,
+            900250,
+            2900125
+          ],
+          "cellLocal": [
+            125,
+            0,
+            250,
+            125
+          ],
+          "visualBoundsLocal": [
+            198,
+            38,
+            212,
+            52
+          ],
+          "buildings": [
+            "osm:way:2",
+            "osm:way:1"
+          ],
+          "counts": {
+            "buildings": 2
+          },
+          "estimate": {
+            "triangles": 3010,
+            "buildMs": 7,
+            "drawCalls": 15
+          }
+        },
+        {
+          "chunkId": "3826-c125-E900125-N2900250",
+          "level": "detail",
+          "groupId": "3826-c250-E900000-N2900250",
+          "cell": [
+            900125,
+            2900250,
+            900250,
+            2900375
+          ],
+          "cellLocal": [
+            125,
+            250,
+            250,
+            375
+          ],
+          "visualBoundsLocal": [
+            118,
+            298,
+            132,
+            312
+          ],
+          "buildings": [
+            "osm:way:3"
+          ],
+          "counts": {
+            "buildings": 1
+          },
+          "estimate": {
+            "triangles": 3010,
+            "buildMs": 7,
+            "drawCalls": 15
+          }
+        }
+      ]
+    }
+  ]
+}

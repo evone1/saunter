@@ -145,6 +145,45 @@ d.TextureAsset = {
   },
 }
 
+// ---------------------------------------------------------------- Phase 04C-B: SceneChunk streaming contract
+// Replaces the unused 04A SceneChunk proposal (no data or code used it). docs/phase-04c-streaming-contract.md §3.
+const bbox = { type: 'array', items: num, minItems: 4, maxItems: 4 }
+const posNum = { type: 'number', exclusiveMinimum: 0 }
+d.SceneChunk = {
+  type: 'object', additionalProperties: false,
+  required: ['chunkId', 'level', 'groupId', 'cell', 'cellLocal', 'visualBoundsLocal', 'buildings', 'counts', 'estimate'],
+  properties: {
+    chunkId: { type: 'string', pattern: '^3826-c[0-9]+-E[0-9]+-N[0-9]+$' },
+    level: enumOf('detail'),
+    groupId: { type: 'string', pattern: '^3826-c[0-9]+-E[0-9]+-N[0-9]+$' },
+    cell: { ...bbox, description: 'Absolute EPSG:3826 [minE, minN, maxE, maxN]; half-open.' },
+    cellLocal: { ...bbox, description: 'Same cell in tile-local metres (x = east, y = north).' },
+    visualBoundsLocal: { ...bbox, description: 'Union of owned footprints + 2 m visual overhang; may exceed the cell. Use for culling and distance.' },
+    buildings: { type: 'array', uniqueItems: true, items: { type: 'string', pattern: '^osm:(way|relation):[0-9]+$' } },
+    counts: { type: 'object', required: ['buildings'], properties: { buildings: int } },
+    estimate: { type: 'object', additionalProperties: false, required: ['triangles', 'buildMs', 'drawCalls'], properties: { triangles: int, buildMs: num, drawCalls: int } },
+    overBudget: bool,
+    assets: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['kind', 'path', 'lod'],
+      properties: { kind: enumOf('recipe-set', 'glb', 'texture', 'card-atlas'), path: str, lod: enumOf(0, 1, 2), bytes: int } } },
+  },
+}
+d.SceneChunkIndex = {
+  type: 'object', additionalProperties: false,
+  required: ['$type', 'schemaVersion', 'tileId', 'crs', 'tileOrigin', 'tileSizeM', 'grid', 'ownership', 'source', 'generator', 'radii', 'budgets', 'chunks'],
+  properties: {
+    $type: { const: 'SceneChunkIndex' }, schemaVersion: { const: 1 }, tileId: str, crs: { const: 'EPSG:3826' },
+    tileOrigin: pair, tileSizeM: pair,
+    grid: { type: 'object', additionalProperties: false, required: ['detailSizeM', 'groupSizeM', 'anchor'], properties: { detailSizeM: posNum, groupSizeM: posNum, anchor: pair } },
+    ownership: str,
+    source: { type: 'object', additionalProperties: false, required: ['path', 'buildingsSha256', 'buildings'], properties: { path: str, buildingsSha256: sha, buildings: int, duplicateIds: { type: 'array', items: str }, wholeBuildingsPath: str, fragmentsOwnedByWholeRing: int } },
+    generator: str, cost: { type: 'object' },
+    radii: { type: 'object', additionalProperties: false, required: ['nearLoadM', 'nearUnloadM', 'minDwellS'],
+      properties: { nearLoadM: posNum, nearUnloadM: posNum, midLoadM: posNum, midUnloadM: posNum, lookaheadS: { type: 'number', minimum: 0 }, minDwellS: { type: 'number', minimum: 0 } } },
+    budgets: { type: 'object', required: ['chunk', 'frame', 'scene'], properties: { chunk: { type: 'object' }, frame: { type: 'object' }, scene: { type: 'object' } } },
+    chunks: { type: 'array', items: { $ref: '#/$defs/SceneChunk' } },
+  },
+}
+
 const schema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'https://saunter.local/schemas/phase04.schema.json',
   title: 'Saunter Phase 04 data schemas (04B, 04C)', description: 'Extends the Phase 04A proposal. Each record type is a $defs entry; files name their type with $type or are validated by folder.',

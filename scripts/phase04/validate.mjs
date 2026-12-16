@@ -286,6 +286,50 @@ function gateTexture(t, ctx, out) {
   if ((t.status === 'needs-regeneration' || t.status === 'rejected') && !t.regeneration) issue(out, 'block', 'texture.regeneration-missing', `${id}: ${t.status} needs regeneration.reasons and a new prompt`)
 }
 
+// ---------------------------------------------------------------- SceneChunkIndex (Phase 04C-B)
+async function loadChunkLib() { return import('../phase04c/export-chunks.mjs') }
+const chunkLib = await loadChunkLib()
+function gateChunkIndex(x, ctx, out) {
+  const tag = `chunks ${x.tileId}`
+  const r = x.radii ?? {}
+  if (!(r.nearUnloadM - r.nearLoadM >= 20)) issue(out, 'block', 'chunk.hysteresis', `${tag}: nearUnloadM ${r.nearUnloadM} must exceed nearLoadM ${r.nearLoadM} by >= 20 m`)
+  if (r.midLoadM !== undefined && !(r.midUnloadM - r.midLoadM >= 20)) issue(out, 'block', 'chunk.hysteresis', `${tag}: midUnloadM must exceed midLoadM by >= 20 m`)
+  if (r.midLoadM !== undefined && r.midLoadM <= r.nearUnloadM) issue(out, 'block', 'chunk.radii-order', `${tag}: mid ring must lie outside the near unload ring`)
+  const g = x.grid ?? {}
+  if (g.groupSizeM % g.detailSizeM || g.anchor?.[0] !== 0 || g.anchor?.[1] !== 0) issue(out, 'block', 'chunk.grid', `${tag}: group size must be a multiple of the detail size and the grid anchored at EPSG:3826 0,0`)
+  const owner = new Map()
+  for (const c of x.chunks ?? []) {
+    const [e0, n0, e1, n1] = c.cell
+    const expectId = `3826-c${g.detailSizeM}-E${e0}-N${n0}`
+    if (c.chunkId !== expectId || e1 - e0 !== g.detailSizeM || n1 - n0 !== g.detailSizeM || e0 % g.detailSizeM || n0 % g.detailSizeM) issue(out, 'block', 'chunk.id-cell', `${tag}: ${c.chunkId} does not match its cell ${c.cell.join(',')}`)
+    const ge = Math.floor(e0 / g.groupSizeM) * g.groupSizeM, gn = Math.floor(n0 / g.groupSizeM) * g.groupSizeM
+    if (c.groupId !== `3826-c${g.groupSizeM}-E${ge}-N${gn}`) issue(out, 'block', 'chunk.group', `${tag}: ${c.chunkId} group ${c.groupId} is wrong`)
+    if (c.cellLocal.some((v, i) => Math.abs(v - (c.cell[i] - x.tileOrigin[i % 2])) > 1e-6)) issue(out, 'block', 'chunk.local-mismatch', `${tag}: ${c.chunkId} cellLocal != cell - tileOrigin`)
+    if (c.counts.buildings !== c.buildings.length) issue(out, 'block', 'chunk.count-mismatch', `${tag}: ${c.chunkId} counts ${c.counts.buildings} != ${c.buildings.length}`)
+    if (!c.buildings.length) issue(out, 'block', 'chunk.empty', `${tag}: ${c.chunkId} owns no building (omit empty chunks)`)
+    for (const id of c.buildings) {
+      if (owner.has(id)) issue(out, 'block', 'chunk.duplicate-owner', `${tag}: ${id} owned by ${owner.get(id)} and ${c.chunkId}`)
+      owner.set(id, c.chunkId)
+    }
+    const over = c.estimate.triangles > x.budgets.chunk?.triangles || c.estimate.buildMs > x.budgets.chunk?.buildMs
+    if (over && !c.overBudget) issue(out, 'block', 'chunk.budget-unflagged', `${tag}: ${c.chunkId} exceeds the chunk budget but overBudget is not set`)
+    if (over) issue(out, 'warn', 'chunk.over-budget', `${tag}: ${c.chunkId} estimate ${c.estimate.triangles} tris / ${c.estimate.buildMs} ms exceeds the chunk budget`)
+  }
+  // Recompute from the GIS tile (read-only) when it is available: stale or hand-edited indexes are blocked.
+  const src = ctx.resolve(x.source?.path ?? '')
+  if (src && fs.existsSync(src)) {
+    const tile = JSON.parse(fs.readFileSync(src, 'utf8'))
+    const fresh = chunkLib.buildChunkIndex(tile, x.source.path, chunkLib.loadWholeBuildings(ROOT, x.source.wholeBuildingsPath ?? chunkLib.CATALOG), x.source.wholeBuildingsPath ?? chunkLib.CATALOG)
+    if (fresh.source.buildingsSha256 !== x.source.buildingsSha256) issue(out, 'block', 'chunk.stale-source', `${tag}: GIS buildings changed since the index was exported (re-run export-chunks.mjs)`)
+    const want = new Map(fresh.chunks.flatMap(c => c.buildings.map(id => [id, c.chunkId])))
+    for (const [id, chunk] of want) {
+      if (!owner.has(id)) issue(out, 'block', 'chunk.unowned-building', `${tag}: ${id} is in the tile but in no chunk`)
+      else if (owner.get(id) !== chunk) issue(out, 'block', 'chunk.ownership-mismatch', `${tag}: ${id} belongs to ${chunk} (centroid rule), index says ${owner.get(id)}`)
+    }
+    for (const id of owner.keys()) if (!want.has(id)) issue(out, 'block', 'chunk.unknown-building', `${tag}: ${id} is not a building of ${x.tileId}`)
+  } else if (x.source?.path) issue(out, 'warn', 'chunk.source-unavailable', `${tag}: ${x.source.path} not found; ownership not re-verified`)
+}
+
 // ---------------------------------------------------------------- bundles
 const FOLDER_TYPES = { 'texture-assets': 'TextureAsset', 'region-profiles': 'RegionProfile', 'style-profiles': 'StyleProfile', provenance: 'AssetProvenance', 'reconstruction-assets': 'ReconstructionAsset',
   'scene-objects': 'SceneObject', 'street-segments': 'StreetSegment', observations: 'SemanticObservation', 'camera-poses': 'CameraPose', images: 'StreetImageRecord',
@@ -305,6 +349,7 @@ export function validateBundle(records, resolve = p => path.resolve(ROOT, p)) {
     if (type === 'AssetProvenance') gateProvenance(record, { assetKind: record.assetKind }, out)
     if (type === 'ReconstructionAsset') gateAsset(record, { provenanceById, resolve }, out)
     if (type === 'TextureAsset') gateTexture(record, { provenanceById, resolve }, out)
+    if (type === 'SceneChunkIndex') gateChunkIndex(record, { resolve }, out)
     if (type === 'BuildingRecipeSet') {
       const prov = provenanceById.get(record.provenanceId)
       if (!prov) issue(out, 'block', 'provenance.unknown', `recipe set ${record.tileId}: provenance ${record.provenanceId} not found`)

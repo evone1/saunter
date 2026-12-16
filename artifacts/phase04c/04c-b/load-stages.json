@@ -1,0 +1,1252 @@
+{
+  "tile": "3826-E186000-N2472000",
+  "base": "http://127.0.0.1:5190/",
+  "date": "2026-12-16T07:57:04.690Z",
+  "environment": "HeadlessChrome, ANGLE d3d11, 1440x900, vite dev, warm HTTP cache",
+  "results": [
+    {
+      "variant": "production",
+      "run": 1,
+      "marks": {
+        "start": 4,
+        "coreWorldReady": 8113,
+        "playerReady": 8496,
+        "firstSceneFrame": 11050,
+        "timeToExplore": 11080,
+        "nearbyDetailReady": 22516,
+        "backgroundComplete": 22921
+      },
+      "stages": [
+        {
+          "id": "data",
+          "at": 0
+        },
+        {
+          "id": "terrain",
+          "at": 507
+        },
+        {
+          "id": "roads",
+          "at": 756
+        },
+        {
+          "id": "traveler",
+          "at": 3650
+        },
+        {
+          "id": "scenery",
+          "at": 8492
+        },
+        {
+          "id": "arrive",
+          "at": 9680
+        }
+      ],
+      "measures": [
+        {
+          "name": "data",
+          "start": 8,
+          "ms": 502
+        },
+        {
+          "name": "structure",
+          "start": 549,
+          "ms": 211
+        },
+        {
+          "name": "appearances",
+          "start": 784,
+          "ms": 77
+        },
+        {
+          "name": "materials-models",
+          "start": 880,
+          "ms": 921
+        },
+        {
+          "name": "terrain-ocean",
+          "start": 1800,
+          "ms": 1317
+        },
+        {
+          "name": "architecture",
+          "start": 3127,
+          "ms": 526
+        },
+        {
+          "name": "living-ground-bvh",
+          "start": 5455,
+          "ms": 2651
+        },
+        {
+          "name": "scenery-inline",
+          "start": 8112,
+          "ms": 1
+        },
+        {
+          "name": "prepare-compile:",
+          "start": 8496,
+          "ms": 226
+        },
+        {
+          "name": "prepare-texture:2d39bc79",
+          "start": 8727,
+          "ms": 48
+        },
+        {
+          "name": "prepare-texture:203f0208",
+          "start": 8820,
+          "ms": 47
+        },
+        {
+          "name": "prepare-texture:42456dec",
+          "start": 8879,
+          "ms": 52
+        },
+        {
+          "name": "prepare-texture:4cd7ee1d",
+          "start": 9002,
+          "ms": 46
+        },
+        {
+          "name": "prepare-texture:7ce6b5d3",
+          "start": 9065,
+          "ms": 54
+        },
+        {
+          "name": "prepare-texture:2629b6af",
+          "start": 9222,
+          "ms": 42
+        },
+        {
+          "name": "prepare-texture:ef1f3709",
+          "start": 9268,
+          "ms": 43
+        },
+        {
+          "name": "prepare-texture:03ff30dc",
+          "start": 9319,
+          "ms": 40
+        },
+        {
+          "name": "prepare-texture:c649ab51",
+          "start": 9418,
+          "ms": 46
+        },
+        {
+          "name": "prepare-texture:34735204",
+          "start": 9471,
+          "ms": 119
+        },
+        {
+          "name": "prepare-texture:95756caf",
+          "start": 9627,
+          "ms": 51
+        },
+        {
+          "name": "detail:nearby-planting",
+          "start": 11126,
+          "ms": 4252
+        },
+        {
+          "name": "prepare-compile:Phase 04A nearby-planting",
+          "start": 14837,
+          "ms": 105
+        },
+        {
+          "name": "prepare-texture:28c33694",
+          "start": 14944,
+          "ms": 54
+        },
+        {
+          "name": "prepare-texture:3b0790a9",
+          "start": 15114,
+          "ms": 42
+        },
+        {
+          "name": "detail:meadow",
+          "start": 15387,
+          "ms": 7128
+        },
+        {
+          "name": "detail:blend-ground",
+          "start": 22461,
+          "ms": 54
+        },
+        {
+          "name": "prepare-compile:Phase 04A meadow",
+          "start": 22515,
+          "ms": 0
+        },
+        {
+          "name": "detail:road-details",
+          "start": 22528,
+          "ms": 283
+        },
+        {
+          "name": "prepare-compile:Phase 04A road-details",
+          "start": 22734,
+          "ms": 41
+        },
+        {
+          "name": "detail:neighbour-previews",
+          "start": 22825,
+          "ms": 96
+        },
+        {
+          "name": "prepare-compile:Phase 04A neighbour-previews",
+          "start": 22920,
+          "ms": 1
+        }
+      ],
+      "phase04b": null,
+      "buildings": 537,
+      "gpu": {
+        "geometries": 47,
+        "textures": 102,
+        "programs": 52,
+        "calls": 81,
+        "triangles": 375372
+      },
+      "heapMB": 453
+    },
+    {
+      "variant": "phase04b-pilot",
+      "run": 1,
+      "marks": {
+        "start": 4,
+        "coreWorldReady": 7492,
+        "playerReady": 7848,
+        "firstSceneFrame": 10126,
+        "timeToExplore": 10141,
+        "nearbyDetailReady": 20929,
+        "backgroundComplete": 21280
+      },
+      "stages": [
+        {
+          "id": "data",
+          "at": 0
+        },
+        {
+          "id": "terrain",
+          "at": 172
+        },
+        {
+          "id": "roads",
+          "at": 508
+        },
+        {
+          "id": "traveler",
+          "at": 4993
+        },
+        {
+          "id": "scenery",
+          "at": 7845
+        },
+        {
+          "id": "arrive",
+          "at": 9019
+        }
+      ],
+      "measures": [
+        {
+          "name": "data",
+          "start": 4,
+          "ms": 171
+        },
+        {
+          "name": "structure",
+          "start": 324,
+          "ms": 188
+        },
+        {
+          "name": "appearances",
+          "start": 525,
+          "ms": 68
+        },
+        {
+          "name": "materials-models",
+          "start": 597,
+          "ms": 643
+        },
+        {
+          "name": "terrain-ocean",
+          "start": 1240,
+          "ms": 1240
+        },
+        {
+          "name": "architecture",
+          "start": 4104,
+          "ms": 893
+        },
+        {
+          "name": "living-ground-bvh",
+          "start": 5004,
+          "ms": 2476
+        },
+        {
+          "name": "scenery-inline",
+          "start": 7491,
+          "ms": 1
+        },
+        {
+          "name": "prepare-compile:",
+          "start": 7848,
+          "ms": 245
+        },
+        {
+          "name": "prepare-texture:761737e3",
+          "start": 8096,
+          "ms": 48
+        },
+        {
+          "name": "prepare-texture:f39cc106",
+          "start": 8232,
+          "ms": 43
+        },
+        {
+          "name": "prepare-texture:a54ce5f5",
+          "start": 8285,
+          "ms": 49
+        },
+        {
+          "name": "prepare-texture:ab7dd054",
+          "start": 8393,
+          "ms": 43
+        },
+        {
+          "name": "prepare-texture:632cf516",
+          "start": 8446,
+          "ms": 47
+        },
+        {
+          "name": "prepare-texture:490f1875",
+          "start": 8589,
+          "ms": 47
+        },
+        {
+          "name": "prepare-texture:b74f1dcd",
+          "start": 8772,
+          "ms": 41
+        },
+        {
+          "name": "prepare-texture:e2c20b20",
+          "start": 8818,
+          "ms": 119
+        },
+        {
+          "name": "prepare-texture:0b14d37c",
+          "start": 8971,
+          "ms": 46
+        },
+        {
+          "name": "detail:nearby-planting",
+          "start": 10185,
+          "ms": 4044
+        },
+        {
+          "name": "prepare-compile:Phase 04A nearby-planting",
+          "start": 13688,
+          "ms": 125
+        },
+        {
+          "name": "prepare-texture:57a58c42",
+          "start": 13817,
+          "ms": 53
+        },
+        {
+          "name": "prepare-texture:d3fc3a4a",
+          "start": 13956,
+          "ms": 41
+        },
+        {
+          "name": "prepare-texture:cd5baeea",
+          "start": 14035,
+          "ms": 47
+        },
+        {
+          "name": "detail:meadow",
+          "start": 14235,
+          "ms": 6694
+        },
+        {
+          "name": "detail:blend-ground",
+          "start": 20881,
+          "ms": 48
+        },
+        {
+          "name": "prepare-compile:Phase 04A meadow",
+          "start": 20929,
+          "ms": 0
+        },
+        {
+          "name": "detail:road-details",
+          "start": 20937,
+          "ms": 234
+        },
+        {
+          "name": "prepare-compile:Phase 04A road-details",
+          "start": 21108,
+          "ms": 30
+        },
+        {
+          "name": "detail:neighbour-previews",
+          "start": 21180,
+          "ms": 100
+        },
+        {
+          "name": "prepare-compile:Phase 04A neighbour-previews",
+          "start": 21279,
+          "ms": 1
+        }
+      ],
+      "phase04b": {
+        "mode": "pilot",
+        "buildings": 35,
+        "failed": 0,
+        "nearTriangles": 127946,
+        "lowTriangles": 449,
+        "nearMeshes": 15,
+        "lowMeshes": 6,
+        "buildMs": 872,
+        "regionProfile": "taiwan-subtropical-island-v1",
+        "styleProfile": "painted-coast-v1",
+        "published": true
+      },
+      "buildings": 537,
+      "gpu": {
+        "geometries": 53,
+        "textures": 102,
+        "programs": 56,
+        "calls": 87,
+        "triangles": 367029
+      },
+      "heapMB": 228
+    },
+    {
+      "variant": "phase04b-tile",
+      "run": 1,
+      "marks": {
+        "start": 4,
+        "coreWorldReady": 10848,
+        "playerReady": 11056,
+        "firstSceneFrame": 13254,
+        "timeToExplore": 13279,
+        "nearbyDetailReady": 22618,
+        "backgroundComplete": 22951
+      },
+      "stages": [
+        {
+          "id": "data",
+          "at": 0
+        },
+        {
+          "id": "terrain",
+          "at": 201
+        },
+        {
+          "id": "roads",
+          "at": 476
+        },
+        {
+          "id": "traveler",
+          "at": 6453
+        },
+        {
+          "id": "scenery",
+          "at": 11053
+        },
+        {
+          "id": "arrive",
+          "at": 11920
+        }
+      ],
+      "measures": [
+        {
+          "name": "data",
+          "start": 5,
+          "ms": 200
+        },
+        {
+          "name": "structure",
+          "start": 268,
+          "ms": 212
+        },
+        {
+          "name": "appearances",
+          "start": 559,
+          "ms": 77
+        },
+        {
+          "name": "materials-models",
+          "start": 646,
+          "ms": 940
+        },
+        {
+          "name": "terrain-ocean",
+          "start": 1586,
+          "ms": 1241
+        },
+        {
+          "name": "architecture",
+          "start": 2844,
+          "ms": 3613
+        },
+        {
+          "name": "living-ground-bvh",
+          "start": 6465,
+          "ms": 4379
+        },
+        {
+          "name": "scenery-inline",
+          "start": 10848,
+          "ms": 0
+        },
+        {
+          "name": "prepare-compile:",
+          "start": 11057,
+          "ms": 172
+        },
+        {
+          "name": "prepare-texture:634781d4",
+          "start": 11229,
+          "ms": 46
+        },
+        {
+          "name": "prepare-texture:53122d92",
+          "start": 11323,
+          "ms": 53
+        },
+        {
+          "name": "prepare-texture:768ff98a",
+          "start": 11382,
+          "ms": 52
+        },
+        {
+          "name": "prepare-texture:0bcd5408",
+          "start": 11519,
+          "ms": 45
+        },
+        {
+          "name": "prepare-texture:0a76ede7",
+          "start": 11608,
+          "ms": 42
+        },
+        {
+          "name": "prepare-texture:d9db005f",
+          "start": 11657,
+          "ms": 61
+        },
+        {
+          "name": "prepare-texture:4f8a79ca",
+          "start": 11752,
+          "ms": 43
+        },
+        {
+          "name": "prepare-texture:c0422d32",
+          "start": 11856,
+          "ms": 58
+        },
+        {
+          "name": "detail:nearby-planting",
+          "start": 13345,
+          "ms": 3243
+        },
+        {
+          "name": "prepare-compile:Phase 04A nearby-planting",
+          "start": 15964,
+          "ms": 117
+        },
+        {
+          "name": "prepare-texture:aef1432b",
+          "start": 16086,
+          "ms": 53
+        },
+        {
+          "name": "prepare-texture:17470a8a",
+          "start": 16284,
+          "ms": 48
+        },
+        {
+          "name": "prepare-texture:1ba9afe7",
+          "start": 16411,
+          "ms": 41
+        },
+        {
+          "name": "prepare-texture:63d36c10",
+          "start": 16487,
+          "ms": 73
+        },
+        {
+          "name": "detail:meadow",
+          "start": 16599,
+          "ms": 6019
+        },
+        {
+          "name": "detail:blend-ground",
+          "start": 22565,
+          "ms": 53
+        },
+        {
+          "name": "prepare-compile:Phase 04A meadow",
+          "start": 22618,
+          "ms": 0
+        },
+        {
+          "name": "detail:road-details",
+          "start": 22626,
+          "ms": 217
+        },
+        {
+          "name": "prepare-compile:Phase 04A road-details",
+          "start": 22783,
+          "ms": 28
+        },
+        {
+          "name": "detail:neighbour-previews",
+          "start": 22847,
+          "ms": 104
+        },
+        {
+          "name": "prepare-compile:Phase 04A neighbour-previews",
+          "start": 22950,
+          "ms": 1
+        }
+      ],
+      "phase04b": {
+        "mode": "tile",
+        "buildings": 537,
+        "failed": 0,
+        "nearTriangles": 1616163,
+        "lowTriangles": 6603,
+        "nearMeshes": 15,
+        "lowMeshes": 7,
+        "buildMs": 3524,
+        "regionProfile": "taiwan-subtropical-island-v1",
+        "styleProfile": "painted-coast-v1",
+        "published": true
+      },
+      "buildings": 537,
+      "gpu": {
+        "geometries": 48,
+        "textures": 97,
+        "programs": 49,
+        "calls": 86,
+        "triangles": 3458666
+      },
+      "heapMB": 1346
+    },
+    {
+      "variant": "production",
+      "run": 2,
+      "marks": {
+        "start": 4,
+        "coreWorldReady": 7310,
+        "playerReady": 7677,
+        "firstSceneFrame": 9823,
+        "timeToExplore": 9842,
+        "nearbyDetailReady": 20706,
+        "backgroundComplete": 21210
+      },
+      "stages": [
+        {
+          "id": "data",
+          "at": 0
+        },
+        {
+          "id": "terrain",
+          "at": 192
+        },
+        {
+          "id": "roads",
+          "at": 414
+        },
+        {
+          "id": "traveler",
+          "at": 3025
+        },
+        {
+          "id": "scenery",
+          "at": 7674
+        },
+        {
+          "id": "arrive",
+          "at": 8818
+        }
+      ],
+      "measures": [
+        {
+          "name": "data",
+          "start": 5,
+          "ms": 191
+        },
+        {
+          "name": "structure",
+          "start": 211,
+          "ms": 206
+        },
+        {
+          "name": "appearances",
+          "start": 474,
+          "ms": 69
+        },
+        {
+          "name": "materials-models",
+          "start": 616,
+          "ms": 658
+        },
+        {
+          "name": "terrain-ocean",
+          "start": 1274,
+          "ms": 1293
+        },
+        {
+          "name": "architecture",
+          "start": 2571,
+          "ms": 457
+        },
+        {
+          "name": "living-ground-bvh",
+          "start": 3037,
+          "ms": 2527
+        },
+        {
+          "name": "scenery-inline",
+          "start": 7309,
+          "ms": 1
+        },
+        {
+          "name": "prepare-compile:",
+          "start": 7678,
+          "ms": 193
+        },
+        {
+          "name": "prepare-texture:c2d533da",
+          "start": 7873,
+          "ms": 48
+        },
+        {
+          "name": "prepare-texture:753e6d42",
+          "start": 7992,
+          "ms": 53
+        },
+        {
+          "name": "prepare-texture:5c5ca896",
+          "start": 8052,
+          "ms": 51
+        },
+        {
+          "name": "prepare-texture:e1263a5c",
+          "start": 8227,
+          "ms": 51
+        },
+        {
+          "name": "prepare-texture:2256b81c",
+          "start": 8470,
+          "ms": 46
+        },
+        {
+          "name": "prepare-texture:4f2e89c4",
+          "start": 8618,
+          "ms": 102
+        },
+        {
+          "name": "prepare-texture:1fcf4bad",
+          "start": 8760,
+          "ms": 56
+        },
+        {
+          "name": "detail:nearby-planting",
+          "start": 9894,
+          "ms": 4060
+        },
+        {
+          "name": "prepare-compile:Phase 04A nearby-planting",
+          "start": 13443,
+          "ms": 111
+        },
+        {
+          "name": "prepare-texture:5c560f89",
+          "start": 13557,
+          "ms": 52
+        },
+        {
+          "name": "prepare-texture:7c51f059",
+          "start": 13694,
+          "ms": 43
+        },
+        {
+          "name": "detail:meadow",
+          "start": 13964,
+          "ms": 6742
+        },
+        {
+          "name": "detail:blend-ground",
+          "start": 20664,
+          "ms": 42
+        },
+        {
+          "name": "prepare-compile:Phase 04A meadow",
+          "start": 20706,
+          "ms": 0
+        },
+        {
+          "name": "detail:road-details",
+          "start": 20717,
+          "ms": 382
+        },
+        {
+          "name": "prepare-compile:Phase 04A road-details",
+          "start": 21030,
+          "ms": 26
+        },
+        {
+          "name": "detail:neighbour-previews",
+          "start": 21111,
+          "ms": 99
+        },
+        {
+          "name": "prepare-compile:Phase 04A neighbour-previews",
+          "start": 21210,
+          "ms": 0
+        }
+      ],
+      "phase04b": null,
+      "buildings": 537,
+      "gpu": {
+        "geometries": 47,
+        "textures": 102,
+        "programs": 52,
+        "calls": 81,
+        "triangles": 375372
+      },
+      "heapMB": 209
+    },
+    {
+      "variant": "phase04b-pilot",
+      "run": 2,
+      "marks": {
+        "start": 5,
+        "coreWorldReady": 7777,
+        "playerReady": 8073,
+        "firstSceneFrame": 10425,
+        "timeToExplore": 10438,
+        "nearbyDetailReady": 20810,
+        "backgroundComplete": 21177
+      },
+      "stages": [
+        {
+          "id": "data",
+          "at": 0
+        },
+        {
+          "id": "terrain",
+          "at": 247
+        },
+        {
+          "id": "roads",
+          "at": 566
+        },
+        {
+          "id": "traveler",
+          "at": 3377
+        },
+        {
+          "id": "scenery",
+          "at": 8068
+        },
+        {
+          "id": "arrive",
+          "at": 9259
+        }
+      ],
+      "measures": [
+        {
+          "name": "data",
+          "start": 7,
+          "ms": 246
+        },
+        {
+          "name": "structure",
+          "start": 349,
+          "ms": 222
+        },
+        {
+          "name": "appearances",
+          "start": 578,
+          "ms": 80
+        },
+        {
+          "name": "materials-models",
+          "start": 663,
+          "ms": 659
+        },
+        {
+          "name": "terrain-ocean",
+          "start": 1322,
+          "ms": 1216
+        },
+        {
+          "name": "architecture",
+          "start": 2558,
+          "ms": 824
+        },
+        {
+          "name": "living-ground-bvh",
+          "start": 5307,
+          "ms": 2465
+        },
+        {
+          "name": "scenery-inline",
+          "start": 7776,
+          "ms": 1
+        },
+        {
+          "name": "prepare-compile:",
+          "start": 8073,
+          "ms": 286
+        },
+        {
+          "name": "prepare-texture:a67c809f",
+          "start": 8363,
+          "ms": 49
+        },
+        {
+          "name": "prepare-texture:6dc3243c",
+          "start": 8464,
+          "ms": 49
+        },
+        {
+          "name": "prepare-texture:f27943d2",
+          "start": 8521,
+          "ms": 47
+        },
+        {
+          "name": "prepare-texture:0a78a501",
+          "start": 8679,
+          "ms": 51
+        },
+        {
+          "name": "prepare-texture:0514efee",
+          "start": 8833,
+          "ms": 40
+        },
+        {
+          "name": "prepare-texture:404431ca",
+          "start": 9019,
+          "ms": 41
+        },
+        {
+          "name": "prepare-texture:4d38de53",
+          "start": 9064,
+          "ms": 120
+        },
+        {
+          "name": "prepare-texture:ff9dddbf",
+          "start": 9216,
+          "ms": 44
+        },
+        {
+          "name": "detail:nearby-planting",
+          "start": 10492,
+          "ms": 3496
+        },
+        {
+          "name": "prepare-compile:Phase 04A nearby-planting",
+          "start": 13394,
+          "ms": 117
+        },
+        {
+          "name": "prepare-texture:11d5698e",
+          "start": 13516,
+          "ms": 58
+        },
+        {
+          "name": "prepare-texture:b8139f27",
+          "start": 13665,
+          "ms": 56
+        },
+        {
+          "name": "prepare-texture:ef0982b0",
+          "start": 13757,
+          "ms": 41
+        },
+        {
+          "name": "prepare-texture:f8d68f8e",
+          "start": 13803,
+          "ms": 48
+        },
+        {
+          "name": "prepare-texture:4337b192",
+          "start": 13858,
+          "ms": 46
+        },
+        {
+          "name": "prepare-texture:bc48eded",
+          "start": 13911,
+          "ms": 50
+        },
+        {
+          "name": "detail:meadow",
+          "start": 13994,
+          "ms": 6816
+        },
+        {
+          "name": "detail:blend-ground",
+          "start": 20766,
+          "ms": 45
+        },
+        {
+          "name": "prepare-compile:Phase 04A meadow",
+          "start": 20810,
+          "ms": 0
+        },
+        {
+          "name": "detail:road-details",
+          "start": 20818,
+          "ms": 262
+        },
+        {
+          "name": "prepare-compile:Phase 04A road-details",
+          "start": 21020,
+          "ms": 17
+        },
+        {
+          "name": "detail:neighbour-previews",
+          "start": 21089,
+          "ms": 88
+        },
+        {
+          "name": "prepare-compile:Phase 04A neighbour-previews",
+          "start": 21176,
+          "ms": 1
+        }
+      ],
+      "phase04b": {
+        "mode": "pilot",
+        "buildings": 35,
+        "failed": 0,
+        "nearTriangles": 127946,
+        "lowTriangles": 449,
+        "nearMeshes": 15,
+        "lowMeshes": 6,
+        "buildMs": 767,
+        "regionProfile": "taiwan-subtropical-island-v1",
+        "styleProfile": "painted-coast-v1",
+        "published": true
+      },
+      "buildings": 537,
+      "gpu": {
+        "geometries": 53,
+        "textures": 102,
+        "programs": 56,
+        "calls": 87,
+        "triangles": 367029
+      },
+      "heapMB": 232
+    },
+    {
+      "variant": "phase04b-tile",
+      "run": 2,
+      "marks": {
+        "start": 5,
+        "coreWorldReady": 10904,
+        "playerReady": 11121,
+        "firstSceneFrame": 13464,
+        "timeToExplore": 13486,
+        "nearbyDetailReady": 22324,
+        "backgroundComplete": 22679
+      },
+      "stages": [
+        {
+          "id": "data",
+          "at": 0
+        },
+        {
+          "id": "terrain",
+          "at": 182
+        },
+        {
+          "id": "roads",
+          "at": 540
+        },
+        {
+          "id": "traveler",
+          "at": 6276
+        },
+        {
+          "id": "scenery",
+          "at": 11116
+        },
+        {
+          "id": "arrive",
+          "at": 11985
+        }
+      ],
+      "measures": [
+        {
+          "name": "data",
+          "start": 6,
+          "ms": 181
+        },
+        {
+          "name": "structure",
+          "start": 327,
+          "ms": 217
+        },
+        {
+          "name": "appearances",
+          "start": 555,
+          "ms": 82
+        },
+        {
+          "name": "materials-models",
+          "start": 642,
+          "ms": 695
+        },
+        {
+          "name": "terrain-ocean",
+          "start": 1337,
+          "ms": 1446
+        },
+        {
+          "name": "architecture",
+          "start": 2810,
+          "ms": 3471
+        },
+        {
+          "name": "living-ground-bvh",
+          "start": 7975,
+          "ms": 2924
+        },
+        {
+          "name": "scenery-inline",
+          "start": 10903,
+          "ms": 0
+        },
+        {
+          "name": "prepare-compile:",
+          "start": 11121,
+          "ms": 182
+        },
+        {
+          "name": "prepare-texture:9905d292",
+          "start": 11304,
+          "ms": 45
+        },
+        {
+          "name": "prepare-texture:85dc43b9",
+          "start": 11397,
+          "ms": 55
+        },
+        {
+          "name": "prepare-texture:05f971bd",
+          "start": 11459,
+          "ms": 53
+        },
+        {
+          "name": "prepare-texture:f44ad377",
+          "start": 11602,
+          "ms": 53
+        },
+        {
+          "name": "prepare-texture:30016bc4",
+          "start": 11740,
+          "ms": 40
+        },
+        {
+          "name": "prepare-texture:0b3121d9",
+          "start": 11829,
+          "ms": 43
+        },
+        {
+          "name": "prepare-texture:ea5d5d6f",
+          "start": 11927,
+          "ms": 56
+        },
+        {
+          "name": "detail:nearby-planting",
+          "start": 13558,
+          "ms": 3157
+        },
+        {
+          "name": "prepare-compile:Phase 04A nearby-planting",
+          "start": 16145,
+          "ms": 111
+        },
+        {
+          "name": "prepare-texture:3fa07410",
+          "start": 16261,
+          "ms": 56
+        },
+        {
+          "name": "prepare-texture:a7445171",
+          "start": 16452,
+          "ms": 42
+        },
+        {
+          "name": "prepare-texture:6170b81b",
+          "start": 16566,
+          "ms": 40
+        },
+        {
+          "name": "detail:meadow",
+          "start": 16722,
+          "ms": 5603
+        },
+        {
+          "name": "detail:blend-ground",
+          "start": 22271,
+          "ms": 53
+        },
+        {
+          "name": "prepare-compile:Phase 04A meadow",
+          "start": 22324,
+          "ms": 0
+        },
+        {
+          "name": "detail:road-details",
+          "start": 22333,
+          "ms": 241
+        },
+        {
+          "name": "prepare-compile:Phase 04A road-details",
+          "start": 22500,
+          "ms": 38
+        },
+        {
+          "name": "detail:neighbour-previews",
+          "start": 22579,
+          "ms": 100
+        },
+        {
+          "name": "prepare-compile:Phase 04A neighbour-previews",
+          "start": 22678,
+          "ms": 1
+        }
+      ],
+      "phase04b": {
+        "mode": "tile",
+        "buildings": 537,
+        "failed": 0,
+        "nearTriangles": 1616163,
+        "lowTriangles": 6603,
+        "nearMeshes": 15,
+        "lowMeshes": 7,
+        "buildMs": 3421,
+        "regionProfile": "taiwan-subtropical-island-v1",
+        "styleProfile": "painted-coast-v1",
+        "published": true
+      },
+      "buildings": 537,
+      "gpu": {
+        "geometries": 48,
+        "textures": 97,
+        "programs": 49,
+        "calls": 86,
+        "triangles": 3458666
+      },
+      "heapMB": 1163
+    }
+  ]
+}
