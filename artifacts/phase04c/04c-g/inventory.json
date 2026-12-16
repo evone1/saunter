@@ -1,0 +1,1541 @@
+{
+ "generatedBy": "scripts/phase04c/g_inventory.py",
+ "items": [
+  {
+   "id": "env:plaster",
+   "group": "environment material (Phase 03)",
+   "role": "wall",
+   "name": "暖白水泥牆",
+   "status": "ready",
+   "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+   "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+   "coverageMeters": [
+    3,
+    3
+   ],
+   "seamless": true,
+   "normalEnabled": false,
+   "usedBy": [
+    "legacy facades (materials.ts / buildingFacades.ts)"
+   ],
+   "files": {
+    "baseColor": {
+     "path": "/assets/environment/materials/plaster/base-color.webp",
+     "exists": true,
+     "bytes": 577624,
+     "format": "webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "runtimeBaseColor": {
+     "path": "/assets/environment/materials/plaster/base-color-runtime.webp",
+     "exists": true,
+     "bytes": 162110,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "original": {
+     "path": "source-assets/environment/materials/plaster/base-color.webp",
+     "exists": true,
+     "bytes": 130602,
+     "format": "webp",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "normal": {
+     "path": "/assets/environment/materials/plaster/normal.png",
+     "exists": false
+    },
+    "roughness": {
+     "path": "/assets/environment/materials/plaster/roughness.webp",
+     "exists": true,
+     "bytes": 44,
+     "format": "webp",
+     "size": [
+      64,
+      64
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "missingReferenced": [
+    "normal"
+   ]
+  },
+  {
+   "id": "env:tile",
+   "group": "environment material (Phase 03)",
+   "role": "wall",
+   "name": "台灣磁磚外牆",
+   "status": "ready",
+   "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+   "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+   "coverageMeters": [
+    1.2,
+    1.2
+   ],
+   "seamless": true,
+   "normalEnabled": true,
+   "usedBy": [
+    "legacy facades (materials.ts / buildingFacades.ts)"
+   ],
+   "files": {
+    "baseColor": {
+     "path": "/assets/environment/materials/tile/base-color.webp",
+     "exists": true,
+     "bytes": 425082,
+     "format": "webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "runtimeBaseColor": {
+     "path": "/assets/environment/materials/tile/base-color-runtime.webp",
+     "exists": true,
+     "bytes": 147462,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "original": {
+     "path": "source-assets/environment/materials/tile/base-color.webp",
+     "exists": true,
+     "bytes": 118808,
+     "format": "webp",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "normal": {
+     "path": "/assets/environment/materials/tile/normal.png",
+     "exists": true,
+     "bytes": 214895,
+     "format": "png",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "roughness": {
+     "path": "/assets/environment/materials/tile/roughness.webp",
+     "exists": true,
+     "bytes": 44,
+     "format": "webp",
+     "size": [
+      64,
+      64
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "missingReferenced": []
+  },
+  {
+   "id": "env:brick",
+   "group": "environment material (Phase 03)",
+   "role": "wall",
+   "name": "磚牆",
+   "status": "ready",
+   "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+   "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+   "coverageMeters": [
+    2,
+    2
+   ],
+   "seamless": true,
+   "normalEnabled": true,
+   "usedBy": [
+    "legacy facades (materials.ts / buildingFacades.ts)"
+   ],
+   "files": {
+    "baseColor": {
+     "path": "/assets/environment/materials/brick/base-color.webp",
+     "exists": true,
+     "bytes": 666300,
+     "format": "webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "runtimeBaseColor": {
+     "path": "/assets/environment/materials/brick/base-color-runtime.webp",
+     "exists": true,
+     "bytes": 221674,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "original": {
+     "path": "source-assets/environment/materials/brick/base-color.webp",
+     "exists": true,
+     "bytes": 174256,
+     "format": "webp",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "normal": {
+     "path": "/assets/environment/materials/brick/normal.png",
+     "exists": true,
+     "bytes": 371752,
+     "format": "png",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "roughness": {
+     "path": "/assets/environment/materials/brick/roughness.webp",
+     "exists": true,
+     "bytes": 44,
+     "format": "webp",
+     "size": [
+      64,
+      64
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "missingReferenced": []
+  },
+  {
+   "id": "env:concrete",
+   "group": "environment material (Phase 03)",
+   "role": "wall/roof",
+   "name": "混凝土",
+   "status": "ready",
+   "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+   "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+   "coverageMeters": [
+    4,
+    4
+   ],
+   "seamless": true,
+   "normalEnabled": false,
+   "usedBy": [
+    "legacy facades (materials.ts / buildingFacades.ts)"
+   ],
+   "files": {
+    "baseColor": {
+     "path": "/assets/environment/materials/concrete/base-color.webp",
+     "exists": true,
+     "bytes": 442872,
+     "format": "webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "runtimeBaseColor": {
+     "path": "/assets/environment/materials/concrete/base-color-runtime.webp",
+     "exists": true,
+     "bytes": 119858,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "original": {
+     "path": "source-assets/environment/materials/concrete/base-color.webp",
+     "exists": true,
+     "bytes": 92022,
+     "format": "webp",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "normal": {
+     "path": "/assets/environment/materials/concrete/normal.png",
+     "exists": false
+    },
+    "roughness": {
+     "path": "/assets/environment/materials/concrete/roughness.webp",
+     "exists": true,
+     "bytes": 44,
+     "format": "webp",
+     "size": [
+      64,
+      64
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "missingReferenced": [
+    "normal"
+   ]
+  },
+  {
+   "id": "env:metal",
+   "group": "environment material (Phase 03)",
+   "role": "metal parts",
+   "name": "褪色鐵皮",
+   "status": "ready",
+   "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+   "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+   "coverageMeters": [
+    2,
+    2
+   ],
+   "seamless": true,
+   "normalEnabled": false,
+   "usedBy": [
+    "legacy facades (materials.ts / buildingFacades.ts)"
+   ],
+   "files": {
+    "baseColor": {
+     "path": "/assets/environment/materials/metal/base-color.webp",
+     "exists": true,
+     "bytes": 342142,
+     "format": "webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "runtimeBaseColor": {
+     "path": "/assets/environment/materials/metal/base-color-runtime.webp",
+     "exists": true,
+     "bytes": 96966,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "original": {
+     "path": "source-assets/environment/materials/metal/base-color.webp",
+     "exists": true,
+     "bytes": 81310,
+     "format": "webp",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "normal": {
+     "path": "/assets/environment/materials/metal/normal.png",
+     "exists": false
+    },
+    "roughness": {
+     "path": "/assets/environment/materials/metal/roughness.webp",
+     "exists": true,
+     "bytes": 44,
+     "format": "webp",
+     "size": [
+      64,
+      64
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "missingReferenced": [
+    "normal"
+   ]
+  },
+  {
+   "id": "env:wood",
+   "group": "environment material (Phase 03)",
+   "role": "doors/wood",
+   "name": "木材",
+   "status": "ready",
+   "source": "使用者透過 ChatGPT 生成並提供給 Saunter 專案的美術素材",
+   "license": "依使用者指示用於 Saunter 專案；未確認其他授權。",
+   "coverageMeters": [
+    2,
+    2
+   ],
+   "seamless": true,
+   "normalEnabled": false,
+   "usedBy": [
+    "legacy facades (materials.ts / buildingFacades.ts)"
+   ],
+   "files": {
+    "baseColor": {
+     "path": "/assets/environment/materials/wood/base-color.webp",
+     "exists": true,
+     "bytes": 884272,
+     "format": "webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "runtimeBaseColor": {
+     "path": "/assets/environment/materials/wood/base-color-runtime.webp",
+     "exists": true,
+     "bytes": 294592,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "original": {
+     "path": "source-assets/environment/materials/wood/base-color.webp",
+     "exists": true,
+     "bytes": 233326,
+     "format": "webp",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "normal": {
+     "path": "/assets/environment/materials/wood/normal.png",
+     "exists": false
+    },
+    "roughness": {
+     "path": "/assets/environment/materials/wood/roughness.webp",
+     "exists": true,
+     "bytes": 44,
+     "format": "webp",
+     "size": [
+      64,
+      64
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "missingReferenced": [
+    "normal"
+   ]
+  },
+  {
+   "id": "env:roof-red-tile",
+   "group": "environment material (Phase 03)",
+   "role": "pitched roof",
+   "name": null,
+   "status": "ready",
+   "source": "Project artwork supplied by the Saunter user",
+   "license": "User supplied for integration in Saunter; no separate license asserted",
+   "coverageMeters": [
+    3.05,
+    3.1
+   ],
+   "seamless": true,
+   "normalEnabled": false,
+   "usedBy": [
+    "legacy facades (materials.ts / buildingFacades.ts)"
+   ],
+   "files": {
+    "baseColor": {
+     "path": "/assets/environment/materials/roof-red-tile/base-color-phase03c.webp",
+     "exists": true,
+     "bytes": 475108,
+     "format": "webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "runtimeBaseColor": {
+     "path": "/assets/environment/materials/roof-red-tile/base-color-phase03c-runtime.webp",
+     "exists": true,
+     "bytes": 184052,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "original": {
+     "path": "/assets/environment/materials/roof-red-tile/base-color.png",
+     "exists": true,
+     "bytes": 2114284,
+     "format": "png",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "missingReferenced": []
+  },
+  {
+   "id": "env:roof-corrugated-metal",
+   "group": "environment material (Phase 03)",
+   "role": "shed roof / rooftop addition",
+   "name": null,
+   "status": "ready",
+   "source": "Project artwork supplied by the Saunter user",
+   "license": "User supplied for integration in Saunter; no separate license asserted",
+   "coverageMeters": [
+    1.65,
+    1.9
+   ],
+   "seamless": true,
+   "normalEnabled": false,
+   "usedBy": [
+    "legacy facades (materials.ts / buildingFacades.ts)"
+   ],
+   "files": {
+    "baseColor": {
+     "path": "/assets/environment/materials/roof-corrugated-metal/base-color-phase03c.webp",
+     "exists": true,
+     "bytes": 161144,
+     "format": "webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "runtimeBaseColor": {
+     "path": "/assets/environment/materials/roof-corrugated-metal/base-color-phase03c-runtime.webp",
+     "exists": true,
+     "bytes": 70516,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "original": {
+     "path": "/assets/environment/materials/roof-corrugated-metal/base-color.webp",
+     "exists": true,
+     "bytes": 39082,
+     "format": "webp",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "missingReferenced": []
+  },
+  {
+   "id": "env:awning-fabric",
+   "group": "environment material (Phase 03)",
+   "role": "fabric awning",
+   "name": null,
+   "status": "ready",
+   "source": "Project artwork supplied by the Saunter user",
+   "license": "User supplied for integration in Saunter; no separate license asserted",
+   "coverageMeters": [
+    1.38,
+    1.5
+   ],
+   "seamless": true,
+   "normalEnabled": false,
+   "usedBy": [
+    "legacy facades (materials.ts / buildingFacades.ts)"
+   ],
+   "files": {
+    "baseColor": {
+     "path": "/assets/environment/materials/awning-fabric/base-color-phase03c.webp",
+     "exists": true,
+     "bytes": 372178,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "runtimeBaseColor": {
+     "path": "/assets/environment/materials/awning-fabric/base-color-phase03c-runtime.webp",
+     "exists": true,
+     "bytes": 66880,
+     "format": "webp",
+     "size": [
+      512,
+      512
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "original": {
+     "path": "/assets/environment/materials/awning-fabric/base-color.webp",
+     "exists": true,
+     "bytes": 275798,
+     "format": "webp",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "missingReferenced": []
+  },
+  {
+   "id": "env:atlas:window-atlas",
+   "group": "facade atlas (Phase 03A)",
+   "role": "window glazing",
+   "status": "ready",
+   "source": "User-provided artwork generated with ChatGPT for Saunter",
+   "license": "User supplied for use in Saunter; no separate license asserted",
+   "layout": [
+    4,
+    2
+   ],
+   "padding": 32,
+   "cells": {
+    "cloud-reflection": {
+     "label": "天空反射，無窗簾",
+     "mode": "glazing",
+     "aspect": 1
+    },
+    "sheer-right": {
+     "label": "右側透光長簾與天空",
+     "mode": "glazing",
+     "aspect": 1
+    },
+    "frosted-silhouette": {
+     "label": "磨砂玻璃與柔和室內輪廓",
+     "mode": "glazing",
+     "aspect": 1
+    },
+    "blue-side-curtain": {
+     "label": "深藍玻璃與右側直簾",
+     "mode": "glazing",
+     "aspect": 0.998
+    },
+    "swept-curtain": {
+     "label": "往右收束的弧形窗簾",
+     "mode": "glazing",
+     "aspect": 1.005
+    },
+    "muted-interior": {
+     "label": "深色室內與原圖暖燈",
+     "mode": "glazing",
+     "aspect": 1.005
+    },
+    "frosted-plain": {
+     "label": "柔霧磨砂玻璃",
+     "mode": "glazing",
+     "aspect": 1.005
+    },
+    "wide-sheer": {
+     "label": "多片長簾與葉影",
+     "mode": "glazing",
+     "aspect": 1.002
+    }
+   },
+   "usedBy": [
+    "legacy facades",
+    "phase04b painted windows (paint.ts)"
+   ],
+   "files": {
+    "original": {
+     "path": "/assets/environment/atlases/window-atlas/base-color.webp",
+     "exists": true,
+     "bytes": 44486,
+     "format": "webp",
+     "size": [
+      1774,
+      887
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "path": {
+     "path": "/assets/environment/atlases/window-atlas/base-color-phase03a.webp",
+     "exists": true,
+     "bytes": 252454,
+     "format": "webp",
+     "size": [
+      4096,
+      2048
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "runtimePath": {
+     "path": "/assets/environment/atlases/window-atlas/base-color-phase03a-runtime.webp",
+     "exists": true,
+     "bytes": 108732,
+     "format": "webp",
+     "size": [
+      2048,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   }
+  },
+  {
+   "id": "env:atlas:door-storefront-atlas",
+   "group": "facade atlas (Phase 03A)",
+   "role": "doors / shutters / storefronts",
+   "status": "ready",
+   "source": "User-provided artwork generated with ChatGPT for Saunter",
+   "license": "User supplied for use in Saunter; no separate license asserted",
+   "layout": [
+    4,
+    2
+   ],
+   "padding": 32,
+   "cells": {
+    "shutter-blue": {
+     "label": "藍灰色鐵捲門",
+     "mode": "panel",
+     "aspect": 1.079
+    },
+    "shutter-silver": {
+     "label": "銀灰色鐵捲門",
+     "mode": "panel",
+     "aspect": 1.071
+    },
+    "shutter-sliding-glass": {
+     "label": "半開鐵捲門與鋁框玻璃拉門",
+     "mode": "framed-insert",
+     "aspect": 0.961
+    },
+    "arched-grille": {
+     "label": "雙扇拱形金屬格柵門",
+     "mode": "framed-insert",
+     "aspect": 1.017
+    },
+    "shop-display": {
+     "label": "玻璃店門與展示窗",
+     "mode": "framed-insert",
+     "aspect": 1.057
+    },
+    "diamond-grille": {
+     "label": "雙扇菱形金屬格柵門",
+     "mode": "framed-insert",
+     "aspect": 1.216
+    },
+    "metal-single": {
+     "label": "單扇金屬住宅門",
+     "mode": "panel",
+     "aspect": 0.526
+    },
+    "wood-double": {
+     "label": "木質雙開門",
+     "mode": "panel",
+     "aspect": 1.084
+    }
+   },
+   "usedBy": [
+    "legacy facades"
+   ],
+   "files": {
+    "original": {
+     "path": "/assets/environment/atlases/door-storefront-atlas/base-color.webp",
+     "exists": true,
+     "bytes": 158288,
+     "format": "webp",
+     "size": [
+      1774,
+      887
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "path": {
+     "path": "/assets/environment/atlases/door-storefront-atlas/base-color-phase03a.webp",
+     "exists": true,
+     "bytes": 858722,
+     "format": "webp",
+     "size": [
+      4096,
+      4096
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "runtimePath": {
+     "path": "/assets/environment/atlases/door-storefront-atlas/base-color-phase03a-runtime.webp",
+     "exists": true,
+     "bytes": 395454,
+     "format": "webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   }
+  },
+  {
+   "id": "env:decal:wall-weathering",
+   "group": "decal (Phase 03C)",
+   "role": "wall weathering",
+   "status": "ready",
+   "source": "Project artwork supplied by the Saunter user",
+   "license": "User supplied for integration in Saunter; no separate license asserted",
+   "layout": [
+    2,
+    2
+   ],
+   "cells": [
+    "foot-moss",
+    "rain-streak",
+    "fine-crackle",
+    "plaster-wear"
+   ],
+   "usedBy": [
+    "legacy facades"
+   ],
+   "files": {
+    "original": {
+     "path": "/assets/environment/decals/wall-weathering-decal/base-color.webp",
+     "exists": true,
+     "bytes": 430218,
+     "format": "webp",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGBA",
+     "alpha": true
+    },
+    "path": {
+     "path": "/assets/environment/decals/wall-weathering-decal/base-color-phase03c.webp",
+     "exists": true,
+     "bytes": 1949952,
+     "format": "webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "mode": "RGBA",
+     "alpha": true
+    },
+    "runtimePath": {
+     "path": "/assets/environment/decals/wall-weathering-decal/base-color-phase03c-runtime.webp",
+     "exists": true,
+     "bytes": 669530,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGBA",
+     "alpha": true
+    }
+   }
+  },
+  {
+   "id": "env:model:water-tank",
+   "group": "GLB prop (Blender procedural)",
+   "role": "屋頂水塔",
+   "status": "ready",
+   "source": "Saunter Blender 5.3.1 procedural Python generation",
+   "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+   "dimensions": {
+    "width": 0.95,
+    "height": 1.1,
+    "depth": 0.95
+   },
+   "usedBy": [
+    "legacy facades / placements"
+   ],
+   "files": {
+    "glb": {
+     "path": "/assets/environment/models/water-tank.glb",
+     "exists": true,
+     "bytes": 122356,
+     "format": "glb",
+     "triangles": 540,
+     "primitives": 2,
+     "materials": 2,
+     "images": [
+      "image/webp"
+     ]
+    }
+   }
+  },
+  {
+   "id": "env:model:air-conditioner",
+   "group": "GLB prop (Blender procedural)",
+   "role": "冷氣機",
+   "status": "ready",
+   "source": "Saunter Blender 5.3.1 procedural Python generation",
+   "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+   "dimensions": {
+    "width": 0.85,
+    "height": 0.5,
+    "depth": 0.31
+   },
+   "usedBy": [
+    "legacy facades / placements"
+   ],
+   "files": {
+    "glb": {
+     "path": "/assets/environment/models/air-conditioner.glb",
+     "exists": true,
+     "bytes": 305444,
+     "format": "glb",
+     "triangles": 604,
+     "primitives": 3,
+     "materials": 3,
+     "images": [
+      "image/webp",
+      "image/webp"
+     ]
+    }
+   }
+  },
+  {
+   "id": "env:model:garden-wall",
+   "group": "GLB prop (Blender procedural)",
+   "role": "圍牆",
+   "status": "ready",
+   "source": "Saunter Blender 5.3.1 procedural Python generation",
+   "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+   "dimensions": {
+    "width": 2,
+    "height": 1.2,
+    "depth": 0.2
+   },
+   "usedBy": [
+    "legacy facades / placements"
+   ],
+   "files": {
+    "glb": {
+     "path": "/assets/environment/models/garden-wall.glb",
+     "exists": true,
+     "bytes": 292876,
+     "format": "glb",
+     "triangles": 112,
+     "primitives": 2,
+     "materials": 2,
+     "images": [
+      "image/webp",
+      "image/webp"
+     ]
+    }
+   }
+  },
+  {
+   "id": "env:model:planter-concrete",
+   "group": "GLB prop (Blender procedural)",
+   "role": "planter-concrete",
+   "status": "ready",
+   "source": "Saunter Blender 5.3.1 procedural Python generation",
+   "license": "Generated for use in Saunter. Embedded user-provided artwork retains the usage basis documented in the material registry.",
+   "dimensions": {
+    "width": 0.72,
+    "height": 0.88,
+    "depth": 0.72
+   },
+   "usedBy": [
+    "legacy facades / placements"
+   ],
+   "files": {
+    "glb": {
+     "path": "/assets/environment/models/planter-concrete.glb",
+     "exists": true,
+     "bytes": 409536,
+     "format": "glb",
+     "triangles": 1316,
+     "primitives": 4,
+     "materials": 4,
+     "images": [
+      "image/webp",
+      "image/webp"
+     ]
+    }
+   }
+  },
+  {
+   "id": "p04-card-door-god-panel-v1",
+   "group": "Phase 04 TextureAsset (painted-coast-v1)",
+   "role": "廟門門板（含門神）",
+   "kind": "card",
+   "status": "needs-regeneration",
+   "provenanceId": "prov-p04c-p04-card-door-god-panel-v1",
+   "depicts": "generic-regional-motif",
+   "uvMetres": null,
+   "alphaMode": null,
+   "usedBy": [],
+   "files": {
+    "source": {
+     "path": "data-src/phase04/images/incoming/p04-card-door-god-panel-v1.png",
+     "exists": true,
+     "bytes": 2693017,
+     "format": "png",
+     "size": [
+      887,
+      1774
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "knownIssues": [
+    "不發佈到 public/。Codex 接入 04C-E 時，廟門先用素面紅門＋門釘（幾何或 window/door atlas）代替。"
+   ]
+  },
+  {
+   "id": "p04-card-painted-beam-v1",
+   "group": "Phase 04 TextureAsset (painted-coast-v1)",
+   "role": "廟宇彩繪樑帶",
+   "kind": "strip",
+   "status": "ready",
+   "provenanceId": "prov-p04c-p04-card-painted-beam-v1",
+   "depicts": "generic-regional-motif",
+   "uvMetres": [
+    0.97,
+    0.45
+   ],
+   "alphaMode": "opaque",
+   "usedBy": [
+    "phase04b paint key `beam`"
+   ],
+   "files": {
+    "source": {
+     "path": "data-src/phase04/images/incoming/p04-card-painted-beam-v1.png",
+     "exists": true,
+     "bytes": 2598911,
+     "format": "png",
+     "size": [
+      2172,
+      724
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "near": {
+     "path": "/assets/phase04/textures/p04-card-painted-beam-v1/base-color.webp",
+     "exists": true,
+     "bytes": 267670,
+     "format": "webp",
+     "size": [
+      1556,
+      724
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "far": {
+     "path": "/assets/phase04/textures/p04-card-painted-beam-v1/base-color-far.webp",
+     "exists": true,
+     "bytes": 102742,
+     "format": "webp",
+     "size": [
+      776,
+      360
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "knownIssues": [
+    "規格比例不符（3:1 而非 8:1），已以 V 範圍裁取方式補救。"
+   ]
+  },
+  {
+   "id": "p04-card-swallowtail-ridge-v1",
+   "group": "Phase 04 TextureAsset (painted-coast-v1)",
+   "role": "燕尾脊剪黏裝飾卡（遠景替代幾何）",
+   "kind": "card",
+   "status": "ready",
+   "provenanceId": "prov-p04c-p04-card-swallowtail-ridge-v1",
+   "depicts": "generic-regional-motif",
+   "uvMetres": null,
+   "alphaMode": "alpha-test",
+   "usedBy": [
+    "phase04b paint key `ridge`"
+   ],
+   "files": {
+    "source": {
+     "path": "data-src/phase04/images/incoming/p04-card-swallowtail-ridge-v1.png",
+     "exists": true,
+     "bytes": 1938151,
+     "format": "png",
+     "size": [
+      2172,
+      724
+     ],
+     "mode": "RGBA",
+     "alpha": true
+    },
+    "near": {
+     "path": "/assets/phase04/textures/p04-card-swallowtail-ridge-v1/base-color.webp",
+     "exists": true,
+     "bytes": 365210,
+     "format": "webp",
+     "size": [
+      2048,
+      636
+     ],
+     "mode": "RGBA",
+     "alpha": true
+    },
+    "far": {
+     "path": "/assets/phase04/textures/p04-card-swallowtail-ridge-v1/base-color-far.webp",
+     "exists": true,
+     "bytes": 131568,
+     "format": "webp",
+     "size": [
+      1024,
+      320
+     ],
+     "mode": "RGBA",
+     "alpha": true
+    }
+   },
+   "knownIssues": [
+    "雙龍朝中央火珠是常見的廟脊語彙，不代表本廟實際脊飾。",
+    "單一卡片從正側面看會變成一條線；建議十字雙卡或只用於正面／背面視角。"
+   ]
+  },
+  {
+   "id": "p04-tex-mosaic-tile-v1",
+   "group": "Phase 04 TextureAsset (painted-coast-v1)",
+   "role": "街屋二丁掛磁磚",
+   "kind": "tileable",
+   "status": "ready",
+   "provenanceId": "prov-p04c-p04-tex-mosaic-tile-v1",
+   "depicts": "generic-regional-motif",
+   "uvMetres": [
+    1.8,
+    1.6
+   ],
+   "alphaMode": "opaque",
+   "usedBy": [
+    "phase04b paint key `tile`"
+   ],
+   "files": {
+    "source": {
+     "path": "data-src/phase04/images/incoming/p04-tex-mosaic-tile-v1.png",
+     "exists": true,
+     "bytes": 1819936,
+     "format": "png",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "near": {
+     "path": "/assets/phase04/textures/p04-tex-mosaic-tile-v1/base-color.webp",
+     "exists": true,
+     "bytes": 104264,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "far": {
+     "path": "/assets/phase04/textures/p04-tex-mosaic-tile-v1/base-color-far.webp",
+     "exists": true,
+     "bytes": 39668,
+     "format": "webp",
+     "size": [
+      512,
+      512
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "knownIssues": [
+    "規則棋盤在 20–40 m 距離縮小時可能有輕微摩爾紋；保持 mipmap + anisotropy 4，遠景可改用 far 版或純色。"
+   ]
+  },
+  {
+   "id": "p04-tex-plaster-warm-v1",
+   "group": "Phase 04 TextureAsset (painted-coast-v1)",
+   "role": "街屋暖白灰泥牆",
+   "kind": "tileable",
+   "status": "ready",
+   "provenanceId": "prov-p04c-p04-tex-plaster-warm-v1",
+   "depicts": "generic-regional-motif",
+   "uvMetres": [
+    3.0,
+    3.0
+   ],
+   "alphaMode": "opaque",
+   "usedBy": [
+    "phase04b paint key `plaster`"
+   ],
+   "files": {
+    "source": {
+     "path": "data-src/phase04/images/incoming/p04-tex-plaster-warm-v1.png",
+     "exists": true,
+     "bytes": 2596179,
+     "format": "png",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "near": {
+     "path": "/assets/phase04/textures/p04-tex-plaster-warm-v1/base-color.webp",
+     "exists": true,
+     "bytes": 125700,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "far": {
+     "path": "/assets/phase04/textures/p04-tex-plaster-warm-v1/base-color-far.webp",
+     "exists": true,
+     "bytes": 29312,
+     "format": "webp",
+     "size": [
+      512,
+      512
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "knownIssues": [
+    "雨痕方向固定向下，貼在水平面（簷底、天花）時會顯得奇怪；水平面請用 roof-concrete 或純色。"
+   ]
+  },
+  {
+   "id": "p04-tex-roof-concrete-v1",
+   "group": "Phase 04 TextureAsset (painted-coast-v1)",
+   "role": "平頂混凝土屋面／女兒牆",
+   "kind": "tileable",
+   "status": "ready",
+   "provenanceId": "prov-p04c-p04-tex-roof-concrete-v1",
+   "depicts": "generic-regional-motif",
+   "uvMetres": [
+    4.0,
+    4.0
+   ],
+   "alphaMode": "opaque",
+   "usedBy": [
+    "phase04b paint key `concrete`"
+   ],
+   "files": {
+    "source": {
+     "path": "data-src/phase04/images/incoming/p04-tex-roof-concrete-v1.png",
+     "exists": true,
+     "bytes": 2780092,
+     "format": "png",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "near": {
+     "path": "/assets/phase04/textures/p04-tex-roof-concrete-v1/base-color.webp",
+     "exists": true,
+     "bytes": 204532,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "far": {
+     "path": "/assets/phase04/textures/p04-tex-roof-concrete-v1/base-color-far.webp",
+     "exists": true,
+     "bytes": 47626,
+     "format": "webp",
+     "size": [
+      512,
+      512
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "knownIssues": [
+    "有幾處明顯的深色水痕斑塊，大面積屋頂上會看得出 4 m 週期；可用 UV 旋轉 90° 交錯或頂點色打散。"
+   ]
+  },
+  {
+   "id": "p04-tex-temple-brick-v1",
+   "group": "Phase 04 TextureAsset (painted-coast-v1)",
+   "role": "廟牆紅磚（閩南）",
+   "kind": "tileable",
+   "status": "ready",
+   "provenanceId": "prov-p04c-p04-tex-temple-brick-v1",
+   "depicts": "generic-regional-motif",
+   "uvMetres": [
+    1.5,
+    1.5
+   ],
+   "alphaMode": "opaque",
+   "usedBy": [
+    "phase04b paint key `brick`"
+   ],
+   "files": {
+    "source": {
+     "path": "data-src/phase04/images/incoming/p04-tex-temple-brick-v1.png",
+     "exists": true,
+     "bytes": 2904351,
+     "format": "png",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "near": {
+     "path": "/assets/phase04/textures/p04-tex-temple-brick-v1/base-color.webp",
+     "exists": true,
+     "bytes": 243170,
+     "format": "webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "far": {
+     "path": "/assets/phase04/textures/p04-tex-temple-brick-v1/base-color-far.webp",
+     "exists": true,
+     "bytes": 67668,
+     "format": "webp",
+     "size": [
+      512,
+      512
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "knownIssues": [
+    "同一磚塊的色斑在大面積牆上會重複，距離 < 3 m 可察覺；建議以頂點色 jitter 或 0.5 m 隨機偏移 UV 打散。"
+   ]
+  },
+  {
+   "id": "p04-tex-temple-roof-tile-v1",
+   "group": "Phase 04 TextureAsset (painted-coast-v1)",
+   "role": "廟宇筒瓦屋面",
+   "kind": "tileable",
+   "status": "ready",
+   "provenanceId": "prov-p04c-p04-tex-temple-roof-tile-v1",
+   "depicts": "generic-regional-motif",
+   "uvMetres": [
+    1.9,
+    1.84
+   ],
+   "alphaMode": "opaque",
+   "usedBy": [
+    "phase04b paint key `tile-roof`"
+   ],
+   "files": {
+    "source": {
+     "path": "data-src/phase04/images/incoming/p04-tex-temple-roof-tile-v1.png",
+     "exists": true,
+     "bytes": 2521166,
+     "format": "png",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "near": {
+     "path": "/assets/phase04/textures/p04-tex-temple-roof-tile-v1/base-color.webp",
+     "exists": true,
+     "bytes": 163778,
+     "format": "webp",
+     "size": [
+      1024,
+      992
+     ],
+     "mode": "RGB",
+     "alpha": null
+    },
+    "far": {
+     "path": "/assets/phase04/textures/p04-tex-temple-roof-tile-v1/base-color-far.webp",
+     "exists": true,
+     "bytes": 55626,
+     "format": "webp",
+     "size": [
+      512,
+      496
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   },
+   "knownIssues": [
+    "釉面高光是畫在貼圖裡的固定光影（每條筒瓦中央的亮帶）；在背光面會顯得略亮，屬可接受的手繪風格。"
+   ]
+  },
+  {
+   "id": "legacy:asphalt-basecolor.jpg",
+   "group": "legacy material (Phase 01-02)",
+   "role": "fallback",
+   "files": {
+    "file": {
+     "path": "/assets/materials/asphalt-basecolor.jpg",
+     "exists": true,
+     "bytes": 402549,
+     "format": "jpg",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   }
+  },
+  {
+   "id": "legacy:coastal-plaster-basecolor.jpg",
+   "group": "legacy material (Phase 01-02)",
+   "role": "fallback",
+   "files": {
+    "file": {
+     "path": "/assets/materials/coastal-plaster-basecolor.jpg",
+     "exists": true,
+     "bytes": 328188,
+     "format": "jpg",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   }
+  },
+  {
+   "id": "legacy:coastal-rock-basecolor.jpg",
+   "group": "legacy material (Phase 01-02)",
+   "role": "fallback",
+   "files": {
+    "file": {
+     "path": "/assets/materials/coastal-rock-basecolor.jpg",
+     "exists": true,
+     "bytes": 416838,
+     "format": "jpg",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   }
+  },
+  {
+   "id": "legacy:grass-basecolor.jpg",
+   "group": "legacy material (Phase 01-02)",
+   "role": "fallback",
+   "files": {
+    "file": {
+     "path": "/assets/materials/grass-basecolor.jpg",
+     "exists": true,
+     "bytes": 499531,
+     "format": "jpg",
+     "size": [
+      1254,
+      1254
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   }
+  },
+  {
+   "id": "legacy:summer-sky.jpg",
+   "group": "legacy material (Phase 01-02)",
+   "role": "fallback",
+   "files": {
+    "file": {
+     "path": "/assets/materials/summer-sky.jpg",
+     "exists": true,
+     "bytes": 245456,
+     "format": "jpg",
+     "size": [
+      1774,
+      887
+     ],
+     "mode": "RGB",
+     "alpha": null
+    }
+   }
+  }
+ ]
+}
