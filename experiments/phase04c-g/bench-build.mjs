@@ -2,7 +2,7 @@
 // component LOD variants of experiments/phase04c-g/variants.ts. Measures triangles, vertices, draw batches, textures,
 // vertex bytes and build time per variant; for the heaviest 125 m chunk (3826-c125-E184750-N2471375) and, with --all,
 // for all 1,919 buildings / 310 chunks. Writes artifacts/phase04c/04c-g/bench/ (chunk-scene.json feeds the bench page).
-// Usage: node experiments/phase04c-g/bench-build.mjs [--all]
+// Usage: node experiments/phase04c-g/bench-build.mjs [--all] [--out <file>]  (--out leaves the 04C-G artifacts untouched)
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -42,7 +42,16 @@ const TEX_SIZE = { ...Object.fromEntries(Object.entries(PAINTED).map(([k, id]) =
   ironwork: [1024, 512], 'window-framed': [2048, 2048] }
 // Draw-call merges: M1 = C3 proposal (metal-roof -> metal-wall, ridge -> beam); M2 = M1 + one alpha-tested card atlas
 // shared by beam / ridge / ironwork, and the framed window atlas replacing the glazing atlas (same batch).
-const MERGE = { m1: { 'metal-roof': 'metal-wall', ridge: 'beam' }, m2: { 'metal-roof': 'metal-wall', ridge: 'beam', ironwork: 'beam', 'window-framed': 'window' } }
+const MERGE = { m1: { 'metal-roof': 'metal-wall', ridge: 'beam' }, m2: { 'metal-roof': 'metal-wall', ridge: 'beam', ironwork: 'beam', 'window-framed': 'window' },
+  // 04C-G2 atlas options (docs/phase-04c-g2-atlas-design.md). A = each new texture its own material (no merge);
+  // B = one shared alpha-tested atlas for windows, framed windows, ironwork, ridge and beam;
+  // C1 = by render state: framed-window atlas replaces the glazing atlas (opaque, same batch), ironwork mask atlas own batch;
+  // C2 = C1 + ridge band moved into the ironwork mask atlas; C2M = C2 + the C3 metal-roof -> metal-wall merge; C3 / C3M below.
+  A: {}, B: { 'window-framed': 'lod-atlas', window: 'lod-atlas', ironwork: 'lod-atlas', ridge: 'lod-atlas', beam: 'lod-atlas' },
+  C1: { 'window-framed': 'window' }, C2: { 'window-framed': 'window', ridge: 'ironwork' }, C2M: { 'window-framed': 'window', ridge: 'ironwork', 'metal-roof': 'metal-wall' },
+  // C3 = C2 + painted-beam texels in the mask atlas (beam drawn with the alpha-tested material, its texels opaque) = M2 without the metal merge
+  C3: { 'window-framed': 'window', ridge: 'ironwork', beam: 'ironwork' }, C3M: { 'window-framed': 'window', ridge: 'ironwork', beam: 'ironwork', 'metal-roof': 'metal-wall' } }
+const G2 = ['A', 'B', 'C1', 'C2', 'C2M', 'C3', 'C3M']
 const merged = (keys, m) => new Set([...keys].map(k => MERGE[m][k] ?? k)).size
 const textureCost = keys => { const t = keys.filter(k => TEX_SIZE[k]); return { textures: t.length, gpuBytes: Math.round(t.reduce((s, k) => s + TEX_SIZE[k][0] * TEX_SIZE[k][1] * 4 * 4 / 3, 0)) } }
 
@@ -68,7 +77,7 @@ function measureSet(list, variant) {
   const rows = list.map(x => ({ id: x.recipe.geographicFeatureId, typology: x.recipe.typology.value, ...buildOne(x.b, x.recipe, variant, x.comps) }))
   const keys = new Set(rows.flatMap(r => Object.keys(r.batches)))
   const triangles = rows.reduce((s, r) => s + r.triangles, 0)
-  return { variant, buildings: rows.length, triangles, vertices: triangles * 3, vertexBytes: triangles * 3 * BYTES_PER_VERTEX, drawCalls: keys.size, drawCallsM1: merged(keys, 'm1'), drawCallsM2: merged(keys, 'm2'), batches: [...keys].sort(),
+  return { variant, buildings: rows.length, triangles, vertices: triangles * 3, vertexBytes: triangles * 3 * BYTES_PER_VERTEX, drawCalls: keys.size, drawCallsM1: merged(keys, 'm1'), drawCallsM2: merged(keys, 'm2'), g2: Object.fromEntries(G2.map(m => [m, merged(keys, m)])), batches: [...keys].sort(),
     cards: rows.reduce((s, r) => s + r.cards.length, 0), ...textureCost([...keys]), rows }
 }
 function timeSet(list, variant) {
@@ -116,7 +125,6 @@ const scene = {
   tile: TILE, chunkId: CHUNK, target: target.recipe.geographicFeatureId, names,
   buildings: list.map(x => ({ id: x.recipe.geographicFeatureId, ring: x.b.input.ring, party: mod.partyEdges(x.b.input.ring, x.b.neighbours), recipe: x.recipe, comps: x.comps.map(c => names.indexOf(c)) })),
 }
-fs.writeFileSync(path.join(OUT, 'chunk-scene.json'), JSON.stringify(scene))
 const slim = Object.fromEntries(Object.entries(chunk).map(([v, r]) => [v, { ...r, rows: r.rows.map(x => ({ id: x.id, typology: x.typology, triangles: x.triangles })) }]))
 const result = { generatedBy: 'experiments/phase04c-g/bench-build.mjs', tile: TILE, chunkId: CHUNK, buildings: list.length, target: target.recipe.geographicFeatureId,
   bytesPerVertex: BYTES_PER_VERTEX, repeat: REPEAT, components: Object.fromEntries(Object.entries(compTri).sort((a, b) => b[1] - a[1])), chunk: slim }
@@ -138,7 +146,7 @@ if (ALL) {
       for (const v of mod.VARIANTS) {
         const rows = ch.buildings.map(id => rowsBy[v].get(id)).filter(Boolean), keys = new Set(rows.flatMap(r => Object.keys(r.batches)))
         const tri = rows.reduce((s, r) => s + r.triangles, 0)
-        c[v] = { triangles: tri, drawCalls: keys.size, drawCallsM1: merged(keys, 'm1'), drawCallsM2: merged(keys, 'm2'), vertexBytes: tri * 3 * BYTES_PER_VERTEX, ...textureCost([...keys]) }
+        c[v] = { triangles: tri, drawCalls: keys.size, drawCallsM1: merged(keys, 'm1'), drawCallsM2: merged(keys, 'm2'), g2: Object.fromEntries(G2.map(m => [m, merged(keys, m)])), vertexBytes: tri * 3 * BYTES_PER_VERTEX, ...textureCost([...keys]) }
       }
       chunks.push(c)
     }
@@ -155,11 +163,16 @@ if (ALL) {
         chunkMax: Math.max(...ch.map(c => c.triangles)), chunkP95: q(ch.map(c => c.triangles), .95), chunkP50: q(ch.map(c => c.triangles), .5),
         vertexMiBMax: +(Math.max(...ch.map(c => c.vertexBytes)) / 2 ** 20).toFixed(2), drawCallsMax: Math.max(...ch.map(c => c.drawCalls)),
         over16: ch.filter(c => c.drawCalls > 16).length, drawCallsMaxM1: Math.max(...ch.map(c => c.drawCallsM1)), over16M1: ch.filter(c => c.drawCallsM1 > 16).length,
-        drawCallsMaxM2: Math.max(...ch.map(c => c.drawCallsM2)), over16M2: ch.filter(c => c.drawCallsM2 > 16).length, texturesMax: Math.max(...ch.map(c => c.textures)), textureMiBMax: +(Math.max(...ch.map(c => c.gpuBytes)) / 2 ** 20).toFixed(1) }]
+        drawCallsMaxM2: Math.max(...ch.map(c => c.drawCallsM2)), over16M2: ch.filter(c => c.drawCallsM2 > 16).length, g2: Object.fromEntries(G2.map(m => [m, { max: Math.max(...ch.map(c => c.g2[m])), over16: ch.filter(c => c.g2[m] > 16).length, p50: q(ch.map(c => c.g2[m]), .5) }])),
+        texturesMax: Math.max(...ch.map(c => c.textures)), textureMiBMax: +(Math.max(...ch.map(c => c.gpuBytes)) / 2 ** 20).toFixed(1) }]
     })),
     typologies: Object.fromEntries(Object.entries(typ).map(([t, o]) => [t, Object.fromEntries(Object.entries(o).map(([v, a]) => [v, Math.round(a.reduce((s, x) => s + x, 0) / a.length)]))])),
   }
   for (const [v, r] of Object.entries(result.island.variants)) console.log(v.padEnd(7), JSON.stringify(r))
 }
-fs.writeFileSync(path.join(OUT, ALL ? 'bench-island.json' : 'bench-chunk.json'), JSON.stringify(result, null, 1))
+const outArg = process.argv.indexOf('--out')
+const outFile = outArg > 0 ? path.resolve(ROOT, process.argv[outArg + 1]) : path.join(OUT, ALL ? 'bench-island.json' : 'bench-chunk.json')
+fs.mkdirSync(path.dirname(outFile), { recursive: true })
+if (outArg < 0) fs.writeFileSync(path.join(OUT, 'chunk-scene.json'), JSON.stringify(scene))
+fs.writeFileSync(outFile, JSON.stringify(result, null, 1))
 console.log('components (full chunk):', JSON.stringify(result.components))
