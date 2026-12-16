@@ -12,6 +12,13 @@
 
 ---
 
+## 2026-12-16｜Codex｜codex/phase04c｜04C-E 城隍廟原型
+
+- [進度、證據、回退](phase-04c-e-progress.md)。程式 783c84c、6da8df1、313c961，修改島場景 pilot 掛載與釋放、Kit、建築、廟宇，新增 paint、forecourt、scripts/phase04c/*-e.mjs 與 artifacts/phase04c/04c-e。釋放 islandScene.ts 等鎖。未改 Claude 的規則層。
+- 僅 DEV 白沙港 phase04b=pilot&phase04e=on。7 張正式素材、核准窗戶圖集、地形鋪面。U-03 門神圖仍禁用。23 組同機位，35 棟生成零失敗。實走均值 81.69 → 87.82 FPS，進入指標 12.433 → 13.101 秒，1% Low 仍低。拜亭遮擋與重複紋理尚待改善。
+- scene:check 11、Gate 51/51、validate 20 筆零阻擋、POI 221、build、11 圖幅瀏覽器回歸均通過，vue-tsc 14 個既有錯誤。圖片載入失敗回退已驗證。
+- 04C-B 未交付，未確認契約或開工 F。待正式合併後再審查。
+
 ## 2026-12-16｜Claude Code｜claude/phase04c → develop｜04C-A 手繪素材處理完成（Codex 可開始 04C-E）
 
 - **交付規格**：[phase-04c-asset-handoff.md](phase-04c-asset-handoff.md)。稽核與判定理由見 [phase-04c-asset-audit.md](phase-04c-asset-audit.md)。

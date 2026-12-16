@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "mode": "pilot",
+    "buildings": 35,
+    "failed": 0,
+    "nearTriangles": 127946,
+    "lowTriangles": 449,
+    "nearMeshes": 15,
+    "lowMeshes": 6,
+    "buildMs": 1561,
+    "regionProfile": "taiwan-subtropical-island-v1",
+    "styleProfile": "painted-coast-v1",
+    "published": true
+  },
+  "hasBeam": false,
+  "ocean": "balanced",
+  "paving": false,
+  "errors": [
+    "{\"type\":\"network\",\"text\":\" Image\"}"
+  ]
+}
