@@ -6,9 +6,11 @@
 #   powershell -File scripts\dev\setup-worktree.ps1 -Target C:\dev\saunter-worktrees\codex-04c-x
 param(
   [Parameter(Mandatory = $true)][string]$Target,
-  [string]$Source = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+  [string]$Source = ''
 )
 $ErrorActionPreference = 'Stop'
+# $PSScriptRoot is empty inside param() defaults on Windows PowerShell 5.1, so resolve it here
+if (-not $Source) { $Source = (Resolve-Path (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) '..\..')).Path }
 if (-not (Test-Path (Join-Path $Target '.git'))) { throw "$Target is not a git worktree" }
 $items = @(
   'public\assets\characters\traveler\traveler.vrm',
