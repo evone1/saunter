@@ -1,0 +1,77 @@
+{
+  "samples": [
+    {
+      "label": "home",
+      "geometries": 11,
+      "textures": 6,
+      "programs": 3,
+      "attached": false,
+      "heap": 9657932
+    },
+    {
+      "label": "walk-0",
+      "geometries": 113,
+      "textures": 104,
+      "programs": 50,
+      "attached": true,
+      "heap": 52173620
+    },
+    {
+      "label": "exit-0",
+      "geometries": 21,
+      "textures": 59,
+      "programs": 16,
+      "attached": false,
+      "heap": 25785000
+    },
+    {
+      "label": "walk-1",
+      "geometries": 113,
+      "textures": 104,
+      "programs": 50,
+      "attached": true,
+      "heap": 58039900
+    },
+    {
+      "label": "exit-1",
+      "geometries": 21,
+      "textures": 59,
+      "programs": 16,
+      "attached": false,
+      "heap": 26946400
+    },
+    {
+      "label": "walk-2",
+      "geometries": 113,
+      "textures": 104,
+      "programs": 50,
+      "attached": true,
+      "heap": 58949172
+    },
+    {
+      "label": "exit-2",
+      "geometries": 21,
+      "textures": 59,
+      "programs": 16,
+      "attached": false,
+      "heap": 27441472
+    },
+    {
+      "label": "walk-3",
+      "geometries": 113,
+      "textures": 104,
+      "programs": 50,
+      "attached": true,
+      "heap": 59312520
+    },
+    {
+      "label": "exit-3",
+      "geometries": 21,
+      "textures": 59,
+      "programs": 16,
+      "attached": false,
+      "heap": 27893324
+    }
+  ],
+  "errors": []
+}
