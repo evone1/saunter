@@ -12,6 +12,13 @@
 
 ---
 
+## 2026-12-16｜Codex｜codex/phase04c｜04C-D 海洋驗收收尾
+
+- 基準 d73e4ec。更新 [海洋最終報告](phase-03e4c-ocean-rendering.md)、phase-03e4c-progress.md、TASK_BOARD、HANDOFF 與 artifacts/phase04c-d/*.json。未修改執行期或共用模組。
+- 18/18 歷史樣本有效，27 組相機一致。三民路 B 第三輪 65.8 FPS，原始樣本無版本戳記，不重跑。scene:check 11 圖幅、Gate 36/36、validate 4 筆零阻擋、POI 221 個唯一 ID、build 通過，vue-tsc 維持 14 個既有錯誤。
+- 舊腳本 UI 選擇器失效，現行 04A 回歸 11 圖幅、13 轉場、VRM、資源通過，碰撞 0/1577 差異，接縫 42/42。既有 Chrome 保留。重跑請另存輸出。
+- origin/develop 尚在 d73e4ec。下次先 fetch 並查 HANDOFF、TASK_BOARD。待 A 合併並交付素材再開始 E，待 B 契約合併且 Codex 回覆確認再開始 F。
+
 ## 2026-12-16｜Claude Code｜develop｜建立兩個 worktree 並初始化開發環境（GIT-02）
 
 **Worktree**
