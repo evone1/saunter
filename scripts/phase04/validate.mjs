@@ -6,6 +6,7 @@
 //
 // Exit code 1 when any record is BLOCKED. Library use: import { validateBundle, inspectGlb } from this file.
 // No third-party dependencies: a JSON Schema (2020-12 subset) checker, a GLB reader and the gate rules.
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -208,8 +209,85 @@ function gateAsset(asset, ctx, out) {
   }
 }
 
+// ---------------------------------------------------------------- 2D texture / card assets (Phase 04C-A)
+/** Reads width/height/alpha from a PNG or WebP header (no decoding). */
+export function inspectImage(buf) {
+  if (buf.length >= 26 && buf.readUInt32BE(0) === 0x89504e47 && buf.toString('ascii', 12, 16) === 'IHDR') {
+    const colorType = buf[25]
+    return { format: 'png', width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), alpha: colorType === 4 || colorType === 6 || buf.includes(Buffer.from('tRNS')) }
+  }
+  if (buf.length >= 30 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+    const chunk = buf.toString('ascii', 12, 16)
+    if (chunk === 'VP8X') return { format: 'webp', alpha: !!(buf[20] & 0x10), width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) }
+    if (chunk === 'VP8L') { const b = buf.readUInt32LE(21); return { format: 'webp', width: 1 + (b & 0x3fff), height: 1 + ((b >> 14) & 0x3fff), alpha: !!((b >> 28) & 1) } }
+    if (chunk === 'VP8 ') return { format: 'webp', width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff, alpha: false }
+  }
+  if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) return { format: 'jpg' }
+  return null
+}
+const sha256Of = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+const WRAP_BY_KIND = { tileable: ['repeat', 'repeat'], strip: ['repeat', 'clamp'], card: ['clamp', 'clamp'] }
+
+function gateTexture(t, ctx, out) {
+  const id = t.assetId
+  const prov = ctx.provenanceById.get(t.provenanceId)
+  if (!prov) issue(out, 'block', 'provenance.unknown', `${id}: provenance ${t.provenanceId} not found`)
+  if (prov?.aiUsed) {
+    if (!(prov.aiFields ?? []).includes('texture')) issue(out, 'block', 'evidence.ai-fields-missing', `${id}: AI-generated texture but provenance.aiFields lacks "texture"`)
+    // an AI picture is never the documented appearance of a real object (e.g. a specific temple)
+    if (t.depicts === 'documented-real-object') issue(out, 'block', 'evidence.ai-as-real', `${id}: AI-generated image declared as documented-real-object`)
+    const g = prov.generation
+    if (!g) issue(out, 'block', 'provenance.generation-missing', `${id}: AI-generated asset without provenance.generation (record missing facts as missing)`)
+    else {
+      if (g.referenceImages === 'used' && !(prov.inputs ?? []).some(i => i.kind === 'image')) issue(out, 'block', 'provenance.reference-images-undeclared', `${id}: generation used reference images but no image input is declared`)
+      if (g.referenceImages === 'not-recorded') issue(out, 'warn', 'provenance.reference-images-unrecorded', `${id}: whether reference images were uploaded is not recorded`)
+      if (g.promptStatus === 'verbatim-record' && !g.prompt) issue(out, 'block', 'provenance.prompt-claimed', `${id}: promptStatus verbatim-record without the prompt`)
+      if (g.promptStatus !== 'verbatim-record' && g.prompt) issue(out, 'block', 'provenance.prompt-claimed', `${id}: a prompt is given but promptStatus is ${g.promptStatus}; use requestedPrompt for the spec`)
+      if (g.promptStatus !== 'verbatim-record') issue(out, 'warn', 'provenance.prompt-missing', `${id}: original prompt not recorded (${g.promptStatus})`)
+      if (g.dateStatus === 'recorded' && !g.generatedAt) issue(out, 'block', 'provenance.date-claimed', `${id}: dateStatus recorded without generatedAt`)
+      if (g.dateStatus === 'missing') issue(out, 'warn', 'provenance.date-missing', `${id}: generation date not recorded${g.firstSeen ? ` (first seen ${g.firstSeen})` : ''}`)
+    }
+  }
+  // source: must exist unchanged
+  const src = ctx.resolve(t.source?.path ?? '')
+  if (!src || !fs.existsSync(src)) issue(out, 'block', 'file.missing', `${id}: source ${t.source?.path} not found`)
+  else {
+    if (sha256Of(src) !== t.source.sha256) issue(out, 'block', 'file.hash-mismatch', `${id}: source ${t.source.path} sha256 differs from the record (original modified?)`)
+    const info = inspectImage(fs.readFileSync(src))
+    if (info?.width && (info.width !== t.source.size[0] || info.height !== t.source.size[1])) issue(out, 'block', 'record.size-mismatch', `${id}: source is ${info.width}x${info.height}, record says ${t.source.size.join('x')}`)
+  }
+  const [ws, wt] = WRAP_BY_KIND[t.kind] ?? []
+  if (ws && (t.usage?.wrapS !== ws || t.usage?.wrapT !== wt)) issue(out, 'block', 'texture.wrap-mismatch', `${id}: ${t.kind} needs wrap ${ws}/${wt}, record has ${t.usage?.wrapS}/${t.usage?.wrapT}`)
+  const published = (t.outputs ?? []).filter(o => String(o.path).replaceAll('\\', '/').startsWith('public/'))
+  if (t.status !== 'ready' && published.length) issue(out, 'block', 'texture.unapproved-published', `${id}: status ${t.status} but ${published.length} output(s) are under public/`)
+  for (const o of t.outputs ?? []) {
+    const file = ctx.resolve(o.path)
+    if (!file || !fs.existsSync(file)) { issue(out, 'block', 'file.missing', `${id}: output ${o.path} not found`); continue }
+    if (sha256Of(file) !== o.sha256) issue(out, 'block', 'file.hash-mismatch', `${id}: output ${o.path} sha256 differs from the record`)
+    if (fs.statSync(file).size !== o.bytes) issue(out, 'block', 'record.bytes-mismatch', `${id}: output ${o.path} is ${fs.statSync(file).size} bytes, record says ${o.bytes}`)
+    const info = inspectImage(fs.readFileSync(file))
+    if (!info?.width) { issue(out, 'block', 'texture.unreadable', `${id}: ${o.path} is not a PNG/WebP the gate can read`); continue }
+    if (info.format !== o.format) issue(out, 'block', 'record.format-mismatch', `${id}: ${o.path} is ${info.format}, record says ${o.format}`)
+    if (info.width !== o.size[0] || info.height !== o.size[1]) issue(out, 'block', 'record.size-mismatch', `${id}: ${o.path} is ${info.width}x${info.height}, record says ${o.size.join('x')}`)
+    if (info.alpha !== o.alpha) issue(out, 'block', 'texture.alpha-mismatch', `${id}: ${o.path} alpha=${info.alpha}, record says ${o.alpha}`)
+    if (t.usage?.alphaMode !== 'opaque' && !info.alpha) issue(out, 'block', 'texture.alpha-mismatch', `${id}: alphaMode ${t.usage?.alphaMode} but ${o.path} has no alpha channel`)
+    if (Math.max(info.width, info.height) > POLICY.textures.maxDimension) issue(out, 'block', 'budget.texture-size', `${id}: ${o.path} ${info.width}x${info.height} > ${POLICY.textures.maxDimension}`)
+    if (info.width % 4 || info.height % 4) issue(out, 'warn', 'texture.not-multiple-of-4', `${id}: ${o.path} ${info.width}x${info.height} (block compression needs multiples of 4)`)
+    if (o.bytes > POLICY.textures.maxBytes) issue(out, 'block', 'budget.texture-bytes', `${id}: ${o.path} ${o.bytes} bytes > ${POLICY.textures.maxBytes}`)
+  }
+  if (t.status === 'ready') {
+    if (t.colorSpace !== 'srgb') issue(out, 'block', 'texture.color-space', `${id}: base-colour texture must be srgb`)
+    if (!(t.outputs ?? []).some(o => o.role === 'near')) issue(out, 'block', 'texture.no-output', `${id}: ready without a near output`)
+    if (!t.review?.reviewedBy || !prov?.reviewedBy) issue(out, 'block', 'review.missing', `${id}: ready requires review.reviewedBy and provenance.reviewedBy`)
+    if (t.review?.visual === 'fail' || t.review?.styleConsistency === 'fail') issue(out, 'block', 'review.failed', `${id}: ready but the visual review failed`)
+    if (t.kind !== 'card' && t.review?.seamless !== 'pass') issue(out, 'block', 'texture.seam-unverified', `${id}: ${t.kind} texture must have review.seamless = pass`)
+    if (t.usage?.alphaMode !== 'opaque' && t.review?.alphaEdges !== 'pass') issue(out, 'block', 'texture.alpha-unverified', `${id}: transparent card must have review.alphaEdges = pass`)
+  }
+  if ((t.status === 'needs-regeneration' || t.status === 'rejected') && !t.regeneration) issue(out, 'block', 'texture.regeneration-missing', `${id}: ${t.status} needs regeneration.reasons and a new prompt`)
+}
+
 // ---------------------------------------------------------------- bundles
-const FOLDER_TYPES = { 'region-profiles': 'RegionProfile', 'style-profiles': 'StyleProfile', provenance: 'AssetProvenance', 'reconstruction-assets': 'ReconstructionAsset',
+const FOLDER_TYPES = { 'texture-assets': 'TextureAsset', 'region-profiles': 'RegionProfile', 'style-profiles': 'StyleProfile', provenance: 'AssetProvenance', 'reconstruction-assets': 'ReconstructionAsset',
   'scene-objects': 'SceneObject', 'street-segments': 'StreetSegment', observations: 'SemanticObservation', 'camera-poses': 'CameraPose', images: 'StreetImageRecord',
   chunks: 'SceneChunk', 'building-appearances': 'BuildingRecipeSet' }
 
@@ -226,6 +304,7 @@ export function validateBundle(records, resolve = p => path.resolve(ROOT, p)) {
     if (id !== undefined) { if (ids.has(idKey)) issue(out, 'block', 'id.duplicate', `${type} id "${id}" also in ${ids.get(idKey)}`); else ids.set(idKey, source) }
     if (type === 'AssetProvenance') gateProvenance(record, { assetKind: record.assetKind }, out)
     if (type === 'ReconstructionAsset') gateAsset(record, { provenanceById, resolve }, out)
+    if (type === 'TextureAsset') gateTexture(record, { provenanceById, resolve }, out)
     if (type === 'BuildingRecipeSet') {
       const prov = provenanceById.get(record.provenanceId)
       if (!prov) issue(out, 'block', 'provenance.unknown', `recipe set ${record.tileId}: provenance ${record.provenanceId} not found`)

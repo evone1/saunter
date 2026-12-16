@@ -1,0 +1,202 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-tex-temple-roof-tile-v1",
+  "label": "廟宇筒瓦屋面",
+  "kind": "tileable",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-tex-temple-roof-tile-v1",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-tex-temple-roof-tile-v1.png",
+    "sha256": "4ef21f748947c605fcbc0336066b07a175ffb0a156413546a8ad482653260ad7",
+    "size": [
+      1254,
+      1254
+    ],
+    "format": "png",
+    "alpha": false
+  },
+  "processing": [
+    {
+      "step": "period-crop-y",
+      "params": {
+        "length": 1125,
+        "offset": 0,
+        "fadePx": 32,
+        "bandError": 10.57
+      }
+    },
+    {
+      "step": "period-crop-x",
+      "params": {
+        "length": 1162,
+        "offset": 0,
+        "fadePx": 32,
+        "bandError": 9.22
+      }
+    },
+    {
+      "step": "chroma-scale",
+      "params": {
+        "k": 0.78,
+        "space": "linear-sRGB, around per-pixel luminance",
+        "hsvSaturationMean": [
+          0.812,
+          0.641
+        ]
+      },
+      "note": "toward painted-coast-v1 restraint; existing runtime brick/red-tile sit at 0.31/0.54"
+    },
+    {
+      "step": "resize",
+      "params": {
+        "near": [
+          1024,
+          992
+        ],
+        "far": [
+          512,
+          496
+        ],
+        "filter": "lanczos",
+        "aspectChangePct": -0.06
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-tex-temple-roof-tile-v1/base-color.webp",
+      "size": [
+        1024,
+        992
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 163778,
+      "sha256": "a2995052b45e8d2ab5c0d95f7eb801e4a40b848af57dd594acb21a3d66beed23"
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-tex-temple-roof-tile-v1/base-color-far.webp",
+      "size": [
+        512,
+        496
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 55626,
+      "sha256": "956a5bf266ae38a1f1c679d2ccc2b4d95547e1af9dea838dff2ffc52aac4b1b8"
+    }
+  ],
+  "usage": {
+    "wrapS": "repeat",
+    "wrapT": "repeat",
+    "uvMetres": [
+      1.9,
+      1.84
+    ],
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "colorMultiplierRange": [
+      "#ffffff",
+      "#fdf1ea"
+    ],
+    "surfaces": [
+      "temple.roof",
+      "temple-canopy.roof (拜亭)",
+      "shophouse.gabled-tile (optional, scale 0.8)"
+    ],
+    "notes": [
+      "處理後一張 = 7 條筒瓦 × 7 列；1.9 m 等於瓦距約 27 cm。",
+      "U 沿屋簷方向，V 沿坡面（瓦列由屋脊往簷口）。圖片上緣 = 屋脊側；實際接入後若瓦片疊壓方向看起來相反，翻轉 V 即可。",
+      "曲面屋頂以世界公尺展開 UV（沿坡長累計），避免曲率處拉伸。"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "nearFar": {
+      "near": "base-color.webp：預設，或相機距離 < StyleProfile.lod.nearDetailM（190 m）",
+      "far": "base-color-far.webp：半解析度；低畫質設定、遠景 LOD 或 > 190 m 的合併量體"
+    }
+  },
+  "review": {
+    "visual": "pass",
+    "seamless": "pass",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass-with-notes",
+    "minification": "pass",
+    "notes": [
+      "原圖寬度不是瓦距整數倍：接縫處兩條筒瓦直接相鄰（3×3 可見雙寬瓦列），垂直方向也有錯位。",
+      "已做整數週期裁切（X 1162 px = 7 瓦距、Y 1125 px = 7 列）並以 32 px smoothstep 交疊；接縫角目視連續，無十字接縫、筆觸未模糊。",
+      "原圖近乎螢光橘（HSV 0.81），已降彩度 k=0.78。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C-A visual + metric audit; user acceptance pending)",
+    "reviewedAt": "2026-12-16",
+    "metrics": {
+      "before": {
+        "seam": {
+          "wrapX": 2.29,
+          "wrapY": 2.21,
+          "lowFreqX": 0.0318,
+          "lowFreqY": 0.0361
+        },
+        "tone": {
+          "meanRGB": [
+            228,
+            88,
+            43
+          ],
+          "luminance": 0.45,
+          "luminanceTopMidBottom": [
+            0.448,
+            0.45,
+            0.45
+          ],
+          "hsvSaturationMean": 0.812,
+          "hsvSaturationP90": 0.9
+        },
+        "alpha": null
+      },
+      "after": {
+        "seam": {
+          "wrapX": 1.08,
+          "wrapY": 0.96,
+          "lowFreqX": 0.0861,
+          "lowFreqY": 0.0227
+        },
+        "tone": {
+          "meanRGB": [
+            211,
+            100,
+            76
+          ],
+          "luminance": 0.479,
+          "luminanceTopMidBottom": [
+            0.479,
+            0.479,
+            0.479
+          ],
+          "hsvSaturationMean": 0.642,
+          "hsvSaturationP90": 0.698
+        },
+        "alpha": null
+      }
+    },
+    "previews": [
+      "artifacts/phase04c/04c-a/process/tile3x3-p04-tex-temple-roof-tile-v1.jpg",
+      "artifacts/phase04c/04c-a/process/compare-p04-tex-temple-roof-tile-v1.jpg",
+      "artifacts/phase04c/04c-a/audit/tile3x3-p04-tex-temple-roof-tile-v1.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實廟宇或建物（包括玉勅鳳邑琉球城隍廟）的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "釉面高光是畫在貼圖裡的固定光影（每條筒瓦中央的亮帶）；在背光面會顯得略亮，屬可接受的手繪風格。"
+  ]
+}

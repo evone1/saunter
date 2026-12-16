@@ -1,0 +1,185 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-tex-temple-brick-v1",
+  "label": "廟牆紅磚（閩南）",
+  "kind": "tileable",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-tex-temple-brick-v1",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-tex-temple-brick-v1.png",
+    "sha256": "529bcd1bf5f0be02386f9beba334d8a49855d151585797b66ef43de9690c9527",
+    "size": [
+      1254,
+      1254
+    ],
+    "format": "png",
+    "alpha": false
+  },
+  "processing": [
+    {
+      "step": "chroma-scale",
+      "params": {
+        "k": 0.8,
+        "space": "linear-sRGB, around per-pixel luminance",
+        "hsvSaturationMean": [
+          0.725,
+          0.597
+        ]
+      },
+      "note": "toward painted-coast-v1 restraint; existing runtime brick/red-tile sit at 0.31/0.54"
+    },
+    {
+      "step": "resize",
+      "params": {
+        "near": [
+          1024,
+          1024
+        ],
+        "far": [
+          512,
+          512
+        ],
+        "filter": "lanczos",
+        "aspectChangePct": 0.0
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-tex-temple-brick-v1/base-color.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 243170,
+      "sha256": "1d4ce1f470b2e609805427e1ce7cce396b6af145abddf01badc56a189b6a1f76"
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-tex-temple-brick-v1/base-color-far.webp",
+      "size": [
+        512,
+        512
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 67668,
+      "sha256": "eec178b7cbbe0ad0d9014d3b88ae3f4207272c97eb06217da939a5bcefe9ac03"
+    }
+  ],
+  "usage": {
+    "wrapS": "repeat",
+    "wrapT": "repeat",
+    "uvMetres": [
+      1.5,
+      1.5
+    ],
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "colorMultiplierRange": [
+      "#ffffff",
+      "#fbf3ee",
+      "#f6eee8"
+    ],
+    "surfaces": [
+      "temple.wall",
+      "temple.gable",
+      "temple.courtyard-wall",
+      "shophouse.brick-wall (optional)"
+    ],
+    "notes": [
+      "每張 18 皮磚；1.5 m 一個重複等於每皮約 8.3 cm（實際紅磚約 7 cm，略放大以利遠景辨識）。可調範圍 1.2–1.8 m。",
+      "貼圖已帶紅色：不要再乘 RegionProfile 的 templeWall 色票（#e3957a 會變成暗紅褐，04B 的教訓）。色差交給每棟頂點色 jitter。"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "nearFar": {
+      "near": "base-color.webp：預設，或相機距離 < StyleProfile.lod.nearDetailM（190 m）",
+      "far": "base-color-far.webp：半解析度；低畫質設定、遠景 LOD 或 > 190 m 的合併量體"
+    }
+  },
+  "review": {
+    "visual": "pass",
+    "seamless": "pass",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass-with-notes",
+    "minification": "pass",
+    "notes": [
+      "正投影、無透視、無物件陰影、無文字；水彩筆觸明顯。",
+      "原圖 3×3 平鋪已連續（X 數值 3.4× 是因為邊界剛好落在灰縫，實際目視無接縫）。",
+      "原圖飽和度偏高（HSV 0.73，現有磚材 0.31），已在線性空間以每像素亮度為中心降彩度 k=0.80。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C-A visual + metric audit; user acceptance pending)",
+    "reviewedAt": "2026-12-16",
+    "metrics": {
+      "before": {
+        "seam": {
+          "wrapX": 3.42,
+          "wrapY": 1.15,
+          "lowFreqX": 0.0456,
+          "lowFreqY": 0.0202
+        },
+        "tone": {
+          "meanRGB": [
+            217,
+            96,
+            60
+          ],
+          "luminance": 0.466,
+          "luminanceTopMidBottom": [
+            0.46,
+            0.468,
+            0.466
+          ],
+          "hsvSaturationMean": 0.725,
+          "hsvSaturationP90": 0.82
+        },
+        "alpha": null
+      },
+      "after": {
+        "seam": {
+          "wrapX": 3.4,
+          "wrapY": 1.09,
+          "lowFreqX": 0.0393,
+          "lowFreqY": 0.0187
+        },
+        "tone": {
+          "meanRGB": [
+            204,
+            105,
+            83
+          ],
+          "luminance": 0.488,
+          "luminanceTopMidBottom": [
+            0.483,
+            0.491,
+            0.489
+          ],
+          "hsvSaturationMean": 0.597,
+          "hsvSaturationP90": 0.671
+        },
+        "alpha": null
+      }
+    },
+    "previews": [
+      "artifacts/phase04c/04c-a/process/tile3x3-p04-tex-temple-brick-v1.jpg",
+      "artifacts/phase04c/04c-a/process/compare-p04-tex-temple-brick-v1.jpg",
+      "artifacts/phase04c/04c-a/audit/tile3x3-p04-tex-temple-brick-v1.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實廟宇或建物（包括玉勅鳳邑琉球城隍廟）的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "同一磚塊的色斑在大面積牆上會重複，距離 < 3 m 可察覺；建議以頂點色 jitter 或 0.5 m 隨機偏移 UV 打散。"
+  ]
+}

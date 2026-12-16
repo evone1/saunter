@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://saunter.local/schemas/phase04.schema.json",
-  "title": "Saunter Phase 04 data schemas (04B)",
+  "title": "Saunter Phase 04 data schemas (04B, 04C)",
   "description": "Extends the Phase 04A proposal. Each record type is a $defs entry; files name their type with $type or are validated by folder.",
   "$defs": {
     "Evidence": {
@@ -995,6 +995,62 @@
         },
         "reviewedAt": {
           "type": "string"
+        },
+        "generation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "service",
+            "promptStatus",
+            "dateStatus",
+            "referenceImages"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "promptStatus": {
+              "enum": [
+                "verbatim-record",
+                "requested-spec-only",
+                "missing"
+              ]
+            },
+            "prompt": {
+              "type": "string",
+              "description": "Only when promptStatus is verbatim-record: the prompt exactly as recorded at generation time."
+            },
+            "requestedPrompt": {
+              "type": "string",
+              "description": "The prompt the project asked for (e.g. temple-pilot §4.1); not evidence of what was actually typed."
+            },
+            "requestedNegative": {
+              "type": "string"
+            },
+            "generatedAt": {
+              "type": "string"
+            },
+            "dateStatus": {
+              "enum": [
+                "recorded",
+                "missing"
+              ]
+            },
+            "firstSeen": {
+              "type": "string",
+              "description": "Earliest verifiable trace (e.g. commit), when the generation date is missing."
+            },
+            "referenceImages": {
+              "enum": [
+                "none",
+                "used",
+                "not-recorded"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -1954,6 +2010,381 @@
           "type": "object",
           "additionalProperties": {
             "$ref": "#/$defs/BuildingRecipe"
+          }
+        }
+      }
+    },
+    "TextureAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$type",
+        "schemaVersion",
+        "assetId",
+        "kind",
+        "status",
+        "provenanceId",
+        "styleProfileId",
+        "depicts",
+        "colorSpace",
+        "source",
+        "outputs",
+        "usage",
+        "review"
+      ],
+      "properties": {
+        "$type": {
+          "const": "TextureAsset"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "assetId": {
+          "type": "string",
+          "pattern": "^p04-(tex|card)-[a-z0-9-]+-v[0-9]+$"
+        },
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "tileable",
+            "strip",
+            "card"
+          ]
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "ready",
+            "needs-regeneration",
+            "rejected"
+          ]
+        },
+        "provenanceId": {
+          "type": "string"
+        },
+        "styleProfileId": {
+          "type": "string"
+        },
+        "depicts": {
+          "enum": [
+            "generic-regional-motif",
+            "documented-real-object"
+          ],
+          "description": "AI-generated images may only be generic-regional-motif."
+        },
+        "colorSpace": {
+          "enum": [
+            "srgb",
+            "linear"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "size",
+            "format"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "format": {
+              "type": "string"
+            },
+            "alpha": {
+              "type": "boolean"
+            }
+          }
+        },
+        "processing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "step"
+            ],
+            "properties": {
+              "step": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "path",
+              "sha256",
+              "size",
+              "format",
+              "alpha",
+              "bytes"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "near",
+                  "far"
+                ]
+              },
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "size": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "format": {
+                "enum": [
+                  "webp",
+                  "png",
+                  "jpg",
+                  "ktx2"
+                ]
+              },
+              "alpha": {
+                "type": "boolean"
+              },
+              "bytes": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "usage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wrapS",
+            "wrapT",
+            "alphaMode",
+            "colorMultiplier",
+            "surfaces"
+          ],
+          "properties": {
+            "wrapS": {
+              "enum": [
+                "repeat",
+                "clamp"
+              ]
+            },
+            "wrapT": {
+              "enum": [
+                "repeat",
+                "clamp"
+              ]
+            },
+            "uvMetres": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "World metres covered by one repeat (U, V) with world-metre UVs."
+            },
+            "worldSizeM": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Suggested world size of a card (width, height) in metres."
+            },
+            "alphaMode": {
+              "enum": [
+                "opaque",
+                "alpha-test",
+                "alpha-blend"
+              ]
+            },
+            "alphaTest": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "colorMultiplier": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "colorMultiplierRange": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            },
+            "surfaces": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "nearFar": {
+              "type": "object"
+            },
+            "anisotropy": {
+              "type": "integer"
+            },
+            "mipmaps": {
+              "type": "boolean"
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "visual",
+            "reviewedBy",
+            "reviewedAt"
+          ],
+          "properties": {
+            "visual": {
+              "enum": [
+                "pass",
+                "pass-with-notes",
+                "fail"
+              ]
+            },
+            "seamless": {
+              "enum": [
+                "pass",
+                "fail",
+                "not-applicable"
+              ]
+            },
+            "alphaEdges": {
+              "enum": [
+                "pass",
+                "fail",
+                "not-applicable"
+              ]
+            },
+            "styleConsistency": {
+              "enum": [
+                "pass",
+                "pass-with-notes",
+                "fail"
+              ]
+            },
+            "minification": {
+              "enum": [
+                "pass",
+                "pass-with-notes",
+                "fail"
+              ]
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reviewedBy": {
+              "type": "string"
+            },
+            "reviewedAt": {
+              "type": "string"
+            },
+            "metrics": {
+              "type": "object"
+            },
+            "previews": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "knownIssues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "regeneration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reasons",
+            "prompt"
+          ],
+          "properties": {
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "negative": {
+              "type": "string"
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
           }
         }
       }

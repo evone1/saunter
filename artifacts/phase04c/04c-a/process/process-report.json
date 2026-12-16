@@ -1,0 +1,857 @@
+{
+  "p04-tex-temple-brick-v1": {
+    "assetId": "p04-tex-temple-brick-v1",
+    "source": "data-src/phase04/images/incoming/p04-tex-temple-brick-v1.png",
+    "sourceSha256": "529bcd1bf5f0be02386f9beba334d8a49855d151585797b66ef43de9690c9527",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "plan": "tileable",
+    "steps": [
+      {
+        "step": "chroma-scale",
+        "params": {
+          "k": 0.8,
+          "space": "linear-sRGB, around per-pixel luminance"
+        },
+        "hsvSaturationMean": [
+          0.725,
+          0.597
+        ],
+        "note": "toward painted-coast-v1 restraint; existing runtime brick/red-tile sit at 0.31/0.54"
+      },
+      {
+        "step": "resize",
+        "params": {
+          "near": [
+            1024,
+            1024
+          ],
+          "far": [
+            512,
+            512
+          ],
+          "filter": "lanczos",
+          "aspectChangePct": 0.0
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "role": "near",
+        "path": "public/assets/phase04/textures/p04-tex-temple-brick-v1/base-color.webp",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 243170,
+        "sha256": "1d4ce1f470b2e609805427e1ce7cce396b6af145abddf01badc56a189b6a1f76"
+      },
+      {
+        "role": "far",
+        "path": "public/assets/phase04/textures/p04-tex-temple-brick-v1/base-color-far.webp",
+        "size": [
+          512,
+          512
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 67668,
+        "sha256": "eec178b7cbbe0ad0d9014d3b88ae3f4207272c97eb06217da939a5bcefe9ac03"
+      }
+    ],
+    "colorSpace": "srgb",
+    "after": {
+      "seam": {
+        "wrapX": 3.4,
+        "wrapY": 1.09,
+        "lowFreqX": 0.0393,
+        "lowFreqY": 0.0187
+      },
+      "tone": {
+        "meanRGB": [
+          204,
+          105,
+          83
+        ],
+        "luminance": 0.488,
+        "luminanceTopMidBottom": [
+          0.483,
+          0.491,
+          0.489
+        ],
+        "hsvSaturationMean": 0.597,
+        "hsvSaturationP90": 0.671
+      },
+      "alpha": null
+    },
+    "before": {
+      "seam": {
+        "wrapX": 3.42,
+        "wrapY": 1.15,
+        "lowFreqX": 0.0456,
+        "lowFreqY": 0.0202
+      },
+      "tone": {
+        "meanRGB": [
+          217,
+          96,
+          60
+        ],
+        "luminance": 0.466,
+        "luminanceTopMidBottom": [
+          0.46,
+          0.468,
+          0.466
+        ],
+        "hsvSaturationMean": 0.725,
+        "hsvSaturationP90": 0.82
+      },
+      "alpha": null
+    }
+  },
+  "p04-tex-temple-roof-tile-v1": {
+    "assetId": "p04-tex-temple-roof-tile-v1",
+    "source": "data-src/phase04/images/incoming/p04-tex-temple-roof-tile-v1.png",
+    "sourceSha256": "4ef21f748947c605fcbc0336066b07a175ffb0a156413546a8ad482653260ad7",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "plan": "tileable",
+    "steps": [
+      {
+        "step": "period-crop-y",
+        "params": {
+          "length": 1125,
+          "offset": 0,
+          "fadePx": 32,
+          "bandError": 10.57
+        }
+      },
+      {
+        "step": "period-crop-x",
+        "params": {
+          "length": 1162,
+          "offset": 0,
+          "fadePx": 32,
+          "bandError": 9.22
+        }
+      },
+      {
+        "step": "chroma-scale",
+        "params": {
+          "k": 0.78,
+          "space": "linear-sRGB, around per-pixel luminance"
+        },
+        "hsvSaturationMean": [
+          0.812,
+          0.641
+        ],
+        "note": "toward painted-coast-v1 restraint; existing runtime brick/red-tile sit at 0.31/0.54"
+      },
+      {
+        "step": "resize",
+        "params": {
+          "near": [
+            1024,
+            992
+          ],
+          "far": [
+            512,
+            496
+          ],
+          "filter": "lanczos",
+          "aspectChangePct": -0.06
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "role": "near",
+        "path": "public/assets/phase04/textures/p04-tex-temple-roof-tile-v1/base-color.webp",
+        "size": [
+          1024,
+          992
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 163778,
+        "sha256": "a2995052b45e8d2ab5c0d95f7eb801e4a40b848af57dd594acb21a3d66beed23"
+      },
+      {
+        "role": "far",
+        "path": "public/assets/phase04/textures/p04-tex-temple-roof-tile-v1/base-color-far.webp",
+        "size": [
+          512,
+          496
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 55626,
+        "sha256": "956a5bf266ae38a1f1c679d2ccc2b4d95547e1af9dea838dff2ffc52aac4b1b8"
+      }
+    ],
+    "colorSpace": "srgb",
+    "after": {
+      "seam": {
+        "wrapX": 1.08,
+        "wrapY": 0.96,
+        "lowFreqX": 0.0861,
+        "lowFreqY": 0.0227
+      },
+      "tone": {
+        "meanRGB": [
+          211,
+          100,
+          76
+        ],
+        "luminance": 0.479,
+        "luminanceTopMidBottom": [
+          0.479,
+          0.479,
+          0.479
+        ],
+        "hsvSaturationMean": 0.642,
+        "hsvSaturationP90": 0.698
+      },
+      "alpha": null
+    },
+    "before": {
+      "seam": {
+        "wrapX": 2.29,
+        "wrapY": 2.21,
+        "lowFreqX": 0.0318,
+        "lowFreqY": 0.0361
+      },
+      "tone": {
+        "meanRGB": [
+          228,
+          88,
+          43
+        ],
+        "luminance": 0.45,
+        "luminanceTopMidBottom": [
+          0.448,
+          0.45,
+          0.45
+        ],
+        "hsvSaturationMean": 0.812,
+        "hsvSaturationP90": 0.9
+      },
+      "alpha": null
+    }
+  },
+  "p04-tex-plaster-warm-v1": {
+    "assetId": "p04-tex-plaster-warm-v1",
+    "source": "data-src/phase04/images/incoming/p04-tex-plaster-warm-v1.png",
+    "sourceSha256": "eeb12e767a02b049f570e7ec43115b57d4e5676ab0e280af4ea06c6989b1028a",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "plan": "tileable",
+    "steps": [
+      {
+        "step": "drop-rows",
+        "params": {
+          "keepRows": [
+            0,
+            1000
+          ]
+        },
+        "note": "bottom rows hold a green-brown base stain that repeats as a horizontal band every tile; StyleProfile.shading.weatherBand already darkens wall bases per building"
+      },
+      {
+        "step": "period-crop-y",
+        "params": {
+          "length": 933,
+          "offset": 27,
+          "fadePx": 32,
+          "bandError": 7.11
+        }
+      },
+      {
+        "step": "period-crop-x",
+        "params": {
+          "length": 933,
+          "offset": 14,
+          "fadePx": 32,
+          "bandError": 6.47
+        }
+      },
+      {
+        "step": "resize",
+        "params": {
+          "near": [
+            1024,
+            1024
+          ],
+          "far": [
+            512,
+            512
+          ],
+          "filter": "lanczos",
+          "aspectChangePct": 0.0
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "role": "near",
+        "path": "public/assets/phase04/textures/p04-tex-plaster-warm-v1/base-color.webp",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 125700,
+        "sha256": "e119a489adf21fffcb98e16972471d3f15491d5671ac81846678336c69c2bf25"
+      },
+      {
+        "role": "far",
+        "path": "public/assets/phase04/textures/p04-tex-plaster-warm-v1/base-color-far.webp",
+        "size": [
+          512,
+          512
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 29312,
+        "sha256": "35d360d9cd78bb67b903300474700a63fdc7a27c6bba317b0dce2a869d600f35"
+      }
+    ],
+    "colorSpace": "srgb",
+    "after": {
+      "seam": {
+        "wrapX": 1.57,
+        "wrapY": 1.5,
+        "lowFreqX": 0.0098,
+        "lowFreqY": 0.0103
+      },
+      "tone": {
+        "meanRGB": [
+          245,
+          228,
+          202
+        ],
+        "luminance": 0.901,
+        "luminanceTopMidBottom": [
+          0.893,
+          0.903,
+          0.904
+        ],
+        "hsvSaturationMean": 0.176,
+        "hsvSaturationP90": 0.202
+      },
+      "alpha": null
+    },
+    "before": {
+      "seam": {
+        "wrapX": 1.64,
+        "wrapY": 9.01,
+        "lowFreqX": 0.0136,
+        "lowFreqY": 0.1184
+      },
+      "tone": {
+        "meanRGB": [
+          243,
+          225,
+          199
+        ],
+        "luminance": 0.89,
+        "luminanceTopMidBottom": [
+          0.894,
+          0.902,
+          0.863
+        ],
+        "hsvSaturationMean": 0.183,
+        "hsvSaturationP90": 0.221
+      },
+      "alpha": null
+    }
+  },
+  "p04-tex-mosaic-tile-v1": {
+    "assetId": "p04-tex-mosaic-tile-v1",
+    "source": "data-src/phase04/images/incoming/p04-tex-mosaic-tile-v1.png",
+    "sourceSha256": "9c6cfbda35c5d07536d1765a13751649625f41460e6977f88b91168afc39effa",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "plan": "tileable",
+    "steps": [
+      {
+        "step": "resize",
+        "params": {
+          "near": [
+            1024,
+            1024
+          ],
+          "far": [
+            512,
+            512
+          ],
+          "filter": "lanczos",
+          "aspectChangePct": 0.0
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "role": "near",
+        "path": "public/assets/phase04/textures/p04-tex-mosaic-tile-v1/base-color.webp",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 104264,
+        "sha256": "e8b456daee83ccfac70ecf9b62130646295ac27f7a19da14b0652882190f17fc"
+      },
+      {
+        "role": "far",
+        "path": "public/assets/phase04/textures/p04-tex-mosaic-tile-v1/base-color-far.webp",
+        "size": [
+          512,
+          512
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 39668,
+        "sha256": "96f39a3a3525d8e8ff6271c7c8610c7dbe57690612cf87986a28bf448555f7e2"
+      }
+    ],
+    "colorSpace": "srgb",
+    "after": {
+      "seam": {
+        "wrapX": 4.33,
+        "wrapY": 1.48,
+        "lowFreqX": 0.0597,
+        "lowFreqY": 0.0489
+      },
+      "tone": {
+        "meanRGB": [
+          210,
+          199,
+          184
+        ],
+        "luminance": 0.785,
+        "luminanceTopMidBottom": [
+          0.786,
+          0.785,
+          0.786
+        ],
+        "hsvSaturationMean": 0.122,
+        "hsvSaturationP90": 0.19
+      },
+      "alpha": null
+    },
+    "before": {
+      "seam": {
+        "wrapX": 3.85,
+        "wrapY": 1.49,
+        "lowFreqX": 0.0595,
+        "lowFreqY": 0.0472
+      },
+      "tone": {
+        "meanRGB": [
+          210,
+          199,
+          184
+        ],
+        "luminance": 0.784,
+        "luminanceTopMidBottom": [
+          0.785,
+          0.784,
+          0.785
+        ],
+        "hsvSaturationMean": 0.122,
+        "hsvSaturationP90": 0.189
+      },
+      "alpha": null
+    }
+  },
+  "p04-tex-roof-concrete-v1": {
+    "assetId": "p04-tex-roof-concrete-v1",
+    "source": "data-src/phase04/images/incoming/p04-tex-roof-concrete-v1.png",
+    "sourceSha256": "3b936b454b6cc6a99f2dc31790bfb6bacd548fdc6e4868e029068bd6e46a8b2d",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "plan": "tileable",
+    "steps": [
+      {
+        "step": "resize",
+        "params": {
+          "near": [
+            1024,
+            1024
+          ],
+          "far": [
+            512,
+            512
+          ],
+          "filter": "lanczos",
+          "aspectChangePct": 0.0
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "role": "near",
+        "path": "public/assets/phase04/textures/p04-tex-roof-concrete-v1/base-color.webp",
+        "size": [
+          1024,
+          1024
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 204532,
+        "sha256": "c651ad0cb776943cf033c7e8806653f6ef82c4aebaf6131d61b2c4ad7dddcf2e"
+      },
+      {
+        "role": "far",
+        "path": "public/assets/phase04/textures/p04-tex-roof-concrete-v1/base-color-far.webp",
+        "size": [
+          512,
+          512
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 47626,
+        "sha256": "4beeae906ce318e06db7be114a94977c8d848fc25c6e89facb491ade99a4c7db"
+      }
+    ],
+    "colorSpace": "srgb",
+    "after": {
+      "seam": {
+        "wrapX": 1.65,
+        "wrapY": 1.54,
+        "lowFreqX": 0.0181,
+        "lowFreqY": 0.0225
+      },
+      "tone": {
+        "meanRGB": [
+          167,
+          172,
+          156
+        ],
+        "luminance": 0.665,
+        "luminanceTopMidBottom": [
+          0.659,
+          0.667,
+          0.667
+        ],
+        "hsvSaturationMean": 0.095,
+        "hsvSaturationP90": 0.109
+      },
+      "alpha": null
+    },
+    "before": {
+      "seam": {
+        "wrapX": 1.53,
+        "wrapY": 1.48,
+        "lowFreqX": 0.0182,
+        "lowFreqY": 0.0228
+      },
+      "tone": {
+        "meanRGB": [
+          167,
+          172,
+          156
+        ],
+        "luminance": 0.664,
+        "luminanceTopMidBottom": [
+          0.658,
+          0.666,
+          0.666
+        ],
+        "hsvSaturationMean": 0.094,
+        "hsvSaturationP90": 0.109
+      },
+      "alpha": null
+    }
+  },
+  "p04-card-painted-beam-v1": {
+    "assetId": "p04-card-painted-beam-v1",
+    "source": "data-src/phase04/images/incoming/p04-card-painted-beam-v1.png",
+    "sourceSha256": "31a9395f0fc21cd9ca9ef6d7284b80be25d51a276979156990d6a696f5964578",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "plan": "strip",
+    "steps": [
+      {
+        "step": "period-crop-x",
+        "params": {
+          "length": 1555,
+          "offset": 536,
+          "fadePx": 32,
+          "bandError": 19.09
+        }
+      },
+      {
+        "step": "resize",
+        "params": {
+          "near": [
+            1556,
+            724
+          ],
+          "far": [
+            776,
+            360
+          ],
+          "filter": "lanczos",
+          "aspectChangePct": 0.06
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "role": "near",
+        "path": "public/assets/phase04/textures/p04-card-painted-beam-v1/base-color.webp",
+        "size": [
+          1556,
+          724
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 267670,
+        "sha256": "22f46bb340093c156e063e83217c9927cb173bb9176be3245fdf1f45ef7868ec"
+      },
+      {
+        "role": "far",
+        "path": "public/assets/phase04/textures/p04-card-painted-beam-v1/base-color-far.webp",
+        "size": [
+          776,
+          360
+        ],
+        "format": "webp",
+        "alpha": false,
+        "bytes": 102742,
+        "sha256": "f5796c9177f0d946d1af15922b732356412be473d67916629899caa41664b785"
+      }
+    ],
+    "colorSpace": "srgb",
+    "after": {
+      "seam": {
+        "wrapX": 1.0,
+        "wrapY": 0.21,
+        "lowFreqX": 0.0838,
+        "lowFreqY": 0.0696
+      },
+      "tone": {
+        "meanRGB": [
+          133,
+          146,
+          118
+        ],
+        "luminance": 0.554,
+        "luminanceTopMidBottom": [
+          0.554,
+          0.57,
+          0.523
+        ],
+        "hsvSaturationMean": 0.5,
+        "hsvSaturationP90": 0.761
+      },
+      "alpha": null
+    },
+    "before": {
+      "seam": {
+        "wrapX": 3.78,
+        "wrapY": 0.19,
+        "lowFreqX": 0.0832,
+        "lowFreqY": 0.0654
+      },
+      "tone": {
+        "meanRGB": [
+          133,
+          146,
+          117
+        ],
+        "luminance": 0.553,
+        "luminanceTopMidBottom": [
+          0.551,
+          0.569,
+          0.521
+        ],
+        "hsvSaturationMean": 0.517,
+        "hsvSaturationP90": 0.772
+      },
+      "alpha": null
+    }
+  },
+  "p04-card-swallowtail-ridge-v1": {
+    "assetId": "p04-card-swallowtail-ridge-v1",
+    "source": "data-src/phase04/images/incoming/p04-card-swallowtail-ridge-v1.png",
+    "sourceSha256": "6fc08d481e9c892f46d27a22ce54b1fc13d848fbf9c494641586e7717433b69d",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "plan": "card",
+    "steps": [
+      {
+        "step": "alpha-cleanup",
+        "params": {
+          "snapToOpaqueFrom": 240,
+          "dropBelow": 16
+        },
+        "pixelsSnappedOpaque": 554236,
+        "pixelsDropped": 69821,
+        "note": "ornament body was alpha 250-253 (would render slightly see-through with blending); faint halo noise below the ridge removed"
+      },
+      {
+        "step": "crop-to-content",
+        "params": {
+          "box": [
+            3,
+            9,
+            2169,
+            681
+          ],
+          "marginPx": 16
+        }
+      },
+      {
+        "step": "colour-bleed",
+        "params": {
+          "iterations": 24
+        },
+        "note": "transparent RGB was black; filled with nearest edge colour to prevent dark fringes in mipmaps"
+      },
+      {
+        "step": "resize",
+        "params": {
+          "near": [
+            2048,
+            636
+          ],
+          "far": [
+            1024,
+            320
+          ],
+          "filter": "lanczos",
+          "aspectPreserved": true
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "role": "near",
+        "path": "public/assets/phase04/textures/p04-card-swallowtail-ridge-v1/base-color.webp",
+        "size": [
+          2048,
+          636
+        ],
+        "format": "webp",
+        "alpha": true,
+        "bytes": 365210,
+        "sha256": "b0aafd666c2bfddc5ad6ecd5517300a047e2b0b994d49484d44dcd93ca98fcb0"
+      },
+      {
+        "role": "far",
+        "path": "public/assets/phase04/textures/p04-card-swallowtail-ridge-v1/base-color-far.webp",
+        "size": [
+          1024,
+          320
+        ],
+        "format": "webp",
+        "alpha": true,
+        "bytes": 131568,
+        "sha256": "e38ab1f018d0b45c76320e28f7add276792fecfc5a9e0d6dbc23aa07cd006862"
+      }
+    ],
+    "colorSpace": "srgb",
+    "after": {
+      "seam": {
+        "wrapX": 0.0,
+        "wrapY": 0.0,
+        "lowFreqX": 0.0021,
+        "lowFreqY": 0.0115
+      },
+      "tone": {
+        "meanRGB": [
+          76,
+          67,
+          59
+        ],
+        "luminance": 0.267,
+        "luminanceTopMidBottom": [
+          0.046,
+          0.312,
+          0.398
+        ],
+        "hsvSaturationMean": 0.189,
+        "hsvSaturationP90": 0.573
+      },
+      "alpha": {
+        "transparentPct": 57.85,
+        "opaquePct": 36.99,
+        "nearOpaque240to254Pct": 1.31,
+        "faintNoise1to15Pct": 1.22,
+        "bbox": [
+          15,
+          15,
+          2032,
+          620
+        ]
+      }
+    },
+    "before": {
+      "seam": {
+        "wrapX": 0.0,
+        "wrapY": 0.0,
+        "lowFreqX": 0.0022,
+        "lowFreqY": 0.0
+      },
+      "tone": {
+        "meanRGB": [
+          77,
+          69,
+          60
+        ],
+        "luminance": 0.274,
+        "luminanceTopMidBottom": [
+          0.052,
+          0.373,
+          0.298
+        ],
+        "hsvSaturationMean": 0.14,
+        "hsvSaturationP90": 0.502
+      },
+      "alpha": {
+        "transparentPct": 57.65,
+        "opaquePct": 0.07,
+        "nearOpaque240to254Pct": 35.24,
+        "faintNoise1to15Pct": 4.44,
+        "bbox": [
+          19,
+          24,
+          2152,
+          665
+        ]
+      }
+    }
+  },
+  "p04-card-door-god-panel-v1": {
+    "assetId": "p04-card-door-god-panel-v1",
+    "source": "data-src/phase04/images/incoming/p04-card-door-god-panel-v1.png",
+    "sourceSha256": "6db7bda24ea974333de24dabaa41d7398676ff8ecd15b63deb3bc2cf6e3421ec",
+    "sourceSize": [
+      887,
+      1774
+    ],
+    "plan": "reject",
+    "outputs": []
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-tex-plaster-warm-v1",
+  "label": "街屋暖白灰泥牆",
+  "kind": "tileable",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-tex-plaster-warm-v1",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-tex-plaster-warm-v1.png",
+    "sha256": "eeb12e767a02b049f570e7ec43115b57d4e5676ab0e280af4ea06c6989b1028a",
+    "size": [
+      1254,
+      1254
+    ],
+    "format": "png",
+    "alpha": false
+  },
+  "processing": [
+    {
+      "step": "drop-rows",
+      "params": {
+        "keepRows": [
+          0,
+          1000
+        ]
+      },
+      "note": "bottom rows hold a green-brown base stain that repeats as a horizontal band every tile; StyleProfile.shading.weatherBand already darkens wall bases per building"
+    },
+    {
+      "step": "period-crop-y",
+      "params": {
+        "length": 933,
+        "offset": 27,
+        "fadePx": 32,
+        "bandError": 7.11
+      }
+    },
+    {
+      "step": "period-crop-x",
+      "params": {
+        "length": 933,
+        "offset": 14,
+        "fadePx": 32,
+        "bandError": 6.47
+      }
+    },
+    {
+      "step": "resize",
+      "params": {
+        "near": [
+          1024,
+          1024
+        ],
+        "far": [
+          512,
+          512
+        ],
+        "filter": "lanczos",
+        "aspectChangePct": 0.0
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-tex-plaster-warm-v1/base-color.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 125700,
+      "sha256": "e119a489adf21fffcb98e16972471d3f15491d5671ac81846678336c69c2bf25"
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-tex-plaster-warm-v1/base-color-far.webp",
+      "size": [
+        512,
+        512
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 29312,
+      "sha256": "35d360d9cd78bb67b903300474700a63fdc7a27c6bba317b0dce2a869d600f35"
+    }
+  ],
+  "usage": {
+    "wrapS": "repeat",
+    "wrapT": "repeat",
+    "uvMetres": [
+      3.0,
+      3.0
+    ],
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "colorMultiplierRange": [
+      "#ffffff",
+      "#fff8f0",
+      "#f4f1ea",
+      "#fdf3e6",
+      "#eef1ee"
+    ],
+    "surfaces": [
+      "shophouse.wall",
+      "house.wall",
+      "temple.side-wall (plaster finish)",
+      "parapet"
+    ],
+    "notes": [
+      "與現有 plaster 相同 3 m 覆蓋；可調 2.5–4 m。",
+      "可乘淺色色票做牆色變化，但色票明度需 ≥ 0.9（StyleProfile wallLightness 0.84–0.95），避免變灰。",
+      "牆腳風化交給 StyleProfile.shading.weatherBand（頂點色），貼圖本身已移除底部汙漬帶。"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "nearFar": {
+      "near": "base-color.webp：預設，或相機距離 < StyleProfile.lod.nearDetailM（190 m）",
+      "far": "base-color-far.webp：半解析度；低畫質設定、遠景 LOD 或 > 190 m 的合併量體"
+    }
+  },
+  "review": {
+    "visual": "pass",
+    "seamless": "pass",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass",
+    "minification": "pass",
+    "notes": [
+      "原圖底部約 20% 有綠褐汙漬帶（提示詞要求 stains near the bottom），垂直平鋪時每 3 m 出現一道橫紋與一條亮線。",
+      "處理：只保留上方 1000 列，再以整數週期裁切 933×933 並交疊，放大至 1024（×1.10，在筆觸尺度不可察覺）。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C-A visual + metric audit; user acceptance pending)",
+    "reviewedAt": "2026-12-16",
+    "metrics": {
+      "before": {
+        "seam": {
+          "wrapX": 1.64,
+          "wrapY": 9.01,
+          "lowFreqX": 0.0136,
+          "lowFreqY": 0.1184
+        },
+        "tone": {
+          "meanRGB": [
+            243,
+            225,
+            199
+          ],
+          "luminance": 0.89,
+          "luminanceTopMidBottom": [
+            0.894,
+            0.902,
+            0.863
+          ],
+          "hsvSaturationMean": 0.183,
+          "hsvSaturationP90": 0.221
+        },
+        "alpha": null
+      },
+      "after": {
+        "seam": {
+          "wrapX": 1.57,
+          "wrapY": 1.5,
+          "lowFreqX": 0.0098,
+          "lowFreqY": 0.0103
+        },
+        "tone": {
+          "meanRGB": [
+            245,
+            228,
+            202
+          ],
+          "luminance": 0.901,
+          "luminanceTopMidBottom": [
+            0.893,
+            0.903,
+            0.904
+          ],
+          "hsvSaturationMean": 0.176,
+          "hsvSaturationP90": 0.202
+        },
+        "alpha": null
+      }
+    },
+    "previews": [
+      "artifacts/phase04c/04c-a/process/tile3x3-p04-tex-plaster-warm-v1.jpg",
+      "artifacts/phase04c/04c-a/process/compare-p04-tex-plaster-warm-v1.jpg",
+      "artifacts/phase04c/04c-a/audit/tile3x3-p04-tex-plaster-warm-v1.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實廟宇或建物（包括玉勅鳳邑琉球城隍廟）的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "雨痕方向固定向下，貼在水平面（簷底、天花）時會顯得奇怪；水平面請用 roof-concrete 或純色。"
+  ]
+}

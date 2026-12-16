@@ -30,6 +30,11 @@
     "building": {"lod0Triangles": 20000, "lod1Triangles": 4000, "glbBytes": 3145728},
     "prop": {"lod0Triangles": 5000, "lod1Triangles": 1200, "glbBytes": 1048576}
   },
+  "textures": {
+    "maxDimension": 2048,
+    "maxBytes": 1048576,
+    "note": "Phase 04C-A: 2D base-colour textures and cards. WebP/PNG decoded by THREE.TextureLoader; WebGL2 allows NPOT repeat + mipmaps, multiples of 4 keep a later KTX2 conversion possible."
+  },
   "geometry": {
     "unit": "metre",
     "up": "+Y",

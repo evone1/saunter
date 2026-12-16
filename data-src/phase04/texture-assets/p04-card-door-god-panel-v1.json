@@ -1,0 +1,102 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-card-door-god-panel-v1",
+  "label": "廟門門板（含門神）",
+  "kind": "card",
+  "status": "needs-regeneration",
+  "provenanceId": "prov-p04c-p04-card-door-god-panel-v1",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-card-door-god-panel-v1.png",
+    "sha256": "6db7bda24ea974333de24dabaa41d7398676ff8ecd15b63deb3bc2cf6e3421ec",
+    "size": [
+      887,
+      1774
+    ],
+    "format": "png",
+    "alpha": false
+  },
+  "processing": [],
+  "outputs": [],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "worldSizeM": [
+      1.2,
+      2.4
+    ],
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "temple.front-door"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "nearFar": {
+      "near": "base-color.webp：預設，或相機距離 < StyleProfile.lod.nearDetailM（190 m）",
+      "far": "base-color-far.webp：半解析度；低畫質設定、遠景 LOD 或 > 190 m 的合併量體"
+    }
+  },
+  "review": {
+    "visual": "fail",
+    "seamless": "not-applicable",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass-with-notes",
+    "notes": [
+      "畫面品質高、無文字，但門神是長鬚＋偃月刀的武將，這是伽藍／關聖帝君的標誌性圖像，違反美術方向「不得出現特定神祇的辨識標誌」與 §4.1 的負面要求。",
+      "尺寸 887×1774（規格 1024×2048），比例正確；整張含外框柱，可直接作門板。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C-A visual + metric audit; user acceptance pending)",
+    "reviewedAt": "2026-12-16",
+    "metrics": {
+      "before": {
+        "seam": {
+          "wrapX": 2.38,
+          "wrapY": 2.31,
+          "lowFreqX": 0.0127,
+          "lowFreqY": 0.0164
+        },
+        "tone": {
+          "meanRGB": [
+            166,
+            84,
+            62
+          ],
+          "luminance": 0.391,
+          "luminanceTopMidBottom": [
+            0.369,
+            0.4,
+            0.396
+          ],
+          "hsvSaturationMean": 0.637,
+          "hsvSaturationP90": 0.812
+        },
+        "alpha": null
+      }
+    },
+    "previews": []
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實廟宇或建物（包括玉勅鳳邑琉球城隍廟）的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "不發佈到 public/。Codex 接入 04C-E 時，廟門先用素面紅門＋門釘（幾何或 window/door atlas）代替。"
+  ],
+  "regeneration": {
+    "reasons": [
+      "人物具特定神祇辨識標誌（長鬚、偃月刀＝伽藍／關聖帝君），違反 ART_DIRECTION §1 與 temple-pilot §4.1 負面要求。",
+      "解析度 887×1774 低於規格 1024×2048。"
+    ],
+    "prompt": "Front orthographic view of a single tall red lacquered wooden Taiwanese temple door leaf, portrait 1:2, filling the whole frame. A regular grid of round golden door studs (7 rows by 5 columns), a pair of round bronze door-knocker rings at mid height, a thin carved gold border, and small painted auspicious cloud and peony scroll panels at the top and bottom only. No human or deity figure. Flat even lighting, no cast shadows, no perspective, muted warm vermilion red, soft hand-painted gouache in the style of a Japanese animated film background.",
+    "negative": "people, deity, guardian figure, face, weapon, halberd, guandao, sword, text, calligraphy, couplets, plaque, temple name, perspective, cast shadow, photorealistic, background outside the door",
+    "size": [
+      1024,
+      2048
+    ]
+  }
+}

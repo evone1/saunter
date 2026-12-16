@@ -1,0 +1,171 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-tex-roof-concrete-v1",
+  "label": "平頂混凝土屋面／女兒牆",
+  "kind": "tileable",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-tex-roof-concrete-v1",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-tex-roof-concrete-v1.png",
+    "sha256": "3b936b454b6cc6a99f2dc31790bfb6bacd548fdc6e4868e029068bd6e46a8b2d",
+    "size": [
+      1254,
+      1254
+    ],
+    "format": "png",
+    "alpha": false
+  },
+  "processing": [
+    {
+      "step": "resize",
+      "params": {
+        "near": [
+          1024,
+          1024
+        ],
+        "far": [
+          512,
+          512
+        ],
+        "filter": "lanczos",
+        "aspectChangePct": 0.0
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-tex-roof-concrete-v1/base-color.webp",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 204532,
+      "sha256": "c651ad0cb776943cf033c7e8806653f6ef82c4aebaf6131d61b2c4ad7dddcf2e"
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-tex-roof-concrete-v1/base-color-far.webp",
+      "size": [
+        512,
+        512
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 47626,
+      "sha256": "4beeae906ce318e06db7be114a94977c8d848fc25c6e89facb491ade99a4c7db"
+    }
+  ],
+  "usage": {
+    "wrapS": "repeat",
+    "wrapT": "repeat",
+    "uvMetres": [
+      4.0,
+      4.0
+    ],
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "colorMultiplierRange": [
+      "#ffffff",
+      "#f2f4ef",
+      "#f7f2ea"
+    ],
+    "surfaces": [
+      "roof.flat-parapet",
+      "roof.flat-addition",
+      "parapet.top",
+      "water-tank.base"
+    ],
+    "notes": [
+      "與現有 concrete 相同 4 m 覆蓋；可調 3–6 m。"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "nearFar": {
+      "near": "base-color.webp：預設，或相機距離 < StyleProfile.lod.nearDetailM（190 m）",
+      "far": "base-color-far.webp：半解析度；低畫質設定、遠景 LOD 或 > 190 m 的合併量體"
+    }
+  },
+  "review": {
+    "visual": "pass",
+    "seamless": "pass",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass",
+    "minification": "pass",
+    "notes": [
+      "3×3 平鋪連續，無明顯接縫；只做縮放。",
+      "色調（灰綠、HSV 0.09）與現有 concrete 接近。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C-A visual + metric audit; user acceptance pending)",
+    "reviewedAt": "2026-12-16",
+    "metrics": {
+      "before": {
+        "seam": {
+          "wrapX": 1.53,
+          "wrapY": 1.48,
+          "lowFreqX": 0.0182,
+          "lowFreqY": 0.0228
+        },
+        "tone": {
+          "meanRGB": [
+            167,
+            172,
+            156
+          ],
+          "luminance": 0.664,
+          "luminanceTopMidBottom": [
+            0.658,
+            0.666,
+            0.666
+          ],
+          "hsvSaturationMean": 0.094,
+          "hsvSaturationP90": 0.109
+        },
+        "alpha": null
+      },
+      "after": {
+        "seam": {
+          "wrapX": 1.65,
+          "wrapY": 1.54,
+          "lowFreqX": 0.0181,
+          "lowFreqY": 0.0225
+        },
+        "tone": {
+          "meanRGB": [
+            167,
+            172,
+            156
+          ],
+          "luminance": 0.665,
+          "luminanceTopMidBottom": [
+            0.659,
+            0.667,
+            0.667
+          ],
+          "hsvSaturationMean": 0.095,
+          "hsvSaturationP90": 0.109
+        },
+        "alpha": null
+      }
+    },
+    "previews": [
+      "artifacts/phase04c/04c-a/process/tile3x3-p04-tex-roof-concrete-v1.jpg",
+      "artifacts/phase04c/04c-a/process/compare-p04-tex-roof-concrete-v1.jpg",
+      "artifacts/phase04c/04c-a/audit/tile3x3-p04-tex-roof-concrete-v1.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實廟宇或建物（包括玉勅鳳邑琉球城隍廟）的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "有幾處明顯的深色水痕斑塊，大面積屋頂上會看得出 4 m 週期；可用 UV 旋轉 90° 交錯或頂點色打散。"
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-card-swallowtail-ridge-v1",
+  "label": "燕尾脊剪黏裝飾卡（遠景替代幾何）",
+  "kind": "card",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-card-swallowtail-ridge-v1",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-card-swallowtail-ridge-v1.png",
+    "sha256": "6fc08d481e9c892f46d27a22ce54b1fc13d848fbf9c494641586e7717433b69d",
+    "size": [
+      2172,
+      724
+    ],
+    "format": "png",
+    "alpha": true
+  },
+  "processing": [
+    {
+      "step": "alpha-cleanup",
+      "params": {
+        "snapToOpaqueFrom": 240,
+        "dropBelow": 16,
+        "pixelsSnappedOpaque": 554236,
+        "pixelsDropped": 69821
+      },
+      "note": "ornament body was alpha 250-253 (would render slightly see-through with blending); faint halo noise below the ridge removed"
+    },
+    {
+      "step": "crop-to-content",
+      "params": {
+        "box": [
+          3,
+          9,
+          2169,
+          681
+        ],
+        "marginPx": 16
+      }
+    },
+    {
+      "step": "colour-bleed",
+      "params": {
+        "iterations": 24
+      },
+      "note": "transparent RGB was black; filled with nearest edge colour to prevent dark fringes in mipmaps"
+    },
+    {
+      "step": "resize",
+      "params": {
+        "near": [
+          2048,
+          636
+        ],
+        "far": [
+          1024,
+          320
+        ],
+        "filter": "lanczos",
+        "aspectPreserved": true
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-card-swallowtail-ridge-v1/base-color.webp",
+      "size": [
+        2048,
+        636
+      ],
+      "format": "webp",
+      "alpha": true,
+      "bytes": 365210,
+      "sha256": "b0aafd666c2bfddc5ad6ecd5517300a047e2b0b994d49484d44dcd93ca98fcb0"
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-card-swallowtail-ridge-v1/base-color-far.webp",
+      "size": [
+        1024,
+        320
+      ],
+      "format": "webp",
+      "alpha": true,
+      "bytes": 131568,
+      "sha256": "e38ab1f018d0b45c76320e28f7add276792fecfc5a9e0d6dbc23aa07cd006862"
+    }
+  ],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "worldSizeM": [
+      8.2,
+      2.55
+    ],
+    "alphaMode": "alpha-test",
+    "alphaTest": 0.5,
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "temple.main-ridge (card above ridge line)",
+      "temple-canopy.ridge (scaled)"
+    ],
+    "notes": [
+      "卡片寬 ≈ 正脊長 × 1.15（燕尾外挑），高 = 寬 × 0.31；底部 16 px 留白，屋脊帶底緣對齊脊線頂。",
+      "直立、雙面（DoubleSide），沿正脊方向放置；alphaTest 0.5 不需排序，可寫入深度。開 MSAA 時可用 alphaToCoverage 改善鋸齒。",
+      "近景（< 40 m）若已有 temple.ts 的幾何燕尾脊，卡片可只在中遠景顯示；far 版用於 > 120 m。"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "nearFar": {
+      "near": "base-color.webp：預設，或相機距離 < StyleProfile.lod.nearDetailM（190 m）",
+      "far": "base-color-far.webp：半解析度；低畫質設定、遠景 LOD 或 > 190 m 的合併量體"
+    }
+  },
+  "review": {
+    "visual": "pass",
+    "seamless": "not-applicable",
+    "alphaEdges": "pass",
+    "styleConsistency": "pass",
+    "minification": "pass",
+    "notes": [
+      "剪黏雙龍、火珠、牡丹構圖完整，無文字、無廟名。",
+      "Alpha 問題已修：主體 alpha 原為 250–253（混合時微透）→ ≥240 設為 255；脊下方約 7.4 萬個 alpha 1–15 的雜訊像素 → 0；透明區 RGB 原為黑色 → 以邊緣色外擴，mipmap 不再出現黑邊。",
+      "在棋盤、天空、紅牆、深色背景上都無白邊／黑邊；縮到 128 px 仍可辨識為屋脊裝飾。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C-A visual + metric audit; user acceptance pending)",
+    "reviewedAt": "2026-12-16",
+    "metrics": {
+      "before": {
+        "seam": {
+          "wrapX": 0.0,
+          "wrapY": 0.0,
+          "lowFreqX": 0.0022,
+          "lowFreqY": 0.0
+        },
+        "tone": {
+          "meanRGB": [
+            77,
+            69,
+            60
+          ],
+          "luminance": 0.274,
+          "luminanceTopMidBottom": [
+            0.052,
+            0.373,
+            0.298
+          ],
+          "hsvSaturationMean": 0.14,
+          "hsvSaturationP90": 0.502
+        },
+        "alpha": {
+          "transparentPct": 57.65,
+          "opaquePct": 0.07,
+          "nearOpaque240to254Pct": 35.24,
+          "faintNoise1to15Pct": 4.44,
+          "bbox": [
+            19,
+            24,
+            2152,
+            665
+          ]
+        }
+      },
+      "after": {
+        "seam": {
+          "wrapX": 0.0,
+          "wrapY": 0.0,
+          "lowFreqX": 0.0021,
+          "lowFreqY": 0.0115
+        },
+        "tone": {
+          "meanRGB": [
+            76,
+            67,
+            59
+          ],
+          "luminance": 0.267,
+          "luminanceTopMidBottom": [
+            0.046,
+            0.312,
+            0.398
+          ],
+          "hsvSaturationMean": 0.189,
+          "hsvSaturationP90": 0.573
+        },
+        "alpha": {
+          "transparentPct": 57.85,
+          "opaquePct": 36.99,
+          "nearOpaque240to254Pct": 1.31,
+          "faintNoise1to15Pct": 1.22,
+          "bbox": [
+            15,
+            15,
+            2032,
+            620
+          ]
+        }
+      }
+    },
+    "previews": [
+      "artifacts/phase04c/04c-a/process/compare-p04-card-swallowtail-ridge-v1.jpg",
+      "artifacts/phase04c/04c-a/process/cards-p04-card-swallowtail-ridge-v1.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實廟宇或建物（包括玉勅鳳邑琉球城隍廟）的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "雙龍朝中央火珠是常見的廟脊語彙，不代表本廟實際脊飾。",
+    "單一卡片從正側面看會變成一條線；建議十字雙卡或只用於正面／背面視角。"
+  ]
+}

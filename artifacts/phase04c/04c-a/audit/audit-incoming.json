@@ -1,0 +1,413 @@
+{
+  "p04-tex-temple-brick-v1": {
+    "file": "data-src/phase04/images/incoming/p04-tex-temple-brick-v1.png",
+    "format": "PNG",
+    "size": [
+      1254,
+      1254
+    ],
+    "aspect": 1.0,
+    "mode": "RGB",
+    "bytes": 2904351,
+    "sha256": "529bcd1bf5f0be02386f9beba334d8a49855d151585797b66ef43de9690c9527",
+    "colour": {
+      "iccProfile": null,
+      "gAMA": null,
+      "sRGBchunk": null,
+      "interpretation": "untagged; treated as sRGB (PNG default for web, three.js SRGBColorSpace)"
+    },
+    "requested": {
+      "size": [
+        1024,
+        1024
+      ],
+      "tile": "xy",
+      "alpha": false
+    },
+    "sizeMatchesRequest": false,
+    "aspectMatchesRequest": true,
+    "alpha": null,
+    "seam": {
+      "wrapX": 3.42,
+      "wrapY": 1.15,
+      "lowFreqX": 0.0456,
+      "lowFreqY": 0.0202
+    },
+    "tone": {
+      "meanRGB": [
+        217,
+        96,
+        60
+      ],
+      "luminance": 0.466,
+      "luminanceTopMidBottom": [
+        0.46,
+        0.468,
+        0.466
+      ],
+      "hsvSaturationMean": 0.725,
+      "hsvSaturationP90": 0.82
+    }
+  },
+  "p04-tex-temple-roof-tile-v1": {
+    "file": "data-src/phase04/images/incoming/p04-tex-temple-roof-tile-v1.png",
+    "format": "PNG",
+    "size": [
+      1254,
+      1254
+    ],
+    "aspect": 1.0,
+    "mode": "RGB",
+    "bytes": 2521166,
+    "sha256": "4ef21f748947c605fcbc0336066b07a175ffb0a156413546a8ad482653260ad7",
+    "colour": {
+      "iccProfile": null,
+      "gAMA": null,
+      "sRGBchunk": null,
+      "interpretation": "untagged; treated as sRGB (PNG default for web, three.js SRGBColorSpace)"
+    },
+    "requested": {
+      "size": [
+        1024,
+        1024
+      ],
+      "tile": "xy",
+      "alpha": false
+    },
+    "sizeMatchesRequest": false,
+    "aspectMatchesRequest": true,
+    "alpha": null,
+    "seam": {
+      "wrapX": 2.29,
+      "wrapY": 2.21,
+      "lowFreqX": 0.0318,
+      "lowFreqY": 0.0361
+    },
+    "tone": {
+      "meanRGB": [
+        228,
+        88,
+        43
+      ],
+      "luminance": 0.45,
+      "luminanceTopMidBottom": [
+        0.448,
+        0.45,
+        0.45
+      ],
+      "hsvSaturationMean": 0.812,
+      "hsvSaturationP90": 0.9
+    }
+  },
+  "p04-tex-plaster-warm-v1": {
+    "file": "data-src/phase04/images/incoming/p04-tex-plaster-warm-v1.png",
+    "format": "PNG",
+    "size": [
+      1254,
+      1254
+    ],
+    "aspect": 1.0,
+    "mode": "RGB",
+    "bytes": 2596179,
+    "sha256": "eeb12e767a02b049f570e7ec43115b57d4e5676ab0e280af4ea06c6989b1028a",
+    "colour": {
+      "iccProfile": null,
+      "gAMA": null,
+      "sRGBchunk": null,
+      "interpretation": "untagged; treated as sRGB (PNG default for web, three.js SRGBColorSpace)"
+    },
+    "requested": {
+      "size": [
+        1024,
+        1024
+      ],
+      "tile": "xy",
+      "alpha": false
+    },
+    "sizeMatchesRequest": false,
+    "aspectMatchesRequest": true,
+    "alpha": null,
+    "seam": {
+      "wrapX": 1.64,
+      "wrapY": 9.01,
+      "lowFreqX": 0.0136,
+      "lowFreqY": 0.1184
+    },
+    "tone": {
+      "meanRGB": [
+        243,
+        225,
+        199
+      ],
+      "luminance": 0.89,
+      "luminanceTopMidBottom": [
+        0.894,
+        0.902,
+        0.863
+      ],
+      "hsvSaturationMean": 0.183,
+      "hsvSaturationP90": 0.221
+    }
+  },
+  "p04-tex-mosaic-tile-v1": {
+    "file": "data-src/phase04/images/incoming/p04-tex-mosaic-tile-v1.png",
+    "format": "PNG",
+    "size": [
+      1254,
+      1254
+    ],
+    "aspect": 1.0,
+    "mode": "RGB",
+    "bytes": 1819936,
+    "sha256": "9c6cfbda35c5d07536d1765a13751649625f41460e6977f88b91168afc39effa",
+    "colour": {
+      "iccProfile": null,
+      "gAMA": null,
+      "sRGBchunk": null,
+      "interpretation": "untagged; treated as sRGB (PNG default for web, three.js SRGBColorSpace)"
+    },
+    "requested": {
+      "size": [
+        1024,
+        1024
+      ],
+      "tile": "xy",
+      "alpha": false
+    },
+    "sizeMatchesRequest": false,
+    "aspectMatchesRequest": true,
+    "alpha": null,
+    "seam": {
+      "wrapX": 3.85,
+      "wrapY": 1.49,
+      "lowFreqX": 0.0595,
+      "lowFreqY": 0.0472
+    },
+    "tone": {
+      "meanRGB": [
+        210,
+        199,
+        184
+      ],
+      "luminance": 0.784,
+      "luminanceTopMidBottom": [
+        0.785,
+        0.784,
+        0.785
+      ],
+      "hsvSaturationMean": 0.122,
+      "hsvSaturationP90": 0.189
+    }
+  },
+  "p04-card-swallowtail-ridge-v1": {
+    "file": "data-src/phase04/images/incoming/p04-card-swallowtail-ridge-v1.png",
+    "format": "PNG",
+    "size": [
+      2172,
+      724
+    ],
+    "aspect": 3.0,
+    "mode": "RGBA",
+    "bytes": 1938151,
+    "sha256": "6fc08d481e9c892f46d27a22ce54b1fc13d848fbf9c494641586e7717433b69d",
+    "colour": {
+      "iccProfile": null,
+      "gAMA": null,
+      "sRGBchunk": null,
+      "interpretation": "untagged; treated as sRGB (PNG default for web, three.js SRGBColorSpace)"
+    },
+    "requested": {
+      "size": [
+        2048,
+        512
+      ],
+      "tile": "none",
+      "alpha": true
+    },
+    "sizeMatchesRequest": false,
+    "aspectMatchesRequest": false,
+    "alpha": {
+      "transparentPct": 57.65,
+      "opaquePct": 0.07,
+      "nearOpaque240to254Pct": 35.24,
+      "faintNoise1to15Pct": 4.44,
+      "bbox": [
+        19,
+        24,
+        2152,
+        665
+      ]
+    },
+    "seam": {
+      "wrapX": 0.0,
+      "wrapY": 0.0,
+      "lowFreqX": 0.0022,
+      "lowFreqY": 0.0
+    },
+    "tone": {
+      "meanRGB": [
+        77,
+        69,
+        60
+      ],
+      "luminance": 0.274,
+      "luminanceTopMidBottom": [
+        0.052,
+        0.373,
+        0.298
+      ],
+      "hsvSaturationMean": 0.14,
+      "hsvSaturationP90": 0.502
+    }
+  },
+  "p04-card-door-god-panel-v1": {
+    "file": "data-src/phase04/images/incoming/p04-card-door-god-panel-v1.png",
+    "format": "PNG",
+    "size": [
+      887,
+      1774
+    ],
+    "aspect": 0.5,
+    "mode": "RGB",
+    "bytes": 2693017,
+    "sha256": "6db7bda24ea974333de24dabaa41d7398676ff8ecd15b63deb3bc2cf6e3421ec",
+    "colour": {
+      "iccProfile": null,
+      "gAMA": null,
+      "sRGBchunk": null,
+      "interpretation": "untagged; treated as sRGB (PNG default for web, three.js SRGBColorSpace)"
+    },
+    "requested": {
+      "size": [
+        1024,
+        2048
+      ],
+      "tile": "none",
+      "alpha": false
+    },
+    "sizeMatchesRequest": false,
+    "aspectMatchesRequest": true,
+    "alpha": null,
+    "seam": {
+      "wrapX": 2.38,
+      "wrapY": 2.31,
+      "lowFreqX": 0.0127,
+      "lowFreqY": 0.0164
+    },
+    "tone": {
+      "meanRGB": [
+        166,
+        84,
+        62
+      ],
+      "luminance": 0.391,
+      "luminanceTopMidBottom": [
+        0.369,
+        0.4,
+        0.396
+      ],
+      "hsvSaturationMean": 0.637,
+      "hsvSaturationP90": 0.812
+    }
+  },
+  "p04-card-painted-beam-v1": {
+    "file": "data-src/phase04/images/incoming/p04-card-painted-beam-v1.png",
+    "format": "PNG",
+    "size": [
+      2172,
+      724
+    ],
+    "aspect": 3.0,
+    "mode": "RGB",
+    "bytes": 2598911,
+    "sha256": "31a9395f0fc21cd9ca9ef6d7284b80be25d51a276979156990d6a696f5964578",
+    "colour": {
+      "iccProfile": null,
+      "gAMA": null,
+      "sRGBchunk": null,
+      "interpretation": "untagged; treated as sRGB (PNG default for web, three.js SRGBColorSpace)"
+    },
+    "requested": {
+      "size": [
+        2048,
+        256
+      ],
+      "tile": "x",
+      "alpha": false
+    },
+    "sizeMatchesRequest": false,
+    "aspectMatchesRequest": false,
+    "alpha": null,
+    "seam": {
+      "wrapX": 3.78,
+      "wrapY": 0.19,
+      "lowFreqX": 0.0832,
+      "lowFreqY": 0.0654
+    },
+    "tone": {
+      "meanRGB": [
+        133,
+        146,
+        117
+      ],
+      "luminance": 0.553,
+      "luminanceTopMidBottom": [
+        0.551,
+        0.569,
+        0.521
+      ],
+      "hsvSaturationMean": 0.517,
+      "hsvSaturationP90": 0.772
+    }
+  },
+  "p04-tex-roof-concrete-v1": {
+    "file": "data-src/phase04/images/incoming/p04-tex-roof-concrete-v1.png",
+    "format": "PNG",
+    "size": [
+      1254,
+      1254
+    ],
+    "aspect": 1.0,
+    "mode": "RGB",
+    "bytes": 2780092,
+    "sha256": "3b936b454b6cc6a99f2dc31790bfb6bacd548fdc6e4868e029068bd6e46a8b2d",
+    "colour": {
+      "iccProfile": null,
+      "gAMA": null,
+      "sRGBchunk": null,
+      "interpretation": "untagged; treated as sRGB (PNG default for web, three.js SRGBColorSpace)"
+    },
+    "requested": {
+      "size": [
+        1024,
+        1024
+      ],
+      "tile": "xy",
+      "alpha": false
+    },
+    "sizeMatchesRequest": false,
+    "aspectMatchesRequest": true,
+    "alpha": null,
+    "seam": {
+      "wrapX": 1.53,
+      "wrapY": 1.48,
+      "lowFreqX": 0.0182,
+      "lowFreqY": 0.0228
+    },
+    "tone": {
+      "meanRGB": [
+        167,
+        172,
+        156
+      ],
+      "luminance": 0.664,
+      "luminanceTopMidBottom": [
+        0.658,
+        0.666,
+        0.666
+      ],
+      "hsvSaturationMean": 0.094,
+      "hsvSaturationP90": 0.109
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "$type": "Bundle",
+  "note": "Rejected without reasons or a new prompt",
+  "expect": "block",
+  "expectCodes": [
+    "texture.regeneration-missing"
+  ],
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-fixture-tex",
+      "assetKind": "produced-work",
+      "inputs": [
+        {
+          "kind": "manual",
+          "id": "text-prompt-spec",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "project-owned"
+      ],
+      "outputLicense": "project-owned",
+      "attribution": "AI-generated fixture",
+      "aiUsed": true,
+      "aiFields": [
+        "texture"
+      ],
+      "tools": [
+        {
+          "name": "ChatGPT image generation (OpenAI)",
+          "version": "not recorded",
+          "license": "proprietary-service",
+          "kind": "generative",
+          "outputTerms": "user owns output under the service terms"
+        }
+      ],
+      "generation": {
+        "service": "ChatGPT",
+        "promptStatus": "requested-spec-only",
+        "requestedPrompt": "tileable brick",
+        "dateStatus": "missing",
+        "referenceImages": "none"
+      },
+      "createdAt": "2026-12-16",
+      "createdBy": "make-texture-fixtures",
+      "reviewedBy": "fixture reviewer",
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "$type": "TextureAsset",
+      "schemaVersion": 1,
+      "assetId": "p04-tex-fixture-v1",
+      "kind": "tileable",
+      "status": "needs-regeneration",
+      "provenanceId": "prov-fixture-tex",
+      "styleProfileId": "painted-coast-v1",
+      "depicts": "generic-regional-motif",
+      "colorSpace": "srgb",
+      "source": {
+        "path": "data-src/phase04/fixtures/textures/source-rgb.png",
+        "sha256": "63b1beba88305796b930be532a3e153262dca27a590f1e2dec281cadb34b0a7c",
+        "size": [
+          12,
+          12
+        ],
+        "format": "png",
+        "alpha": false
+      },
+      "outputs": [],
+      "usage": {
+        "wrapS": "repeat",
+        "wrapT": "repeat",
+        "uvMetres": [
+          2,
+          2
+        ],
+        "alphaMode": "opaque",
+        "colorMultiplier": "#ffffff",
+        "surfaces": [
+          "wall"
+        ]
+      },
+      "review": {
+        "visual": "fail",
+        "reviewedBy": "r",
+        "reviewedAt": "2026-12-16"
+      }
+    }
+  ]
+}

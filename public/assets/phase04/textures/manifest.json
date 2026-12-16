@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "id": "phase04c-textures",
+  "styleProfileId": "painted-coast-v1",
+  "generatedBy": "scripts/phase04c/texture_records.py",
+  "note": "Only status=ready TextureAsset records. Records with full provenance: data-src/phase04/texture-assets/. Handoff: docs/phase-04c-asset-handoff.md",
+  "textures": {
+    "p04-tex-temple-brick-v1": {
+      "label": "廟牆紅磚（閩南）",
+      "kind": "tileable",
+      "colorSpace": "srgb",
+      "near": "/assets/phase04/textures/p04-tex-temple-brick-v1/base-color.webp",
+      "nearSize": [
+        1024,
+        1024
+      ],
+      "far": "/assets/phase04/textures/p04-tex-temple-brick-v1/base-color-far.webp",
+      "farSize": [
+        512,
+        512
+      ],
+      "wrapS": "repeat",
+      "wrapT": "repeat",
+      "alphaMode": "opaque",
+      "uvMetres": [
+        1.5,
+        1.5
+      ],
+      "colorMultiplier": "#ffffff",
+      "surfaces": [
+        "temple.wall",
+        "temple.gable",
+        "temple.courtyard-wall",
+        "shophouse.brick-wall (optional)"
+      ],
+      "provenanceId": "prov-p04c-p04-tex-temple-brick-v1",
+      "sha256": "1d4ce1f470b2e609805427e1ce7cce396b6af145abddf01badc56a189b6a1f76"
+    },
+    "p04-tex-temple-roof-tile-v1": {
+      "label": "廟宇筒瓦屋面",
+      "kind": "tileable",
+      "colorSpace": "srgb",
+      "near": "/assets/phase04/textures/p04-tex-temple-roof-tile-v1/base-color.webp",
+      "nearSize": [
+        1024,
+        992
+      ],
+      "far": "/assets/phase04/textures/p04-tex-temple-roof-tile-v1/base-color-far.webp",
+      "farSize": [
+        512,
+        496
+      ],
+      "wrapS": "repeat",
+      "wrapT": "repeat",
+      "alphaMode": "opaque",
+      "uvMetres": [
+        1.9,
+        1.84
+      ],
+      "colorMultiplier": "#ffffff",
+      "surfaces": [
+        "temple.roof",
+        "temple-canopy.roof (拜亭)",
+        "shophouse.gabled-tile (optional, scale 0.8)"
+      ],
+      "provenanceId": "prov-p04c-p04-tex-temple-roof-tile-v1",
+      "sha256": "a2995052b45e8d2ab5c0d95f7eb801e4a40b848af57dd594acb21a3d66beed23"
+    },
+    "p04-tex-plaster-warm-v1": {
+      "label": "街屋暖白灰泥牆",
+      "kind": "tileable",
+      "colorSpace": "srgb",
+      "near": "/assets/phase04/textures/p04-tex-plaster-warm-v1/base-color.webp",
+      "nearSize": [
+        1024,
+        1024
+      ],
+      "far": "/assets/phase04/textures/p04-tex-plaster-warm-v1/base-color-far.webp",
+      "farSize": [
+        512,
+        512
+      ],
+      "wrapS": "repeat",
+      "wrapT": "repeat",
+      "alphaMode": "opaque",
+      "uvMetres": [
+        3.0,
+        3.0
+      ],
+      "colorMultiplier": "#ffffff",
+      "surfaces": [
+        "shophouse.wall",
+        "house.wall",
+        "temple.side-wall (plaster finish)",
+        "parapet"
+      ],
+      "provenanceId": "prov-p04c-p04-tex-plaster-warm-v1",
+      "sha256": "e119a489adf21fffcb98e16972471d3f15491d5671ac81846678336c69c2bf25"
+    },
+    "p04-tex-mosaic-tile-v1": {
+      "label": "街屋二丁掛磁磚",
+      "kind": "tileable",
+      "colorSpace": "srgb",
+      "near": "/assets/phase04/textures/p04-tex-mosaic-tile-v1/base-color.webp",
+      "nearSize": [
+        1024,
+        1024
+      ],
+      "far": "/assets/phase04/textures/p04-tex-mosaic-tile-v1/base-color-far.webp",
+      "farSize": [
+        512,
+        512
+      ],
+      "wrapS": "repeat",
+      "wrapT": "repeat",
+      "alphaMode": "opaque",
+      "uvMetres": [
+        1.8,
+        1.6
+      ],
+      "colorMultiplier": "#ffffff",
+      "surfaces": [
+        "shophouse.wall (tile finish)",
+        "house.wall (tile finish)"
+      ],
+      "provenanceId": "prov-p04c-p04-tex-mosaic-tile-v1",
+      "sha256": "e8b456daee83ccfac70ecf9b62130646295ac27f7a19da14b0652882190f17fc"
+    },
+    "p04-tex-roof-concrete-v1": {
+      "label": "平頂混凝土屋面／女兒牆",
+      "kind": "tileable",
+      "colorSpace": "srgb",
+      "near": "/assets/phase04/textures/p04-tex-roof-concrete-v1/base-color.webp",
+      "nearSize": [
+        1024,
+        1024
+      ],
+      "far": "/assets/phase04/textures/p04-tex-roof-concrete-v1/base-color-far.webp",
+      "farSize": [
+        512,
+        512
+      ],
+      "wrapS": "repeat",
+      "wrapT": "repeat",
+      "alphaMode": "opaque",
+      "uvMetres": [
+        4.0,
+        4.0
+      ],
+      "colorMultiplier": "#ffffff",
+      "surfaces": [
+        "roof.flat-parapet",
+        "roof.flat-addition",
+        "parapet.top",
+        "water-tank.base"
+      ],
+      "provenanceId": "prov-p04c-p04-tex-roof-concrete-v1",
+      "sha256": "c651ad0cb776943cf033c7e8806653f6ef82c4aebaf6131d61b2c4ad7dddcf2e"
+    },
+    "p04-card-painted-beam-v1": {
+      "label": "廟宇彩繪樑帶",
+      "kind": "strip",
+      "colorSpace": "srgb",
+      "near": "/assets/phase04/textures/p04-card-painted-beam-v1/base-color.webp",
+      "nearSize": [
+        1556,
+        724
+      ],
+      "far": "/assets/phase04/textures/p04-card-painted-beam-v1/base-color-far.webp",
+      "farSize": [
+        776,
+        360
+      ],
+      "wrapS": "repeat",
+      "wrapT": "clamp",
+      "alphaMode": "opaque",
+      "uvMetres": [
+        0.97,
+        0.45
+      ],
+      "colorMultiplier": "#ffffff",
+      "surfaces": [
+        "temple.eave-beam (檐下樑枋正面)",
+        "temple-canopy.beam (拜亭樑)",
+        "temple.door-lintel"
+      ],
+      "provenanceId": "prov-p04c-p04-card-painted-beam-v1",
+      "sha256": "22f46bb340093c156e063e83217c9927cb173bb9176be3245fdf1f45ef7868ec"
+    },
+    "p04-card-swallowtail-ridge-v1": {
+      "label": "燕尾脊剪黏裝飾卡（遠景替代幾何）",
+      "kind": "card",
+      "colorSpace": "srgb",
+      "near": "/assets/phase04/textures/p04-card-swallowtail-ridge-v1/base-color.webp",
+      "nearSize": [
+        2048,
+        636
+      ],
+      "far": "/assets/phase04/textures/p04-card-swallowtail-ridge-v1/base-color-far.webp",
+      "farSize": [
+        1024,
+        320
+      ],
+      "wrapS": "clamp",
+      "wrapT": "clamp",
+      "alphaMode": "alpha-test",
+      "alphaTest": 0.5,
+      "worldSizeM": [
+        8.2,
+        2.55
+      ],
+      "colorMultiplier": "#ffffff",
+      "surfaces": [
+        "temple.main-ridge (card above ridge line)",
+        "temple-canopy.ridge (scaled)"
+      ],
+      "provenanceId": "prov-p04c-p04-card-swallowtail-ridge-v1",
+      "sha256": "b0aafd666c2bfddc5ad6ecd5517300a047e2b0b994d49484d44dcd93ca98fcb0"
+    }
+  }
+}

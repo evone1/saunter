@@ -1,0 +1,100 @@
+// Phase 04C-A asset-gate fixtures for TextureAsset: tiny PNGs plus valid / invalid bundles.
+// Usage: node scripts/phase04/make-texture-fixtures.mjs   (also run at the end of make-fixtures.mjs)
+// Writes data-src/phase04/fixtures/textures/*.png and data-src/phase04/fixtures/{valid,invalid}/texture-*.json
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
+import zlib from 'node:zlib'
+
+const DIR = 'data-src/phase04/fixtures'
+const TEX = path.join(DIR, 'textures')
+fs.mkdirSync(TEX, { recursive: true })
+for (const d of ['valid', 'invalid']) {
+  fs.mkdirSync(path.join(DIR, d), { recursive: true })
+  for (const f of fs.readdirSync(path.join(DIR, d))) if (f.startsWith('texture-')) fs.rmSync(path.join(DIR, d, f))
+}
+
+// ---------------------------------------------------------------- tiny PNG writer
+const CRC = new Int32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c })
+const crc32 = b => { let c = -1; for (const x of b) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0 }
+function chunk(type, data) {
+  const t = Buffer.from(type, 'ascii'), len = Buffer.alloc(4), crc = Buffer.alloc(4)
+  len.writeUInt32BE(data.length); crc.writeUInt32BE(crc32(Buffer.concat([t, data])))
+  return Buffer.concat([len, t, data, crc])
+}
+function png(w, h, alpha) {
+  const ch = alpha ? 4 : 3, rows = []
+  for (let y = 0; y < h; y++) {
+    const row = Buffer.alloc(1 + w * ch)
+    for (let x = 0; x < w; x++) { const o = 1 + x * ch; row[o] = 200; row[o + 1] = 120 + ((x + y) % 2) * 40; row[o + 2] = 90; if (alpha) row[o + 3] = x < w / 2 ? 255 : 0 }
+    rows.push(row)
+  }
+  const ihdr = Buffer.alloc(13)
+  ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = alpha ? 6 : 2
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(Buffer.concat(rows))), chunk('IEND', Buffer.alloc(0))])
+}
+const files = {}
+function file(name, w, h, alpha) {
+  const p = `${TEX}/${name}`.replaceAll('\\', '/'), b = png(w, h, alpha)
+  fs.writeFileSync(p, b)
+  files[name] = { path: p, sha256: crypto.createHash('sha256').update(b).digest('hex'), size: [w, h], bytes: b.length }
+  return files[name]
+}
+const src = file('source-rgb.png', 12, 12, false)
+const srcA = file('source-rgba.png', 16, 8, true)
+const out = file('output-rgb.png', 8, 8, false)
+const outA = file('output-rgba.png', 8, 4, true)
+
+// ---------------------------------------------------------------- record builders
+const provenance = (extra = {}) => ({
+  $type: 'AssetProvenance', id: 'prov-fixture-tex', assetKind: 'produced-work',
+  inputs: [{ kind: 'manual', id: 'text-prompt-spec', license: 'project-owned' }], licenseChain: ['project-owned'], outputLicense: 'project-owned',
+  attribution: 'AI-generated fixture', aiUsed: true, aiFields: ['texture'],
+  tools: [{ name: 'ChatGPT image generation (OpenAI)', version: 'not recorded', license: 'proprietary-service', kind: 'generative', outputTerms: 'user owns output under the service terms' }],
+  generation: { service: 'ChatGPT', promptStatus: 'requested-spec-only', requestedPrompt: 'tileable brick', dateStatus: 'missing', referenceImages: 'none' },
+  createdAt: '2026-12-16', createdBy: 'make-texture-fixtures', reviewedBy: 'fixture reviewer', reviewedAt: '2026-12-16', ...extra,
+})
+const output = (f, extra = {}) => ({ role: 'near', path: f.path, sha256: f.sha256, size: f.size, format: 'png', alpha: f === outA, bytes: f.bytes, ...extra })
+const texture = (extra = {}) => ({
+  $type: 'TextureAsset', schemaVersion: 1, assetId: 'p04-tex-fixture-v1', kind: 'tileable', status: 'ready', provenanceId: 'prov-fixture-tex',
+  styleProfileId: 'painted-coast-v1', depicts: 'generic-regional-motif', colorSpace: 'srgb',
+  source: { path: src.path, sha256: src.sha256, size: src.size, format: 'png', alpha: false },
+  outputs: [output(out)],
+  usage: { wrapS: 'repeat', wrapT: 'repeat', uvMetres: [2, 2], alphaMode: 'opaque', colorMultiplier: '#ffffff', surfaces: ['wall'] },
+  review: { visual: 'pass', seamless: 'pass', alphaEdges: 'not-applicable', reviewedBy: 'fixture reviewer', reviewedAt: '2026-12-16' },
+  ...extra,
+})
+const card = (extra = {}) => texture({
+  assetId: 'p04-card-fixture-v1', kind: 'card', source: { path: srcA.path, sha256: srcA.sha256, size: srcA.size, format: 'png', alpha: true },
+  outputs: [output(outA)], usage: { wrapS: 'clamp', wrapT: 'clamp', worldSizeM: [4, 2], alphaMode: 'alpha-test', alphaTest: 0.5, colorMultiplier: '#ffffff', surfaces: ['ridge'] },
+  review: { visual: 'pass', seamless: 'not-applicable', alphaEdges: 'pass', reviewedBy: 'fixture reviewer', reviewedAt: '2026-12-16' }, ...extra,
+})
+const regen = { reasons: ['specific deity iconography'], prompt: 'plain studded door' }
+
+const cases = {
+  valid: {
+    'texture-ai-generic-ready': ['AI-generated tileable texture, reviewed, hashes match', [provenance(), texture()]],
+    'texture-card-alpha-ready': ['Transparent card with alpha-test and reviewed edges', [provenance(), card()]],
+    'texture-needs-regeneration-unpublished': ['Rejected image kept out of public/ with reasons and a new prompt', [provenance(), texture({ status: 'needs-regeneration', outputs: [], review: { visual: 'fail', reviewedBy: 'r', reviewedAt: '2026-12-16' }, regeneration: regen })]],
+  },
+  invalid: {
+    'texture-source-modified': ['Original changed after the record was made', ['file.hash-mismatch'], [provenance(), texture({ source: { ...texture().source, sha256: '0'.repeat(64) } })]],
+    'texture-ai-as-real': ['AI picture declared as the documented look of a real temple', ['evidence.ai-as-real'], [provenance(), texture({ depicts: 'documented-real-object' })]],
+    'texture-unapproved-published': ['Image that failed review copied into public/', ['texture.unapproved-published'], [provenance(), texture({ status: 'needs-regeneration', outputs: [output(out, { path: 'public/assets/phase04/textures/fixture-not-approved.png' })], regeneration: regen })]],
+    'texture-ready-without-review': ['Shipping without a reviewer', ['review.missing'], [provenance({ reviewedBy: undefined }), texture()]],
+    'texture-seam-unverified': ['Tileable texture shipped without a seam check', ['texture.seam-unverified'], [provenance(), texture({ review: { visual: 'pass', seamless: 'fail', reviewedBy: 'r', reviewedAt: '2026-12-16' } })]],
+    'texture-alpha-mismatch': ['alpha-test card whose file has no alpha channel', ['texture.alpha-mismatch'], [provenance(), card({ outputs: [output(out, { alpha: false })] })]],
+    'texture-size-mismatch': ['Record size differs from the file', ['record.size-mismatch'], [provenance(), texture({ outputs: [output(out, { size: [1024, 1024] })] })]],
+    'texture-wrap-mismatch': ['Card set to repeat (bleeding edges)', ['texture.wrap-mismatch'], [provenance(), card({ usage: { ...card().usage, wrapS: 'repeat' } })]],
+    'texture-reference-images-undeclared': ['Reference photo uploaded to the generator but not declared as an input', ['provenance.reference-images-undeclared'], [provenance({ generation: { ...provenance().generation, referenceImages: 'used' } }), texture()]],
+    'texture-prompt-fabricated': ['A prompt presented as the original although only the spec exists', ['provenance.prompt-claimed'], [provenance({ generation: { ...provenance().generation, prompt: 'reconstructed prompt' } }), texture()]],
+    'texture-ai-fields-missing': ['AI-generated texture without aiFields texture', ['evidence.ai-fields-missing'], [provenance({ aiFields: ['geometry'] }), texture()]],
+    'texture-regeneration-missing': ['Rejected without reasons or a new prompt', ['texture.regeneration-missing'], [provenance(), texture({ status: 'needs-regeneration', outputs: [], review: { visual: 'fail', reviewedBy: 'r', reviewedAt: '2026-12-16' } })]],
+  },
+}
+const clean = o => JSON.parse(JSON.stringify(o))
+for (const [name, [note, records]] of Object.entries(cases.valid))
+  fs.writeFileSync(path.join(DIR, 'valid', `${name}.json`), JSON.stringify(clean({ $type: 'Bundle', note, expect: 'pass', records }), null, 2) + '\n')
+for (const [name, [note, expectCodes, records]] of Object.entries(cases.invalid))
+  fs.writeFileSync(path.join(DIR, 'invalid', `${name}.json`), JSON.stringify(clean({ $type: 'Bundle', note, expect: 'block', expectCodes, records }), null, 2) + '\n')
+console.log(`texture fixtures: ${Object.keys(cases.valid).length} valid, ${Object.keys(cases.invalid).length} invalid, ${Object.keys(files).length} PNGs`)

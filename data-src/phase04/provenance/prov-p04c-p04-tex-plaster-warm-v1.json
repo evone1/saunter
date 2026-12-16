@@ -1,0 +1,50 @@
+{
+  "$type": "AssetProvenance",
+  "id": "prov-p04c-p04-tex-plaster-warm-v1",
+  "assetKind": "produced-work",
+  "inputs": [
+    {
+      "kind": "manual",
+      "id": "text-prompt-spec:docs/phase-04b-temple-pilot.md#4.1/p04-tex-plaster-warm-v1",
+      "license": "project-owned"
+    }
+  ],
+  "licenseChain": [
+    "project-owned"
+  ],
+  "outputLicense": "project-owned",
+  "attribution": "AI-generated image (ChatGPT image generation, OpenAI), supplied by the Saunter project owner. Not a photograph of any real place.",
+  "tools": [
+    {
+      "name": "ChatGPT image generation (OpenAI)",
+      "version": "not recorded",
+      "license": "proprietary-service",
+      "kind": "generative",
+      "outputTerms": "OpenAI Terms of Use: as between the user and OpenAI the user owns the output, subject to the usage policies; the terms version accepted at generation time was not recorded"
+    },
+    {
+      "name": "saunter-phase04c-texture-process",
+      "version": "scripts/phase04c/texture_process.py",
+      "license": "project-owned",
+      "kind": "deterministic"
+    }
+  ],
+  "aiUsed": true,
+  "aiFields": [
+    "texture"
+  ],
+  "generation": {
+    "service": "ChatGPT (OpenAI) image generation",
+    "promptStatus": "requested-spec-only",
+    "requestedPrompt": "Seamless tileable texture of weathered warm off-white plaster wall of a Taiwanese island town house, subtle rain streaks and soft stains near the bottom, hand-painted gouache, Japanese anime background art, flat frontal, even light",
+    "requestedNegative": "窗、門、文字、塗鴉",
+    "dateStatus": "missing",
+    "firstSeen": "commit 2f543d9, 2026-12-16 14:52 +0800 (chore: establish Saunter project baseline after Phase 04B)",
+    "referenceImages": "not-recorded",
+    "note": "The user supplied the eight images. The prompt actually typed, the generation date and whether any reference image was uploaded were not provided to the repository; temple-pilot §4.1 asked for text-only input. Ask the user to confirm and upgrade promptStatus / dateStatus when records exist."
+  },
+  "createdAt": "2026-12-16",
+  "createdBy": "scripts/phase04c/texture_records.py",
+  "reviewedBy": "Claude Code (Phase 04C-A visual + metric audit; user acceptance pending)",
+  "reviewedAt": "2026-12-16"
+}

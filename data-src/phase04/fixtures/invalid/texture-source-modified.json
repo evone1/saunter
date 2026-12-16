@@ -1,0 +1,106 @@
+{
+  "$type": "Bundle",
+  "note": "Original changed after the record was made",
+  "expect": "block",
+  "expectCodes": [
+    "file.hash-mismatch"
+  ],
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-fixture-tex",
+      "assetKind": "produced-work",
+      "inputs": [
+        {
+          "kind": "manual",
+          "id": "text-prompt-spec",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "project-owned"
+      ],
+      "outputLicense": "project-owned",
+      "attribution": "AI-generated fixture",
+      "aiUsed": true,
+      "aiFields": [
+        "texture"
+      ],
+      "tools": [
+        {
+          "name": "ChatGPT image generation (OpenAI)",
+          "version": "not recorded",
+          "license": "proprietary-service",
+          "kind": "generative",
+          "outputTerms": "user owns output under the service terms"
+        }
+      ],
+      "generation": {
+        "service": "ChatGPT",
+        "promptStatus": "requested-spec-only",
+        "requestedPrompt": "tileable brick",
+        "dateStatus": "missing",
+        "referenceImages": "none"
+      },
+      "createdAt": "2026-12-16",
+      "createdBy": "make-texture-fixtures",
+      "reviewedBy": "fixture reviewer",
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "$type": "TextureAsset",
+      "schemaVersion": 1,
+      "assetId": "p04-tex-fixture-v1",
+      "kind": "tileable",
+      "status": "ready",
+      "provenanceId": "prov-fixture-tex",
+      "styleProfileId": "painted-coast-v1",
+      "depicts": "generic-regional-motif",
+      "colorSpace": "srgb",
+      "source": {
+        "path": "data-src/phase04/fixtures/textures/source-rgb.png",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "size": [
+          12,
+          12
+        ],
+        "format": "png",
+        "alpha": false
+      },
+      "outputs": [
+        {
+          "role": "near",
+          "path": "data-src/phase04/fixtures/textures/output-rgb.png",
+          "sha256": "10e434569291662d4de81f5e4665140c1dcc49f4cb549242e15e7ddbb6916f4a",
+          "size": [
+            8,
+            8
+          ],
+          "format": "png",
+          "alpha": false,
+          "bytes": 84
+        }
+      ],
+      "usage": {
+        "wrapS": "repeat",
+        "wrapT": "repeat",
+        "uvMetres": [
+          2,
+          2
+        ],
+        "alphaMode": "opaque",
+        "colorMultiplier": "#ffffff",
+        "surfaces": [
+          "wall"
+        ]
+      },
+      "review": {
+        "visual": "pass",
+        "seamless": "pass",
+        "alphaEdges": "not-applicable",
+        "reviewedBy": "fixture reviewer",
+        "reviewedAt": "2026-12-16"
+      }
+    }
+  ]
+}

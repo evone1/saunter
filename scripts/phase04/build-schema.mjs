@@ -79,9 +79,75 @@ d.AssetProvenance.properties.tools.items.properties.outputTerms = { type: 'strin
 d.AssetProvenance.properties.tools.items.properties.weightsLicense = str
 d.ReconstructionAsset.properties.lodClass = { enum: ['landmark', 'building', 'prop'] }
 
+// ---------------------------------------------------------------- Phase 04C-A: 2D texture / card assets
+const sha = { type: 'string', pattern: '^[0-9a-f]{64}$' }
+const size2 = { type: 'array', items: { type: 'integer', minimum: 1 }, minItems: 2, maxItems: 2 }
+const enumOf = (...v) => ({ enum: v })
+// How an AI-generated asset was made. Missing records are stated as missing, never reconstructed.
+d.AssetProvenance.properties.generation = {
+  type: 'object', additionalProperties: false, required: ['service', 'promptStatus', 'dateStatus', 'referenceImages'],
+  properties: {
+    service: str,
+    promptStatus: enumOf('verbatim-record', 'requested-spec-only', 'missing'),
+    prompt: { type: 'string', description: 'Only when promptStatus is verbatim-record: the prompt exactly as recorded at generation time.' },
+    requestedPrompt: { type: 'string', description: 'The prompt the project asked for (e.g. temple-pilot §4.1); not evidence of what was actually typed.' },
+    requestedNegative: str,
+    generatedAt: str, dateStatus: enumOf('recorded', 'missing'),
+    firstSeen: { type: 'string', description: 'Earliest verifiable trace (e.g. commit), when the generation date is missing.' },
+    referenceImages: enumOf('none', 'used', 'not-recorded'),
+    note: str,
+  },
+}
+d.TextureAsset = {
+  type: 'object', additionalProperties: false,
+  required: ['$type', 'schemaVersion', 'assetId', 'kind', 'status', 'provenanceId', 'styleProfileId', 'depicts', 'colorSpace', 'source', 'outputs', 'usage', 'review'],
+  properties: {
+    $type: { const: 'TextureAsset' }, schemaVersion: { const: 1 },
+    assetId: { type: 'string', pattern: '^p04-(tex|card)-[a-z0-9-]+-v[0-9]+$' },
+    label: str,
+    kind: enumOf('tileable', 'strip', 'card'),
+    status: enumOf('draft', 'ready', 'needs-regeneration', 'rejected'),
+    provenanceId: str, styleProfileId: str,
+    depicts: { enum: ['generic-regional-motif', 'documented-real-object'], description: 'AI-generated images may only be generic-regional-motif.' },
+    colorSpace: enumOf('srgb', 'linear'),
+    source: { type: 'object', additionalProperties: false, required: ['path', 'sha256', 'size', 'format'], properties: { path: str, sha256: sha, size: size2, format: str, alpha: bool } },
+    processing: { type: 'array', items: { type: 'object', required: ['step'], properties: { step: str, params: { type: 'object' }, note: str } } },
+    outputs: {
+      type: 'array',
+      items: { type: 'object', additionalProperties: false, required: ['role', 'path', 'sha256', 'size', 'format', 'alpha', 'bytes'],
+        properties: { role: enumOf('near', 'far'), path: str, sha256: sha, size: size2, format: enumOf('webp', 'png', 'jpg', 'ktx2'), alpha: bool, bytes: int } },
+    },
+    usage: {
+      type: 'object', additionalProperties: false, required: ['wrapS', 'wrapT', 'alphaMode', 'colorMultiplier', 'surfaces'],
+      properties: {
+        wrapS: enumOf('repeat', 'clamp'), wrapT: enumOf('repeat', 'clamp'),
+        uvMetres: { ...pair, description: 'World metres covered by one repeat (U, V) with world-metre UVs.' },
+        worldSizeM: { ...pair, description: 'Suggested world size of a card (width, height) in metres.' },
+        alphaMode: enumOf('opaque', 'alpha-test', 'alpha-blend'), alphaTest: { type: 'number', minimum: 0, maximum: 1 },
+        colorMultiplier: hex, colorMultiplierRange: { type: 'array', items: hex },
+        surfaces: { type: 'array', items: str, minItems: 1 },
+        nearFar: { type: 'object' }, anisotropy: int, mipmaps: bool, notes: { type: 'array', items: str },
+      },
+    },
+    review: {
+      type: 'object', additionalProperties: false, required: ['visual', 'reviewedBy', 'reviewedAt'],
+      properties: {
+        visual: enumOf('pass', 'pass-with-notes', 'fail'),
+        seamless: enumOf('pass', 'fail', 'not-applicable'),
+        alphaEdges: enumOf('pass', 'fail', 'not-applicable'),
+        styleConsistency: enumOf('pass', 'pass-with-notes', 'fail'),
+        minification: enumOf('pass', 'pass-with-notes', 'fail'),
+        notes: { type: 'array', items: str }, reviewedBy: str, reviewedAt: str, metrics: { type: 'object' }, previews: { type: 'array', items: str },
+      },
+    },
+    restrictions: { type: 'array', items: str }, knownIssues: { type: 'array', items: str },
+    regeneration: { type: 'object', additionalProperties: false, required: ['reasons', 'prompt'], properties: { reasons: { type: 'array', items: str, minItems: 1 }, prompt: str, negative: str, size: size2 } },
+  },
+}
+
 const schema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'https://saunter.local/schemas/phase04.schema.json',
-  title: 'Saunter Phase 04 data schemas (04B)', description: 'Extends the Phase 04A proposal. Each record type is a $defs entry; files name their type with $type or are validated by folder.',
+  title: 'Saunter Phase 04 data schemas (04B, 04C)', description: 'Extends the Phase 04A proposal. Each record type is a $defs entry; files name their type with $type or are validated by folder.',
   $defs: d,
 }
 fs.mkdirSync('data-src/phase04/schemas', { recursive: true })

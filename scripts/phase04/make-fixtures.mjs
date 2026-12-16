@@ -122,3 +122,6 @@ inv('triangle-count-mismatch', ['record.triangles-mismatch'], [prov('prov-fixtur
 inv('schema-bad-override', ['schema'], [{ $type: 'BuildingOverride', groupIds: ['way 12'], collision: 'mesh', scale3: [1, 0, 1] }], 'Malformed BuildingOverride.')
 inv('schema-bad-region', ['schema'], [{ $type: 'RegionProfile', schemaVersion: 1, id: 'Bad Id', label: 'x', evidenceDefault: 'measured', sources: [], storeyHeightM: [3], groundStoreyHeightM: [3, 4], palettes: { wall: [{ value: 'white', weight: 1 }] }, typologyRules: [], typologies: {} }], 'Malformed RegionProfile.')
 console.log('fixtures written:', fs.readdirSync(path.join(DIR, 'valid')).length, 'valid,', fs.readdirSync(path.join(DIR, 'invalid')).length, 'invalid,', Object.keys(glbs).length + 1, 'GLBs')
+
+// Phase 04C-A: TextureAsset fixtures live in the same folders (the rmSync above removed them)
+await import('./make-texture-fixtures.mjs')
