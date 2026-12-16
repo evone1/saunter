@@ -11,7 +11,7 @@
 | ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
 |---|---|---|---|---|---|---|---|
 | 04C-B | SceneChunk 架構設計：分區載入資料格式；載入、卸載、預載、LOD、資源所有權與取消機制；保留 GIS、碰撞、POI 與探索進度；與 Codex 確定介面契約 | Claude | 完成（Codex 已確認） | — | `docs/phase-04c-streaming-contract.md`、`data-src/phase04/schemas/`、`data-src/phase04/chunks/`、`scripts/phase04c/`（匯出、閘門、參考策略） | — | `claude/phase04c` |
-| 04C-C | RegionProfile 擴充：建立第二個地區樣板；驗證生成規則不依賴小琉球地名；保留逐欄位證據與推估標示；不修改正式渲染幾何 | Claude | 可開始 | — | `data-src/phase04/region-profiles/`、`src/scene/phase04b/{types,recipe}.ts`、測試腳本 | — | `claude/phase04c` |
+| 04C-C | RegionProfile 擴充：建立第二個地區樣板；驗證生成規則不依賴小琉球地名；保留逐欄位證據與推估標示；不修改正式渲染幾何 | Claude | 完成（[報告](phase-04c-region-template.md)；樣板只在 data-src，未上線） | — | `data-src/phase04/region-profiles/`、`src/scene/phase04b/{types,recipe}.ts`、測試腳本 | — | `claude/phase04c` |
 | 04C-F | SceneChunk 執行期實作：依 04C-B 契約實作分區載入、預載、延遲卸載、LOD、資源釋放；優化首次可探索時間；驗證整張圖塊的效能（平均 FPS ≥ 60，並檢查 P99、1% low、長幀、記憶體） | Codex | 進行中 | 04C-B | `islandScene.ts`（共用，需鎖定）、`architecture.ts`、`src/scene/phase04b/index.ts`（與 Claude 協調）、`scripts/phase04b/benchmark.mjs` | Codex 鎖定 islandScene.ts、SceneCanvas.vue 載入與更新至 04C-F 交付 | `codex/phase04c` |
 
 **交付順序**

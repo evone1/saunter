@@ -8,10 +8,35 @@
 | 子階段 | 狀態 | Commit | 主要文件 |
 |---|---|---|---|
 | 04C-A 手繪素材處理 | 完成，已交付 develop | 5c3e9c4（內容）＋協調 commit | `phase-04c-asset-audit.md`、`phase-04c-asset-handoff.md` |
-| 04C-B SceneChunk 串流契約 | 完成，已交付 develop，等 Codex 確認 | 5c4a541（內容）＋協調 commit | `phase-04c-streaming-contract.md` |
-| 04C-C 第二地區樣板 | 未開始 | — | — |
+| 04C-B SceneChunk 串流契約 | 完成，Codex 已確認（f7680b8），04C-F 進行中 | 5c4a541、8313886（重試規則釐清） | `phase-04c-streaming-contract.md` |
+| 04C-C 第二地區樣板 | 完成，已交付 develop | d3edf8b | `phase-04c-region-template.md` |
 
-## 04C-B SceneChunk 串流契約（完成，等 Codex 確認）
+## 04C-C 第二地區樣板（完成）
+
+**已完成**
+- `taiwan-west-coast-fishing-village-v1`（草稿，只在 data-src）。
+- 合成漁村 GIS（69 棟，標記 synthetic）。
+- `recipe.ts` 去除地區相依（資料來源參數化、catch-all fallback、廟宇改看 module），正式輸出逐位元組不變（1919 棟）。
+- `synthetic` 證據類型與閘門。
+- 離線執行器：重現執行期 pilot set 35/35。
+- 兩張示意預覽。
+
+**測試**
+- `test-region` 27/27。
+- `test-gate` 66/66。
+- `test-chunks` 78/78。
+- `validate` 32 筆、0 BLOCK。
+- `test-overrides` 12/12。
+- vue-tsc 14、build、scene:check 11。
+- UI QA 與 03E-4C 回歸未重跑：執行期 recipe 輸出已證明逐位元組相同，渲染程式未改。
+
+**已知事項**
+- 騎樓規則對 4–5 m 寬的連棟透天永遠不成立（正式 2.9%、合成 0%），只記錄、不修改。
+- 新街道家具與植栽標 `needs-asset`。
+
+**接續方式**：`node scripts/phase04c/test-region.mjs && python scripts/phase04c/region_preview.py`
+
+## 04C-B SceneChunk 串流契約（完成，Codex 已確認）
 
 **已完成**
 - 實測載入階段（`probe-load-stages.mjs`）：

@@ -1,0 +1,322 @@
+{
+  "$type": "Bundle",
+  "note": "Recipes generated from synthetic GIS submitted as a dataset",
+  "expect": "block",
+  "expectCodes": [
+    "evidence.synthetic-in-dataset"
+  ],
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-fixture-synthetic",
+      "assetKind": "produced-work",
+      "inputs": [
+        {
+          "kind": "manual",
+          "id": "synthetic-fishing-village-v1",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "project-owned"
+      ],
+      "outputLicense": "project-owned",
+      "attribution": "synthetic test data",
+      "tools": [
+        {
+          "name": "saunter-phase04b-procedural",
+          "version": "saunter-phase04b-procedural-v1",
+          "license": "project-owned",
+          "kind": "deterministic"
+        }
+      ],
+      "aiUsed": false,
+      "aiFields": [],
+      "createdAt": "2026-12-16",
+      "createdBy": "scripts/phase04/make-region-fixtures.mjs"
+    },
+    {
+      "$type": "BuildingRecipeSet",
+      "schemaVersion": 1,
+      "tileId": "synthetic:synthetic-fishing-village-v1",
+      "regionProfileId": "taiwan-west-coast-fishing-village-v1",
+      "styleProfileId": "painted-coast-v1",
+      "generator": "saunter-phase04b-procedural-v1",
+      "provenanceId": "prov-fixture-synthetic",
+      "recipes": {
+        "synthetic:way:1": {
+          "$type": "BuildingRecipe",
+          "schemaVersion": 1,
+          "geographicFeatureId": "synthetic:way:1",
+          "tileId": "synthetic:synthetic-fishing-village-v1",
+          "regionProfileId": "taiwan-west-coast-fishing-village-v1",
+          "styleProfileId": "painted-coast-v1",
+          "seed": 1141209100,
+          "generator": "saunter-phase04b-procedural-v1",
+          "footprint": {
+            "value": "synthetic",
+            "evidence": {
+              "kind": "synthetic",
+              "reference": "synthetic-fishing-village-v1"
+            }
+          },
+          "typology": {
+            "value": "fishery-shed",
+            "evidence": {
+              "kind": "synthetic",
+              "reference": "synthetic-fishing-village-v1"
+            }
+          },
+          "module": "shed",
+          "storeys": {
+            "value": 1,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "groundStoreyHeightM": {
+            "value": 3.68,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "storeyHeightM": {
+            "value": 3.09,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "roof": {
+            "value": "gabled-metal",
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "frontEdge": {
+            "value": 0,
+            "evidence": {
+              "kind": "synthetic",
+              "reference": "synthetic-fishing-village-v1"
+            },
+            "note": "nearest road edge (GIS)"
+          },
+          "arcade": {
+            "value": null,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "balconies": {
+            "value": null,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "groundFloor": {
+            "value": "open",
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "grilles": {
+            "value": false,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "wallFinish": {
+            "value": "metal",
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "palette": {
+            "value": {
+              "wall": "#e5e1d8",
+              "trim": "#cfcabe",
+              "plinth": "#8f8a80",
+              "door": "#6b4f3c",
+              "shutter": "#b7b3a8",
+              "roof": "#b45a44",
+              "awning": "#b85d4a",
+              "tank": "#d0d4d5",
+              "accent": "#8a9590"
+            },
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "rooftop": {
+            "value": {
+              "waterTanks": 0,
+              "stairHousing": false
+            },
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "airConditioners": {
+            "value": 0,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "awning": {
+            "value": false,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "pipes": {
+            "value": false,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "signFrame": {
+            "value": false,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          }
+        },
+        "synthetic:way:2": {
+          "$type": "BuildingRecipe",
+          "schemaVersion": 1,
+          "geographicFeatureId": "synthetic:way:2",
+          "tileId": "synthetic:synthetic-fishing-village-v1",
+          "regionProfileId": "taiwan-west-coast-fishing-village-v1",
+          "styleProfileId": "painted-coast-v1",
+          "seed": 1191541957,
+          "generator": "saunter-phase04b-procedural-v1",
+          "footprint": {
+            "value": "synthetic",
+            "evidence": {
+              "kind": "synthetic",
+              "reference": "synthetic-fishing-village-v1"
+            }
+          },
+          "typology": {
+            "value": "fishery-shed",
+            "evidence": {
+              "kind": "synthetic",
+              "reference": "synthetic-fishing-village-v1"
+            }
+          },
+          "module": "shed",
+          "storeys": {
+            "value": 1,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "groundStoreyHeightM": {
+            "value": 3.68,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "storeyHeightM": {
+            "value": 3.07,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "roof": {
+            "value": "gabled-metal",
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "frontEdge": {
+            "value": 0,
+            "evidence": {
+              "kind": "synthetic",
+              "reference": "synthetic-fishing-village-v1"
+            },
+            "note": "nearest road edge (GIS)"
+          },
+          "arcade": {
+            "value": null,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "balconies": {
+            "value": null,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "groundFloor": {
+            "value": "open",
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "grilles": {
+            "value": false,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "wallFinish": {
+            "value": "metal",
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "palette": {
+            "value": {
+              "wall": "#e9e1cf",
+              "trim": "#cfcabe",
+              "plinth": "#8f8a80",
+              "door": "#6b4f3c",
+              "shutter": "#a7aeb0",
+              "roof": "#b45a44",
+              "awning": "#d2b36a",
+              "tank": "#d0d4d5",
+              "accent": "#5b84a6"
+            },
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "rooftop": {
+            "value": {
+              "waterTanks": 0,
+              "stairHousing": false
+            },
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "airConditioners": {
+            "value": 0,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "awning": {
+            "value": false,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "pipes": {
+            "value": false,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          },
+          "signFrame": {
+            "value": false,
+            "evidence": {
+              "kind": "regional-template"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

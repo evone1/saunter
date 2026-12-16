@@ -1,7 +1,7 @@
 // Phase 04B: data types shared by the region/style-driven procedural architecture.
 // Region-specific rules live in RegionProfile JSON, never in this generic code.
 
-export type EvidenceKind='gis'|'gis-traced'|'measured'|'photo-checked'|'ai-estimated'|'regional-template'|'data-inferred'|'manual'|'unknown'
+export type EvidenceKind='gis'|'gis-traced'|'measured'|'photo-checked'|'ai-estimated'|'regional-template'|'data-inferred'|'manual'|'synthetic'|'unknown'
 export type Evidence={kind:EvidenceKind;reference?:string}
 export type Claim<T>={value:T;evidence:Evidence;confidence?:number;note?:string}
 export type Weighted<T>={value:T;weight:number}[]
@@ -43,7 +43,7 @@ export type StyleProfile={
 export type BuildingRecipe={
   $type?:'BuildingRecipe'; schemaVersion:1; geographicFeatureId:string; tileId:string
   regionProfileId:string; styleProfileId:string; seed:number; generator:string
-  footprint:Claim<'osm'>; typology:Claim<string>; module:TypologySpec['module']
+  footprint:Claim<'osm'|'synthetic'>; typology:Claim<string>; module:TypologySpec['module']
   storeys:Claim<number>; groundStoreyHeightM:Claim<number>; storeyHeightM:Claim<number>
   roof:Claim<RoofKind>; frontEdge:Claim<number|null>
   arcade:Claim<{depthM:number}|null>; balconies:Claim<{storeys:number[];depthM:number;railing:Railing}|null>

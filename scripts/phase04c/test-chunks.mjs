@@ -106,7 +106,7 @@ ok(worst <= index.budgets.scene.nearTriangles, `harbor: near triangles at any ch
 const so = spawnOrder(index, centre(dense))
 ok(so[0] === dense.chunkId, 'spawn chunk is built first')
 ok(frameBudget(index, { moving: true, lastFrameMs: 8 }) === 4 && frameBudget(index, { moving: false, lastFrameMs: 8 }) === 8 && frameBudget(index, { moving: true, lastFrameMs: 30 }) === 2, 'frame budget: 4 ms moving, 8 ms idle, 2 ms after a slow frame')
-ok(retryDelayS(0) === 1 && retryDelayS(2) === 16 && retryDelayS(3) === null, 'failed builds retry after 1/4/16 s then stay on massing')
+ok(retryDelayS(1) === 1 && retryDelayS(2) === 4 && retryDelayS(3) === null, 'failed builds retry after 1 s / 4 s and are abandoned on the 3rd failure (massing stays)')
 // state machine
 let illegal = 0
 try { transition('ready', 'built') } catch { illegal++ }
