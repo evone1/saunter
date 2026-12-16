@@ -7,3 +7,8 @@
 - 開發模式 phase04b=tile&phase04c-stream=on，另加 phase04e=on 才開白沙港全格手繪。索引缺失回一次建立。chunk-failure=on 僅供故障測試。關閉用 phase04c-stream=off，移除參數回正式版。04B pilot 與 04C-E 原型仍獨立。
 - 首輪 CPU 側錄見 artifacts/phase04c/04c-f/profile-*.json，熱點有紋理上傳、岸距查詢、地表裁切、角色蒙皮。將地表視覺網格和細部上色分幀延後，整格碰撞保持同步。地表邊界用完整含洞線段索引，只有整個包圍圓在陸地內才略過土地裁切。
 - 測試使用 5183 和 9253，SAUNTER_DEV_URL=http://127.0.0.1:5183/、SAUNTER_CDP_PORT=9253。node scripts/phase04c/benchmark-f.mjs 按輪、設定與測項即時落盤，完成標記 complete=true 的檔不重跑。probe-* 為短測，不進入驗收。正式建置通過，vue-tsc 暫為 11 項。尚待三輪量測、快速取消與卸載、跨圖幅、碰撞、UI、最終結論。
+## 2026-12-16｜跨幅相依修正
+
+- 在 1ba65c6 完成三輪九組的 perf、白沙港 52 區覆蓋、故障注入與正式版回歸。比較 04B 整格與串流冷載 17.19 → 9.99 秒，P99 與長幀未過。初次跨幅測試發現兩幅退回一次建立，保留 lifecycle-before-fragments.json 和 resources-before-fragments.json。
+- src/scene/streaming/buildings.ts、islandScene.ts 新增只讀執行期篩選，與 buildStructure 對 <0.05 m² 碎片的規則相同，白沙港不經篩選。reefShelf.ts 僅補裁切型別。相同 vue-tsc 基準 14，現在 9。npm run build 通過。原索引與來源未改。
+- 重跑 lifecycle-f、regress-f stream。UI 初次 26/27，轉場時搜尋輸入未送達，留檔 ui-before-wait.json，下一步重測 UI、確認卸載及更新驗收結論。

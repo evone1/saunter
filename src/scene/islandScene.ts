@@ -1,6 +1,6 @@
 import {segmentIndex} from './geography'
 import {createChunkStreamer} from './streaming/streamer'
-import {buildingBuilder,loadIndex,validOwners} from './streaming/buildings'
+import {buildingBuilder,loadIndex,runtimeIndex} from './streaming/buildings'
 import {createCache} from './streaming/cache'
 import {createMassing} from './streaming/massing'
 import type {StreamView} from './streaming/types'
@@ -69,7 +69,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const structure=buildStructure(geography,streetSliceSpec(tileId),useGroundArt)
   await step('structure','roads')
   const candidate=await pendingIndex
-  const index=candidate&&validOwners(candidate,structure)?candidate:undefined
+  const index=candidate&&runtimeIndex(candidate,geography,structure)
   if(candidate&&!index)console.warn('SceneChunk ownership mismatch, using legacy tile')
   const deferred=!!index&&!!hooks.deferDetails
   if(index){

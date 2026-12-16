@@ -5,7 +5,7 @@ import type {BuildInput} from '../phase04b/building'
 import type {BuildingRecipe} from '../phase04b/types'
 import {loadPaint,paintings} from '../phase04b/paint'
 import type {Geography} from '../geography'
-import type {Structure} from '../structure'
+import {signedArea,type Structure} from '../structure'
 import type {createMaterials} from '../materials'
 import type {ChunkBuilder,ResourceHandle,SceneChunkIndex} from './types'
 import type {Job,Reply} from './geometry.worker'
@@ -24,6 +24,23 @@ export async function loadIndex(tile:string,signal:AbortSignal){
       new Set(data.chunks.map(c=>c.chunkId)).size!==data.chunks.length)throw Error('Invalid index')
     return data
   }catch(e){if(!signal.aborted)console.warn('SceneChunk index fallback',e)}
+}
+// The exporter keeps sub-0.05 m² clipped fragments. Mirror buildStructure's
+// exclusion only in the runtime view. Any other mismatch still falls back.
+export function runtimeIndex(index:SceneChunkIndex,geo:Geography,structure:Structure){
+  if(validOwners(index,structure))return index
+  const fragments=new Set(geo.cell.buildings.filter(b=>{
+    const ring=b.geometry[0]
+    return ring?.length>=3&&Math.abs(signedArea(ring))<.05
+  }).map(b=>'osm:way:'+b.osmId))
+  const ids=index.chunks.flatMap(c=>c.buildings)
+  if(!fragments.size||new Set(ids).size!==ids.length)return
+  const chunks=index.chunks.map(c=>{
+    const buildings=c.buildings.filter(id=>!fragments.has(id))
+    return {...c,buildings,counts:{buildings:buildings.length}}
+  }).filter(c=>c.buildings.length)
+  const view={...index,chunks}
+  return validOwners(view,structure)?view:undefined
 }
 export function validOwners(index:SceneChunkIndex,structure:Structure){
   const ids=index.chunks.flatMap(c=>c.buildings),owners=new Set(ids)
