@@ -48,9 +48,25 @@ const TEMPLE = sections('temple.ts', [
 const FRAME = /phase04b[\\/](building|temple)\.ts:(\d+)/
 
 /** Patch Kit.add to record (component, batch key, triangles) for the kit currently being measured. */
+// Experiment E1 (harness only): for thin box members, drop the two smallest faces (end caps < 1 cm^2 ... 100 cm^2).
+// BoxGeometry index groups are +x,-x,+y,-y,+z,-z (6 indices each). No visible change at third-person distance.
+const capCache = new Map()
+function capless(geometry, matrix, maxCapM2) {
+  if (geometry.type !== 'BoxGeometry' || !matrix) return geometry
+  const e = matrix.elements, s = [0, 4, 8].map(o => Math.hypot(e[o], e[o + 1], e[o + 2]))
+  const areas = [s[1] * s[2], s[0] * s[2], s[0] * s[1]], axis = areas.indexOf(Math.min(...areas))
+  if (areas[axis] > maxCapM2) return geometry
+  if (!capCache.has(axis)) {
+    const g = geometry.clone(), idx = [...geometry.index.array].filter((_, i) => Math.floor(i / 12) !== axis)
+    g.setIndex(idx); capCache.set(axis, g)
+  }
+  return capCache.get(axis)
+}
+
 export function instrument(mod) {
   const proto = mod.Kit.prototype, original = proto.add
   proto.add = function (key, geometry, ...rest) {
+    if (this.__experiment?.capless) geometry = capless(geometry, rest[0], this.__experiment.capless)
     if (this.__log) {
       const g = geometry, n = (g.index ? g.index.count : g.getAttribute('position').count) / 3
       const m = FRAME.exec(new Error().stack.split('\n').slice(2).find(l => FRAME.test(l)) ?? '')
@@ -80,9 +96,9 @@ export function windowCells() {
 }
 
 /** Build one building with the real builder; returns triangles per component / batch, low (massing) triangles and timing. */
-export function measure(mod, style, ring, recipe, neighbours, capture) {
+export function measure(mod, style, ring, recipe, neighbours, capture, experiment) {
   const kit = new mod.Kit(style), low = new mod.Kit(style)
-  kit.__log = []
+  kit.__log = []; kit.__experiment = experiment
   if (capture) { kit.__capture = new Set(capture); kit.__points = [] }
   const input = { ring, base: 0, foundation: -0.18, recipe, party: mod.partyEdges(ring, neighbours) }
   const t0 = performance.now()
@@ -90,7 +106,10 @@ export function measure(mod, style, ring, recipe, neighbours, capture) {
   else if (recipe.module === 'shelter') mod.buildShelter(kit, low, input)
   else mod.buildTownhouse(kit, low, input)
   const ms = performance.now() - t0
-  const comp = {}, batch = {}
-  for (const [c, b, n] of kit.__log) { comp[c] = (comp[c] ?? 0) + n; batch[b] = (batch[b] ?? 0) + n }
-  return { triangles: kit.triangles(), low: low.triangles(), comp, batch, ms, input, points: kit.__points ?? [] }
+  const comp = {}, batch = {}, calls = {}
+  for (const [c, b, n] of kit.__log) { comp[c] = (comp[c] ?? 0) + n; batch[b] = (batch[b] ?? 0) + n; calls[c] = (calls[c] ?? 0) + 1 }
+  // real batches as the worker merges them (Kit.add redirects painted horizontal plaster to 'trim'; detail roles are separate)
+  const batches = {}
+  for (const [k, p] of [...kit.parts, ...kit.details]) if (p.pos.length) batches[k] = p.pos.length / 9
+  return { triangles: kit.triangles(), low: low.triangles(), comp, calls, batch, batches, ms, input, points: kit.__points ?? [] }
 }

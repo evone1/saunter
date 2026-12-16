@@ -1,0 +1,1112 @@
+{
+ "generatedBy": "scripts/phase04c/cost-analysis.mjs",
+ "region": "taiwan-subtropical-island-v1",
+ "style": "painted-coast-v1",
+ "buildings": 1919,
+ "tiles": 11,
+ "note": "Real Phase 04B/04C-E builders run in Node; painted mode mirrors src/scene/streaming/geometry.worker.ts. Build times are Node single-thread, for relative comparison only.",
+ "perBuilding": {
+  "painted": 3784.2,
+  "plain": 3591.2,
+  "e1": 2990.9,
+  "low": 15,
+  "p50": 3020,
+  "p95": 9766,
+  "max": 41731,
+  "meanMs": 78.92
+ },
+ "components": [
+  {
+   "component": "window-frame",
+   "triangles": 1866048,
+   "share": 0.257,
+   "perBuilding": 972.4,
+   "calls": 155504
+  },
+  {
+   "component": "grille",
+   "triangles": 1789356,
+   "share": 0.2464,
+   "perBuilding": 932.4,
+   "calls": 149113
+  },
+  {
+   "component": "window-reveal",
+   "triangles": 740830,
+   "share": 0.102,
+   "perBuilding": 386.1,
+   "calls": 208195
+  },
+  {
+   "component": "window-sill",
+   "triangles": 582288,
+   "share": 0.0802,
+   "perBuilding": 303.4,
+   "calls": 48524
+  },
+  {
+   "component": "balcony-railing",
+   "triangles": 477066,
+   "share": 0.0657,
+   "perBuilding": 248.6,
+   "calls": 39833
+  },
+  {
+   "component": "water-tank",
+   "triangles": 374444,
+   "share": 0.0516,
+   "perBuilding": 195.1,
+   "calls": 15239
+  },
+  {
+   "component": "bands-plinth",
+   "triangles": 282264,
+   "share": 0.0389,
+   "perBuilding": 147.1,
+   "calls": 23522
+  },
+  {
+   "component": "walls",
+   "triangles": 209962,
+   "share": 0.0289,
+   "perBuilding": 109.4,
+   "calls": 104981
+  },
+  {
+   "component": "parapet",
+   "triangles": 207240,
+   "share": 0.0285,
+   "perBuilding": 108,
+   "calls": 17270
+  },
+  {
+   "component": "shutter",
+   "triangles": 115012,
+   "share": 0.0158,
+   "perBuilding": 59.9,
+   "calls": 10511
+  },
+  {
+   "component": "temple-columns-beams",
+   "triangles": 103674,
+   "share": 0.0143,
+   "perBuilding": 54,
+   "calls": 1968
+  },
+  {
+   "component": "aircon",
+   "triangles": 102168,
+   "share": 0.0141,
+   "perBuilding": 53.2,
+   "calls": 8514
+  },
+  {
+   "component": "temple-roof",
+   "triangles": 99128,
+   "share": 0.0137,
+   "perBuilding": 51.7,
+   "calls": 2244
+  },
+  {
+   "component": "temple-ornaments",
+   "triangles": 63826,
+   "share": 0.0088,
+   "perBuilding": 33.3,
+   "calls": 739
+  },
+  {
+   "component": "door",
+   "triangles": 49134,
+   "share": 0.0068,
+   "perBuilding": 25.6,
+   "calls": 5172
+  },
+  {
+   "component": "pipes",
+   "triangles": 46200,
+   "share": 0.0064,
+   "perBuilding": 24.1,
+   "calls": 1925
+  },
+  {
+   "component": "temple-swallowtail",
+   "triangles": 40992,
+   "share": 0.0056,
+   "perBuilding": 21.4,
+   "calls": 3416
+  },
+  {
+   "component": "stair-housing",
+   "triangles": 29196,
+   "share": 0.004,
+   "perBuilding": 15.2,
+   "calls": 2433
+  },
+  {
+   "component": "temple-walls",
+   "triangles": 18834,
+   "share": 0.0026,
+   "perBuilding": 9.8,
+   "calls": 2092
+  },
+  {
+   "component": "roof-pitched",
+   "triangles": 16520,
+   "share": 0.0023,
+   "perBuilding": 8.6,
+   "calls": 3857
+  },
+  {
+   "component": "balcony",
+   "triangles": 13370,
+   "share": 0.0018,
+   "perBuilding": 7,
+   "calls": 1910
+  },
+  {
+   "component": "arcade",
+   "triangles": 6776,
+   "share": 0.0009,
+   "perBuilding": 3.5,
+   "calls": 658
+  },
+  {
+   "component": "roof-flat",
+   "triangles": 5803,
+   "share": 0.0008,
+   "perBuilding": 3,
+   "calls": 1416
+  },
+  {
+   "component": "roof-addition",
+   "triangles": 5584,
+   "share": 0.0008,
+   "perBuilding": 2.9,
+   "calls": 1047
+  },
+  {
+   "component": "awning",
+   "triangles": 5392,
+   "share": 0.0007,
+   "perBuilding": 2.8,
+   "calls": 1011
+  },
+  {
+   "component": "shelter",
+   "triangles": 5264,
+   "share": 0.0007,
+   "perBuilding": 2.7,
+   "calls": 447
+  },
+  {
+   "component": "sign",
+   "triangles": 3792,
+   "share": 0.0005,
+   "perBuilding": 2,
+   "calls": 316
+  },
+  {
+   "component": "temple-platform",
+   "triangles": 1584,
+   "share": 0.0002,
+   "perBuilding": 0.8,
+   "calls": 132
+  },
+  {
+   "component": "open-bay",
+   "triangles": 82,
+   "share": 0,
+   "perBuilding": 0,
+   "calls": 41
+  }
+ ],
+ "typologies": [
+  {
+   "typology": "detached-house",
+   "module": "townhouse",
+   "buildings": 991,
+   "mean": 3750,
+   "p50": 3312,
+   "p95": 7706,
+   "max": 14756,
+   "meanPlain": 3573,
+   "meanLow": 14,
+   "meanStoreys": 2.12,
+   "trianglesPerM2Footprint": 30.5,
+   "top": [
+    "grille 1210",
+    "window-frame 930",
+    "window-reveal 373",
+    "window-sill 293"
+   ]
+  },
+  {
+   "typology": "street-house",
+   "module": "townhouse",
+   "buildings": 428,
+   "mean": 2998,
+   "p50": 2659,
+   "p95": 5920,
+   "max": 12256,
+   "meanPlain": 2846,
+   "meanLow": 12,
+   "meanStoreys": 3,
+   "trianglesPerM2Footprint": 32.5,
+   "top": [
+    "window-frame 698",
+    "grille 599",
+    "balcony-railing 363",
+    "window-reveal 269"
+   ]
+  },
+  {
+   "typology": "large-block",
+   "module": "townhouse",
+   "buildings": 162,
+   "mean": 8477,
+   "p50": 7142,
+   "p95": 16030,
+   "max": 41731,
+   "meanPlain": 7826,
+   "meanLow": 35,
+   "meanStoreys": 2.4,
+   "trianglesPerM2Footprint": 12,
+   "top": [
+    "window-frame 2965",
+    "grille 1398",
+    "window-reveal 1174",
+    "window-sill 942"
+   ]
+  },
+  {
+   "typology": "metal-shed",
+   "module": "shed",
+   "buildings": 156,
+   "mean": 402,
+   "p50": 364,
+   "p95": 856,
+   "max": 1310,
+   "meanPlain": 347,
+   "meanLow": 11,
+   "meanStoreys": 1,
+   "trianglesPerM2Footprint": 14.5,
+   "top": [
+    "window-frame 135",
+    "shutter 98",
+    "window-reveal 64",
+    "window-sill 46"
+   ]
+  },
+  {
+   "typology": "bungalow",
+   "module": "townhouse",
+   "buildings": 70,
+   "mean": 1728,
+   "p50": 1532,
+   "p95": 4570,
+   "max": 5320,
+   "meanPlain": 1686,
+   "meanLow": 13,
+   "meanStoreys": 1.17,
+   "trianglesPerM2Footprint": 19.3,
+   "top": [
+    "grille 729",
+    "window-frame 410",
+    "window-reveal 169",
+    "window-sill 134"
+   ]
+  },
+  {
+   "typology": "temple",
+   "module": "temple",
+   "buildings": 33,
+   "mean": 9941,
+   "p50": 10186,
+   "p95": 10726,
+   "max": 10990,
+   "meanPlain": 10211,
+   "meanLow": 11,
+   "meanStoreys": 1,
+   "trianglesPerM2Footprint": 77.1,
+   "top": [
+    "temple-columns-beams 3142",
+    "temple-roof 3004",
+    "temple-ornaments 1934",
+    "temple-swallowtail 1242"
+   ]
+  },
+  {
+   "typology": "shophouse",
+   "module": "townhouse",
+   "buildings": 33,
+   "mean": 5365,
+   "p50": 3694,
+   "p95": 16358,
+   "max": 22657,
+   "meanPlain": 5035,
+   "meanLow": 18,
+   "meanStoreys": 2.52,
+   "trianglesPerM2Footprint": 27,
+   "top": [
+    "window-frame 1496",
+    "grille 1237",
+    "window-reveal 579",
+    "balcony-railing 565"
+   ]
+  },
+  {
+   "typology": "guesthouse",
+   "module": "townhouse",
+   "buildings": 30,
+   "mean": 6499,
+   "p50": 5412,
+   "p95": 18099,
+   "max": 24401,
+   "meanPlain": 6088,
+   "meanLow": 20,
+   "meanStoreys": 3.33,
+   "trianglesPerM2Footprint": 26.8,
+   "top": [
+    "window-frame 2200",
+    "balcony-railing 1174",
+    "window-reveal 835",
+    "window-sill 665"
+   ]
+  },
+  {
+   "typology": "open-shelter",
+   "module": "shelter",
+   "buildings": 16,
+   "mean": 361,
+   "p50": 286,
+   "p95": 826,
+   "max": 922,
+   "meanPlain": 414,
+   "meanLow": 5,
+   "meanStoreys": 1,
+   "trianglesPerM2Footprint": 6.6,
+   "top": [
+    "shelter 329",
+    "roof-pitched 32"
+   ]
+  }
+ ],
+ "top": [
+  {
+   "id": "osm:way:679340664",
+   "tile": "3826-E184000-N2472000",
+   "typology": "large-block",
+   "storeys": 2,
+   "area": 3008.4,
+   "triangles": 41731,
+   "top": [
+    "grille 23316",
+    "window-frame 9312",
+    "window-reveal 3772"
+   ]
+  },
+  {
+   "id": "osm:way:679340664",
+   "tile": "3826-E185000-N2471000",
+   "typology": "large-block",
+   "storeys": 2,
+   "area": 3008.4,
+   "triangles": 40167,
+   "top": [
+    "grille 23112",
+    "window-frame 8580",
+    "window-reveal 3420"
+   ]
+  },
+  {
+   "id": "osm:way:679340664",
+   "tile": "3826-E185000-N2472000",
+   "typology": "large-block",
+   "storeys": 2,
+   "area": 3008.4,
+   "triangles": 37871,
+   "top": [
+    "grille 20808",
+    "window-frame 8508",
+    "window-reveal 3420"
+   ]
+  },
+  {
+   "id": "osm:way:1223119405",
+   "tile": "3826-E184000-N2470000",
+   "typology": "large-block",
+   "storeys": 3,
+   "area": 2165.1,
+   "triangles": 35102,
+   "top": [
+    "grille 15888",
+    "window-frame 9564",
+    "window-reveal 3880"
+   ]
+  },
+  {
+   "id": "osm:way:674466775",
+   "tile": "3826-E185000-N2472000",
+   "typology": "guesthouse",
+   "storeys": 4,
+   "area": 893.1,
+   "triangles": 24401,
+   "top": [
+    "balcony-railing 11232",
+    "window-frame 6480",
+    "window-reveal 2438"
+   ]
+  },
+  {
+   "id": "osm:way:1223190713",
+   "tile": "3826-E183000-N2470000",
+   "typology": "shophouse",
+   "storeys": 2,
+   "area": 1169.1,
+   "triangles": 22657,
+   "top": [
+    "grille 10656",
+    "window-frame 4500",
+    "balcony-railing 2280"
+   ]
+  },
+  {
+   "id": "osm:way:547240786",
+   "tile": "3826-E186000-N2472000",
+   "typology": "shophouse",
+   "storeys": 4,
+   "area": 1225.1,
+   "triangles": 22134,
+   "top": [
+    "balcony-railing 12060",
+    "window-frame 5208",
+    "window-reveal 1996"
+   ]
+  },
+  {
+   "id": "osm:way:1223147472",
+   "tile": "3826-E184000-N2470000",
+   "typology": "large-block",
+   "storeys": 3,
+   "area": 1336.9,
+   "triangles": 21534,
+   "top": [
+    "window-frame 9492",
+    "window-reveal 3860",
+    "window-sill 3168"
+   ]
+  },
+  {
+   "id": "osm:way:1223199302",
+   "tile": "3826-E183000-N2470000",
+   "typology": "large-block",
+   "storeys": 3,
+   "area": 688,
+   "triangles": 20922,
+   "top": [
+    "grille 8556",
+    "window-frame 4908",
+    "window-reveal 1976"
+   ]
+  },
+  {
+   "id": "osm:way:674674598",
+   "tile": "3826-E184000-N2471000",
+   "typology": "guesthouse",
+   "storeys": 4,
+   "area": 835.7,
+   "triangles": 18099,
+   "top": [
+    "window-frame 6228",
+    "balcony-railing 5724",
+    "window-reveal 2394"
+   ]
+  },
+  {
+   "id": "osm:way:1223210093",
+   "tile": "3826-E184000-N2469000",
+   "typology": "large-block",
+   "storeys": 2,
+   "area": 678.1,
+   "triangles": 17079,
+   "top": [
+    "grille 8724",
+    "window-frame 3384",
+    "window-reveal 1416"
+   ]
+  },
+  {
+   "id": "osm:way:1223377413",
+   "tile": "3826-E185000-N2470000",
+   "typology": "large-block",
+   "storeys": 3,
+   "area": 472.5,
+   "triangles": 16905,
+   "top": [
+    "grille 7380",
+    "window-frame 4188",
+    "window-reveal 1658"
+   ]
+  }
+ ],
+ "batches": [
+  {
+   "batch": "metal",
+   "buildings": 1911,
+   "triangles": 4913876,
+   "chunksWithIt": 309
+  },
+  {
+   "batch": "trim",
+   "buildings": 1868,
+   "triangles": 1215880,
+   "chunksWithIt": 301
+  },
+  {
+   "batch": "plaster",
+   "buildings": 1874,
+   "triangles": 298182,
+   "chunksWithIt": 302
+  },
+  {
+   "batch": "ornament",
+   "buildings": 327,
+   "triangles": 220896,
+   "chunksWithIt": 178
+  },
+  {
+   "batch": "stone",
+   "buildings": 1799,
+   "triangles": 170372,
+   "chunksWithIt": 307
+  },
+  {
+   "batch": "tile",
+   "buildings": 598,
+   "triangles": 119742,
+   "chunksWithIt": 196
+  },
+  {
+   "batch": "wood",
+   "buildings": 1625,
+   "triangles": 82118,
+   "chunksWithIt": 289
+  },
+  {
+   "batch": "window",
+   "buildings": 1858,
+   "triangles": 64888,
+   "chunksWithIt": 300
+  },
+  {
+   "batch": "tile-roof",
+   "buildings": 327,
+   "triangles": 43262,
+   "chunksWithIt": 178
+  },
+  {
+   "batch": "concrete",
+   "buildings": 1537,
+   "triangles": 40075,
+   "chunksWithIt": 287
+  },
+  {
+   "batch": "dark",
+   "buildings": 1530,
+   "triangles": 38894,
+   "chunksWithIt": 292
+  },
+  {
+   "batch": "brick",
+   "buildings": 223,
+   "triangles": 32628,
+   "chunksWithIt": 140
+  },
+  {
+   "batch": "metal-wall",
+   "buildings": 483,
+   "triangles": 8496,
+   "chunksWithIt": 187
+  },
+  {
+   "batch": "awning",
+   "buildings": 337,
+   "triangles": 5392,
+   "chunksWithIt": 148
+  },
+  {
+   "batch": "metal-roof",
+   "buildings": 573,
+   "triangles": 4572,
+   "chunksWithIt": 202
+  },
+  {
+   "batch": "glass",
+   "buildings": 735,
+   "triangles": 2338,
+   "chunksWithIt": 218
+  },
+  {
+   "batch": "beam",
+   "buildings": 38,
+   "triangles": 152,
+   "chunksWithIt": 34
+  },
+  {
+   "batch": "ridge",
+   "buildings": 33,
+   "triangles": 66,
+   "chunksWithIt": 31
+  }
+ ],
+ "chunks": {
+  "count": 310,
+  "triangles": {
+   "max": 109924,
+   "p95": 78138,
+   "p50": 15299,
+   "mean": 23574
+  },
+  "trianglesE1": {
+   "max": 84376,
+   "p95": 61564,
+   "p50": 12109,
+   "mean": 18624
+  },
+  "drawCalls": {
+   "max": 18,
+   "p95": 16,
+   "p50": 13,
+   "mean": 13
+  },
+  "vertexMB": {
+   "max": 13.84,
+   "p95": 9.84,
+   "p50": 1.93,
+   "mean": 3
+  },
+  "low": {
+   "max": 486,
+   "p95": 344,
+   "p50": 55,
+   "mean": 93
+  },
+  "buildings": {
+   "max": 42,
+   "p95": 21,
+   "p50": 3,
+   "mean": 6
+  },
+  "overCallBudget16": 14,
+  "overTriBudget160k": 0,
+  "estimateVsMeasured": {
+   "meanRatio": 1.119,
+   "worstUnder": 0.079
+  },
+  "heaviest": [
+   {
+    "tile": "3826-E184000-N2471000",
+    "chunkId": "3826-c125-E184750-N2471375",
+    "groupId": "3826-c250-E184750-N2471250",
+    "buildings": 30,
+    "missing": 0,
+    "triangles": 109924,
+    "trianglesPlain": 104992,
+    "trianglesE1": 84376,
+    "low": 372,
+    "drawCalls": 16,
+    "vertexBytes": 14509968,
+    "buildMs": 2044.6,
+    "estimate": {
+     "triangles": 90300,
+     "buildMs": 195,
+     "drawCalls": 15
+    }
+   },
+   {
+    "tile": "3826-E183000-N2469000",
+    "chunkId": "3826-c125-E183750-N2469500",
+    "groupId": "3826-c250-E183750-N2469500",
+    "buildings": 42,
+    "missing": 0,
+    "triangles": 105548,
+    "trianglesPlain": 100340,
+    "trianglesE1": 82892,
+    "low": 486,
+    "drawCalls": 16,
+    "vertexBytes": 13932336,
+    "buildMs": 1934.5,
+    "estimate": {
+     "triangles": 126420,
+     "buildMs": 273,
+     "drawCalls": 15
+    }
+   },
+   {
+    "tile": "3826-E186000-N2472000",
+    "chunkId": "3826-c125-E186125-N2472750",
+    "groupId": "3826-c250-E186000-N2472750",
+    "buildings": 34,
+    "missing": 0,
+    "triangles": 105144,
+    "trianglesPlain": 100716,
+    "trianglesE1": 81936,
+    "low": 364,
+    "drawCalls": 16,
+    "vertexBytes": 13879008,
+    "buildMs": 2073.8,
+    "estimate": {
+     "triangles": 102340,
+     "buildMs": 221,
+     "drawCalls": 15
+    }
+   },
+   {
+    "tile": "3826-E186000-N2472000",
+    "chunkId": "3826-c125-E186750-N2472250",
+    "groupId": "3826-c250-E186750-N2472250",
+    "buildings": 37,
+    "missing": 0,
+    "triangles": 103467,
+    "trianglesPlain": 97407,
+    "trianglesE1": 81635,
+    "low": 430,
+    "drawCalls": 16,
+    "vertexBytes": 13657644,
+    "buildMs": 2177.5,
+    "estimate": {
+     "triangles": 111370,
+     "buildMs": 241,
+     "drawCalls": 15
+    }
+   },
+   {
+    "tile": "3826-E186000-N2472000",
+    "chunkId": "3826-c125-E186625-N2472375",
+    "groupId": "3826-c250-E186500-N2472250",
+    "buildings": 38,
+    "missing": 0,
+    "triangles": 100435,
+    "trianglesPlain": 95155,
+    "trianglesE1": 79663,
+    "low": 416,
+    "drawCalls": 16,
+    "vertexBytes": 13257420,
+    "buildMs": 2179.9,
+    "estimate": {
+     "triangles": 114380,
+     "buildMs": 247,
+     "drawCalls": 15
+    }
+   },
+   {
+    "tile": "3826-E186000-N2472000",
+    "chunkId": "3826-c125-E186875-N2472000",
+    "groupId": "3826-c250-E186750-N2472000",
+    "buildings": 34,
+    "missing": 0,
+    "triangles": 100044,
+    "trianglesPlain": 95424,
+    "trianglesE1": 78088,
+    "low": 391,
+    "drawCalls": 16,
+    "vertexBytes": 13205808,
+    "buildMs": 2327.5,
+    "estimate": {
+     "triangles": 102340,
+     "buildMs": 221,
+     "drawCalls": 15
+    }
+   },
+   {
+    "tile": "3826-E186000-N2471000",
+    "chunkId": "3826-c125-E186750-N2471750",
+    "groupId": "3826-c250-E186750-N2471750",
+    "buildings": 24,
+    "missing": 0,
+    "triangles": 98378,
+    "trianglesPlain": 94202,
+    "trianglesE1": 75270,
+    "low": 300,
+    "drawCalls": 15,
+    "vertexBytes": 12985896,
+    "buildMs": 1980.6,
+    "estimate": {
+     "triangles": 72240,
+     "buildMs": 156,
+     "drawCalls": 15
+    }
+   },
+   {
+    "tile": "3826-E186000-N2471000",
+    "chunkId": "3826-c125-E186750-N2471875",
+    "groupId": "3826-c250-E186750-N2471750",
+    "buildings": 35,
+    "missing": 0,
+    "triangles": 95551,
+    "trianglesPlain": 90151,
+    "trianglesE1": 76423,
+    "low": 419,
+    "drawCalls": 16,
+    "vertexBytes": 12612732,
+    "buildMs": 2076.3,
+    "estimate": {
+     "triangles": 105350,
+     "buildMs": 228,
+     "drawCalls": 15
+    }
+   },
+   {
+    "tile": "3826-E185000-N2470000",
+    "chunkId": "3826-c125-E185250-N2470625",
+    "groupId": "3826-c250-E185250-N2470500",
+    "buildings": 17,
+    "missing": 0,
+    "triangles": 91719,
+    "trianglesPlain": 85647,
+    "trianglesE1": 71507,
+    "low": 341,
+    "drawCalls": 16,
+    "vertexBytes": 12106908,
+    "buildMs": 2094.6,
+    "estimate": {
+     "triangles": 51170,
+     "buildMs": 111,
+     "drawCalls": 15
+    }
+   },
+   {
+    "tile": "3826-E186000-N2472000",
+    "chunkId": "3826-c125-E186875-N2472125",
+    "groupId": "3826-c250-E186750-N2472000",
+    "buildings": 27,
+    "missing": 0,
+    "triangles": 86908,
+    "trianglesPlain": 82540,
+    "trianglesE1": 68256,
+    "low": 348,
+    "drawCalls": 16,
+    "vertexBytes": 11471856,
+    "buildMs": 1844.5,
+    "estimate": {
+     "triangles": 81270,
+     "buildMs": 176,
+     "drawCalls": 15
+    }
+   }
+  ]
+ },
+ "groups": {
+  "count": 135,
+  "triangles": {
+   "max": 271601,
+   "p95": 159067,
+   "p50": 32556,
+   "mean": 54132
+  },
+  "drawCalls": {
+   "max": 18,
+   "p95": 18,
+   "p50": 15,
+   "mean": 14
+  },
+  "low": {
+   "max": 1118,
+   "p95": 766,
+   "p50": 98,
+   "mean": 213
+  },
+  "buildings": {
+   "max": 92,
+   "p95": 47,
+   "p50": 7,
+   "mean": 14
+  },
+  "heaviest": [
+   {
+    "tile": "3826-E186000-N2472000",
+    "groupId": "3826-c250-E186750-N2472250",
+    "chunks": 4,
+    "buildings": 92,
+    "triangles": 271601,
+    "low": 1118,
+    "drawCalls": 16
+   },
+   {
+    "tile": "3826-E186000-N2471000",
+    "groupId": "3826-c250-E186750-N2471750",
+    "chunks": 4,
+    "buildings": 85,
+    "triangles": 265497,
+    "low": 1063,
+    "drawCalls": 16
+   },
+   {
+    "tile": "3826-E186000-N2472000",
+    "groupId": "3826-c250-E186750-N2472000",
+    "chunks": 4,
+    "buildings": 78,
+    "triangles": 257994,
+    "low": 1011,
+    "drawCalls": 18
+   },
+   {
+    "tile": "3826-E183000-N2470000",
+    "groupId": "3826-c250-E183750-N2470000",
+    "chunks": 4,
+    "buildings": 56,
+    "triangles": 237884,
+    "low": 1064,
+    "drawCalls": 16
+   },
+   {
+    "tile": "3826-E184000-N2471000",
+    "groupId": "3826-c250-E184750-N2471250",
+    "chunks": 4,
+    "buildings": 59,
+    "triangles": 198354,
+    "low": 775,
+    "drawCalls": 16
+   }
+  ]
+ },
+ "runtime": {
+  "source": "origin/codex/phase04c artifacts/phase04c/04c-f/coverage.json (read-only)",
+  "chunks": 52,
+  "exactTriangleMatches": 40,
+  "callsMatch": 52,
+  "maxAbsDiff": 4,
+  "runtimeMaxTriangles": 105144,
+  "runtimeMaxCalls": 18,
+  "sample": [
+   {
+    "chunkId": "3826-c125-E186500-N2472625",
+    "runtimeTriangles": 41963,
+    "harnessTriangles": 41963,
+    "runtimeCalls": 15,
+    "harnessCalls": 15
+   },
+   {
+    "chunkId": "3826-c125-E186500-N2472500",
+    "runtimeTriangles": 31750,
+    "harnessTriangles": 31750,
+    "runtimeCalls": 15,
+    "harnessCalls": 15
+   },
+   {
+    "chunkId": "3826-c125-E186625-N2472500",
+    "runtimeTriangles": 67690,
+    "harnessTriangles": 67690,
+    "runtimeCalls": 18,
+    "harnessCalls": 18
+   },
+   {
+    "chunkId": "3826-c125-E185875-N2472625",
+    "runtimeTriangles": 2266,
+    "harnessTriangles": 2266,
+    "runtimeCalls": 10,
+    "harnessCalls": 10
+   },
+   {
+    "chunkId": "3826-c125-E186000-N2472125",
+    "runtimeTriangles": 5174,
+    "harnessTriangles": 5174,
+    "runtimeCalls": 9,
+    "harnessCalls": 9
+   },
+   {
+    "chunkId": "3826-c125-E186000-N2472250",
+    "runtimeTriangles": 35586,
+    "harnessTriangles": 35586,
+    "runtimeCalls": 16,
+    "harnessCalls": 16
+   }
+  ]
+ },
+ "regionCost": {
+  "island": {
+   "realGisMean": 3348,
+   "syntheticMean": 2158,
+   "byTypology": {
+    "detached-house": {
+     "n": 312,
+     "mean": 3512
+    },
+    "open-shelter": {
+     "n": 7,
+     "mean": 324
+    },
+    "shophouse": {
+     "n": 21,
+     "mean": 4277
+    },
+    "bungalow": {
+     "n": 20,
+     "mean": 1494
+    },
+    "street-house": {
+     "n": 243,
+     "mean": 2907
+    },
+    "metal-shed": {
+     "n": 43,
+     "mean": 468
+    },
+    "guesthouse": {
+     "n": 14,
+     "mean": 4395
+    },
+    "temple": {
+     "n": 12,
+     "mean": 9961
+    },
+    "large-block": {
+     "n": 29,
+     "mean": 7648
+    }
+   }
+  },
+  "village": {
+   "realGisMean": 3640,
+   "syntheticMean": 1936,
+   "byTypology": {
+    "detached-house": {
+     "n": 312,
+     "mean": 4111
+    },
+    "harbor-shelter": {
+     "n": 7,
+     "mean": 324
+    },
+    "shophouse": {
+     "n": 21,
+     "mean": 4054
+    },
+    "bungalow": {
+     "n": 20,
+     "mean": 1427
+    },
+    "street-house": {
+     "n": 243,
+     "mean": 2935
+    },
+    "fishery-shed": {
+     "n": 43,
+     "mean": 425
+    },
+    "guesthouse": {
+     "n": 14,
+     "mean": 4153
+    },
+    "temple": {
+     "n": 12,
+     "mean": 10161
+    },
+    "civic-block": {
+     "n": 29,
+     "mean": 8321
+    }
+   }
+  }
+ }
+}
