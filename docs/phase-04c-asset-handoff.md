@@ -76,6 +76,29 @@ Gate PASS 的意思是：`node scripts/phase04/validate.mjs` 不 BLOCK。7 筆�
 - 門神具特定神祇辨識標誌（伽藍／關聖帝君），已列入待重新生成（`docs/phase-04c-asset-audit.md` §6）。
 - 04C-E 期間廟門請先用素面朱紅門加門釘，可以用幾何，或沿用既有 door-storefront atlas 的配色。
 
+#### 現行 fallback 與替換驗收規格（2026-12-17 補充，04C 補強）
+
+- **現行狀態**：
+  - 紀錄 `status: needs-regeneration`，不在 `public/assets/phase04/textures/manifest.json`。
+  - 閘門 `texture.unapproved-published` 會阻擋任何未核准素材進入清單。
+- **fallback（目前執行期行為，維持不變）**：
+  - `temple.ts` 以幾何產生三扇門、石門框與抽象門釘，牌匾框不生成文字。
+  - 在沒有合格素材之前，**不得**用其他下載、生成或購買的圖片替代。
+- **替換素材驗收（全部通過才可發佈）**：
+
+  | 項目 | 要求 | 閘門檢查 |
+  |---|---|---|
+  | 來源 | 使用者重新生成；放到 `data-src/phase04/images/incoming/`，不覆蓋舊檔 | `file.hash-mismatch`（sha256 對應） |
+  | 內容 | 門釘門板；無人物、神祇、武器、文字、對聯、牌匾、廟名 | 人工視覺審查 `review.visual: pass`；未審查則 `review.missing` |
+  | 尺寸 | 1024×2048（1:2），RGB，不透明 | `record.size-mismatch`、`texture.alpha-mismatch`、`budget.texture-size` |
+  | 包覆 | 不平鋪（clamp） | `texture.wrap-mismatch` |
+  | 檔案大小 | ≤ 1 MiB（WebP） | `budget.texture-bytes` |
+  | Provenance | 完整提示詞原文、生成日期、是否上傳任何圖片；缺項如實標 missing，**不得補寫推測內容** | `provenance.prompt-claimed`、`provenance.reference-images-undeclared` |
+  | 證據 | `evidence.kind: ai-estimated`；不得描述為任何真實廟宇的照片 | `evidence.ai-as-real` |
+  | 命名 | 新 ID `p04-card-temple-door-v2`；舊紀錄保留 `rejected`／`needs-regeneration`，不覆蓋 | `id.duplicate` |
+
+- **接入（Codex，介面建議）**：素材通過後，在 `paint.ts` 的 `panel()` 角色加入 `'door'`（目前只有 window／beam／ridge），再於 `temple.ts` 門面使用。幾何門釘只保留在 LOD0 的門框外，避免和貼圖重複。
+
 ## 4. 近遠景
 
 | 用途 | 檔案 | 條件（建議） |
