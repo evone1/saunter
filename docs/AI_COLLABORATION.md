@@ -49,35 +49,35 @@
 - commit：範圍單一，訊息使用 Conventional Commits（`feat:`、`fix:`、`docs:`、`chore:`、`perf:`、`test:`、`refactor:`），可加範圍，例如 `feat(phase04b): …`。
 - 衝突：由**後合併者**解決；碰到對方擁有的模組時，暫停並在 HANDOFF 留言，不可自行選擇覆蓋對方的版本。
 
-## 4. Worktree（建議，尚未建立）
+## 4. Worktree（2026-12-16 建立）
 
-專案位於 OneDrive 下，評估如下：
+| 環境 | 路徑 | 分支 | Vite | Chrome CDP | 用途 |
+|---|---|---|---|---|---|
+| 主目錄 | `C:\Users\sxdhw\OneDrive\Desktop\Saunter` | `develop`（或 `main`） | — | — | 使用者管理、整合、合併、驗收；不做功能開發 |
+| Claude Code | `C:\dev\saunter-worktrees\claude` | `claude/phase04c` | 5190 | 9310 | Claude 的 04C 工作 |
+| Codex | `C:\dev\saunter-worktrees\codex` | `codex/phase04c` | 5183 | 9253 | Codex 的 04C 工作 |
 
-| 問題 | 評估 |
+各 worktree 有自己的 `node_modules`，並已用 `scripts/dev/setup-worktree.ps1` 從主目錄**複製**本機限定資產（`traveler.vrm`、角色參考圖）。這些檔案在 `.gitignore` §D，`git status` 不會出現，也不可以強制加入。
+
+**風險（已知，依決策不搬移主 repo）**
+
+| 風險 | 說明與對策 |
 |---|---|
-| OneDrive 同步鎖定 | `.git` 內有大量小檔，同步時可能鎖檔或產生「衝突副本」。主工作目錄維持原位（依規定不搬移），建議在大量 git 操作時暫停 OneDrive 同步；長期可考慮把主 repo 移出 OneDrive，由使用者決定 |
-| 磁碟 | 版控內容約 250 MB；每個 worktree 會再複製一份工作檔案，加上各自的 `node_modules`（約 160 MB），合計約 0.4 GB／個。C 槽剩 95.9 GB，足夠 |
-| 大型資產重複 | 版控內最大檔 4.4 MB，不需要 LFS；重複的成本可以接受 |
-| 本機限定資產 | `traveler.vrm` 等未納入版控的檔案（見 §6）不會出現在 worktree，用 `scripts/dev/setup-worktree.ps1` 從主目錄複製 |
+| Git 資料仍在 OneDrive | worktree 的 `.git` 只是一個指向 `…\OneDrive\Desktop\Saunter\.git\worktrees\<名稱>` 的檔案；所有 commit 和 object 都寫進 OneDrive 內的 `.git`。OneDrive 同步時可能鎖檔（`index.lock`、`unable to create … File exists`）或產生衝突副本。對策：遇到鎖檔先等同步完成再重試，**不要手動刪除 `.git` 內的檔案**；大量 git 操作前可暫停 OneDrive 同步。兩個 AI 不要在同一秒同時 commit；若出現 `index.lock`，等待後重試，不可刪除對方的 lock |
+| 主目錄被搬移或重新命名 | worktree 會失聯。依決策主目錄不搬移；若未來必須搬移，先在主目錄執行 `git worktree repair` |
+| 刪除 worktree | 只用 `git worktree remove <路徑>`（工作區乾淨才會成功），不要直接刪資料夾；誤刪時在主目錄執行 `git worktree prune` |
+| 同一分支只能被一個 worktree checkout | 主目錄不要 checkout `claude/*` 或 `codex/*` 分支 |
+| 本機限定資產不同步 | VRM 若在主目錄更新，需重跑 `setup-worktree.ps1`（已存在的檔案會保留，要更新時先刪 worktree 內的副本） |
+| 磁碟 | 每個 worktree 約 0.4 GB（版控檔案 ＋ node_modules ＋ VRM），C 槽足夠 |
 
-建議位置（**放在 OneDrive 之外**）：
-
-```
-C:\Users\sxdhw\OneDrive\Desktop\Saunter      ← 主目錄（develop／main 驗收、使用者檢視）
-C:\dev\saunter-worktrees\claude-<主題>        ← Claude Code 功能分支
-C:\dev\saunter-worktrees\codex-<主題>         ← Codex 功能分支
-```
-
-建立（在主目錄執行）：
+建立方式（已完成，僅供日後新增）：
 
 ```powershell
 git fetch origin
-git worktree add C:\dev\saunter-worktrees\codex-04c-temple-geometry -b codex/04c-temple-geometry origin/develop
-powershell -File scripts\dev\setup-worktree.ps1 -Target C:\dev\saunter-worktrees\codex-04c-temple-geometry
-cd C:\dev\saunter-worktrees\codex-04c-temple-geometry; npm ci
+git worktree add C:\dev\saunter-worktrees\<名稱> -b <分支> origin/develop
+powershell -File scripts\dev\setup-worktree.ps1 -Target C:\dev\saunter-worktrees\<名稱>
+cd C:\dev\saunter-worktrees\<名稱>; npm ci
 ```
-
-結束：合併後執行 `git worktree remove <路徑>`（只會移除乾淨的 worktree）。兩個 AI 各用自己的 worktree，dev server 的 port 也要分開：Claude 用 5190／CDP 9310，Codex 用 5183／CDP 9253（沿用既有腳本的預設值）。
 
 ## 5. 每次工作的流程
 
@@ -111,3 +111,19 @@ cd C:\dev\saunter-worktrees\codex-04c-temple-geometry; npm ci
 - AI 推估不得標為實測（Asset Gate 會擋）。
 - 不終止不屬於自己的程序；不購買付費服務。
 - 不修改 GIS、DEM、道路、建物原始資料，除非任務明確要求並獲得同意。
+
+## 8. 跨 AI 交付與協調（2026-12-16 起）
+
+- **協調狀態的唯一來源是 `origin/develop` 上的 `docs/TASK_BOARD.md` 與 `docs/HANDOFF.md`。** 不可以只看自己 worktree 裡尚未合併的版本，就判斷對方的進度。開工前執行：
+  ```
+  git fetch origin
+  git show origin/develop:docs/TASK_BOARD.md
+  git show origin/develop:docs/HANDOFF.md
+  ```
+- **登記鎖定與交接**：只改 TASK_BOARD／HANDOFF 的「協調 commit」可以直接提交到 `develop`：在主目錄或從自己的分支 cherry-pick，`docs:` 前綴，只含這兩個檔案。push 後對方即可看到。其他程式變更一律經功能分支合併。
+- **依賴關係**：
+  - 04C-A（素材）合併進 `develop`，並在 HANDOFF 寫明交付規格後，Codex 才開始 04C-E。
+  - 04C-B 的介面契約文件合併進 `develop`，並由 Codex 在 HANDOFF 回覆「確認」後，Codex 才開始 04C-F。
+- **取得對方成果**：用 `git merge origin/develop`（或 rebase 自己尚未推送的 commit）。**不可直接 checkout、修改或 push 對方的分支。**
+- 每個子任務都要有獨立 commit（或一組連續的 commit）、驗收證據（`artifacts/phase04c/<任務>/`）和回退方式（`git revert <commit>`），並記在 HANDOFF。
+- 合併到 `main` 只能在使用者驗收並同意後進行。
