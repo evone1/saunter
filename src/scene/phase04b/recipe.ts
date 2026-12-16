@@ -16,6 +16,7 @@ export type RecipeContext={
   neighbours:Pt[][]                       // other footprints near this one (for party walls)
   roadDistance?:(p:Pt)=>number
   source?:RecipeSource                    // default: the OSM extract used by every production tile
+  rowKey?:string                          // 04C-C1: frontage run of this building (frontageRuns); used only by arcade.fit 'frontage-depth'
 }
 export const GENERATOR_ID='saunter-phase04b-procedural-v1'
 
@@ -58,6 +59,54 @@ export function obb(ring:Pt[]){
   const cu=(u[0]+u[1])/2,cv=(v[0]+v[1])/2
   const center:Pt=[axis[0]*cu+cross[0]*cv,axis[1]*cu+cross[1]*cv]
   return {axis,cross,center,length:u[1]-u[0],width:v[1]-v[0],area:best.area}
+}
+
+/** Minimum room depth kept behind an arcade, and the largest sideways drift allowed when the front corners are pulled in. */
+export const ARCADE_MIN_ROOM_M=4, ARCADE_MAX_DRIFT_M=.15
+/**
+ * Can the ground storey be pulled back by `depth` along the front edge's inward normal (building.ts insetEdge) without
+ * leaving the footprint, crossing the next corners, or drifting sideways into a neighbour (oblique side walls)?
+ */
+export function arcadeFits(ring:Pt[],index:number,depth:number){
+  const n=ring.length,a=ring[index],b=ring[(index+1)%n]
+  const len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len<1e-6)return false
+  const dir:Pt=[(b[0]-a[0])/len,(b[1]-a[1])/len],inward:Pt=[-dir[1],dir[0]]   // ring is counter-clockwise
+  const depthOf=(p:Pt)=>(p[0]-a[0])*inward[0]+(p[1]-a[1])*inward[1]
+  if(Math.max(...ring.map(depthOf))<depth+ARCADE_MIN_ROOM_M)return false
+  // the two side walls that meet the front corners
+  for(const [corner,next] of [[a,ring[(index-1+n)%n]],[b,ring[(index+2)%n]]] as [Pt,Pt][]){
+    const dx=next[0]-corner[0],dy=next[1]-corner[1],l=Math.hypot(dx,dy)
+    const d=depthOf(next);if(l<1e-6||d<depth+1)return false            // side wall too short: the inset would cross it
+    const sideways=Math.abs(dx*dir[0]+dy*dir[1])/l, cos=Math.sqrt(Math.max(1e-9,1-sideways*sideways))
+    if(depth*sideways/cos>ARCADE_MAX_DRIFT_M)return false                  // oblique side wall: inset corner leaves the party line
+  }
+  return true
+}
+
+/**
+ * 04C-C1: group row houses into frontage runs so one street face shares one arcade decision and depth.
+ * Two buildings join when they share a wall (< 0.9 m), face the same way (< 15 deg) and their fronts lie on the
+ * same street line (< 2 m apart). Returns building id -> run key (the smallest id of the run). Pure; deterministic.
+ */
+export function frontageRuns(items:{id:number;ring:Pt[];front?:{index:number}}[]):Map<number,string>{
+  const parent=new Map<number,number>(items.map(b=>[b.id,b.id]))
+  const find=(x:number):number=>{let r=x;while(parent.get(r)!==r)r=parent.get(r)!;parent.set(x,r);return r}
+  const info=items.filter(b=>b.front).map(b=>{
+    const n=b.ring.length,a=b.ring[b.front!.index],c=b.ring[(b.front!.index+1)%n],l=Math.hypot(c[0]-a[0],c[1]-a[1])||1
+    const dir:Pt=[(c[0]-a[0])/l,(c[1]-a[1])/l],out:Pt=[dir[1],-dir[0]]
+    const centre=b.ring.reduce((s,p)=>[s[0]+p[0]/n,s[1]+p[1]/n],[0,0]) as Pt
+    return {b,dir,out,a,centre}
+  })
+  for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){
+    const p=info[i],q=info[j]
+    if(Math.hypot(p.centre[0]-q.centre[0],p.centre[1]-q.centre[1])>45)continue
+    if(p.out[0]*q.out[0]+p.out[1]*q.out[1]<Math.cos(15*Math.PI/180))continue
+    if(Math.abs((q.a[0]-p.a[0])*p.out[0]+(q.a[1]-p.a[1])*p.out[1])>2)continue
+    const shared=p.b.ring.some((m,k)=>{const nx=p.b.ring[(k+1)%p.b.ring.length],mid:Pt=[(m[0]+nx[0])/2,(m[1]+nx[1])/2]
+      return Math.hypot(nx[0]-m[0],nx[1]-m[1])>=1.5&&q.b.ring.some((r,t)=>segDist(mid,r,q.b.ring[(t+1)%q.b.ring.length])<.9)})
+    if(shared){const ri=find(p.b.id),rj=find(q.b.id);if(ri!==rj)parent.set(Math.max(ri,rj),Math.min(ri,rj))}
+  }
+  return new Map(items.map(b=>[b.id,String(find(b.id))]))
 }
 
 export function poiKinds(tags:Record<string,string>){
@@ -139,9 +188,13 @@ export function buildRecipe(input:RecipeInput,ctx:RecipeContext,region:RegionPro
     const bearing=Math.round(Math.atan2(b[0]-a[0],b[1]-a[1])*180/Math.PI/12)
     const nx=(b[1]-a[1])/frontLen,ny=-(b[0]-a[0])/frontLen
     const line=Math.round((a[0]*nx+a[1]*ny)/3)
-    const rowRandom=rng(hashKey(`${input.tileId}:frontage:${((bearing%15)+15)%15}:${line}`))
+    const v2=(spec.arcade.fit??'obb')==='frontage-depth'
+    const rowRandom=rng(hashKey(v2&&ctx.rowKey?`${input.tileId}:run:${ctx.rowKey}`:`${input.tileId}:frontage:${((bearing%15)+15)%15}:${line}`))
     const depth=between(rowRandom,spec.arcade.depthM)
-    const depthOk=box.width>depth+4&&box.length>depth+4
+    // v1 ('obb', default): both OBB sides > depth + 4 m, which rejects every 4-6 m wide row house.
+    // 'frontage-depth' (04C-C1 experiment): what the builder needs is room BEHIND the arcade, perpendicular to the frontage.
+    const depthOk=v2?
+      !party[input.front.index]&&arcadeFits(ring,input.front.index,depth):box.width>depth+4&&box.length>depth+4
     if(rowRandom()<spec.arcade.probability&&depthOk)arcade=c({depthM:+depth.toFixed(2)},regional)
   }
   const balcony=storeys.value>=2&&input.front&&random()<spec.balcony.probability?

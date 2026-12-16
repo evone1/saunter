@@ -57,6 +57,15 @@ d.RegionProfile = {
     streetFurniture: { type: 'array' }, vegetation: { type: 'object' },
   },
 }
+// 04C-C1: experimental patch over a RegionProfile (kept out of the production profile; selected only by an explicit flag)
+d.RegionProfileVariant = {
+  type: 'object', required: ['$type', 'schemaVersion', 'id', 'baseProfileId', 'status', 'purpose', 'patches'],
+  properties: {
+    $type: { const: 'RegionProfileVariant' }, schemaVersion: { const: 1 }, id: { type: 'string', pattern: '^[a-z0-9-]+$' }, baseProfileId: str,
+    status: { enum: ['experiment', 'accepted', 'rejected'] }, purpose: str, flag: str, evidence: { $ref: '#/$defs/EvidenceRef' },
+    patches: { type: 'array', minItems: 1, items: { type: 'object', required: ['path', 'value'], properties: { path: { type: 'string', pattern: '^[A-Za-z0-9_.*-]+$' }, value: {}, note: str } } },
+  },
+}
 d.BuildingRecipe = {
   type: 'object',
   required: ['schemaVersion', 'geographicFeatureId', 'tileId', 'regionProfileId', 'styleProfileId', 'seed', 'generator', 'footprint', 'typology', 'module', 'storeys', 'roof', 'palette'],

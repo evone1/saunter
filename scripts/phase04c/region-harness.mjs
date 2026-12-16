@@ -91,9 +91,10 @@ export function syntheticInputs() {
   return prepare(`synthetic:${doc.id}`, doc.buildings, doc.places, segments, { id: doc.id, kind: 'synthetic', namespace: 'synthetic:way' })
 }
 
-export function generate(mod, inputs, region, style) {
+export function generate(mod, inputs, region, style, { runs = false } = {}) {
   const ctx = { places: inputs.places, roadDistance: inputs.roadDistance, ...(inputs.source ? { source: inputs.source } : {}) }
-  return inputs.buildings.map(b => mod.buildRecipe(b.input, { ...ctx, neighbours: b.neighbours }, region, style))
+  const keys = runs ? mod.frontageRuns(inputs.buildings.map(b => b.input)) : null
+  return inputs.buildings.map(b => mod.buildRecipe(b.input, { ...ctx, neighbours: b.neighbours, ...(keys ? { rowKey: keys.get(b.input.id) } : {}) }, region, style))
 }
 
 export const sha = v => crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex')

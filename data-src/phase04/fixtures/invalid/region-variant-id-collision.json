@@ -1,0 +1,30 @@
+{
+  "$type": "Bundle",
+  "note": "Variant reuses the production id (its recipes would pass as production recipes)",
+  "expect": "block",
+  "expectCodes": [
+    "variant.id-collision"
+  ],
+  "records": [
+    {
+      "$type": "RegionProfileVariant",
+      "schemaVersion": 1,
+      "id": "taiwan-subtropical-island-v1",
+      "baseProfileId": "taiwan-subtropical-island-v1",
+      "status": "experiment",
+      "purpose": "Phase 04C-C1: decide arcade (騎樓) fit by the room behind the arcade along the frontage normal instead of both OBB sides, so narrow row houses can carry an arcade. Probabilities, depths and the per-street-line decision are unchanged.",
+      "flag": "suggested runtime flag phase04c-arcade=v2 (not implemented; runtime owner decides)",
+      "evidence": {
+        "kind": "regional-template",
+        "reference": "phase04a-regional-observation"
+      },
+      "patches": [
+        {
+          "path": "typologies.*.arcade.fit",
+          "value": "frontage-depth",
+          "note": "only typologies with arcade.probability > 0 are affected"
+        }
+      ]
+    }
+  ]
+}

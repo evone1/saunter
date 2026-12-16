@@ -1548,6 +1548,70 @@
         }
       }
     },
+    "RegionProfileVariant": {
+      "type": "object",
+      "required": [
+        "$type",
+        "schemaVersion",
+        "id",
+        "baseProfileId",
+        "status",
+        "purpose",
+        "patches"
+      ],
+      "properties": {
+        "$type": {
+          "const": "RegionProfileVariant"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "baseProfileId": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "experiment",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "flag": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "patches": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "value"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.*-]+$"
+              },
+              "value": {},
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
     "BuildingRecipe": {
       "type": "object",
       "required": [

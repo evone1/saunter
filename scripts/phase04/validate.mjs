@@ -183,6 +183,33 @@ function gateRegionProfile(region, out) {
     if ((t.wallFinish ?? []).some(w => w.value === 'tile')) need.add('tileWall')
   }
   for (const k of need) if (!region.palettes?.[k]?.length) issue(out, 'block', 'region.palette-missing', `${region.id}: palette "${k}" is used by the generator but missing (would fall back to grey)`)
+  for (const [id, t] of Object.entries(types)) if (t.arcade?.fit !== undefined && !['obb', 'frontage-depth'].includes(t.arcade.fit)) issue(out, 'block', 'region.unknown-arcade-fit', `${region.id}/${id}: arcade.fit "${t.arcade.fit}"`)
+}
+
+/** Apply a RegionProfileVariant: dotted paths, '*' matches every key at that level. Returns { profile, missing }. */
+export function applyVariant(base, variant) {
+  const profile = structuredClone(base), missing = []
+  profile.id = variant.id
+  for (const { path: p, value } of variant.patches) {
+    const keys = p.split('.')
+    const walk = (node, i) => {
+      if (i === keys.length - 1) { if (node && typeof node === 'object' && (keys[i] in node || i > 0)) { node[keys[i]] = structuredClone(value); return 1 } return 0 }
+      const targets = keys[i] === '*' ? Object.values(node ?? {}) : node?.[keys[i]] !== undefined ? [node[keys[i]]] : []
+      return targets.reduce((s, t) => s + walk(t, i + 1), 0)
+    }
+    if (!walk(profile, 0)) missing.push(p)
+  }
+  return { profile, missing }
+}
+function gateRegionVariant(variant, ctx, out) {
+  const base = ctx.regionProfiles.get(variant.baseProfileId)
+  if (!base) { issue(out, 'block', 'variant.base-unknown', `${variant.id}: base profile ${variant.baseProfileId} not found`); return }
+  if (variant.id === base.id) issue(out, 'block', 'variant.id-collision', `${variant.id}: must not reuse the base id (recipes would look like production recipes)`)
+  const { profile, missing } = applyVariant(base, variant)
+  for (const p of missing) issue(out, 'block', 'variant.path-missing', `${variant.id}: patch path "${p}" matches nothing in ${base.id}`)
+  for (const e of schemaErrors(profile, 'RegionProfile')) issue(out, 'block', 'variant.invalid-result', `${variant.id}: ${e}`)
+  const sub = []; gateRegionProfile(profile, sub)
+  for (const i of sub) issue(out, i.level, i.code, `${variant.id} (patched): ${i.message}`)
 }
 
 function gateAsset(asset, ctx, out) {
@@ -353,7 +380,7 @@ function gateChunkIndex(x, ctx, out) {
 }
 
 // ---------------------------------------------------------------- bundles
-const FOLDER_TYPES = { 'texture-assets': 'TextureAsset', 'region-profiles': 'RegionProfile', 'style-profiles': 'StyleProfile', provenance: 'AssetProvenance', 'reconstruction-assets': 'ReconstructionAsset',
+const FOLDER_TYPES = { 'texture-assets': 'TextureAsset', 'region-profiles': 'RegionProfile', 'region-variants': 'RegionProfileVariant', 'style-profiles': 'StyleProfile', provenance: 'AssetProvenance', 'reconstruction-assets': 'ReconstructionAsset',
   'scene-objects': 'SceneObject', 'street-segments': 'StreetSegment', observations: 'SemanticObservation', 'camera-poses': 'CameraPose', images: 'StreetImageRecord',
   chunks: 'SceneChunk', 'building-appearances': 'BuildingRecipeSet' }
 
@@ -361,6 +388,9 @@ const FOLDER_TYPES = { 'texture-assets': 'TextureAsset', 'region-profiles': 'Reg
 export function validateBundle(records, resolve = p => path.resolve(ROOT, p)) {
   const results = []
   const provenanceById = new Map(records.filter(r => r.type === 'AssetProvenance').map(r => [r.record.id, r.record]))
+  // variants may patch a profile from the real tree even when validated alone (fixtures)
+  const regionProfiles = new Map(loadPath(path.join(ROOT, 'data-src/phase04/region-profiles')).map(r => [r.record.id, r.record]))
+  for (const r of records) if (r.type === 'RegionProfile') regionProfiles.set(r.record.id, r.record)
   const ids = new Map()
   for (const { type, record, source, previous } of records) {
     const out = []
@@ -373,6 +403,7 @@ export function validateBundle(records, resolve = p => path.resolve(ROOT, p)) {
     if (type === 'TextureAsset') gateTexture(record, { provenanceById, resolve }, out)
     if (type === 'SceneChunkIndex') gateChunkIndex(record, { resolve }, out)
     if (type === 'RegionProfile') gateRegionProfile(record, out)
+    if (type === 'RegionProfileVariant') gateRegionVariant(record, { regionProfiles }, out)
     if (type === 'BuildingRecipeSet') {
       const prov = provenanceById.get(record.provenanceId)
       if (!prov) issue(out, 'block', 'provenance.unknown', `recipe set ${record.tileId}: provenance ${record.provenanceId} not found`)
