@@ -103,6 +103,10 @@ export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
     const edge=hw+.035,face=colU+.156
     panel(kit,'beam',[F(face,-edge,beamY-.15),F(face,edge,beamY-.15),
       F(face,edge,beamY+.15),F(face,-edge,beamY+.15)],[0,0,Math.round(2*edge/(2.15*.3)),1])
+    // Lower fascia stays visible beneath the neighbouring pavilion ceiling.
+    const fascia=colU+.126
+    panel(kit,'beam',[F(fascia,-edge,beamY-.61),F(fascia,edge,beamY-.61),
+      F(fascia,edge,beamY-.39),F(fascia,-edge,beamY-.39)],[0,.22,Math.round(2*edge*.56/(2.15*.22)),.78])
   }
   // bracket band under the eaves (斗拱, abstracted)
   for(let v=-hw+.3;v<=hw-.29;v+=.42)kit.box('ornament',F(colU+.05,v,eave-.06),AX_S,.22,.14,.36,((Math.round((v+hw)/.42))%2)?gold:'#b6463a','flat')
@@ -178,6 +182,7 @@ export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
       const va=-hv-sw+2*(hv+sw)*k/segs,vb=-hv-sw+2*(hv+sw)*(k+1)/segs
       const a=ridgePt(va),b=ridgePt(vb),dir=b.clone().sub(a),len=dir.length();dir.normalize()
       const end=Math.abs((va+vb)/2)>hv
+      if(painted&&R===mainRoof&&end)continue
       const up=new THREE.Vector3(0,1,0).sub(dir.clone().multiplyScalar(dir.y)).normalize(),side=dir.clone().cross(up).normalize()
       const m=new THREE.Matrix4().makeBasis(dir,up,side).scale(new THREE.Vector3(len+.03,end?.22:.34,end?.16:.3)).setPosition(a.clone().add(b).multiplyScalar(.5))
       const bx=new THREE.BoxGeometry(1,1,1)
@@ -192,7 +197,7 @@ export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
     if(R===mainRoof){
       if(painted){
         // Regional motif, inset into the solid ridge so the alpha padding sits below its crown.
-        const width=Math.min(2*hv,8.2),height=width*.31,y=R.ridgeY+.30-height*.025
+        const width=2*hv,height=width*.31,y=R.ridgeY+.30-height*.025
         panel(kit,'ridge',[F(R.uRidge,-width/2,y),F(R.uRidge,width/2,y),
           F(R.uRidge,width/2,y+height),F(R.uRidge,-width/2,y+height)])
       }else if(t.ornaments.ridgeFinial){
