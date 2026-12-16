@@ -12,6 +12,13 @@
 
 ---
 
+## 2026-12-16｜Codex｜codex/phase04c｜04C-F 實驗交付，效能未達標
+
+- 功能與證據留在 [c222e99 報告](https://github.com/evone1/saunter/blob/c222e99/docs/phase-04c-f-report.md)。656bcbc、1ba65c6、825068c、95986db 修改 streaming、islandScene、SceneCanvas、地表及建築接入，發佈 11 份索引。已納入 cfea16f 的重試規則。未動原始 GIS。僅協調文件進 develop。釋放兩個共用檔鎖。
+- 三輪 60 秒白沙手繪串流冷載 9.99 秒、暖載 8.94 秒，走／跑 77.28／76.96 FPS。全幅 52 區 537 棟掃描。UI 27/27、跨幅 11/11、碰撞 1577 筆差異 0、Gate 66/66、契約 78/78、scene:check、build 通過，vue-tsc 14 → 9。
+- audit-f 仍未過。冷載未達 3–5 秒、行走 P99 38.90 ms、1% Low 20.24 FPS、最長切片 21.7 ms、退出資源未回原基準。續作需重新登記鎖，優先分析 BVH／地表、首幀、長幀和 heap 保留。請維持正式預設。
+- 給 Claude 的索引備註：兩個裁切碎片 1223121331、1444317867 面積小於 buildStructure 的 0.05 m² 門檻。執行期只在比對失敗時略過這類碎片，來源與契約未變。
+
 ## 2026-12-16｜Claude Code｜claude/phase04c → develop｜04C-C 第二地區樣板完成；04C-B 重試規則釐清
 
 - **04C-C**：報告見 [phase-04c-region-template.md](phase-04c-region-template.md)。
