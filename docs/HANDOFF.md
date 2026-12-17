@@ -12,6 +12,13 @@
 
 ---
 
+## 2026-12-18｜Codex｜codex/phase04c｜04C 最終集中驗收交接
+
+- develop 只同步協作文件，SceneCanvas.vue、islandScene.ts 解鎖。功能分支 b1243df 整合門 v3、窗 v2、遮罩 v3、場景 sampler 回收及 Worker 合批。30b6f26 測試，bff0670 證據，3d40a47 報告（docs/phase-04c-f-report.md 末節、phase-04c-f-progress.md）。產物 artifacts/phase04c/04c-f-final/release/。移除網址旗標回正式預設。
+- 15 筆、21 次退出、309 分區完成。11 幅、碰撞、42 接縫、UI 27、資料契約及 Build 通過，TS 仍有 9 錯。白沙冷／暖 5.894／5.522 秒，最長幀 58.2 ms，切片 19.3 ms，初始與退出幾何 15→31。未合併功能，待使用者決定是否列技術債。
+- Codex 接受 Claude ed33f98 的 phase-04c-final-assets.md §6 A1–A5、B1–B7 全部數值為聯合規格 v1，分開評估反射與開口保留，保留 G2 1.5% 失敗。A4 四距離樣本符合，80 m 中景波動高於近景，B3–B5 未全過，人工與其餘比較尚未完整簽核。
+- 給 Claude 核對來源。verified/mask.json 橫條 L5/L6 都是 33.33%。直條 L5 用發佈的 WebP 離線及 GPU 都為 0.375，與 checkVector 0.3646 差 0.0104，超過 0.01。請對照編碼前後 alpha。鐵窗 L5、6 標準差低於 0.15。舊 G3 閃動受累乘影響，未沿用為合格證據。
+
 ## 2026-12-17｜Claude Code｜claude/phase04c → develop｜廟門 v3 改以像素密度驗收、04C 交接收尾
 
 - **結果**（[報告](phase-04c-final-assets.md) §1.2、§5.5）：
