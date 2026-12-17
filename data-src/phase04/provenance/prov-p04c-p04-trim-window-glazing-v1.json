@@ -1,0 +1,42 @@
+{
+  "$type": "AssetProvenance",
+  "id": "prov-p04c-p04-trim-window-glazing-v1",
+  "assetKind": "produced-work",
+  "inputs": [
+    {
+      "kind": "manual",
+      "id": "phase03a:environment-manifest/window-atlas",
+      "license": "project-owned"
+    }
+  ],
+  "licenseChain": [
+    "project-owned"
+  ],
+  "outputLicense": "project-owned",
+  "attribution": "User-provided artwork generated with ChatGPT for Saunter (environment manifest). Not a photograph of any real place.",
+  "tools": [
+    {
+      "name": "image generation service (manifest: ChatGPT)",
+      "version": "not recorded",
+      "license": "proprietary-service",
+      "kind": "generative",
+      "outputTerms": "ChatGPT is an OpenAI service; OpenAI Terms of Use: as between the user and OpenAI the user owns the output, subject to the usage policies; the terms version accepted at generation time was not recorded"
+    }
+  ],
+  "aiUsed": true,
+  "aiFields": [
+    "texture"
+  ],
+  "generation": {
+    "service": "ChatGPT (public/assets/environment/manifest.json: \"User-provided artwork generated with ChatGPT for Saunter\")",
+    "promptStatus": "missing",
+    "dateStatus": "missing",
+    "firstSeen": "commit 2f543d9 (2026-12-16, project baseline after Phase 04B); Phase 03A asset",
+    "referenceImages": "not-recorded",
+    "note": "License in the manifest: User supplied for use in Saunter; no separate license asserted. No prompt, date or C2PA facts are available in the repository; nothing is reconstructed."
+  },
+  "createdAt": "2026-12-17",
+  "createdBy": "Claude Code (scripts/phase04c/final_assets.py, registration only)",
+  "reviewedBy": "Claude Code (Phase 04C final asset closeout: visual + metric acceptance; user acceptance pending)",
+  "reviewedAt": "2026-12-17"
+}

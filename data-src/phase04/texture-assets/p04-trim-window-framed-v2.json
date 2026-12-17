@@ -1,0 +1,1591 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-trim-window-framed-v2",
+  "label": "有框窗戶圖集 v2（去藍綠＋近景玻璃變體＋古銅窗＋玻璃店面）",
+  "kind": "atlas",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-trim-window-framed-v2",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/textures/p04-trim-window-framed-v2.layout.json",
+    "sha256": "b91ab0e07b57d1dbe95694b8978fe0f6ad28350fe9d60f59f4efb1690e780856",
+    "size": [
+      2048,
+      2048
+    ],
+    "format": "json"
+  },
+  "derivedFrom": [
+    "p04-trim-window-framed-v1",
+    "p04-trim-ironwork-v1",
+    "p04-trim-window-bronze-v1",
+    "p04-trim-storefront-glass-v1",
+    "p04-trim-window-glazing-v1"
+  ],
+  "processing": [
+    {
+      "step": "rebuild-inputs",
+      "note": "window and ironwork rebuilt from their incoming originals with the G2 steps (first-generation encode)"
+    },
+    {
+      "step": "retone-glass",
+      "params": {
+        "gains": [
+          0.9468,
+          0.7685,
+          0.9066
+        ],
+        "space": "linear sRGB",
+        "mask": "cool light pixels, panes filled, handles and grilles excluded"
+      }
+    },
+    {
+      "step": "glazing-variants",
+      "params": {
+        "kGlass": 1.4,
+        "variants": [
+          "cloud-reflection",
+          "sheer-right",
+          "frosted-silhouette",
+          "blue-side-curtain",
+          "swept-curtain",
+          "muted-interior",
+          "wide-sheer"
+        ],
+        "types": [
+          "alu-slider",
+          "alu-slider-transom",
+          "alu-slider-vbar"
+        ]
+      }
+    },
+    {
+      "step": "atlas-pack",
+      "params": {
+        "size": [
+          2048,
+          2048
+        ],
+        "gridPx": 32,
+        "blocks": 256,
+        "padding": 32
+      }
+    },
+    {
+      "step": "encode",
+      "params": {
+        "format": "webp",
+        "quality": 90,
+        "alpha": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-trim-window-framed-v2/base-color.webp",
+      "sha256": "7b17d9c5cf960e16b06d1150d7771005e08250c5114934b0e0f4ff943703550a",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 341670
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-trim-window-framed-v2/base-color-far.webp",
+      "sha256": "f3d97254ef0f26387c0e2895cd043abc436cd983656fb3718a7f4c6e4ac24b27",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 112620
+    }
+  ],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "window batch (LOD1 framed windows; replaces p04-trim-window-framed-v1 in the same batch)",
+      "LOD0 card for wood-4pane, louvre, bronze-4pane",
+      "shophouse ground-floor storefront (LOD1)"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "notes": [
+      "同一個不透明 window 批次，不增加 draw call；GPU 大小與 v1 相同（2048²）。",
+      "近景（LOD0）玻璃材質請乘 1.4（線性 color），與中景變體格一致。"
+    ]
+  },
+  "atlasLayout": {
+    "slotPx": 256,
+    "paddingPx": 32,
+    "paddingMode": "clamp",
+    "maxMipLevel": 5,
+    "slotRule": "grid",
+    "gridPx": 32,
+    "mipFilter": "box",
+    "notes": [
+      "slots on a 32 px grid (= 2^5); small 256² (content 192), big 512² (content 384), tall 512×768; padding ≥ 32 px (clamp)",
+      "bleed proof: max foreign weight 0.0 at levels 1..5",
+      "runtime must cap the chain at level 5"
+    ]
+  },
+  "cells": [
+    {
+      "id": "alu-slider",
+      "label": "鋁框雙扇橫拉窗",
+      "slot": [
+        1536,
+        512,
+        256,
+        256
+      ],
+      "content": [
+        1568,
+        554,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper"
+      ],
+      "notes": [
+        "v1 同 ID（alu-slider）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-transom",
+      "label": "鋁框橫拉窗＋上氣窗",
+      "slot": [
+        1792,
+        512,
+        256,
+        256
+      ],
+      "content": [
+        1840,
+        544,
+        160,
+        192
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached"
+      ],
+      "notes": [
+        "v1 同 ID（alu-slider-transom）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "wood-4pane",
+      "label": "木框四分格窗",
+      "slot": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1113,
+        64,
+        334,
+        384
+      ],
+      "moduleM": [
+        1.045,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ],
+      "tags": [
+        "old-house",
+        "detached",
+        "temple-annex"
+      ],
+      "notes": [
+        "v1 同 ID（wood-4pane）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "384 px 內容：LOD0 卡片與 LOD1"
+      ]
+    },
+    {
+      "id": "louvre",
+      "label": "玻璃百葉窗（浴室）",
+      "slot": [
+        1536,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1660,
+        64,
+        264,
+        384
+      ],
+      "moduleM": [
+        0.55,
+        0.8
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ],
+      "tags": [
+        "bathroom",
+        "small-opening"
+      ],
+      "notes": [
+        "v1 同 ID（louvre）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "384 px 內容：LOD0 卡片與 LOD1"
+      ]
+    },
+    {
+      "id": "alu-transom-large",
+      "label": "大片固定窗＋三格氣窗",
+      "slot": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        63,
+        800,
+        130,
+        192
+      ],
+      "moduleM": [
+        1.219,
+        1.8
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ],
+      "tags": [
+        "detached",
+        "ground-floor",
+        "large-block"
+      ],
+      "notes": [
+        "v1 同 ID（alu-transom-large）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "enclosed-balcony",
+      "label": "封閉陽台鋁窗（含下方鋁板）",
+      "slot": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        288,
+        814,
+        192,
+        164
+      ],
+      "moduleM": [
+        2.583,
+        2.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ],
+      "tags": [
+        "balcony-enclosure",
+        "townhouse"
+      ],
+      "notes": [
+        "v1 同 ID（enclosed-balcony）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-tall-narrow",
+      "label": "細長鋁窗",
+      "slot": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        605,
+        800,
+        70,
+        192
+      ],
+      "moduleM": [
+        0.657,
+        1.8
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "stair"
+      ],
+      "notes": [
+        "v1 同 ID（alu-tall-narrow）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar",
+      "label": "鋁框雙扇橫拉窗＋直條鐵窗",
+      "slot": [
+        768,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        800,
+        810,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "grille-vbar"
+      ],
+      "notes": [
+        "v1 同 ID（alu-slider-vbar）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-transom-vbar",
+      "label": "鋁框橫拉窗＋上氣窗＋直條鐵窗",
+      "slot": [
+        1536,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        1584,
+        800,
+        160,
+        192
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached",
+        "grille-vbar"
+      ],
+      "notes": [
+        "v1 同 ID（alu-slider-transom-vbar）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "wood-4pane-vbar",
+      "label": "木框四分格窗＋直條鐵窗",
+      "slot": [
+        1792,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        1836,
+        800,
+        167,
+        192
+      ],
+      "moduleM": [
+        1.045,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "old-house",
+        "detached",
+        "temple-annex",
+        "grille-vbar"
+      ],
+      "notes": [
+        "v1 同 ID（wood-4pane-vbar）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "louvre-vbar",
+      "label": "玻璃百葉窗（浴室）＋直條鐵窗",
+      "slot": [
+        0,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        62,
+        1056,
+        132,
+        192
+      ],
+      "moduleM": [
+        0.55,
+        0.8
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "bathroom",
+        "small-opening",
+        "grille-vbar"
+      ],
+      "notes": [
+        "v1 同 ID（louvre-vbar）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-transom-large-vbar",
+      "label": "大片固定窗＋三格氣窗＋直條鐵窗",
+      "slot": [
+        256,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        319,
+        1056,
+        130,
+        192
+      ],
+      "moduleM": [
+        1.219,
+        1.8
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "detached",
+        "ground-floor",
+        "large-block",
+        "grille-vbar"
+      ],
+      "notes": [
+        "v1 同 ID（alu-transom-large-vbar）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "enclosed-balcony-vbar",
+      "label": "封閉陽台鋁窗（含下方鋁板）＋直條鐵窗",
+      "slot": [
+        512,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        544,
+        1070,
+        192,
+        164
+      ],
+      "moduleM": [
+        2.583,
+        2.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "balcony-enclosure",
+        "townhouse",
+        "grille-vbar"
+      ],
+      "notes": [
+        "v1 同 ID（enclosed-balcony-vbar）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-tall-narrow-vbar",
+      "label": "細長鋁窗＋直條鐵窗",
+      "slot": [
+        768,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        861,
+        1056,
+        70,
+        192
+      ],
+      "moduleM": [
+        0.657,
+        1.8
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "stair",
+        "grille-vbar"
+      ],
+      "notes": [
+        "v1 同 ID（alu-tall-narrow-vbar）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-hbar",
+      "label": "鋁框雙扇橫拉窗＋橫條鐵窗",
+      "slot": [
+        1024,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        1056,
+        1066,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "grille-hbar"
+      ],
+      "notes": [
+        "v1 同 ID（alu-slider-hbar）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-transom-hbar",
+      "label": "鋁框橫拉窗＋上氣窗＋橫條鐵窗",
+      "slot": [
+        1280,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        1328,
+        1056,
+        160,
+        192
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached",
+        "grille-hbar"
+      ],
+      "notes": [
+        "v1 同 ID（alu-slider-transom-hbar）：UV 以本紀錄為準，不能由 v1 換算；玻璃已去藍綠（retone gains [0.9468, 0.7685, 0.9066]）",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "bronze-4pane",
+      "label": "古銅色四分格窗",
+      "slot": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        1088,
+        585,
+        384,
+        365
+      ],
+      "moduleM": [
+        1.262,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-bronze-v1"
+      ],
+      "tags": [
+        "detached",
+        "townhouse",
+        "large-block",
+        "bronze"
+      ],
+      "notes": [
+        "384 px 內容：LOD0 卡片與 LOD1"
+      ]
+    },
+    {
+      "id": "bronze-4pane-vbar",
+      "label": "古銅色四分格窗＋直條鐵窗",
+      "slot": [
+        1536,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        1568,
+        1060,
+        192,
+        183
+      ],
+      "moduleM": [
+        1.262,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-bronze-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "detached",
+        "townhouse",
+        "large-block",
+        "bronze",
+        "grille-vbar"
+      ],
+      "notes": [
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "bronze-4pane-hbar",
+      "label": "古銅色四分格窗＋橫條鐵窗",
+      "slot": [
+        1792,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        1824,
+        1060,
+        192,
+        183
+      ],
+      "moduleM": [
+        1.262,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-bronze-v1",
+        "p04-trim-ironwork-v1"
+      ],
+      "tags": [
+        "detached",
+        "townhouse",
+        "large-block",
+        "bronze",
+        "grille-hbar"
+      ],
+      "notes": [
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "sf-bay",
+      "label": "玻璃店面：固定窗開間（可重複）",
+      "slot": [
+        0,
+        0,
+        512,
+        768
+      ],
+      "content": [
+        71,
+        64,
+        369,
+        640
+      ],
+      "moduleM": [
+        1.557,
+        2.7
+      ],
+      "derivedFrom": [
+        "p04-trim-storefront-glass-v1"
+      ],
+      "tags": [
+        "shophouse",
+        "ground-floor",
+        "storefront",
+        "repeat"
+      ],
+      "notes": [
+        "384×666 px 內容：LOD1（LOD0 可用但密度 241 px/m）"
+      ]
+    },
+    {
+      "id": "sf-door",
+      "label": "玻璃店面：玻璃門開間（端部，不重複）",
+      "slot": [
+        512,
+        0,
+        512,
+        768
+      ],
+      "content": [
+        612,
+        64,
+        312,
+        640
+      ],
+      "moduleM": [
+        1.317,
+        2.7
+      ],
+      "derivedFrom": [
+        "p04-trim-storefront-glass-v1"
+      ],
+      "tags": [
+        "shophouse",
+        "ground-floor",
+        "storefront",
+        "end"
+      ],
+      "notes": [
+        "384×666 px 內容：LOD1（LOD0 可用但密度 241 px/m）"
+      ]
+    },
+    {
+      "id": "alu-slider--cloud-reflection",
+      "label": "鋁框雙扇橫拉窗（近景玻璃：cloud-reflection）",
+      "slot": [
+        0,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        32,
+        1322,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "glazing:cloud-reflection"
+      ],
+      "notes": [
+        "近景玻璃 cloud-reflection ×1.4（線性）烘入；同一窗洞近景選到 cloud-reflection 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider--sheer-right",
+      "label": "鋁框雙扇橫拉窗（近景玻璃：sheer-right）",
+      "slot": [
+        256,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        288,
+        1322,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "glazing:sheer-right"
+      ],
+      "notes": [
+        "近景玻璃 sheer-right ×1.4（線性）烘入；同一窗洞近景選到 sheer-right 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider--frosted-silhouette",
+      "label": "鋁框雙扇橫拉窗（近景玻璃：frosted-silhouette）",
+      "slot": [
+        512,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        544,
+        1322,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "glazing:frosted-silhouette"
+      ],
+      "notes": [
+        "近景玻璃 frosted-silhouette ×1.4（線性）烘入；同一窗洞近景選到 frosted-silhouette 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider--blue-side-curtain",
+      "label": "鋁框雙扇橫拉窗（近景玻璃：blue-side-curtain）",
+      "slot": [
+        768,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        800,
+        1322,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "glazing:blue-side-curtain"
+      ],
+      "notes": [
+        "近景玻璃 blue-side-curtain ×1.4（線性）烘入；同一窗洞近景選到 blue-side-curtain 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider--swept-curtain",
+      "label": "鋁框雙扇橫拉窗（近景玻璃：swept-curtain）",
+      "slot": [
+        1024,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        1056,
+        1322,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "glazing:swept-curtain"
+      ],
+      "notes": [
+        "近景玻璃 swept-curtain ×1.4（線性）烘入；同一窗洞近景選到 swept-curtain 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider--muted-interior",
+      "label": "鋁框雙扇橫拉窗（近景玻璃：muted-interior）",
+      "slot": [
+        1280,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        1312,
+        1322,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "glazing:muted-interior"
+      ],
+      "notes": [
+        "近景玻璃 muted-interior ×1.4（線性）烘入；同一窗洞近景選到 muted-interior 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider--wide-sheer",
+      "label": "鋁框雙扇橫拉窗（近景玻璃：wide-sheer）",
+      "slot": [
+        1536,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        1568,
+        1322,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "glazing:wide-sheer"
+      ],
+      "notes": [
+        "近景玻璃 wide-sheer ×1.4（線性）烘入；同一窗洞近景選到 wide-sheer 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--cloud-reflection",
+      "label": "鋁框橫拉窗＋上氣窗（近景玻璃：cloud-reflection）",
+      "slot": [
+        1792,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        1840,
+        1312,
+        160,
+        192
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached",
+        "glazing:cloud-reflection"
+      ],
+      "notes": [
+        "近景玻璃 cloud-reflection ×1.4（線性）烘入；同一窗洞近景選到 cloud-reflection 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--sheer-right",
+      "label": "鋁框橫拉窗＋上氣窗（近景玻璃：sheer-right）",
+      "slot": [
+        0,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        48,
+        1568,
+        160,
+        192
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached",
+        "glazing:sheer-right"
+      ],
+      "notes": [
+        "近景玻璃 sheer-right ×1.4（線性）烘入；同一窗洞近景選到 sheer-right 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--frosted-silhouette",
+      "label": "鋁框橫拉窗＋上氣窗（近景玻璃：frosted-silhouette）",
+      "slot": [
+        256,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        304,
+        1568,
+        160,
+        192
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached",
+        "glazing:frosted-silhouette"
+      ],
+      "notes": [
+        "近景玻璃 frosted-silhouette ×1.4（線性）烘入；同一窗洞近景選到 frosted-silhouette 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--blue-side-curtain",
+      "label": "鋁框橫拉窗＋上氣窗（近景玻璃：blue-side-curtain）",
+      "slot": [
+        512,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        560,
+        1568,
+        160,
+        192
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached",
+        "glazing:blue-side-curtain"
+      ],
+      "notes": [
+        "近景玻璃 blue-side-curtain ×1.4（線性）烘入；同一窗洞近景選到 blue-side-curtain 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--swept-curtain",
+      "label": "鋁框橫拉窗＋上氣窗（近景玻璃：swept-curtain）",
+      "slot": [
+        768,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        816,
+        1568,
+        160,
+        192
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached",
+        "glazing:swept-curtain"
+      ],
+      "notes": [
+        "近景玻璃 swept-curtain ×1.4（線性）烘入；同一窗洞近景選到 swept-curtain 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--muted-interior",
+      "label": "鋁框橫拉窗＋上氣窗（近景玻璃：muted-interior）",
+      "slot": [
+        1024,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        1072,
+        1568,
+        160,
+        192
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached",
+        "glazing:muted-interior"
+      ],
+      "notes": [
+        "近景玻璃 muted-interior ×1.4（線性）烘入；同一窗洞近景選到 muted-interior 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--wide-sheer",
+      "label": "鋁框橫拉窗＋上氣窗（近景玻璃：wide-sheer）",
+      "slot": [
+        1280,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        1328,
+        1568,
+        160,
+        192
+      ],
+      "moduleM": [
+        1.248,
+        1.5
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "shophouse-upper",
+        "detached",
+        "glazing:wide-sheer"
+      ],
+      "notes": [
+        "近景玻璃 wide-sheer ×1.4（線性）烘入；同一窗洞近景選到 wide-sheer 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--cloud-reflection",
+      "label": "鋁框雙扇橫拉窗＋直條鐵窗（近景玻璃：cloud-reflection）",
+      "slot": [
+        1536,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        1568,
+        1578,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "grille-vbar",
+        "glazing:cloud-reflection"
+      ],
+      "notes": [
+        "近景玻璃 cloud-reflection ×1.4（線性）烘入；同一窗洞近景選到 cloud-reflection 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--sheer-right",
+      "label": "鋁框雙扇橫拉窗＋直條鐵窗（近景玻璃：sheer-right）",
+      "slot": [
+        1792,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        1824,
+        1578,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "grille-vbar",
+        "glazing:sheer-right"
+      ],
+      "notes": [
+        "近景玻璃 sheer-right ×1.4（線性）烘入；同一窗洞近景選到 sheer-right 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--frosted-silhouette",
+      "label": "鋁框雙扇橫拉窗＋直條鐵窗（近景玻璃：frosted-silhouette）",
+      "slot": [
+        0,
+        1792,
+        256,
+        256
+      ],
+      "content": [
+        32,
+        1834,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "grille-vbar",
+        "glazing:frosted-silhouette"
+      ],
+      "notes": [
+        "近景玻璃 frosted-silhouette ×1.4（線性）烘入；同一窗洞近景選到 frosted-silhouette 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--blue-side-curtain",
+      "label": "鋁框雙扇橫拉窗＋直條鐵窗（近景玻璃：blue-side-curtain）",
+      "slot": [
+        256,
+        1792,
+        256,
+        256
+      ],
+      "content": [
+        288,
+        1834,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "grille-vbar",
+        "glazing:blue-side-curtain"
+      ],
+      "notes": [
+        "近景玻璃 blue-side-curtain ×1.4（線性）烘入；同一窗洞近景選到 blue-side-curtain 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--swept-curtain",
+      "label": "鋁框雙扇橫拉窗＋直條鐵窗（近景玻璃：swept-curtain）",
+      "slot": [
+        512,
+        1792,
+        256,
+        256
+      ],
+      "content": [
+        544,
+        1834,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "grille-vbar",
+        "glazing:swept-curtain"
+      ],
+      "notes": [
+        "近景玻璃 swept-curtain ×1.4（線性）烘入；同一窗洞近景選到 swept-curtain 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--muted-interior",
+      "label": "鋁框雙扇橫拉窗＋直條鐵窗（近景玻璃：muted-interior）",
+      "slot": [
+        768,
+        1792,
+        256,
+        256
+      ],
+      "content": [
+        800,
+        1834,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "grille-vbar",
+        "glazing:muted-interior"
+      ],
+      "notes": [
+        "近景玻璃 muted-interior ×1.4（線性）烘入；同一窗洞近景選到 muted-interior 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--wide-sheer",
+      "label": "鋁框雙扇橫拉窗＋直條鐵窗（近景玻璃：wide-sheer）",
+      "slot": [
+        1024,
+        1792,
+        256,
+        256
+      ],
+      "content": [
+        1056,
+        1834,
+        192,
+        171
+      ],
+      "moduleM": [
+        1.351,
+        1.2
+      ],
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ],
+      "tags": [
+        "townhouse",
+        "detached",
+        "shophouse-upper",
+        "grille-vbar",
+        "glazing:wide-sheer"
+      ],
+      "notes": [
+        "近景玻璃 wide-sheer ×1.4（線性）烘入；同一窗洞近景選到 wide-sheer 時，中景用本格",
+        "192 px 內容：只用於 LOD1（≥ 40 m）"
+      ]
+    }
+  ],
+  "review": {
+    "visual": "pass",
+    "seamless": "not-applicable",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass",
+    "minification": "pass",
+    "notes": [
+      "去藍綠：v1 玻璃 Lab [69.0, -9.5, -0.7] → 目標 [63.2, -1.7, -5.2]（近景玻璃平均 × 1.4）",
+      "近景／中景同變體玻璃色差（貼圖空間 ΔE）：平均 1.75，最大 3.73",
+      "LOD1 小格解析度由 v1 的 384 降為 192 px（在 40 m 時 1.2 m 窗約 42 畫面 px，仍有 4.6 倍）。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C final asset closeout: visual + metric acceptance; user acceptance pending)",
+    "reviewedAt": "2026-12-17",
+    "metrics": {
+      "file": "artifacts/phase04c/04c-final/metrics.json"
+    },
+    "previews": [
+      "artifacts/phase04c/04c-final/window-v2-layout.jpg",
+      "artifacts/phase04c/04c-final/window-v2-glass.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實建物、街屋或廟宇的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "LOD1 小格解析度減半（192 px）；LOD0 若要用小格的窗型，請用 v1。",
+    "alu-slider-hbar、其他窗型的鐵窗版沒有近景玻璃變體，沿用基本格。"
+  ]
+}

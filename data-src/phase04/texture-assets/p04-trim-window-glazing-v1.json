@@ -1,0 +1,258 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-trim-window-glazing-v1",
+  "label": "近景窗戶玻璃圖集（Phase 03A，登錄）",
+  "kind": "trim",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-trim-window-glazing-v1",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "public/assets/environment/atlases/window-atlas/base-color.webp",
+    "sha256": "0359e07dbace20ae4ce58b160b096145ad496634a60fcca15acbfe236fd5ab17",
+    "size": [
+      1774,
+      887
+    ],
+    "format": "webp",
+    "alpha": false
+  },
+  "processing": [
+    {
+      "step": "register",
+      "note": "existing production asset; no processing"
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/environment/atlases/window-atlas/base-color-phase03a-runtime.webp",
+      "sha256": "2070a3797c4c2b706d0d858fba6a8283a90a44145a6f801fc913d3f7245415b3",
+      "size": [
+        2048,
+        1024
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 108732
+    }
+  ],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "phase04b.window glazing (LOD0, one cell per opening)"
+    ],
+    "mipmaps": true
+  },
+  "atlasLayout": {
+    "slotPx": 512,
+    "paddingPx": 16,
+    "paddingMode": "clamp",
+    "maxMipLevel": 4,
+    "mipFilter": "box",
+    "notes": [
+      "登錄既有素材，不重新處理、不改執行期檔案；padding 16 px（runtime）→ 只保證到 mip 4。"
+    ]
+  },
+  "cells": [
+    {
+      "id": "cloud-reflection",
+      "label": "天空反射，無窗簾",
+      "slot": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        16,
+        16,
+        480,
+        480
+      ],
+      "tags": [
+        "glazing"
+      ],
+      "notes": [
+        "mode glazing；Phase 03A 起即在 LOD0 窗洞使用（src/scene/phase04b/building.ts 依窗洞座標確定性選格）"
+      ]
+    },
+    {
+      "id": "sheer-right",
+      "label": "右側透光長簾與天空",
+      "slot": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        528,
+        16,
+        480,
+        480
+      ],
+      "tags": [
+        "glazing"
+      ],
+      "notes": [
+        "mode glazing；Phase 03A 起即在 LOD0 窗洞使用（src/scene/phase04b/building.ts 依窗洞座標確定性選格）"
+      ]
+    },
+    {
+      "id": "frosted-silhouette",
+      "label": "磨砂玻璃與柔和室內輪廓",
+      "slot": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1040,
+        16,
+        480,
+        480
+      ],
+      "tags": [
+        "glazing"
+      ],
+      "notes": [
+        "mode glazing；Phase 03A 起即在 LOD0 窗洞使用（src/scene/phase04b/building.ts 依窗洞座標確定性選格）"
+      ]
+    },
+    {
+      "id": "blue-side-curtain",
+      "label": "深藍玻璃與右側直簾",
+      "slot": [
+        1536,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1552,
+        16,
+        480,
+        480
+      ],
+      "tags": [
+        "glazing"
+      ],
+      "notes": [
+        "mode glazing；Phase 03A 起即在 LOD0 窗洞使用（src/scene/phase04b/building.ts 依窗洞座標確定性選格）"
+      ]
+    },
+    {
+      "id": "swept-curtain",
+      "label": "往右收束的弧形窗簾",
+      "slot": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        16,
+        528,
+        480,
+        480
+      ],
+      "tags": [
+        "glazing"
+      ],
+      "notes": [
+        "mode glazing；Phase 03A 起即在 LOD0 窗洞使用（src/scene/phase04b/building.ts 依窗洞座標確定性選格）"
+      ]
+    },
+    {
+      "id": "muted-interior",
+      "label": "深色室內與原圖暖燈",
+      "slot": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        528,
+        528,
+        480,
+        480
+      ],
+      "tags": [
+        "glazing"
+      ],
+      "notes": [
+        "mode glazing；Phase 03A 起即在 LOD0 窗洞使用（src/scene/phase04b/building.ts 依窗洞座標確定性選格）"
+      ]
+    },
+    {
+      "id": "frosted-plain",
+      "label": "柔霧磨砂玻璃",
+      "slot": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        1040,
+        528,
+        480,
+        480
+      ],
+      "tags": [
+        "glazing"
+      ],
+      "notes": [
+        "mode glazing；Phase 03A 起即在 LOD0 窗洞使用（src/scene/phase04b/building.ts 依窗洞座標確定性選格）"
+      ]
+    },
+    {
+      "id": "wide-sheer",
+      "label": "多片長簾與葉影",
+      "slot": [
+        1536,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        1552,
+        528,
+        480,
+        480
+      ],
+      "tags": [
+        "glazing"
+      ],
+      "notes": [
+        "mode glazing；Phase 03A 起即在 LOD0 窗洞使用（src/scene/phase04b/building.ts 依窗洞座標確定性選格）"
+      ]
+    }
+  ],
+  "review": {
+    "visual": "pass",
+    "seamless": "not-applicable",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass-with-notes",
+    "notes": [
+      "Phase 03A 起已在正式場景使用（environment manifest status ready）。本紀錄只為了讓 p04-trim-window-framed-v2 可以宣告 derivedFrom；沒有重新驗收或修改原檔。",
+      "原始 PNG（sha256 0359e07dbace20ae4ce58b160b096145ad496634a60fcca15acbfe236fd5ab17）不在儲存庫；source 是儲存庫內最早的 1774×887 WebP。",
+      "色調偏深藍（貼圖平均 Lab 約 L 55），中景 trim v1 偏亮綠（L 71、a* −9.7）：這是近中景跳動的主因之一（docs/phase-04c-final-assets.md §3）。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C final asset closeout: visual + metric acceptance; user acceptance pending)",
+    "reviewedAt": "2026-12-17"
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實建物、街屋或廟宇的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ]
+}

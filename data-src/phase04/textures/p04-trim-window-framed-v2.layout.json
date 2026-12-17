@@ -1,0 +1,872 @@
+{
+  "schemaVersion": 1,
+  "id": "p04-trim-window-framed-v2.layout",
+  "generatedBy": "scripts/phase04c/final_assets.py",
+  "size": [
+    2048,
+    2048
+  ],
+  "gridPx": 32,
+  "note": "Composition record of a derived atlas (no single source image).",
+  "inputs": [
+    {
+      "assetId": "p04-trim-window-framed-v1",
+      "record": "data-src/phase04/texture-assets/p04-trim-window-framed-v1.json"
+    },
+    {
+      "assetId": "p04-trim-ironwork-v1",
+      "record": "data-src/phase04/texture-assets/p04-trim-ironwork-v1.json"
+    },
+    {
+      "assetId": "p04-trim-window-bronze-v1",
+      "record": "data-src/phase04/texture-assets/p04-trim-window-bronze-v1.json"
+    },
+    {
+      "assetId": "p04-trim-storefront-glass-v1",
+      "record": "data-src/phase04/texture-assets/p04-trim-storefront-glass-v1.json"
+    },
+    {
+      "assetId": "p04-trim-window-glazing-v1",
+      "record": "data-src/phase04/texture-assets/p04-trim-window-glazing-v1.json"
+    }
+  ],
+  "slots": [
+    {
+      "id": "alu-slider",
+      "slot": [
+        1536,
+        512,
+        256,
+        256
+      ],
+      "content": [
+        1568,
+        554,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-transom",
+      "slot": [
+        1792,
+        512,
+        256,
+        256
+      ],
+      "content": [
+        1840,
+        544,
+        160,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ]
+    },
+    {
+      "id": "wood-4pane",
+      "slot": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1113,
+        64,
+        334,
+        384
+      ],
+      "sizeClass": "big",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ]
+    },
+    {
+      "id": "louvre",
+      "slot": [
+        1536,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1660,
+        64,
+        264,
+        384
+      ],
+      "sizeClass": "big",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ]
+    },
+    {
+      "id": "alu-transom-large",
+      "slot": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        63,
+        800,
+        130,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ]
+    },
+    {
+      "id": "enclosed-balcony",
+      "slot": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        288,
+        814,
+        192,
+        164
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ]
+    },
+    {
+      "id": "alu-tall-narrow",
+      "slot": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        605,
+        800,
+        70,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar",
+      "slot": [
+        768,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        800,
+        810,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-transom-vbar",
+      "slot": [
+        1536,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        1584,
+        800,
+        160,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "wood-4pane-vbar",
+      "slot": [
+        1792,
+        768,
+        256,
+        256
+      ],
+      "content": [
+        1836,
+        800,
+        167,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "louvre-vbar",
+      "slot": [
+        0,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        62,
+        1056,
+        132,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "alu-transom-large-vbar",
+      "slot": [
+        256,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        319,
+        1056,
+        130,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "enclosed-balcony-vbar",
+      "slot": [
+        512,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        544,
+        1070,
+        192,
+        164
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "alu-tall-narrow-vbar",
+      "slot": [
+        768,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        861,
+        1056,
+        70,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-hbar",
+      "slot": [
+        1024,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        1056,
+        1066,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-transom-hbar",
+      "slot": [
+        1280,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        1328,
+        1056,
+        160,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "bronze-4pane",
+      "slot": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        1088,
+        585,
+        384,
+        365
+      ],
+      "sizeClass": "big",
+      "derivedFrom": [
+        "p04-trim-window-bronze-v1"
+      ]
+    },
+    {
+      "id": "bronze-4pane-vbar",
+      "slot": [
+        1536,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        1568,
+        1060,
+        192,
+        183
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-bronze-v1",
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "bronze-4pane-hbar",
+      "slot": [
+        1792,
+        1024,
+        256,
+        256
+      ],
+      "content": [
+        1824,
+        1060,
+        192,
+        183
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-bronze-v1",
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "sf-bay",
+      "slot": [
+        0,
+        0,
+        512,
+        768
+      ],
+      "content": [
+        71,
+        64,
+        369,
+        640
+      ],
+      "sizeClass": "tall",
+      "derivedFrom": [
+        "p04-trim-storefront-glass-v1"
+      ]
+    },
+    {
+      "id": "sf-door",
+      "slot": [
+        512,
+        0,
+        512,
+        768
+      ],
+      "content": [
+        612,
+        64,
+        312,
+        640
+      ],
+      "sizeClass": "tall",
+      "derivedFrom": [
+        "p04-trim-storefront-glass-v1"
+      ]
+    },
+    {
+      "id": "alu-slider--cloud-reflection",
+      "slot": [
+        0,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        32,
+        1322,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider--sheer-right",
+      "slot": [
+        256,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        288,
+        1322,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider--frosted-silhouette",
+      "slot": [
+        512,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        544,
+        1322,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider--blue-side-curtain",
+      "slot": [
+        768,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        800,
+        1322,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider--swept-curtain",
+      "slot": [
+        1024,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        1056,
+        1322,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider--muted-interior",
+      "slot": [
+        1280,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        1312,
+        1322,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider--wide-sheer",
+      "slot": [
+        1536,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        1568,
+        1322,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--cloud-reflection",
+      "slot": [
+        1792,
+        1280,
+        256,
+        256
+      ],
+      "content": [
+        1840,
+        1312,
+        160,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--sheer-right",
+      "slot": [
+        0,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        48,
+        1568,
+        160,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--frosted-silhouette",
+      "slot": [
+        256,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        304,
+        1568,
+        160,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--blue-side-curtain",
+      "slot": [
+        512,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        560,
+        1568,
+        160,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--swept-curtain",
+      "slot": [
+        768,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        816,
+        1568,
+        160,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--muted-interior",
+      "slot": [
+        1024,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        1072,
+        1568,
+        160,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-transom--wide-sheer",
+      "slot": [
+        1280,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        1328,
+        1568,
+        160,
+        192
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--cloud-reflection",
+      "slot": [
+        1536,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        1568,
+        1578,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--sheer-right",
+      "slot": [
+        1792,
+        1536,
+        256,
+        256
+      ],
+      "content": [
+        1824,
+        1578,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--frosted-silhouette",
+      "slot": [
+        0,
+        1792,
+        256,
+        256
+      ],
+      "content": [
+        32,
+        1834,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--blue-side-curtain",
+      "slot": [
+        256,
+        1792,
+        256,
+        256
+      ],
+      "content": [
+        288,
+        1834,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--swept-curtain",
+      "slot": [
+        512,
+        1792,
+        256,
+        256
+      ],
+      "content": [
+        544,
+        1834,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--muted-interior",
+      "slot": [
+        768,
+        1792,
+        256,
+        256
+      ],
+      "content": [
+        800,
+        1834,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    },
+    {
+      "id": "alu-slider-vbar--wide-sheer",
+      "slot": [
+        1024,
+        1792,
+        256,
+        256
+      ],
+      "content": [
+        1056,
+        1834,
+        192,
+        171
+      ],
+      "sizeClass": "small",
+      "derivedFrom": [
+        "p04-trim-window-framed-v1",
+        "p04-trim-ironwork-v1",
+        "p04-trim-window-glazing-v1"
+      ]
+    }
+  ]
+}
