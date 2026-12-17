@@ -6,7 +6,7 @@ import type { Structure } from './structure'
 import { paintedCoast } from './artProfile'
 import { isApprovedAsset, type EnvironmentManifest } from './environmentAssets'
 
-const textureLoader = new THREE.TextureLoader()
+import {prepareImage,disposeImage} from './streaming/prepare'
 const imageCache = new Map<string,{promise:Promise<THREE.Texture>;users:number}>()
 
 function createTexturePool(){
@@ -19,7 +19,7 @@ function createTexturePool(){
     if(existing)return existing
     let entry=imageCache.get(key)
     if(!entry){
-      const promise=textureLoader.loadAsync(path).then(texture=>{
+      const promise=prepareImage(path).then(texture=>{
         texture.colorSpace=color?THREE.SRGBColorSpace:THREE.NoColorSpace
         texture.wrapS=repeat||panorama?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping
         texture.wrapT=repeat?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping
@@ -49,7 +49,7 @@ function createTexturePool(){
         const entry=imageCache.get(key)
         if(entry&&--entry.users===0){
           imageCache.delete(key)
-          void entry.promise.then(value=>value.dispose(),()=>{})
+          void entry.promise.then(disposeImage,()=>{})
         }
       }
     },

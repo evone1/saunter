@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted,onBeforeUnmount,reactive,ref,shallowRef,watch } from 'vue'
 import * as THREE from 'three'
+import {feature} from '../scene/streaming/prepare'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
 import { VRMUtils } from '@pixiv/three-vrm'
@@ -94,6 +95,13 @@ function buildWorld(){
   focusHomeGlobe(false)
 }
 function buildIsland(){
+ // One avatar per canvas. Do not begin a new load while leaving the puzzle.
+ if(feature('f5')&&props.mode==='island'&&props.selectedGridId){
+   const token=gridLoad
+   requestAnimationFrame(()=>{
+     if(token===gridLoad&&props.mode==='island')void loadTravelerAsset().catch(()=>{})
+   })
+ }
  if(props.mode!=='island'||!mapHost.value)return
  const focus=props.focus||{lat:22.342,lon:120.368}
  geographicMap=new maplibregl.Map({container:mapHost.value,style:'https://tiles.openfreemap.org/styles/liberty',center:[focus.lon,focus.lat],zoom:14.05,pitch:48,bearing:-18,minZoom:12.5,maxZoom:19,maxBounds:[[120.33,22.30],[120.41,22.38]],attributionControl:false,dragPan:true,scrollZoom:true,dragRotate:true,touchPitch:true})
@@ -463,9 +471,9 @@ async function prepareForDraw(object:THREE.Object3D,progress?:(done:number,total
     if(!isCurrent())return
     const uploadStart=performance.now()
     renderer.initTexture(texture)
-    if(performance.now()-uploadStart>40)try{performance.measure(`saunter:prepare-texture:${texture.name||texture.uuid.slice(0,8)}`,{start:uploadStart,end:performance.now()})}catch{/* optional */}
+    if(feature('f5')||performance.now()-uploadStart>40)try{performance.measure(`saunter:prepare-texture:${texture.name||texture.uuid.slice(0,8)}`,{start:uploadStart,end:performance.now()})}catch{/* optional */}
     done++
-    if(performance.now()-start>12){progress?.(done,textures.size);await frameDone();start=performance.now()}
+    if(performance.now()-start>(feature('f5')?4:12)){progress?.(done,textures.size);await frameDone();start=performance.now()}
   }
   progress?.(done,textures.size)
 }

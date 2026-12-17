@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import {prepareImage,disposeImage} from '../streaming/prepare'
 import type { StyleProfile } from './types'
 import type { Kit } from './kit'
 import type { FacadeAtlas } from '../environmentAssets'
@@ -17,7 +18,7 @@ export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshSt
   const palette:Palette={near:new Map(),far:new Map(),windows:atlas?.cells??{}}
   const dispose=()=>{
     paintings.delete(style)
-    for(const texture of maps)texture.dispose()
+    for(const texture of maps)disposeImage(texture)
     for(const m of [...palette.near.values(),...palette.far.values()])m.dispose()
   }
   try{
@@ -31,7 +32,7 @@ export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshSt
       return levels.map(async level=>{
         const entry=manifest.textures['p04-'+id+'-v1']
         const compact=streamed&&(key==='beam'||key==='ridge')
-        const map=await loader.loadAsync(entry[compact?'far':level])
+        const map=await (streamed?prepareImage:loader.loadAsync.bind(loader))(entry[compact?'far':level])
         maps.push(map)
         if(streamed&&map.image instanceof HTMLImageElement){
           const start=performance.now()

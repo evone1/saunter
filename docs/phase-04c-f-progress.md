@@ -47,3 +47,7 @@
 ## 2026-12-17｜F3 與整體驗收
 - 63f4af5 之後完成 15 次快速跨幅與 5 次已送出 Worker 工作中止、11 圖幅兩模式、UI、旅行冊、碰撞與 GPU。gpu.json 1297 筆有效、P99 11.29 ms。長幀中一張圖片解碼 39.04 ms。測試與檔案見報告末節，完整輸出 04c-f-next。
 - audit-next-f.mjs 回傳 1，保留 Codex 分支，不合併功能。下一步重新鎖定後，針對圖片首次使用記錄材質、分區、解碼與 GPU 上傳，並核對 M1 前後材質等價性。保留原本 04C-B 預算。
+
+## 2026-12-17｜F5
+- 接續 d0d2d64，origin/develop d22d843，鎖定 f05afcc。prepare.ts、materials、paint、SceneCanvas 加入 createImageBitmap 解碼上限 3、已下載 blob 回退、最後引用釋放、圖幅選取時預熱同一角色及準備時間量測。僅 Vite 串流旗標生效，f5=off 回退。沒有可用 KTX2 編碼器。
+- trace-f.mjs decode 在 04c-f-final 保存 56 筆初始圖片解碼，單次含 profiler 移動 8118.5 ms、分區峰值 8.8 ms，尚待獨立對照與三輪驗收。下一步 G2 圖集和安全切換。
