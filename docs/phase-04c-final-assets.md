@@ -7,7 +7,7 @@
   - 提出最終 LOD 驗收規格，交接給 Codex。
 - 不做的事：不進 Phase 04D，不改 Codex 工作樹與執行期，不覆蓋已接入的 v1 圖集與 v2 遮罩。
 - 重新產生：`python scripts/phase04c/final_assets.py`。只產生驗收圖、不發佈時加 `--validate`。
-- 驗收圖與 metrics：`artifacts/phase04c/04c-final/`（未提交，可重新產生）。
+- 驗收圖與 metrics：`artifacts/phase04c/04c-final/`（已提交，可用同一腳本重新產生）。
 
 ## 0. 結論
 
