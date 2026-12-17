@@ -1,0 +1,72 @@
+{
+  "$type": "AssetProvenance",
+  "id": "prov-p04c-p04-trim-storefront-glass-v1",
+  "assetKind": "produced-work",
+  "inputs": [
+    {
+      "kind": "manual",
+      "id": "text-prompt-spec:docs/phase-04c-g3-art-audit.md#3.3",
+      "license": "project-owned"
+    }
+  ],
+  "licenseChain": [
+    "project-owned"
+  ],
+  "outputLicense": "project-owned",
+  "attribution": "AI-generated image (ChatGPT image generation per the project owner; C2PA claim_generator \"OpenAI Media Service API\"), supplied by the Saunter project owner. Not a photograph of any real place.",
+  "tools": [
+    {
+      "name": "ChatGPT image generation (OpenAI; C2PA claim_generator: OpenAI Media Service API)",
+      "version": "not recorded",
+      "license": "proprietary-service",
+      "kind": "generative",
+      "outputTerms": "OpenAI Terms of Use: as between the user and OpenAI the user owns the output, subject to the usage policies; the terms version accepted at generation time was not recorded"
+    },
+    {
+      "name": "saunter-phase04c-final-assets",
+      "version": "scripts/phase04c/final_assets.py",
+      "license": "project-owned",
+      "kind": "deterministic"
+    }
+  ],
+  "aiUsed": true,
+  "aiFields": [
+    "texture"
+  ],
+  "generation": {
+    "service": "ChatGPT (stated by the project owner, 2026-12-17); C2PA claim_generator \"OpenAI Media Service API\"",
+    "promptStatus": "requested-spec-only",
+    "requestedPrompt": "Hand-painted background art for a Japanese-anime-style exploration game, gouache and watercolor brushwork with soft visible strokes, gentle bright summer daylight, natural materials with light, believable wear, muted warm whites, soft blue-grey, brick red and low-saturation green, Taiwanese coastal town architecture.\nThe complete ground-floor glass shop front of a small Taiwanese townhouse, seen perfectly straight-on as a flat orthographic elevation, landscape 3:2. Three equal bays in slim silver aluminium frames: the middle bay is a pair of glass sliding doors, the left and right bays are large fixed glass panes; a narrow aluminium transom strip runs across the top and a low grey kick plate across the bottom. The outer frame touches all four edges of the image; there is no wall, no column, no pavement and no shutter box.\nThe glass shows soft sky reflections and, behind it, only blurred warm shapes of shelves and interior light with no readable objects. Even, soft lighting with no cast shadows.",
+    "requestedNegative": "No text, no letters, no numbers, no logos, no signage lettering, no people, no deities, no animals, no photographs, no photorealistic textures, no strong black cartoon outlines, no harsh directional cast shadows, no dramatic lighting, no perspective, no vanishing point, no lens distortion, no vignette, no watermark, no frame or border around the image.\nNo signboard, no shop name, no price tags, no posters, no stickers, no product labels, no brand colors, no people or reflections of people, no scooters, no plants or pots, no roller shutter, no iron gate, no arcade columns, no night scene, no perspective.",
+    "generatedAt": "2026-12-17T07:12:04Z",
+    "dateStatus": "c2pa-unverified",
+    "c2pa": {
+      "manifestId": "urn:c2pa:eb31c107-32a6-4f3d-b1fe-88c4ba365fd9",
+      "claimGenerator": "OpenAI Media Service API",
+      "actions": [
+        {
+          "action": "c2pa.created",
+          "when": "2026-12-17T07:12:04Z"
+        },
+        {
+          "action": "c2pa.converted",
+          "when": "2026-12-17T07:12:04Z"
+        },
+        {
+          "action": "c2pa.watermarked.unbound",
+          "when": "2026-12-17T07:12:04Z"
+        }
+      ],
+      "signer": "OpenAI OpCo, LLC / OpenAI Media Service",
+      "signatureVerified": false,
+      "note": "Read from the caBX chunk of the source PNG with a byte scan; no C2PA SDK was available, so the signature chain and the hash binding were not verified. Processed WebP outputs do not carry the manifest."
+    },
+    "firstSeen": "untracked file data-src/phase04/images/incoming/p04-card-glass-storefront-v1.png at the start of the Phase 04C final asset closeout (2026-12-17); committed in that closeout",
+    "referenceImages": "not-recorded",
+    "note": "The prompt actually typed and whether a reference image was uploaded were not provided; requestedPrompt is the G3-4 spec, not evidence of the typed prompt. The time is the C2PA c2pa.created action of the file, which may be the export time rather than the moment of generation. The incoming file is named p04-card-glass-storefront-v1.png (project owner); the record uses the spec id. Awning, wall, meter, pipe and pavement of the picture are discarded."
+  },
+  "createdAt": "2026-12-17",
+  "createdBy": "Claude Code (scripts/phase04c/final_assets.py)",
+  "reviewedBy": "Claude Code (Phase 04C final asset closeout: visual + metric acceptance; user acceptance pending)",
+  "reviewedAt": "2026-12-17"
+}

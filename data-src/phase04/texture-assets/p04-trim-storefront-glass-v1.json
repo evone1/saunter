@@ -1,0 +1,231 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-trim-storefront-glass-v1",
+  "label": "玻璃店面模組 trim（固定窗開間＋玻璃門開間）",
+  "kind": "trim",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-trim-storefront-glass-v1",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-card-glass-storefront-v1.png",
+    "sha256": "291c413a3a8b080a08ca53714566e00558366d1b2b697f6d2efe2f0543a9b2eb",
+    "size": [
+      1448,
+      1086
+    ],
+    "format": "png",
+    "alpha": false
+  },
+  "processing": [
+    {
+      "step": "frame-crop",
+      "params": {
+        "frame": [
+          165,
+          322,
+          1276,
+          974
+        ],
+        "modules": {
+          "sf-bay": [
+            174,
+            322,
+            550,
+            974
+          ],
+          "sf-door": [
+            940,
+            322,
+            1258,
+            974
+          ]
+        }
+      },
+      "note": "modules cut at the centres of the frame members (half members at both edges, so repeated bays show whole members); everything outside the aluminium frame is discarded"
+    },
+    {
+      "step": "atlas-pack",
+      "params": {
+        "size": [
+          1024,
+          1024
+        ],
+        "slotPx": 512,
+        "contentFitPx": 384
+      }
+    },
+    {
+      "step": "encode",
+      "params": {
+        "format": "webp",
+        "quality": 90
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-trim-storefront-glass-v1/base-color.webp",
+      "sha256": "61b9af855ffff78e992e23468597364fa48a42fe2645bcd2a53401209158096d",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 27528
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-trim-storefront-glass-v1/base-color-far.webp",
+      "sha256": "e108346897772274845e1ea321351641f5532a57dc41a30e67bc72c6b824959f",
+      "size": [
+        512,
+        512
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 8614
+    }
+  ],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "shophouse ground floor glazing, LOD1 (n × sf-bay + 1 × sf-door)"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4
+  },
+  "atlasLayout": {
+    "slotPx": 512,
+    "paddingPx": 64,
+    "paddingMode": "clamp",
+    "maxMipLevel": 6,
+    "mipFilter": "box"
+  },
+  "cells": [
+    {
+      "id": "sf-bay",
+      "label": "固定窗開間（可重複）",
+      "slot": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        145,
+        64,
+        221,
+        384
+      ],
+      "moduleM": [
+        1.557,
+        2.7
+      ],
+      "tags": [
+        "storefront",
+        "repeat"
+      ],
+      "sourceBox": [
+        174,
+        322,
+        550,
+        974
+      ],
+      "measured": {
+        "size": [
+          376,
+          652
+        ],
+        "edgeMembersPx": [
+          9.0,
+          10.0
+        ],
+        "edgeMemberDiffPct": 10.0
+      }
+    },
+    {
+      "id": "sf-door",
+      "label": "玻璃門開間（端部）",
+      "slot": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        674,
+        64,
+        187,
+        384
+      ],
+      "moduleM": [
+        1.317,
+        2.7
+      ],
+      "tags": [
+        "storefront",
+        "end"
+      ],
+      "sourceBox": [
+        940,
+        322,
+        1258,
+        974
+      ],
+      "measured": {
+        "size": [
+          318,
+          652
+        ],
+        "edgeMembersPx": [
+          22.5,
+          17.5
+        ],
+        "edgeMemberDiffPct": 22.2
+      }
+    }
+  ],
+  "review": {
+    "visual": "pass-with-notes",
+    "seamless": "not-applicable",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass",
+    "notes": [
+      "玻璃窗、玻璃門、鋁框、門把：pass（兩扇固定大玻璃＋右側單開玻璃門與直把手，上方氣窗一列）",
+      "正交：pass",
+      "室內不可辨識、無文字／招牌／人物：pass（玻璃只映樹影與天空）",
+      "外框四邊貼齊：已修：裁到鋁框外緣，外框外的雨遮、電表、排水管、牆、地坪全部捨棄（不碰框）",
+      "3 個開間寬度差 ≤ 5%：fail（[376, 390, 318] px，差 18.5%）：門開間較窄，版面是 2 固定窗＋1 門，不是規格的 3 等寬開間",
+      "可重複模組（框寬差 ≤ 15%）：pass：第一個固定窗開間（中心到中心 376 px，兩側半框 [9.0, 10.0] px，差 10.0%）作重複模組；兩個固定窗開間寬差 3.6%",
+      "踢腳板：deviation：固定窗下方是粉紅馬賽克磚矮牆（約 0.55 m），規格為灰色低踢腳板",
+      "解析度：note：外框高 652 px＝241.5 px/m（規格原圖 1536×1024 約 426.7 px/m）；只建議 LOD1（≥ 40 m 時 2.7 m 高約 94 畫面 px）",
+      "原始檔名 p04-card-glass-storefront-v1.png（使用者命名），紀錄使用規格 ID p04-trim-storefront-glass-v1。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C final asset closeout: visual + metric acceptance; user acceptance pending)",
+    "reviewedAt": "2026-12-17",
+    "metrics": {
+      "file": "artifacts/phase04c/04c-final/metrics.json"
+    },
+    "previews": [
+      "artifacts/phase04c/04c-final/storefront-review.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實建物、街屋或廟宇的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "不符合「3 個等寬開間」（門開間窄 17%）：門開間只作端部模組，不重複。",
+    "固定窗下方是粉紅磁磚矮牆，不是灰色踢腳板。",
+    "解析度 241.5 px/m，只建議 LOD1；LOD0 維持現行 shop-glazing 幾何。"
+  ]
+}

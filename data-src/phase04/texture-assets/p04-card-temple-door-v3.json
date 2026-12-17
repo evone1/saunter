@@ -1,0 +1,84 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-card-temple-door-v3",
+  "label": "廟門門板 v3（紅木門＋門釘）",
+  "kind": "card",
+  "status": "needs-regeneration",
+  "provenanceId": "prov-p04c-p04-card-temple-door-v3",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-card-temple-door-v3.png",
+    "sha256": "4773dca5cd0f81ad998e4cf93b64f0524df868285004d8069eabf54affda8424",
+    "size": [
+      887,
+      1774
+    ],
+    "format": "png",
+    "alpha": false
+  },
+  "processing": [],
+  "outputs": [],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "temple.front-door (pending)"
+    ],
+    "mipmaps": true,
+    "worldSizeM": [
+      2.1,
+      3.0
+    ]
+  },
+  "review": {
+    "visual": "pass-with-notes",
+    "seamless": "not-applicable",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass-with-notes",
+    "notes": [
+      "內容（無人物、神祇、動物、武器、文字、對聯、匾額）：pass（目視：只有紅門板、門釘、上下鑲板）",
+      "透明（不透明）：pass（RGB，無 alpha；門板填滿畫布）",
+      "正交：pass（中縫 x=443；左右鏡像平均差 7.28）",
+      "門釘週期：pass（列距 [169, 168, 169, 170, 170, 170] px，差 0.8%）",
+      "尺寸：fail：887×1774，1:2 版短邊 887 < 1024（規格 §3.1 驗收表）",
+      "版面：deviation：雙扇（規格：單扇，雙扇只在方形版）；每扇 3 欄門釘（規格 5 欄）；無門環、無金屬包邊（規格要求）",
+      "色票：pass-with-notes（平均飽和度 0.846 > 0.42；規格 §3.1：styleConsistency pass-with-notes，以 colorMultiplier 修正）",
+      "密度：當雙扇貼圖用於主門 2.1 m 為 422.4 px/m、側門 1.3 m 為 682.3 px/m；規格單扇 1024 px／1.2 m＝853.3 px/m。",
+      "映射（預覽、未發佈）：雙扇可整組用在門洞；主門 2.1×3.0 m 刪 3 列門釘、側門 1.3×2.5 m 不刪列，水平拉伸都在 ±5% 內；從中縫切開即為單扇。見 artifacts/phase04c/04c-final/door-v3-review.jpg。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C final asset closeout: visual + metric acceptance; user acceptance pending)",
+    "reviewedAt": "2026-12-17",
+    "metrics": {
+      "file": "artifacts/phase04c/04c-final/metrics.json"
+    },
+    "previews": [
+      "artifacts/phase04c/04c-final/door-v3-review.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實建物、街屋或廟宇的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "不發佈到 public/。廟門維持 temple.ts 的幾何素面門＋門釘。"
+  ],
+  "regeneration": {
+    "reasons": [
+      "fail：887×1774，1:2 版短邊 887 < 1024（規格 §3.1 驗收表）",
+      "deviation：雙扇（規格：單扇，雙扇只在方形版）；每扇 3 欄門釘（規格 5 欄）；無門環、無金屬包邊（規格要求）",
+      "ChatGPT 目前每張約 1.57 MP（1:2 時 887×1774），1:2 單扇無法達到 1024×2048；改用「單扇 1:2」時寬 887 px／1.05 m＝845 px/m，接近規格原意（853 px/m）。是否以密度取代尺寸門檻，需使用者確認，本次沒有改門檻。"
+    ],
+    "prompt": "Hand-painted background art for a Japanese-anime-style exploration game, gouache and watercolor brushwork with soft visible strokes, gentle bright summer daylight, natural materials with light, believable wear, muted warm whites, soft blue-grey, brick red and low-saturation green, Taiwanese coastal town architecture.\nFront orthographic elevation of ONE tall traditional Taiwanese temple door leaf made of red lacquered wood, portrait 1:2. The door leaf fills the entire image edge to edge, with no wall, no door frame and no background.\nFrom top to bottom: a narrow aged-brass edge strip with a shallow carved cloud band; a field of round golden door studs in 5 evenly spaced columns and evenly spaced rows; a plain band at mid height with one simple round bronze knocker ring on a small round base, centred; a second field of golden studs with exactly the same spacing; a narrow brass edge strip with a shallow carved band at the bottom.\nMuted vermilion red lacquer with soft hand-painted brush texture and light, believable wear on the edges; studs and fittings softly shaded, no glare. Flat even lighting, no cast shadows, no perspective.",
+    "negative": "No text, no letters, no numbers, no logos, no signage lettering, no people, no deities, no animals, no photographs, no photorealistic textures, no strong black cartoon outlines, no harsh directional cast shadows, no dramatic lighting, no perspective, no vanishing point, no lens distortion, no vignette, no watermark, no frame or border around the image.\ndoor god, guardian figure, deity, warrior, face, person, armour, crown, robe, ribbons, animal, dragon, tiger, lion, weapon, sword, text, calligraphy, couplets, plaque, temple name, auspicious characters, painted figure panel, transparent background, margin around the door, wall, door frame, stone threshold, two doors unless square format requested, perspective, cast shadow, glossy plastic look, neon red.",
+    "size": [
+      1024,
+      2048
+    ]
+  }
+}

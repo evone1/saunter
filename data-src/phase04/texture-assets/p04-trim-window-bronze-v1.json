@@ -1,0 +1,277 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-trim-window-bronze-v1",
+  "label": "古銅色四分格窗 trim",
+  "kind": "trim",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-trim-window-bronze-v1",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-card-window-bronze-v1.png",
+    "sha256": "abf2ebc6ffa524cf21dec434f5fa5ccd617cd9b95550e7bc755a54bc3dd229df",
+    "size": [
+      1254,
+      1254
+    ],
+    "format": "png",
+    "alpha": false
+  },
+  "processing": [
+    {
+      "step": "core-crop",
+      "params": {
+        "box": [
+          68,
+          58,
+          1183,
+          1118
+        ],
+        "rule": "bronze-frame profile > 60 % of the row / column"
+      },
+      "note": "drops the white background and the stone sill (separate, below the frame)"
+    },
+    {
+      "step": "atlas-pack",
+      "params": {
+        "size": [
+          1024,
+          1024
+        ],
+        "slotPx": 512,
+        "contentFitPx": 384
+      }
+    },
+    {
+      "step": "encode",
+      "params": {
+        "format": "webp",
+        "quality": 90
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-trim-window-bronze-v1/base-color.webp",
+      "sha256": "9b45d65824300b3212460cf916c564a91fd101e289bdb9ac2a44bcaa414e92f5",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 31580
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-trim-window-bronze-v1/base-color-far.webp",
+      "sha256": "e28bca0f8063fa4e5a8599986d0a589ce6cae9b5a1416a9ac1b7bb1094df438e",
+      "size": [
+        512,
+        512
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 8288
+    }
+  ],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "window (LOD0 card and LOD1) of detached / townhouse / large-block, optional type"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4
+  },
+  "atlasLayout": {
+    "slotPx": 512,
+    "paddingPx": 64,
+    "paddingMode": "clamp",
+    "maxMipLevel": 6,
+    "mipFilter": "box"
+  },
+  "cells": [
+    {
+      "id": "bronze-4pane",
+      "label": "古銅色四分格窗",
+      "slot": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        64,
+        73,
+        384,
+        365
+      ],
+      "moduleM": [
+        1.262,
+        1.2
+      ],
+      "tags": [
+        "detached",
+        "townhouse",
+        "large-block"
+      ],
+      "sourceBox": [
+        68,
+        58,
+        1183,
+        1118
+      ],
+      "measured": {
+        "frame": {
+          "leftPx": 82,
+          "rightPx": 79,
+          "topPx": 84,
+          "bottomPx": 78,
+          "leftRightDiffPct": 3.7,
+          "maxDiffPct": 7.1,
+          "method": "g2_process.frame_widths (edge to glass, as v1)",
+          "outermostMember": {
+            "leftPx": 43,
+            "rightPx": 38,
+            "topPx": 34,
+            "bottomPx": 19,
+            "maxDiffPct": 55.8,
+            "leftRightDiffPct": 11.6,
+            "membersRow": [
+              [
+                0,
+                42
+              ],
+              [
+                55,
+                61
+              ],
+              [
+                68,
+                79
+              ],
+              [
+                540,
+                576
+              ],
+              [
+                1038,
+                1044
+              ],
+              [
+                1052,
+                1060
+              ],
+              [
+                1069,
+                1072
+              ],
+              [
+                1077,
+                1114
+              ]
+            ],
+            "membersCol": [
+              [
+                0,
+                33
+              ],
+              [
+                46,
+                49
+              ],
+              [
+                57,
+                83
+              ],
+              [
+                490,
+                521
+              ],
+              [
+                530,
+                562
+              ],
+              [
+                569,
+                585
+              ],
+              [
+                984,
+                1022
+              ],
+              [
+                1029,
+                1035
+              ],
+              [
+                1041,
+                1059
+              ]
+            ]
+          }
+        },
+        "glassLab": [
+          77.0,
+          -5.0,
+          -2.3
+        ],
+        "meanLuma": 164.5,
+        "lumaDiffVsV1Pct": -5.8,
+        "cropSize": [
+          1115,
+          1060
+        ],
+        "whiteMarginPx": [
+          68,
+          58,
+          71,
+          64
+        ],
+        "sillRowsRemoved": [
+          1118,
+          1190
+        ]
+      }
+    }
+  ],
+  "review": {
+    "visual": "pass-with-notes",
+    "seamless": "not-applicable",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass",
+    "notes": [
+      "尺寸 ≥ 1024²（裁切後）：pass（1115×1060）",
+      "四邊框寬差 ≤ 15%：pass（規格量法 外緣→玻璃 82/79/84/78 px，差 7.1%）；附註：只量最外一根框料時為 43/38/34/19 px，底邊外框料在原圖被窗台遮住一部分",
+      "外框四邊貼齊：deviation→已修：原圖四周白底 [68, 58, 71, 64] px、底部窗台 [1118, 1190]；裁到外框後邊界白色 0.37%",
+      "與 v1 窗並排平均亮度差 ≤ 15%：pass（-5.8%）",
+      "無鐵窗：pass",
+      "2×2 四分格、正交：pass（上下兩組橫拉窗扇，十字分格；正面無透視）",
+      "玻璃：deviation：壓花（霧面）玻璃帶淡藍天空，規格為映天空的透明玻璃；保留原畫，不調色",
+      "原始檔名 p04-card-window-bronze-v1.png（使用者命名），紀錄使用規格 ID p04-trim-window-bronze-v1。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C final asset closeout: visual + metric acceptance; user acceptance pending)",
+    "reviewedAt": "2026-12-17",
+    "metrics": {
+      "file": "artifacts/phase04c/04c-final/metrics.json"
+    },
+    "previews": [
+      "artifacts/phase04c/04c-final/bronze-review.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實建物、街屋或廟宇的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "玻璃是壓花霧面玻璃（原畫），與規格「映天空的透明玻璃」不同；作為窗型變化保留。",
+    "主要使用方式是 p04-trim-window-framed-v2 的 bronze-4pane 格；本 trim 只作獨立備用。"
+  ]
+}
