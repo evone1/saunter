@@ -34,3 +34,8 @@
 ## 2026-12-17｜F3 同頁卸載
 - 96a3309。retained-f.mjs 同頁完整暖機一趟加十五趟，逐次兩次要求 GC。retained.json 退出均 21 geometries、59 textures、16 programs，弱引用追蹤的舊 root、generation、registry、mesh、material、geometry、buffer、BVH 全數回收。頁面 Worker 計數 4 不增加，尚待分類。heap 24.53 → 28.11 MiB，上升趨緩，不能保證完全無洩漏。
 - 容量為單一圖幅的 kit，取消時中止工作，場景切換清除舊 User Timing 量測。正式實走進行中，下一步快速切換和分區實測。scene:check、Build、83/83 Gate、39 筆零阻擋、78/78 策略、27/27 Region、12/12 Override、verify-e、快取單測通過，vue-tsc 仍 9。
+
+## 2026-12-17｜F1/F2 三輪實走
+
+- 96a3309 實作，c8e6228 增加測試。walk-next-f.mjs 三輪交錯共 15 個 60 秒樣本，白沙／厚石冷暖各三輪。資料在 04c-f-next/perf，analysis-next-f.mjs 重建彙總與圖。樣本均有效，無重複表示。
+- 白沙港冷載 7746.73 ms、暖載 6810.17 ms，行走 75.28 FPS、P99 36.2 ms、1% Low 21.67，未過。下一步完成 F3 快速切換、F4 分區掃描及功能回歸，GPU 計時與正式樣本分開。
