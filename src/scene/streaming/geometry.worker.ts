@@ -7,7 +7,7 @@ import {paintings} from '../phase04b/paint'
 import type {StyleProfile} from '../phase04b/types'
 import type {FacadeAtlas} from '../environmentAssets'
 
-export type Job={mask:boolean;trim:boolean;geometry:boolean;mergeMetal:boolean;inputs:BuildInput[];style:StyleProfile;keys:string[];windows:FacadeAtlas['cells']}
+export type Job={finish:boolean;mask:boolean;trim:boolean;geometry:boolean;mergeMetal:boolean;inputs:BuildInput[];style:StyleProfile;keys:string[];windows:FacadeAtlas['cells']}
 export type Batch={ranges:[number,number,number][];key:string;sphere:number[];attributes:Record<string,Float32Array>}
 export type Reply={bounds:number[][];batches:Batch[];failed:number[];ms:number}
 self.onmessage=({data}:MessageEvent<Job>)=>{
@@ -34,8 +34,16 @@ self.onmessage=({data}:MessageEvent<Job>)=>{
       for(const [level,group] of prepared.entries())for(const child of group.children){
         let key=child.name.slice('detail:'.length)
         if(data.mergeMetal&&key==='metal-roof')key='metal-wall'
-        if(!groups.has(key))groups.set(key,[])
         const geom=(child as THREE.Mesh).geometry
+        if(data.finish&&(key==='ornament'||key==='metal')){
+          // Both untextured batches have identical render state. Use their
+          // otherwise unused UVs for the original roughness and metalness.
+          const attr=geom.attributes.uv
+          const metal=key==='metal'
+          for(let v=0;v<attr.count;v++)attr.setXY(v,metal?.55:.62,metal?.18:.04)
+          key='metal'
+        }
+        if(!groups.has(key))groups.set(key,[])
         if(level){
           owners.set(geom,level===1?i+1:-(i+1))
           geom.computeBoundingBox()

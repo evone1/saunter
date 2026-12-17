@@ -4,7 +4,8 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 
 const g3=process.env.F_FINAL==='g3'
-const dir='artifacts/phase04c/04c-f-final/'+(g3?'g3/':'')+'compare/'
+const finish=process.argv[2]==='finish'
+const dir='artifacts/phase04c/04c-f-final/'+(g3?'g3/':'')+(finish?'finish/':'compare/')
 const switches=['f5','f6-geo','f6-metal','f6-trim','f7']
 const poses={
   temple:[[638,605,3],[632,596,4],58],
@@ -29,10 +30,10 @@ function render([eye,target,fov]){
     detail:groups.map(x=>({name:x.name,lod:x.userData.lod,prep:x.userData.prep,
       cards:x.children.filter(m=>m.visible&&m.material.map?.mipmaps.length).map(m=>[m.material.name,m.material.map.mipmaps.length,m.geometry.drawRange.count])}))}
 }
-for(const label of (g3?['before','after','g3-parallel','g3-stripes','fallback']:['before','after',...switches])){
+for(const label of (finish?['before','after']:g3?['before','after','g3-parallel','g3-stripes','fallback']:['before','after',...switches])){
   const path=dir+label+'.json'
   if(fs.existsSync(path))continue
-  const off=label==='before'?(g3?['g3']:switches):['after','fallback'].includes(label)?[]:[label]
+  const off=label==='before'?(finish?['g3-finish']:g3?['g3']:switches):['after','fallback'].includes(label)?[]:[label]
   const query='?phase04b=tile&phase04c-stream=on&phase04e=on'+off.map(x=>'&'+x+'=off').join('')
   const t=await openTab()
   try{
@@ -47,8 +48,8 @@ for(const label of (g3?['before','after','g3-parallel','g3-stripes','fallback']:
     const images={}
     if(g3){
       const names=await t.run("Array.from(new Set(sc.islandGeneration.root.getObjectByName('SceneChunk detail').children.flatMap(o=>o.children.filter(m=>m.name==='ironwork').map(m=>m.material.map.name))))")
-      assert.deepEqual(names,[['fallback','before'].includes(label)?'p04-trim-ironwork-v1':'p04-atlas-lod-mask-v2'])
-      if(['before','after'].includes(label)){
+      assert.deepEqual(names,[!finish&&['fallback','before'].includes(label)?'p04-trim-ironwork-v1':'p04-atlas-lod-mask-v2'])
+      if(!finish&&['before','after'].includes(label)){
         await t.send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'w',code:'KeyW',windowsVirtualKeyCode:87})
         try{
           for(let i=0;i<8;i++){

@@ -85,6 +85,16 @@ async function sharedKit(materials:Materials,painted:boolean,tile:string,signal:
     for(const key of ['metal','ornament']){
       const m=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,
         roughness:key==='metal'?.55:.62,metalness:key==='metal'?.18:.04})
+      if(key==='metal'&&trims?.mask&&feature('g3-finish')){
+        m.userData.finish=true
+        m.customProgramCacheKey=()=> 'saunter-stream-pbr-uv-v1'
+        m.onBeforeCompile=shader=>{
+          shader.vertexShader='varying vec2 vFinish;\n'+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vFinish=uv;')
+          shader.fragmentShader='varying vec2 vFinish;\n'+shader.fragmentShader
+            .replace('#include <roughnessmap_fragment>','float roughnessFactor=vFinish.x;')
+            .replace('#include <metalnessmap_fragment>','float metalnessFactor=vFinish.y;')
+        }
+      }
       owned.push(m);mats.set(key,m)
     }
     mats.set('glass',materials.glass);mats.set('dark',materials.dark)
@@ -152,7 +162,7 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
         const compatible=roof.isMeshStandardMaterial&&wall.isMeshStandardMaterial&&roof.color.equals(wall.color)
           &&(['map','normalMap','roughnessMap','metalnessMap','roughness','metalness','side','transparent','opacity',
             'alphaTest','depthWrite','vertexColors','onBeforeCompile'] as const).every(k=>roof[k]===wall[k])
-        const job:Job={mask:(mats.get('ironwork') as THREE.MeshStandardMaterial)?.map?.name==='p04-atlas-lod-mask-v2',trim:mats.has('ironwork')&&mats.has('window-framed'),geometry:feature('f6-geo'),
+        const job:Job={finish:!!mats.get('metal')?.userData.finish,mask:(mats.get('ironwork') as THREE.MeshStandardMaterial)?.map?.name==='p04-atlas-lod-mask-v2',trim:mats.has('ironwork')&&mats.has('window-framed'),geometry:feature('f6-geo'),
           mergeMetal:feature('f6-metal')&&compatible,style,inputs,keys:[...palette?.near.keys()??[]],windows:palette?.windows??{}}
         worker.postMessage(job)
         const deadline=performance.now()+20000
