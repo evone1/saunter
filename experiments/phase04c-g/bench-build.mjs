@@ -3,6 +3,9 @@
 // vertex bytes and build time per variant; for the heaviest 125 m chunk (3826-c125-E184750-N2471375) and, with --all,
 // for all 1,919 buildings / 310 chunks. Writes artifacts/phase04c/04c-g/bench/ (chunk-scene.json feeds the bench page).
 // Usage: node experiments/phase04c-g/bench-build.mjs [--all] [--out <file>]  (--out leaves the 04C-G artifacts untouched)
+// 04C-G3: --g3 adds per-chunk batch keys and Node build time (median of 3) for full / trim / atlas, for the calibration
+// against Codex's measured F4 costs; --unpainted builds without the painted palette (the streaming recipe of the 10 tiles
+// that Codex measured without hand-painted textures).
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -11,7 +14,7 @@ import { ROOT, loadRecipe, loadRegion, loadStyle, tileInputs, generate } from '.
 import { componentOf, paint, windowCells } from '../../scripts/phase04c/kit-harness.mjs'
 
 process.setSourceMapsEnabled(true)
-const ALL = process.argv.includes('--all')
+const ALL = process.argv.includes('--all'), G3 = process.argv.includes('--g3'), UNPAINTED = process.argv.includes('--unpainted')
 const OUT = path.join(ROOT, 'artifacts/phase04c/04c-g/bench')
 const TILE = '3826-E184000-N2471000', CHUNK = '3826-c125-E184750-N2471375'
 const BYTES_PER_VERTEX = 44      // non-indexed Float32 position 12 + normal 12 + uv 8 + colour 12 (worker batches)
@@ -31,7 +34,7 @@ async function loadBench() {
 
 const mod = await loadBench(); mod.install(mod.Kit)
 const rec = await loadRecipe(), island = loadRegion('taiwan-subtropical-island-v1')
-const styleBase = loadStyle('painted-coast-v1'), style = structuredClone(styleBase); paint(mod, style, windowCells())
+const styleBase = loadStyle('painted-coast-v1'), style = structuredClone(styleBase); if (!UNPAINTED) paint(mod, style, windowCells())
 const texManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/assets/phase04/textures/manifest.json'), 'utf8')).textures
 const envManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/assets/environment/manifest.json'), 'utf8'))
 
@@ -84,6 +87,12 @@ function timeSet(list, variant) {
   const t = []
   for (let k = 0; k < REPEAT; k++) { const t0 = performance.now(); for (const x of list) buildOne(x.b, x.recipe, variant, x.comps); t.push(performance.now() - t0) }
   t.sort((a, b) => a - b); return +t[t.length >> 1].toFixed(1)
+}
+
+function timeSet3(list, variant) {
+  const t = []
+  for (let k = 0; k < 3; k++) { const t0 = performance.now(); for (const x of list) buildOne(x.b, x.recipe, variant, x.comps); t.push(performance.now() - t0) }
+  return +t.sort((a, b) => a - b)[1].toFixed(2)
 }
 
 // ---------------------------------------------------------------- heaviest chunk
@@ -147,6 +156,11 @@ if (ALL) {
         const rows = ch.buildings.map(id => rowsBy[v].get(id)).filter(Boolean), keys = new Set(rows.flatMap(r => Object.keys(r.batches)))
         const tri = rows.reduce((s, r) => s + r.triangles, 0)
         c[v] = { triangles: tri, drawCalls: keys.size, drawCallsM1: merged(keys, 'm1'), drawCallsM2: merged(keys, 'm2'), g2: Object.fromEntries(G2.map(m => [m, merged(keys, m)])), vertexBytes: tri * 3 * BYTES_PER_VERTEX, ...textureCost([...keys]) }
+        if (G3) { c[v].keys = [...keys].sort(); c[v].buildings = rows.length }
+      }
+      if (G3) {
+        const list = items.filter(x => ch.buildings.includes(x.recipe.geographicFeatureId))
+        c.buildMs = list.length ? Object.fromEntries(['full', 'trim', 'atlas'].map(v => [v, timeSet3(list, v)])) : null
       }
       chunks.push(c)
     }
@@ -155,6 +169,8 @@ if (ALL) {
   const q = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * (s.length - 1) + .5))] }
   const typ = {}
   for (const v of mod.VARIANTS) for (const r of per[v]) { const t = (typ[r.typology] ??= {}); (t[v] ??= []).push(r.triangles) }
+  if (G3) result.chunks = chunks
+  result.painted = !UNPAINTED
   result.island = {
     buildings: per.full.length, chunks: chunks.length,
     variants: Object.fromEntries(mod.VARIANTS.map(v => {
