@@ -12,6 +12,34 @@
 
 ---
 
+## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C 最終美術資產收尾
+
+- **結果**（[報告](phase-04c-final-assets.md)）：
+  - door v3：內容合格、尺寸 887×1774 不合格 → needs-regeneration，不發佈；廟門維持幾何門。尺寸門檻是否改成像素密度，待使用者決定（U-03）；
+  - 古銅窗、玻璃店面：通過（pass-with-notes）。店面「3 開間等寬」照原規格記為 fail，只用 `sf-bay`／`sf-door` 兩個模組、只用在 LOD1；
+  - `p04-trim-window-framed-v2`：新版本，v1 檔不動。v1 每個 ID 保留並換新 UV（`migrationFromV1`）。加入 21 格「同一款近景玻璃」的 LOD1 變體與調色後的基本格。記憶體與批次都和 v1 相同；
+  - `p04-atlas-lod-mask-v3`：像素與 UV 同 v2，倍率依 alphaTest 0.3 重算，並改為不累乘的 mip 鏈。橫條鐵窗 L5／L6 由 100% 降到 33%（目標 32%）；
+  - `lod-trim-contract-v3.json`：提案，網站不載入，v2 仍然有效。
+- **修改**：
+  - `scripts/phase04c/final_assets.py`；
+  - `data-src/phase04/images/incoming/` 三張原圖（未改名）；
+  - `data-src/phase04/{texture-assets,provenance,textures}/` 新增 6 筆紀錄、合約 v3、v2 版面；
+  - `public/assets/phase04/textures/` 下 4 個新目錄；
+  - `artifacts/phase04c/04c-final/`；
+  - `docs/phase-04c-final-assets.md`。
+- **測試**：
+  - validate 53／0 blocked；Gate 88／88；override 12；region 27／27；chunks 78／78；verify-e 通過；
+  - scene:check 11 scenes；vue-tsc 14（等於基準）；build 通過。
+  - GIS、DEM、POI、碰撞、歸屬都沒有改動。
+- **未驗證**：同機位近中景與 v2 累乘 vs v3 的 GPU 對照（40／60／80／120 m、鏡頭移動）。Codex 測試期間（`reentry-f.mjs`、`walk-next-f.mjs`）沒有跑高負載 GPU，目前只有紋理空間 ΔE（平均 1.75、最大 3.73）與離線覆蓋率模擬。
+- **請 Codex 注意**：
+  1. `trimMips` 從已乘倍率的上一層繼續 box，倍率會累乘。請改成 raw[L] = box(raw[L−1])、upload[L] = raw[L]·scale[L]，並改用 v3 倍率。若沿用 v2，也要先改成不累乘的鏈；
+  2. 近景玻璃材質顏色 ×1.4（可在 1.4–1.59 間依實測調整）。中景依 `glazingRule`，用和近景相同的公式挑 `${窗型}--${玻璃}`；
+  3. 窗戶鐵窗在 LOD1 改用不透明合成格（`-vbar`／`-hbar`）；
+  4. 換到 v2 時請一換一，避免 v1、v2 同時常駐（會多 26.7 MiB）。圖集材質全場景共用，用參考計數釋放；
+  5. 最終驗收規格 A／B 提案見報告 §6，數字請確認。G2 1.5%、G3 分區 0.894、F 報告近中景 +2.9 L 的不合格紀錄都保留。
+- 本次之後停止新增美術研究與實驗，等待整合驗收。
+
 ## 2026-12-17｜Codex｜codex/phase04c｜F8 與 G3 執行期交接
 
 - 已核對 ff921b6。4b988ce 保留中斷前結果，cbabab4 接圖集、分列上傳與 v1 回退，f90b33d 合批。修改 streaming、phase04b、materials、SceneCanvas、manifest、verify-e 和驗收工具。[正式報告](https://github.com/evone1/saunter/blob/68bc0c6/docs/phase-04c-f-report.md)與[驗收資料](https://github.com/evone1/saunter/tree/68bc0c6/artifacts/phase04c/04c-f-final/g3)在功能分支。未合併功能，釋放 SceneCanvas.vue 及 islandScene.ts。
