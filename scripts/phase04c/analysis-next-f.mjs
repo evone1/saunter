@@ -70,12 +70,26 @@ for(const region of ['harbor','reef']){
     chart('loading',1020,565,body)
   }
 }
+// Reconcile floating-point accumulation only with the original rAF clock.
+function completeRun(x){
+  if(x.errors.length)return false
+  if(x.complete)return true
+  const r=x.result
+  let ms=0,carry=0
+  for(const dt of r.frames){
+    const y=dt-carry,next=ms+y
+    carry=(next-ms)-y
+    ms=next
+  }
+  return ms>=60000&&r.frames.length*1000/r.fps>=60000&&
+    (x.mode==='overview'||(r.distance>95&&r.duplicates===0&&r[x.mode==='run'?'run':'walk']>.96*r.frames.length))
+}
 summary.routes={}
 for(const mode of ['walk','run','sanmin','overview','reef']){
   const rows=perf.filter(n=>n.endsWith('-'+mode+'.json')&&!n.includes('-load-')).map(n=>read('perf/'+n.slice(0,-5)))
   if(!rows.length)continue
   const all=rows.map(a=>a.result)
-  const s=summary.routes[mode]={runs:rows.length,valid:rows.every(x=>x.complete&&!x.errors.length),fpsRuns:all.map(x=>round(x.fps)),
+  const s=summary.routes[mode]={runs:rows.length,valid:rows.every(completeRun),fpsRuns:all.map(x=>round(x.fps)),
     ...Object.fromEntries(['fps','avg','p95','p99','low','triangles','calls'].map(k=>[k,mean(all.map(x=>x[k]))])),
     max:max(all.map(x=>x.max)),long:sum(all.map(x=>x.long)),checks:sum(all.map(x=>x.checks??0)),duplicates:sum(all.map(x=>x.duplicates??0)),
     crossings:all.map(x=>x.crossings??0),slice:max(rows.map(x=>x.chunk.stats.longestSliceMs)),moving:max(rows.map(x=>x.chunk.stats.longestMovingMs))}

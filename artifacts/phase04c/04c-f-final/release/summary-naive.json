@@ -1,0 +1,334 @@
+{
+  "memory": {
+    "exitMiB": [
+      24.78,
+      25.86,
+      26.49,
+      26.8,
+      27.16,
+      27.29,
+      27.45,
+      27.51,
+      27.94,
+      28.03,
+      28.1,
+      28.22,
+      28.28,
+      28.44,
+      28.53,
+      28.39,
+      28.4,
+      28.5,
+      28.6,
+      28.56,
+      28.62
+    ],
+    "maxLive": 0,
+    "backingRange": 59379,
+    "exitCounts": [
+      "21/59/16/4"
+    ]
+  },
+  "trace": {
+    "tasks": 13,
+    "afterMovement": 2,
+    "maxWait": 12.69,
+    "maxGC": 7.66,
+    "maxDecode": 0
+  },
+  "load": {
+    "harbor": {
+      "cold": {
+        "runs": [
+          6182.5,
+          5717.9,
+          5780.4
+        ],
+        "movement": 5893.6,
+        "marks": {
+          "start": 9.83,
+          "coreWorldReady": 4681.63,
+          "playerReady": 4750.87,
+          "firstSceneFrame": 5709.07,
+          "timeToExplore": 5709.13
+        },
+        "stages": {
+          "data": 313.27,
+          "structure": 215.3,
+          "road-collision": 96,
+          "terrain-grid": 117.83,
+          "appearances": 90.03,
+          "materials-models": 2407.67,
+          "vrm-models": 1279.4,
+          "vrm-animation": 986.2,
+          "ocean-sky": 295.87,
+          "terrain-ocean": 364.37,
+          "massing": 15.33,
+          "architecture": 331.37,
+          "living": 726.6,
+          "grove-planning": 0,
+          "bvh": 49.1,
+          "prepare-compile:": 117.07
+        }
+      },
+      "warm": {
+        "runs": [
+          5791.5,
+          5400.5,
+          5372.8
+        ],
+        "movement": 5521.6,
+        "marks": {
+          "start": 4.83,
+          "coreWorldReady": 4392.03,
+          "playerReady": 4454.2,
+          "firstSceneFrame": 5392.53,
+          "timeToExplore": 5392.63
+        },
+        "stages": {
+          "data": 281.6,
+          "structure": 181.47,
+          "road-collision": 78.33,
+          "terrain-grid": 102.5,
+          "appearances": 93.1,
+          "materials-models": 2235.8,
+          "vrm-models": 958.03,
+          "vrm-animation": 1002.77,
+          "ocean-sky": 303.97,
+          "terrain-ocean": 372.07,
+          "massing": 17.47,
+          "architecture": 327.43,
+          "living": 677.17,
+          "grove-planning": 0,
+          "bvh": 48.4,
+          "prepare-compile:": 117.03
+        }
+      }
+    },
+    "reef": {
+      "cold": {
+        "runs": [
+          4729.6,
+          4529.6,
+          4715
+        ],
+        "movement": 4658.07,
+        "marks": {
+          "start": 33.53,
+          "coreWorldReady": 3501.93,
+          "playerReady": 3525.17,
+          "firstSceneFrame": 4448.9,
+          "timeToExplore": 4449.03
+        },
+        "stages": {
+          "data": 310.13,
+          "structure": 105.43,
+          "road-collision": 37.57,
+          "terrain-grid": 66.33,
+          "appearances": 24.77,
+          "materials-models": 2258,
+          "vrm-models": 1259.3,
+          "vrm-animation": 978.47,
+          "ocean-sky": 342.23,
+          "terrain-ocean": 493.37,
+          "massing": 3.9,
+          "architecture": 18.97,
+          "living": 109.43,
+          "grove-planning": 0,
+          "bvh": 0,
+          "prepare-compile:": 114.77
+        }
+      },
+      "warm": {
+        "runs": [
+          4495.3,
+          4157.5,
+          4313.9
+        ],
+        "movement": 4322.23,
+        "marks": {
+          "start": 12.8,
+          "coreWorldReady": 3271.7,
+          "playerReady": 3290.17,
+          "firstSceneFrame": 4181.7,
+          "timeToExplore": 4181.83
+        },
+        "stages": {
+          "data": 282.37,
+          "structure": 82.4,
+          "road-collision": 21.4,
+          "terrain-grid": 59,
+          "appearances": 32.83,
+          "materials-models": 2127.27,
+          "vrm-models": 886.33,
+          "vrm-animation": 1020.53,
+          "ocean-sky": 342.47,
+          "terrain-ocean": 469.57,
+          "massing": 3.6,
+          "architecture": 14.37,
+          "living": 92.23,
+          "grove-planning": 0,
+          "bvh": 0,
+          "prepare-compile:": 108.73
+        }
+      }
+    }
+  },
+  "routes": {
+    "walk": {
+      "runs": 3,
+      "valid": true,
+      "fpsRuns": [
+        104.77,
+        100.37,
+        103.88
+      ],
+      "fps": 103.01,
+      "avg": 9.71,
+      "p95": 16.7,
+      "p99": 16.8,
+      "low": 53.71,
+      "triangles": 385092.48,
+      "calls": 152.09,
+      "max": 58.2,
+      "long": 1,
+      "checks": 1854100,
+      "duplicates": 0,
+      "crossings": [
+        12,
+        12,
+        12
+      ],
+      "slice": 19.3,
+      "moving": 19.3,
+      "pass": false
+    },
+    "run": {
+      "runs": 3,
+      "valid": true,
+      "fpsRuns": [
+        106.84,
+        100.97,
+        103.15
+      ],
+      "fps": 103.65,
+      "avg": 9.65,
+      "p95": 16.7,
+      "p99": 16.8,
+      "low": 52.8,
+      "triangles": 375228.2,
+      "calls": 151.88,
+      "max": 58.2,
+      "long": 1,
+      "checks": 1865900,
+      "duplicates": 0,
+      "crossings": [
+        30,
+        29,
+        30
+      ],
+      "slice": 19.3,
+      "moving": 19.3,
+      "pass": false
+    },
+    "sanmin": {
+      "runs": 3,
+      "valid": true,
+      "fpsRuns": [
+        95.07,
+        93.95,
+        94.72
+      ],
+      "fps": 94.58,
+      "avg": 10.57,
+      "p95": 16.7,
+      "p99": 16.8,
+      "low": 49.63,
+      "triangles": 493372.4,
+      "calls": 216.98,
+      "max": 50,
+      "long": 0,
+      "checks": 1702600,
+      "duplicates": 0,
+      "crossings": [
+        4,
+        4,
+        4
+      ],
+      "slice": 19.3,
+      "moving": 19.3,
+      "pass": false
+    },
+    "overview": {
+      "runs": 3,
+      "valid": true,
+      "fpsRuns": [
+        119.53,
+        119.47,
+        119.47
+      ],
+      "fps": 119.49,
+      "avg": 8.37,
+      "p95": 8.5,
+      "p99": 8.73,
+      "low": 81.74,
+      "triangles": 258091,
+      "calls": 110,
+      "max": 25.2,
+      "long": 0,
+      "checks": 0,
+      "duplicates": 0,
+      "crossings": [
+        0,
+        0,
+        0
+      ],
+      "slice": 9.1,
+      "moving": 2,
+      "pass": false
+    },
+    "reef": {
+      "runs": 3,
+      "valid": false,
+      "fpsRuns": [
+        95.23,
+        98.42,
+        94.44
+      ],
+      "fps": 96.03,
+      "avg": 10.42,
+      "p95": 16.7,
+      "p99": 16.8,
+      "low": 54.85,
+      "triangles": 213097.86,
+      "calls": 118.39,
+      "max": 25.2,
+      "long": 0,
+      "checks": 1728600,
+      "duplicates": 0,
+      "crossings": [
+        4,
+        4,
+        4
+      ],
+      "slice": 10.2,
+      "moving": 1.1,
+      "pass": false
+    }
+  },
+  "cost": {
+    "tiles": 11,
+    "rows": 309,
+    "buildings": 1919,
+    "failed": 0,
+    "over": {
+      "triangles": 0,
+      "drawCalls": 0,
+      "workerBuild": 0,
+      "wall": 37
+    },
+    "maxUpload": 0,
+    "maxPrep": 3,
+    "maxWorker": 212.2
+  }
+}
