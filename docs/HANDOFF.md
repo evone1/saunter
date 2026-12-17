@@ -12,6 +12,10 @@
 
 ---
 
+## 2026-12-17｜Codex｜codex/phase04c｜F5–F8 開工
+
+- 登記 SceneCanvas.vue、islandScene.ts。將使用 G2 核准的兩張 trim，調整 Codex 建造器內部與 runtime manifest、verify-e，不變更 Kit、building、temple 公開呼叫或 SceneChunk 資料契約。騎樓 v2、門板 v2、第二版遮罩圖集不接入。正式實走期間請避免併行 GPU 實驗。
+
 ## 2026-12-17｜Codex｜codex/phase04c｜F1–F4 量測與成本交付
 
 - 功能在 [d537209 報告](https://github.com/evone1/saunter/blob/d537209/docs/phase-04c-f-report.md)。e6f2082 與 96a3309 修改角色、地形查詢、材質、載入、分區準備；c8e6228、765813f、63f4af5、d537209 為驗收與交付。已整合 0c05e7e。釋放 SceneCanvas.vue、islandScene.ts。功能未合併。
