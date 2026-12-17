@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "cold": false,
+    "warm": false,
+    "fps": true,
+    "tails": false,
+    "originalTails": false,
+    "slices": false,
+    "warmedExit": true,
+    "baselineExit": false,
+    "batches": false
+  },
+  "failed": [
+    "cold",
+    "warm",
+    "tails",
+    "originalTails",
+    "slices",
+    "baselineExit",
+    "batches"
+  ],
+  "qa": {
+    "stream": [
+      "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+    ],
+    "official": [
+      "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags."
+    ]
+  }
+}

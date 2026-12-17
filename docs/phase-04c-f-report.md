@@ -125,3 +125,15 @@ P99 超過 25 ms，1% Low 低於 45，長幀未消除。行走有 47 次、跑�
 |over、estimate、budget|保留原估算與預算。Worker 與經過時間分別和 300 ms 比較，不改動原契約。|
 
 最高 105,144 三角形，13,879,008 個幾何屬性位元組，18 批。超過 16 批的皆為白沙，分別為 3826-c125-E186375-N2472375、3826-c125-E186625-N2472500、3826-c125-E186750-N2472000。Worker 超過 300 ms 有 2 區，最高 344.8 ms。從開始到 ready 超過 300 ms 有 8 區。隔離 bufferData 呼叫累計最高 3.5 ms，材質準備個別同步呼叫最高 63.6 ms。白沙所有近景幾何相加為 224,061,420 bytes，去重貼圖估算約 63 MiB，並非同時常駐量。每區為單次診斷，成本更新應分開計算材質冷啟動、Worker、頂點位元組和掛載，不能由單一最大值直接放寬門檻。
+
+### 在途取消、GPU 與回歸
+
+[在途補測](../artifacts/phase04c/04c-f-next/inflight.json) 在真實 Worker.postMessage 返回後排入微任務切換圖幅，5 次皆在 4.7–13.0 ms 內呼叫 terminate，沒有舊回覆、快取引用、近景殘留或 console error。這測到送出至終止呼叫，沒有量測 OS 回收執行緒所需時間。
+
+[GPU 獨立診斷](../artifacts/phase04c/04c-f-next/gpu.json) 於廟前實走 16 秒，使用 EXT_disjoint_timer_query_webgl2 包住場景 render。1297 筆回傳，無 disjoint。GPU 平均 5.32、P95 8.37、P99 11.29、最大 16.89 ms。主執行緒 renderer.render 同步呼叫平均 7.84、P99 16.70、最大 61 ms。CPU 和 GPU 可重疊。10.541 秒的 RunTask 持續 68.91 ms，render 占 61 ms，內有 Decode Image 39.04 ms、查詢程式狀態 4.74 ms，而 GPU 15.68 ms。12.238 秒的另一個 RunTask 持續 52.23 ms，場景更新 28 ms、render 20.6 ms、GPU 7.49 ms。兩次都載入 9 區，不能把兩者都歸因於串流。未識別該張圖的資產 ID，不能由短程 GPU 數據推論所有路線。下一步應從紋理首次實際使用追蹤圖像來源、材質 uuid 和分區，評估預製 mip／壓縮檔或分塊上傳，避免把單次解碼變成另一幀的同步阻塞。
+
+- [廟前](../artifacts/phase04c/04c-f-next/temple.jpg)、[微縮](../artifacts/phase04c/04c-f-next/overview.jpg)、[故障](../artifacts/phase04c/04c-f-next/fail.jpg)。廟柱、鋪面、屋瓦仍在，量體保住輪廓，但故障時灰牆落差大。builder 故障 7 區、21 次失敗，無待辦。未額外注入貼圖失敗。
+- 正式、串流各完成 11 幅、13 次切換、接縫 42/42、角色與俯瞰回歸。737+840 碰撞逐筆相同。UI 27/27（含 loading 中返回、切換、失敗重試，預期有失敗網路與 GIS 訊息）。回歸現有 Vue feature flag 提示仍在。221 個 POI ID 唯一。隔離測試收藏、到訪、筆記、行程、旅行冊與道路進度重載通過。
+- scene:check 與正式 build 通過，保留既有 bundle 警告。vue-tsc 仍 9。Gate 83/83、validate 39 筆零阻擋、SceneChunk 與 TS 策略各 78/78、RegionProfile 27/27、BuildingOverride 12/12、verify-e 與 streamer 單測通過。
+- 重現請在 5183、9253 設定與前版相同的兩個環境變數，另設 F_NEXT=1。scripts/phase04c 內依序用 node 執行 retained-f.mjs、walk-next-f.mjs、lifecycle-f.mjs、cost-next-f.mjs、smoke-f.mjs fail、regress-f.mjs（official、stream、journal、ui）、gpu-next-f.mjs、inflight-f.mjs、analysis-next-f.mjs、audit-next-f.mjs。完整場景與瀏覽器工作均需分開排程，重測前保存本次證據。
+- [最終 audit](../artifacts/phase04c/04c-f-next/audit.json) 退出 1。冷暖、尾端幀時間、切片、退出基準、分區批次尚未全數達標。僅交接協調文件到 develop，功能保留在 codex/phase04c。

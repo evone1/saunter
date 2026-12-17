@@ -44,6 +44,21 @@ async function sample(label){
   save()
 }
 try{
+  if(process.env.F_NEXT)await send('Page.addScriptToEvaluateOnNewDocument',{source:`
+    window.chunkWorkers={created:0,terminated:0,requested:0,replied:0}
+    window.Worker=class extends Worker{
+      constructor(...args){
+        super(...args)
+        this.chunk=String(args[0]).includes('geometry.worker')
+        if(this.chunk){
+          chunkWorkers.created++
+          this.addEventListener('message',()=>chunkWorkers.replied++)
+        }
+      }
+      postMessage(...args){if(this.chunk)chunkWorkers.requested++;return super.postMessage(...args)}
+      terminate(){if(this.chunk)chunkWorkers.terminated++;return super.terminate()}
+    }
+  `})
   await tab.navigate(BASE+stream)
   report.coldHome=await run('({...sc.renderer.info.memory})')
   await enter()
@@ -112,12 +127,12 @@ try{
     await run("document.querySelector('.grid-view-switch button:last-child').click();true")
     await until('prior.streaming.stats().building===1',15000,20)
     await enter(target)
-    report.cancel.push(await run(`({oldAttached:!!prior.root.parent,oldStats:prior.streaming.stats(),
+    report.cancel.push(await run(`({workerCounts:window.chunkWorkers,oldAttached:!!prior.root.parent,oldStats:prior.streaming.stats(),
       oldMeshes:prior.root.getObjectByName('SceneChunk detail')?.children.length,current:sc.islandGeneration.manifest.tileId})`))
     save()
   }
   await run('window.prior=null;document.querySelector(".grid-scene-back").click();true')
   await wait(3000)
-  report.exit=await run('({...sc.renderer.info.memory,attached:!!sc.scene.getObjectByName("SceneChunk detail")})')
+  report.exit=await run('({workerCounts:window.chunkWorkers,...sc.renderer.info.memory,attached:!!sc.scene.getObjectByName("SceneChunk detail")})')
   save()
 }finally{save();await tab.close()}
