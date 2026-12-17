@@ -3,7 +3,7 @@ import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const query='?phase04b=tile&phase04c-stream=on&phase04e=on'
-const dir='artifacts/phase04c/04c-f-next/perf/'
+const dir=(process.env.F_FINAL?'artifacts/phase04c/04c-f-final/perf/':'artifacts/phase04c/04c-f-next/perf/')
 const harbor='3826-E186000-N2472000',reef='3826-E184000-N2469000'
 const ends={sanmin:[[763,412.57],[736,426.34]],reef:[[657.6840784,745.115947],[680.1113569,759.1229578]]}
 const orders=[['walk','run','sanmin','overview','reef'],['reef','overview','sanmin','run','walk'],['sanmin','walk','overview','run','reef']]

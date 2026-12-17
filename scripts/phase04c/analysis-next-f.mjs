@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const root='artifacts/phase04c/04c-f-next/'
+const root=process.env.F_FINAL?'artifacts/phase04c/04c-f-final/':'artifacts/phase04c/04c-f-next/'
 const read=p=>JSON.parse(fs.readFileSync(root+p+'.json','utf8'))
 const save=(p,data)=>fs.writeFileSync(root+p+'.json',JSON.stringify(data,null,2)+'\n')
 const round=x=>+x.toFixed(2)
@@ -12,14 +12,14 @@ const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" 
 const chart=(name,w,h,s)=>fs.writeFileSync(root+name+'.svg','<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" font-family="Microsoft JhengHei,sans-serif">'+rect(0,0,w,h,'#f6f7f3')+s+'</svg>\n')
 const summary={}
 const retained=read('retained'),exits=retained.samples.filter(x=>x.label.startsWith('exit'))
-assert.equal(exits.length,16)
+assert.equal(exits.length,process.env.F_FINAL?21:16)
 let plot=text(28,39,'白沙港埠 ｜ 退出後兩次 GC 的 JS heap',22)+text(28,69,'MiB　·　第 0 趟暖機　·　縱軸自 23 MiB 起',14)
 for(let v=23;v<=30;v++){
   const y=349-(v-23)*34
   plot+=text(25,y+4,v)+rect(60,y,750,1,'#dce4e3')
 }
 const points=exits.map((s,i)=>{
-  const x=74+i*48,y=349-(s.heap/1048576-23)*34
+  const x=74+i*720/(exits.length-1),y=349-(s.heap/1048576-23)*34
   plot+=text(x-5,377,i)+'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#216b70"/>'
   return x+','+y
 })
@@ -79,7 +79,7 @@ for(const mode of ['walk','run','sanmin','overview','reef']){
     ...Object.fromEntries(['fps','avg','p95','p99','low','triangles','calls'].map(k=>[k,mean(all.map(x=>x[k]))])),
     max:max(all.map(x=>x.max)),long:sum(all.map(x=>x.long)),checks:sum(all.map(x=>x.checks??0)),duplicates:sum(all.map(x=>x.duplicates??0)),
     crossings:all.map(x=>x.crossings??0),slice:max(rows.map(x=>x.chunk.stats.longestSliceMs)),moving:max(rows.map(x=>x.chunk.stats.longestMovingMs))}
-  s.pass=s.runs===3&&s.valid&&all.every(x=>x.fps>=60&&x.p99<=33.33&&x.low>=30)&&s.slice<=8&&s.moving<=5
+  s.pass=(!process.env.F_FINAL||all.every(x=>x.low>=45&&x.p99<=25&&!x.long))&&s.runs===3&&s.valid&&all.every(x=>x.fps>=60&&x.p99<=33.33&&x.low>=30)&&s.slice<=8&&s.moving<=5
 }
 if(fs.existsSync(root+'cost')){
   const all=fs.readdirSync(root+'cost').filter(n=>n.endsWith('.json')).map(n=>read('cost/'+n.slice(0,-5)))
@@ -99,7 +99,7 @@ if(fs.existsSync(root+'cost')){
       }
     }
     assert.equal(index.length,310)
-    save('chunk-index',{runtime:'96a3309',key:['tile','id'],index})
+    save('chunk-index',{runtime:process.env.F_FINAL?'f66e7d9':'96a3309',key:['tile','id'],index})
   }
   summary.cost={tiles:all.filter(x=>x.complete).length,rows:rows.length,buildings:sum(rows.map(x=>x.buildings)),failed:sum(rows.map(x=>x.failed)),
     over:Object.fromEntries(['triangles','drawCalls','workerBuild','wall'].map(k=>[k,rows.filter(x=>x.over[k]).length])),

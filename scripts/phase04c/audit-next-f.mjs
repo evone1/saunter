@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const dir='artifacts/phase04c/04c-f-next/'
+const dir=process.env.F_FINAL?'artifacts/phase04c/04c-f-final/':'artifacts/phase04c/04c-f-next/'
 const get=name=>JSON.parse(fs.readFileSync(dir+name+'.json'))
 const qa={}
 for(const mode of ['stream','official']){
@@ -39,6 +39,17 @@ const checks={
   warmedExit:a.memory.exitCounts.length===1&&a.memory.maxLive===0,
   baselineExit:life.exit.geometries===life.initial.geometries&&!life.exit.attached,
   batches:a.cost.over.drawCalls===0
+}
+if(process.env.F_FINAL){
+  const raw=fs.readdirSync(dir+'perf').filter(n=>!n.includes('-load-')&&n.endsWith('.json')).map(n=>get('perf/'+n.slice(0,-5)).result)
+  assert.equal(raw.length,15)
+  checks.fps=raw.every(x=>x.fps>=60)
+  checks.tails=raw.every(x=>x.low>=30&&x.p99<=33.33)
+  checks.originalTails=raw.every(x=>x.low>=45&&x.p99<=25&&!x.long)
+  checks.worker=a.cost.over.workerBuild===0
+  checks.geometry=a.cost.over.triangles===0
+  checks.preparation=a.cost.maxPrep<=8
+  checks.exitDOM=r.samples.filter(x=>x.label.startsWith('exit-')).every(x=>!x.attached)
 }
 const result={checks,failed:Object.keys(checks).filter(k=>!checks[k]),qa}
 fs.writeFileSync(dir+'audit.json',JSON.stringify(result,null,2)+'\n')

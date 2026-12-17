@@ -137,3 +137,22 @@ P99 超過 25 ms，1% Low 低於 45，長幀未消除。行走有 47 次、跑�
 - scene:check 與正式 build 通過，保留既有 bundle 警告。vue-tsc 仍 9。Gate 83/83、validate 39 筆零阻擋、SceneChunk 與 TS 策略各 78/78、RegionProfile 27/27、BuildingOverride 12/12、verify-e 與 streamer 單測通過。
 - 重現請在 5183、9253 設定與前版相同的兩個環境變數，另設 F_NEXT=1。scripts/phase04c 內依序用 node 執行 retained-f.mjs、walk-next-f.mjs、lifecycle-f.mjs、cost-next-f.mjs、smoke-f.mjs fail、regress-f.mjs（official、stream、journal、ui）、gpu-next-f.mjs、inflight-f.mjs、analysis-next-f.mjs、audit-next-f.mjs。完整場景與瀏覽器工作均需分開排程，重測前保存本次證據。
 - [最終 audit](../artifacts/phase04c/04c-f-next/audit.json) 退出 1。冷暖、尾端幀時間、切片、退出基準、分區批次尚未全數達標。僅交接協調文件到 develop，功能保留在 codex/phase04c。
+
+## F5–F8 交錯驗收（f66e7d9，G2）
+[逐幀及載入](../artifacts/phase04c/04c-f-final/perf/) · [摘要](../artifacts/phase04c/04c-f-final/summary.json) · [判定](../artifacts/phase04c/04c-f-final/audit.json) · [同鏡位](../artifacts/phase04c/04c-f-final/compare/preview.png)
+
+Radeon 880M D3D11、Balanced、1440×900。每條路線三輪 60 秒，前四欄是各輪統計的平均，最後一欄取最差。當時同機另有舊 9236 SwiftShader 分頁，CPU 干擾無法排除，保留原始結果，不用於推論單項改動的因果效果。
+
+|場景|FPS|低 1%|P95 ms|P99 ms|最長 ms|
+|---|---:|---:|---:|---:|---:|
+|白沙走|74.95|24.50|22.30|33.40|75|
+|白沙跑|73.57|27.41|24.93|27.93|91.5|
+|三民路|67.53|23.93|25.03|36.07|83.4|
+|俯瞰|101.30|32.23|16.73|25|75.1|
+|厚石|64.25|31.77|22.30|36.17|91.6|
+
+厚石第三輪在 CDP 中斷後單獨補齊，平均 59.99997，P99 16.9 ms，集中於 16.7 ms，前兩輪 P99 49.9、41.7。保留原值，不假定刷新率或 GPU 餘裕。白沙冷暖鍵盤首次位移 8.452／8.134 秒，冷載材質模型 3479、VRM 2018、動作 1294、BVH 77 ms，時段重疊。角色就緒後至首幀另 1180 ms。主執行緒 Trace 有 17 個長任務，位移後 5 個，未辨識同步圖片解碼，不能排除其他執行緒成本。短測同鏡位街屋中景 321101→253423 面、78→80 calls，停用 M1 為 82 calls。近景保留鐵窗與廟門，中景窗反射偏藍綠且重複。沒有證據顯示啟用所有優化會縮短載入。
+
+[成本](../artifacts/phase04c/04c-f-final/chunk-index.json)涵蓋 309 區 1919 棟，16 區超批次、1 區 Worker 超時、最長切片 66.5 ms。最重 E186125-N2472750 共駐 97706 面，全中景 33558 面，17 批，335.3 ms。預上傳後孤立繪製上傳量為零，實際提交見 prep.bufferBytes 和 bufferCpu。
+
+[21 次雙 GC 退出](../artifacts/phase04c/04c-f-final/retained.json)已完成。退出 0／5／10／20 為 24.65／26.99／27.75／28.36 MiB。5 到 20 的快照增加主要在 code 1335840 bytes、native 617112 bytes，DOM 446 節點、88 監聽器，退出 Geometry／Texture／Program／Worker 固定 21／59／16／4。末四次趨平但冷基準不同，不能排除慢漏。15 次取消、在途工作、雙模式 11 圖幅、碰撞、42 條接縫、VRM、旅行冊、道路、UI 27 項、故障回退通過。scene:check、Gate、契約、Region、Override、LOD、Build 通過，vue-tsc 9 個既有錯誤。總驗收失敗，保留旗標。

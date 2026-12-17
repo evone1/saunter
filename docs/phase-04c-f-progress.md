@@ -51,3 +51,7 @@
 ## 2026-12-17｜F5
 - 接續 d0d2d64，origin/develop d22d843，鎖定 f05afcc。prepare.ts、materials、paint、SceneCanvas 加入 createImageBitmap 解碼上限 3、已下載 blob 回退、最後引用釋放、圖幅選取時預熱同一角色及準備時間量測。僅 Vite 串流旗標生效，f5=off 回退。沒有可用 KTX2 編碼器。
 - trace-f.mjs decode 在 04c-f-final 保存 56 筆初始圖片解碼，單次含 profiler 移動 8118.5 ms、分區峰值 8.8 ms，尚待獨立對照與三輪驗收。下一步 G2 圖集和安全切換。
+
+## 2026-12-17｜F6、F7
+- 13ae702 之後，cf86753 接入 G2 manifest、來源檢查、Worker mipmap、Kit 與分區動態索引。使用相機至建築平面邊界距離，40 m 內強制原近景，離開至超過 48 m 才切換。f6-trim、f6-geo、f6-metal 各設 off 可停用。04c-f-final/paint.json、paint.jpg、verified-e.json 為 F6 初測。
+- f66e7d9 在 SceneCanvas 和 streamer 分批預上傳頂點與索引，f7=off 回退。retained-f 增設 21 輪雙 GC 與四次 Heap Snapshot 分類彙總，不保存原始頁面字串。Build 通過，vue-tsc 9 筆。第一輪白沙港行走建立峰值 66.5 ms，尚未通過。下一步以 F_FINAL=1、F_NEXT=1 續跑 walk-next-f（跳過已完整的樣本），再依序執行資源與跨幅回歸。

@@ -1,7 +1,7 @@
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const dir='artifacts/phase04c/04c-f-next/cost/'
+const dir=(process.env.F_FINAL?'artifacts/phase04c/04c-f-final/cost/':'artifacts/phase04c/04c-f-next/cost/')
 const tiles=fs.readdirSync('public/assets/phase04/chunks').filter(f=>f.endsWith('.json')).sort().reverse()
 for(const f of tiles){
   const path=dir+f,tile=f.slice(0,-5)
@@ -71,9 +71,15 @@ for(const f of tiles){
           const id=o.name.slice(7)
           if(!o.visible||costs[id])continue
           const event=s.events.findLast(e=>e.id===id&&e.event==='ready'),job=g.chunkTimings.findLast(e=>e.id===id)
-          const ch=s.index.chunks.find(c=>c.chunkId===id),near=measure(o,true),proxy=measure(mass.getObjectByName(id),false)
+          const ch=s.index.chunks.find(c=>c.chunkId===id)
+          const center=ch.visualBoundsLocal
+          o.userData.setLod?.((center[0]+center[2])/2,(center[1]+center[3])/2)
+          const near=measure(o,true),proxy=measure(mass.getObjectByName(id),false)
           const limits=s.index.budgets.chunk
-          costs[id]={id,buildings:ch.buildings.length,estimate:ch.estimate,near,massing:proxy,workerMs:job.workerMs,failed:job.failed,mainMs:event.cpu,readyMs:event.ms,prep:o.userData.prep,
+          const local={...o.userData.lod}
+          o.userData.setLod?.(1e6,1e6)
+          const distant={...o.userData.lod}
+          costs[id]={id,local,distant,buildings:ch.buildings.length,estimate:ch.estimate,near,massing:proxy,workerMs:job.workerMs,failed:job.failed,mainMs:event.cpu,readyMs:event.ms,prep:o.userData.prep,
             over:{triangles:near.triangles>limits.triangles,drawCalls:near.drawCalls>limits.drawCalls,workerBuild:job.workerMs>limits.buildMs,wall: event.ms>limits.buildMs}}
           break
         }
