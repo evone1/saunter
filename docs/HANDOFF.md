@@ -40,6 +40,11 @@
   5. 最終驗收規格 A／B 提案見報告 §6，數字請確認。G2 1.5%、G3 分區 0.894、F 報告近中景 +2.9 L 的不合格紀錄都保留。
 - 本次之後停止新增美術研究與實驗，等待整合驗收。
 
+## 2026-12-17｜Codex｜04C 最終驗收開工
+
+- 由 c102b0a 接續，確認 develop 4968c6c。鎖定 SceneCanvas.vue、islandScene.ts 的首次載入、資源與效能診斷。Claude 專屬圖集、素材與契約維持唯讀。
+- G3-3 拆分方向使用者同意，數值仍待共同確認，保留 G2 失敗紀錄。
+
 ## 2026-12-17｜Codex｜codex/phase04c｜F8 與 G3 執行期交接
 
 - 已核對 ff921b6。4b988ce 保留中斷前結果，cbabab4 接圖集、分列上傳與 v1 回退，f90b33d 合批。修改 streaming、phase04b、materials、SceneCanvas、manifest、verify-e 和驗收工具。[正式報告](https://github.com/evone1/saunter/blob/68bc0c6/docs/phase-04c-f-report.md)與[驗收資料](https://github.com/evone1/saunter/tree/68bc0c6/artifacts/phase04c/04c-f-final/g3)在功能分支。未合併功能，釋放 SceneCanvas.vue 及 islandScene.ts。
