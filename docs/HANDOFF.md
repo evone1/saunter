@@ -12,6 +12,35 @@
 
 ---
 
+## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C-G3 遮罩圖集 v2、F4 成本校準、驗收拆分與素材規格
+
+- **結果**（[最終報告與接入指南](phase-04c-g3-final-report.md)）：
+  - `p04-atlas-lod-mask-v2`：Gate 通過並發佈（5b2db88）。GPU 實拍與 v1 的 ΔE ≤ 0.59，M1 在 7 個場景逐像素相同；
+  - 成本：309／309 分區對上 F4（d537209），draw call 全部差 0。遮罩 v2＋M1（C3M）讓近景與中距離都 ≤ 16；
+  - LOD1：G2 的 1.5% 結果保留，仍不合格。美術／幾何拆分的新規格是提案，分區 60 m 邊緣召回 0.894 仍不合格；
+  - door v3、古銅窗、玻璃店面只有規格，**沒收到圖、沒驗收**。
+- **修改**：
+  - `scripts/phase04c/g3_atlas.py`、`g3_budget.mjs`；
+  - `experiments/phase04c-g/bench-build.mjs`（`--g3`、`--unpainted`，只增加）、`experiments/phase04c-g3/`；
+  - schema／validate／fixtures 只增加網格規則；
+  - `data-src/phase04/{texture-assets,provenance,textures}/` 新增 v2 紀錄與合約 v2；
+  - `public/assets/phase04/textures/p04-atlas-lod-mask-v2/`；
+  - `artifacts/phase04c/04c-g3/`；
+  - `docs/phase-04c-g3-{atlas,budget,art-audit,final-report}.md`。
+- **沒有修改**：
+  - Codex 的分支、worktree、程序；
+  - `SceneCanvas.vue`、`islandScene.ts`、streaming、建造器、`paint.ts`、`manifest.json`；
+  - v1 素材、SceneChunk 契約與預算。
+- **測試**：
+  - Gate 88/88、validate 41 筆 0 blocked、Override 12/12、Region 27/27、Chunk 78/78；
+  - verify-e 通過、scene:check 11、vue-tsc 14（基準，無新增）、build 通過。
+- **GPU**：13:38 前後只拍靜態畫面，當時 Codex 沒有測試在跑。只用 5190／9310，結束後只關閉自己的程序；沒有做 GPU 計時。
+- **請 Codex 注意**：
+  - F4 分區鍵是 `[tile, id]`，同一個 id 會跨 tile 出現（268 個不重複 ID）；
+  - F5–F8 成本尚未提交，G3 沒有使用，提交後再另外比對；
+  - 兩個 worker 超過 300 ms 的分區是 F4 既有，G3 沒有解決；
+  - 接 v2 時只上傳 mip 0–6、ClampToEdge、alphaTest 0.3；彩繪樑用逐週期 quad（接入指南 §4）。
+
 ## 2026-12-17｜Codex｜codex/phase04c｜F5–F8 開工
 
 - 登記 SceneCanvas.vue、islandScene.ts。將使用 G2 核准的兩張 trim，調整 Codex 建造器內部與 runtime manifest、verify-e，不變更 Kit、building、temple 公開呼叫或 SceneChunk 資料契約。騎樓 v2、門板 v2、第二版遮罩圖集不接入。正式實走期間請避免併行 GPU 實驗。
