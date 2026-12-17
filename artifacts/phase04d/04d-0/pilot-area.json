@@ -1,0 +1,1210 @@
+{
+ "templeCentroidEPSG3826": [
+  186631.0,
+  2472592.8
+ ],
+ "phase04bPilotCentreLocal": [
+  632.2,
+  600.7
+ ],
+ "phase04bRecipeRadiusM": 100,
+ "templeCentred": {
+  "centreLocal": [
+   631.0,
+   592.8
+  ],
+  "centreEPSG3826": [
+   186631.0,
+   2472592.8
+  ],
+  "boundsEPSG3826": [
+   186581.0,
+   2472542.8,
+   186681.0,
+   2472642.8
+  ],
+  "buildings": [
+   727901150,
+   727901151,
+   727901152,
+   727901160,
+   727901170,
+   727901171,
+   727901172,
+   727901173,
+   727901174,
+   727901175,
+   727901176,
+   727901177,
+   727901178,
+   727901179,
+   727901180,
+   727901181,
+   1211555070
+  ],
+  "checks": {
+   "廟宇": true,
+   "連棟街屋（足跡相鄰）": 14,
+   "一般住宅（獨棟 30–250 m²）": 1,
+   "道路": 9,
+   "巷弄／步道": 8,
+   "前庭（推估 m²）": 911.2,
+   "商業 POI（OSM）": 3,
+   "植栽或自然（OSM 面 m²）": 2.2
+  },
+  "meetsAll": true,
+  "score": 11.01,
+  "surfaceM2": {
+   "海／圖幅外": 446.5,
+   "建物足跡": 3137.2,
+   "車道（OSM 線＋推估寬度）": 1108.8,
+   "人行道／步道／階梯": 237.0,
+   "停車空間": 437.2,
+   "自然植被（林、灌叢、草地）": 2.2,
+   "住宅前庭（推估）": 911.2,
+   "建物周邊硬鋪面（推估）": 526.5,
+   "港邊作業帶（推估）": 141.0,
+   "未知：聚落內": 2972.5,
+   "未知：聚落外": 79.8
+  },
+  "roads": [
+   {
+    "osmId": 232292148,
+    "highway": "tertiary",
+    "name": "三民路"
+   },
+   {
+    "osmId": 232292160,
+    "highway": "residential",
+    "name": "觀光港路"
+   },
+   {
+    "osmId": 232294158,
+    "highway": "steps",
+    "name": ""
+   },
+   {
+    "osmId": 232294159,
+    "highway": "steps",
+    "name": ""
+   },
+   {
+    "osmId": 232294160,
+    "highway": "residential",
+    "name": ""
+   },
+   {
+    "osmId": 232294166,
+    "highway": "footway",
+    "name": ""
+   },
+   {
+    "osmId": 232294168,
+    "highway": "residential",
+    "name": ""
+   },
+   {
+    "osmId": 232294170,
+    "highway": "footway",
+    "name": ""
+   },
+   {
+    "osmId": 547244045,
+    "highway": "service",
+    "name": ""
+   },
+   {
+    "osmId": 774657883,
+    "highway": "residential",
+    "name": "觀光港路"
+   },
+   {
+    "osmId": 1187625614,
+    "highway": "footway",
+    "name": ""
+   },
+   {
+    "osmId": 1211216859,
+    "highway": "residential",
+    "name": ""
+   },
+   {
+    "osmId": 1211295555,
+    "highway": "footway",
+    "name": ""
+   },
+   {
+    "osmId": 1211295556,
+    "highway": "track",
+    "name": ""
+   },
+   {
+    "osmId": 1558578669,
+    "highway": "service",
+    "name": ""
+   }
+  ],
+  "pois": [
+   {
+    "osmId": 3938771518,
+    "amenity": "toilets"
+   },
+   {
+    "osmId": 6315733076,
+    "name": "藍鯨號-觀光船",
+    "tourism": "attraction"
+   },
+   {
+    "osmId": 6315733079,
+    "name": "探索拉美-玻璃船",
+    "tourism": "attraction"
+   },
+   {
+    "osmId": 6315733081,
+    "name": "和春機車出租",
+    "shop": "motorcycle"
+   },
+   {
+    "osmId": 7262704177,
+    "amenity": "place_of_worship",
+    "name": "城隍廟"
+   },
+   {
+    "osmId": 11240351252,
+    "name": "機車出租",
+    "shop": "motorcycle"
+   },
+   {
+    "osmId": 11240351253,
+    "name": "機車出租",
+    "shop": "motorcycle"
+   },
+   {
+    "osmId": 547243761,
+    "amenity": "parking",
+    "parking": "surface"
+   },
+   {
+    "osmId": 727901160,
+    "amenity": "toilets"
+   },
+   {
+    "osmId": 727901180,
+    "amenity": "place_of_worship",
+    "name": "玉勅鳳邑琉球城隍廟"
+   },
+   {
+    "osmId": 1211555070,
+    "amenity": "shelter"
+   }
+  ],
+  "buildingList": [
+   {
+    "id": "osm:way:727901150",
+    "footprintM2": 389.0,
+    "touchingFootprints": 3,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "large-block",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-addition",
+     "groundFloor": "shop-glazing",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901151",
+    "footprintM2": 507.4,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes",
+     "name": "機車出租"
+    },
+    "recipe": {
+     "typology": "shophouse",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-parapet",
+     "groundFloor": "shop-glazing",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "data-inferred",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "data-inferred"
+    }
+   },
+   {
+    "id": "osm:way:727901152",
+    "footprintM2": 559.5,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "large-block",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-addition",
+     "groundFloor": "shop-shutter",
+     "arcade": null,
+     "wallFinish": "concrete"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901160",
+    "footprintM2": 59.5,
+    "touchingFootprints": 0,
+    "osm": {
+     "amenity": "toilets",
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "detached-house",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "hipped-tile",
+     "groundFloor": "residential",
+     "arcade": null,
+     "wallFinish": "brick"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "data-inferred"
+    }
+   },
+   {
+    "id": "osm:way:727901170",
+    "footprintM2": 134.8,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 4,
+     "roof": "flat-parapet",
+     "groundFloor": "residential",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901171",
+    "footprintM2": 112.7,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "shophouse",
+     "module": "townhouse",
+     "storeys": 3,
+     "roof": "flat-parapet",
+     "groundFloor": "shop-shutter",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "data-inferred",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "data-inferred"
+    }
+   },
+   {
+    "id": "osm:way:727901172",
+    "footprintM2": 102.5,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 3,
+     "roof": "flat-parapet",
+     "groundFloor": "residential",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901173",
+    "footprintM2": 124.6,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 4,
+     "roof": "gabled-tile",
+     "groundFloor": "garage-shutter",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901174",
+    "footprintM2": 122.1,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 3,
+     "roof": "gabled-tile",
+     "groundFloor": "residential",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901175",
+    "footprintM2": 125.0,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 4,
+     "roof": "flat-parapet",
+     "groundFloor": "shop-shutter",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901176",
+    "footprintM2": 109.8,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 3,
+     "roof": "gabled-tile",
+     "groundFloor": "shop-shutter",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901177",
+    "footprintM2": 63.1,
+    "touchingFootprints": 1,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 3,
+     "roof": "flat-parapet",
+     "groundFloor": "shop-shutter",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901178",
+    "footprintM2": 108.4,
+    "touchingFootprints": 3,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 3,
+     "roof": "flat-parapet",
+     "groundFloor": "shop-shutter",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901179",
+    "footprintM2": 74.7,
+    "touchingFootprints": 3,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-parapet",
+     "groundFloor": "residential",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901180",
+    "footprintM2": 97.9,
+    "touchingFootprints": 2,
+    "osm": {
+     "amenity": "place_of_worship",
+     "building": "yes",
+     "name": "玉勅鳳邑琉球城隍廟"
+    },
+    "recipe": {
+     "typology": "temple",
+     "module": "temple",
+     "storeys": 1,
+     "roof": "temple-swallowtail",
+     "groundFloor": "open",
+     "arcade": null,
+     "wallFinish": "brick"
+    },
+    "recipeEvidence": {
+     "typology": "data-inferred",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "data-inferred"
+    }
+   },
+   {
+    "id": "osm:way:727901181",
+    "footprintM2": 97.1,
+    "touchingFootprints": 3,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 4,
+     "roof": "flat-addition",
+     "groundFloor": "garage-shutter",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:1211555070",
+    "footprintM2": 207.9,
+    "touchingFootprints": 4,
+    "osm": {
+     "amenity": "shelter",
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "open-shelter",
+     "module": "shelter",
+     "storeys": 1,
+     "roof": "temple-canopy",
+     "groundFloor": "open",
+     "arcade": null,
+     "wallFinish": "metal"
+    },
+    "recipeEvidence": {
+     "typology": "data-inferred",
+     "storeys": "regional-template",
+     "roof": "data-inferred",
+     "groundFloor": "data-inferred"
+    }
+   }
+  ]
+ },
+ "recommended": {
+  "centreLocal": [
+   641.0,
+   552.8
+  ],
+  "centreEPSG3826": [
+   186641.0,
+   2472552.8
+  ],
+  "boundsEPSG3826": [
+   186591.0,
+   2472502.8,
+   186691.0,
+   2472602.8
+  ],
+  "buildings": [
+   685724526,
+   685724527,
+   685724528,
+   685724529,
+   685724560,
+   685724561,
+   727901150,
+   727901151,
+   727901152,
+   727901153,
+   727901159,
+   727901160,
+   727901178,
+   727901179,
+   727901180,
+   727901181,
+   1211216868,
+   1211216869
+  ],
+  "checks": {
+   "廟宇": true,
+   "連棟街屋（足跡相鄰）": 14,
+   "一般住宅（獨棟 30–250 m²）": 2,
+   "道路": 9,
+   "巷弄／步道": 5,
+   "前庭（推估 m²）": 1164.5,
+   "商業 POI（OSM）": 7,
+   "植栽或自然（OSM 面 m²）": 509.2
+  },
+  "meetsAll": true,
+  "score": 14.0,
+  "surfaceM2": {
+   "建物足跡": 3479.5,
+   "車道（OSM 線＋推估寬度）": 1190.8,
+   "人行道／步道／階梯": 113.2,
+   "停車空間": 437.2,
+   "自然植被（林、灌叢、草地）": 509.2,
+   "住宅前庭（推估）": 1164.5,
+   "建物周邊硬鋪面（推估）": 577.8,
+   "港邊作業帶（推估）": 49.5,
+   "未知：聚落內": 2372.0,
+   "未知：聚落外": 106.2
+  },
+  "roads": [
+   {
+    "osmId": 232292148,
+    "highway": "tertiary",
+    "name": "三民路"
+   },
+   {
+    "osmId": 232292160,
+    "highway": "residential",
+    "name": "觀光港路"
+   },
+   {
+    "osmId": 232294160,
+    "highway": "residential",
+    "name": ""
+   },
+   {
+    "osmId": 232294166,
+    "highway": "footway",
+    "name": ""
+   },
+   {
+    "osmId": 547244045,
+    "highway": "service",
+    "name": ""
+   },
+   {
+    "osmId": 631441297,
+    "highway": "residential",
+    "name": "三民路"
+   },
+   {
+    "osmId": 631441298,
+    "highway": "tertiary",
+    "name": "觀光港路"
+   },
+   {
+    "osmId": 774657883,
+    "highway": "residential",
+    "name": "觀光港路"
+   },
+   {
+    "osmId": 1187625614,
+    "highway": "footway",
+    "name": ""
+   },
+   {
+    "osmId": 1211295555,
+    "highway": "footway",
+    "name": ""
+   },
+   {
+    "osmId": 1211295556,
+    "highway": "track",
+    "name": ""
+   },
+   {
+    "osmId": 1558578669,
+    "highway": "service",
+    "name": ""
+   }
+  ],
+  "pois": [
+   {
+    "osmId": 3938771517,
+    "amenity": "cafe",
+    "name": "晴石嶼"
+   },
+   {
+    "osmId": 3938771518,
+    "amenity": "toilets"
+   },
+   {
+    "osmId": 3938799088,
+    "amenity": "restaurant",
+    "name": "真饌海鮮樓"
+   },
+   {
+    "osmId": 7262704177,
+    "amenity": "place_of_worship",
+    "name": "城隍廟"
+   },
+   {
+    "osmId": 11240351252,
+    "name": "機車出租",
+    "shop": "motorcycle"
+   },
+   {
+    "osmId": 11240351253,
+    "name": "機車出租",
+    "shop": "motorcycle"
+   },
+   {
+    "osmId": 12194506214,
+    "name": "寶哥手作麻花捲",
+    "shop": "pastry"
+   },
+   {
+    "osmId": 12198922345,
+    "amenity": "restaurant",
+    "name": "旺來在地食堂"
+   },
+   {
+    "osmId": 547243761,
+    "amenity": "parking",
+    "parking": "surface"
+   },
+   {
+    "osmId": 727901160,
+    "amenity": "toilets"
+   },
+   {
+    "osmId": 727901180,
+    "amenity": "place_of_worship",
+    "name": "玉勅鳳邑琉球城隍廟"
+   },
+   {
+    "osmId": 1211216869,
+    "amenity": "restaurant",
+    "name": "緣‧素食鹹酥雞"
+   }
+  ],
+  "buildingList": [
+   {
+    "id": "osm:way:685724526",
+    "footprintM2": 88.5,
+    "touchingFootprints": 3,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-addition",
+     "groundFloor": "residential",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:685724527",
+    "footprintM2": 161.8,
+    "touchingFootprints": 3,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-parapet",
+     "groundFloor": "residential",
+     "arcade": {
+      "depthM": 3.16
+     },
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:685724528",
+    "footprintM2": 175.0,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-parapet",
+     "groundFloor": "garage-shutter",
+     "arcade": {
+      "depthM": 2.53
+     },
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:685724529",
+    "footprintM2": 104.0,
+    "touchingFootprints": 3,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 3,
+     "roof": "flat-parapet",
+     "groundFloor": "garage-shutter",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:685724560",
+    "footprintM2": 65.8,
+    "touchingFootprints": 1,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 3,
+     "roof": "flat-parapet",
+     "groundFloor": "shop-shutter",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:685724561",
+    "footprintM2": 50.7,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 3,
+     "roof": "flat-parapet",
+     "groundFloor": "residential",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901150",
+    "footprintM2": 389.0,
+    "touchingFootprints": 3,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "large-block",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-addition",
+     "groundFloor": "shop-glazing",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901151",
+    "footprintM2": 507.4,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes",
+     "name": "機車出租"
+    },
+    "recipe": {
+     "typology": "shophouse",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-parapet",
+     "groundFloor": "shop-glazing",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "data-inferred",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "data-inferred"
+    }
+   },
+   {
+    "id": "osm:way:727901152",
+    "footprintM2": 559.5,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "large-block",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-addition",
+     "groundFloor": "shop-shutter",
+     "arcade": null,
+     "wallFinish": "concrete"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901153",
+    "footprintM2": 234.0,
+    "touchingFootprints": 0,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "shophouse",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-parapet",
+     "groundFloor": "shop-glazing",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "data-inferred",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "data-inferred"
+    }
+   },
+   {
+    "id": "osm:way:727901159",
+    "footprintM2": 224.9,
+    "touchingFootprints": 1,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 4,
+     "roof": "flat-parapet",
+     "groundFloor": "shop-shutter",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901160",
+    "footprintM2": 59.5,
+    "touchingFootprints": 0,
+    "osm": {
+     "amenity": "toilets",
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "detached-house",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "hipped-tile",
+     "groundFloor": "residential",
+     "arcade": null,
+     "wallFinish": "brick"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "data-inferred"
+    }
+   },
+   {
+    "id": "osm:way:727901178",
+    "footprintM2": 108.4,
+    "touchingFootprints": 3,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 3,
+     "roof": "flat-parapet",
+     "groundFloor": "shop-shutter",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901179",
+    "footprintM2": 74.7,
+    "touchingFootprints": 3,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-parapet",
+     "groundFloor": "residential",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:727901180",
+    "footprintM2": 97.9,
+    "touchingFootprints": 2,
+    "osm": {
+     "amenity": "place_of_worship",
+     "building": "yes",
+     "name": "玉勅鳳邑琉球城隍廟"
+    },
+    "recipe": {
+     "typology": "temple",
+     "module": "temple",
+     "storeys": 1,
+     "roof": "temple-swallowtail",
+     "groundFloor": "open",
+     "arcade": null,
+     "wallFinish": "brick"
+    },
+    "recipeEvidence": {
+     "typology": "data-inferred",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "data-inferred"
+    }
+   },
+   {
+    "id": "osm:way:727901181",
+    "footprintM2": 97.1,
+    "touchingFootprints": 3,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 4,
+     "roof": "flat-addition",
+     "groundFloor": "garage-shutter",
+     "arcade": null,
+     "wallFinish": "plaster"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:1211216868",
+    "footprintM2": 82.0,
+    "touchingFootprints": 2,
+    "osm": {
+     "building": "yes"
+    },
+    "recipe": {
+     "typology": "street-house",
+     "module": "townhouse",
+     "storeys": 4,
+     "roof": "flat-parapet",
+     "groundFloor": "residential",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "regional-template",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "regional-template"
+    }
+   },
+   {
+    "id": "osm:way:1211216869",
+    "footprintM2": 6.2,
+    "touchingFootprints": 1,
+    "osm": {
+     "amenity": "restaurant",
+     "building": "yes",
+     "name": "緣‧素食鹹酥雞"
+    },
+    "recipe": {
+     "typology": "shophouse",
+     "module": "townhouse",
+     "storeys": 2,
+     "roof": "flat-parapet",
+     "groundFloor": "shop-glazing",
+     "arcade": null,
+     "wallFinish": "tile"
+    },
+    "recipeEvidence": {
+     "typology": "data-inferred",
+     "storeys": "regional-template",
+     "roof": "regional-template",
+     "groundFloor": "data-inferred"
+    }
+   }
+  ]
+ },
+ "windowsSearched": 100,
+ "windowsMeetingAll": 34
+}

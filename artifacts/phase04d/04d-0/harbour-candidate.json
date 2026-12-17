@@ -1,0 +1,187 @@
+{
+ "basin": "osm:way:232294174",
+ "centreEPSG3826": [
+  186564.3,
+  2472699.1
+ ],
+ "boundsEPSG3826": [
+  186514.3,
+  2472649.1,
+  186614.3,
+  2472749.1
+ ],
+ "pois": [
+  {
+   "osmId": 940496209,
+   "information": "map",
+   "map_size": "region",
+   "map_type": "street",
+   "tourism": "information"
+  },
+  {
+   "osmId": 2406541583,
+   "amenity": "ferry_terminal",
+   "ferry": "yes",
+   "name": "白沙尾渡船碼頭",
+   "name:zh": "白沙尾渡船碼頭",
+   "name:zh-Hans": "白沙尾渡船码头",
+   "name:zh-Hant": "白沙尾渡船碼頭",
+   "public_transport": "station"
+  },
+  {
+   "osmId": 4362231989,
+   "amenity": "restaurant",
+   "name": "小蝌蚪",
+   "name:zh": "小蝌蚪",
+   "name:zh-Hans": "小蝌蚪",
+   "name:zh-Hant": "小蝌蚪"
+  },
+  {
+   "osmId": 5287564556,
+   "amenity": "ferry_terminal",
+   "ferry": "yes",
+   "name": "白沙尾渡船碼頭",
+   "name:zh": "白沙尾渡船碼頭",
+   "name:zh-Hans": "白沙尾渡船码头",
+   "name:zh-Hant": "白沙尾渡船碼頭",
+   "public_transport": "station"
+  },
+  {
+   "osmId": 5287570319,
+   "addr:city": "屏東縣",
+   "addr:country": "TW",
+   "addr:district": "琉球鄉",
+   "addr:full": "929屏東縣琉球鄉三民路360號",
+   "addr:housenumber": "360",
+   "addr:postcode": "929",
+   "addr:province": "台灣省",
+   "addr:street": "三民路",
+   "air_conditioning": "yes",
+   "branch": "小琉球新天地",
+   "contact:facebook": "https://www.facebook.com/Liuqiu.Vivi.Square",
+   "duty_free": "yes",
+   "email": "pv.service@profond.com.tw",
+   "name": "澎坊免稅商店",
+   "name:zh": "澎坊免稅商店",
+   "name:zh-Hans": "澎坊免税商店",
+   "name:zh-Hant": "澎坊免稅商店",
+   "opening_hours": "07:00-20:00",
+   "operator": "澎坊股份有限公司",
+   "payment:cash": "yes",
+   "payment:coins": "yes",
+   "payment:credit_cards": "yes",
+   "payment:debit_cards": "yes",
+   "payment:notes": "yes",
+   "shop": "yes",
+   "website": "https://www.profond.com.tw/tw/vivisquare-liquiu"
+  },
+  {
+   "osmId": 6315733075,
+   "name": "賢濱民宿",
+   "name:zh": "賢濱民宿",
+   "name:zh-Hans": "贤滨民宿",
+   "name:zh-Hant": "賢濱民宿",
+   "tourism": "hotel"
+  },
+  {
+   "osmId": 14356152101,
+   "amenity": "ferry_terminal",
+   "name": "Tungliu"
+  }
+ ],
+ "buildings": [
+  "osm:way:547240786",
+  "osm:way:727901167",
+  "osm:way:727901169",
+  "osm:way:727901170"
+ ],
+ "roads": [
+  {
+   "osmId": 232294160,
+   "highway": "residential",
+   "name": ""
+  },
+  {
+   "osmId": 232294161,
+   "highway": "steps",
+   "name": ""
+  },
+  {
+   "osmId": 232294162,
+   "highway": "service",
+   "name": ""
+  },
+  {
+   "osmId": 232294167,
+   "highway": "footway",
+   "name": ""
+  },
+  {
+   "osmId": 232294168,
+   "highway": "residential",
+   "name": ""
+  },
+  {
+   "osmId": 232294169,
+   "highway": "footway",
+   "name": ""
+  },
+  {
+   "osmId": 232294170,
+   "highway": "footway",
+   "name": ""
+  },
+  {
+   "osmId": 547242144,
+   "highway": "footway",
+   "name": ""
+  },
+  {
+   "osmId": 727901182,
+   "highway": "footway",
+   "name": ""
+  },
+  {
+   "osmId": 843351542,
+   "highway": "footway",
+   "name": ""
+  },
+  {
+   "osmId": 1562228616,
+   "highway": "service",
+   "name": ""
+  }
+ ],
+ "osmHarbourObjects": {
+  "man_made": 0,
+  "mooring": 0,
+  "seamark:type": 3,
+  "bollard": 0,
+  "pier": 0,
+  "breakwater": 0
+ },
+ "runtimeHarbourPlacementsInTile": [
+  {
+   "assetId": "port-fixture",
+   "local": [
+    591.5,
+    803.5
+   ]
+  },
+  {
+   "assetId": "port-fixture",
+   "local": [
+    596,
+    809.5
+   ]
+  },
+  {
+   "assetId": "fishing-boat",
+   "local": [
+    528,
+    916
+   ]
+  }
+ ],
+ "note": "Second pilot candidate only. No harbour build in 04D-0."
+}

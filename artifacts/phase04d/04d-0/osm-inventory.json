@@ -1,0 +1,712 @@
+{
+ "snapshot": "2026-12-09T17:20:05Z",
+ "elements": {
+  "node": 339,
+  "way": 2690,
+  "relation": 1
+ },
+ "keys": {
+  "building": {
+   "count": 1868,
+   "values": {
+    "yes": 1818,
+    "industrial": 20,
+    "school": 18,
+    "residential": 5,
+    "roof": 3,
+    "temple": 2,
+    "commercial": 1,
+    "hut": 1
+   },
+   "geometry": {
+    "way-closed": 1868
+   }
+  },
+  "highway": {
+   "count": 663,
+   "values": {
+    "residential": 260,
+    "service": 133,
+    "footway": 102,
+    "track": 50,
+    "steps": 39,
+    "path": 27,
+    "tertiary": 21,
+    "unclassified": 18,
+    "pedestrian": 13
+   },
+   "geometry": {
+    "way": 644,
+    "way-closed": 19
+   }
+  },
+  "surface": {
+   "count": 74,
+   "values": {
+    "asphalt": 43,
+    "concrete": 18,
+    "paving_stones": 4,
+    "paved": 4,
+    "gravel": 2,
+    "ground": 1,
+    "dirt": 1,
+    "unpaved": 1
+   },
+   "geometry": {
+    "way": 70,
+    "way-closed": 4
+   }
+  },
+  "landuse": {
+   "count": 49,
+   "values": {
+    "grass": 21,
+    "cemetery": 19,
+    "orchard": 4,
+    "industrial": 2,
+    "forest": 1,
+    "harbour": 1,
+    "military": 1
+   },
+   "geometry": {
+    "way-closed": 49
+   }
+  },
+  "natural": {
+   "count": 63,
+   "values": {
+    "wood": 27,
+    "water": 11,
+    "beach": 10,
+    "coastline": 8,
+    "stone": 3,
+    "shingle": 2,
+    "wetland": 1,
+    "cave": 1
+   },
+   "geometry": {
+    "node": 2,
+    "way-closed": 52,
+    "way": 9
+   }
+  },
+  "amenity": {
+   "count": 285,
+   "values": {
+    "grave_yard": 64,
+    "restaurant": 49,
+    "place_of_worship": 42,
+    "shelter": 18,
+    "drinking_water": 15,
+    "toilets": 14,
+    "bench": 13,
+    "cafe": 11,
+    "parking": 8,
+    "ferry_terminal": 5,
+    "post_box": 5,
+    "school": 5,
+    "bar": 4,
+    "atm": 3,
+    "fast_food": 3,
+    "townhall": 2,
+    "police": 2,
+    "community_centre": 2,
+    "bicycle_parking": 2,
+    "dive_centre": 2
+   },
+   "geometry": {
+    "node": 196,
+    "way-closed": 88,
+    "relation": 1
+   }
+  },
+  "leisure": {
+   "count": 12,
+   "values": {
+    "pitch": 5,
+    "marina": 3,
+    "swimming_pool": 3,
+    "park": 1
+   },
+   "geometry": {
+    "way-closed": 12
+   }
+  },
+  "barrier": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "parking": {
+   "count": 2,
+   "values": {
+    "surface": 2
+   },
+   "geometry": {
+    "node": 1,
+    "way-closed": 1
+   }
+  },
+  "pedestrian": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "harbour": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "coastline": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "man_made": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "place": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "shop": {
+   "count": 38,
+   "values": {
+    "tea": 6,
+    "convenience": 4,
+    "gift": 4,
+    "motorcycle": 4,
+    "clothes": 3,
+    "beverages": 2,
+    "butcher": 2,
+    "confectionery": 2,
+    "yes": 2,
+    "supermarket": 2,
+    "outdoor": 1,
+    "scuba_diving": 1,
+    "sports": 1,
+    "books": 1,
+    "pastry": 1,
+    "bakery": 1,
+    "ticket": 1
+   },
+   "geometry": {
+    "node": 35,
+    "way-closed": 3
+   }
+  },
+  "tourism": {
+   "count": 120,
+   "values": {
+    "hotel": 40,
+    "attraction": 30,
+    "viewpoint": 19,
+    "information": 13,
+    "hostel": 10,
+    "artwork": 3,
+    "guest_house": 3,
+    "camp_site": 1,
+    "apartment": 1
+   },
+   "geometry": {
+    "node": 112,
+    "way-closed": 8
+   }
+  },
+  "historic": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "waterway": {
+   "count": 2,
+   "values": {
+    "stream": 2
+   },
+   "geometry": {
+    "way": 2
+   }
+  },
+  "area": {
+   "count": 15,
+   "values": {
+    "yes": 15
+   },
+   "geometry": {
+    "way-closed": 15
+   }
+  },
+  "service": {
+   "count": 50,
+   "values": {
+    "driveway": 47,
+    "parking_aisle": 2,
+    "alley": 1
+   },
+   "geometry": {
+    "way": 48,
+    "way-closed": 2
+   }
+  },
+  "footway": {
+   "count": 2,
+   "values": {
+    "sidewalk": 2
+   },
+   "geometry": {
+    "way": 2
+   }
+  },
+  "sidewalk": {
+   "count": 3,
+   "values": {
+    "no": 3
+   },
+   "geometry": {
+    "way": 3
+   }
+  },
+  "width": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "lanes": {
+   "count": 22,
+   "values": {
+    "2": 21,
+    "1": 1
+   },
+   "geometry": {
+    "way": 22
+   }
+  },
+  "building:levels": {
+   "count": 1,
+   "values": {
+    "4": 1
+   },
+   "geometry": {
+    "way-closed": 1
+   }
+  },
+  "height": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "roof:shape": {
+   "count": 2,
+   "values": {
+    "hipped": 2
+   },
+   "geometry": {
+    "way-closed": 2
+   }
+  },
+  "roof:colour": {
+   "count": 21,
+   "values": {
+    "lightblue": 9,
+    "white": 4,
+    "brown": 4,
+    "grey": 2,
+    "#c5afd6": 1,
+    "blue": 1
+   },
+   "geometry": {
+    "way-closed": 21
+   }
+  },
+  "building:material": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "seamark:type": {
+   "count": 3,
+   "values": {
+    "harbour": 3
+   },
+   "geometry": {
+    "way-closed": 3
+   }
+  },
+  "religion": {
+   "count": 26,
+   "values": {
+    "taoist": 13,
+    "buddhist": 10,
+    "chinese_folk": 2,
+    "christian": 1
+   },
+   "geometry": {
+    "node": 6,
+    "way-closed": 20
+   }
+  },
+  "craft": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "office": {
+   "count": 1,
+   "values": {
+    "government": 1
+   },
+   "geometry": {
+    "way-closed": 1
+   }
+  },
+  "power": {
+   "count": 0,
+   "values": {},
+   "geometry": {}
+  },
+  "natural=tree": 0
+ },
+ "relations": [
+  {
+   "id": 18214564,
+   "tags": {
+    "amenity": "grave_yard",
+    "type": "multipolygon"
+   },
+   "members": 3
+  }
+ ],
+ "stages": {
+  "building": {
+   "raw": 1868,
+   "raw:way-closed": 1868,
+   "tile:buildings": 1868,
+   "tile:places": 57
+  },
+  "highway": {
+   "raw": 663,
+   "raw:way": 644,
+   "tile:roads": 663,
+   "raw:way-closed": 19,
+   "catalog:landUse(polygon)": 1,
+   "tile:landcover": 1
+  },
+  "amenity=grave_yard": {
+   "raw": 64,
+   "raw:node": 38,
+   "tile:places": 63,
+   "raw:way-closed": 25,
+   "tile:landcover": 1,
+   "raw:relation": 1
+  },
+  "amenity=restaurant": {
+   "raw": 49,
+   "raw:node": 44,
+   "tile:places": 49,
+   "raw:way-closed": 5,
+   "tile:buildings": 5
+  },
+  "amenity=place_of_worship": {
+   "raw": 42,
+   "raw:node": 15,
+   "tile:places": 42,
+   "raw:way-closed": 27,
+   "tile:buildings": 27
+  },
+  "natural=wood": {
+   "raw": 27,
+   "raw:way-closed": 27,
+   "tile:landcover": 27,
+   "catalog:landUse(polygon)": 27
+  },
+  "landuse=grass": {
+   "raw": 21,
+   "raw:way-closed": 21,
+   "tile:landcover": 21,
+   "catalog:landUse(polygon)": 21
+  },
+  "landuse=cemetery": {
+   "raw": 19,
+   "raw:way-closed": 19,
+   "tile:landcover": 19,
+   "tile:places": 1
+  },
+  "amenity=shelter": {
+   "raw": 18,
+   "raw:node": 5,
+   "tile:places": 18,
+   "raw:way-closed": 13,
+   "tile:buildings": 12
+  },
+  "amenity=drinking_water": {
+   "raw": 15,
+   "raw:node": 15,
+   "tile:places": 15
+  },
+  "area=yes": {
+   "raw": 15,
+   "raw:way-closed": 15,
+   "tile:roads": 15,
+   "catalog:landUse(polygon)": 1
+  },
+  "amenity=toilets": {
+   "raw": 14,
+   "raw:node": 10,
+   "tile:places": 14,
+   "raw:way-closed": 4,
+   "tile:buildings": 4
+  },
+  "amenity=bench": {
+   "raw": 13,
+   "raw:node": 13,
+   "tile:places": 13
+  },
+  "amenity=cafe": {
+   "raw": 11,
+   "raw:node": 11,
+   "tile:places": 11
+  },
+  "natural=water": {
+   "raw": 11,
+   "raw:way-closed": 11,
+   "tile:landcover": 11
+  },
+  "natural=beach": {
+   "raw": 10,
+   "raw:way-closed": 10,
+   "tile:landcover": 10,
+   "tile:places": 1,
+   "catalog:landUse(polygon)": 10
+  },
+  "amenity=parking": {
+   "raw": 8,
+   "raw:node": 3,
+   "tile:places": 8,
+   "raw:way-closed": 5
+  },
+  "natural=coastline": {
+   "raw": 8,
+   "raw:way": 8,
+   "tile:landcover": 8
+  },
+  "amenity=ferry_terminal": {
+   "raw": 5,
+   "raw:node": 5,
+   "tile:places": 5
+  },
+  "amenity=post_box": {
+   "raw": 5,
+   "raw:node": 5,
+   "tile:places": 5
+  },
+  "amenity=school": {
+   "raw": 5,
+   "raw:way-closed": 5,
+   "tile:places": 5
+  },
+  "leisure=pitch": {
+   "raw": 5,
+   "raw:way-closed": 5,
+   "tile:landcover": 5
+  },
+  "amenity=bar": {
+   "raw": 4,
+   "raw:node": 4,
+   "tile:places": 4
+  },
+  "landuse=orchard": {
+   "raw": 4,
+   "raw:way-closed": 4,
+   "tile:landcover": 4,
+   "catalog:landUse(polygon)": 4
+  },
+  "natural=stone": {
+   "raw": 3,
+   "raw:node": 2,
+   "tile:landcover": 3,
+   "tile:places": 2,
+   "raw:way-closed": 1
+  },
+  "amenity=atm": {
+   "raw": 3,
+   "raw:node": 3,
+   "tile:places": 3
+  },
+  "amenity=fast_food": {
+   "raw": 3,
+   "raw:node": 3,
+   "tile:places": 3
+  },
+  "leisure=marina": {
+   "raw": 3,
+   "raw:way-closed": 3,
+   "tile:landcover": 3
+  },
+  "leisure=swimming_pool": {
+   "raw": 3,
+   "raw:way-closed": 3,
+   "tile:landcover": 3
+  },
+  "amenity=townhall": {
+   "raw": 2,
+   "raw:node": 2,
+   "tile:places": 2
+  },
+  "amenity=police": {
+   "raw": 2,
+   "raw:node": 1,
+   "tile:places": 2,
+   "raw:way-closed": 1,
+   "tile:buildings": 1
+  },
+  "amenity=community_centre": {
+   "raw": 2,
+   "raw:node": 2,
+   "tile:places": 2
+  },
+  "amenity=bicycle_parking": {
+   "raw": 2,
+   "raw:node": 2,
+   "tile:places": 2
+  },
+  "amenity=dive_centre": {
+   "raw": 2,
+   "raw:node": 2,
+   "tile:places": 2
+  },
+  "parking=surface": {
+   "raw": 2,
+   "raw:node": 1,
+   "tile:places": 2,
+   "raw:way-closed": 1
+  },
+  "landuse=industrial": {
+   "raw": 2,
+   "raw:way-closed": 2,
+   "tile:landcover": 2,
+   "catalog:landUse(polygon)": 2
+  },
+  "natural=shingle": {
+   "raw": 2,
+   "raw:way-closed": 2,
+   "tile:landcover": 2,
+   "catalog:landUse(polygon)": 2
+  },
+  "amenity=clinic": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=library": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=arts_centre": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=bank": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=childcare": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=pharmacy": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=bicycle_rental": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=waste_basket": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=ice_cream": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=recycling": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=waste_transfer_station": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=fire_station": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "amenity=motorcycle_rental": {
+   "raw": 1,
+   "raw:node": 1,
+   "tile:places": 1
+  },
+  "landuse=forest": {
+   "raw": 1,
+   "raw:way-closed": 1,
+   "tile:landcover": 1,
+   "catalog:landUse(polygon)": 1
+  },
+  "landuse=harbour": {
+   "raw": 1,
+   "raw:way-closed": 1,
+   "tile:landcover": 1
+  },
+  "amenity=post_office": {
+   "raw": 1,
+   "raw:way-closed": 1,
+   "tile:buildings": 1,
+   "tile:places": 1
+  },
+  "amenity=motorcycle_parking": {
+   "raw": 1,
+   "raw:way-closed": 1,
+   "tile:places": 1
+  },
+  "landuse=military": {
+   "raw": 1,
+   "raw:way-closed": 1,
+   "tile:landcover": 1
+  },
+  "leisure=park": {
+   "raw": 1,
+   "raw:way-closed": 1,
+   "tile:landcover": 1
+  },
+  "natural=wetland": {
+   "raw": 1,
+   "raw:way-closed": 1,
+   "tile:landcover": 1
+  },
+  "natural=cave": {
+   "raw": 1,
+   "raw:way": 1,
+   "tile:roads": 1,
+   "tile:landcover": 1
+  },
+  "amenity=fuel": {
+   "raw": 1,
+   "raw:way-closed": 1,
+   "tile:places": 1
+  }
+ }
+}

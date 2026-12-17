@@ -1,0 +1,1231 @@
+{
+ "generatedBy": "scripts/phase04d/gis_audit.py",
+ "rasterM": 0.5,
+ "note": "Runtime terrain is painted per DEM vertex (10 m). These 0.5 m rasters are the most detail the data could support.",
+ "classes": {
+  "建物足跡": "mapped",
+  "車道（OSM 線＋推估寬度）": "mapped",
+  "人行道／步道／階梯": "mapped",
+  "停車空間": "mapped",
+  "廣場／行人區": "mapped",
+  "水泥硬鋪面（明確 surface）": "mapped",
+  "港區／工業用地": "mapped",
+  "農地／果園": "mapped",
+  "自然植被（林、灌叢、草地）": "mapped",
+  "墓地": "mapped",
+  "沙灘、礫灘、岩石": "mapped",
+  "運動場／泳池／其他已知": "mapped",
+  "住宅前庭（推估）": "inferred",
+  "建物周邊硬鋪面（推估）": "inferred",
+  "港邊作業帶（推估）": "inferred",
+  "岸邊（推估）": "inferred",
+  "未知：聚落內": "unknown",
+  "未知：聚落外": "unknown",
+  "軍事用地（範圍已知、地表未知）": "mapped"
+ },
+ "requiredClasses": {
+  "道路": [
+   "車道（OSM 線＋推估寬度）"
+  ],
+  "水泥硬鋪面": [
+   "水泥硬鋪面（明確 surface）",
+   "港區／工業用地"
+  ],
+  "住宅前庭": [
+   "住宅前庭（推估）"
+  ],
+  "停車空間": [
+   "停車空間"
+  ],
+  "廣場": [
+   "廣場／行人區"
+  ],
+  "農地": [
+   "農地／果園"
+  ],
+  "自然植被": [
+   "自然植被（林、灌叢、草地）"
+  ],
+  "裸地": [
+   "沙灘、礫灘、岩石"
+  ],
+  "岸邊": [
+   "沙灘、礫灘、岩石",
+   "岸邊（推估）"
+  ],
+  "未知地表": [
+   "未知：聚落內",
+   "未知：聚落外"
+  ]
+ },
+ "island": {
+  "landM2": 6976175.3,
+  "semanticPct": {
+   "建物足跡": 5.11,
+   "車道（OSM 線＋推估寬度）": 4.66,
+   "人行道／步道／階梯": 0.26,
+   "停車空間": 0.03,
+   "廣場／行人區": 0.11,
+   "水泥硬鋪面（明確 surface）": 0.0,
+   "港區／工業用地": 0.07,
+   "農地／果園": 0.1,
+   "自然植被（林、灌叢、草地）": 12.46,
+   "墓地": 9.91,
+   "沙灘、礫灘、岩石": 1.19,
+   "運動場／泳池／其他已知": 0.04,
+   "住宅前庭（推估）": 2.82,
+   "建物周邊硬鋪面（推估）": 1.61,
+   "港邊作業帶（推估）": 0.43,
+   "岸邊（推估）": 4.38,
+   "未知：聚落內": 20.83,
+   "未知：聚落外": 35.24,
+   "軍事用地（範圍已知、地表未知）": 0.67
+  },
+  "runtimePct": {
+   "建物": 5.08,
+   "道路網格（ribbon）": 4.95,
+   "明確 surface（mapped）": 1.19,
+   "水泥（regional：港區／工業／港邊 15 m）": 0.53,
+   "土（regional：農地／果園）": 0.1,
+   "岩石（regional：海岸 30 m）": 4.5,
+   "草（有 OSM 植被面）": 12.44,
+   "草（fallback：無任何資料）": 60.45,
+   "草（fallback：落在白名單外的 OSM 面）": 10.76
+  }
+ },
+ "tiles": {
+  "3826-E183000-N2469000": {
+   "tileId": "3826-E183000-N2469000",
+   "sizeM": [
+    1000,
+    1000
+   ],
+   "landM2": 363466.8,
+   "gridLandM2": 366494.56,
+   "publishedLandPolygonM2": 363142.5,
+   "harbourWaterCarvedM2": 3352.1,
+   "rasterLandErrorPct": 0.09,
+   "buildings": 81,
+   "buildingFootprintM2": 10922.8,
+   "roads": 33,
+   "roadLengthMByHighway": {
+    "residential": 1527.0,
+    "tertiary": 1361.3,
+    "path": 746.6,
+    "service": 457.0,
+    "unclassified": 167.9,
+    "footway": 123.9,
+    "track": 78.7,
+    "steps": 7.9
+   },
+   "roadSurfaceM2": 17751.8,
+   "catalogLandUsePolygons": 0,
+   "catalogLandUseM2": 0.0,
+   "droppedOsmPolygons": {
+    "landuse=cemetery": 1,
+    "landuse=harbour": 1,
+    "landuse=military": 1,
+    "leisure=pitch": 1,
+    "amenity=grave_yard": 6
+   },
+   "droppedOsmM2": {
+    "landuse=cemetery": 11546.0,
+    "landuse=harbour": 85.0,
+    "landuse=military": 50887.5,
+    "leisure=pitch": 527.5,
+    "amenity=grave_yard": 209.8
+   },
+   "runtimeM2": {
+    "建物": 10883.2,
+    "道路網格（ribbon）": 17751.8,
+    "明確 surface（mapped）": 0.0,
+    "水泥（regional：港區／工業／港邊 15 m）": 2015.8,
+    "土（regional：農地／果園）": 0.0,
+    "岩石（regional：海岸 30 m）": 36863.0,
+    "草（有 OSM 植被面）": 0.0,
+    "草（fallback：無任何資料）": 237338.5,
+    "草（fallback：落在白名單外的 OSM 面）": 58614.5
+   },
+   "runtimeGrassFallbackPct": 81.4,
+   "semanticM2": {
+    "建物足跡": 10922.8,
+    "車道（OSM 線＋推估寬度）": 16419.2,
+    "人行道／步道／階梯": 1293.0,
+    "停車空間": 0.0,
+    "廣場／行人區": 0.0,
+    "水泥硬鋪面（明確 surface）": 0.0,
+    "港區／工業用地": 85.0,
+    "農地／果園": 0.0,
+    "自然植被（林、灌叢、草地）": 0.0,
+    "墓地": 11422.8,
+    "沙灘、礫灘、岩石": 0.0,
+    "運動場／泳池／其他已知": 527.5,
+    "住宅前庭（推估）": 7353.8,
+    "建物周邊硬鋪面（推估）": 3472.2,
+    "港邊作業帶（推估）": 1918.2,
+    "岸邊（推估）": 36240.2,
+    "未知：聚落內": 51582.8,
+    "未知：聚落外": 175565.5,
+    "軍事用地（範圍已知、地表未知）": 46663.8
+   },
+   "evidencePct": {
+    "mapped": 24.0,
+    "inferred": 13.5,
+    "unknown": 62.5
+   },
+   "buildingRoadGapM": {
+    "0-0.5": 9,
+    "0.5-2": 14,
+    "2-5": 25,
+    "5-10": 25,
+    "10-20": 5,
+    "20-50": 3,
+    ">50": 0,
+    "median": 4.03
+   },
+   "within10mOfBuildingM2": 28679.2,
+   "within10mOfBuildingRuntimeGrassPct": 95.0,
+   "emptyOver50mM2": 53176.8,
+   "emptyOver50mPctOfLand": 14.6,
+   "places": 13,
+   "landcoverCentres": 4,
+   "buildingTags": {
+    "total": 81,
+    "building=yes": 81,
+    "has:addr:housenumber": 1
+   }
+  },
+  "3826-E183000-N2470000": {
+   "tileId": "3826-E183000-N2470000",
+   "sizeM": [
+    1000,
+    1000
+   ],
+   "landM2": 262272.0,
+   "gridLandM2": 262100.79,
+   "publishedLandPolygonM2": 262100.8,
+   "harbourWaterCarvedM2": 0.0,
+   "rasterLandErrorPct": 0.07,
+   "buildings": 110,
+   "buildingFootprintM2": 24154.0,
+   "roads": 57,
+   "roadLengthMByHighway": {
+    "residential": 2177.4,
+    "footway": 1042.1,
+    "tertiary": 776.6,
+    "service": 601.0,
+    "steps": 148.9,
+    "pedestrian": 52.1,
+    "path": 26.0
+   },
+   "roadSurfaceM2": 17041.2,
+   "catalogLandUsePolygons": 0,
+   "catalogLandUseM2": 0.0,
+   "droppedOsmPolygons": {
+    "amenity=grave_yard": 2,
+    "amenity=parking": 1,
+    "highway=pedestrian": 1
+   },
+   "droppedOsmM2": {
+    "amenity=grave_yard": 4224.2,
+    "amenity=parking": 143.0,
+    "highway=pedestrian": 124.8
+   },
+   "runtimeM2": {
+    "建物": 24041.5,
+    "道路網格（ribbon）": 17041.2,
+    "明確 surface（mapped）": 0.0,
+    "水泥（regional：港區／工業／港邊 15 m）": 0.0,
+    "土（regional：農地／果園）": 0.0,
+    "岩石（regional：海岸 30 m）": 28525.2,
+    "草（有 OSM 植被面）": 0.0,
+    "草（fallback：無任何資料）": 188245.0,
+    "草（fallback：落在白名單外的 OSM 面）": 4419.0
+   },
+   "runtimeGrassFallbackPct": 73.5,
+   "semanticM2": {
+    "建物足跡": 24154.0,
+    "車道（OSM 線＋推估寬度）": 15028.8,
+    "人行道／步道／階梯": 1900.0,
+    "停車空間": 122.0,
+    "廣場／行人區": 72.8,
+    "水泥硬鋪面（明確 surface）": 0.0,
+    "港區／工業用地": 0.0,
+    "農地／果園": 0.0,
+    "自然植被（林、灌叢、草地）": 0.0,
+    "墓地": 4224.2,
+    "沙灘、礫灘、岩石": 0.0,
+    "運動場／泳池／其他已知": 0.0,
+    "住宅前庭（推估）": 16789.8,
+    "建物周邊硬鋪面（推估）": 8073.8,
+    "港邊作業帶（推估）": 0.0,
+    "岸邊（推估）": 27911.5,
+    "未知：聚落內": 80294.0,
+    "未知：聚落外": 83701.2,
+    "軍事用地（範圍已知、地表未知）": 0.0
+   },
+   "evidencePct": {
+    "mapped": 17.3,
+    "inferred": 20.1,
+    "unknown": 62.5
+   },
+   "buildingRoadGapM": {
+    "0-0.5": 22,
+    "0.5-2": 27,
+    "2-5": 17,
+    "5-10": 18,
+    "10-20": 16,
+    "20-50": 8,
+    ">50": 2,
+    "median": 2.5
+   },
+   "within10mOfBuildingM2": 54440.8,
+   "within10mOfBuildingRuntimeGrassPct": 97.9,
+   "emptyOver50mM2": 14679.2,
+   "emptyOver50mPctOfLand": 5.6,
+   "places": 21,
+   "landcoverCentres": 2,
+   "buildingTags": {
+    "total": 110,
+    "building=yes": 109,
+    "has:amenity": 5,
+    "has:name": 4,
+    "has:addr:housenumber": 1,
+    "building=hut": 1
+   }
+  },
+  "3826-E184000-N2469000": {
+   "tileId": "3826-E184000-N2469000",
+   "sizeM": [
+    2000,
+    1000
+   ],
+   "landM2": 441684.2,
+   "gridLandM2": 441436.45,
+   "publishedLandPolygonM2": 441436.4,
+   "harbourWaterCarvedM2": 0.0,
+   "rasterLandErrorPct": 0.06,
+   "buildings": 51,
+   "buildingFootprintM2": 12947.2,
+   "roads": 30,
+   "roadLengthMByHighway": {
+    "residential": 1179.9,
+    "tertiary": 1110.7,
+    "unclassified": 610.7,
+    "track": 574.2,
+    "service": 466.2,
+    "pedestrian": 56.3,
+    "path": 27.7,
+    "footway": 22.9
+   },
+   "roadSurfaceM2": 17830.8,
+   "catalogLandUsePolygons": 4,
+   "catalogLandUseM2": 56281.0,
+   "droppedOsmPolygons": {
+    "landuse=cemetery": 1,
+    "amenity=grave_yard": 2
+   },
+   "droppedOsmM2": {
+    "landuse=cemetery": 24251.5,
+    "amenity=grave_yard": 2317.5
+   },
+   "runtimeM2": {
+    "建物": 12797.8,
+    "道路網格（ribbon）": 17830.8,
+    "明確 surface（mapped）": 923.8,
+    "水泥（regional：港區／工業／港邊 15 m）": 0.0,
+    "土（regional：農地／果園）": 0.0,
+    "岩石（regional：海岸 30 m）": 39197.8,
+    "草（有 OSM 植被面）": 54109.0,
+    "草（fallback：無任何資料）": 290895.8,
+    "草（fallback：落在白名單外的 OSM 面）": 25929.5
+   },
+   "runtimeGrassFallbackPct": 71.7,
+   "semanticM2": {
+    "建物足跡": 12947.2,
+    "車道（OSM 線＋推估寬度）": 17534.5,
+    "人行道／步道／階梯": 146.8,
+    "停車空間": 0.0,
+    "廣場／行人區": 43.8,
+    "水泥硬鋪面（明確 surface）": 0.0,
+    "港區／工業用地": 0.0,
+    "農地／果園": 0.0,
+    "自然植被（林、灌叢、草地）": 54097.5,
+    "墓地": 25929.5,
+    "沙灘、礫灘、岩石": 880.0,
+    "運動場／泳池／其他已知": 0.0,
+    "住宅前庭（推估）": 8359.8,
+    "建物周邊硬鋪面（推估）": 3772.5,
+    "港邊作業帶（推估）": 0.0,
+    "岸邊（推估）": 39197.8,
+    "未知：聚落內": 58290.5,
+    "未知：聚落外": 220484.5,
+    "軍事用地（範圍已知、地表未知）": 0.0
+   },
+   "evidencePct": {
+    "mapped": 25.3,
+    "inferred": 11.6,
+    "unknown": 63.1
+   },
+   "buildingRoadGapM": {
+    "0-0.5": 14,
+    "0.5-2": 11,
+    "2-5": 13,
+    "5-10": 7,
+    "10-20": 5,
+    "20-50": 1,
+    ">50": 0,
+    "median": 2.0
+   },
+   "within10mOfBuildingM2": 29164.5,
+   "within10mOfBuildingRuntimeGrassPct": 98.7,
+   "emptyOver50mM2": 89133.5,
+   "emptyOver50mPctOfLand": 20.2,
+   "places": 13,
+   "landcoverCentres": 7,
+   "buildingTags": {
+    "total": 51,
+    "building=yes": 50,
+    "has:amenity": 2,
+    "building=temple": 1,
+    "has:name": 1
+   }
+  },
+  "3826-E184000-N2470000": {
+   "tileId": "3826-E184000-N2470000",
+   "sizeM": [
+    1000,
+    1000
+   ],
+   "landM2": 976108.2,
+   "gridLandM2": 976038.11,
+   "publishedLandPolygonM2": 976038.1,
+   "harbourWaterCarvedM2": -0.0,
+   "rasterLandErrorPct": 0.01,
+   "buildings": 262,
+   "buildingFootprintM2": 66734.5,
+   "roads": 71,
+   "roadLengthMByHighway": {
+    "residential": 5412.1,
+    "service": 1637.3,
+    "tertiary": 887.3,
+    "footway": 518.6,
+    "path": 488.5,
+    "unclassified": 368.1,
+    "pedestrian": 82.5,
+    "steps": 66.9,
+    "track": 20.1
+   },
+   "roadSurfaceM2": 36740.0,
+   "catalogLandUsePolygons": 4,
+   "catalogLandUseM2": 126341.5,
+   "droppedOsmPolygons": {
+    "landuse=cemetery": 4,
+    "amenity=grave_yard": 2,
+    "highway=pedestrian": 1
+   },
+   "droppedOsmM2": {
+    "landuse=cemetery": 69385.5,
+    "amenity=grave_yard": 2718.5,
+    "highway=pedestrian": 246.0
+   },
+   "runtimeM2": {
+    "建物": 66582.8,
+    "道路網格（ribbon）": 36740.0,
+    "明確 surface（mapped）": 5713.5,
+    "水泥（regional：港區／工業／港邊 15 m）": 0.0,
+    "土（regional：農地／果園）": 0.0,
+    "岩石（regional：海岸 30 m）": 10354.2,
+    "草（有 OSM 植被面）": 119661.5,
+    "草（fallback：無任何資料）": 665311.0,
+    "草（fallback：落在白名單外的 OSM 面）": 71745.2
+   },
+   "runtimeGrassFallbackPct": 75.5,
+   "semanticM2": {
+    "建物足跡": 66734.5,
+    "車道（OSM 線＋推估寬度）": 34913.0,
+    "人行道／步道／階梯": 1675.2,
+    "停車空間": 0.0,
+    "廣場／行人區": 139.5,
+    "水泥硬鋪面（明確 surface）": 0.0,
+    "港區／工業用地": 0.0,
+    "農地／果園": 0.0,
+    "自然植被（林、灌叢、草地）": 119704.8,
+    "墓地": 71605.8,
+    "沙灘、礫灘、岩石": 5757.5,
+    "運動場／泳池／其他已知": 0.0,
+    "住宅前庭（推估）": 32482.5,
+    "建物周邊硬鋪面（推估）": 24158.2,
+    "港邊作業帶（推估）": 0.0,
+    "岸邊（推估）": 10354.2,
+    "未知：聚落內": 259031.8,
+    "未知：聚落外": 349551.2,
+    "軍事用地（範圍已知、地表未知）": 0.0
+   },
+   "evidencePct": {
+    "mapped": 30.8,
+    "inferred": 6.9,
+    "unknown": 62.3
+   },
+   "buildingRoadGapM": {
+    "0-0.5": 32,
+    "0.5-2": 49,
+    "2-5": 85,
+    "5-10": 27,
+    "10-20": 31,
+    "20-50": 35,
+    ">50": 3,
+    "median": 3.44
+   },
+   "within10mOfBuildingM2": 149672.0,
+   "within10mOfBuildingRuntimeGrassPct": 99.9,
+   "emptyOver50mM2": 70107.5,
+   "emptyOver50mPctOfLand": 7.2,
+   "places": 33,
+   "landcoverCentres": 6,
+   "buildingTags": {
+    "total": 262,
+    "building=yes": 256,
+    "building=school": 6,
+    "has:name": 1,
+    "has:amenity": 1
+   }
+  },
+  "3826-E184000-N2471000": {
+   "tileId": "3826-E184000-N2471000",
+   "sizeM": [
+    1000,
+    1000
+   ],
+   "landM2": 753721.5,
+   "gridLandM2": 753424.32,
+   "publishedLandPolygonM2": 753424.3,
+   "harbourWaterCarvedM2": 0.0,
+   "rasterLandErrorPct": 0.04,
+   "buildings": 187,
+   "buildingFootprintM2": 38691.8,
+   "roads": 76,
+   "roadLengthMByHighway": {
+    "residential": 3780.1,
+    "service": 2149.3,
+    "tertiary": 1379.7,
+    "path": 1124.0,
+    "footway": 747.0,
+    "track": 641.4,
+    "unclassified": 486.1,
+    "pedestrian": 170.9,
+    "steps": 90.2
+   },
+   "roadSurfaceM2": 38745.0,
+   "catalogLandUsePolygons": 8,
+   "catalogLandUseM2": 13926.5,
+   "droppedOsmPolygons": {
+    "landuse=cemetery": 3,
+    "amenity=grave_yard": 2,
+    "amenity=parking": 1,
+    "leisure=swimming_pool": 1,
+    "highway=pedestrian": 1,
+    "natural=water": 1
+   },
+   "droppedOsmM2": {
+    "landuse=cemetery": 141231.8,
+    "amenity=grave_yard": 14750.8,
+    "amenity=parking": 594.0,
+    "leisure=swimming_pool": 79.0,
+    "highway=pedestrian": 1767.5,
+    "natural=water": 627.8
+   },
+   "runtimeM2": {
+    "建物": 38589.2,
+    "道路網格（ribbon）": 38745.0,
+    "明確 surface（mapped）": 11146.0,
+    "水泥（regional：港區／工業／港邊 15 m）": 0.0,
+    "土（regional：農地／果園）": 0.0,
+    "岩石（regional：海岸 30 m）": 38465.0,
+    "草（有 OSM 植被面）": 2749.5,
+    "草（fallback：無任何資料）": 468893.8,
+    "草（fallback：落在白名單外的 OSM 面）": 155133.0
+   },
+   "runtimeGrassFallbackPct": 82.8,
+   "semanticM2": {
+    "建物足跡": 38691.8,
+    "車道（OSM 線＋推估寬度）": 35602.8,
+    "人行道／步道／階梯": 3039.8,
+    "停車空間": 594.0,
+    "廣場／行人區": 1607.2,
+    "水泥硬鋪面（明確 surface）": 0.0,
+    "港區／工業用地": 0.0,
+    "農地／果園": 0.0,
+    "自然植被（林、灌叢、草地）": 2750.0,
+    "墓地": 153531.2,
+    "沙灘、礫灘、岩石": 11142.2,
+    "運動場／泳池／其他已知": 73.2,
+    "住宅前庭（推估）": 20517.0,
+    "建物周邊硬鋪面（推估）": 12099.0,
+    "港邊作業帶（推估）": 0.0,
+    "岸邊（推估）": 36760.5,
+    "未知：聚落內": 188660.8,
+    "未知：聚落外": 248024.2,
+    "軍事用地（範圍已知、地表未知）": 0.0
+   },
+   "evidencePct": {
+    "mapped": 32.8,
+    "inferred": 9.2,
+    "unknown": 57.9
+   },
+   "buildingRoadGapM": {
+    "0-0.5": 24,
+    "0.5-2": 28,
+    "2-5": 56,
+    "5-10": 46,
+    "10-20": 23,
+    "20-50": 8,
+    ">50": 2,
+    "median": 3.54
+   },
+   "within10mOfBuildingM2": 88214.8,
+   "within10mOfBuildingRuntimeGrassPct": 98.0,
+   "emptyOver50mM2": 10355.0,
+   "emptyOver50mPctOfLand": 1.4,
+   "places": 48,
+   "landcoverCentres": 11,
+   "buildingTags": {
+    "total": 187,
+    "building=yes": 181,
+    "has:name": 6,
+    "has:amenity": 5,
+    "building=school": 5,
+    "has:addr:housenumber": 3,
+    "building=roof": 1
+   }
+  },
+  "3826-E184000-N2472000": {
+   "tileId": "3826-E184000-N2472000",
+   "sizeM": [
+    1000,
+    1000
+   ],
+   "landM2": 352652.2,
+   "gridLandM2": 352519.91,
+   "publishedLandPolygonM2": 352519.9,
+   "harbourWaterCarvedM2": -0.0,
+   "rasterLandErrorPct": 0.04,
+   "buildings": 42,
+   "buildingFootprintM2": 7004.8,
+   "roads": 31,
+   "roadLengthMByHighway": {
+    "residential": 993.3,
+    "track": 966.4,
+    "tertiary": 626.2,
+    "unclassified": 438.8,
+    "service": 278.8,
+    "footway": 250.9,
+    "path": 213.8
+   },
+   "roadSurfaceM2": 15710.8,
+   "catalogLandUsePolygons": 4,
+   "catalogLandUseM2": 40103.2,
+   "droppedOsmPolygons": {
+    "landuse=cemetery": 1
+   },
+   "droppedOsmM2": {
+    "landuse=cemetery": 57919.0
+   },
+   "runtimeM2": {
+    "建物": 6974.5,
+    "道路網格（ribbon）": 15710.8,
+    "明確 surface（mapped）": 39832.2,
+    "水泥（regional：港區／工業／港邊 15 m）": 0.0,
+    "土（regional：農地／果園）": 0.0,
+    "岩石（regional：海岸 30 m）": 14102.8,
+    "草（有 OSM 植被面）": 252.5,
+    "草（fallback：無任何資料）": 222180.0,
+    "草（fallback：落在白名單外的 OSM 面）": 53599.5
+   },
+   "runtimeGrassFallbackPct": 78.2,
+   "semanticM2": {
+    "建物足跡": 7004.8,
+    "車道（OSM 線＋推估寬度）": 15037.0,
+    "人行道／步道／階梯": 643.5,
+    "停車空間": 0.0,
+    "廣場／行人區": 0.0,
+    "水泥硬鋪面（明確 surface）": 0.0,
+    "港區／工業用地": 0.0,
+    "農地／果園": 0.0,
+    "自然植被（林、灌叢、草地）": 252.5,
+    "墓地": 55971.0,
+    "沙灘、礫灘、岩石": 39828.5,
+    "運動場／泳池／其他已知": 0.0,
+    "住宅前庭（推估）": 3604.5,
+    "建物周邊硬鋪面（推估）": 2749.2,
+    "港邊作業帶（推估）": 0.0,
+    "岸邊（推估）": 11731.2,
+    "未知：聚落內": 48049.5,
+    "未知：聚落外": 167780.5,
+    "軍事用地（範圍已知、地表未知）": 0.0
+   },
+   "evidencePct": {
+    "mapped": 33.7,
+    "inferred": 5.1,
+    "unknown": 61.2
+   },
+   "buildingRoadGapM": {
+    "0-0.5": 5,
+    "0.5-2": 10,
+    "2-5": 9,
+    "5-10": 6,
+    "10-20": 7,
+    "20-50": 4,
+    ">50": 1,
+    "median": 3.26
+   },
+   "within10mOfBuildingM2": 19238.8,
+   "within10mOfBuildingRuntimeGrassPct": 98.8,
+   "emptyOver50mM2": 37007.2,
+   "emptyOver50mPctOfLand": 10.5,
+   "places": 21,
+   "landcoverCentres": 3,
+   "buildingTags": {
+    "total": 42,
+    "building=yes": 39,
+    "building=school": 3,
+    "has:name": 2,
+    "has:amenity": 1,
+    "has:roof:colour": 1
+   }
+  },
+  "3826-E185000-N2470000": {
+   "tileId": "3826-E185000-N2470000",
+   "sizeM": [
+    1000,
+    1000
+   ],
+   "landM2": 413298.2,
+   "gridLandM2": 463871.82,
+   "publishedLandPolygonM2": 412739.2,
+   "harbourWaterCarvedM2": 51132.6,
+   "rasterLandErrorPct": 0.14,
+   "buildings": 158,
+   "buildingFootprintM2": 40055.5,
+   "roads": 54,
+   "roadLengthMByHighway": {
+    "residential": 2441.4,
+    "service": 1921.0,
+    "tertiary": 1135.4,
+    "unclassified": 365.8,
+    "track": 289.5,
+    "path": 225.2,
+    "pedestrian": 111.8,
+    "steps": 52.8,
+    "footway": 22.6
+   },
+   "roadSurfaceM2": 25893.5,
+   "catalogLandUsePolygons": 0,
+   "catalogLandUseM2": 0.0,
+   "droppedOsmPolygons": {
+    "amenity=grave_yard": 1,
+    "landuse=cemetery": 1,
+    "natural=water": 2,
+    "amenity=parking": 1,
+    "highway=pedestrian": 2
+   },
+   "droppedOsmM2": {
+    "amenity=grave_yard": 13436.8,
+    "landuse=cemetery": 35803.0,
+    "natural=water": 2241.0,
+    "amenity=parking": 17.2,
+    "highway=pedestrian": 577.5
+   },
+   "runtimeM2": {
+    "建物": 39833.0,
+    "道路網格（ribbon）": 25893.5,
+    "明確 surface（mapped）": 0.0,
+    "水泥（regional：港區／工業／港邊 15 m）": 14160.5,
+    "土（regional：農地／果園）": 0.0,
+    "岩石（regional：海岸 30 m）": 47029.2,
+    "草（有 OSM 植被面）": 0.0,
+    "草（fallback：無任何資料）": 236554.5,
+    "草（fallback：落在白名單外的 OSM 面）": 49827.5
+   },
+   "runtimeGrassFallbackPct": 69.3,
+   "semanticM2": {
+    "建物足跡": 40055.5,
+    "車道（OSM 線＋推估寬度）": 25096.5,
+    "人行道／步道／階梯": 574.5,
+    "停車空間": 13.5,
+    "廣場／行人區": 441.5,
+    "水泥硬鋪面（明確 surface）": 0.0,
+    "港區／工業用地": 0.0,
+    "農地／果園": 0.0,
+    "自然植被（林、灌叢、草地）": 0.0,
+    "墓地": 48799.5,
+    "沙灘、礫灘、岩石": 0.0,
+    "運動場／泳池／其他已知": 0.0,
+    "住宅前庭（推估）": 20189.0,
+    "建物周邊硬鋪面（推估）": 12079.5,
+    "港邊作業帶（推估）": 13379.2,
+    "岸邊（推估）": 45766.0,
+    "未知：聚落內": 118746.2,
+    "未知：聚落外": 85916.2,
+    "軍事用地（範圍已知、地表未知）": 0.0
+   },
+   "evidencePct": {
+    "mapped": 27.8,
+    "inferred": 22.1,
+    "unknown": 49.5
+   },
+   "buildingRoadGapM": {
+    "0-0.5": 25,
+    "0.5-2": 50,
+    "2-5": 27,
+    "5-10": 11,
+    "10-20": 29,
+    "20-50": 15,
+    ">50": 1,
+    "median": 2.15
+   },
+   "within10mOfBuildingM2": 81222.2,
+   "within10mOfBuildingRuntimeGrassPct": 98.7,
+   "emptyOver50mM2": 35829.2,
+   "emptyOver50mPctOfLand": 8.7,
+   "places": 23,
+   "landcoverCentres": 4,
+   "buildingTags": {
+    "total": 158,
+    "building=yes": 158,
+    "has:name": 8,
+    "has:amenity": 7,
+    "has:shop": 1
+   }
+  },
+  "3826-E185000-N2471000": {
+   "tileId": "3826-E185000-N2471000",
+   "sizeM": [
+    1000,
+    1000
+   ],
+   "landM2": 997812.2,
+   "gridLandM2": 997804.89,
+   "publishedLandPolygonM2": 997804.9,
+   "harbourWaterCarvedM2": 0.0,
+   "rasterLandErrorPct": 0.0,
+   "buildings": 165,
+   "buildingFootprintM2": 30374.0,
+   "roads": 101,
+   "roadLengthMByHighway": {
+    "residential": 7413.5,
+    "service": 2020.3,
+    "track": 1108.5,
+    "path": 566.1,
+    "tertiary": 540.8,
+    "pedestrian": 444.5,
+    "footway": 334.9,
+    "unclassified": 306.8,
+    "steps": 34.8
+   },
+   "roadSurfaceM2": 50116.5,
+   "catalogLandUsePolygons": 3,
+   "catalogLandUseM2": 144436.2,
+   "droppedOsmPolygons": {
+    "landuse=cemetery": 3,
+    "amenity=grave_yard": 2,
+    "highway=pedestrian": 4,
+    "natural=wetland": 1
+   },
+   "droppedOsmM2": {
+    "landuse=cemetery": 52686.8,
+    "amenity=grave_yard": 4606.2,
+    "highway=pedestrian": 2718.8,
+    "natural=wetland": 886.8
+   },
+   "runtimeM2": {
+    "建物": 30000.5,
+    "道路網格（ribbon）": 50116.5,
+    "明確 surface（mapped）": 0.0,
+    "水泥（regional：港區／工業／港邊 15 m）": 0.0,
+    "土（regional：農地／果園）": 0.0,
+    "岩石（regional：海岸 30 m）": 3600.5,
+    "草（有 OSM 植被面）": 142406.8,
+    "草（fallback：無任何資料）": 712948.8,
+    "草（fallback：落在白名單外的 OSM 面）": 58739.2
+   },
+   "runtimeGrassFallbackPct": 77.3,
+   "semanticM2": {
+    "建物足跡": 30374.0,
+    "車道（OSM 線＋推估寬度）": 48064.8,
+    "人行道／步道／階梯": 1678.2,
+    "停車空間": 0.0,
+    "廣場／行人區": 1799.2,
+    "水泥硬鋪面（明確 surface）": 0.0,
+    "港區／工業用地": 0.0,
+    "農地／果園": 0.0,
+    "自然植被（林、灌叢、草地）": 142420.5,
+    "墓地": 56121.0,
+    "沙灘、礫灘、岩石": 0.0,
+    "運動場／泳池／其他已知": 0.0,
+    "住宅前庭（推估）": 19579.5,
+    "建物周邊硬鋪面（推估）": 9555.8,
+    "港邊作業帶（推估）": 0.0,
+    "岸邊（推估）": 3600.5,
+    "未知：聚落內": 224809.2,
+    "未知：聚落外": 458990.5,
+    "軍事用地（範圍已知、地表未知）": 0.0
+   },
+   "evidencePct": {
+    "mapped": 28.1,
+    "inferred": 3.3,
+    "unknown": 68.5
+   },
+   "buildingRoadGapM": {
+    "0-0.5": 39,
+    "0.5-2": 32,
+    "2-5": 34,
+    "5-10": 27,
+    "10-20": 17,
+    "20-50": 14,
+    ">50": 2,
+    "median": 2.69
+   },
+   "within10mOfBuildingM2": 84579.5,
+   "within10mOfBuildingRuntimeGrassPct": 99.5,
+   "emptyOver50mM2": 50815.2,
+   "emptyOver50mPctOfLand": 5.1,
+   "places": 50,
+   "landcoverCentres": 3,
+   "buildingTags": {
+    "total": 165,
+    "building=yes": 162,
+    "has:amenity": 11,
+    "has:name": 8,
+    "has:roof:colour": 4,
+    "building=school": 3,
+    "has:addr:housenumber": 2,
+    "has:roof:shape": 1
+   }
+  },
+  "3826-E185000-N2472000": {
+   "tileId": "3826-E185000-N2472000",
+   "sizeM": [
+    1000,
+    2000
+   ],
+   "landM2": 903475.5,
+   "gridLandM2": 903358.44,
+   "publishedLandPolygonM2": 903358.4,
+   "harbourWaterCarvedM2": 0.0,
+   "rasterLandErrorPct": 0.01,
+   "buildings": 208,
+   "buildingFootprintM2": 35761.0,
+   "roads": 87,
+   "roadLengthMByHighway": {
+    "service": 3323.5,
+    "residential": 2969.3,
+    "footway": 1800.8,
+    "tertiary": 1183.6,
+    "track": 739.9,
+    "unclassified": 382.5,
+    "steps": 271.7,
+    "pedestrian": 224.4,
+    "path": 157.1
+   },
+   "roadSurfaceM2": 37420.0,
+   "catalogLandUsePolygons": 15,
+   "catalogLandUseM2": 38542.2,
+   "droppedOsmPolygons": {
+    "landuse=cemetery": 5,
+    "leisure=swimming_pool": 2,
+    "leisure=pitch": 2,
+    "highway=pedestrian": 1
+   },
+   "droppedOsmM2": {
+    "landuse=cemetery": 118741.0,
+    "leisure=swimming_pool": 184.8,
+    "leisure=pitch": 1321.0,
+    "highway=pedestrian": 2681.2
+   },
+   "runtimeM2": {
+    "建物": 35645.2,
+    "道路網格（ribbon）": 37420.0,
+    "明確 surface（mapped）": 2105.5,
+    "水泥（regional：港區／工業／港邊 15 m）": 0.0,
+    "土（regional：農地／果園）": 6996.5,
+    "岩石（regional：海岸 30 m）": 30515.2,
+    "草（有 OSM 植被面）": 28166.8,
+    "草（fallback：無任何資料）": 642362.8,
+    "草（fallback：落在白名單外的 OSM 面）": 120263.5
+   },
+   "runtimeGrassFallbackPct": 84.4,
+   "semanticM2": {
+    "建物足跡": 35761.0,
+    "車道（OSM 線＋推估寬度）": 33995.8,
+    "人行道／步道／階梯": 3308.5,
+    "停車空間": 0.0,
+    "廣場／行人區": 2272.8,
+    "水泥硬鋪面（明確 surface）": 0.0,
+    "港區／工業用地": 0.0,
+    "農地／果園": 6996.5,
+    "自然植被（林、灌叢、草地）": 28180.5,
+    "墓地": 116508.0,
+    "沙灘、礫灘、岩石": 2105.5,
+    "運動場／泳池／其他已知": 1482.8,
+    "住宅前庭（推估）": 18618.5,
+    "建物周邊硬鋪面（推估）": 12774.5,
+    "港邊作業帶（推估）": 0.0,
+    "岸邊（推估）": 30441.8,
+    "未知：聚落內": 183040.2,
+    "未知：聚落外": 427989.2,
+    "軍事用地（範圍已知、地表未知）": 0.0
+   },
+   "evidencePct": {
+    "mapped": 25.5,
+    "inferred": 6.8,
+    "unknown": 67.6
+   },
+   "buildingRoadGapM": {
+    "0-0.5": 16,
+    "0.5-2": 44,
+    "2-5": 53,
+    "5-10": 35,
+    "10-20": 28,
+    "20-50": 31,
+    ">50": 1,
+    "median": 4.26
+   },
+   "within10mOfBuildingM2": 87983.8,
+   "within10mOfBuildingRuntimeGrassPct": 95.9,
+   "emptyOver50mM2": 85370.8,
+   "emptyOver50mPctOfLand": 9.4,
+   "places": 68,
+   "landcoverCentres": 23,
+   "buildingTags": {
+    "total": 208,
+    "building=yes": 203,
+    "has:roof:colour": 12,
+    "has:amenity": 5,
+    "has:name": 4,
+    "building=school": 3,
+    "building=temple": 1,
+    "has:addr:housenumber": 1,
+    "building=roof": 1
+   }
+  },
+  "3826-E186000-N2471000": {
+   "tileId": "3826-E186000-N2471000",
+   "sizeM": [
+    2000,
+    1000
+   ],
+   "landM2": 656686.0,
+   "gridLandM2": 656453.65,
+   "publishedLandPolygonM2": 656453.6,
+   "harbourWaterCarvedM2": 0.0,
+   "rasterLandErrorPct": 0.04,
+   "buildings": 120,
+   "buildingFootprintM2": 13866.8,
+   "roads": 43,
+   "roadLengthMByHighway": {
+    "tertiary": 1321.6,
+    "track": 1315.4,
+    "path": 1204.4,
+    "residential": 1130.8,
+    "service": 96.1,
+    "footway": 71.8,
+    "unclassified": 46.5
+   },
+   "roadSurfaceM2": 20796.8,
+   "catalogLandUsePolygons": 7,
+   "catalogLandUseM2": 417732.0,
+   "droppedOsmPolygons": {
+    "amenity=grave_yard": 8,
+    "landuse=cemetery": 2,
+    "natural=water": 1
+   },
+   "droppedOsmM2": {
+    "amenity=grave_yard": 4431.2,
+    "landuse=cemetery": 26698.2,
+    "natural=water": 439.8
+   },
+   "runtimeM2": {
+    "建物": 13710.8,
+    "道路網格（ribbon）": 20796.8,
+    "明確 surface（mapped）": 0.0,
+    "水泥（regional：港區／工業／港邊 15 m）": 4014.8,
+    "土（regional：農地／果園）": 0.0,
+    "岩石（regional：海岸 30 m）": 43510.5,
+    "草（有 OSM 植被面）": 401026.0,
+    "草（fallback：無任何資料）": 143400.0,
+    "草（fallback：落在白名單外的 OSM 面）": 30227.2
+   },
+   "runtimeGrassFallbackPct": 26.4,
+   "semanticM2": {
+    "建物足跡": 13866.8,
+    "車道（OSM 線＋推估寬度）": 18877.8,
+    "人行道／步道／階梯": 1763.0,
+    "停車空間": 0.0,
+    "廣場／行人區": 0.0,
+    "水泥硬鋪面（明確 surface）": 0.0,
+    "港區／工業用地": 4014.8,
+    "農地／果園": 0.0,
+    "自然植被（林、灌叢、草地）": 399900.2,
+    "墓地": 30894.5,
+    "沙灘、礫灘、岩石": 0.0,
+    "運動場／泳池／其他已知": 0.0,
+    "住宅前庭（推估）": 6485.2,
+    "建物周邊硬鋪面（推估）": 3428.8,
+    "港邊作業帶（推估）": 0.0,
+    "岸邊（推估）": 43510.5,
+    "未知：聚落內": 23332.0,
+    "未知：聚落外": 110172.8,
+    "軍事用地（範圍已知、地表未知）": 0.0
+   },
+   "evidencePct": {
+    "mapped": 71.5,
+    "inferred": 8.1,
+    "unknown": 20.3
+   },
+   "buildingRoadGapM": {
+    "0-0.5": 21,
+    "0.5-2": 13,
+    "2-5": 33,
+    "5-10": 23,
+    "10-20": 15,
+    "20-50": 11,
+    ">50": 4,
+    "median": 4.5
+   },
+   "within10mOfBuildingM2": 30547.2,
+   "within10mOfBuildingRuntimeGrassPct": 60.0,
+   "emptyOver50mM2": 38900.5,
+   "emptyOver50mPctOfLand": 5.9,
+   "places": 18,
+   "landcoverCentres": 10,
+   "buildingTags": {
+    "total": 120,
+    "building=yes": 118,
+    "building=industrial": 2,
+    "has:name": 1,
+    "has:addr:housenumber": 1,
+    "has:shop": 1,
+    "has:amenity": 1
+   }
+  },
+  "3826-E186000-N2472000": {
+   "tileId": "3826-E186000-N2472000",
+   "sizeM": [
+    2000,
+    2000
+   ],
+   "landM2": 854998.5,
+   "gridLandM2": 903765.67,
+   "publishedLandPolygonM2": 854363.5,
+   "harbourWaterCarvedM2": 49402.2,
+   "rasterLandErrorPct": 0.07,
+   "buildings": 537,
+   "buildingFootprintM2": 75831.2,
+   "roads": 179,
+   "roadLengthMByHighway": {
+    "residential": 9014.8,
+    "service": 3510.9,
+    "tertiary": 1779.8,
+    "footway": 1081.5,
+    "track": 732.0,
+    "unclassified": 639.7,
+    "pedestrian": 303.9,
+    "steps": 283.3,
+    "path": 55.9
+   },
+   "roadSurfaceM2": 67610.5,
+   "catalogLandUsePolygons": 33,
+   "catalogLandUseM2": 147923.5,
+   "droppedOsmPolygons": {
+    "landuse=cemetery": 4,
+    "natural=water": 6,
+    "amenity=parking": 2,
+    "leisure=pitch": 2,
+    "amenity=grave_yard": 2,
+    "leisure=park": 1,
+    "highway=pedestrian": 3,
+    "natural=stone": 1
+   },
+   "droppedOsmM2": {
+    "landuse=cemetery": 118016.5,
+    "natural=water": 1616.8,
+    "amenity=parking": 1942.8,
+    "leisure=pitch": 745.8,
+    "amenity=grave_yard": 94.8,
+    "leisure=park": 6550.5,
+    "highway=pedestrian": 1726.8,
+    "natural=stone": 0.0
+   },
+   "runtimeM2": {
+    "建物": 75258.5,
+    "道路網格（ribbon）": 67610.5,
+    "明確 surface（mapped）": 23128.0,
+    "水泥（regional：港區／工業／港邊 15 m）": 16638.2,
+    "土（regional：農地／果園）": 0.0,
+    "岩石（regional：海岸 30 m）": 21838.8,
+    "草（有 OSM 植被面）": 119433.2,
+    "草（fallback：無任何資料）": 409236.5,
+    "草（fallback：落在白名單外的 OSM 面）": 121854.8
+   },
+   "runtimeGrassFallbackPct": 62.1,
+   "semanticM2": {
+    "建物足跡": 75831.2,
+    "車道（OSM 線＋推估寬度）": 64703.8,
+    "人行道／步道／階梯": 2334.0,
+    "停車空間": 1554.5,
+    "廣場／行人區": 1260.8,
+    "水泥硬鋪面（明確 surface）": 0.0,
+    "港區／工業用地": 972.2,
+    "農地／果園": 0.0,
+    "自然植被（林、灌叢、草地）": 121691.5,
+    "墓地": 116092.8,
+    "沙灘、礫灘、岩石": 23144.0,
+    "運動場／泳池／其他已知": 745.8,
+    "住宅前庭（推估）": 42868.0,
+    "建物周邊硬鋪面（推估）": 20114.2,
+    "港邊作業帶（推估）": 14588.5,
+    "岸邊（推估）": 20065.5,
+    "未知：聚落內": 217447.5,
+    "未知：聚落外": 129969.2,
+    "軍事用地（範圍已知、地表未知）": 0.0
+   },
+   "evidencePct": {
+    "mapped": 47.8,
+    "inferred": 11.4,
+    "unknown": 40.6
+   },
+   "buildingRoadGapM": {
+    "0-0.5": 108,
+    "0.5-2": 123,
+    "2-5": 156,
+    "5-10": 62,
+    "10-20": 61,
+    "20-50": 22,
+    ">50": 5,
+    "median": 2.5
+   },
+   "within10mOfBuildingM2": 148252.0,
+   "within10mOfBuildingRuntimeGrassPct": 85.8,
+   "emptyOver50mM2": 1686.2,
+   "emptyOver50mPctOfLand": 0.2,
+   "places": 130,
+   "landcoverCentres": 47,
+   "buildingTags": {
+    "total": 537,
+    "building=yes": 506,
+    "building=industrial": 18,
+    "has:name": 14,
+    "has:amenity": 13,
+    "has:addr:housenumber": 6,
+    "building=school": 6,
+    "building=residential": 5,
+    "has:roof:colour": 5,
+    "building=roof": 1,
+    "building=commercial": 1,
+    "has:building:levels": 1,
+    "has:roof:shape": 1
+   }
+  }
+ }
+}
