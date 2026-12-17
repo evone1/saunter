@@ -36,11 +36,13 @@ export function planStreetGroves(geo:Geography,structure:Structure,slice:StreetS
   const plants:SlicePlant[]=[]
   const greens=geo.landUse.filter(a=>/wood|forest|scrub|orchard|grassland|meadow/.test(a.kind))
     .map(a=>({id:a.id,ring:a.ring.map(([e,n])=>[e-oe,n-on])}))
+  // The nearest centreline minus the largest half-width is a lower bound.
+  const halfWidth=structure.segments.reduce((d,v)=>Math.max(d,v.width*.5),0)
   const roadGap=(p:Point)=>structure.segments.reduce((d,v)=>Math.min(d,segmentDistance(p,v.a,v.b)-v.width/2),Infinity)
   const suitable=(p:Point,clear:number)=>{
     const [x,n]=p
     return x>3&&x<widthMeters-3&&n>3&&n<heightMeters-3&&inLand(p,geo.cell.land)&&!isPaved(p)&&
-      structure.harborDistance(p)>14&&roadGap(p)>clear&&structure.buildingClearance(p)>clear&&
+      structure.harborDistance(p)>14&&(structure.roadDistance(p)>halfWidth+clear||roadGap(p)>clear)&&structure.buildingClearance(p)>clear&&
       Math.hypot(geo.height(x+1,n)-geo.height(x-1,n),geo.height(x,n+1)-geo.height(x,n-1))<1.23
   }
   function add(p:Point,height:number,seed:number,kind:SlicePlant['kind'],source:SlicePlant['source']='regional-template',referenceId?:string){

@@ -124,11 +124,7 @@ export async function createMaterials(manifest?:EnvironmentManifest, profile=pai
     const map=await optionalTexture(item.runtimePath,0)??await optionalTexture(item.path,0)
     if(map)vegetationTextures.set(id,map)
   }))
-  const skyEntry=manifest?.sky
-  const panorama=isApprovedAsset(skyEntry)?await optionalTexture(skyEntry!.path,0,true,true):null
-  const sky=panorama??await optionalTexture(skyEntry?.fallback??profile.sky,0)
-  const skyProjection=panorama?(skyEntry?.projection??'equirectangular'):'legacy' as const
-  const [grass,rock,soil,sand,asphalt,concrete,gravel,wood,shutter,walls,roofs,tile]=await Promise.all([
+  const baseLoad= Promise.all([
     getMaterial(profile.terrain.grass,7),getMaterial(profile.terrain.rock,7),getMaterial(profile.terrain.soil,7),getMaterial(profile.terrain.sand,7),
     getMaterial('asphalt',5),getMaterial('concrete',5),getMaterial('rock',5),getMaterial('wood'),getMaterial('metal'),
     Promise.all(profile.walls.map(id=>getMaterial(id))),Promise.all(profile.roofs.map(id=>getMaterial(id,2))),getMaterial('tile',7),
@@ -140,11 +136,17 @@ export async function createMaterials(manifest?:EnvironmentManifest, profile=pai
     const material=await getMaterial(id,metres)
     return material.userData.formalAsset?material:null
   }
-  const [meadow,stoneGravel,quay,reefCliff]=await Promise.all([
+  const groundLoad= Promise.all([
     groundMaterial('grass-meadow-blend',1),groundMaterial('ground-gravel',5),
     groundArt?.shore?groundMaterial('port-quay-wall',1):null,
     groundArt?.shore?groundMaterial('reef-cliff',1):null,
   ])
+  const skyEntry=manifest?.sky
+  const panorama=isApprovedAsset(skyEntry)?await optionalTexture(skyEntry!.path,0,true,true):null
+  const sky=panorama??await optionalTexture(skyEntry?.fallback??profile.sky,0)
+  const skyProjection=panorama?(skyEntry?.projection??'equirectangular'):'legacy' as const
+  const [grass,rock,soil,sand,asphalt,concrete,gravel,wood,shutter,walls,roofs,tile]=await baseLoad
+  const [meadow,stoneGravel,quay,reefCliff]=await groundLoad
   await Promise.all([cardLoad,plantsLoad])
   for(const wall of [quay,reefCliff])if(wall?.map){
     wall.map.wrapT=THREE.ClampToEdgeWrapping

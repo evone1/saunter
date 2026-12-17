@@ -229,9 +229,9 @@ function applyGridView(){
 }
 function updateGridDebugStats(){if(!debugGIS.value||!renderer||props.mode!=='grid'||!street||!camera||!gridDiagnostics.value)return;let geometries=0;street.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)geometries++});const info=renderer.info.render;gridDiagnostics.value={...gridDiagnostics.value,camera:`pos ${camera.position.toArray().map(n=>n.toFixed(1)).join(', ')} 繚 player ${player?.position.toArray().map(n=>n.toFixed(1)).join(', ')} 繚 yaw ${cameraYaw.toFixed(2)} 繚 pitch ${cameraPitch.toFixed(2)} 繚 dist ${cameraDistance.toFixed(1)}m`,drawCalls:info.calls,geometries,triangles:info.triangles};gridStatsTimer=performance.now()}
 function gridHeight(x:number,north:number){return islandGeneration?.height(x,north)??0}
-function gridRoadDistance(point:number[]){if(!gridRoadSegments.length)return 0;return gridRoadSegments.reduce((best,s)=>Math.min(best,distanceToGridRoad(point,s.a,s.b)),Infinity)}
+function gridRoadDistance(point:number[]){if(islandGeneration?.streaming)return islandGeneration.structure.roadDistance(point);if(!gridRoadSegments.length)return 0;return gridRoadSegments.reduce((best,s)=>Math.min(best,distanceToGridRoad(point,s.a,s.b)),Infinity)}
 const PLAYER_RADIUS=travelerAsset.collider.radiusMeters,MAX_WALK_GRADE=.78
-function buildingCollision(point:number[]){for(const ring of gridBuildingPolygons){if(inPolygon(point,ring))return true;for(let i=0;i<ring.length;i++)if(distanceToGridRoad(point,ring[i],ring[(i+1)%ring.length])<PLAYER_RADIUS)return true}return false}
+function buildingCollision(point:number[]){if(islandGeneration?.streaming)return islandGeneration.structure.buildingClearance(point)<PLAYER_RADIUS;for(const ring of gridBuildingPolygons){if(inPolygon(point,ring))return true;for(let i=0;i<ring.length;i++)if(distanceToGridRoad(point,ring[i],ring[(i+1)%ring.length])<PLAYER_RADIUS)return true}return false}
 function terrainGrade(point:number[]){const step=Math.max(3,(activeGridScene?.terrain.sampleSpacingMeters||10)/2),east=(gridHeight(point[0]+step,point[1])-gridHeight(point[0]-step,point[1]))/(step*2),north=(gridHeight(point[0],point[1]+step)-gridHeight(point[0],point[1]-step))/(step*2);return Math.hypot(east,north)}
 function gridBlockReason(point:number[]){const cell=activeGridScene;if(!cell)return'OUTSIDE_REGION';if(point[0]<0||point[1]<0||point[0]>cell.properties.widthMeters||point[1]>cell.properties.heightMeters)return'OUTSIDE_REGION';if(!inGridLand(point,cell.land))return'WATER_COLLISION';const radius=PLAYER_RADIUS*.82;for(const [dx,dn] of [[0,0],[radius,0],[-radius,0],[0,radius],[0,-radius]] as number[][])if(!inGridLand([point[0]+dx,point[1]+dn],cell.land))return'WATER_COLLISION';if(buildingCollision(point))return'BUILDING_COLLISION';const grade=terrainGrade(point);if(!Number.isFinite(grade))return'INVALID_TERRAIN_HEIGHT';if(grade>MAX_WALK_GRADE)return'SLOPE_TOO_STEEP';return''}
 function moveOnGrid(dx:number,dz:number){if(!activeGridScene||!player)return;const start=player.position.clone();const sweep=(xStep:number,zStep:number)=>{const p=start.clone(),count=Math.max(1,Math.ceil(Math.hypot(xStep,zStep)/.18)),cx=xStep/count,cz=zStep/count;let reason='';for(let i=0;i<count;i++){const candidate=[p.x+cx,-(p.z+cz)];reason=gridBlockReason(candidate);if(reason)break;p.x+=cx;p.z+=cz;p.y=gridHeight(candidate[0],candidate[1])}return{p,reason,travel:Math.hypot(p.x-start.x,p.z-start.z)}};const full=sweep(dx,dz);let chosen=full;if(full.reason){const alongX=sweep(dx,0),alongZ=sweep(0,dz);chosen=alongX.travel>=alongZ.travel?alongX:alongZ;const attempted=[start.x+dx,-(start.z+dz)];movementDiagnostic.value={reason:chosen.travel>.005?`SLIDE 繚 ${full.reason}`:full.reason,candidate:`E ${attempted[0].toFixed(1)} 繚 N ${attempted[1].toFixed(1)}`,grade:`${(terrainGrade(attempted)*100).toFixed(0)}%`,roadDistance:`${gridRoadDistance(attempted).toFixed(1)} m`};if(gridAttemptMarker){gridAttemptMarker.position.set(attempted[0],gridHeight(attempted[0],attempted[1])+.22,-attempted[1]);gridAttemptMarker.visible=true}}else{movementDiagnostic.value={reason:'WALKABLE',candidate:'—',grade:`${(terrainGrade([full.p.x,-full.p.z])*100).toFixed(0)}%`,roadDistance:`${gridRoadDistance([full.p.x,-full.p.z]).toFixed(1)} m`};if(gridAttemptMarker)gridAttemptMarker.visible=false}
@@ -483,6 +483,10 @@ function streamView(timestamp:number){
   return {position:[x,n] as [number,number],velocity,overview:props.gridView==='overview',frameMs:ms}
 }
 async function buildGeographicGridScene(){
+  // User Timing keeps entries indefinitely, including generated texture IDs.
+  for(const entry of performance.getEntriesByType('measure')){
+    if(entry.name.startsWith('saunter:'))performance.clearMeasures(entry.name)
+  }
   const load=++gridLoad
   gridError.value=''
   loadStageLog.length=0
@@ -511,14 +515,20 @@ async function buildGridSceneData(load:number){
    if(signal.aborted||!isCurrent())return
    // Compile unseen materials in small batches. The first call discovers shadow
    // programs, so leave the rest for the next animation frame.
+   const prep=object.userData.prep={compileCpu:0,compileElapsed:0,textureCpu:0,maxCall:0}
    const pending=object.children.filter(o=>o instanceof THREE.Mesh&&!compiled.has(o.material))
-   for(let i=0;i<pending.length;i+=2){
+   for(let i=0;i<pending.length;i++){
      if(signal.aborted||!isCurrent())return
      const part=new THREE.Group()
-     for(const o of pending.slice(i,i+2))part.add(o.clone(false))
-     await renderer.compileAsync(part,camera,scene)
+     for(const o of pending.slice(i,i+1))part.add(o.clone(false))
+     const start=performance.now()
+     const ready=renderer.compileAsync(part,camera,scene)
+     const cost=performance.now()-start
+     prep.compileCpu+=cost;prep.maxCall=Math.max(prep.maxCall,cost)
+     await ready
+     prep.compileElapsed+=performance.now()-start
      for(const m of part.children)if(m instanceof THREE.Mesh)compiled.add(m.material)
-     if(i+2<pending.length)await frameDone()
+     if(i+1<pending.length)await frameDone()
    }
    const textures=new Set<THREE.Texture>()
    object.traverse(node=>{
@@ -528,9 +538,12 @@ async function buildGridSceneData(load:number){
    let count=0,bytes=0
    for(const tex of textures){
      const size=(tex.image?.width??0)*(tex.image?.height??0)*4
-     if(count>=2||bytes+size>4194304){await frameDone();count=0;bytes=0}
+     if(count>=1||bytes+size>4194304){await frameDone();count=0;bytes=0}
      if(signal.aborted||!isCurrent())return
+     const start=performance.now()
      renderer.initTexture(tex);uploaded.add(tex);bytes+=size;count++
+     const cost=performance.now()-start
+     prep.textureCpu+=cost;prep.maxCall=Math.max(prep.maxCall,cost)
    }
  }
  const assembled=await loadIslandScene(props.selectedGridId,sceneModels,'liu-qiu',{prepareChunk,stage:id=>{if(isCurrent())setLoadStage(id)},alive:isCurrent,deferDetails:true})
@@ -544,6 +557,7 @@ async function buildGridSceneData(load:number){
  const {cell,structure,spawn}=assembled
  activeGridScene=cell
  gridRoadSegments=structure.segments
+ if(assembled.streaming)indexVisitRoads()
  gridBuildingPolygons=structure.buildings.map(building=>building.collision)
  visitedGridRoadIds=new Set(Object.keys(props.visitedGridRoads[cell.id]||{}))
  gridCompleteSent=props.completedGridIds.includes(cell.id)
@@ -634,7 +648,22 @@ async function buildGridSceneData(load:number){
   gridDebugHelpers=debugGIS.value?street.children.filter(child=>child.userData.debugOnly):[];if(debugGIS.value){for(const helper of gridDebugHelpers)helper.visible=true;updateGridDebugStats()}
  }
 }
-function markGridRoads(){const cell=activeGridScene;if(!cell||!player)return;const point=[player.position.x,-player.position.z];for(const segment of gridRoadSegments)if(!visitedGridRoadIds.has(segment.id)&&distanceToGridRoad(point,segment.a,segment.b)<2.5){visitedGridRoadIds.add(segment.id);emit('grid-segment',cell.id,segment.id,segment.length)}const total=gridRoadSegments.reduce((n,s)=>n+s.length,0),covered=gridRoadSegments.filter(s=>visitedGridRoadIds.has(s.id)).reduce((n,s)=>n+s.length,0);if(!gridCompleteSent&&total>0&&covered/total>=.65){gridCompleteSent=true;emit('grid-complete',cell.id)}}
+// Grid keys cover the old 2.5 m test circle, including segment endpoints.
+const visitBins=new Map<string,typeof gridRoadSegments>()
+function indexVisitRoads(){
+  visitBins.clear()
+  for(const seg of gridRoadSegments){
+    const {a,b}=seg
+    for(let x=Math.floor((Math.min(a[0],b[0])-2.5)/32);x<=Math.floor((Math.max(a[0],b[0])+2.5)/32);x++){
+      for(let n=Math.floor((Math.min(a[1],b[1])-2.5)/32);n<=Math.floor((Math.max(a[1],b[1])+2.5)/32);n++){
+        const k=x+'/'+n
+        if(!visitBins.has(k))visitBins.set(k,[])
+        visitBins.get(k)!.push(seg)
+      }
+    }
+  }
+}
+function markGridRoads(){const cell=activeGridScene;if(!cell||!player)return;const point=[player.position.x,-player.position.z];const nearby=islandGeneration?.streaming?visitBins.get(Math.floor(point[0]/32)+'/'+Math.floor(point[1]/32))??[]:gridRoadSegments;let changed=false;for(const segment of nearby)if(!visitedGridRoadIds.has(segment.id)&&distanceToGridRoad(point,segment.a,segment.b)<2.5){changed=true;visitedGridRoadIds.add(segment.id);emit('grid-segment',cell.id,segment.id,segment.length)}if(!changed&&islandGeneration?.streaming&&gridCompleteSent)return;const total=gridRoadSegments.reduce((n,s)=>n+s.length,0),covered=gridRoadSegments.filter(s=>visitedGridRoadIds.has(s.id)).reduce((n,s)=>n+s.length,0);if(!gridCompleteSent&&total>0&&covered/total>=.65){gridCompleteSent=true;emit('grid-complete',cell.id)}}
 function buildStreet(){
  street=new THREE.Group();scene.add(street);const ground=new THREE.Mesh(new THREE.PlaneGeometry(90,90),mat('#e9e5d9'));ground.rotation.x=-Math.PI/2;ground.position.y=-.1;street.add(ground)
  const road=mat('#aeb8b5'),side=mat('#e8deca'),white=mat('#f8f5ed'),wall=mat('#e8e1d4'),window=mat('#87b2b4'),tile=mat('#d78b71'),roadline=mat('#f6f0db')
@@ -679,7 +708,7 @@ function retryIsland(){if(props.mode==='island')setMode()}
 function focusIslandAt(lat:number,lon:number){if(!geographicMap){pendingIslandFocus={lat,lon};return}geographicMap.flyTo({center:[lon,lat],zoom:15.4,pitch:58,duration:900})}
 function clear(){if(homeGlobe){scene.remove(homeGlobe.root);homeGlobe.dispose();homeGlobe=undefined;world=undefined as any}if(host.value){host.value.style.cursor='';host.value.removeAttribute('title')}drag=false;globePressed=false;poiInteraction=undefined;poiMarkers.value=[];resetMovement();resetJump();if(sun){sun.color.set('#fff0d4');sun.intensity=2.25;sun.shadow.normalBias=.025;configureShadow(1024,5,500,0);sunOffset.set(-18,30,12)}
 if(hemisphere){hemisphere.color.set('#fff7e7');hemisphere.groundColor.set('#647d72');hemisphere.intensity=1.45}
-if(renderer)renderer.toneMappingExposure=1;cameraObstacles.length=0;followHits.length=0;followDistance=0;gridLoad++;travelerGroundSurfaces.length=0;travelerGroundHits.length=0;islandRun++;if(islandLoad.status!=='idle')Object.assign(islandLoad,{status:'idle',stage:0,label:'',fraction:0,error:''});geographicMap?.remove();geographicMap=undefined;mapMarkers=[];pendingIslandFocus=undefined;activeGridScene=undefined;gridRoadSegments=[];gridBuildingPolygons=[];gridDebugHelpers=[];gridSpawnMarker=undefined;gridAttemptMarker=undefined;gridPlayerCollider=undefined;gridCameraHelper=undefined;playerMixer?.stopAllAction();activeTraveler?.vrm.scene.removeFromParent();activeTraveler=undefined;player=undefined as any;playerMixer=undefined;actions=undefined;gridDiagnostics.value=null;gridError.value='';if(loadView.status!=='idle'){loadView.status='idle';loadView.background=false;publishLoad()}loadMarks=undefined;for(const obj of [world,island,street])if(obj){scene.remove(obj);if(obj===islandGeneration?.root){obj.children.filter(o=>o.userData.debugOnly).forEach(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()});islandGeneration.dispose()}else obj.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()})}islandGeneration=undefined;world=island=street=undefined as any}
+if(renderer)renderer.toneMappingExposure=1;cameraObstacles.length=0;followHits.length=0;followDistance=0;gridLoad++;travelerGroundSurfaces.length=0;travelerGroundHits.length=0;islandRun++;if(islandLoad.status!=='idle')Object.assign(islandLoad,{status:'idle',stage:0,label:'',fraction:0,error:''});geographicMap?.remove();geographicMap=undefined;mapMarkers=[];pendingIslandFocus=undefined;activeGridScene=undefined;gridRoadSegments=[];visitBins.clear();gridBuildingPolygons=[];gridDebugHelpers=[];gridSpawnMarker=undefined;gridAttemptMarker=undefined;gridPlayerCollider=undefined;gridCameraHelper=undefined;playerMixer?.stopAllAction();activeTraveler?.vrm.scene.removeFromParent();activeTraveler=undefined;player=undefined as any;playerMixer=undefined;actions=undefined;gridDiagnostics.value=null;gridError.value='';if(loadView.status!=='idle'){loadView.status='idle';loadView.background=false;publishLoad()}loadMarks=undefined;for(const obj of [world,island,street])if(obj){scene.remove(obj);if(obj===islandGeneration?.root){obj.children.filter(o=>o.userData.debugOnly).forEach(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()});islandGeneration.dispose()}else obj.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()})}islandGeneration=undefined;world=island=street=undefined as any}
 function setMode(){clear();scene.background=new THREE.Color('#e9f1ef');if(props.mode==='world'){camera.near=.1;camera.far=200;camera.position.set(0,0,45);camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);scene.fog=null;scene.background=null;buildWorld()}else if(props.mode==='island'){void buildIsland()}else if(props.mode==='grid'){void buildGeographicGridScene()}else{camera.far=200;camera.updateProjectionMatrix();scene.fog=new THREE.Fog('#e9f1ef',45,95);chapterCompleteEmitted=props.completed.includes('harbor');buildStreet();camera.position.set(0,7,19);camera.lookAt(0,1,5)}}
 function animate(timestamp=performance.now()){
  frame=requestAnimationFrame(animate);const dt=previousFrameTime?Math.min(.1,(timestamp-previousFrameTime)/1000):1/60;previousFrameTime=timestamp

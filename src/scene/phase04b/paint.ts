@@ -33,6 +33,11 @@ export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshSt
         const compact=streamed&&(key==='beam'||key==='ridge')
         const map=await loader.loadAsync(entry[compact?'far':level])
         maps.push(map)
+        if(streamed&&map.image instanceof HTMLImageElement){
+          const start=performance.now()
+          await map.image.decode()
+          performance.measure('saunter:decode:'+key,{start})
+        }
         map.colorSpace=THREE.SRGBColorSpace
         map.wrapS=entry.wrapS==='repeat'?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping
         map.wrapT=entry.wrapT==='repeat'?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping

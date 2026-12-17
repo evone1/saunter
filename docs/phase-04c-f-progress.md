@@ -26,3 +26,7 @@
 ## 2026-12-17｜F1 中斷點
 - 8f101df，鎖 15cbc23 仍有效。trace-f.mjs 的 baseline、optimized 保存在 artifacts/phase04c/04c-f-next，首次位移 9024.5／7927.9 ms，單次帶追蹤，非正式樣本。geography、structure、islandScene、materials、portQuay、vrmTraveler 加入分段量測、查詢優化與平行載入。
 - 已讀 0c05e7e 的 C1–C3、G、G2。下一步整合遠端後追蹤長幀及切片，驗證資源與實走。不更動資料契約。
+
+## 2026-12-17｜F2
+- 83f7024 已整合 0c05e7e。街樹計算使用最寬半路幅作排除下界，串流的角色使用既有足印及道路索引，拜訪維持原本 2.5 m 判定。SceneCanvas 將材質編譯與上傳分幀並記錄同步呼叫；streamer 統計納入 prepare 耗時。相鄰地形分幅、工作輸入及幾何切片。移除手繪配方重複請求、並行載入材質，手繪圖片先 decode。
+- 04c-f-next/slices.json 中間版追蹤首次移動 7.40 s，單次 texSubImage2D 150.5 ms。含 profiler 成本。實跑使用 walk-next-f.mjs，輸出保留在 04c-f-next/perf，完成項目自動跳過。未移除細節或變更可視距離。

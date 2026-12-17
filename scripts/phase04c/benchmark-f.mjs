@@ -1,14 +1,15 @@
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
 import fs from 'node:fs'
+import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 const root='artifacts/phase04c/04c-f/perf/'
 const configs={official:'',tile:'?phase04b=tile&phase04c-stream=off',stream:'?phase04b=tile&phase04c-stream=on&phase04e=on'}
 const args=process.argv.slice(2),duration=Number(process.env.WALK_SECONDS??60)
 const key=(tab,down)=>tab.send('Input.dispatchKeyEvent',{type:down?'rawKeyDown':'keyUp',key:'w',code:'KeyW',windowsVirtualKeyCode:87})
-async function enter(tab,cold,query){
+export async function enter(tab,cold,query,tile='3826-E186000-N2472000'){
   await tab.send('Network.setCacheDisabled',{cacheDisabled:cold})
   await tab.navigate(BASE+query)
-  await tab.run(`performance.clearMeasures();window.enterAt=performance.now();app.enterGridById('3826-E186000-N2472000');true`)
+  await tab.run(`performance.clearMeasures();window.enterAt=performance.now();app.enterGridById('${tile}');true`)
   await tab.until('window.__saunterLoad?.status==="ready"&&!!document.querySelector(".grid-view-switch")',180000,40)
   await tab.run("document.querySelector('.grid-view-switch button:last-child').click();true")
   await tab.until('!!sc.player&&app.sceneCanvas.loadView.status==="ready"',30000,30)
@@ -25,14 +26,14 @@ async function enter(tab,cold,query){
   await key(tab,false)
   return result
 }
-async function route(tab,run){
-  const placed=await tab.run('sc.resetMovement();sc.cameraYaw=Math.atan2(16,10);sc.debugPlaceGridPlayer(633,619)')
+export async function route(tab,run,ends=[[633,619],[617,629]]){
+  const placed=await tab.run(`sc.resetMovement();sc.cameraYaw=Math.atan2(16,10);sc.debugPlaceGridPlayer(${ends[0]})`)
   assert.equal(placed,'PLACED')
   await wait(1000)
   if(run){await key(tab,true);await wait(35);await key(tab,false);await wait(45)}
   await key(tab,true)
   try{
-    return await tab.run(`(${(async seconds=>{
+    return await tab.run(`(${(async (seconds,ends)=>{
       const sc=window.sc,g=sc.islandGeneration,r=sc.renderer,s=g.streaming
       const raf=()=>new Promise(requestAnimationFrame),frames=[],trace=[],p=sc.player.position
       const ids=s?.index.chunks.flatMap(c=>c.buildings)??[]
@@ -40,11 +41,11 @@ async function route(tab,run){
       const near=g.root.getObjectByName('SceneChunk detail')
       const owners=new Map(s?.index.chunks.flatMap(c=>c.buildings.map(id=>[id,c.chunkId]))??[])
       const proxies=new Map(proxy?.children.map(m=>[m.name,m])??[])
-      let target=[617,629],turns=0,crossings=0,walk=0,run=0,maxCalls=0,duplicates=0,distance=0,calls=0,tris=0
+      let target=ends[1],turns=0,crossings=0,walk=0,run=0,maxCalls=0,duplicates=0,distance=0,calls=0,tris=0
       let t=await raf(),start=t,x=p.x,n=-p.z
       while(t-start<seconds*1000){
         if(Math.hypot(p.x-target[0],-p.z-target[1])<.25){
-          target=target[0]===617?[633,619]:[617,629];turns++
+          target=target===ends[1]?ends[0]:ends[1];turns++
         }
         sc.cameraYaw=Math.atan2(p.x-target[0],target[1]+p.z)
         const now=await raf()
@@ -69,10 +70,10 @@ async function route(tab,run){
         fps:1000*count/(t-start),avg:(t-start)/count,low:1000*tail.length/tail.reduce((a,b)=>a+b),
         p95:sorted[Math.ceil(.95*count)-1],p99:sorted[Math.ceil(.99*count)-1],max:sorted.at(-1),
         long:frames.filter(x=>x>50).length,calls:calls/count,maxCalls,triangles:tris/count,...r.info.memory}
-    }).toString()})(${duration})`)
+    }).toString()})(${duration},${JSON.stringify(ends)})`)
   }finally{await key(tab,false)}
 }
-for(let round=1;round<=(duration===60?3:1);round++){
+if(import.meta.url===pathToFileURL(process.argv[1]).href)for(let round=1;round<=(duration===60?3:1);round++){
   const order=['official','tile','stream']
   order.push(...order.splice(0,round-1))
   for(const name of order){

@@ -17,6 +17,7 @@ export function createChunkStreamer({index,root,massing,builders,resources,signa
   const near=new Set<string>()
   const wanted=new Set<string>()
   let started=false,closed=false,active='',now=0,budget=0,lastPlan=-1,overview=false
+  let movingNow=false
   let longestSliceMs=0,longestMovingMs=0,lastChunkBuildMs=0,cancelled=0,failures=0
   let previous='',spawn:string[]=[],lastPosition=[Infinity,Infinity]
   for(const id of chunks.keys())tasks.set(id,{state:'idle',since:0,attempts:0,retryAt:0,abandoned:false,began:0,cpu:0})
@@ -114,9 +115,25 @@ export function createChunkStreamer({index,root,massing,builders,resources,signa
       t.result=next.value
       move(t,'built')
       const abort=t.controller!.signal
-      Promise.resolve(prepare?.(t.result.object,abort)).then(()=>{
-        if(!abort.aborted)t.prepared=true
+      // Start GPU preparation in its own frame. The fallback stays visible.
+      const object=t.result.object
+      const upload=()=>Promise.resolve(prepare?.(object,abort)).then(()=>{
+        if(!abort.aborted){
+          t.prepared=true
+          const prep=object.userData?.prep
+          if(prep){
+            t.cpu+=prep.compileCpu+prep.textureCpu
+            longestSliceMs=Math.max(longestSliceMs,prep.maxCall)
+            if(movingNow)longestMovingMs=Math.max(longestMovingMs,prep.maxCall)
+          }
+        }
       },error=>{if(!abort.aborted)t.error=error||true})
+      if(prepare&&typeof requestAnimationFrame!=='undefined'){
+        const frame=requestAnimationFrame(()=>{
+          if(!abort.aborted)void upload().catch(error=>{if(!abort.aborted)t.error=error||true})
+        })
+        abort.addEventListener('abort',()=>cancelAnimationFrame(frame),{once:true})
+      }else void upload()
     }else if(t.error)fail(id)
     else if(t.prepared&&!signal.aborted&&!t.controller!.signal.aborted){
       const r=t.result!,s=stats()
@@ -148,6 +165,7 @@ export function createChunkStreamer({index,root,massing,builders,resources,signa
       if(!started||closed||signal.aborted)return
       now=seconds
       const moving=Math.hypot(...view.velocity)>.2
+      movingNow=moving
       budget=frameBudget(index,{moving,lastFrameMs:view.frameMs})
       if(now-lastPlan>.12||overview!==view.overview||Math.hypot(view.position[0]-lastPosition[0],view.position[1]-lastPosition[1])>15){
         lastPosition=view.position;lastPlan=now;overview=view.overview

@@ -47,8 +47,9 @@ try{
   await key(tab,false)
   await tab.run('sc.debugPlaceGridPlayer(639,615);true')
   await wait(16000)
+  await key(tab,true);await wait(8000);await key(tab,false)
   await tab.send('Tracing.end');await done
-  const data=await tab.run(`({ops,frames,enterAt,resources:performance.getEntriesByType('resource').filter(r=>r.startTime>=enterAt).map(r=>[r.name.split('/').pop().split('?')[0],r.startTime-enterAt,r.duration,r.transferSize]),marks:window.__saunterLoad.marks,stages:performance.getEntriesByType('measure').map(x=>[x.name,x.startTime-enterAt,x.duration])})`)
+  const data=await tab.run(`({ops,frames,enterAt,events:sc.islandGeneration.streaming.events,stats:sc.islandGeneration.streaming.stats(),resources:performance.getEntriesByType('resource').filter(r=>r.startTime>=enterAt).map(r=>[r.name.split('/').pop().split('?')[0],r.startTime-enterAt,r.duration,r.transferSize]),marks:window.__saunterLoad.marks,stages:performance.getEntriesByType('measure').map(x=>[x.name,x.startTime-enterAt,x.duration])})`)
   const mark=events.find(e=>e[0]==='F-start')
   const trace=mark?events.filter(e=>e[3]===mark[3]&&e[4]===mark[4]&&e[1]>=mark[1]).map(e=>[e[0],(e[1]-mark[1])/1000,e[2]/1000]):[]
   writeJSON(root+name+'.json',{load,top,...data,trace,errors:tab.errors})

@@ -47,15 +47,17 @@ export function validOwners(index:SceneChunkIndex,structure:Structure){
   return ids.length===owners.size&&owners.size===structure.buildings.length&&structure.buildings.every(b=>owners.has('osm:way:'+b.id))
 }
 
-async function sharedKit(materials:Materials,painted:boolean,tile:string,signal:AbortSignal){
+type Pilot={regionProfileId:string;generator:string;recipes:Record<string,BuildingRecipe>}
+async function sharedKit(materials:Materials,painted:boolean,tile:string,signal:AbortSignal,pilot?:Promise<Pilot|undefined>){
   const {region,style}=await loadPhase04bProfiles()
   signal.throwIfAborted()
   let published:Record<string,BuildingRecipe>={}
   if(tile==='3826-E186000-N2472000'){
-    const r=await fetch('/assets/phase04/pilot/'+tile+'.json',{signal})
-    if(!r.ok)throw Error('Recipe set unavailable')
-    const set=await r.json()
-    if(set.regionProfileId===region.id&&set.generator===GENERATOR_ID)published=set.recipes
+    const set=await pilot??await fetch('/assets/phase04/pilot/'+tile+'.json',{signal}).then(async r=>{
+      if(!r.ok)throw Error('Recipe set unavailable')
+      return r.json() as Promise<Pilot>
+    })
+    if(set&&set.regionProfileId===region.id&&set.generator===GENERATOR_ID)published=set.recipes
   }
   const disposePaint=painted?await loadPaint(style,materials.facadeAtlases.get('window-atlas'),true):undefined
   if(painted&&!disposePaint)throw Error('Missing paint')
@@ -89,7 +91,7 @@ async function sharedKit(materials:Materials,painted:boolean,tile:string,signal:
 }
 type Shared=Awaited<ReturnType<typeof sharedKit>>
 export function buildingBuilder(geo:Geography,structure:Structure,materials:Materials,painted:boolean,
-    failed:Map<string,string[]>,signal:AbortSignal,simulateFailure=false){
+    failed:Map<string,string[]>,signal:AbortSignal,simulateFailure=false,pilot?:Promise<Pilot|undefined>){
   const centroid=(r:Pt[])=>r.reduce((s,p)=>[s[0]+p[0]/r.length,s[1]+p[1]/r.length],[0,0]) as Pt
   const buildings=structure.buildings.map(b=>({b,c:centroid(b.ring as Pt[])}))
   const byId=new Map(buildings.map(x=>['osm:way:'+x.b.id,x]))
@@ -111,7 +113,7 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
       }
       try{
         if(simulateFailure)throw Error('Simulated builder failure')
-        void ctx.resources.acquire('kit',()=>sharedKit(materials,painted,tile,signal),kit=>kit.dispose())
+        void ctx.resources.acquire('kit',()=>sharedKit(materials,painted,tile,signal,pilot),kit=>kit.dispose())
           .then(h=>{if(ctx.signal.aborted)h.release();else handle=h},e=>{error=e})
         while(!handle&&!error)yield
         if(error)throw error
@@ -128,10 +130,12 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
             heightM:tags?.directHeight??null,front:b.front},{places:geo.cell.places as {osmId:number;tags:Record<string,string>;center:Pt}[],
             neighbours,roadDistance:p=>structure.roadDistance(p)},region,style)
           inputs.push({ring,base:b.base,foundation:b.foundation,recipe,party:partyEdges(ring,neighbours)})
-          if(performance.now()-start>=ctx.frameBudgetMs()*.5){yield;start=performance.now()}
+          if(performance.now()-start>=Math.min(1.5,ctx.frameBudgetMs()*.4)){yield;start=performance.now()}
         }
         yield
         worker??=new Worker(new URL('./geometry.worker.ts',import.meta.url),{type:'module'})
+        yield
+        ctx.signal.throwIfAborted()
         running=true
         worker.onmessage=(e:MessageEvent<Reply>)=>{reply=e.data}
         worker.onerror=e=>{error=e.message||'Worker failed'}
@@ -147,6 +151,7 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
         failed.set(chunk.chunkId,result.failed.map(i=>chunk.buildings[i]))
         timings.push({id:chunk.chunkId,workerMs:result.ms,failed:result.failed.length})
         if(timings.length>512)timings.shift()
+        yield
         let triangles=0
         start=performance.now()
         for(const {key,attributes,sphere} of result.batches){
@@ -161,7 +166,7 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
           mesh.userData.sharedMaterial=true
           group.add(mesh)
           g.boundingSphere=new THREE.Sphere(new THREE.Vector3().fromArray(sphere),sphere[3])
-          if(performance.now()-start>=ctx.frameBudgetMs()*.5){yield;start=performance.now()}
+          if(performance.now()-start>=Math.min(1.5,ctx.frameBudgetMs()*.4)){yield;start=performance.now()}
         }
         delivered=true
         return {object:group,triangles,drawCalls:group.children.length,

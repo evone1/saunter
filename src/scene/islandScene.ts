@@ -49,6 +49,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const staged=!!hooks.stage
   let clock=performance.now()
   const lifetime=new AbortController()
+  const onCancel=new Set<()=>void>()
+  lifetime.signal.addEventListener('abort',()=>{for(const cleanup of onCancel)cleanup();onCancel.clear()},{once:true})
   const step=async(name:string,next?:SceneStage)=>{
     measure(name,clock)
     if(hooks.alive&&!hooks.alive()){lifetime.abort();throw new SceneLoadCancelled()}
@@ -76,6 +78,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     structure.coastDistance=segmentIndex(structure.coast.flatMap(r=>r.slice(1).map((b,i)=>[r[i],b] as const)))
   }
   const streamPaint=!!index&&dev.get('phase04e')==='on'&&tileId==='3826-E186000-N2472000'
+  const pilot=streamPaint?fetch('/assets/phase04/pilot/'+tileId+'.json',{signal:lifetime.signal})
+    .then(async r=>r.ok?await r.json():undefined).catch(()=>undefined):undefined
   const slice=streetSlice(geography,structure)
   const finishScope=slice?'street':['3826-E183000-N2469000','3826-E184000-N2469000'].includes(tileId)?'secondary':undefined
   const profile=getExplorationArtProfile(regionId,!!slice,import.meta.env.DEV?location.search:'')
@@ -125,6 +129,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     a.facades.some(f=>f.openings.value.some(o=>o.atlasCell))),!!finishScope,useGroundArt?{
       origin:geography.manifest.sceneOrigin,shore:!!finishScope,roads:!!finishScope&&testMode!=='no-decals',debug:testMode==='weights',
     }:undefined,!!meadow),models.load(ids,artAssets)])
+  const releaseMaterials=()=>materials.dispose()
+  onCancel.add(releaseMaterials)
   const {manifest,cell,height}=geography
   const root=new THREE.Group()
   root.name=manifest.sceneId
@@ -157,7 +163,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
 
   // Adjacent tiles provide scenery only. Active-grid collision/progress and
   // land tests continue to use the selected tile's exact boundaries.
-  const addNeighbourPreviews=(target:THREE.Object3D)=>{for(const neighbor of geography.adjacent){
+  function* neighbourSteps(target:THREE.Object3D){for(const neighbor of geography.adjacent){
     const {gridEasting,gridNorthing}=neighbor.properties
     const offset=[gridEasting-manifest.sceneOrigin[0],gridNorthing-manifest.sceneOrigin[1]]
     const geometry=terrainGeometry(neighbor,height,offset,true)
@@ -167,8 +173,9 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     preview.name=`Low detail terrain preview: ${neighbor.id}`
     preview.userData.environmentOnly=true
     target.add(preview)
+    yield
   }}
-  if(!hooks.deferDetails)addNeighbourPreviews(root)
+  if(!hooks.deferDetails)runSync(neighbourSteps(root))
   await step('terrain-ocean')
 
   const roadMeshes=structure.roads.map(({surface,geometry})=>{
@@ -215,16 +222,15 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   detailRoot.name='SceneChunk detail'
   if(massing)root.add(massing.group,detailRoot)
   const built=massing?buildingBuilder(geography,structure,materials,streamPaint,massing.failed,lifetime.signal,
-    dev.get('chunk-failure')==='on'):undefined
+    dev.get('chunk-failure')==='on',pilot):undefined
   const streaming=index&&massing&&built?createChunkStreamer({index,root:detailRoot,massing,builders:[built.builder],
     resources:createCache(30),signal:lifetime.signal,prepare:(o,signal)=>hooks.prepareChunk?.(o,signal)??Promise.resolve()}):undefined
   const architecture=buildArchitecture(root,structure,materials,assets,overrides,appearances,
     wallMaterials,photoMaterials,artAssets?.models??{},materialOverrides,profile,finishScope,height,residential,streaming?{handles:()=>true,add:()=>{}}:phase04b)
   const phase04bScene=phase04b?.finish(root)
   const paintedRecipes=disposePaint&&phase04bScene?phase04bScene.recipes:streamPaint?
-    await fetch('/assets/phase04/pilot/'+tileId+'.json',{signal:lifetime.signal}).then(async r=>{
-      if(!r.ok)return
-      const data=await r.json()
+    await pilot?.then(data=>{
+      if(!data)return
       return new Map(Object.entries(data.recipes).map(([id,value])=>[Number(id.split(':').pop()),value as import('./phase04b/types').BuildingRecipe]))
     }).catch(()=>undefined):undefined
   const paving=paintedRecipes?paintForecourt(geography,structure,paintedRecipes,materials.land):undefined
@@ -235,7 +241,9 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const ground=createSurfaceClassification(geography,structure)
   const isPaved=(point:number[])=>paving?.isPaved(point)||living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
   const bark=await materials.getMaterial('bark')
+  const groveStart=performance.now()
   const groves=slice?planStreetGroves(geography,structure,slice,isPaved):[]
+  measure('grove-planning',groveStart)
   // Collision-relevant ground for the traveller: terrain, roads and thresholds.
   const surfaces=[terrain,...roadMeshes.filter(mesh=>!mesh.name.endsWith('marking')),...(living.thresholds?[living.thresholds]:[])]
   const indexedSurfaces=slice?surfaces.filter(mesh=>mesh.geometry.getAttribute('position').count>250):[]
@@ -284,6 +292,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   }
   measure('scenery-inline',clock)
 
+  onCancel.delete(releaseMaterials)
   const scene={
     root,cell,manifest,height,structure,spawn,profile,appearances,living,slice,groves,streaming,chunkTimings:built?.timings,
     get vegetationStats(){return landscape?.vegetationStats},
@@ -303,7 +312,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
         ['nearby-planting',async g=>{landscape=await runSliced(nearbySteps(g),budget,stop)}],
         ['meadow',async g=>{vegetation=await runSliced(grassSteps(g),budget,stop);if(!disposed){const t=performance.now();blendGround();measure('detail:blend-ground',t)}}],
         ['road-details',async g=>{const art=await runSliced(roadSteps(g),budget,stop);if(art){roadArt=art;surfaceAudit.decals=art.placements}}],
-        ['neighbour-previews',addNeighbourPreviews],
+        ['neighbour-previews',async g=>{await runSliced(neighbourSteps(g),budget,stop)}],
       ]
       if(deferred){
         parts.unshift(['paving',async g=>{await runSliced(living.visualSteps(g),budget,stop)}])
