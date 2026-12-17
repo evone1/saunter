@@ -79,6 +79,9 @@ const atlas = (extra = {}) => card({ assetId: 'p04-atlas-fixture-v1', kind: 'atl
 const gridLayout = { slotPx: 4, paddingPx: 1, paddingMode: 'per-cell', slotRule: 'grid', gridPx: 2, maxMipLevel: 0, mipFilter: 'coverage-preserving' }
 const gridCells = [{ id: 'band', slot: [0, 0, 8, 4], content: [1, 1, 6, 2], padU: 'transparent', padV: 'transparent' }]
 const gridAtlas = (extra = {}) => atlas({ atlasLayout: gridLayout, cells: gridCells, ...extra })
+// 04C final: texel density of a card with a known mapping (8x4 near output over 0.02 x 0.01 m = 400 px/m)
+const density = (extra = {}, surface = {}) => ({ reference: { viewportHeightPx: 900, fovDeg: 36, minCameraDistanceM: 4.4 }, minPxPerM: 314.8, maxAnisotropyPct: 1, surfaces: [{ id: 'door', worldSizeM: [0.02, 0.01], rectPx: [0, 0, 8, 4], ...surface }], ...extra })
+const densityCard = (d) => card({ usage: { ...card().usage, texelDensity: d } })
 const c2pa = { manifestId: 'urn:c2pa:fixture', claimGenerator: 'fixture generator', actions: [{ action: 'c2pa.created', when: '2026-12-16T00:00:00Z' }], signatureVerified: false }
 
 const cases = {
@@ -89,6 +92,7 @@ const cases = {
     'texture-atlas-derived-ready': ['Atlas composited from a ready trim (derivedFrom)', [provenance(), trim(), atlas()]],
     'texture-atlas-grid-ready': ['Atlas with a rectangular slot on the mip-safe grid, per-cell padding declared', [provenance(), trim(), gridAtlas()]],
     'texture-c2pa-date': ['Generation time read from an embedded C2PA manifest, marked unverified', [provenance({ generation: { ...provenance().generation, dateStatus: 'c2pa-unverified', generatedAt: '2026-12-16T00:00:00Z', c2pa } }), texture()]],
+    'texture-card-density-ready': ['Card accepted by texel density: 400 px/m >= policy 314.8, no stretch', [provenance(), densityCard(density())]],
     'texture-needs-regeneration-unpublished': ['Rejected image kept out of public/ with reasons and a new prompt', [provenance(), texture({ status: 'needs-regeneration', outputs: [], review: { visual: 'fail', reviewedBy: 'r', reviewedAt: '2026-12-16' }, regeneration: regen })]],
   },
   invalid: {
@@ -116,6 +120,9 @@ const cases = {
     'texture-atlas-per-cell-undeclared': ['per-cell padding without padU / padV on a cell', ['atlas.padding-undeclared'], [provenance(), trim(), gridAtlas({ cells: [{ id: 'band', slot: [0, 0, 8, 4], content: [1, 1, 6, 2] }] })]],
     'texture-atlas-per-cell-seam-unverified': ['A cell repeating in U shipped without a seam check', ['texture.seam-unverified'], [provenance(), trim(), gridAtlas({ cells: [{ ...gridCells[0], padU: 'wrap' }] })]],
     'texture-c2pa-date-unsourced': ['c2pa-unverified date without the manifest it came from', ['provenance.date-claimed'], [provenance({ generation: { ...provenance().generation, dateStatus: 'c2pa-unverified', generatedAt: '2026-12-16T00:00:00Z' } }), texture()]],
+    'texture-density-low': ['Card mapped larger than the policy density allows', ['texture.density-low'], [provenance(), densityCard(density({}, { worldSizeM: [0.04, 0.02] }))]],
+    'texture-density-stretched': ['Card stretched 5% in V to fit its opening', ['texture.density-stretched'], [provenance(), densityCard(density({}, { worldSizeM: [0.02, 0.0105] }))]],
+    'texture-density-threshold-lowered': ['Record lowers the density threshold to pass', ['texture.density-threshold-lowered'], [provenance(), densityCard(density({ minPxPerM: 150, reference: { viewportHeightPx: 900, fovDeg: 36, minCameraDistanceM: 9 } }, { worldSizeM: [0.04, 0.02] }))]],
     'texture-regeneration-missing': ['Rejected without reasons or a new prompt', ['texture.regeneration-missing'], [provenance(), texture({ status: 'needs-regeneration', outputs: [], review: { visual: 'fail', reviewedBy: 'r', reviewedAt: '2026-12-16' } })]],
   },
 }

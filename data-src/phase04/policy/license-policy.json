@@ -33,7 +33,17 @@
   "textures": {
     "maxDimension": 2048,
     "maxBytes": 1048576,
-    "note": "Phase 04C-A: 2D base-colour textures and cards. WebP/PNG decoded by THREE.TextureLoader; WebGL2 allows NPOT repeat + mipmaps, multiples of 4 keep a later KTX2 conversion possible."
+    "note": "Phase 04C-A: 2D base-colour textures and cards. WebP/PNG decoded by THREE.TextureLoader; WebGL2 allows NPOT repeat + mipmaps, multiples of 4 keep a later KTX2 conversion possible.",
+    "nearTexelDensity": {
+      "reference": {
+        "viewportHeightPx": 900,
+        "fovDeg": 36,
+        "minCameraDistanceM": 4.4,
+        "source": "ACCEPTANCE_CRITERIA.md benchmark viewport 1440x900; SceneCanvas.vue PerspectiveCamera fov 36; traveler.ts camera.minDistanceMeters 4.4"
+      },
+      "maxAnisotropyPct": 1.0,
+      "note": "Phase 04C final (2026-12-17): optional density gate for cards that declare usage.texelDensity (real mapping size known). Required px/m = viewportHeightPx / (2 * minCameraDistanceM * tan(fovDeg / 2)): one texel per screen pixel at the closest third-person camera distance. A record cannot lower it; the size rules of other assets are unchanged."
+    }
   },
   "geometry": {
     "unit": "metre",
