@@ -12,6 +12,12 @@
 
 ---
 
+## 2026-12-18｜Codex｜codex/phase04d-0｜候選封存與渲染診斷
+
+- 6256dc7 固定於 origin/codex/phase04c。診斷分支基於 develop 5e43d8d，未合併候選程式，沒有共用鎖。3872a84 含 scripts/phase04d 與 artifacts/phase04d，d6e1fb4 含 docs/phase-04c-technical-debt.md、phase-04d-render-audit.md、phase-04d-visual-review.md、phase-04d-hybrid-building-pipeline.md。
+- 兩次 10 機位與 5 除錯圖對照，設定與 LOD 相符，RGB 任一通道差 >24 的像素為零。trial 俯瞰霧模式錯誤及 cross6256dc7 的外部地圖請求失敗分開封存。probe6256dc7 退出 15→23→28，主動清除 0。可追至角色、漁船、樹、灌木及礁石。舊 31 尚差 3，未宣稱無洩漏。
+- 渲染問題與 GIS 資料判讀分開，未改素材、生成器或驗收門檻。只做診斷，不重跑正式效能。下一步待使用者核准合併策略與示範方向，未啟動街區製作。
+
 ## 2026-12-18｜Codex｜codex/phase04c｜04C 最終集中驗收交接
 
 - develop 只同步協作文件，SceneCanvas.vue、islandScene.ts 解鎖。功能分支 b1243df 整合門 v3、窗 v2、遮罩 v3、場景 sampler 回收及 Worker 合批。30b6f26 測試，bff0670 證據，3d40a47 報告（docs/phase-04c-f-report.md 末節、phase-04c-f-progress.md）。產物 artifacts/phase04c/04c-f-final/release/。移除網址旗標回正式預設。
