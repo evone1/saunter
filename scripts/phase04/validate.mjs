@@ -311,6 +311,29 @@ function gateAtlas(t, out) {
   }
 }
 
+// Phase 04C final: texel-density acceptance for cards with a known mapping (usage.texelDensity). The threshold comes
+// from the policy reference (one texel per screen pixel at the closest camera distance); a record may only be stricter.
+function gateTexelDensity(t, out) {
+  const d = t.usage?.texelDensity
+  if (!d) return
+  const id = t.assetId, ref = POLICY.textures.nearTexelDensity?.reference, r = d.reference ?? {}
+  if (!ref) { issue(out, 'block', 'texture.density-policy-missing', `${id}: usage.texelDensity but no textures.nearTexelDensity in the policy`); return }
+  const need = ref.viewportHeightPx / (2 * ref.minCameraDistanceM * Math.tan(ref.fovDeg * Math.PI / 360))
+  if (r.viewportHeightPx < ref.viewportHeightPx || r.minCameraDistanceM > ref.minCameraDistanceM || r.fovDeg > ref.fovDeg || d.minPxPerM < need - 0.05)
+    issue(out, 'block', 'texture.density-threshold-lowered', `${id}: minPxPerM ${d.minPxPerM} / reference ${JSON.stringify(r)} is weaker than the policy (${need.toFixed(1)} px/m)`)
+  const maxAniso = Math.min(d.maxAnisotropyPct ?? Infinity, POLICY.textures.nearTexelDensity.maxAnisotropyPct)
+  const min = Math.max(d.minPxPerM ?? 0, need)
+  const near = (t.outputs ?? []).find(o => o.role === 'near')
+  for (const s of d.surfaces ?? []) {
+    const [x, y, w, h] = s.rectPx, [mw, mh] = s.worldSizeM
+    if (near && (x < 0 || y < 0 || x + w > near.size[0] || y + h > near.size[1])) issue(out, 'block', 'texture.density-rect', `${id}: ${s.id} rect ${s.rectPx} outside the near output ${near.size}`)
+    const u = w / mw, v = h / mh
+    if (Math.min(u, v) < min - 0.05) issue(out, 'block', 'texture.density-low', `${id}: ${s.id} ${u.toFixed(1)}x${v.toFixed(1)} px/m < ${min.toFixed(1)} px/m`)
+    if (Math.abs(u / v - 1) * 100 > maxAniso + 1e-9) issue(out, 'block', 'texture.density-stretched', `${id}: ${s.id} U/V density differ by ${(Math.abs(u / v - 1) * 100).toFixed(2)}% > ${maxAniso}%`)
+    if (s.pxPerM && (Math.abs(s.pxPerM[0] - u) > 0.5 || Math.abs(s.pxPerM[1] - v) > 0.5)) issue(out, 'block', 'record.density-mismatch', `${id}: ${s.id} declares ${s.pxPerM} px/m, rect gives ${u.toFixed(1)}x${v.toFixed(1)}`)
+  }
+}
+
 function gateTexture(t, ctx, out) {
   const id = t.assetId
   const prov = ctx.provenanceById.get(t.provenanceId)
@@ -372,6 +395,7 @@ function gateTexture(t, ctx, out) {
     if (t.usage?.alphaMode !== 'opaque' && t.review?.alphaEdges !== 'pass') issue(out, 'block', 'texture.alpha-unverified', `${id}: transparent card must have review.alphaEdges = pass`)
   }
   gateAtlas(t, out)
+  gateTexelDensity(t, out)
   for (const d of t.derivedFrom ?? []) {
     const src = ctx.textureById?.get(d)
     if (!src) issue(out, 'block', 'texture.derived-unknown', `${id}: derivedFrom ${d} is not a TextureAsset in this bundle`)

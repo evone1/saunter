@@ -1,0 +1,981 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-atlas-lod-mask-v3",
+  "label": "第三版 LOD 遮罩圖集（v2 同一張圖；覆蓋率倍率改以 alphaTest 0.3 與未縮放的 mip 鏈定義）",
+  "kind": "atlas",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-atlas-lod-mask-v3",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/textures/p04-atlas-lod-mask-v2.layout.json",
+    "sha256": "fe30f4821f64367b942a53b8c4cc27c7fcdced112482cc4e4fe9607a83ca31e3",
+    "size": [
+      2048,
+      2048
+    ],
+    "format": "json"
+  },
+  "derivedFrom": [
+    "p04-atlas-lod-mask-v2"
+  ],
+  "processing": [
+    {
+      "step": "reuse-level0",
+      "note": "level 0 rebuilt with g3_atlas.compose() (identical content to p04-atlas-lod-mask-v2)"
+    },
+    {
+      "step": "coverage-mips",
+      "params": {
+        "alphaTest": 0.3,
+        "chain": "unscaled box chain",
+        "scaleRange": [
+          0.2,
+          8
+        ],
+        "levels": 6
+      },
+      "note": "scale per cell and level minimises |coverage(raw level L × s) − coverage(level 0)| at alphaTest 0.3; ties take the smallest scale (thin rather than solid). Level L of the runtime chain must be box-filtered from the UNSCALED level L−1."
+    },
+    {
+      "step": "far",
+      "note": "far = unscaled box level 1 with alpha × mipAlphaScale[0]; when far is the base texture, far level k uses mipAlphaScale[k] on the unscaled far chain"
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-atlas-lod-mask-v3/base-color.webp",
+      "sha256": "92f6c264fdf196afe858c92698d1f2cd1e0960be4906350498bd0aa0e3edd570",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "webp",
+      "alpha": true,
+      "bytes": 681224
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-atlas-lod-mask-v3/base-color-far.webp",
+      "sha256": "23827431644f7a64aae31d5576d92f7acdaae1f78e0e788275a26df696f6e1ff",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "webp",
+      "alpha": true,
+      "bytes": 242856
+    }
+  ],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "alphaMode": "alpha-test",
+    "alphaTest": 0.3,
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "ironwork LOD1 cards (grilles, railings, breeze-block)",
+      "temple.main-ridge card",
+      "temple.eave-beam / temple-canopy.beam (per-period quads)"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "notes": [
+      "與 v2 相同：一個材質、一個批次（ironwork、ridge、beam）。",
+      "必須上傳第 0–6 級：第 L 級 = 對「未縮放」的第 L−1 級做 premultiplied box，再把 alpha 乘 mipAlphaScale[L−1]（只作用於輸出，不回寫到鏈）。",
+      "不可用縮放後的上一級再縮放（v2 執行期的累乘使 grille-hbar 第 5–6 級達 100%）。"
+    ]
+  },
+  "atlasLayout": {
+    "slotPx": 512,
+    "paddingPx": 64,
+    "paddingMode": "per-cell",
+    "slotRule": "grid",
+    "gridPx": 64,
+    "maxMipLevel": 6,
+    "mipFilter": "coverage-preserving",
+    "notes": [
+      "rectangular slots on a 64 px grid (= 2^maxMipLevel): every mip level 0..6 keeps slots in whole texels; padding ≥ 64 px keeps bilinear lookups inside the slot",
+      "slotPx = smallest slot edge (512)"
+    ]
+  },
+  "cells": [
+    {
+      "id": "grille-vbar",
+      "label": "直條鐵窗",
+      "slot": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        128,
+        64,
+        256,
+        384
+      ],
+      "moduleM": [
+        0.75,
+        1.4
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": true,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        0.738,
+        0.652,
+        0.625,
+        0.685,
+        0.729,
+        0.83
+      ],
+      "measured": {
+        "v1Content": [
+          118,
+          64,
+          276,
+          384
+        ],
+        "texelDensityChangePct": [
+          -7.2,
+          0.0
+        ],
+        "barDeviationPct": 72.2,
+        "seamMismatchPct": 0.98,
+        "coverageFitV3": [
+          {
+            "target": 0.356,
+            "achieved": 0.3561,
+            "absError": 0.0001,
+            "alphaStd": 0.4549,
+            "texels": 24576
+          },
+          {
+            "target": 0.356,
+            "achieved": 0.356,
+            "absError": 0.0,
+            "alphaStd": 0.44,
+            "texels": 6144
+          },
+          {
+            "target": 0.356,
+            "achieved": 0.3561,
+            "absError": 0.0001,
+            "alphaStd": 0.4035,
+            "texels": 1536
+          },
+          {
+            "target": 0.356,
+            "achieved": 0.3568,
+            "absError": 0.0008,
+            "alphaStd": 0.2973,
+            "texels": 384
+          },
+          {
+            "target": 0.356,
+            "achieved": 0.3438,
+            "absError": 0.0122,
+            "alphaStd": 0.129,
+            "texels": 96
+          },
+          {
+            "target": 0.356,
+            "achieved": 0.4167,
+            "absError": 0.0607,
+            "alphaStd": 0.0831,
+            "texels": 24
+          }
+        ],
+        "levelStartDistanceM": [
+          4.1,
+          8.1,
+          16.2,
+          32.5,
+          64.9,
+          129.8,
+          259.7
+        ]
+      }
+    },
+    {
+      "id": "grille-hbar",
+      "label": "橫條鐵窗",
+      "slot": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        576,
+        128,
+        384,
+        256
+      ],
+      "moduleM": [
+        0.67,
+        0.44
+      ],
+      "padU": "wrap",
+      "padV": "wrap",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": false,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        0.91,
+        0.599,
+        0.809,
+        0.542,
+        0.882,
+        0.998
+      ],
+      "measured": {
+        "v1Content": [
+          576,
+          126,
+          384,
+          260
+        ],
+        "texelDensityChangePct": [
+          0.0,
+          -1.5
+        ],
+        "barDeviationPct": 18.8,
+        "seamMismatchPct": 0.0,
+        "verticalRepeatHint": "4 pitches per module (cut at outer bar centres): repeat round(openingHeight / 0.44) times in V",
+        "coverageFitV3": [
+          {
+            "target": 0.3221,
+            "achieved": 0.3221,
+            "absError": 0.0,
+            "alphaStd": 0.445,
+            "texels": 24576
+          },
+          {
+            "target": 0.3221,
+            "achieved": 0.3224,
+            "absError": 0.0004,
+            "alphaStd": 0.4312,
+            "texels": 6144
+          },
+          {
+            "target": 0.3221,
+            "achieved": 0.3223,
+            "absError": 0.0002,
+            "alphaStd": 0.4115,
+            "texels": 1536
+          },
+          {
+            "target": 0.3221,
+            "achieved": 0.3229,
+            "absError": 0.0009,
+            "alphaStd": 0.3008,
+            "texels": 384
+          },
+          {
+            "target": 0.3221,
+            "achieved": 0.3333,
+            "absError": 0.0113,
+            "alphaStd": 0.0952,
+            "texels": 96
+          },
+          {
+            "target": 0.3221,
+            "achieved": 0.3333,
+            "absError": 0.0113,
+            "alphaStd": 0.0493,
+            "texels": 24
+          }
+        ],
+        "levelStartDistanceM": [
+          2.4,
+          4.8,
+          9.5,
+          19.0,
+          38.1,
+          76.2,
+          152.3
+        ]
+      }
+    },
+    {
+      "id": "grille-floral",
+      "label": "傳統窗花（五瓣花）",
+      "slot": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1088,
+        64,
+        320,
+        384
+      ],
+      "moduleM": [
+        1.163,
+        1.4
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": false,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        0.904,
+        0.633,
+        0.633,
+        0.595,
+        0.681,
+        0.904
+      ],
+      "measured": {
+        "v1Content": [
+          1120,
+          64,
+          319,
+          384
+        ],
+        "texelDensityChangePct": [
+          0.3,
+          0.0
+        ],
+        "seamMismatchPct": 0.0,
+        "coverageFitV3": [
+          {
+            "target": 0.2982,
+            "achieved": 0.2982,
+            "absError": 0.0,
+            "alphaStd": 0.4348,
+            "texels": 30720
+          },
+          {
+            "target": 0.2982,
+            "achieved": 0.2983,
+            "absError": 0.0001,
+            "alphaStd": 0.4225,
+            "texels": 7680
+          },
+          {
+            "target": 0.2982,
+            "achieved": 0.2984,
+            "absError": 0.0002,
+            "alphaStd": 0.3997,
+            "texels": 1920
+          },
+          {
+            "target": 0.2982,
+            "achieved": 0.3,
+            "absError": 0.0018,
+            "alphaStd": 0.3368,
+            "texels": 480
+          },
+          {
+            "target": 0.2982,
+            "achieved": 0.3,
+            "absError": 0.0018,
+            "alphaStd": 0.1881,
+            "texels": 120
+          },
+          {
+            "target": 0.2982,
+            "achieved": 0.3,
+            "absError": 0.0018,
+            "alphaStd": 0.0834,
+            "texels": 30
+          }
+        ],
+        "levelStartDistanceM": [
+          5.0,
+          10.1,
+          20.1,
+          40.3,
+          80.5,
+          161.1,
+          322.1
+        ]
+      }
+    },
+    {
+      "id": "rail-vbar",
+      "label": "直條欄杆",
+      "slot": [
+        1536,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1600,
+        64,
+        320,
+        384
+      ],
+      "moduleM": [
+        0.84,
+        0.9
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": true,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        0.702,
+        0.882,
+        0.563,
+        0.69,
+        0.72,
+        0.974
+      ],
+      "measured": {
+        "v1Content": [
+          1633,
+          64,
+          317,
+          384
+        ],
+        "texelDensityChangePct": [
+          0.9,
+          0.0
+        ],
+        "barDeviationPct": 59.1,
+        "seamMismatchPct": 0.26,
+        "contentNoTopRail": [
+          1600,
+          88,
+          320,
+          360
+        ],
+        "coverageFitV3": [
+          {
+            "target": 0.334,
+            "achieved": 0.3341,
+            "absError": 0.0001,
+            "alphaStd": 0.4487,
+            "texels": 30720
+          },
+          {
+            "target": 0.334,
+            "achieved": 0.3342,
+            "absError": 0.0003,
+            "alphaStd": 0.4367,
+            "texels": 7680
+          },
+          {
+            "target": 0.334,
+            "achieved": 0.3354,
+            "absError": 0.0014,
+            "alphaStd": 0.4119,
+            "texels": 1920
+          },
+          {
+            "target": 0.334,
+            "achieved": 0.3333,
+            "absError": 0.0006,
+            "alphaStd": 0.3292,
+            "texels": 480
+          },
+          {
+            "target": 0.334,
+            "achieved": 0.3333,
+            "absError": 0.0006,
+            "alphaStd": 0.224,
+            "texels": 120
+          },
+          {
+            "target": 0.334,
+            "achieved": 0.3333,
+            "absError": 0.0006,
+            "alphaStd": 0.1178,
+            "texels": 30
+          }
+        ],
+        "levelStartDistanceM": [
+          3.2,
+          6.5,
+          13.0,
+          26.0,
+          51.9,
+          103.9,
+          207.7
+        ]
+      }
+    },
+    {
+      "id": "rail-castiron",
+      "label": "鑄鐵花欄",
+      "slot": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        64,
+        576,
+        320,
+        384
+      ],
+      "moduleM": [
+        0.822,
+        0.9
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": false,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        0.83,
+        0.738,
+        0.577,
+        0.613,
+        0.599,
+        0.599
+      ],
+      "measured": {
+        "v1Content": [
+          80,
+          576,
+          351,
+          384
+        ],
+        "texelDensityChangePct": [
+          -8.8,
+          0.0
+        ],
+        "seamMismatchPct": 0.26,
+        "contentNoTopRail": [
+          64,
+          597,
+          320,
+          363
+        ],
+        "coverageFitV3": [
+          {
+            "target": 0.4877,
+            "achieved": 0.4876,
+            "absError": 0.0,
+            "alphaStd": 0.4759,
+            "texels": 30720
+          },
+          {
+            "target": 0.4877,
+            "achieved": 0.4878,
+            "absError": 0.0001,
+            "alphaStd": 0.46,
+            "texels": 7680
+          },
+          {
+            "target": 0.4877,
+            "achieved": 0.4865,
+            "absError": 0.0012,
+            "alphaStd": 0.4252,
+            "texels": 1920
+          },
+          {
+            "target": 0.4877,
+            "achieved": 0.4896,
+            "absError": 0.0019,
+            "alphaStd": 0.3569,
+            "texels": 480
+          },
+          {
+            "target": 0.4877,
+            "achieved": 0.4833,
+            "absError": 0.0043,
+            "alphaStd": 0.2492,
+            "texels": 120
+          },
+          {
+            "target": 0.4877,
+            "achieved": 0.5,
+            "absError": 0.0123,
+            "alphaStd": 0.1617,
+            "texels": 30
+          }
+        ],
+        "levelStartDistanceM": [
+          3.2,
+          6.5,
+          13.0,
+          26.0,
+          51.9,
+          103.9,
+          207.7
+        ]
+      }
+    },
+    {
+      "id": "rail-breezeblock",
+      "label": "水泥花格欄杆",
+      "slot": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        576,
+        576,
+        320,
+        384
+      ],
+      "moduleM": [
+        0.805,
+        0.9
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": false,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        0.866,
+        0.69,
+        0.588,
+        0.584,
+        0.529,
+        0.485
+      ],
+      "measured": {
+        "v1Content": [
+          596,
+          576,
+          344,
+          384
+        ],
+        "texelDensityChangePct": [
+          -7.0,
+          0.0
+        ],
+        "seamMismatchPct": 0.0,
+        "coverageFitV3": [
+          {
+            "target": 0.7317,
+            "achieved": 0.7317,
+            "absError": 0.0,
+            "alphaStd": 0.4295,
+            "texels": 30720
+          },
+          {
+            "target": 0.7317,
+            "achieved": 0.7316,
+            "absError": 0.0,
+            "alphaStd": 0.4149,
+            "texels": 7680
+          },
+          {
+            "target": 0.7317,
+            "achieved": 0.7318,
+            "absError": 0.0001,
+            "alphaStd": 0.3812,
+            "texels": 1920
+          },
+          {
+            "target": 0.7317,
+            "achieved": 0.7312,
+            "absError": 0.0004,
+            "alphaStd": 0.3142,
+            "texels": 480
+          },
+          {
+            "target": 0.7317,
+            "achieved": 0.725,
+            "absError": 0.0067,
+            "alphaStd": 0.2164,
+            "texels": 120
+          },
+          {
+            "target": 0.7317,
+            "achieved": 0.7333,
+            "absError": 0.0017,
+            "alphaStd": 0.1182,
+            "texels": 30
+          }
+        ],
+        "levelStartDistanceM": [
+          3.2,
+          6.5,
+          13.0,
+          26.0,
+          51.9,
+          103.9,
+          207.7
+        ]
+      }
+    },
+    {
+      "id": "ridge-swallowtail",
+      "label": "燕尾脊剪黏裝飾卡",
+      "slot": [
+        0,
+        1024,
+        2048,
+        768
+      ],
+      "content": [
+        64,
+        1110,
+        1920,
+        596
+      ],
+      "moduleM": [
+        8.2,
+        2.545
+      ],
+      "padU": "transparent",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-card-swallowtail-ridge-v1"
+      ],
+      "stretchV": true,
+      "tags": [
+        "ridge"
+      ],
+      "mipAlphaScale": [
+        0.861,
+        0.711,
+        0.733,
+        0.617,
+        0.625,
+        0.625
+      ],
+      "measured": {
+        "cropBox": [
+          3,
+          9,
+          2169,
+          681
+        ],
+        "v1NearSize": [
+          2048,
+          636
+        ],
+        "linearResolutionVsV1Near": 0.938,
+        "coverageFitV3": [
+          {
+            "target": 0.4016,
+            "achieved": 0.4016,
+            "absError": 0.0,
+            "alphaStd": 0.4829,
+            "texels": 286080
+          },
+          {
+            "target": 0.4016,
+            "achieved": 0.4016,
+            "absError": 0.0,
+            "alphaStd": 0.4789,
+            "texels": 71520
+          },
+          {
+            "target": 0.4016,
+            "achieved": 0.4016,
+            "absError": 0.0,
+            "alphaStd": 0.4702,
+            "texels": 18000
+          },
+          {
+            "target": 0.4016,
+            "achieved": 0.4018,
+            "absError": 0.0002,
+            "alphaStd": 0.4551,
+            "texels": 4440
+          },
+          {
+            "target": 0.4016,
+            "achieved": 0.4018,
+            "absError": 0.0001,
+            "alphaStd": 0.4317,
+            "texels": 1140
+          },
+          {
+            "target": 0.4016,
+            "achieved": 0.4,
+            "absError": 0.0016,
+            "alphaStd": 0.411,
+            "texels": 270
+          }
+        ],
+        "levelStartDistanceM": [
+          5.9,
+          11.8,
+          23.7,
+          47.3,
+          94.6,
+          189.2,
+          378.5
+        ]
+      }
+    },
+    {
+      "id": "beam-painted",
+      "label": "廟宇彩繪樑帶（一個週期）",
+      "slot": [
+        1024,
+        512,
+        1024,
+        512
+      ],
+      "content": [
+        1088,
+        576,
+        832,
+        384
+      ],
+      "moduleM": [
+        0.65,
+        0.3
+      ],
+      "padU": "wrap",
+      "padV": "clamp",
+      "derivedFrom": [
+        "p04-card-painted-beam-v1"
+      ],
+      "stretchV": true,
+      "tags": [
+        "beam"
+      ],
+      "mipAlphaScale": [
+        0.998,
+        0.998,
+        0.998,
+        0.998,
+        0.998,
+        0.998
+      ],
+      "measured": {
+        "periodCrop": {
+          "length": 1555,
+          "offset": 536,
+          "bandError": 19.09
+        },
+        "aspect": 2.1667,
+        "v1Aspect": 2.1492,
+        "aspectChangePct": 0.879,
+        "linearResolutionVsV1Near": 0.53,
+        "coverageFitV3": [
+          {
+            "target": 1.0,
+            "achieved": 1.0,
+            "absError": 0.0,
+            "alphaStd": 0.0,
+            "texels": 79872
+          },
+          {
+            "target": 1.0,
+            "achieved": 1.0,
+            "absError": 0.0,
+            "alphaStd": 0.0,
+            "texels": 19968
+          },
+          {
+            "target": 1.0,
+            "achieved": 1.0,
+            "absError": 0.0,
+            "alphaStd": 0.0,
+            "texels": 4992
+          },
+          {
+            "target": 1.0,
+            "achieved": 1.0,
+            "absError": 0.0,
+            "alphaStd": 0.0,
+            "texels": 1248
+          },
+          {
+            "target": 1.0,
+            "achieved": 1.0,
+            "absError": 0.0,
+            "alphaStd": 0.0,
+            "texels": 312
+          },
+          {
+            "target": 1.0,
+            "achieved": 1.0,
+            "absError": 0.0,
+            "alphaStd": 0.0,
+            "texels": 78
+          }
+        ],
+        "levelStartDistanceM": [
+          1.1,
+          2.2,
+          4.3,
+          8.7,
+          17.3,
+          34.6,
+          69.2
+        ]
+      },
+      "notes": [
+        "彩繪樑改為逐週期 quad：n = max(1, round(L / moduleM[0]))，moduleM[0] = aspect × 面板高 ÷（v1 − v0）。週期 832×384 px 起點對齊 64 px 網格，U 留白是同一週期的延續，所以第 0–6 級的模組邊界取樣與連續重複相同（metrics.wrapSeams）。週期寬由 825 調為 832，水平比例 +0.9%。"
+      ]
+    }
+  ],
+  "review": {
+    "visual": "pass",
+    "seamless": "pass",
+    "alphaEdges": "pass",
+    "styleConsistency": "pass",
+    "minification": "pass",
+    "notes": [
+      "grille-hbar：覆蓋率（L0–6，alphaTest 0.3）v2 累乘 [0.3221, 0.3247, 0.3467, 0.3783, 0.5417, 1.0, 1.0] → v3 [0.3221, 0.322, 0.3228, 0.321, 0.3229, 0.3333, 0.3333]",
+      "grille-floral：覆蓋率（L0–6，alphaTest 0.3）v2 累乘 [0.2982, 0.3051, 0.3177, 0.3391, 0.3896, 0.5417, 0.9333] → v3 [0.2982, 0.2982, 0.2983, 0.299, 0.3021, 0.3, 0.3333]",
+      "rail-vbar：覆蓋率（L0–6，alphaTest 0.3）v2 累乘 [0.334, 0.3457, 0.344, 0.3755, 0.5083, 0.6083, 1.0] → v3 [0.334, 0.3343, 0.3344, 0.337, 0.3396, 0.3167, 0.3333]",
+      "rail-castiron：覆蓋率（L0–6，alphaTest 0.3）v2 累乘 [0.4877, 0.4943, 0.5108, 0.551, 0.6375, 0.75, 0.8] → v3 [0.4877, 0.4876, 0.4879, 0.4859, 0.4917, 0.5, 0.5]",
+      "rail-breezeblock：覆蓋率（L0–6，alphaTest 0.3）v2 累乘 [0.7317, 0.736, 0.7526, 0.7839, 0.85, 0.9667, 1.0] → v3 [0.7317, 0.7316, 0.7322, 0.7318, 0.7354, 0.725, 0.7667]"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C final asset closeout: visual + metric acceptance; user acceptance pending)",
+    "reviewedAt": "2026-12-17",
+    "metrics": {
+      "file": "artifacts/phase04c/04c-final/metrics.json"
+    },
+    "previews": [
+      "artifacts/phase04c/04c-final/mask-v3-coverage.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像（三個來源皆是），不是任何真實建物或廟宇的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated。",
+    "來源授權與限制沿用 derivedFrom 的三筆紀錄。"
+  ],
+  "knownIssues": [
+    "直條鐵窗、直條欄杆的條寬偏差沿用 v1（只准 LOD1）。",
+    "燕尾脊近景解析度降為 v1 的約 94%。",
+    "彩繪樑改用 alpha-test 材質繪製，該批次失去 early-z；彩繪樑面積小，影響可忽略，但未實測 GPU 時間。",
+    "無法以單一倍率維持覆蓋率的級數（每格 alpha 幾乎均勻）見 cells[].measured.coverageFitV3.absError；鐵窗在那些距離改用窗戶 trim 的鐵窗合成格（不透明）。"
+  ]
+}

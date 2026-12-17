@@ -1,0 +1,60 @@
+{
+  "$type": "AssetProvenance",
+  "id": "prov-p04c-p04-trim-window-framed-v2",
+  "assetKind": "produced-work",
+  "inputs": [
+    {
+      "kind": "model-output",
+      "id": "texture:p04-trim-window-framed-v1 (accepted TextureAsset)",
+      "license": "project-owned"
+    },
+    {
+      "kind": "model-output",
+      "id": "texture:p04-trim-ironwork-v1 (accepted TextureAsset)",
+      "license": "project-owned"
+    },
+    {
+      "kind": "model-output",
+      "id": "texture:p04-trim-window-bronze-v1 (accepted TextureAsset)",
+      "license": "project-owned"
+    },
+    {
+      "kind": "model-output",
+      "id": "texture:p04-trim-storefront-glass-v1 (accepted TextureAsset)",
+      "license": "project-owned"
+    },
+    {
+      "kind": "model-output",
+      "id": "texture:p04-trim-window-glazing-v1 (accepted TextureAsset)",
+      "license": "project-owned"
+    }
+  ],
+  "licenseChain": [
+    "project-owned"
+  ],
+  "outputLicense": "project-owned",
+  "attribution": "Deterministic composite of accepted AI-generated textures (see derivedFrom). Not a photograph of any real place.",
+  "tools": [
+    {
+      "name": "saunter-phase04c-final-assets",
+      "version": "scripts/phase04c/final_assets.py",
+      "license": "project-owned",
+      "kind": "deterministic"
+    }
+  ],
+  "aiUsed": true,
+  "aiFields": [
+    "texture"
+  ],
+  "generation": {
+    "service": "none (composite); generation facts of each input are in its own provenance record",
+    "promptStatus": "requested-spec-only",
+    "requestedPrompt": "not applicable: no new image was generated",
+    "dateStatus": "missing",
+    "referenceImages": "none"
+  },
+  "createdAt": "2026-12-17",
+  "createdBy": "Claude Code (scripts/phase04c/final_assets.py)",
+  "reviewedBy": "Claude Code (Phase 04C final asset closeout: visual + metric acceptance; user acceptance pending)",
+  "reviewedAt": "2026-12-17"
+}

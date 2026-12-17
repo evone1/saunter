@@ -141,6 +141,17 @@ d.TextureAsset = {
         colorMultiplier: hex, colorMultiplierRange: { type: 'array', items: hex },
         surfaces: { type: 'array', items: str, minItems: 1 },
         nearFar: { type: 'object' }, anisotropy: int, mipmaps: bool, notes: { type: 'array', items: str },
+        texelDensity: {
+          type: 'object', additionalProperties: false, required: ['reference', 'minPxPerM', 'maxAnisotropyPct', 'surfaces'],
+          description: 'Phase 04C final: density acceptance of a card with a known mapping. The gate recomputes the threshold from the policy reference (license-policy textures.nearTexelDensity) and each surface density from rectPx of the near output.',
+          properties: {
+            reference: { type: 'object', additionalProperties: false, required: ['viewportHeightPx', 'fovDeg', 'minCameraDistanceM'],
+              properties: { viewportHeightPx: int, fovDeg: num, minCameraDistanceM: num, source: str } },
+            minPxPerM: num, maxAnisotropyPct: num,
+            surfaces: { type: 'array', minItems: 1, items: { type: 'object', additionalProperties: false, required: ['id', 'worldSizeM', 'rectPx'],
+              properties: { id: str, worldSizeM: pair, rectPx: { type: 'array', items: int, minItems: 4, maxItems: 4 }, pxPerM: pair } } },
+          },
+        },
       },
     },
     review: {

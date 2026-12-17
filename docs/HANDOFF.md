@@ -12,6 +12,67 @@
 
 ---
 
+## 2026-12-17｜Claude Code｜claude/phase04c → develop｜廟門 v3 改以像素密度驗收、04C 交接收尾
+
+- **結果**（[報告](phase-04c-final-assets.md) §1.2、§5.5）：
+  - **前提更正**：依建造器實際門板（`temple.ts`；唯一廟宇 `osm:way:727901180` 立面 7.24 m → 主門 2.1×3.0、側門 1.3×2.5）重新核算，原估「規格 853、v3 845、差 0.94%」不成立。853.3 是 1024/1.2（1.2 m 不是建造器尺寸）；845 是把整張 887 px 當成一扇。實際為主門 422.4、側門 682.3 px/m，比規格原意 975.2 低 56.7%；
+  - **新門檻由相機導出**，不是依 v3 數字回推：900 px 高、FOV 36°、最近 4.4 m 時為 314.8 px/m，各向差 ≤ 1%。v3 通過，原圖 887×1774 未改動、未放大，原尺寸 fail 保留；
+  - 直接用 UV 切條時接縫可見（不合格），改為烘焙羽化雙門：1792×2048，主門／側門各一格，加白色色塊。羽化後接縫 0.69%／2.5%／2.22%（門檻 3%）；
+  - 雙扇比例、門釘排列、近距品質、筆觸與色彩：通過或附註通過（紅 ΔE 12.2，色彩以 colorMultiplier 在 GPU 實測後微調）；
+  - 記憶體：近景 18.67 MiB、遠景 4.67 MiB；
+  - `p04-card-temple-door-v3` 已發佈（ready，未接執行期）；
+  - **遮罩 v3 勘誤**：第一版擬合用浮點覆蓋率，平手時取最小倍率，使 `beam-painted` 得 0.3 而在 mip 1 消失。改用 uint8 量化並在平手時取最接近 1 的倍率：beam 改為 0.998，hbar 覆蓋率不變。v3 原地修正（尚未接入）；
+  - mip 修正的五點檢查（各層由未乘倍率的上一層 box、alphaTest 0.3、倍率可升可降、遠景檔不重複乘倍率、不累乘）寫在報告 §5.5；
+  - G3 bench 的 `chain()` 有相同的累乘問題，G3 三份文件中的閃爍數據保留，但標為「需重新量測」。
+- **修改**：
+  - Asset Gate：`license-policy.json`（`textures.nearTexelDensity`）、`build-schema.mjs`／schema（`usage.texelDensity`）、`validate.mjs`（`gateTexelDensity`）、`make-texture-fixtures.mjs` 及 4 個 fixture；
+  - 廟門：`scripts/phase04c/door_v3.py`、door v3 紀錄、provenance、`public/assets/phase04/textures/p04-card-temple-door-v3/`、`data-src/phase04/textures/temple-door-v3-contract.json`、`artifacts/phase04c/04c-final/door-v3-*`；
+  - 遮罩 v3：`final_assets.py`、v3 紀錄、`lod-trim-contract-v3.json`、far webp、metrics；
+  - 文件：`phase-04c-final-assets.md`、G3 三份文件、TASK_BOARD。
+- **測試**：
+  - validate 53／0 blocked；Gate 92／92；override 12；region 27／27；chunks 78／78；verify-e 通過；
+  - scene:check 11 scenes；vue-tsc 14（等於基準）；build 通過。
+  - GIS、DEM、POI、碰撞、歸屬與其他素材門檻都沒有改動。
+- **未驗證**：廟內同機位 GPU 實拍（廟門近距、色彩）以及遮罩 v2 累乘 vs v3 的對照。bench 需要新增模式才能做，本次不新增實驗，交由 Codex 整合時完成。
+- **請 Codex 注意**：
+  1. 廟門接入條件見 `temple-door-v3-contract.json`：
+     - 門貼圖加到既有 `ornament` 材質（vertex color），其他 ornament 頂點用白色色塊 UV；
+     - 移除 3×2 幾何門釘；
+     - 廟宇分區 `3826-c125-E186625-N2472500` 已是 16 批，**不可另開材質**。做不到時維持幾何門；
+  2. 遮罩請用修正後的 v3 倍率，並照 §5.5 五點檢查實作 `trimMips`；
+  3. 其餘（窗戶 v2、近中景玻璃規則、古銅窗、店面模組）同上一筆交接。
+- 本次之後停止，等待 Codex 最終整合；不進 04D。
+
+---
+
+## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C 最終美術資產收尾
+
+- **結果**（[報告](phase-04c-final-assets.md)）：
+  - door v3：內容合格、尺寸 887×1774 不合格 → needs-regeneration，不發佈；廟門維持幾何門。尺寸門檻是否改成像素密度，待使用者決定（U-03）；
+  - 古銅窗、玻璃店面：通過（pass-with-notes）。店面「3 開間等寬」照原規格記為 fail，只用 `sf-bay`／`sf-door` 兩個模組、只用在 LOD1；
+  - `p04-trim-window-framed-v2`：新版本，v1 檔不動。v1 每個 ID 保留並換新 UV（`migrationFromV1`）。加入 21 格「同一款近景玻璃」的 LOD1 變體與調色後的基本格。記憶體與批次都和 v1 相同；
+  - `p04-atlas-lod-mask-v3`：像素與 UV 同 v2，倍率依 alphaTest 0.3 重算，並改為不累乘的 mip 鏈。橫條鐵窗 L5／L6 由 100% 降到 33%（目標 32%）；
+  - `lod-trim-contract-v3.json`：提案，網站不載入，v2 仍然有效。
+- **修改**：
+  - `scripts/phase04c/final_assets.py`；
+  - `data-src/phase04/images/incoming/` 三張原圖（未改名）；
+  - `data-src/phase04/{texture-assets,provenance,textures}/` 新增 6 筆紀錄、合約 v3、v2 版面；
+  - `public/assets/phase04/textures/` 下 4 個新目錄；
+  - `artifacts/phase04c/04c-final/`；
+  - `docs/phase-04c-final-assets.md`。
+- **測試**：
+  - validate 53／0 blocked；Gate 88／88；override 12；region 27／27；chunks 78／78；verify-e 通過；
+  - scene:check 11 scenes；vue-tsc 14（等於基準）；build 通過。
+  - GIS、DEM、POI、碰撞、歸屬都沒有改動。
+- **未驗證**：同機位近中景與 v2 累乘 vs v3 的 GPU 對照（40／60／80／120 m、鏡頭移動）。Codex 測試期間（`reentry-f.mjs`、`walk-next-f.mjs`）沒有跑高負載 GPU，目前只有紋理空間 ΔE（平均 1.75、最大 3.73）與離線覆蓋率模擬。
+- **請 Codex 注意**：
+  1. `trimMips` 從已乘倍率的上一層繼續 box，倍率會累乘。請改成 raw[L] = box(raw[L−1])、upload[L] = raw[L]·scale[L]，並改用 v3 倍率。若沿用 v2，也要先改成不累乘的鏈；
+  2. 近景玻璃材質顏色 ×1.4（可在 1.4–1.59 間依實測調整）。中景依 `glazingRule`，用和近景相同的公式挑 `${窗型}--${玻璃}`；
+  3. 窗戶鐵窗在 LOD1 改用不透明合成格（`-vbar`／`-hbar`）；
+  4. 換到 v2 時請一換一，避免 v1、v2 同時常駐（會多 26.7 MiB）。圖集材質全場景共用，用參考計數釋放；
+  5. 最終驗收規格 A／B 提案見報告 §6，數字請確認。G2 1.5%、G3 分區 0.894、F 報告近中景 +2.9 L 的不合格紀錄都保留。
+- 本次之後停止新增美術研究與實驗，等待整合驗收。
+
 ## 2026-12-17｜Codex｜04C 最終驗收開工
 
 - 由 c102b0a 接續，確認 develop 4968c6c。鎖定 SceneCanvas.vue、islandScene.ts 的首次載入、資源與效能診斷。Claude 專屬圖集、素材與契約維持唯讀。
