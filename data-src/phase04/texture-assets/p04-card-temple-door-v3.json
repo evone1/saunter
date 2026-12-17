@@ -2,9 +2,9 @@
   "$type": "TextureAsset",
   "schemaVersion": 1,
   "assetId": "p04-card-temple-door-v3",
-  "label": "廟門門板 v3（紅木門＋門釘）",
+  "label": "廟門門板 v3（紅木雙扇門＋門釘）",
   "kind": "card",
-  "status": "needs-regeneration",
+  "status": "ready",
   "provenanceId": "prov-p04c-p04-card-temple-door-v3",
   "styleProfileId": "painted-coast-v1",
   "depicts": "generic-regional-motif",
@@ -19,20 +19,182 @@
     "format": "png",
     "alpha": false
   },
-  "processing": [],
-  "outputs": [],
+  "processing": [
+    {
+      "step": "bake",
+      "params": {
+        "main": {
+          "keepRowsPx": [
+            [
+              0,
+              599
+            ],
+            [
+              1107,
+              1774
+            ]
+          ],
+          "featherRows": 16
+        },
+        "side": {
+          "keepRowsPx": [
+            [
+              0,
+              145
+            ],
+            [
+              183,
+              1596
+            ],
+            [
+              1626,
+              1774
+            ]
+          ],
+          "featherRows": 16
+        }
+      },
+      "note": "Rows of the original kept at 1:1 (no resampling, no upscale, no stretch); each joint cross-faded over 2x16 rows of original plain-wood pixels."
+    },
+    {
+      "step": "canvas",
+      "params": {
+        "size": [
+          1792,
+          2048
+        ],
+        "rectPx": {
+          "main": [
+            0,
+            0,
+            887,
+            1266
+          ],
+          "side": [
+            896,
+            0,
+            887,
+            1706
+          ]
+        },
+        "padding": "edge-extension",
+        "whiteBlockPx": [
+          0,
+          1984,
+          64,
+          64
+        ]
+      }
+    },
+    {
+      "step": "far",
+      "params": {
+        "size": [
+          896,
+          1024
+        ],
+        "filter": "box"
+      }
+    },
+    {
+      "step": "encode",
+      "params": {
+        "format": "webp",
+        "quality": 90,
+        "method": 6
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-card-temple-door-v3/base-color.webp",
+      "sha256": "14a4fbdfb43fffa7979a377add2ad6d9b378ae8a1c0ff4f92c7176a27960262c",
+      "size": [
+        1792,
+        2048
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 274146
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-card-temple-door-v3/base-color-far.webp",
+      "sha256": "88b7d9cc74f2a51c7e2dafa973204f1e6c87ed914910cab84ac68d2218e718b3",
+      "size": [
+        896,
+        1024
+      ],
+      "format": "webp",
+      "alpha": false,
+      "bytes": 83948
+    }
+  ],
   "usage": {
     "wrapS": "clamp",
     "wrapT": "clamp",
     "alphaMode": "opaque",
     "colorMultiplier": "#ffffff",
     "surfaces": [
-      "temple.front-door (pending)"
+      "temple.door.main (2.1×3.0 m, both leaves)",
+      "temple.door.side (1.3×2.5 m, both leaves)"
     ],
-    "mipmaps": true,
     "worldSizeM": [
       2.1,
       3.0
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "texelDensity": {
+      "reference": {
+        "viewportHeightPx": 900,
+        "fovDeg": 36,
+        "minCameraDistanceM": 4.4,
+        "source": "ACCEPTANCE_CRITERIA.md benchmark viewport 1440x900; SceneCanvas.vue PerspectiveCamera fov 36; traveler.ts camera.minDistanceMeters 4.4"
+      },
+      "minPxPerM": 314.8,
+      "maxAnisotropyPct": 1.0,
+      "surfaces": [
+        {
+          "id": "temple.door.main",
+          "worldSizeM": [
+            2.1,
+            3.0
+          ],
+          "rectPx": [
+            0,
+            0,
+            887,
+            1266
+          ],
+          "pxPerM": [
+            422.4,
+            422.0
+          ]
+        },
+        {
+          "id": "temple.door.side",
+          "worldSizeM": [
+            1.3,
+            2.5
+          ],
+          "rectPx": [
+            896,
+            0,
+            887,
+            1706
+          ],
+          "pxPerM": [
+            682.3,
+            682.4
+          ]
+        }
+      ]
+    },
+    "notes": [
+      "用法見 data-src/phase04/textures/temple-door-v3-contract.json；一張貼圖內有烘焙好的主門與側門，各用一個 quad。",
+      "批次：不得自成材質（廟所在分區 3826-c125-E186625-N2472500 已 16 批）；與 ornament 共用材質，其他 ornament 頂點用白塊 UV [0.017857, 0.015625]。"
     ]
   },
   "review": {
@@ -40,7 +202,9 @@
     "seamless": "not-applicable",
     "alphaEdges": "not-applicable",
     "styleConsistency": "pass-with-notes",
+    "minification": "pass",
     "notes": [
+      "【原規格（G3-4 §3.1）判定，保留】",
       "內容（無人物、神祇、動物、武器、文字、對聯、匾額）：pass（目視：只有紅門板、門釘、上下鑲板）",
       "透明（不透明）：pass（RGB，無 alpha；門板填滿畫布）",
       "正交：pass（中縫 x=443；左右鏡像平均差 7.28）",
@@ -48,15 +212,26 @@
       "尺寸：fail：887×1774，1:2 版短邊 887 < 1024（規格 §3.1 驗收表）",
       "版面：deviation：雙扇（規格：單扇，雙扇只在方形版）；每扇 3 欄門釘（規格 5 欄）；無門環、無金屬包邊（規格要求）",
       "色票：pass-with-notes（平均飽和度 0.846 > 0.42；規格 §3.1：styleConsistency pass-with-notes，以 colorMultiplier 修正）",
-      "密度：當雙扇貼圖用於主門 2.1 m 為 422.4 px/m、側門 1.3 m 為 682.3 px/m；規格單扇 1024 px／1.2 m＝853.3 px/m。",
-      "映射（預覽、未發佈）：雙扇可整組用在門洞；主門 2.1×3.0 m 刪 3 列門釘、側門 1.3×2.5 m 不刪列，水平拉伸都在 ±5% 內；從中縫切開即為單扇。見 artifacts/phase04c/04c-final/door-v3-review.jpg。"
+      "【2026-12-17 使用者決定：不重新生成，改以實際映射尺寸的 texel density 驗收】",
+      "建造器實際門扇：主門 [2.1, 3.0] m、側門 [1.3, 2.5] m（廟寬 W=7.237 m，兩者都取上限）。",
+      "密度更正：原規格單扇 1024 px 對主門扇 1.05 m 為 975.2 px/m（先前寫的 853.3 是 1024/1.2，1.2 m 不是建造器尺寸）；先前的 845 px/m 是把整張 887 px 當成一扇，但 v3 是雙扇，每扇 443 px，實際為主門 422.4、側門 682.3 px/m。與原規格意圖的差距是 -56.7%，不是 −0.94%。",
+      "新門檻：314.8 px/m（900 px 高、FOV 36°、最近 4.4 m 時 1 texel ≈ 1 畫面 px）：主門 422.4、側門 682.3 → pass；各向差 0.09%／0.01%（上限 1.0%）→ pass。",
+      "DPR 1.8 高解析螢幕在最近距離放大 ×1.341：記錄，不是門檻。",
+      "清晰度：放大檢查 RMSE 4.51（同批古銅窗 8.93、店面 11.55），不是放大圖。",
+      "門釘：每扇 3 欄；主門保留 4 列（刪 3 列，接縫處列距 [168.8] px，原列距約 169）、側門保留全部 7 列（只刪上下素面鑲板內 [[145, 183], [1596, 1626]]）。規格的 5 欄、門環與金屬包邊仍是 deviation。",
+      "接縫（規格週期門檻 ≤ 3%，G2 同一概念的不透明版）：硬切主門 [45.97]%、側門 [40.28, 37.5]% → fail，不採用；前後各 16 列交叉淡化（只混原像素）後主門 [0.69]%、側門 [2.5, 2.22]% → pass。切點是依這個指標在素面木紋候選中挑出；原圖未動過的素面木紋同指標中位數 1.11%、p90 3.06%。",
+      "色彩：門板紅 Lab [42.5, 57.7, 43.7]，對色票 #b5392e ΔE76 12.2；整張飽和度 0.846 仍 > 0.42（色票本身 0.746），依規格 pass-with-notes。",
+      "記憶體：near 18.67 MiB、far 4.67 MiB（RGBA8＋mip）。",
+      "場景內 GPU 檢查（光照、色彩倍率、與鄰近手繪面的一致性）在 Codex 整合時做，尚未驗證。"
     ],
-    "reviewedBy": "Claude Code (Phase 04C final asset closeout: visual + metric acceptance; user acceptance pending)",
+    "reviewedBy": "Claude Code (Phase 04C door v3 density acceptance, owner decision 2026-12-17; GPU in-scene check at integration)",
     "reviewedAt": "2026-12-17",
     "metrics": {
-      "file": "artifacts/phase04c/04c-final/metrics.json"
+      "file": "artifacts/phase04c/04c-final/door-v3-density.json"
     },
     "previews": [
+      "artifacts/phase04c/04c-final/door-v3-mapping.jpg",
+      "artifacts/phase04c/04c-final/door-v3-closeup.jpg",
       "artifacts/phase04c/04c-final/door-v3-review.jpg"
     ]
   },
@@ -66,19 +241,9 @@
     "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
   ],
   "knownIssues": [
-    "不發佈到 public/。廟門維持 temple.ts 的幾何素面門＋門釘。"
-  ],
-  "regeneration": {
-    "reasons": [
-      "fail：887×1774，1:2 版短邊 887 < 1024（規格 §3.1 驗收表）",
-      "deviation：雙扇（規格：單扇，雙扇只在方形版）；每扇 3 欄門釘（規格 5 欄）；無門環、無金屬包邊（規格要求）",
-      "ChatGPT 目前每張約 1.57 MP（1:2 時 887×1774），1:2 單扇無法達到 1024×2048；改用「單扇 1:2」時寬 887 px／1.05 m＝845 px/m，接近規格原意（853 px/m）。是否以密度取代尺寸門檻，需使用者確認，本次沒有改門檻。"
-    ],
-    "prompt": "Hand-painted background art for a Japanese-anime-style exploration game, gouache and watercolor brushwork with soft visible strokes, gentle bright summer daylight, natural materials with light, believable wear, muted warm whites, soft blue-grey, brick red and low-saturation green, Taiwanese coastal town architecture.\nFront orthographic elevation of ONE tall traditional Taiwanese temple door leaf made of red lacquered wood, portrait 1:2. The door leaf fills the entire image edge to edge, with no wall, no door frame and no background.\nFrom top to bottom: a narrow aged-brass edge strip with a shallow carved cloud band; a field of round golden door studs in 5 evenly spaced columns and evenly spaced rows; a plain band at mid height with one simple round bronze knocker ring on a small round base, centred; a second field of golden studs with exactly the same spacing; a narrow brass edge strip with a shallow carved band at the bottom.\nMuted vermilion red lacquer with soft hand-painted brush texture and light, believable wear on the edges; studs and fittings softly shaded, no glare. Flat even lighting, no cast shadows, no perspective.",
-    "negative": "No text, no letters, no numbers, no logos, no signage lettering, no people, no deities, no animals, no photographs, no photorealistic textures, no strong black cartoon outlines, no harsh directional cast shadows, no dramatic lighting, no perspective, no vanishing point, no lens distortion, no vignette, no watermark, no frame or border around the image.\ndoor god, guardian figure, deity, warrior, face, person, armour, crown, robe, ribbons, animal, dragon, tiger, lion, weapon, sword, text, calligraphy, couplets, plaque, temple name, auspicious characters, painted figure panel, transparent background, margin around the door, wall, door frame, stone threshold, two doors unless square format requested, perspective, cast shadow, glossy plastic look, neon red.",
-    "size": [
-      1024,
-      2048
-    ]
-  }
+    "原規格尺寸判定 fail（887×1774 < 1024×2048）保留在 review.notes 與 docs/phase-04c-final-assets.md §1.2，未改寫。",
+    "版面與規格不同：雙扇、每扇 3 欄門釘、無門環與金屬包邊（規格 deviation，保留）。",
+    "不得以獨立材質接入：會使 3826-c125-E186625-N2472500 變成 17 批。",
+    "場景內 GPU 檢查未做（Codex 測試期間不跑高負載 GPU）。"
+  ]
 }

@@ -27,6 +27,12 @@
       "version": "scripts/phase04c/final_assets.py",
       "license": "project-owned",
       "kind": "deterministic"
+    },
+    {
+      "name": "saunter-phase04c-door-v3",
+      "version": "scripts/phase04c/door_v3.py",
+      "license": "project-owned",
+      "kind": "deterministic"
     }
   ],
   "aiUsed": true,
@@ -63,10 +69,10 @@
     },
     "firstSeen": "untracked file data-src/phase04/images/incoming/p04-card-temple-door-v3.png at the start of the Phase 04C final asset closeout (2026-12-17); committed in that closeout",
     "referenceImages": "not-recorded",
-    "note": "The prompt actually typed and whether a reference image was uploaded were not provided; requestedPrompt is the G3-4 spec, not evidence of the typed prompt. The time is the C2PA c2pa.created action of the file, which may be the export time rather than the moment of generation. Rejected for size in the 04C final closeout; not published."
+    "note": "The prompt actually typed and whether a reference image was uploaded were not provided; requestedPrompt is the G3-4 spec, not evidence of the typed prompt. The time is the C2PA c2pa.created action of the file, which may be the export time rather than the moment of generation. Accepted on 2026-12-17 by texel density after the owner decided not to regenerate; the size verdict of the spec (fail) is kept in the record."
   },
   "createdAt": "2026-12-17",
   "createdBy": "Claude Code (scripts/phase04c/final_assets.py)",
-  "reviewedBy": "Claude Code (Phase 04C final asset closeout: visual + metric acceptance; user acceptance pending)",
+  "reviewedBy": "Claude Code (Phase 04C door v3 density acceptance, owner decision 2026-12-17; GPU in-scene check at integration)",
   "reviewedAt": "2026-12-17"
 }

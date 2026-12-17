@@ -1,0 +1,362 @@
+{
+  "generatedBy": "scripts/phase04c/door_v3.py",
+  "date": "2026-12-17",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-card-temple-door-v3.png",
+    "sha256": "4773dca5cd0f81ad998e4cf93b64f0524df868285004d8069eabf54affda8424",
+    "size": [
+      887,
+      1774
+    ]
+  },
+  "builder": {
+    "source": "src/scene/phase04b/temple.ts (doors) + data-src/phase04/building-appearances (frontEdge) + public/assets/scenes/liu-qiu footprint",
+    "rule": {
+      "main": "w = min(2.1, W*0.3), h = 3.0",
+      "side": "w = min(1.3, W*0.18), h = 2.5"
+    },
+    "temple": "osm:way:727901180",
+    "frontEdge": 2,
+    "facadeWidthW": 7.237,
+    "facadeWidthMinOverEdges": 7.237,
+    "widthNeededForMaxDoors": {
+      "main": 7.0,
+      "side": 7.222
+    },
+    "doorsM": {
+      "main": {
+        "opening": [
+          2.1,
+          3.0
+        ],
+        "leaf": [
+          1.05,
+          3.0
+        ]
+      },
+      "side": {
+        "opening": [
+          1.3,
+          2.5
+        ],
+        "leaf": [
+          0.65,
+          2.5
+        ]
+      }
+    },
+    "singleQuadPerDoor": "kit.quad('wood', ...) covers both leaves of each door (temple.ts)",
+    "geometricStuds": "3 rows x 2 'ornament' boxes per door at ±0.22 w (temple.ts): drop them when the card is used"
+  },
+  "camera": {
+    "source": "SceneCanvas.vue (PerspectiveCamera fov, setPixelRatio cap), traveler.ts (camera distances), ACCEPTANCE_CRITERIA.md (benchmark viewport)",
+    "fovDeg": 36.0,
+    "viewport": [
+      1440,
+      900
+    ],
+    "dprCap": 1.8,
+    "minCameraDistanceM": 4.4,
+    "defaultCameraDistanceM": 6.5,
+    "screenPxPerM": {
+      "minDistance@dpr1": 314.8,
+      "default@dpr1": 213.1,
+      "minDistance@dprCap": 566.6,
+      "default@dprCap": 383.5
+    },
+    "note": "screen px per metre = viewportHeight / (2 d tan(fov/2)) for a surface facing the camera at distance d (camera to door)."
+  },
+  "policy": {
+    "reference": {
+      "viewportHeightPx": 900,
+      "fovDeg": 36,
+      "minCameraDistanceM": 4.4,
+      "source": "ACCEPTANCE_CRITERIA.md benchmark viewport 1440x900; SceneCanvas.vue PerspectiveCamera fov 36; traveler.ts camera.minDistanceMeters 4.4"
+    },
+    "minPxPerM": 314.8,
+    "maxAnisotropyPct": 1.0
+  },
+  "densityRecheck": {
+    "specIntentPxPerM": {
+      "main": 975.2,
+      "side": 1575.4
+    },
+    "v3PxPerM": {
+      "main": 422.4,
+      "side": 682.3
+    },
+    "v3VsSpecIntentPct": {
+      "main": -56.7,
+      "side": -56.7
+    },
+    "claimed": {
+      "specClaimed": 853.3,
+      "v3Claimed": 845.0,
+      "claimedDiffPct": -0.97,
+      "whereFrom": {
+        "853.3": "1024 px / 1.2 m (DOOR_SPEC in final_assets.py): 1.2 m is not a door size in temple.ts",
+        "845": "887 px / 1.05 m: the whole 887 px image as ONE leaf; v3 is a pair, 443 px per leaf"
+      }
+    }
+  },
+  "strips": {
+    "main": {
+      "openingM": [
+        2.1,
+        3.0
+      ],
+      "removePx": 506.9,
+      "cuts": [
+        {
+          "kind": "stud-rows",
+          "rowsPx": [
+            599,
+            1107
+          ],
+          "hardCut": {
+            "meanStep": 5.994,
+            "naturalMedianStep": 1.523,
+            "stepRatio": 3.94
+          }
+        }
+      ],
+      "keepRowsPx": [
+        [
+          0,
+          599
+        ],
+        [
+          1107,
+          1774
+        ]
+      ],
+      "keptHeightPx": 1266,
+      "pxPerM": [
+        422.4,
+        422.0
+      ],
+      "anisotropyPct": 0.09,
+      "studRowsKept": 4,
+      "studRowsRemoved": 3,
+      "studPitchAcrossJointPx": [
+        168.8
+      ],
+      "jointsOutPx": [
+        599
+      ],
+      "seamHardCut": {
+        "maxMismatchPct": 45.97,
+        "perJointPct": [
+          45.97
+        ],
+        "naturalP99": 5.67,
+        "thresholdPct": 3.0,
+        "untouchedPlainWoodPct": {
+          "median": 1.11,
+          "p90": 3.06,
+          "windows": 84
+        },
+        "method": "per joint: max over the rows of the feather zone of the share of pixels whose step > natural p99"
+      },
+      "seamFeathered": {
+        "maxMismatchPct": 0.69,
+        "perJointPct": [
+          0.69
+        ],
+        "naturalP99": 5.67,
+        "thresholdPct": 3.0,
+        "untouchedPlainWoodPct": {
+          "median": 1.11,
+          "p90": 3.06,
+          "windows": 84
+        },
+        "method": "per joint: max over the rows of the feather zone of the share of pixels whose step > natural p99"
+      },
+      "selection": "cut positions minimise the feathered seam metric among plain-wood candidates"
+    },
+    "side": {
+      "openingM": [
+        1.3,
+        2.5
+      ],
+      "removePx": 68.2,
+      "cuts": [
+        {
+          "kind": "top-panel",
+          "rowsPx": [
+            145,
+            183
+          ],
+          "hardCut": {
+            "meanStep": 5.619,
+            "naturalMedianStep": 1.523,
+            "stepRatio": 3.69
+          }
+        },
+        {
+          "kind": "bottom-panel",
+          "rowsPx": [
+            1596,
+            1626
+          ],
+          "hardCut": {
+            "meanStep": 5.135,
+            "naturalMedianStep": 1.523,
+            "stepRatio": 3.37
+          }
+        }
+      ],
+      "keepRowsPx": [
+        [
+          0,
+          145
+        ],
+        [
+          183,
+          1596
+        ],
+        [
+          1626,
+          1774
+        ]
+      ],
+      "keptHeightPx": 1706,
+      "pxPerM": [
+        682.3,
+        682.4
+      ],
+      "anisotropyPct": 0.01,
+      "studRowsKept": 7,
+      "studRowsRemoved": 0,
+      "studPitchAcrossJointPx": [],
+      "jointsOutPx": [
+        145,
+        1558
+      ],
+      "seamHardCut": {
+        "maxMismatchPct": 40.28,
+        "perJointPct": [
+          40.28,
+          37.5
+        ],
+        "naturalP99": 5.67,
+        "thresholdPct": 3.0,
+        "untouchedPlainWoodPct": {
+          "median": 1.11,
+          "p90": 3.06,
+          "windows": 84
+        },
+        "method": "per joint: max over the rows of the feather zone of the share of pixels whose step > natural p99"
+      },
+      "seamFeathered": {
+        "maxMismatchPct": 2.5,
+        "perJointPct": [
+          2.5,
+          2.22
+        ],
+        "naturalP99": 5.67,
+        "thresholdPct": 3.0,
+        "untouchedPlainWoodPct": {
+          "median": 1.11,
+          "p90": 3.06,
+          "windows": 84
+        },
+        "method": "per joint: max over the rows of the feather zone of the share of pixels whose step > natural p99"
+      },
+      "selection": "cut positions minimise the feathered seam metric among plain-wood candidates"
+    }
+  },
+  "clarity": {
+    "p04-card-temple-door-v3": {
+      "halveRestoreRmse": 4.51,
+      "energyAboveQuarterNyquistPct": 6.549
+    },
+    "p04-trim-window-bronze-v1": {
+      "halveRestoreRmse": 8.93,
+      "energyAboveQuarterNyquistPct": 1.693
+    },
+    "p04-trim-storefront-glass-v1": {
+      "halveRestoreRmse": 11.55,
+      "energyAboveQuarterNyquistPct": 3.476
+    },
+    "note": "A 2x upscale would give a halve/restore RMSE near 0 and almost no energy above a quarter of the Nyquist band. The door is compared with the two images of the same ChatGPT batch that were accepted."
+  },
+  "colour": {
+    "redArea": {
+      "share": 0.991,
+      "lab": [
+        42.5,
+        57.7,
+        43.7
+      ],
+      "paletteLab": [
+        42.7,
+        49.4,
+        34.8
+      ],
+      "deltaE76": 12.2,
+      "hsvSaturationMean": 0.848
+    },
+    "studGold": {
+      "lab": [
+        63.6,
+        19.3,
+        51.3
+      ],
+      "paletteLab": [
+        68.6,
+        4.6,
+        50.1
+      ],
+      "deltaE76": 15.6
+    },
+    "wholeImageSaturation": 0.846,
+    "paletteSaturation": {
+      "doorRed": 0.746,
+      "studGold": 0.632,
+      "grainDark": 0.705
+    },
+    "note": "The spec palette door red #b5392e itself has HSV saturation 0.746 > 0.42: for a red door the style-profile mean cannot be met by the palette the spec asked for. The spec route for saturation is pass-with-notes and colorMultiplier, applied in scene after the GPU check."
+  },
+  "closeup": {
+    "screenScale": {
+      "minDistance@dpr1": 0.745,
+      "minDistance@dprCap": 1.341,
+      "default@dpr1": 0.504
+    },
+    "sheet": "artifacts/phase04c/04c-final/door-v3-closeup.jpg"
+  },
+  "memory": {
+    "nearGpuMiB": 18.67,
+    "farGpuMiB": 4.67,
+    "note": "RGBA8 with a full mip chain. Both doors are baked (feathered joints), so one texture holds two door images; a single 1024x2048 canvas with runtime UV strips would need 10.67 MiB but leaves hard seams (fail, see strips.seamHardCut)."
+  },
+  "batches": {
+    "chunk": "3826-c125-E186625-N2472500",
+    "source": "artifacts/phase04c/04c-g3/budget/bench-g3-painted.json (G3 costs, 309/309 chunks matched Codex F4)",
+    "drawCallsC3M": 16,
+    "budget": 16,
+    "keys": [
+      "awning",
+      "beam",
+      "brick",
+      "concrete",
+      "dark",
+      "glass",
+      "metal",
+      "metal-roof",
+      "metal-wall",
+      "ornament",
+      "plaster",
+      "ridge",
+      "stone",
+      "tile",
+      "tile-roof",
+      "trim",
+      "window",
+      "wood"
+    ],
+    "ownMaterial": 17,
+    "verdict": "a door material of its own would take this chunk to 17 > 16: not allowed. Batch-neutral path: the door shares the 'ornament' material (already in this chunk, untextured, vertex colours): give it this map and give every other ornament vertex the constant UV of the white block (constant UV -> zero derivatives -> mip level 0 -> exact white x vertex colour, so other ornaments look as now). If Codex cannot do that (Kit / materials are Codex files) or frees a batch another way, the door stays geometric."
+  }
+}
