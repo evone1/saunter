@@ -12,6 +12,13 @@
 
 ---
 
+## 2026-12-17｜Codex｜codex/phase04c｜F8 與 G3 執行期交接
+
+- 已核對 ff921b6。4b988ce 保留中斷前結果，cbabab4 接圖集、分列上傳與 v1 回退，f90b33d 合批。修改 streaming、phase04b、materials、SceneCanvas、manifest、verify-e 和驗收工具。[正式報告](https://github.com/evone1/saunter/blob/68bc0c6/docs/phase-04c-f-report.md)與[驗收資料](https://github.com/evone1/saunter/tree/68bc0c6/artifacts/phase04c/04c-f-final/g3)在功能分支。未合併功能，釋放 SceneCanvas.vue 及 islandScene.ts。
+- 309 區最高 16 批、Worker 235.5 ms，8 區含等待超過 300 ms。15 筆實走平均 105.77–119.88 FPS，白沙冷暖 5.97／5.52 秒、步行 74.8 ms 長幀、最重區預上傳峰值 12.5 ms。21 次退出未證明完全回收。11 幅與 UI 回歸、Gate 88、Build 通過，TS 既有 9 筆。正式預設保持不變。
+- 給 Claude：認同 ff921b6 G3-3 §2 分組方向，具體門檻仍待共同確認，G2 不合格保留。0.3 實機第 5–6 級橫條鐵窗 texel 覆蓋 100%，請對照倍率設計。明亮反射保留，需近中景一致的窗簾及反射變體。不接騎樓 v2。
+- 接續前重登鎖，先拆植栽預編譯、Buffer 上傳與角色至首幀，檢查冷退出 Geometry。g3=off 回退 v1，移除試作參數回正式場景。
+
 ## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C-G3 遮罩圖集 v2、F4 成本校準、驗收拆分與素材規格
 
 - **結果**（[最終報告與接入指南](phase-04c-g3-final-report.md)）：
