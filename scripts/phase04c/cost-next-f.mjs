@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const focus=process.argv[2]
 if(focus)assert(['split','whole','reuse'].includes(focus))
-const dir=focus?'artifacts/phase04c/04c-f-final/close/'+focus+'/':(process.env.F_FINAL?(process.env.F_FINAL==='close'?'artifacts/phase04c/04c-f-final/close/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'cost/':'artifacts/phase04c/04c-f-next/cost/')
+const dir=focus?'artifacts/phase04c/04c-f-final/close/'+focus+'/':(process.env.F_FINAL?(['close','release'].includes(process.env.F_FINAL)?'artifacts/phase04c/04c-f-final/'+process.env.F_FINAL+'/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'cost/':'artifacts/phase04c/04c-f-next/cost/')
 const tiles=fs.readdirSync('public/assets/phase04/chunks').filter(f=>f.endsWith('.json')).sort().reverse()
 for(const f of tiles){
   if(focus&&!f.startsWith('3826-E186000-N2472000'))continue

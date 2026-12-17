@@ -2,8 +2,8 @@ import {enter} from './benchmark-f.mjs'
 import {openTab,wait,writeJSON} from '../phase04a/cdp.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const root='artifacts/phase04c/04c-f-final/g3/'+(process.argv[2]?process.argv[2]+'/':'')
-const mask=JSON.parse(fs.readFileSync('data-src/phase04/textures/lod-trim-contract-v2.json')).atlases.mask
+const root='artifacts/phase04c/04c-f-final/release/'+(process.argv[2]?process.argv[2]+'/':'')
+const mask=JSON.parse(fs.readFileSync('data-src/phase04/textures/lod-trim-contract-v3.json')).atlases.mask
 const t=await openTab()
 try{
   const load=await enter(t,true,'?phase04b=tile&phase04c-stream=on&phase04e=on'+(process.argv[2]?.startsWith('image')?'&g3-buffer=off':''))
@@ -14,6 +14,7 @@ try{
     cancelAnimationFrame(sc.frame)
     const g=sc.islandGeneration,r=sc.renderer,gl=r.getContext()
     const cards=g.root.getObjectByName('SceneChunk detail').children.flatMap(o=>o.children.filter(m=>m.name==='ironwork'))
+    const maps=[...new Set(g.root.getObjectByName('SceneChunk detail').children.flatMap(o=>o.children.map(m=>m.material.map?.name).filter(n=>n?.startsWith('p04-'))))]
     const mat=cards[0].material,map=mat.map
     if(map.name!==mask.assetId)throw Error(map.name)
     const tex=r.properties.get(map).__webglTexture
@@ -26,14 +27,19 @@ try{
       gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,i)
       const complete=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE
       gl.readPixels(0,0,w,w,gl.RGBA,gl.UNSIGNED_BYTE,data)
-      const coverage={}
+      const coverage={},alphaStd={}
       for(const cell of mask.cells){
         const [x,y,width,height]=cell.contentPx.map(v=>Math.round(v/(1<<i)))
-        let n=0
-        for(let j=y;j<y+height;j++)for(let k=x;k<x+width;k++)if(data[((w-j-1)*w+k)*4+3]>=255*mat.alphaTest)n++
+        let n=0,total=0,sq=0
+        for(let j=y;j<y+height;j++)for(let k=x;k<x+width;k++){
+          const v=data[((w-j-1)*w+k)*4+3]/255
+          total+=v;sq+=v*v
+          if(v>=mat.alphaTest)n++
+        }
+        alphaStd[cell.id]=Math.sqrt(Math.max(0,sq/(width*height)-(total/(width*height))**2))
         coverage[cell.id]=n/(width*height)
       }
-      levels.push({i,complete,coverage,error:gl.getError()})
+      levels.push({i,complete,coverage,alphaStd,error:gl.getError()})
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(fb);r.resetState()
     const c=sc.camera
@@ -60,7 +66,7 @@ try{
       r.render(sc.scene,c)
     }
     window.renderPanel=()=>r.render(sc.scene,c)
-    return {slices:cards[0].parent.children.map(x=>x.material.map?.userData.uploadSlices).filter(Boolean),uploads:performance.getEntriesByType('measure').filter(x=>x.name.startsWith('saunter:upload:')).map(x=>[x.name,x.duration]),levels,immutable,aa:gl.getContextAttributes().antialias,cut:mat.alphaTest,cards:cards.length,materials:new Set(cards.map(m=>m.material)).size,
+    return {maps,slices:cards[0].parent.children.map(x=>x.material.map?.userData.uploadSlices).filter(Boolean),uploads:performance.getEntriesByType('measure').filter(x=>x.name.startsWith('saunter:upload:')).map(x=>[x.name,x.duration]),levels,immutable,aa:gl.getContextAttributes().antialias,cut:mat.alphaTest,cards:cards.length,materials:new Set(cards.map(m=>m.material)).size,
       requests:performance.getEntriesByType('resource').filter(x=>x.name.includes(mask.assetId)).length}
   }.toString()+')('+JSON.stringify(mask)+')')
   writeJSON(root+'mask.json',{load,info,errors:t.errors})

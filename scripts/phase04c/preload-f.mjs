@@ -1,6 +1,6 @@
 import {enter} from './benchmark-f.mjs'
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
-const file='artifacts/phase04c/04c-f-final/close/preload-final.json'
+const file='artifacts/phase04c/04c-f-final/release/preload-final.json'
 const query='?phase04b=tile&phase04c-stream=on&phase04e=on'
 const rows=[]
 for(const mode of ['hit','failure','cancel']){

@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const root=process.env.F_FINAL?(process.env.F_FINAL==='close'?'artifacts/phase04c/04c-f-final/close/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/'
+const root=process.env.F_FINAL?(['close','release'].includes(process.env.F_FINAL)?'artifacts/phase04c/04c-f-final/'+process.env.F_FINAL+'/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/'
 const read=p=>JSON.parse(fs.readFileSync(root+p+'.json','utf8'))
 const save=(p,data)=>fs.writeFileSync(root+p+'.json',JSON.stringify(data,null,2)+'\n')
 const round=x=>+x.toFixed(2)
@@ -99,7 +99,7 @@ if(fs.existsSync(root+'cost')){
       }
     }
     assert.equal(index.length,310)
-    save('chunk-index',{runtime:['close','g3'].includes(process.env.F_FINAL)?process.env.RUNTIME_SHA:process.env.F_FINAL?'f66e7d9':'96a3309',key:['tile','id'],index})
+    save('chunk-index',{runtime:['close','release','g3'].includes(process.env.F_FINAL)?process.env.RUNTIME_SHA:process.env.F_FINAL?'f66e7d9':'96a3309',key:['tile','id'],index})
   }
   summary.cost={tiles:all.filter(x=>x.complete).length,rows:rows.length,buildings:sum(rows.map(x=>x.buildings)),failed:sum(rows.map(x=>x.failed)),
     over:Object.fromEntries(['triangles','drawCalls','workerBuild','wall'].map(k=>[k,rows.filter(x=>x.over[k]).length])),

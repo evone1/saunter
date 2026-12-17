@@ -1,7 +1,7 @@
 import {enter} from './benchmark-f.mjs'
 import {openTab,wait,writeJSON} from '../phase04a/cdp.mjs'
 import assert from 'node:assert/strict'
-const dir='artifacts/phase04c/04c-f-final/close/'
+const dir='artifacts/phase04c/04c-f-final/release/'
 const name=process.argv[2]??'reentry'
 const query='?phase04b=tile&phase04c-stream=on&phase04e=on'+(process.argv[3]??'')
 const t=await openTab(),rows=[]
