@@ -1,6 +1,6 @@
 // Focused diagnostic, independent of the formal uninstrumented 60 s measurements.
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
-const root=(process.env.F_FINAL?(process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/')
+const root=(process.env.F_FINAL?(process.env.F_FINAL==='close'?'artifacts/phase04c/04c-f-final/close/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/')
 const t=await openTab({width:1440,height:900})
 try{
   await t.navigate(BASE+'?phase04b=tile&phase04c-stream=on&phase04e=on')

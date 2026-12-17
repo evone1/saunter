@@ -8,11 +8,11 @@ import { isApprovedAsset, type EnvironmentManifest } from './environmentAssets'
 import { paintedCoast } from './artProfile'
 import { dressVegetationCardsSteps } from './vegetationCards'
 import { runSync } from './timeSlice'
-import { buildUtilityWires, type WirePole } from './utilityWires'
-import { buildGroundContact } from './groundContact'
+import { buildUtilityWiresSteps, type WirePole } from './utilityWires'
+import { buildGroundContactSteps } from './groundContact'
 import type { SlicePlant } from './streetSlice'
 import { addStreetCanopies } from './streetCanopy'
-import { addCanopyVegetation,canopyCellSize,canopyDistance,type TreeSupport } from './canopyVegetation'
+import { addCanopyVegetationSteps,canopyCellSize,canopyDistance,type TreeSupport } from './canopyVegetation'
 import type {MeadowQuality} from './artProfile'
 import type { BuildingAppearance } from './buildingAppearance'
 
@@ -505,7 +505,8 @@ export function* dressLandscapeSteps(root:THREE.Group,geo:Geography,structure:St
   }
 
   yield
-  const contact=buildGroundContact(root,geo,structure,[...use].flatMap(([id,items])=>{
+  let plantAt=performance.now()
+  const contact=yield* buildGroundContactSteps(root,geo,structure,[...use].flatMap(([id,items])=>{
     const hull=models.get(id)?.bounds
     if(!hull||['palm-distance','island-tree-distance','fishing-boat','grass-clump','sorrel'].includes(id))return []
     const size=hull.getSize(new THREE.Vector3())
@@ -515,13 +516,20 @@ export function* dressLandscapeSteps(root:THREE.Group,geo:Geography,structure:St
       return {x:p.x,n:p.n,radius:tree?.85:size.x*scale*.61+.2,depth:tree?.86:size.z*scale*.60+.2,heading:p.yaw}
     })
   }),profile.contact)
+  performance.measure('saunter:plant:contact',{start:plantAt})
   yield
-  const vegetation=addCanopyVegetation(root,geo,structure,manifest?.vegetationAtlases,vegetationTextures,
+  plantAt=performance.now()
+  const vegetation=yield* addCanopyVegetationSteps(root,geo,structure,manifest?.vegetationAtlases,vegetationTextures,
     treeSupports,palmSupports,isPaved,appearances,meadow)
+  performance.measure('saunter:plant:canopy',{start:plantAt})
   yield
+  plantAt=performance.now()
   const canopy=detailedCrowns?undefined:addStreetCanopies(root,geo,groves.filter(p=>p.kind==='tree'),cards.get('leaf'))
+  performance.measure('saunter:plant:street',{start:plantAt})
   yield
-  const wires=buildUtilityWires(root,geo,structure,poles,treeObstacles)
+  plantAt=performance.now()
+  const wires=yield* buildUtilityWiresSteps(root,geo,structure,poles,treeObstacles)
+  performance.measure('saunter:plant:wires',{start:plantAt});plantAt=performance.now()
   const grassMaterial=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:1})
   const wind={value:0}
   grassMaterial.onBeforeCompile=shader=>{
@@ -541,6 +549,7 @@ export function* dressLandscapeSteps(root:THREE.Group,geo:Geography,structure:St
   grassMesh.computeBoundingSphere()
   root.add(grassMesh)
   }
+  performance.measure('saunter:plant:grass',{start:plantAt})
   return {cardCounts:painted?.counts,vegetationStats:vegetation.stats,vegetationGround:treeSupports.map(({plant})=>plant),update:(seconds:number,overview:boolean,camera:THREE.Camera)=>{
     wind.value=seconds
     palmWind.value=seconds

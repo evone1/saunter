@@ -363,7 +363,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
       disposed=true
       for(const mesh of indexedSurfaces)disposeBoundsTree.call(mesh.geometry)
       collectMaterials(root)
-      root.traverse(node=>{if(node instanceof THREE.Mesh&&!node.userData.sharedGeometry)node.geometry.dispose()})
+      disposePart(root)
       for(const material of materialSet)material.dispose()
       environment.dispose()
       architecture.dispose()
@@ -377,7 +377,11 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     },
   }
   function disposePart(part:THREE.Object3D){
-    part.traverse(node=>{if(node instanceof THREE.Mesh&&!node.userData.sharedGeometry)node.geometry.dispose()})
+    part.traverse(node=>{
+      // Instanced attributes belong to the batch even when the model owns its geometry.
+      if(node instanceof THREE.InstancedMesh)node.dispose()
+      if((node instanceof THREE.Mesh||node instanceof THREE.Line||node instanceof THREE.Points)&&!node.userData.sharedGeometry)node.geometry.dispose()
+    })
   }
   return scene
 }

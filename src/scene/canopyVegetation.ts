@@ -26,7 +26,7 @@ const ranges:Record<Kind,number>={'broadleaf-crown':canopyDistance.tree,'broadle
   'broadleaf-side-cluster':68,'palm-single-frond':canopyDistance.palm,'creeping-vine-atlas':57}
 const isFrond=(kind:Kind)=>kind==='palm-frond'||kind==='palm-single-frond'
 
-export function addCanopyVegetation(root:THREE.Group,geo:Geography,structure:Structure,
+export function* addCanopyVegetationSteps(root:THREE.Group,geo:Geography,structure:Structure,
   atlas:Record<string,VegetationAtlas>|undefined,textures:Map<string,THREE.Texture>,
   trees:TreeSupport[],palms:TreeSupport[],isPaved:(p:Point)=>boolean,appearances:Map<number,BuildingAppearance>,quality?:MeadowQuality){
   const buckets=new Map<string,{kind:Kind;tier:Tier;leaves:Leaf[];cell?:[number,number]}>()
@@ -68,6 +68,7 @@ export function addCanopyVegetation(root:THREE.Group,geo:Geography,structure:Str
     if(textures.has(kind)){if(kind==='fern-cards')plantTotals.ferns++;else plantTotals.bougainvillea++}
   }
   for(const {plant:t,tips} of trees){
+    yield
     const ground=t.y??geo.height(t.x,t.n), seed=seedFor(t.x,t.n),owner='tree:'+seed
     crownCells.set(owner,[Math.floor(t.x/canopyCellSize),Math.floor(t.n/canopyCellSize)])
     const form=Math.floor(stableNoise(seed,81)*3)
@@ -100,6 +101,7 @@ export function addCanopyVegetation(root:THREE.Group,geo:Geography,structure:Str
   }
 
   for(const {plant:t,palmRoot} of palms){
+    yield
     if(!palmRoot)continue
     const seed=seedFor(t.x,t.n),owner='palm:'+seed
     crownCells.set(owner,[Math.floor(t.x/canopyCellSize),Math.floor(t.n/canopyCellSize)])
@@ -115,6 +117,7 @@ export function addCanopyVegetation(root:THREE.Group,geo:Geography,structure:Str
   }
 
   for(const b of structure.buildings){
+    yield
     if(!b.front||!appearances.has(b.id))continue
     const edge=b.front.index,a=b.ring[edge],c=b.ring[(edge+1)%b.ring.length]
     const length=Math.hypot(c[0]-a[0],c[1]-a[1]);if(length<4.2)continue
@@ -163,6 +166,7 @@ export function addCanopyVegetation(root:THREE.Group,geo:Geography,structure:Str
   const geometries=new Set<THREE.BufferGeometry>()
   const batches:{mesh:THREE.InstancedMesh;kind:Kind;tier:Tier;positions:Leaf[];cell?:[number,number]}[]=[]
   for(const {kind,tier,leaves,cell} of buckets.values()){
+    yield
     const texture=textures.get(kind)!, variants=Object.values(atlas![kind].cells)
     if(!variants.length)continue
     if(!materials.has(kind)){

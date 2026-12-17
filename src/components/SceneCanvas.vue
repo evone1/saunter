@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {uploadMips} from '../scene/streaming/mipUpload'
-import { onMounted,onBeforeUnmount,reactive,ref,shallowRef,watch } from 'vue'
+import { nextTick,onMounted,onBeforeUnmount,reactive,ref,shallowRef,watch } from 'vue'
 import * as THREE from 'three'
 import {feature} from '../scene/streaming/prepare'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -459,7 +459,36 @@ const frameDone=()=>yieldFrame(true)
 /** Compile shaders without blocking, then upload textures a few per frame. */
 async function prepareForDraw(object:THREE.Object3D,progress?:(done:number,total:number)=>void,isCurrent:()=>boolean=()=>true){
   const compileStart=performance.now()
-  try{await renderer.compileAsync(object,camera,scene)}catch(error){console.warn('Shader pre-compilation skipped',error)}
+  try{
+    if(feature('close-plant')&&object.name.startsWith('Phase 04A ')){
+      // Compile actual nodes with the scene lights, without reparenting or
+      // copying instanced attributes. The subtree stays detached until ready.
+      const draws:THREE.Object3D[]=[]
+      const seen=new Set<string>()
+      object.traverse(o=>{
+        if(!(o instanceof THREE.Mesh||o instanceof THREE.Line||o instanceof THREE.Points))return
+        const key=[o.type,o instanceof THREE.InstancedMesh,!!(o as THREE.InstancedMesh).instanceColor,
+          Object.keys(o.geometry.attributes).sort().join(','),
+          ...(Array.isArray(o.material)?o.material:[o.material]).map(m=>m.uuid)].join('/')
+        if(!seen.has(key)){seen.add(key);draws.push(o)}
+      })
+      let i=0,peak=0
+      while(i<draws.length){
+        await frameDone()
+        if(!isCurrent())return
+        const batch=new THREE.Group(),start=performance.now()
+        for(let n=0;n<4&&i<draws.length;n++)batch.children.push(draws[i++])
+        const ready=renderer.compileAsync(batch,camera,scene)
+        peak=Math.max(peak,performance.now()-start)
+        await ready
+      }
+      performance.measure('saunter:compile-peak:'+object.name,{start:compileStart,duration:peak})
+    }else{
+      const ready=renderer.compileAsync(object,camera,scene)
+      performance.measure('saunter:compile-submit:'+object.name,{start:compileStart})
+      await ready
+    }
+  }catch(error){console.warn('Shader pre-compilation skipped',error)}
   try{performance.measure(`saunter:prepare-compile:${object.name}`,{start:compileStart,end:performance.now()})}catch{/* optional */}
   const textures=new Set<THREE.Texture>()
   object.traverse(node=>{
@@ -476,6 +505,7 @@ async function prepareForDraw(object:THREE.Object3D,progress?:(done:number,total
     done++
     if(performance.now()-start>(feature('f5')?4:12)){progress?.(done,textures.size);await frameDone();start=performance.now()}
   }
+  performance.measure('saunter:prepare-total:'+object.name,{start:compileStart})
   progress?.(done,textures.size)
 }
 const streamStatus=ref('')
@@ -496,6 +526,7 @@ async function buildGeographicGridScene(){
   for(const entry of performance.getEntriesByType('measure')){
     if(entry.name.startsWith('saunter:'))performance.clearMeasures(entry.name)
   }
+  for(const mark of performance.getEntriesByType('mark'))if(mark.name.startsWith('saunter:'))performance.clearMarks(mark.name)
   const load=++gridLoad
   gridError.value=''
   loadStageLog.length=0
@@ -664,14 +695,18 @@ async function buildGridSceneData(load:number){
  finally{holdRender=false}
  if(!isCurrent()){return}
  setLoadStage('arrive')
+ const arriving=performance.now()
  await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
  if(!isCurrent())return
  markLoad('firstSceneFrame')
- await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
+ performance.measure('saunter:await-render-frame',{start:arriving})
+ if(!feature('close-ready'))await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
  if(!isCurrent())return
  markLoad('timeToExplore')
  Object.assign(loadView,{status:'ready',progress:1,background:true})
  publishLoad()
+ const readyAt=performance.now()
+ void nextTick(()=>{if(isCurrent())performance.measure('saunter:vue-ready',{start:readyAt})})
  const generation=assembled
  streamStatus.value=''
  let backgroundDone=false
@@ -820,7 +855,13 @@ function animate(timestamp=performance.now()){
    sun.shadow.needsUpdate=true
    sliceShadowUpdate=timestamp
  }
- homeGlobe?.tick(timestamp,dt);if(!holdRender)renderer.render(scene,camera);if(debugGIS.value&&props.mode==='grid'&&performance.now()-gridStatsTimer>400)updateGridDebugStats()
+ homeGlobe?.tick(timestamp,dt);if(!holdRender){
+   const first=loadView.status==='loading'&&loadMarks?.playerReady&&!loadMarks.firstSceneFrame
+   const submitted=performance.now()
+   renderer.render(scene,camera)
+   if(first)performance.measure('saunter:initial-render',{start:submitted})
+ }
+ if(debugGIS.value&&props.mode==='grid'&&performance.now()-gridStatsTimer>400)updateGridDebugStats()
 }
 function resize(){if(!host.value)return;const w=host.value.clientWidth,h=host.value.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();layoutHomeGlobe();geographicMap?.resize()}
 function down(e:PointerEvent){
