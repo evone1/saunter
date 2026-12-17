@@ -1,0 +1,816 @@
+{
+  "generatedBy": "scripts/phase04c/g3_atlas.py",
+  "date": "2026-12-17",
+  "inputs": {
+    "p04-trim-ironwork-v1": "a340f5bbea1aa05e98828f7978bdef1a33447a63efb6efe456ea15298aef2171",
+    "p04-card-swallowtail-ridge-v1": "6fc08d481e9c892f46d27a22ce54b1fc13d848fbf9c494641586e7717433b69d",
+    "p04-card-painted-beam-v1": "31a9395f0fc21cd9ca9ef6d7284b80be25d51a276979156990d6a696f5964578"
+  },
+  "bleed": {
+    "maxForeignWeight": {
+      "grille-vbar": 0.0,
+      "grille-hbar": 0.0,
+      "grille-floral": 0.0,
+      "rail-vbar": 0.0,
+      "rail-castiron": 0.0,
+      "rail-breezeblock": 0.0,
+      "ridge-swallowtail": 0.0,
+      "beam-painted": 0.0
+    },
+    "perLevel": {
+      "grille-vbar": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grille-hbar": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grille-floral": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rail-vbar": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rail-castiron": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rail-breezeblock": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ridge-swallowtail": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "beam-painted": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pass": true
+  },
+  "wrapSeams": {
+    "grille-vbar": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 2,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 3,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 4,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 5,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 6,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      }
+    ],
+    "grille-hbar": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 2,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 3,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 4,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 5,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 6,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      }
+    ],
+    "grille-floral": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 2,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 3,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 4,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 5,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 6,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      }
+    ],
+    "rail-vbar": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 2,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 3,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 4,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 5,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 6,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      }
+    ],
+    "rail-castiron": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 2,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 3,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 4,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 5,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 6,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      }
+    ],
+    "rail-breezeblock": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 2,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 3,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 4,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 5,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 6,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      }
+    ],
+    "beam-painted": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 2,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 3,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 4,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 5,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 6,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      }
+    ]
+  },
+  "wrapSeamsV1Ironwork": {
+    "grille-vbar": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 2,
+        "aligned": false,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 3,
+        "aligned": false,
+        "meanAbs": 20.325,
+        "seamRatio": 0.774
+      },
+      {
+        "level": 4,
+        "aligned": false,
+        "meanAbs": 3.25,
+        "seamRatio": 0.073
+      },
+      {
+        "level": 5,
+        "aligned": false,
+        "meanAbs": 2.804,
+        "seamRatio": 0.12
+      },
+      {
+        "level": 6,
+        "aligned": false,
+        "meanAbs": 2.113,
+        "seamRatio": 0.167
+      }
+    ],
+    "grille-hbar": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 2,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 3,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 4,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 5,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 6,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      }
+    ],
+    "grille-floral": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": false,
+        "meanAbs": 3.654,
+        "seamRatio": 0.793
+      },
+      {
+        "level": 2,
+        "aligned": false,
+        "meanAbs": 9.965,
+        "seamRatio": 1.216
+      },
+      {
+        "level": 3,
+        "aligned": false,
+        "meanAbs": 30.496,
+        "seamRatio": 2.28
+      },
+      {
+        "level": 4,
+        "aligned": false,
+        "meanAbs": 15.713,
+        "seamRatio": 0.905
+      },
+      {
+        "level": 5,
+        "aligned": false,
+        "meanAbs": 5.414,
+        "seamRatio": 0.349
+      },
+      {
+        "level": 6,
+        "aligned": false,
+        "meanAbs": 0.065,
+        "seamRatio": 0.012
+      }
+    ],
+    "rail-vbar": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": false,
+        "meanAbs": 4.52,
+        "seamRatio": 0.652
+      },
+      {
+        "level": 2,
+        "aligned": false,
+        "meanAbs": 3.999,
+        "seamRatio": 0.306
+      },
+      {
+        "level": 3,
+        "aligned": false,
+        "meanAbs": 27.888,
+        "seamRatio": 1.256
+      },
+      {
+        "level": 4,
+        "aligned": false,
+        "meanAbs": 16.866,
+        "seamRatio": 0.569
+      },
+      {
+        "level": 5,
+        "aligned": false,
+        "meanAbs": 11.332,
+        "seamRatio": 0.534
+      },
+      {
+        "level": 6,
+        "aligned": false,
+        "meanAbs": 0.419,
+        "seamRatio": 0.071
+      }
+    ],
+    "rail-castiron": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": false,
+        "meanAbs": 3.854,
+        "seamRatio": 0.547
+      },
+      {
+        "level": 2,
+        "aligned": false,
+        "meanAbs": 8.623,
+        "seamRatio": 0.725
+      },
+      {
+        "level": 3,
+        "aligned": false,
+        "meanAbs": 26.719,
+        "seamRatio": 1.498
+      },
+      {
+        "level": 4,
+        "aligned": false,
+        "meanAbs": 18.233,
+        "seamRatio": 0.843
+      },
+      {
+        "level": 5,
+        "aligned": false,
+        "meanAbs": 0.52,
+        "seamRatio": 0.026
+      },
+      {
+        "level": 6,
+        "aligned": false,
+        "meanAbs": 5.798,
+        "seamRatio": 0.529
+      }
+    ],
+    "rail-breezeblock": [
+      {
+        "level": 0,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 1,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 2,
+        "aligned": true,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 3,
+        "aligned": false,
+        "meanAbs": 0.0,
+        "seamRatio": 0.0
+      },
+      {
+        "level": 4,
+        "aligned": false,
+        "meanAbs": 18.872,
+        "seamRatio": 0.354
+      },
+      {
+        "level": 5,
+        "aligned": false,
+        "meanAbs": 7.964,
+        "seamRatio": 0.227
+      },
+      {
+        "level": 6,
+        "aligned": false,
+        "meanAbs": 6.241,
+        "seamRatio": 0.254
+      }
+    ]
+  },
+  "ridgeAlphaThreshold": {
+    "coverageAt0.5": 0.39724,
+    "coverageAt0.3": 0.40163,
+    "relativeChangePct": 1.106,
+    "semiTransparentShare": 0.03239
+  },
+  "ironTexelDensityChangePct": {
+    "grille-vbar": [
+      -7.2,
+      0.0
+    ],
+    "grille-hbar": [
+      0.0,
+      -1.5
+    ],
+    "grille-floral": [
+      0.3,
+      0.0
+    ],
+    "rail-vbar": [
+      0.9,
+      0.0
+    ],
+    "rail-castiron": [
+      -8.8,
+      0.0
+    ],
+    "rail-breezeblock": [
+      -7.0,
+      0.0
+    ]
+  },
+  "ironAlphaThreshold": {
+    "grille-vbar": {
+      "coverageAt0.5": 0.34703,
+      "coverageAt0.3": 0.35598,
+      "relativeChangePct": 2.58,
+      "semiTransparentShare": 0.08533
+    },
+    "grille-hbar": {
+      "coverageAt0.5": 0.30817,
+      "coverageAt0.3": 0.32206,
+      "relativeChangePct": 4.509,
+      "semiTransparentShare": 0.08524
+    },
+    "grille-floral": {
+      "coverageAt0.5": 0.28792,
+      "coverageAt0.3": 0.2982,
+      "relativeChangePct": 3.573,
+      "semiTransparentShare": 0.07707
+    },
+    "rail-vbar": {
+      "coverageAt0.5": 0.32227,
+      "coverageAt0.3": 0.33397,
+      "relativeChangePct": 3.629,
+      "semiTransparentShare": 0.07627
+    },
+    "rail-castiron": {
+      "coverageAt0.5": 0.47094,
+      "coverageAt0.3": 0.48768,
+      "relativeChangePct": 3.555,
+      "semiTransparentShare": 0.10719
+    },
+    "rail-breezeblock": {
+      "coverageAt0.5": 0.71746,
+      "coverageAt0.3": 0.73166,
+      "relativeChangePct": 1.979,
+      "semiTransparentShare": 0.08584
+    }
+  },
+  "vsPublishedV1": {
+    "ironworkMeanAbsRGB_visible": 2.048,
+    "ironworkMeanAbsAlpha": 0.245,
+    "ridgeMeanAbsRGB_visible": 3.645,
+    "ridgeMeanAbsAlpha": 0.12,
+    "beamMeanAbsRGB": 2.544,
+    "note": "v1 files are WebP q90; differences of a few levels are encoding noise, not different art"
+  },
+  "mipAlphaScale": {
+    "grille-vbar": [
+      1.012,
+      1.029,
+      1.018,
+      1.121,
+      1.216,
+      1.225
+    ],
+    "grille-hbar": [
+      1.0,
+      1.0,
+      1.275,
+      1.0,
+      1.466,
+      1.421
+    ],
+    "grille-floral": [
+      1.106,
+      1.0,
+      1.0,
+      1.0,
+      1.119,
+      1.5
+    ],
+    "rail-vbar": [
+      1.0,
+      1.0,
+      1.0,
+      1.145,
+      1.197,
+      1.423
+    ],
+    "rail-castiron": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rail-breezeblock": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ridge-swallowtail": [
+      1.0,
+      1.0,
+      1.101,
+      1.0,
+      1.005,
+      1.002
+    ],
+    "beam-painted": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}

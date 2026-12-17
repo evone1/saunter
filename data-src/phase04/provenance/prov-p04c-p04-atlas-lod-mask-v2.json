@@ -1,0 +1,53 @@
+{
+  "$type": "AssetProvenance",
+  "id": "prov-p04c-p04-atlas-lod-mask-v2",
+  "assetKind": "produced-work",
+  "inputs": [
+    {
+      "kind": "model-output",
+      "id": "texture:p04-trim-ironwork-v1 (accepted AI-generated TextureAsset; rebuilt from its incoming original)",
+      "license": "project-owned"
+    },
+    {
+      "kind": "model-output",
+      "id": "texture:p04-card-swallowtail-ridge-v1 (accepted AI-generated TextureAsset; rebuilt from its incoming original)",
+      "license": "project-owned"
+    },
+    {
+      "kind": "model-output",
+      "id": "texture:p04-card-painted-beam-v1 (accepted AI-generated TextureAsset; rebuilt from its incoming original)",
+      "license": "project-owned"
+    }
+  ],
+  "licenseChain": [
+    "project-owned"
+  ],
+  "outputLicense": "project-owned",
+  "attribution": "Deterministic composite of three accepted AI-generated textures (see derivedFrom). Not a photograph of any real place.",
+  "tools": [
+    {
+      "name": "saunter-phase04c-g3-atlas",
+      "version": "scripts/phase04c/g3_atlas.py",
+      "license": "project-owned",
+      "kind": "deterministic"
+    }
+  ],
+  "aiUsed": true,
+  "aiFields": [
+    "texture"
+  ],
+  "generation": {
+    "service": "none (composite); generation facts of each input are in its own provenance record",
+    "promptStatus": "requested-spec-only",
+    "requestedPrompt": "not applicable: no new image was generated; see the provenance of p04-trim-ironwork-v1, p04-card-swallowtail-ridge-v1, p04-card-painted-beam-v1",
+    "dateStatus": "missing",
+    "referenceImages": "none"
+  },
+  "createdAt": "2026-12-17",
+  "createdBy": "Claude Code (scripts/phase04c/g3_atlas.py)",
+  "reviewedBy": "Claude Code (Phase 04C-G3 atlas composition + metric acceptance; user acceptance pending)",
+  "reviewedAt": "2026-12-17",
+  "notes": [
+    "No new AI generation. Prompts, dates and C2PA facts stay with the three input records; nothing is copied or reconstructed here."
+  ]
+}

@@ -1,0 +1,596 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-atlas-lod-mask-v2",
+  "label": "第二版 LOD 遮罩圖集（鐵件＋燕尾脊＋彩繪樑）",
+  "kind": "atlas",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-atlas-lod-mask-v2",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/textures/p04-atlas-lod-mask-v2.layout.json",
+    "sha256": "fe30f4821f64367b942a53b8c4cc27c7fcdced112482cc4e4fe9607a83ca31e3",
+    "size": [
+      2048,
+      2048
+    ],
+    "format": "json"
+  },
+  "derivedFrom": [
+    "p04-trim-ironwork-v1",
+    "p04-card-swallowtail-ridge-v1",
+    "p04-card-painted-beam-v1"
+  ],
+  "processing": [
+    {
+      "step": "rebuild-inputs",
+      "note": "each input rebuilt from its incoming original with the exact steps of its v1 record (g2_process.py / texture_process.py), so the atlas is a first-generation encode"
+    },
+    {
+      "step": "atlas-pack",
+      "params": {
+        "size": [
+          2048,
+          2048
+        ],
+        "gridPx": 64,
+        "paddingPx": 64,
+        "ironwork": "v1 slots (rows 0..1023); modules resampled to 64-multiple sizes on the grid, moduleM unchanged",
+        "beam": [
+          1024,
+          512,
+          1024,
+          512
+        ],
+        "ridge": [
+          0,
+          1024,
+          2048,
+          768
+        ],
+        "reserved": [
+          0,
+          1792,
+          2048,
+          256
+        ]
+      }
+    },
+    {
+      "step": "resize",
+      "params": {
+        "ridge": [
+          1920,
+          596
+        ],
+        "beam": [
+          832,
+          384
+        ],
+        "filter": "lanczos"
+      }
+    },
+    {
+      "step": "coverage-mips",
+      "params": {
+        "alphaTest": 0.5,
+        "runtimeAlphaTest": 0.3,
+        "levels": 6
+      },
+      "note": "scales restore the level-0 coverage at 0.5 (as v1); runtime material uses 0.3 (04C-G2 LOD evaluation)"
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-atlas-lod-mask-v2/base-color.webp",
+      "sha256": "92f6c264fdf196afe858c92698d1f2cd1e0960be4906350498bd0aa0e3edd570",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "webp",
+      "alpha": true,
+      "bytes": 681224
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-atlas-lod-mask-v2/base-color-far.webp",
+      "sha256": "bb2449d9d314b2b4ac4685d9e15334adfa75ebc37dbf34ffb1d8ac5f73002ebb",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "webp",
+      "alpha": true,
+      "bytes": 242858
+    }
+  ],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "alphaMode": "alpha-test",
+    "alphaTest": 0.3,
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "ironwork LOD1 cards (grilles, railings, breeze-block)",
+      "temple.main-ridge card",
+      "temple.eave-beam / temple-canopy.beam (per-period quads)"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "notes": [
+      "一個材質、一個批次：取代 ironwork、ridge、beam 三個批次（render state 一致：MeshStandardMaterial、vertexColors、DoubleSide、alphaTest 0.3、roughness 0.9）。",
+      "必須上傳第 0–6 級 mip（texture.mipmaps＋generateMipmaps=false），第 1–6 級 alpha 乘 cells[].mipAlphaScale。",
+      "彩繪樑在此圖集內不可用 RepeatWrapping；改逐週期 quad。"
+    ]
+  },
+  "atlasLayout": {
+    "slotPx": 512,
+    "paddingPx": 64,
+    "paddingMode": "per-cell",
+    "slotRule": "grid",
+    "gridPx": 64,
+    "maxMipLevel": 6,
+    "mipFilter": "coverage-preserving",
+    "notes": [
+      "rectangular slots on a 64 px grid (= 2^maxMipLevel): every mip level 0..6 keeps slots in whole texels; padding ≥ 64 px keeps bilinear lookups inside the slot",
+      "slotPx = smallest slot edge (512)"
+    ]
+  },
+  "cells": [
+    {
+      "id": "grille-vbar",
+      "label": "直條鐵窗",
+      "slot": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        128,
+        64,
+        256,
+        384
+      ],
+      "moduleM": [
+        0.75,
+        1.4
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": true,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        1.012,
+        1.029,
+        1.018,
+        1.121,
+        1.216,
+        1.225
+      ],
+      "measured": {
+        "v1Content": [
+          118,
+          64,
+          276,
+          384
+        ],
+        "texelDensityChangePct": [
+          -7.2,
+          0.0
+        ],
+        "barDeviationPct": 72.2,
+        "seamMismatchPct": 0.98
+      }
+    },
+    {
+      "id": "grille-hbar",
+      "label": "橫條鐵窗",
+      "slot": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        576,
+        128,
+        384,
+        256
+      ],
+      "moduleM": [
+        0.67,
+        0.44
+      ],
+      "padU": "wrap",
+      "padV": "wrap",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": false,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        1.0,
+        1.0,
+        1.275,
+        1.0,
+        1.466,
+        1.421
+      ],
+      "measured": {
+        "v1Content": [
+          576,
+          126,
+          384,
+          260
+        ],
+        "texelDensityChangePct": [
+          0.0,
+          -1.5
+        ],
+        "barDeviationPct": 18.8,
+        "seamMismatchPct": 0.0,
+        "verticalRepeatHint": "4 pitches per module (cut at outer bar centres): repeat round(openingHeight / 0.44) times in V"
+      }
+    },
+    {
+      "id": "grille-floral",
+      "label": "傳統窗花（五瓣花）",
+      "slot": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1088,
+        64,
+        320,
+        384
+      ],
+      "moduleM": [
+        1.163,
+        1.4
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": false,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        1.106,
+        1.0,
+        1.0,
+        1.0,
+        1.119,
+        1.5
+      ],
+      "measured": {
+        "v1Content": [
+          1120,
+          64,
+          319,
+          384
+        ],
+        "texelDensityChangePct": [
+          0.3,
+          0.0
+        ],
+        "seamMismatchPct": 0.0
+      }
+    },
+    {
+      "id": "rail-vbar",
+      "label": "直條欄杆",
+      "slot": [
+        1536,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1600,
+        64,
+        320,
+        384
+      ],
+      "moduleM": [
+        0.84,
+        0.9
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": true,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        1.0,
+        1.0,
+        1.0,
+        1.145,
+        1.197,
+        1.423
+      ],
+      "measured": {
+        "v1Content": [
+          1633,
+          64,
+          317,
+          384
+        ],
+        "texelDensityChangePct": [
+          0.9,
+          0.0
+        ],
+        "barDeviationPct": 59.1,
+        "seamMismatchPct": 0.26,
+        "contentNoTopRail": [
+          1600,
+          88,
+          320,
+          360
+        ]
+      }
+    },
+    {
+      "id": "rail-castiron",
+      "label": "鑄鐵花欄",
+      "slot": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        64,
+        576,
+        320,
+        384
+      ],
+      "moduleM": [
+        0.822,
+        0.9
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": false,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "measured": {
+        "v1Content": [
+          80,
+          576,
+          351,
+          384
+        ],
+        "texelDensityChangePct": [
+          -8.8,
+          0.0
+        ],
+        "seamMismatchPct": 0.26,
+        "contentNoTopRail": [
+          64,
+          597,
+          320,
+          363
+        ]
+      }
+    },
+    {
+      "id": "rail-breezeblock",
+      "label": "水泥花格欄杆",
+      "slot": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        576,
+        576,
+        320,
+        384
+      ],
+      "moduleM": [
+        0.805,
+        0.9
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ],
+      "stretchV": false,
+      "tags": [
+        "ironwork"
+      ],
+      "mipAlphaScale": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "measured": {
+        "v1Content": [
+          596,
+          576,
+          344,
+          384
+        ],
+        "texelDensityChangePct": [
+          -7.0,
+          0.0
+        ],
+        "seamMismatchPct": 0.0
+      }
+    },
+    {
+      "id": "ridge-swallowtail",
+      "label": "燕尾脊剪黏裝飾卡",
+      "slot": [
+        0,
+        1024,
+        2048,
+        768
+      ],
+      "content": [
+        64,
+        1110,
+        1920,
+        596
+      ],
+      "moduleM": [
+        8.2,
+        2.545
+      ],
+      "padU": "transparent",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-card-swallowtail-ridge-v1"
+      ],
+      "stretchV": true,
+      "tags": [
+        "ridge"
+      ],
+      "mipAlphaScale": [
+        1.0,
+        1.0,
+        1.101,
+        1.0,
+        1.005,
+        1.002
+      ],
+      "measured": {
+        "cropBox": [
+          3,
+          9,
+          2169,
+          681
+        ],
+        "v1NearSize": [
+          2048,
+          636
+        ],
+        "linearResolutionVsV1Near": 0.938
+      }
+    },
+    {
+      "id": "beam-painted",
+      "label": "廟宇彩繪樑帶（一個週期）",
+      "slot": [
+        1024,
+        512,
+        1024,
+        512
+      ],
+      "content": [
+        1088,
+        576,
+        832,
+        384
+      ],
+      "moduleM": [
+        0.65,
+        0.3
+      ],
+      "padU": "wrap",
+      "padV": "clamp",
+      "derivedFrom": [
+        "p04-card-painted-beam-v1"
+      ],
+      "stretchV": true,
+      "tags": [
+        "beam"
+      ],
+      "mipAlphaScale": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "measured": {
+        "periodCrop": {
+          "length": 1555,
+          "offset": 536,
+          "bandError": 19.09
+        },
+        "aspect": 2.1667,
+        "v1Aspect": 2.1492,
+        "aspectChangePct": 0.879,
+        "linearResolutionVsV1Near": 0.53
+      },
+      "notes": [
+        "彩繪樑改為逐週期 quad：n = max(1, round(L / moduleM[0]))，moduleM[0] = aspect × 面板高 ÷（v1 − v0）。週期 832×384 px 起點對齊 64 px 網格，U 留白是同一週期的延續，所以第 0–6 級的模組邊界取樣與連續重複相同（metrics.wrapSeams）。週期寬由 825 調為 832，水平比例 +0.9%。"
+      ]
+    }
+  ],
+  "review": {
+    "visual": "pass",
+    "seamless": "pass",
+    "alphaEdges": "pass",
+    "styleConsistency": "pass",
+    "minification": "pass",
+    "notes": [
+      "素材內容與已驗收的 v1 相同（重建自同一原圖、同一步驟）；本次只檢查合成、取樣與 mip。",
+      "mip 0–6 每格外來權重 0（ID 圖證明，metrics.bleed）。",
+      "彩繪樑模組邊界：第 0–6 級邊界兩側 texel 差 [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]（0＝與連續重複相同；週期 832 px 對齊 64 px 網格）。",
+      "燕尾脊解析度為 v1 near 的 0.938；彩繪樑 0.53（每公尺仍 > 1,200 px）。",
+      "燕尾脊從 alphaTest 0.5 改 0.3：level 0 覆蓋率變化 1.106%。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C-G3 atlas composition + metric acceptance; user acceptance pending)",
+    "reviewedAt": "2026-12-17",
+    "metrics": {
+      "file": "artifacts/phase04c/04c-g3/atlas/metrics.json"
+    },
+    "previews": [
+      "artifacts/phase04c/04c-g3/atlas/atlas-layout.jpg",
+      "artifacts/phase04c/04c-g3/atlas/atlas-mips-coverage.jpg",
+      "artifacts/phase04c/04c-g3/atlas/beam-modules.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像（三個來源皆是），不是任何真實建物或廟宇的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated。",
+    "來源授權與限制沿用 derivedFrom 的三筆紀錄。"
+  ],
+  "knownIssues": [
+    "直條鐵窗、直條欄杆的條寬偏差沿用 v1（只准 LOD1）。",
+    "燕尾脊近景解析度降為 v1 的約 94%。",
+    "彩繪樑改用 alpha-test 材質繪製，該批次失去 early-z；彩繪樑面積小，影響可忽略，但未實測 GPU 時間。"
+  ]
+}

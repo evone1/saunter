@@ -1,0 +1,39 @@
+{
+ "status": "DRAFT for Codex review (04C-G3). Not applied: data-src/phase04/chunks/*.json, the schema and export-chunks.mjs are unchanged.",
+ "why": "SceneChunk.estimate holds one model (triangles, buildMs, drawCalls). F4 measured near + massing only; the LOD versions need separate fields so the gate can check each tier against the SAME budgets.",
+ "proposal": {
+  "SceneChunk.estimate (unchanged fields kept)": {
+   "triangles": "int (v0 full, as today)",
+   "buildMs": "number",
+   "drawCalls": "int"
+  },
+  "SceneChunk.estimate.versions (new, optional)": {
+   "v0-full": {
+    "triangles": "int",
+    "drawCalls": "int",
+    "vertexBytes": "int",
+    "workerMs": "number"
+   },
+   "v2-near": "{ same fields }",
+   "v5-mid": "{ same fields; drawCalls under the declared batch rule }"
+  },
+  "SceneChunk.estimate.batchRule (new, optional)": "enum 'none' | 'C1' | 'C3' | 'C3M' — the merge rule the drawCalls of v2-near / v5-mid assume (docs/phase-04c-g3-atlas.md)",
+  "SceneChunk.estimate.calibration (new, optional)": {
+   "source": "F4 d537209 (runtime 96a3309)",
+   "workerScale": "number (p50 measured/Node)",
+   "drawCallDelta": "int (measured − model for v0)"
+  },
+  "SceneChunkIndex.sharedTextures (new, optional)": "['p04-trim-window-framed-v1', 'p04-atlas-lod-mask-v2'] — scene-level, ref-counted; never summed per chunk"
+ },
+ "budgetsUnchanged": {
+  "triangles": 160000,
+  "drawCalls": 16,
+  "buildMs": 300
+ },
+ "gateRules": [
+  "each declared version must satisfy drawCalls <= 16 and triangles <= 160000 on its own",
+  "workerMs > 300 is a warning until Codex confirms the measurement protocol (single diagnostic run)",
+  "chunkId, groupId and buildings[] must be byte-identical to the current index"
+ ],
+ "compatibility": "additive and optional: current readers ignore unknown fields only if the schema allows them — today SceneChunk.estimate has additionalProperties false, so the schema change and the exporter must ship together after Codex agrees"
+}
