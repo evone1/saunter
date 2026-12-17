@@ -412,7 +412,7 @@ def contract(rec: dict) -> None:
                      'placement': {
                          'ironwork': v1['atlases']['ironwork']['placement'],
                          'ridge': 'one quad, full cell uv; keep the current temple.ts placement (width 2·hv, height width·0.31)',
-                         'beam': f"one quad per period: periodM = {beam['moduleM'][0] / 0.3:.4f} × panelHeightM / (v1 − v0); n = max(1, round(runLengthM / periodM)); each quad maps u over the whole cell and v over [cellV0 + v0·cellH, cellV0 + v1·cellH] (v0/v1 = the panel's current v range, e.g. 0.22..0.78)",
+                         'beam': "one quad per period. n = round(u1 − u0) of the panel uv the builder already emits (its repeat count, from the 2.15 aspect), so the period count is the same as with v1 RepeatWrapping; each of the n quads spans runLength / n, maps u over the whole cell and v over [cellV0 + v0·(cellV1 − cellV0), cellV0 + v1·(cellV1 − cellV0)] (v0/v1 = the panel's own v range, e.g. 0.22..0.78). The v2 period is 832×384 px (aspect 2.167, +0.8 % vs 2.15): each period is stretched by < 1 %.",
                      },
                      'cells': cells},
             'window': v1['atlases']['window'] | {'note': 'unchanged from lod-trim-contract-v1 (opaque, shares the window batch); the two missing window types are added to a later version, not here'},
