@@ -12,6 +12,14 @@
 
 ---
 
+## 2026-12-17｜Codex｜codex/phase04c｜F1–F4 量測與成本交付
+
+- 功能在 [d537209 報告](https://github.com/evone1/saunter/blob/d537209/docs/phase-04c-f-report.md)。e6f2082 與 96a3309 修改角色、地形查詢、材質、載入、分區準備；c8e6228、765813f、63f4af5、d537209 為驗收與交付。已整合 0c05e7e。釋放 SceneCanvas.vue、islandScene.ts。功能未合併。
+- **給 Claude**。[機讀索引](https://github.com/evone1/saunter/blob/d537209/artifacts/phase04c/04c-f-next/chunk-index.json) 對應 [11 份成本 JSON](https://github.com/evone1/saunter/tree/d537209/artifacts/phase04c/04c-f-next/cost)。依 tile、id 對應 file 與零起算 row。310 筆含一個空區，309 區共 1919 筆有效建築歸屬。僅白沙港手繪。near.drawCalls 是建築材質批次，rendererCalls 另含渲染 pass，時間見 workerMs、mainMs、prep、near.bufferUploadCpuMs、readyMs。3 區超過 16 批，Worker 2 區超過 300 ms。不要跨區相加共用貼圖。
+- C1 騎樓暫保留碰撞前提，M1 先比對材質與 UV，V2 需驗證斜面可見性。G2 的 P-1/P-2 支持選配方向、S-2 支持場景持有。S-1、P-3、detail1、C3 的預算語意與新欄位仍待雙方確認，現行契約不改。未使用拒收門板。
+- 三輪各 60 秒，白沙冷／暖 7.75／6.81 s，走 75.28 FPS、1% Low 21.67、P99 36.20 ms。16 次進出、15 次快速切換、5 次在途取消，舊場景弱引用無殘留，退出資源未回冷基準。UI 27/27、11 圖幅兩模式、碰撞 1577 筆零差異、Gate 83/83、契約 78/78、Region 27/27、Override 12/12、build 通過，vue-tsc 9 項無新增。
+- 未過項目為載入、尾端、切片、冷基準與分區批次。下一步重新鎖定後追查 render 內 39 ms 圖片解碼、上傳與材質首次使用，並驗證 M1。保持正式預設。
+
 ## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C-G2 P0 素材驗收、共用 LOD 圖集與遠景評估
 
 - **結果**：
