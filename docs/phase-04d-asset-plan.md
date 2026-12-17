@@ -12,7 +12,7 @@
 | 幾何 | `src/scene/phase04b/{kit,building,temple}.ts` | Codex | 4 種模組（townhouse、shed、shelter、temple）：層數、騎樓、陽台、鐵窗、鐵捲門、屋頂水塔與樓梯間、冷氣、遮陽 |
 | 正式預設 | `architecture.ts`、`buildingFacades.ts`、`facadeArt.ts`、`residentialDetail.ts` 等 | Codex | 舊版立面；210 m 外或俯瞰時只顯示外殼 |
 | 串流（候選） | `streaming/*`（`codex/phase04c`，未合併） | Codex | LOD0 40 m、LOD1 至 150 m、其外為量體盒 |
-| 地表 | `surfaces.ts`、`materials.ts`、`groundArt.ts`、`phase04b/forecourt.ts` | Codex | 逐頂點分類；前庭只有 04E 原型 |
+| 地表 | `surfaces.ts`、`materials.ts`、`groundArt.ts`、`phase04b/forecourt.ts` | Codex | 逐頂點分類；`livingSurfaces.ts` 加入口鋪面（有門才加）與市區路肩 0.58 m＋排水溝 0.18 m；連續前庭只在 04E 原型 |
 
 ### 1.2 已通過 Asset Gate 的貼圖（`data-src/phase04/texture-assets/`，ready）
 
@@ -32,6 +32,12 @@
 | 模型 ready | palm、planter、planter-concrete、scooter、bicycle、utility-pole、street-sign、mailbox、bench、water-tank、air-conditioner、garden-wall、fishing-boat、port-fixture、shore-boulder（×3 型）、palm-distance、island-tree-distance、palm-slice |
 | 模型 placeholder／missing | island-tree、coastal-shrub、sorrel、street-lamp（placeholder）；grass-clump、wildflower（missing） |
 | 植栽圖集 | 12 組：闊葉、棕櫚、藤蔓、九重葛、蕨、草葉、路邊雜草、野花等 |
+
+Codex 在 `codex/phase04d-0`（未合併）的 `phase-04d-hybrid-building-pipeline.md` 已提出混合模組方案：
+- Three.js 保留足跡、牆洞、樓層、屋面、碰撞與遠景量體；
+- Blender 只做可重用的截面、轉角、端部與特殊構件，以 Socket／Anchor 對接。
+
+本文件 §3 的第 2 類（GLB 模組）沿用該方案的接點規則，不另訂一套；首件建議（拜亭柱頭、一般住宅窗框）待使用者確認示範區後排序。
 
 ## 2. 問題拆解
 

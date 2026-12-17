@@ -1,6 +1,6 @@
 # Phase 04D-0：地表語意分類提案
 
-日期 2026-12-18。這是提案，未接執行期。`scripts/phase04d/gis_audit.py` 依本文件的規則產生提案圖（`artifacts/phase04d/04d-0/semantic-3826-E186000-N2472000.png`、`evidence-*.png`、`island-evidence.png`），推估類別在圖上以斜線標示。
+日期 2026-12-18。這是提案，未接執行期。`scripts/phase04d/gis_audit.py` 依本文件的規則產生提案圖（`artifacts/phase04d/04d-0/semantic-3826-E186000-N2472000.jpg`、`evidence-*.jpg`、`island-evidence.jpg`），推估類別在圖上以斜線標示。
 
 ## 1. 原則
 
@@ -105,5 +105,5 @@
 | 白名單外的 OSM 面一律變草 | 全部對應到 S05–S14 |
 | `area=yes` 的行人區被當成道路線 | 改為面（S06） |
 | 未知 → 草 | 未知 → S30／S31，用中性底色，並在除錯圖顯示 |
-| 前庭只在 04E 原型、廟周邊 204 m 內 | S20 規則化，用在所有圖幅（不依建物 ID） |
+| 入口鋪面只在有門的開間（`livingSurfaces.ts`）；連續前庭只在 04E 原型、廟周邊 204 m 內 | S20 規則化成整段臨街面，用在所有圖幅（不依建物 ID）；既有入口鋪面保留為 S20 內的細節 |
 | 港邊 15 m、海岸 30 m | 保留為 S22、S23，但標成 inferred |

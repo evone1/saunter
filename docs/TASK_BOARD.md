@@ -31,7 +31,7 @@
 
 | ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
 |---|---|---|---|---|---|---|---|
-| 04D-0 | 地理資料診斷與示範街區設計：11 圖幅 Layer01–03 稽核、問題成因 A–F 判定、地表語意分類提案、示範區與港口候選、美術驗收規格、資產規劃。**只做離線診斷，不改執行期與正式預設** | Claude | 完成（[計畫](phase-04d-plan.md)、[GIS 稽核](phase-04d-gis-audit.md)、[語意](phase-04d-surface-semantics.md)、[示範區](phase-04d-pilot-area.md)、[美術](phase-04d-art-direction.md)、[資產](phase-04d-asset-plan.md)；全島 71.2% 陸地執行期為草 fallback；驗收規格 D1–D8 待 Codex 確認） | develop 5e43d8d | `scripts/phase04d/`、`artifacts/phase04d/`、`docs/phase-04d-*.md` | — | `claude/phase04d` |
+| 04D-0 | 地理資料診斷與示範街區設計：11 圖幅 Layer01–03 稽核、問題成因 A–F 判定、地表語意分類提案、示範區與港口候選、美術驗收規格、資產規劃。**只做離線診斷，不改執行期與正式預設** | Claude | 完成（[計畫](phase-04d-plan.md)、[GIS 稽核](phase-04d-gis-audit.md)、[語意](phase-04d-surface-semantics.md)、[示範區](phase-04d-pilot-area.md)、[美術](phase-04d-art-direction.md)、[資產](phase-04d-asset-plan.md)；全島 70.1–71.2% 陸地執行期為草 fallback；與 Codex `codex/phase04d-0` 渲染診斷互補，路徑不重疊；驗收規格 D1–D8 待 Codex 確認） | develop 5e43d8d | `scripts/phase04d/`、`artifacts/phase04d/`、`docs/phase-04d-*.md` | — | `claude/phase04d` |
 | 04D-1a | 地表語意資料層：`SurfaceSemanticsTile` schema、匯出、Gate；`PilotArea` 與相機組；catalog 白名單擴充提案 | Claude | 待辦（等 U-05～U-08） | 04D-0 | `data-src/phase04/**`、`scripts/phase04/**`、`scripts/phase04d/` | — | `claude/phase04d` |
 | 04D-1b | 執行期：語意遮罩取代逐頂點分類、未知地表中性底色、建物道路交界；限 `?phase04d=pilot` | Codex | 待辦（等 04D-1a 與 Codex 確認 D1–D8） | 04D-1a | `surfaces.ts`、`materials.ts`、`groundArt.ts`、`forecourt.ts`；`islandScene.ts` 需先登記 | 待登記 | `codex/*` |
 | 04C-G5 | 04C 遺留：遮罩直條 L5 實測 0.375 vs checkVector 0.3646（差 0.0104），對照編碼前後 alpha | Claude | 待辦 | 04C-G4 | `scripts/phase04c/final_assets.py`、遮罩 v3 紀錄 | — | `claude/phase04d` |

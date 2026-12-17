@@ -17,8 +17,8 @@
 - **範圍**：只做離線診斷與規劃。沒有改執行期、正式預設、GIS 原始資料、Codex worktree 或功能分支，也沒有改 main。04C 未全部通過，所有紀錄保留。
 - **結果**（[計畫](phase-04d-plan.md)、[GIS 稽核](phase-04d-gis-audit.md)）：
   - 原始 OSM：1,868 棟中 97% 只有 `building=yes`；`height` 0、`building:levels` 1、`width` 0；沒有住宅區、農地、`barrier`、`man_made`；
-  - 執行期（develop 與 Codex 6256dc7 的 `surfaces.ts` 相同）：全島 71.2% 陸地是草 fallback。其中無資料 60.45%；白名單外的 OSM 面 10.76%，主要是墓地；
-  - 建物 10 m 內 94.6% 顯示為草（白沙港 85.8%）。建物到道路中位距離 2.5 m，地形頂點 10 m，逐頂點上色畫不出交界；
+  - 地形分類（develop 與 Codex 6256dc7 的 `surfaces.ts` 相同）：全島 71.2% 陸地是草 fallback。其中無資料 60.45%；白名單外的 OSM 面 10.76%，主要是墓地。扣除 `livingSurfaces.ts` 入口鋪面與路肩的上限估計後仍有 70.1%；
+  - 建物 10 m 內 86.6–94.6% 顯示為草（白沙港 76.1–85.8%）。建物到道路中位距離 2.5 m，地形頂點 10 m，逐頂點上色畫不出交界；入口鋪面只在有門的開間，沒有連續前庭規則；
   - `area=yes` 行人區被當成道路線，只畫外框；
   - 遠景灰盒來自 `streaming/massing.ts` 的量體（150 m 外與俯瞰）。舊版預設在 210 m 外或俯瞰時只顯示外殼；
   - 港口：OSM 沒有港口設施；執行期只有 2 個 `port-fixture`、1 艘漁船（裝飾）。
@@ -33,7 +33,8 @@
 - **請 Codex 注意**：
   1. 請審查美術驗收規格 D1–D8（`phase-04d-art-direction.md` §5），特別是 D5 遠景量體的 |ΔL| ≤ 6；
   2. 04D-1b 建議以語意遮罩（≤ 0.5 m）取代逐頂點分類，示範區優先，放在 `?phase04d=pilot` 旗標後；改 `islandScene.ts` 前請先登記；
-  3. 你回報的遮罩直條 L5（0.375 vs 0.3646）已列為 04C-G5，由 Claude 下一輪處理。
+  3. 你回報的遮罩直條 L5（0.375 vs 0.3646）已列為 04C-G5，由 Claude 下一輪處理；
+  4. 你的 `codex/phase04d-0` 與本分支路徑不重疊（本分支只有 `scripts/phase04d/gis_audit.py`、`artifacts/phase04d/04d-0/`、六份 `phase-04d-*.md`）。美術規格 C1–C7 建議加進你的 `review.mjs` 機位清單，不另做擷圖工具。
 - **待使用者決定**：U-05 新資料來源、U-06 人工標註、U-07 示範區範圍、U-08 catalog 白名單擴充與重產。
 
 ---

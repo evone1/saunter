@@ -1,6 +1,6 @@
 # Phase 04D-0：示範街區選定
 
-日期 2026-12-18。本文件中範圍以 EPSG:3826 公尺座標定義，並以 `[西, 南, 東, 北]` 表示。證據見 `artifacts/phase04d/04d-0/pilot-area.json` 與 `pilot-area.png`。地圖編號對應 §3 的建物清單。
+日期 2026-12-18。本文件中範圍以 EPSG:3826 公尺座標定義，並以 `[西, 南, 東, 北]` 表示。證據見 `artifacts/phase04d/04d-0/pilot-area.json` 與 `pilot-area.jpg`。地圖編號對應 §3 的建物清單。
 
 ## 1. 搜尋方法
 
