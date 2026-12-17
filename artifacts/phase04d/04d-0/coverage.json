@@ -1,7 +1,7 @@
 {
  "generatedBy": "scripts/phase04d/gis_audit.py",
  "rasterM": 0.5,
- "note": "Runtime terrain is painted per DEM vertex (10 m). These 0.5 m rasters are the most detail the data could support.",
+ "note": "Runtime terrain is painted per DEM vertex (10 m). These 0.5 m rasters are the most detail the data could support. runtime* figures include an UPPER-BOUND emulation of livingSurfaces.ts (aprons for every eligible building, urban shoulders and drains); terrain* figures are the terrain classification alone. The true runtime value lies between them.",
  "classes": {
   "建物足跡": "mapped",
   "車道（OSM 線＋推估寬度）": "mapped",
@@ -85,12 +85,13 @@
    "建物": 5.08,
    "道路網格（ribbon）": 4.95,
    "明確 surface（mapped）": 1.19,
-   "水泥（regional：港區／工業／港邊 15 m）": 0.53,
+   "水泥（regional：港區／工業／港邊 15 m）": 0.48,
    "土（regional：農地／果園）": 0.1,
-   "岩石（regional：海岸 30 m）": 4.5,
-   "草（有 OSM 植被面）": 12.44,
-   "草（fallback：無任何資料）": 60.45,
-   "草（fallback：落在白名單外的 OSM 面）": 10.76
+   "岩石（regional：海岸 30 m）": 4.49,
+   "草（有 OSM 植被面）": 12.42,
+   "草（fallback：無任何資料）": 59.4,
+   "草（fallback：落在白名單外的 OSM 面）": 10.74,
+   "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 1.15
   }
  },
  "tiles": {
@@ -139,14 +140,17 @@
     "建物": 10883.2,
     "道路網格（ribbon）": 17751.8,
     "明確 surface（mapped）": 0.0,
-    "水泥（regional：港區／工業／港邊 15 m）": 2015.8,
+    "水泥（regional：港區／工業／港邊 15 m）": 1974.2,
     "土（regional：農地／果園）": 0.0,
-    "岩石（regional：海岸 30 m）": 36863.0,
+    "岩石（regional：海岸 30 m）": 36597.0,
     "草（有 OSM 植被面）": 0.0,
-    "草（fallback：無任何資料）": 237338.5,
-    "草（fallback：落在白名單外的 OSM 面）": 58614.5
+    "草（fallback：無任何資料）": 234537.2,
+    "草（fallback：落在白名單外的 OSM 面）": 58296.8,
+    "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 3426.5
    },
-   "runtimeGrassFallbackPct": 81.4,
+   "runtimeGrassFallbackPct": 80.6,
+   "terrainGrassFallbackPct": 81.4,
+   "livingSurfacesUpperBoundM2": 3426.5,
    "semanticM2": {
     "建物足跡": 10922.8,
     "車道（OSM 線＋推估寬度）": 16419.2,
@@ -184,7 +188,8 @@
     "median": 4.03
    },
    "within10mOfBuildingM2": 28679.2,
-   "within10mOfBuildingRuntimeGrassPct": 95.0,
+   "within10mOfBuildingRuntimeGrassPct": 86.1,
+   "within10mOfBuildingTerrainGrassPct": 95.0,
    "emptyOver50mM2": 53176.8,
    "emptyOver50mPctOfLand": 14.6,
    "places": 13,
@@ -237,12 +242,15 @@
     "明確 surface（mapped）": 0.0,
     "水泥（regional：港區／工業／港邊 15 m）": 0.0,
     "土（regional：農地／果園）": 0.0,
-    "岩石（regional：海岸 30 m）": 28525.2,
+    "岩石（regional：海岸 30 m）": 28517.5,
     "草（有 OSM 植被面）": 0.0,
-    "草（fallback：無任何資料）": 188245.0,
-    "草（fallback：落在白名單外的 OSM 面）": 4419.0
+    "草（fallback：無任何資料）": 183467.2,
+    "草（fallback：落在白名單外的 OSM 面）": 4403.0,
+    "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 4801.5
    },
-   "runtimeGrassFallbackPct": 73.5,
+   "runtimeGrassFallbackPct": 71.6,
+   "terrainGrassFallbackPct": 73.5,
+   "livingSurfacesUpperBoundM2": 4801.5,
    "semanticM2": {
     "建物足跡": 24154.0,
     "車道（OSM 線＋推估寬度）": 15028.8,
@@ -280,7 +288,8 @@
     "median": 2.5
    },
    "within10mOfBuildingM2": 54440.8,
-   "within10mOfBuildingRuntimeGrassPct": 97.9,
+   "within10mOfBuildingRuntimeGrassPct": 90.0,
+   "within10mOfBuildingTerrainGrassPct": 97.9,
    "emptyOver50mM2": 14679.2,
    "emptyOver50mPctOfLand": 5.6,
    "places": 21,
@@ -332,15 +341,18 @@
    "runtimeM2": {
     "建物": 12797.8,
     "道路網格（ribbon）": 17830.8,
-    "明確 surface（mapped）": 923.8,
+    "明確 surface（mapped）": 907.0,
     "水泥（regional：港區／工業／港邊 15 m）": 0.0,
     "土（regional：農地／果園）": 0.0,
     "岩石（regional：海岸 30 m）": 39197.8,
-    "草（有 OSM 植被面）": 54109.0,
-    "草（fallback：無任何資料）": 290895.8,
-    "草（fallback：落在白名單外的 OSM 面）": 25929.5
+    "草（有 OSM 植被面）": 54091.2,
+    "草（fallback：無任何資料）": 288293.8,
+    "草（fallback：落在白名單外的 OSM 面）": 25925.0,
+    "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 2641.0
    },
-   "runtimeGrassFallbackPct": 71.7,
+   "runtimeGrassFallbackPct": 71.1,
+   "terrainGrassFallbackPct": 71.7,
+   "livingSurfacesUpperBoundM2": 2641.0,
    "semanticM2": {
     "建物足跡": 12947.2,
     "車道（OSM 線＋推估寬度）": 17534.5,
@@ -378,7 +390,8 @@
     "median": 2.0
    },
    "within10mOfBuildingM2": 29164.5,
-   "within10mOfBuildingRuntimeGrassPct": 98.7,
+   "within10mOfBuildingRuntimeGrassPct": 90.8,
+   "within10mOfBuildingTerrainGrassPct": 98.7,
    "emptyOver50mM2": 89133.5,
    "emptyOver50mPctOfLand": 20.2,
    "places": 13,
@@ -437,10 +450,13 @@
     "土（regional：農地／果園）": 0.0,
     "岩石（regional：海岸 30 m）": 10354.2,
     "草（有 OSM 植被面）": 119661.5,
-    "草（fallback：無任何資料）": 665311.0,
-    "草（fallback：落在白名單外的 OSM 面）": 71745.2
+    "草（fallback：無任何資料）": 654057.2,
+    "草（fallback：落在白名單外的 OSM 面）": 71736.8,
+    "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 11262.2
    },
-   "runtimeGrassFallbackPct": 75.5,
+   "runtimeGrassFallbackPct": 74.4,
+   "terrainGrassFallbackPct": 75.5,
+   "livingSurfacesUpperBoundM2": 11262.2,
    "semanticM2": {
     "建物足跡": 66734.5,
     "車道（OSM 線＋推估寬度）": 34913.0,
@@ -478,7 +494,8 @@
     "median": 3.44
    },
    "within10mOfBuildingM2": 149672.0,
-   "within10mOfBuildingRuntimeGrassPct": 99.9,
+   "within10mOfBuildingRuntimeGrassPct": 93.0,
+   "within10mOfBuildingTerrainGrassPct": 99.9,
    "emptyOver50mM2": 70107.5,
    "emptyOver50mPctOfLand": 7.2,
    "places": 33,
@@ -541,12 +558,15 @@
     "明確 surface（mapped）": 11146.0,
     "水泥（regional：港區／工業／港邊 15 m）": 0.0,
     "土（regional：農地／果園）": 0.0,
-    "岩石（regional：海岸 30 m）": 38465.0,
-    "草（有 OSM 植被面）": 2749.5,
-    "草（fallback：無任何資料）": 468893.8,
-    "草（fallback：落在白名單外的 OSM 面）": 155133.0
+    "岩石（regional：海岸 30 m）": 38281.8,
+    "草（有 OSM 植被面）": 2745.2,
+    "草（fallback：無任何資料）": 460523.2,
+    "草（fallback：落在白名單外的 OSM 面）": 154847.8,
+    "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 8843.2
    },
-   "runtimeGrassFallbackPct": 82.8,
+   "runtimeGrassFallbackPct": 81.6,
+   "terrainGrassFallbackPct": 82.8,
+   "livingSurfacesUpperBoundM2": 8843.2,
    "semanticM2": {
     "建物足跡": 38691.8,
     "車道（OSM 線＋推估寬度）": 35602.8,
@@ -584,7 +604,8 @@
     "median": 3.54
    },
    "within10mOfBuildingM2": 88214.8,
-   "within10mOfBuildingRuntimeGrassPct": 98.0,
+   "within10mOfBuildingRuntimeGrassPct": 89.9,
+   "within10mOfBuildingTerrainGrassPct": 98.0,
    "emptyOver50mM2": 10355.0,
    "emptyOver50mPctOfLand": 1.4,
    "places": 48,
@@ -639,10 +660,13 @@
     "土（regional：農地／果園）": 0.0,
     "岩石（regional：海岸 30 m）": 14102.8,
     "草（有 OSM 植被面）": 252.5,
-    "草（fallback：無任何資料）": 222180.0,
-    "草（fallback：落在白名單外的 OSM 面）": 53599.5
+    "草（fallback：無任何資料）": 220638.8,
+    "草（fallback：落在白名單外的 OSM 面）": 53599.5,
+    "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 1541.2
    },
-   "runtimeGrassFallbackPct": 78.2,
+   "runtimeGrassFallbackPct": 77.8,
+   "terrainGrassFallbackPct": 78.2,
+   "livingSurfacesUpperBoundM2": 1541.2,
    "semanticM2": {
     "建物足跡": 7004.8,
     "車道（OSM 線＋推估寬度）": 15037.0,
@@ -680,7 +704,8 @@
     "median": 3.26
    },
    "within10mOfBuildingM2": 19238.8,
-   "within10mOfBuildingRuntimeGrassPct": 98.8,
+   "within10mOfBuildingRuntimeGrassPct": 92.3,
+   "within10mOfBuildingTerrainGrassPct": 98.8,
    "emptyOver50mM2": 37007.2,
    "emptyOver50mPctOfLand": 10.5,
    "places": 21,
@@ -740,14 +765,17 @@
     "建物": 39833.0,
     "道路網格（ribbon）": 25893.5,
     "明確 surface（mapped）": 0.0,
-    "水泥（regional：港區／工業／港邊 15 m）": 14160.5,
+    "水泥（regional：港區／工業／港邊 15 m）": 12874.5,
     "土（regional：農地／果園）": 0.0,
-    "岩石（regional：海岸 30 m）": 47029.2,
+    "岩石（regional：海岸 30 m）": 46966.5,
     "草（有 OSM 植被面）": 0.0,
-    "草（fallback：無任何資料）": 236554.5,
-    "草（fallback：落在白名單外的 OSM 面）": 49827.5
+    "草（fallback：無任何資料）": 230068.0,
+    "草（fallback：落在白名單外的 OSM 面）": 49773.0,
+    "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 7889.8
    },
-   "runtimeGrassFallbackPct": 69.3,
+   "runtimeGrassFallbackPct": 67.7,
+   "terrainGrassFallbackPct": 69.3,
+   "livingSurfacesUpperBoundM2": 7889.8,
    "semanticM2": {
     "建物足跡": 40055.5,
     "車道（OSM 線＋推估寬度）": 25096.5,
@@ -785,7 +813,8 @@
     "median": 2.15
    },
    "within10mOfBuildingM2": 81222.2,
-   "within10mOfBuildingRuntimeGrassPct": 98.7,
+   "within10mOfBuildingRuntimeGrassPct": 91.8,
+   "within10mOfBuildingTerrainGrassPct": 98.7,
    "emptyOver50mM2": 35829.2,
    "emptyOver50mPctOfLand": 8.7,
    "places": 23,
@@ -846,10 +875,13 @@
     "土（regional：農地／果園）": 0.0,
     "岩石（regional：海岸 30 m）": 3600.5,
     "草（有 OSM 植被面）": 142406.8,
-    "草（fallback：無任何資料）": 712948.8,
-    "草（fallback：落在白名單外的 OSM 面）": 58739.2
+    "草（fallback：無任何資料）": 704518.5,
+    "草（fallback：落在白名單外的 OSM 面）": 58502.0,
+    "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 8667.5
    },
-   "runtimeGrassFallbackPct": 77.3,
+   "runtimeGrassFallbackPct": 76.5,
+   "terrainGrassFallbackPct": 77.3,
+   "livingSurfacesUpperBoundM2": 8667.5,
    "semanticM2": {
     "建物足跡": 30374.0,
     "車道（OSM 線＋推估寬度）": 48064.8,
@@ -887,7 +919,8 @@
     "median": 2.69
    },
    "within10mOfBuildingM2": 84579.5,
-   "within10mOfBuildingRuntimeGrassPct": 99.5,
+   "within10mOfBuildingRuntimeGrassPct": 91.1,
+   "within10mOfBuildingTerrainGrassPct": 99.5,
    "emptyOver50mM2": 50815.2,
    "emptyOver50mPctOfLand": 5.1,
    "places": 50,
@@ -948,13 +981,16 @@
     "道路網格（ribbon）": 37420.0,
     "明確 surface（mapped）": 2105.5,
     "水泥（regional：港區／工業／港邊 15 m）": 0.0,
-    "土（regional：農地／果園）": 6996.5,
+    "土（regional：農地／果園）": 6994.2,
     "岩石（regional：海岸 30 m）": 30515.2,
-    "草（有 OSM 植被面）": 28166.8,
-    "草（fallback：無任何資料）": 642362.8,
-    "草（fallback：落在白名單外的 OSM 面）": 120263.5
+    "草（有 OSM 植被面）": 28087.5,
+    "草（fallback：無任何資料）": 634771.8,
+    "草（fallback：落在白名單外的 OSM 面）": 120097.2,
+    "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 7838.8
    },
-   "runtimeGrassFallbackPct": 84.4,
+   "runtimeGrassFallbackPct": 83.6,
+   "terrainGrassFallbackPct": 84.4,
+   "livingSurfacesUpperBoundM2": 7838.8,
    "semanticM2": {
     "建物足跡": 35761.0,
     "車道（OSM 線＋推估寬度）": 33995.8,
@@ -992,7 +1028,8 @@
     "median": 4.26
    },
    "within10mOfBuildingM2": 87983.8,
-   "within10mOfBuildingRuntimeGrassPct": 95.9,
+   "within10mOfBuildingRuntimeGrassPct": 88.4,
+   "within10mOfBuildingTerrainGrassPct": 95.9,
    "emptyOver50mM2": 85370.8,
    "emptyOver50mPctOfLand": 9.4,
    "places": 68,
@@ -1052,11 +1089,14 @@
     "水泥（regional：港區／工業／港邊 15 m）": 4014.8,
     "土（regional：農地／果園）": 0.0,
     "岩石（regional：海岸 30 m）": 43510.5,
-    "草（有 OSM 植被面）": 401026.0,
-    "草（fallback：無任何資料）": 143400.0,
-    "草（fallback：落在白名單外的 OSM 面）": 30227.2
+    "草（有 OSM 植被面）": 400499.0,
+    "草（fallback：無任何資料）": 140746.8,
+    "草（fallback：落在白名單外的 OSM 面）": 30224.5,
+    "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 3183.0
    },
-   "runtimeGrassFallbackPct": 26.4,
+   "runtimeGrassFallbackPct": 26.0,
+   "terrainGrassFallbackPct": 26.4,
+   "livingSurfacesUpperBoundM2": 3183.0,
    "semanticM2": {
     "建物足跡": 13866.8,
     "車道（OSM 線＋推估寬度）": 18877.8,
@@ -1094,7 +1134,8 @@
     "median": 4.5
    },
    "within10mOfBuildingM2": 30547.2,
-   "within10mOfBuildingRuntimeGrassPct": 60.0,
+   "within10mOfBuildingRuntimeGrassPct": 51.9,
+   "within10mOfBuildingTerrainGrassPct": 60.0,
    "emptyOver50mM2": 38900.5,
    "emptyOver50mPctOfLand": 5.9,
    "places": 18,
@@ -1160,15 +1201,18 @@
    "runtimeM2": {
     "建物": 75258.5,
     "道路網格（ribbon）": 67610.5,
-    "明確 surface（mapped）": 23128.0,
-    "水泥（regional：港區／工業／港邊 15 m）": 16638.2,
+    "明確 surface（mapped）": 23127.0,
+    "水泥（regional：港區／工業／港邊 15 m）": 14696.8,
     "土（regional：農地／果園）": 0.0,
-    "岩石（regional：海岸 30 m）": 21838.8,
-    "草（有 OSM 植被面）": 119433.2,
-    "草（fallback：無任何資料）": 409236.5,
-    "草（fallback：落在白名單外的 OSM 面）": 121854.8
+    "岩石（regional：海岸 30 m）": 21568.2,
+    "草（有 OSM 植被面）": 118948.5,
+    "草（fallback：無任何資料）": 392130.8,
+    "草（fallback：落在白名單外的 OSM 面）": 121779.8,
+    "入口鋪面＋路肩排水溝（livingSurfaces，上限估計）": 19878.5
    },
-   "runtimeGrassFallbackPct": 62.1,
+   "runtimeGrassFallbackPct": 60.1,
+   "terrainGrassFallbackPct": 62.1,
+   "livingSurfacesUpperBoundM2": 19878.5,
    "semanticM2": {
     "建物足跡": 75831.2,
     "車道（OSM 線＋推估寬度）": 64703.8,
@@ -1206,7 +1250,8 @@
     "median": 2.5
    },
    "within10mOfBuildingM2": 148252.0,
-   "within10mOfBuildingRuntimeGrassPct": 85.8,
+   "within10mOfBuildingRuntimeGrassPct": 76.1,
+   "within10mOfBuildingTerrainGrassPct": 85.8,
    "emptyOver50mM2": 1686.2,
    "emptyOver50mPctOfLand": 0.2,
    "places": 130,

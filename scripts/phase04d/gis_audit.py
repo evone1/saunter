@@ -9,7 +9,7 @@ Phase 04B recipe file, and writes evidence to artifacts/phase04d/04d-0/:
   (building-to-road gaps are in coverage.json: buildingRoadGapM, within10mOfBuilding*)
   pilot-area.json      100 x 100 m window search around the City God temple + building list
   harbour-candidate.json  second pilot candidate on the Baisha basin
-  *.png                runtime-emulation map, semantic proposal map, evidence map, pilot map
+  *.jpg                runtime-emulation map, semantic proposal map, evidence map, pilot map
 
 Rasters are 0.5 m (tile local metres, row 0 = north). The runtime paints terrain per DEM
 vertex (10 m grid), so these rasters are an upper bound of the detail the runtime can show.
@@ -129,7 +129,9 @@ RUNTIME = {
     5: ('土（regional：農地／果園）', (176, 140, 96)), 6: ('岩石（regional：海岸 30 m）', (200, 190, 170)),
     7: ('草（有 OSM 植被面）', (86, 140, 80)), 8: ('草（fallback：無任何資料）', (150, 200, 90)),
     9: ('草（fallback：落在白名單外的 OSM 面）', (230, 70, 160)),
+    10: ('入口鋪面＋路肩排水溝（livingSurfaces，上限估計）', (240, 170, 60)),
 }
+LIVING_EXCLUDE = re.compile(r'warehouse|industrial|shed|roof|temple|church')
 
 
 def raw_category(tags: dict) -> int | None:
@@ -297,6 +299,57 @@ def analyse_tile(tid, tile, catalog, osm_ways, osm_tags, rows_out):
     rt[~land] = 0
     rt[bmask & land] = 1
     rt[roadm & land] = 2
+    terrain_rt = rt.copy()
+
+    # ---- livingSurfaces.ts overlay (default runtime), UPPER BOUND:
+    # entrance aprons are assumed for every eligible building (the runtime also needs a door opening and
+    # draws a tapered patch <= 0.96 x frontage); urban road shoulder 0.58 m + drain 0.18 m per side.
+    centre = g.lines([(r['geometry'], RES) for r in tile['roads']])
+    dc = dist(centre)
+    rows_n, cols_n = g.shape
+    def at(arr, p):
+        i = int((g.h - p[1]) / RES); j = int(p[0] / RES)
+        return arr[min(max(i, 0), rows_n - 1), min(max(j, 0), cols_n - 1)]
+    db0 = dist(bmask)
+    shoulders = []
+    for r in tile['roads']:
+        w = road_width(r, osm_tags.get(r['osmId'], {}))
+        if w < 3.1:
+            continue
+        for seg in r['geometry']:
+            for a, b in zip(seg, seg[1:]):
+                if math.dist(a, b) < 2.2:
+                    continue
+                mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+                if at(db0, mid) < 13 or at(hd, mid) < 12:
+                    shoulders.append(([[a, b]], w + 2 * .76))
+    aprons = []
+    for k, b in enumerate(tile['buildings']):
+        if LIVING_EXCLUDE.search(osm_tags.get(b['osmId'], {}).get('building', '')):
+            continue
+        ring = b['geometry'][0]; best = None
+        for i in range(len(ring)):
+            a, c = ring[i], ring[(i + 1) % len(ring)]
+            if math.dist(a, c) < 2.4:
+                continue
+            d = at(dc, ((a[0] + c[0]) / 2, (a[1] + c[1]) / 2))
+            if d < 35 and (best is None or d < best[0]):
+                best = (d, a, c)
+        if best is None or best[0] > 12:
+            continue
+        d, a, c = best; span = math.dist(a, c)
+        if span < 2.3:
+            continue
+        dx, dn = (c[0] - a[0]) / span, (c[1] - a[1]) / span
+        nx, ny = dn, -dx
+        mid = ((a[0] + c[0]) / 2, (a[1] + c[1]) / 2)
+        if at(labels, (mid[0] + nx, mid[1] + ny)) == k + 1:   # normal points inside: flip
+            nx, ny = -nx, -ny
+        depth = min(8, max(1.4, d + .25))
+        P = lambda u, v: (a[0] + dx * u + nx * v, a[1] + dn * u + ny * v)
+        aprons.append(([P(span * .02, .02), P(span * .98, .02), P(span * .98, depth), P(span * .02, depth)], 1))
+    living = (g.lines(shoulders) | (g.label(aprons) > 0)) & land & ~bmask & ~roadm
+    rt[living] = 10
 
     # ---- semantic proposal (priority: water > building > carriageway > footway > smaller mapped polygon > inferred > unknown)
     # larger first, smaller overwrite = smaller wins; 255 = no mapped polygon
@@ -333,6 +386,7 @@ def analyse_tile(tid, tile, catalog, osm_ways, osm_tags, rows_out):
                 gaps.append(float(d))
     near_b = land & ~bmask & ~roadm & (db <= 10)
     grass_near = near_b & np.isin(rt, [8, 9])
+    grass_near_terrain = near_b & np.isin(terrain_rt, [8, 9])
     # empty land for the overview: > 50 m from any building, road or mapped polygon
     anything = bmask | roadm | assigned | (sem <= 12) & (sem > 0)
     empty = land & (dist(anything) > 50)
@@ -349,11 +403,14 @@ def analyse_tile(tid, tile, catalog, osm_ways, osm_tags, rows_out):
         'droppedOsmPolygons': dict(dropped_by), 'droppedOsmM2': {k: round(v, 1) for k, v in dropped_area.items()},
         'runtimeM2': rt_counts,
         'runtimeGrassFallbackPct': round(100 * float(((rt == 8) | (rt == 9)).sum() * px_area) / land_m2, 1) if land_m2 else None,
+        'terrainGrassFallbackPct': round(100 * float(((terrain_rt == 8) | (terrain_rt == 9)).sum() * px_area) / land_m2, 1) if land_m2 else None,
+        'livingSurfacesUpperBoundM2': round(float(living.sum() * px_area), 1),
         'semanticM2': sem_counts,
         'evidencePct': {k: round(100 * v / land_m2, 1) for k, v in ev.items()} if land_m2 else {},
         'buildingRoadGapM': hist(gaps, [0, .5, 2, 5, 10, 20, 50, 1e9]),
         'within10mOfBuildingM2': round(float(near_b.sum() * px_area), 1),
         'within10mOfBuildingRuntimeGrassPct': round(100 * float(grass_near.sum()) / max(1, float(near_b.sum())), 1),
+        'within10mOfBuildingTerrainGrassPct': round(100 * float(grass_near_terrain.sum()) / max(1, float(near_b.sum())), 1),
         'emptyOver50mM2': round(float(empty.sum() * px_area), 1),
         'emptyOver50mPctOfLand': round(100 * float(empty.sum() * px_area) / land_m2, 1) if land_m2 else None,
         'places': len(tile['places']), 'landcoverCentres': len(tile['landcover']),
@@ -487,9 +544,9 @@ def save_maps(tid, g, sem, rt, land):
     s = sem[::step, ::step]; r = rt[::step, ::step]
     inferred = [k for k, v in CLASSES.items() if v[2] == 'inferred']
     a = Image.fromarray(colourise(s, CLASSES, inferred)); legend(a, CLASSES, f'語意提案 {tid}'); scalebar(a, RES * step, 200)
-    a.save(OUT / f'semantic-{tid}.png', optimize=True)
+    a.save(OUT / f'semantic-{tid}.jpg', quality=92, subsampling=0)
     b = Image.fromarray(colourise(r, RUNTIME)); legend(b, RUNTIME, f'執行期地表重現 {tid}'); scalebar(b, RES * step, 200)
-    b.save(OUT / f'runtime-surface-{tid}.png', optimize=True)
+    b.save(OUT / f'runtime-surface-{tid}.jpg', quality=92, subsampling=0)
     ev = np.zeros(s.shape + (3,), np.uint8); ev[:] = (205, 223, 230)
     for k, (_, _, e) in CLASSES.items():
         if k:
@@ -497,7 +554,7 @@ def save_maps(tid, g, sem, rt, land):
     c = Image.fromarray(ev)
     legend(c, {1: ('真實資料（OSM 面／線）', (60, 120, 200)), 2: ('推估（規則）', (240, 170, 60)), 3: ('未知', (230, 70, 160))}, f'證據來源 {tid}')
     scalebar(c, RES * step, 200)
-    c.save(OUT / f'evidence-{tid}.png', optimize=True)
+    c.save(OUT / f'evidence-{tid}.jpg', quality=92, subsampling=0)
 
 
 # ---------------------------------------------------------------- pilot window search
@@ -601,7 +658,7 @@ def pilot_map(tile, g, sem, tc, base, best, harbour):
         d.text((x - 6, y - 7), str(n + 1), fill=(255, 255, 255), font=f, stroke_width=2, stroke_fill=(0, 0, 0))
     legend(canvas, CLASSES, '示範街區候選', x=img.size[0] + 14)
     scalebar(canvas, RES / 2, 50)
-    canvas.save(OUT / 'pilot-area.png', optimize=True)
+    canvas.save(OUT / 'pilot-area.jpg', quality=92, subsampling=0)
 
 
 def harbour_candidate(tile, g, catalog, osm_tags, env):
@@ -659,7 +716,7 @@ def island_mosaic(results, catalog):
            4: ('推估（規則）', (240, 170, 60)), 5: ('未知（執行期顯示為草）', (230, 70, 160))}
     big = img.resize((img.size[0] * 2, img.size[1] * 2), Image.NEAREST)
     legend(big, pal, '全島地表證據（11 圖幅）'); scalebar(big, RES * step / 2, 500)
-    big.save(OUT / 'island-evidence.png', optimize=True)
+    big.save(OUT / 'island-evidence.jpg', quality=92, subsampling=0)
 
 
 # ---------------------------------------------------------------- main
@@ -704,7 +761,9 @@ def main():
                'semanticPct': {k[4:]: round(100 * v / tot['landM2'], 2) for k, v in tot.items() if k.startswith('sem:')},
                'runtimePct': {k[3:]: round(100 * v / tot['landM2'], 2) for k, v in tot.items() if k.startswith('rt:')}}
     cov = {'generatedBy': 'scripts/phase04d/gis_audit.py', 'rasterM': RES,
-           'note': 'Runtime terrain is painted per DEM vertex (10 m). These 0.5 m rasters are the most detail the data could support.',
+           'note': ('Runtime terrain is painted per DEM vertex (10 m). These 0.5 m rasters are the most detail the data could support. '
+             'runtime* figures include an UPPER-BOUND emulation of livingSurfaces.ts (aprons for every eligible building, '
+             'urban shoulders and drains); terrain* figures are the terrain classification alone. The true runtime value lies between them.'),
            'classes': {CLASSES[k][0]: CLASSES[k][2] for k in CLASSES if k}, 'requiredClasses': {k: [CLASSES[i][0] for i in v] for k, v in REQUIRED.items()},
            'island': summary, 'tiles': rows}
     (OUT / 'coverage.json').write_text(json.dumps(cov, ensure_ascii=False, indent=1), encoding='utf-8')
