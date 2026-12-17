@@ -25,6 +25,17 @@
 - 04C-A：合併到 develop，並在 HANDOFF 寫明素材交付規格後 → Codex 開始 04C-E。
 - 04C-B：契約合併到 develop，並由 Codex 在 HANDOFF 回覆「確認」後 → Codex 開始 04C-F。
 
+## 1b. Phase 04D
+
+04C 未全部通過驗收（見 04C-F 與 04C-G4 狀態），04C 的程式、素材、證據與未通過紀錄全部保留；`codex/phase04c` 未合併，待使用者決定。
+
+| ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
+|---|---|---|---|---|---|---|---|
+| 04D-0 | 地理資料診斷與示範街區設計：11 圖幅 Layer01–03 稽核、問題成因 A–F 判定、地表語意分類提案、示範區與港口候選、美術驗收規格、資產規劃。**只做離線診斷，不改執行期與正式預設** | Claude | 完成（[計畫](phase-04d-plan.md)、[GIS 稽核](phase-04d-gis-audit.md)、[語意](phase-04d-surface-semantics.md)、[示範區](phase-04d-pilot-area.md)、[美術](phase-04d-art-direction.md)、[資產](phase-04d-asset-plan.md)；全島 71.2% 陸地執行期為草 fallback；驗收規格 D1–D8 待 Codex 確認） | develop 5e43d8d | `scripts/phase04d/`、`artifacts/phase04d/`、`docs/phase-04d-*.md` | — | `claude/phase04d` |
+| 04D-1a | 地表語意資料層：`SurfaceSemanticsTile` schema、匯出、Gate；`PilotArea` 與相機組；catalog 白名單擴充提案 | Claude | 待辦（等 U-05～U-08） | 04D-0 | `data-src/phase04/**`、`scripts/phase04/**`、`scripts/phase04d/` | — | `claude/phase04d` |
+| 04D-1b | 執行期：語意遮罩取代逐頂點分類、未知地表中性底色、建物道路交界；限 `?phase04d=pilot` | Codex | 待辦（等 04D-1a 與 Codex 確認 D1–D8） | 04D-1a | `surfaces.ts`、`materials.ts`、`groundArt.ts`、`forecourt.ts`；`islandScene.ts` 需先登記 | 待登記 | `codex/*` |
+| 04C-G5 | 04C 遺留：遮罩直條 L5 實測 0.375 vs checkVector 0.3646（差 0.0104），對照編碼前後 alpha | Claude | 待辦 | 04C-G4 | `scripts/phase04c/final_assets.py`、遮罩 v3 紀錄 | — | `claude/phase04d` |
+
 ## 2. 使用者待辦
 
 | ID | 任務 | 狀態 |
@@ -32,6 +43,10 @@
 | U-02 | 確認 `traveler.vrm` 的使用授權（維持本機保留，不推送） | 進行中 |
 | U-03 | 重新生成廟門門板。v2 不通過（門神人物）。**v3（2026-12-17）內容合格，但 887×1774 未達 1:2 短邊 1024，判 needs-regeneration、不發佈**（[報告](phase-04c-final-assets.md) §1.2）。ChatGPT 1:2 輸出就是 887×1774，達不到 1024×2048：使用者決定不重生、改以像素密度驗收（2026-12-17）。**依建造器實際門板（主門 2.1×3.0 m、側門 1.3×2.5 m）重新核算後，原估 845／853 px/m 與差 0.94% 不成立**：實際為主門 422.4、側門 682.3 px/m，比規格原意（975.2）低 56.7%。新門檻依相機導出 314.8 px/m（最近 4.4 m、FOV 36、900 px），v3 通過；原尺寸 fail 保留。以 1792×2048 烘焙羽化雙門 ready 發佈，接入條件見 `temple-door-v3-contract.json`（共用 ornament 材質、不增批次；否則維持幾何門）；廟內 GPU 實拍待 Codex 整合確認 | 完成（GPU 實拍待整合） |
 | U-04 | 04C-G 的 P0 素材：鐵件與窗戶 trim v1 已通過（2026-12-17）；使用者已接受明亮天空反射，原 1.5% 判定仍保留為不合格。**古銅窗 `p04-trim-window-bronze-v1`、玻璃店面 `p04-trim-storefront-glass-v1` 已收到並通過（pass-with-notes，2026-12-17）**：古銅窗裁掉白底與窗台、玻璃為壓花；店面「3 開間等寬」不合格，只用固定窗與門兩個模組、只用在 LOD1（[報告](phase-04c-final-assets.md) §1.3–1.4） | 完成 |
+| U-05 | 04D：是否採用新的土地利用資料來源（例如國土利用調查；授權與覆蓋未查證、未下載）。不採用時未知地表約全島 56%，只能以中性底色呈現（[GIS 稽核](phase-04d-gis-audit.md) §6） | 待使用者決定 |
+| U-06 | 04D：示範區是否允許人工標註（依正射或照片判讀，標 `manual-annotation`，不得標為實測） | 待使用者決定 |
+| U-07 | 04D：確認示範區範圍。建議 [186591.0, 2472502.8, 186691.0, 2472602.8]（EPSG:3826），或改以廟為中心（[示範區](phase-04d-pilot-area.md) §2） | 待使用者決定 |
+| U-08 | 04D：同意擴充 catalog 地表白名單（墓地、停車、公園、運動場、池塘、grave_yard relation）並重產 `liu-qiu.catalog.json`；道路與建物 ID 不變 | 待使用者決定 |
 
 ## 3. 已完成
 

@@ -12,6 +12,32 @@
 
 ---
 
+## 2026-12-18｜Claude Code｜claude/phase04d → develop｜04D-0 地理資料診斷與示範街區設計
+
+- **範圍**：只做離線診斷與規劃。沒有改執行期、正式預設、GIS 原始資料、Codex worktree 或功能分支，也沒有改 main。04C 未全部通過，所有紀錄保留。
+- **結果**（[計畫](phase-04d-plan.md)、[GIS 稽核](phase-04d-gis-audit.md)）：
+  - 原始 OSM：1,868 棟中 97% 只有 `building=yes`；`height` 0、`building:levels` 1、`width` 0；沒有住宅區、農地、`barrier`、`man_made`；
+  - 執行期（develop 與 Codex 6256dc7 的 `surfaces.ts` 相同）：全島 71.2% 陸地是草 fallback。其中無資料 60.45%；白名單外的 OSM 面 10.76%，主要是墓地；
+  - 建物 10 m 內 94.6% 顯示為草（白沙港 85.8%）。建物到道路中位距離 2.5 m，地形頂點 10 m，逐頂點上色畫不出交界；
+  - `area=yes` 行人區被當成道路線，只畫外框；
+  - 遠景灰盒來自 `streaming/massing.ts` 的量體（150 m 外與俯瞰）。舊版預設在 210 m 外或俯瞰時只顯示外殼；
+  - 港口：OSM 沒有港口設施；執行期只有 2 個 `port-fixture`、1 艘漁船（裝飾）。
+  - 語意分類提案：20 類，mapped／inferred／unknown 分開，未知不再預設為草。提案後全島仍有 56% 未知；不得用規則填滿。
+  - 示範區建議 [186591.0, 2472502.8, 186691.0, 2472602.8]：含城隍廟（朝 209°）、14 棟連棟、7 個商業 POI、509 m² OSM 植被，18 棟都有 recipe。港口候選為白沙尾渡船碼頭段（未建造）。
+- **新增**：
+  - `scripts/phase04d/gis_audit.py`（唯讀）；
+  - `artifacts/phase04d/04d-0/`：`coverage.json`、`osm-inventory.json`、`pilot-area.json`、`harbour-candidate.json`，以及 5 張地圖；
+  - `docs/phase-04d-{plan,gis-audit,surface-semantics,pilot-area,art-direction,asset-plan}.md`；
+  - TASK_BOARD §1b 與 U-05～U-08。
+- **測試**：validate 53／0 blocked；Gate 92／92；scene:check 11 scenes。這次沒有改 TS 或執行期，沒有重跑 build、vue-tsc 與瀏覽器回歸。
+- **請 Codex 注意**：
+  1. 請審查美術驗收規格 D1–D8（`phase-04d-art-direction.md` §5），特別是 D5 遠景量體的 |ΔL| ≤ 6；
+  2. 04D-1b 建議以語意遮罩（≤ 0.5 m）取代逐頂點分類，示範區優先，放在 `?phase04d=pilot` 旗標後；改 `islandScene.ts` 前請先登記；
+  3. 你回報的遮罩直條 L5（0.375 vs 0.3646）已列為 04C-G5，由 Claude 下一輪處理。
+- **待使用者決定**：U-05 新資料來源、U-06 人工標註、U-07 示範區範圍、U-08 catalog 白名單擴充與重產。
+
+---
+
 ## 2026-12-18｜Codex｜codex/phase04c｜04C 最終集中驗收交接
 
 - develop 只同步協作文件，SceneCanvas.vue、islandScene.ts 解鎖。功能分支 b1243df 整合門 v3、窗 v2、遮罩 v3、場景 sampler 回收及 Worker 合批。30b6f26 測試，bff0670 證據，3d40a47 報告（docs/phase-04c-f-report.md 末節、phase-04c-f-progress.md）。產物 artifacts/phase04c/04c-f-final/release/。移除網址旗標回正式預設。
