@@ -7,7 +7,7 @@ const query='?phase04b=tile&phase04c-stream=on&phase04e=on'+(process.argv[3]??''
 const t=await openTab(),rows=[]
 const save=()=>writeJSON(dir+name+'.json',{query,rows,errors:t.errors})
 try{
-  for(const mode of ['cold','reentry','purged']){
+  for(const mode of ['cold','reentry-1','reentry-2','reentry-3','purged']){
     const data=await enter(t,mode==='cold',query,undefined,mode!=='cold')
     const cache=await t.run('sc.debugResidency()')
     await t.until('window.__saunterLoad.marks.backgroundComplete&&sc.islandGeneration.streaming.progress().settled',180000)
@@ -20,7 +20,7 @@ try{
     save()
     console.log(mode,data.firstMovement,exit.idle,exit.hits,exit.idleBytes,stats.longestSliceMs)
     assert(exit.idle<=exit.maxEntries&&exit.idleBytes<=exit.maxBytes&&!exit.active)
-    if(mode!=='cold'){
+    if(mode==='reentry-3'||mode==='purged'){
       const purge=await t.run('sc.debugResidency(true)')
       rows.at(-1).purge=purge;save()
       assert(!purge.idle&&!purge.active&&!purge.avatar)

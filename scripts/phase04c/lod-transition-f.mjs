@@ -1,12 +1,24 @@
 import {enter} from './benchmark-f.mjs'
 import {openTab,wait,writeJSON} from '../phase04a/cdp.mjs'
-const root='artifacts/phase04c/04c-f-final/g3/lod/'
+const root='artifacts/phase04c/04c-f-final/close/lod/'
 const t=await openTab()
 try{
   const load=await enter(t,true,'?phase04b=tile&phase04c-stream=on&phase04e=on')
   await t.run('sc.debugPlaceGridPlayer(639,615);sc.resetMovement();true')
   await wait(1500)
   await t.until('window.__saunterLoad.marks.backgroundComplete&&sc.islandGeneration.streaming.progress().settled',180000)
+  const walking=[]
+  await t.send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'w',code:'KeyW',windowsVirtualKeyCode:87})
+  try{
+    for(let i=0;i<10;i++){
+      await wait(120)
+      walking.push(await t.run('[performance.now(),sc.animationState,sc.player.position.toArray(),sc.camera.position.toArray()]'))
+      await t.capture(root+'move'+i+'.jpg')
+    }
+  }finally{await t.send('Input.dispatchKeyEvent',{type:'keyUp',key:'w',code:'KeyW',windowsVirtualKeyCode:87})}
+  await t.run('sc.debugPlaceGridPlayer(639,615);sc.resetMovement();true')
+  await wait(1500)
+  await t.until('sc.islandGeneration.streaming.progress().settled',180000)
   const series=await t.run('('+function(){
     cancelAnimationFrame(sc.frame)
     const g=sc.islandGeneration,c=sc.camera,r=sc.renderer
@@ -35,5 +47,16 @@ try{
       await t.capture(root+key+'.jpg')
     }
   }
-  writeJSON(root+'poses.json',{load,series,paired,errors:t.errors})
+  for(const [id,eye] of Object.entries({front:[638,605,3],roof:[667,651,24]})){
+    paired[id]=await t.run('('+((eye)=>{
+      const g=sc.islandGeneration,c=sc.camera
+      c.position.set(eye[0],g.height(eye[0],eye[1])+eye[2],-eye[1])
+      c.lookAt(632,g.height(632,596)+4,-596)
+      c.fov=eye[2]===3?58:24;c.updateProjectionMatrix();c.updateMatrixWorld(true)
+      g.update(18,c,false);sc.renderer.render(sc.scene,c)
+      return {position:c.position.toArray(),q:c.quaternion.toArray(),fov:c.fov}
+    }).toString()+')('+JSON.stringify(eye)+')')
+    await t.capture(root+id+'.jpg')
+  }
+  writeJSON(root+'poses.json',{load,series,paired,walking,errors:t.errors})
 }finally{await t.close()}

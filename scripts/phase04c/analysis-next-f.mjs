@@ -61,7 +61,7 @@ for(const region of ['harbor','reef']){
     const first=rows[0].cold
     const names={'data':'GIS','structure':'路網與地形','vrm-models':'VRM 與動作來源','vrm-animation':'動作重定向','materials-models':'材質與模型','terrain-ocean':'海面與地形上色','architecture':'建築與地坪','living':'生活地表','grove-planning':'行道樹','bvh':'碰撞 BVH','prepare-compile:':'Shader 編譯'}
     const scale=720/first.firstMovement
-    const bars=[...Object.entries(names).map(([key,label])=>[label,...first.stages.find(x=>x[0]===key).slice(1)]),['角色就緒至畫面',first.marks.playerReady,first.marks.firstSceneFrame-first.marks.playerReady],['畫面至首次位移',first.marks.firstSceneFrame,first.firstMovement-first.marks.firstSceneFrame]]
+    const bars=[...Object.entries(names).filter(([key])=>first.stages.some(x=>x[0]===key)).map(([key,label])=>[label,...first.stages.find(x=>x[0]===key).slice(1)]),['角色就緒至畫面',first.marks.playerReady,first.marks.firstSceneFrame-first.marks.playerReady],['畫面至首次位移',first.marks.firstSceneFrame,first.firstMovement-first.marks.firstSceneFrame]]
     for(let i=0;i<=first.firstMovement/1000;i++)body+=text(185+i*1000*scale,98,i)+rect(185+i*1000*scale,104,1,428,'#dce4e3')
     bars.forEach(([n,start,dt],i)=>{
       const y=112+33*i

@@ -11,7 +11,7 @@ type PoolImage={key:string;promise:Promise<THREE.Texture>;users:number;bytes:num
 const imageCache=new Map<string,PoolImage>()
 const idleImages=new Map<string,PoolImage>()
 const maxBytes=96*1024*1024,maxEntries=64
-let idleBytes=0,hits=0,evictions=0
+let idleBytes=0,hits=0,evictions=0,epoch=0
 function unpark(key:string,entry:PoolImage){
   if(idleImages.delete(key))idleBytes-=entry.bytes
 }
@@ -24,6 +24,7 @@ function releaseImage(key:string,entry:PoolImage){
   void entry.promise.then(disposeImage,()=>{})
 }
 export function clearIdleImages(){
+  epoch++
   for(const [key,entry] of idleImages)releaseImage(key,entry)
 }
 export function imageResidency(){
@@ -33,7 +34,7 @@ export function imageResidency(){
 function createTexturePool(){
   const images=new Set<string>()
   let disposed=false
-  const keep=feature('close-cache')
+  const caching=feature('close-cache'),created=epoch
   const owners=new Map<string,PoolImage>()
   const variants=new Map<string,Promise<THREE.Texture>>()
   function acquire(path:string,repeat:number,color:boolean,panorama:boolean){
@@ -89,6 +90,7 @@ function createTexturePool(){
     dispose(){
       if(disposed)return
       disposed=true
+      const keep=caching&&created===epoch
       for(const [key,variant] of variants){
         const owner=owners.get(key)!
         void variant.then(value=>{

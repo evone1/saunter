@@ -60,3 +60,8 @@
 - 4b988ce 保留 f66e7d9 全部驗收，0476ad6 合入 ff921b6。cbabab4 修改 manifest、verify-e、串流、paint、building、materials、SceneCanvas 及測試，f90b33d 合批。其後只修正 mipUpload.ts 的 TS 類型，補驗厚石與 LOD。
 - artifacts/phase04c/04c-f-final/g3 保存新版本 15 筆實走、6 組冷暖、21 次退出、309 區、GPU、Trace、回歸與圖集讀回。詳見 phase-04c-f-report.md 末節。建置通過，既有 9 筆 TS，綜合驗收失敗。不要重跑舊證據。
 - 下次先重新登記共用鎖。優先量測角色就緒至首幀 935 ms 與背景植栽 337 ms 長任務，拆分最重區 12.5 ms Buffer 準備，再追查冷退出幾何與 Int32Array 保留鏈。LOD 需協同核對 0.3 遠景覆蓋率及窗格反射。未合併功能。
+
+## 2026-12-17｜04C 最終集中驗收
+- 自 c102b0a 接續，develop 4968c6c，協作鎖 3f9b037。c5b3dc6 將地面陰影、電線避障、樹冠與預編譯分批，補 Vue、rAF 與首次提交診斷。183ea61 移動純視覺樹叢規劃，快取上限 64 張、估算 96 MiB、每張上限 16 MiB，僅實驗旗標。close/before 與 plant 含 Trace；cache、small 是不同快取策略。
+- close/whole、split 的最重區峰值同為 5.9 ms，分屬性上傳無顯著收益。改用場景級 1×1 目標與共用預上傳材質，reuse 峰值 1.3 ms。未改幾何或細節預算。索引只重寫變動後綴。
+- preload.json 的 cancel 測試誤用 home，該列無效，改以實際 world 及在途 VRM 重測，保留原列。F_FINAL=close、F_NEXT=1、5183、9253，結果僅寫入 artifacts/phase04c/04c-f-final/close。尚待最終實走、快照保留路徑及跨幅回歸。舊測不混合。

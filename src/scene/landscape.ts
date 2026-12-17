@@ -25,6 +25,7 @@ export function createModelLoader(loader:GLTFLoader){
   const cache=new Map<string,Promise<Model>>()
   const palettes=new Map<string,THREE.Material>()
   return {
+    size:()=>cache.size,
     async load(ids:string[],manifest?:EnvironmentManifest){
       const assets=new Map<string,Model>()
       function read(path:string,palette?:string){

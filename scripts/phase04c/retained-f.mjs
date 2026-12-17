@@ -1,13 +1,16 @@
+import {strongPaths} from './heap-paths-f.mjs'
+const baseline=new Set(),closeRun=process.env.F_FINAL==='close'
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
 const t=await openTab({width:1440,height:900})
 const samples=[],save=()=>writeJSON((process.env.F_FINAL?(process.env.F_FINAL==='close'?'artifacts/phase04c/04c-f-final/close/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'retained.json':'artifacts/phase04c/04c-f-next/retained.json'),{samples,errors:t.errors})
 // Keep only aggregate constructor counts. No page strings, URLs or raw heap dumps on disk.
 let parts
 t.on('HeapProfiler.addHeapSnapshotChunk',e=>parts?.push(e.chunk))
-async function census(){
+async function census(label){
   parts=[]
   await t.send('HeapProfiler.takeHeapSnapshot',{reportProgress:false})
-  const {snapshot,nodes,strings}=JSON.parse(parts.join(''))
+  const raw=JSON.parse(parts.join(''))
+  const {snapshot,nodes,strings}=raw
   parts=undefined
   const {node_fields:f,node_types:types}=snapshot.meta,groups=Object.create(null)
   for(let i=0;i<nodes.length;i+=f.length){
@@ -16,6 +19,7 @@ async function census(){
     const g=groups[key]??={count:0,bytes:0}
     g.count++;g.bytes+=nodes[i+f.indexOf('self_size')]
   }
+  if(closeRun)samples.at(-1).newStrongPaths=strongPaths(raw,baseline,label==='exit-5')
   return groups
 }
 async function sample(label){
@@ -25,7 +29,8 @@ async function sample(label){
   const usage=await t.send('Runtime.getHeapUsage')
   const dom=await t.send('Memory.getDOMCounters')
   samples.push({label,usage,dom,...await t.run('({...sc.renderer.info.memory,workers:workers.size,measures:performance.getEntriesByType("measure").length,retained:refs.map(r=>Object.keys(r).filter(k=>r[k].deref())),programs:sc.renderer.info.programs.length,attached:!!sc.scene.getObjectByName("SceneChunk detail")})'),heap:(await t.send('Runtime.getHeapUsage')).usedSize})
-  if(process.env.F_FINAL&&['exit-0','exit-5','exit-10','exit-20'].includes(label))samples.at(-1).census=await census()
+  if(closeRun)samples.at(-1).residency=await t.run('sc.debugResidency()')
+  if(process.env.F_FINAL&&['exit-0','exit-5','exit-10','exit-20','purged'].includes(label))samples.at(-1).census=await census(label)
   save()
 }
 try{
@@ -53,5 +58,12 @@ try{
     await t.until('!sc.islandGeneration',20000)
     await wait(3000);await sample('exit-'+i)
     console.log(i,samples.at(-1).heap,samples.at(-1).retained.flat().length,samples.at(-1).workers)
+  }
+  if(closeRun){
+    await t.run('sc.debugResidency(true)')
+    await wait(3000);await sample('purged')
+    const r=samples.at(-1).residency
+    if(r.active||r.idle||r.avatar||r.idleBytes)throw Error('Incomplete purge')
+    for(const s of samples)if(s.residency.idleBytes>s.residency.maxBytes||s.residency.idle>s.residency.maxEntries)throw Error('Idle pool overflow')
   }
 }finally{save();await t.close()}
