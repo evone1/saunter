@@ -2305,7 +2305,8 @@
             "alpha": {
               "type": "boolean"
             }
-          }
+          },
+          "description": "The untouched original image; for kind atlas (derivedFrom) the composition record (format json) listing the untouched originals of its inputs."
         },
         "processing": {
           "type": "array",
@@ -2566,11 +2567,22 @@
               "enum": [
                 "wrap-u-clamp-v",
                 "wrap-u-per-cell-v",
-                "clamp"
+                "clamp",
+                "per-cell"
               ],
-              "description": "wrap-u-per-cell-v: U wraps, V as given by cells[].padV"
+              "description": "wrap-u-per-cell-v: U wraps, V as given by cells[].padV; per-cell (04C-G3): every cell declares padU and padV"
             },
             "maxMipLevel": {
+              "type": "integer"
+            },
+            "slotRule": {
+              "enum": [
+                "square",
+                "grid"
+              ],
+              "description": "04C-G3. square (default): slots are slotPx squares aligned to slotPx. grid: rectangular slots whose x, y, w, h are multiples of gridPx (>= 2^maxMipLevel); slotPx = smallest slot edge"
+            },
+            "gridPx": {
               "type": "integer"
             },
             "mipFilter": {
@@ -2650,6 +2662,13 @@
                 "type": "boolean"
               },
               "padV": {
+                "enum": [
+                  "clamp",
+                  "wrap",
+                  "transparent"
+                ]
+              },
+              "padU": {
                 "enum": [
                   "clamp",
                   "wrap",

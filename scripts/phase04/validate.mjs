@@ -288,11 +288,19 @@ function gateAtlas(t, out) {
   if (!pow2(L.slotPx)) issue(out, 'block', 'atlas.slot-unaligned', `${id}: slotPx ${L.slotPx} is not a power of two`)
   if (L.paddingPx < 2 ** L.maxMipLevel) issue(out, 'block', 'atlas.mip-bleed', `${id}: paddingPx ${L.paddingPx} < 2^maxMipLevel (${2 ** L.maxMipLevel}); level ${L.maxMipLevel} would sample the neighbouring slot`)
   if (L.slotPx / 2 ** L.maxMipLevel < 2) issue(out, 'block', 'atlas.mip-bleed', `${id}: maxMipLevel ${L.maxMipLevel} shrinks a ${L.slotPx} px slot below 2 texels`)
+  // 04C-G3 grid rule: rectangular slots are safe while every slot edge sits on a 2^maxMipLevel grid (whole texels at every level)
+  const grid = (L.slotRule ?? 'square') === 'grid'
+  if (grid && !(pow2(L.gridPx) && L.gridPx >= 2 ** L.maxMipLevel)) issue(out, 'block', 'atlas.slot-unaligned', `${id}: gridPx ${L.gridPx} must be a power of two >= 2^maxMipLevel (${2 ** L.maxMipLevel})`)
+  if (L.paddingMode === 'per-cell') for (const c of cells) if (!c.padU || !c.padV) issue(out, 'block', 'atlas.padding-undeclared', `${id}/${c.id}: paddingMode per-cell needs padU and padV on every cell`)
   const seen = new Set()
   for (const c of cells) {
     if (seen.has(c.id)) issue(out, 'block', 'atlas.cell-duplicate', `${id}: cell id ${c.id} repeated`); seen.add(c.id)
     const [x, y, w, h] = c.slot, [cx, cy, cw, ch] = c.content
-    if (w !== L.slotPx || h !== L.slotPx || x % L.slotPx || y % L.slotPx) issue(out, 'block', 'atlas.slot-unaligned', `${id}/${c.id}: slot ${c.slot} is not a ${L.slotPx} px square aligned to its size`)
+    if (grid) {
+      const g = L.gridPx
+      if (x % g || y % g || w % g || h % g || w < L.slotPx && h < L.slotPx) issue(out, 'block', 'atlas.slot-unaligned', `${id}/${c.id}: slot ${c.slot} is not on the ${g} px grid (or smaller than slotPx ${L.slotPx})`)
+      if (Math.min(w, h) / 2 ** L.maxMipLevel < 2) issue(out, 'block', 'atlas.mip-bleed', `${id}/${c.id}: maxMipLevel ${L.maxMipLevel} shrinks slot ${c.slot} below 2 texels`)
+    } else if (w !== L.slotPx || h !== L.slotPx || x % L.slotPx || y % L.slotPx) issue(out, 'block', 'atlas.slot-unaligned', `${id}/${c.id}: slot ${c.slot} is not a ${L.slotPx} px square aligned to its size`)
     if (near && (x + w > near.size[0] || y + h > near.size[1])) issue(out, 'block', 'atlas.cell-bounds', `${id}/${c.id}: slot ${c.slot} outside the ${near.size.join('x')} output`)
     if (cx - x < L.paddingPx || cy - y < L.paddingPx || x + w - cx - cw < L.paddingPx || y + h - cy - ch < L.paddingPx)
       issue(out, 'block', 'atlas.cell-bounds', `${id}/${c.id}: content ${c.content} leaves less than ${L.paddingPx} px padding inside slot ${c.slot}`)
@@ -358,7 +366,8 @@ function gateTexture(t, ctx, out) {
     if (!(t.outputs ?? []).some(o => o.role === 'near')) issue(out, 'block', 'texture.no-output', `${id}: ready without a near output`)
     if (!t.review?.reviewedBy || !prov?.reviewedBy) issue(out, 'block', 'review.missing', `${id}: ready requires review.reviewedBy and provenance.reviewedBy`)
     if (t.review?.visual === 'fail' || t.review?.styleConsistency === 'fail') issue(out, 'block', 'review.failed', `${id}: ready but the visual review failed`)
-    const tiles = t.kind === 'tileable' || t.kind === 'strip' || String(t.atlasLayout?.paddingMode).startsWith('wrap-u')
+    const tiles = t.kind === 'tileable' || t.kind === 'strip' || String(t.atlasLayout?.paddingMode).startsWith('wrap-u') ||
+      (t.atlasLayout?.paddingMode === 'per-cell' && (t.cells ?? []).some(c => c.padU === 'wrap' || c.padV === 'wrap'))
     if (tiles && t.review?.seamless !== 'pass') issue(out, 'block', 'texture.seam-unverified', `${id}: ${t.kind} texture${t.atlasLayout ? ' with modules repeating in U' : ''} must have review.seamless = pass`)
     if (t.usage?.alphaMode !== 'opaque' && t.review?.alphaEdges !== 'pass') issue(out, 'block', 'texture.alpha-unverified', `${id}: transparent card must have review.alphaEdges = pass`)
   }

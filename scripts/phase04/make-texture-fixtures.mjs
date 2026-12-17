@@ -75,6 +75,10 @@ const cellsOk = [{ id: 'a', slot: [0, 0, 4, 4], content: [1, 1, 2, 2] }, { id: '
 const layout = { slotPx: 4, paddingPx: 1, paddingMode: 'clamp', maxMipLevel: 0, mipFilter: 'coverage-preserving' }
 const trim = (extra = {}) => card({ assetId: 'p04-trim-fixture-v1', kind: 'trim', atlasLayout: layout, cells: cellsOk, ...extra })
 const atlas = (extra = {}) => card({ assetId: 'p04-atlas-fixture-v1', kind: 'atlas', derivedFrom: ['p04-trim-fixture-v1'], atlasLayout: layout, cells: cellsOk, ...extra })
+// 04C-G3 grid rule: one 8x4 rectangular slot on a 2 px grid (maxMipLevel 0 -> 2^0 = 1 <= 2)
+const gridLayout = { slotPx: 4, paddingPx: 1, paddingMode: 'per-cell', slotRule: 'grid', gridPx: 2, maxMipLevel: 0, mipFilter: 'coverage-preserving' }
+const gridCells = [{ id: 'band', slot: [0, 0, 8, 4], content: [1, 1, 6, 2], padU: 'transparent', padV: 'transparent' }]
+const gridAtlas = (extra = {}) => atlas({ atlasLayout: gridLayout, cells: gridCells, ...extra })
 const c2pa = { manifestId: 'urn:c2pa:fixture', claimGenerator: 'fixture generator', actions: [{ action: 'c2pa.created', when: '2026-12-16T00:00:00Z' }], signatureVerified: false }
 
 const cases = {
@@ -83,6 +87,7 @@ const cases = {
     'texture-card-alpha-ready': ['Transparent card with alpha-test and reviewed edges', [provenance(), card()]],
     'texture-trim-ready': ['Trim sheet with aligned, padded, non-overlapping cells', [provenance(), trim()]],
     'texture-atlas-derived-ready': ['Atlas composited from a ready trim (derivedFrom)', [provenance(), trim(), atlas()]],
+    'texture-atlas-grid-ready': ['Atlas with a rectangular slot on the mip-safe grid, per-cell padding declared', [provenance(), trim(), gridAtlas()]],
     'texture-c2pa-date': ['Generation time read from an embedded C2PA manifest, marked unverified', [provenance({ generation: { ...provenance().generation, dateStatus: 'c2pa-unverified', generatedAt: '2026-12-16T00:00:00Z', c2pa } }), texture()]],
     'texture-needs-regeneration-unpublished': ['Rejected image kept out of public/ with reasons and a new prompt', [provenance(), texture({ status: 'needs-regeneration', outputs: [], review: { visual: 'fail', reviewedBy: 'r', reviewedAt: '2026-12-16' }, regeneration: regen })]],
   },
@@ -106,6 +111,10 @@ const cases = {
     'texture-atlas-derived-unknown': ['Atlas derived from a texture that is not in the bundle', ['texture.derived-unknown'], [provenance(), atlas()]],
     'texture-atlas-derived-not-ready': ['Ready atlas derived from a rejected trim', ['texture.derived-not-ready'], [provenance(), trim({ status: 'rejected', outputs: [], regeneration: regen, review: { visual: 'fail', reviewedBy: 'r', reviewedAt: '2026-12-16' } }), atlas()]],
     'texture-trim-wrap-seam-unverified': ['Trim whose modules repeat in U shipped without a seam check', ['texture.seam-unverified'], [provenance(), trim({ atlasLayout: { ...layout, paddingMode: 'wrap-u-clamp-v' } })]],
+    'texture-atlas-grid-unaligned': ['Rectangular slot off the grid (mips would mix it with its neighbour)', ['atlas.slot-unaligned'], [provenance(), trim(), gridAtlas({ cells: [{ ...gridCells[0], slot: [1, 0, 6, 4], content: [2, 1, 4, 2] }] })]],
+    'texture-atlas-grid-too-fine': ['Grid finer than 2^maxMipLevel', ['atlas.slot-unaligned'], [provenance(), trim(), gridAtlas({ atlasLayout: { ...gridLayout, gridPx: 1, maxMipLevel: 1, paddingPx: 2 }, cells: [{ ...gridCells[0], content: [2, 2, 4, 0] }] })]],
+    'texture-atlas-per-cell-undeclared': ['per-cell padding without padU / padV on a cell', ['atlas.padding-undeclared'], [provenance(), trim(), gridAtlas({ cells: [{ id: 'band', slot: [0, 0, 8, 4], content: [1, 1, 6, 2] }] })]],
+    'texture-atlas-per-cell-seam-unverified': ['A cell repeating in U shipped without a seam check', ['texture.seam-unverified'], [provenance(), trim(), gridAtlas({ cells: [{ ...gridCells[0], padU: 'wrap' }] })]],
     'texture-c2pa-date-unsourced': ['c2pa-unverified date without the manifest it came from', ['provenance.date-claimed'], [provenance({ generation: { ...provenance().generation, dateStatus: 'c2pa-unverified', generatedAt: '2026-12-16T00:00:00Z' } }), texture()]],
     'texture-regeneration-missing': ['Rejected without reasons or a new prompt', ['texture.regeneration-missing'], [provenance(), texture({ status: 'needs-regeneration', outputs: [], review: { visual: 'fail', reviewedBy: 'r', reviewedAt: '2026-12-16' } })]],
   },

@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "id": "p04-atlas-lod-mask-v2.layout",
+  "generatedBy": "scripts/phase04c/g3_atlas.py",
+  "size": [
+    2048,
+    2048
+  ],
+  "gridPx": 64,
+  "note": "Composition record of a derived atlas (no single source image). Each input is an untouched incoming original of an accepted TextureAsset.",
+  "inputs": [
+    {
+      "assetId": "p04-trim-ironwork-v1",
+      "path": "data-src/phase04/images/incoming/p04-trim-ironwork-v1.png",
+      "sha256": "a340f5bbea1aa05e98828f7978bdef1a33447a63efb6efe456ea15298aef2171"
+    },
+    {
+      "assetId": "p04-card-swallowtail-ridge-v1",
+      "path": "data-src/phase04/images/incoming/p04-card-swallowtail-ridge-v1.png",
+      "sha256": "6fc08d481e9c892f46d27a22ce54b1fc13d848fbf9c494641586e7717433b69d"
+    },
+    {
+      "assetId": "p04-card-painted-beam-v1",
+      "path": "data-src/phase04/images/incoming/p04-card-painted-beam-v1.png",
+      "sha256": "31a9395f0fc21cd9ca9ef6d7284b80be25d51a276979156990d6a696f5964578"
+    }
+  ],
+  "slots": [
+    {
+      "id": "grille-vbar",
+      "role": "ironwork",
+      "slot": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        128,
+        64,
+        256,
+        384
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "grille-hbar",
+      "role": "ironwork",
+      "slot": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        576,
+        128,
+        384,
+        256
+      ],
+      "padU": "wrap",
+      "padV": "wrap",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "grille-floral",
+      "role": "ironwork",
+      "slot": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1088,
+        64,
+        320,
+        384
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "rail-vbar",
+      "role": "ironwork",
+      "slot": [
+        1536,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1600,
+        64,
+        320,
+        384
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "rail-castiron",
+      "role": "ironwork",
+      "slot": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        64,
+        576,
+        320,
+        384
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "rail-breezeblock",
+      "role": "ironwork",
+      "slot": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        576,
+        576,
+        320,
+        384
+      ],
+      "padU": "wrap",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-trim-ironwork-v1"
+      ]
+    },
+    {
+      "id": "ridge-swallowtail",
+      "role": "ridge",
+      "slot": [
+        0,
+        1024,
+        2048,
+        768
+      ],
+      "content": [
+        64,
+        1110,
+        1920,
+        596
+      ],
+      "padU": "transparent",
+      "padV": "transparent",
+      "derivedFrom": [
+        "p04-card-swallowtail-ridge-v1"
+      ]
+    },
+    {
+      "id": "beam-painted",
+      "role": "beam",
+      "slot": [
+        1024,
+        512,
+        1024,
+        512
+      ],
+      "content": [
+        1088,
+        576,
+        832,
+        384
+      ],
+      "padU": "wrap",
+      "padV": "clamp",
+      "derivedFrom": [
+        "p04-card-painted-beam-v1"
+      ]
+    }
+  ],
+  "reserved": [
+    [
+      0,
+      1792,
+      2048,
+      256
+    ]
+  ]
+}
