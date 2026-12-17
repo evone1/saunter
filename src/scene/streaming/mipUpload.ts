@@ -12,7 +12,7 @@ export async function uploadMips(renderer:THREE.WebGLRenderer,tex:THREE.DataText
     tex.source.dataReady=false
     renderer.initTexture(tex)
     tex.source.dataReady=true
-    const handle=renderer.properties.get(tex).__webglTexture as WebGLTexture
+    const handle=(renderer.properties.get(tex) as {__webglTexture?:WebGLTexture}).__webglTexture
     if(!handle||!gl.isTexture(handle))throw Error('Missing immutable storage')
     slices.push(performance.now()-start)
     let bytes=0,begin=0

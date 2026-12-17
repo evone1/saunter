@@ -1,0 +1,146 @@
+{
+  "tests": [
+    {
+      "job": {
+        "target": "3826-E184000-N2469000",
+        "post": 8230.79999999702,
+        "terminated": 8237.40000000596
+      },
+      "attached": false,
+      "stats": {
+        "loaded": 0,
+        "queued": 0,
+        "retiring": 0,
+        "failed": 0,
+        "failures": 0,
+        "building": 0,
+        "cancelled": 0,
+        "nearTriangles": 0,
+        "drawCalls": 0,
+        "longestSliceMs": 4,
+        "longestMovingMs": 0,
+        "lastChunkBuildMs": 0,
+        "cache": {
+          "entries": 0,
+          "refs": 0,
+          "bytesEstimate": 0
+        }
+      },
+      "meshes": 0
+    },
+    {
+      "job": {
+        "target": "3826-E186000-N2472000",
+        "post": 10831.59999999404,
+        "terminated": 10842.79999999702
+      },
+      "attached": false,
+      "stats": {
+        "loaded": 0,
+        "queued": 0,
+        "retiring": 0,
+        "failed": 0,
+        "failures": 0,
+        "building": 0,
+        "cancelled": 0,
+        "nearTriangles": 0,
+        "drawCalls": 0,
+        "longestSliceMs": 0.9000000059604645,
+        "longestMovingMs": 0,
+        "lastChunkBuildMs": 0,
+        "cache": {
+          "entries": 0,
+          "refs": 0,
+          "bytesEstimate": 0
+        }
+      },
+      "meshes": 0
+    },
+    {
+      "job": {
+        "target": "3826-E184000-N2469000",
+        "post": 15812.40000000596,
+        "terminated": 15815.70000000298
+      },
+      "attached": false,
+      "stats": {
+        "loaded": 0,
+        "queued": 0,
+        "retiring": 0,
+        "failed": 0,
+        "failures": 0,
+        "building": 0,
+        "cancelled": 0,
+        "nearTriangles": 0,
+        "drawCalls": 0,
+        "longestSliceMs": 1.5,
+        "longestMovingMs": 0,
+        "lastChunkBuildMs": 0,
+        "cache": {
+          "entries": 0,
+          "refs": 0,
+          "bytesEstimate": 0
+        }
+      },
+      "meshes": 0
+    },
+    {
+      "job": {
+        "target": "3826-E186000-N2472000",
+        "post": 18246.59999999404,
+        "terminated": 18256.29999999702
+      },
+      "attached": false,
+      "stats": {
+        "loaded": 0,
+        "queued": 0,
+        "retiring": 0,
+        "failed": 0,
+        "failures": 0,
+        "building": 0,
+        "cancelled": 0,
+        "nearTriangles": 0,
+        "drawCalls": 0,
+        "longestSliceMs": 0.5999999940395355,
+        "longestMovingMs": 0,
+        "lastChunkBuildMs": 0,
+        "cache": {
+          "entries": 0,
+          "refs": 0,
+          "bytesEstimate": 0
+        }
+      },
+      "meshes": 0
+    },
+    {
+      "job": {
+        "target": "3826-E184000-N2469000",
+        "post": 23288.59999999404,
+        "terminated": 23292.70000000298
+      },
+      "attached": false,
+      "stats": {
+        "loaded": 0,
+        "queued": 0,
+        "retiring": 0,
+        "failed": 0,
+        "failures": 0,
+        "building": 0,
+        "cancelled": 0,
+        "nearTriangles": 0,
+        "drawCalls": 0,
+        "longestSliceMs": 0.7999999970197678,
+        "longestMovingMs": 0,
+        "lastChunkBuildMs": 0,
+        "cache": {
+          "entries": 0,
+          "refs": 0,
+          "bytesEstimate": 0
+        }
+      },
+      "meshes": 0
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

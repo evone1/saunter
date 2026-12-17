@@ -156,3 +156,57 @@ Radeon 880M D3D11、Balanced、1440×900。每條路線三輪 60 秒，前四欄
 [成本](../artifacts/phase04c/04c-f-final/chunk-index.json)涵蓋 309 區 1919 棟，16 區超批次、1 區 Worker 超時、最長切片 66.5 ms。最重 E186125-N2472750 共駐 97706 面，全中景 33558 面，17 批，335.3 ms。預上傳後孤立繪製上傳量為零，實際提交見 prep.bufferBytes 和 bufferCpu。
 
 [21 次雙 GC 退出](../artifacts/phase04c/04c-f-final/retained.json)已完成。退出 0／5／10／20 為 24.65／26.99／27.75／28.36 MiB。5 到 20 的快照增加主要在 code 1335840 bytes、native 617112 bytes，DOM 446 節點、88 監聽器，退出 Geometry／Texture／Program／Worker 固定 21／59／16／4。末四次趨平但冷基準不同，不能排除慢漏。15 次取消、在途工作、雙模式 11 圖幅、碰撞、42 條接縫、VRM、旅行冊、道路、UI 27 項、故障回退通過。scene:check、Gate、契約、Region、Override、LOD、Build 通過，vue-tsc 9 個既有錯誤。總驗收失敗，保留旗標。
+
+## 2026-12-17｜F8 接續 G3 實機判定
+
+**未通過，不合併功能。** 合入交付 ff921b6。cbabab4 整合圖集與分列準備，f90b33d 合併無貼圖的裝飾及金屬。其後只縮窄 Three.js 內部貼圖 handle 的 TS 型別。未改正式預設、建築碰撞、地理來源、角色操控及 04C-B 契約。舊版完整及中斷紀錄仍在上一節路徑。新測試用 [g3 目錄](../artifacts/phase04c/04c-f-final/g3/)，不混入舊樣本。
+
+### 效能與首次移動
+
+[逐幀](../artifacts/phase04c/04c-f-final/g3/perf/) · [統計](../artifacts/phase04c/04c-f-final/g3/summary.json) · [驗收失敗清單](../artifacts/phase04c/04c-f-final/g3/audit.json) · [冷載分解](../artifacts/phase04c/04c-f-final/g3/loading.svg)
+
+實測 880M ANGLE D3D11、1440×900、Balanced。已確認舊 Codex 9236 SwiftShader 僅有 5183 和空白頁，無在跑的測試，透過 Browser.close 正常退出，保留 9253。量測前 CPU 約 12%。三輪交錯各 60 秒，不與建置、截圖或其他測試並行。下表為每輪指標取平均，最長取最大。舊測有背景負載，不能把差距全歸因於改版。
+
+|場景|FPS|低 1%|P95 ms|P99 ms|最長 ms|calls|三角面|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|白沙走|115.77|57.95|8.80|16.67|74.8|151|384031|
+|白沙跑|114.98|58.39|13.87|16.70|41.6|151|375067|
+|三民路|110.94|56.88|16.63|16.80|41.6|214|487902|
+|厚石|105.77|57.13|16.70|16.80|25.1|118|213162|
+|俯瞰|119.88|105.21|8.50|8.53|33.6|110|258091|
+
+15 筆皆完整，重複表示檢查為零。低 1% 和 P99 達標，白沙步行一次超過 50 ms。無同輪 Trace，無法歸因該幀。實走最大切片 9.0 ms，移動中 7.7 ms，超出 8／5 ms。
+
+|鍵盤實際位移與工作階段（ms）|白沙冷|白沙暖|
+|---|---:|---:|
+|GIS／結構|299／201|304／178|
+|材質模型|2266|2207|
+|VRM／動作|1189／932|939／940|
+|海天／地形上色|319／394|294／361|
+|量體／建築|15／327|13／298|
+|生活地表／植栽規劃|698／276|633／247|
+|BVH／預編譯|49／134|43／113|
+|核心就緒／角色就緒|4777／4836|4494／4548|
+|首幀／首次位移|5771／5967|5358／5521|
+
+各階段重疊且包含等待，不可相加。厚石冷暖 4644／4148 ms。只有厚石冷載達標。白沙角色就緒至首幀仍需 935／811 ms。材質解碼排隊最多 3 筆，獨立貼圖經原場景池預取。短測關閉平行載入 6210 ms，開啟 6075 ms，單次不足以確認收益。角色與動作仍取決於首次來源載入及重定向，沒在資料未齊時放行。
+
+[Trace](../artifacts/phase04c/04c-f-final/g3/blocking.json) 17 個主執行緒長任務，移動後 4 個。最長指令等待 22.09 ms、GC 7.77 ms，未辨識同步解碼。背景植栽與預編譯重疊 337 ms，草地與地表混色重疊 53.35 ms，不能視為純 Shader 耗時。[GPU](../artifacts/phase04c/04c-f-final/g3/gpu.json) 1794 筆有效，disjoint 0，平均 4.45、P99 7.22 ms。[厚石獨立診斷](../artifacts/phase04c/04c-f-final/g3/reef-profile.json) 固定鏡位，完整 87 calls，分別隱藏海洋、礁岩、鋪面、近景植栽、草地後 86、85、85、65、85。三輪完整畫面 2.07–3.61 ms，單層差值有正有負，無法穩定分攤 GPU，不能推論海面為瓶頸。診斷只在獨立分頁生效。
+
+### 遮罩、批次與品質
+
+- 按 v2 ID 直接查鐵件 UV、保留欄杆去頂格。燕尾脊沿用原形，彩繪樑逐週期等分並保留垂直裁切。0.3 alphaTest、雙面、MSAA、roughness 0.9、sRGB、POT slot 覆蓋倍率與 0–6 級 premultiplied box filter。場景共用引用計數，七個遮罩 Mesh 共用一個材質、一筆請求。封鎖 v2 的 [fallback](../artifacts/phase04c/04c-f-final/g3/compare/fallback.json) 只見預期網路錯誤且載入 v1。缺圖集走既有幾何。
+- [GPU 讀回](../artifacts/phase04c/04c-f-final/g3/stripes/mask.json) 七級 framebuffer 完整、GL 無錯誤，原 ImageData 與分列 DataTexture 各格覆蓋率一致。原圖集同步上傳 24.5／42 ms，純 TypedArray 23／27.2 ms。分列後兩張各 12 切片，峰值 3／2 ms。短測停用分列時整區峰值 24.7，開啟 9.6 ms。使用 r186 私有 handle，升級須重驗。
+- [橫條、花窗、彩繪樑、燕尾脊](../artifacts/phase04c/04c-f-final/g3/preview.png) 是實際 WebGL 隔離卡片，未把測試窗替換成街上實際窗型。橫條與花窗輪廓清楚，脊飾無明顯黑白邊。橫條第 5、6 級通過遮罩的 texel 已達 100%，花窗第 6 級約 93%，不能保證遠景不糊或不閃。image1、raw1、raw2、image2、stripes 各以同一樑卡片和 40 次渲染交錯量測，開關各 15 筆，0.262 對 0.258 ms，含清屏與繪製，差 0.004 ms 小於波動，無法斷言整場景成本。
+- M1 檢查共用材質來源與實際狀態。近中景共駐使白沙仍可達 17 批，另以未貼圖金屬及裝飾的空 UV 攜帶兩個 PBR 參數，共用不透明 shader。[額外合批 A/B](../artifacts/phase04c/04c-f-final/g3/finish/) 139→132 批，六機位近景兩張 JPEG 解碼後相同，其餘每張最多 2 像素任一通道差 >20，未聲稱無損逐像素相同。
+- [現版 309 區索引](../artifacts/phase04c/04c-f-final/g3/chunk-index.json) 11 幅 1919 棟，最高 16 批、Worker 235.5 ms。8 區從送出到完成含跨幀等待超過 300 ms，與 Worker CPU 分列。最重 3826-c125-E186125-N2472750 的 34 棟共駐 97706 面、中心可見 58510、全中景 33558，16 批、Worker 235 ms，13,817,640 bytes 頂點及索引，預上傳 CPU 14.9 ms、最大 12.5 ms。rendererCalls 包含陰影等 pass，16 批指材質批次。仍需拆單一大 Buffer。
+- [實走與街景](../artifacts/phase04c/04c-f-final/g3/compare/review.png) 與 [固定切換](../artifacts/phase04c/04c-f-final/g3/lod/review.png)。40／48 m 遲滯減少往返切換，短段步行未見整棟消失。以 40、60、80 m 水平距離固定相機，強制近景取樣點或全中景，中央 960×540 JPEG 任一通道差 >24 比例 14.851%、9.726%、7.591%，亮度 +3.869、+2.908、+2.582。屋頂與主要開口位置保留，玻璃由深色及窗簾變為重複藍綠反射，切換仍可辨。這是診斷裁切，與 G2 窗框遮罩不可直接比較。
+- **驗收提案 G3-3／ff921b6 §2，Codex 審查版 1，待共同確認**。同意分組評估並保留原失敗。40 m 透天 4.39%、分區 4.71% 均超出 G2 1.5%。60 m 召回 0.894 低於提案 0.90。80 m 閃動 v1 1.86%、v2 2.71%。未用新口徑改判。下一步以相同窗格對齊近中景反射和窗簾變體，依 0.3 實測覆蓋率請素材方核對遠景倍率，未自行改契約。
+
+### 生命週期、回歸與回退
+
+[堆積曲線](../artifacts/phase04c/04c-f-final/g3/heap.svg) 21 次雙 GC 退出 0／5／10／20 為 24.70／27.22／28.12／28.63 MiB。5 至 20 快照 code +1268792、native +656739、Int32Array +62400 bytes。暖退出均為 21 Geometry、59 Texture、16 Program、4 Worker，三次暖快照 446 節點、88 監聽器。追蹤弱引用清零，獨立快速退出 Geometry 15→31，仍無法排除慢漏。15 次跨幅、5 次在途取消、兩個幾何 Worker 均終止。雙模式 11 幅、碰撞、BVH、VRM 走跑跳、POI、收藏、行程、旅行冊、道路、42 接縫、UI 27 項通過。兩模式仍有 Vue feature flag 警告。
+
+[靜態檢查](../artifacts/phase04c/04c-f-final/g3/static.txt) Gate 88、SceneChunk 78、Region 27、Override 12 通過，41 筆驗證無阻擋，scene:check 與 Build 通過。[型別](../artifacts/phase04c/04c-f-final/g3/build-types.txt) 已修正新增的 TS2571，保留 9 筆既有錯誤。驗收腳本設定 F_FINAL=g3、F_NEXT=1、SAUNTER_CDP_PORT=9253、SAUNTER_DEV_URL=http://127.0.0.1:5183/，analysis-next-f 另設 RUNTIME_SHA=f90b33d。audit-next-f 預期退出 1。再次試驗需另開產物目錄。
+
+開發網址參數 `?phase04b=tile&phase04c-stream=on&phase04e=on`。附加 `&g3=off` 退回 v1；g3-finish、g3-parallel、g3-stripes、g3-buffer、f6-metal 可各設 off。完整回退移除實驗參數。04B pilot 35 棟與 tile 537 棟保留，未接騎樓 v2、退件窗或新廟門。

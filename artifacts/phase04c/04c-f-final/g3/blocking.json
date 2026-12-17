@@ -1,0 +1,262 @@
+[
+  {
+    "t": 368.45,
+    "duration": 221.03,
+    "stages": [
+      "saunter:vrm-models",
+      "saunter:structure",
+      "saunter:road-collision",
+      "saunter:terrain-grid"
+    ],
+    "maxCmdWait": 0,
+    "gc": 1.93,
+    "decode": 0
+  },
+  {
+    "t": 620.39,
+    "duration": 73.92,
+    "stages": [
+      "saunter:vrm-models",
+      "saunter:appearances"
+    ],
+    "maxCmdWait": 0,
+    "gc": 3.05,
+    "decode": 0
+  },
+  {
+    "t": 828.43,
+    "duration": 76.75,
+    "stages": [
+      "saunter:vrm-models",
+      "saunter:materials-models",
+      "saunter:image-download:grass-clump-runtime.webp",
+      "saunter:image-download:wildflower-clump-runtime.webp",
+      "saunter:image-download:leaf-clump-runtime.webp",
+      "saunter:image-download:broadleaf-branch-phase03b-runtime.webp",
+      "saunter:image-download:broadleaf-crown-phase03b-runtime.webp",
+      "saunter:image-download:palm-frond-phase03b-runtime.webp",
+      "saunter:image-download:vine-decal-phase03b-runtime.webp",
+      "saunter:image-download:bougainvillea-cards-phase03b-runtime.webp",
+      "saunter:image-download:fern-cards-phase03b-runtime.webp",
+      "saunter:image-download:base-color-phase03e3-runtime.webp",
+      "saunter:image-download:base-color-phase03e3-runtime.webp",
+      "saunter:image-download:base-color-phase03e3-runtime.webp",
+      "saunter:image-download:base-color-phase03e3-runtime.webp",
+      "saunter:image-download:base-color-phase03e3-runtime.webp",
+      "saunter:image-download:base-color-phase03e3-runtime.webp",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:roughness.webp",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:normal.png",
+      "saunter:image-download:roughness.webp",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:roughness.webp",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:roughness.webp",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:roughness.webp",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:roughness.webp",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:roughness.webp",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:roughness.webp",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:roughness.webp",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:normal.png",
+      "saunter:image-download:roughness.webp",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:normal.png",
+      "saunter:image-download:roughness.webp",
+      "saunter:image-download:base-color-phase03d-runtime.webp",
+      "saunter:image-download:base-color-phase03d-runtime.webp",
+      "saunter:image-download:base-color-phase03d-runtime.webp",
+      "saunter:image-download:base-color-phase03d-runtime.webp",
+      "saunter:image-download:base-color-phase03a-runtime.webp",
+      "saunter:image-download:base-color-phase03a-runtime.webp",
+      "saunter:image-download:base-color-phase03a-runtime.webp",
+      "saunter:image-download:base-color-phase03c-runtime.webp",
+      "saunter:image-download:base-color-phase03c-runtime.webp",
+      "saunter:image-download:base-color-phase03c-runtime.webp",
+      "saunter:image-download:base-color-phase03c-runtime.webp",
+      "saunter:image-download:base-color-phase03d-runtime.webp",
+      "saunter:image-download:summer-afternoon-band.webp"
+    ],
+    "maxCmdWait": 0,
+    "gc": 7.77,
+    "decode": 0
+  },
+  {
+    "t": 1183.9,
+    "duration": 875.82,
+    "stages": [
+      "saunter:vrm-models",
+      "saunter:materials-models",
+      "saunter:image-decode:broadleaf-branch-phase03b-runtime.webp",
+      "saunter:image-decode:broadleaf-crown-phase03b-runtime.webp",
+      "saunter:image-decode:palm-frond-phase03b-runtime.webp",
+      "saunter:vrm-animation"
+    ],
+    "maxCmdWait": 0,
+    "gc": 2.61,
+    "decode": 0
+  },
+  {
+    "t": 2841.47,
+    "duration": 340.22,
+    "stages": [
+      "saunter:materials-models",
+      "saunter:image-decode:summer-afternoon-band.webp",
+      "saunter:ocean-sky",
+      "saunter:terrain-ocean"
+    ],
+    "maxCmdWait": 0,
+    "gc": 1.39,
+    "decode": 0
+  },
+  {
+    "t": 3185.41,
+    "duration": 305.89,
+    "stages": [
+      "saunter:architecture",
+      "saunter:massing"
+    ],
+    "maxCmdWait": 0,
+    "gc": 1.71,
+    "decode": 0
+  },
+  {
+    "t": 3496.59,
+    "duration": 648.76,
+    "stages": [
+      "saunter:living",
+      "saunter:living-ground-bvh",
+      "saunter:image-download:base-color-runtime.webp",
+      "saunter:image-download:normal.png",
+      "saunter:image-download:roughness.webp"
+    ],
+    "maxCmdWait": 0,
+    "gc": 2.17,
+    "decode": 0
+  },
+  {
+    "t": 4216.11,
+    "duration": 303.96,
+    "stages": [
+      "saunter:living-ground-bvh",
+      "saunter:image-decode:normal.png",
+      "saunter:grove-planning",
+      "saunter:bvh"
+    ],
+    "maxCmdWait": 0,
+    "gc": 1.25,
+    "decode": 0
+  },
+  {
+    "t": 4524.14,
+    "duration": 99.83,
+    "stages": [
+      "saunter:scenery-inline",
+      "saunter:prepare-compile:"
+    ],
+    "maxCmdWait": 0,
+    "gc": 1.01,
+    "decode": 0,
+    "maxGL": [
+      "linkProgram",
+      0.10000000894069672
+    ]
+  },
+  {
+    "t": 4623.99,
+    "duration": 50.63,
+    "stages": [
+      "saunter:prepare-compile:"
+    ],
+    "maxCmdWait": 0,
+    "gc": 0,
+    "decode": 0
+  },
+  {
+    "t": 4795.69,
+    "duration": 642.19,
+    "stages": [],
+    "maxCmdWait": 22.09,
+    "gc": 1.31,
+    "decode": 0,
+    "maxGL": [
+      "texSubImage2D",
+      24.600000008940697
+    ]
+  },
+  {
+    "t": 5440.6,
+    "duration": 79.57,
+    "stages": [],
+    "maxCmdWait": 0,
+    "gc": 0,
+    "decode": 0
+  },
+  {
+    "t": 5566.59,
+    "duration": 56.31,
+    "stages": [
+      "saunter:detail:terrain-detail"
+    ],
+    "maxCmdWait": 0,
+    "gc": 0,
+    "decode": 0,
+    "maxGL": [
+      "bufferData",
+      0.09999999403953552
+    ]
+  },
+  {
+    "t": 10571.44,
+    "duration": 149.93,
+    "stages": [
+      "saunter:detail:nearby-planting"
+    ],
+    "maxCmdWait": 0,
+    "gc": 1.74,
+    "decode": 0
+  },
+  {
+    "t": 10721.57,
+    "duration": 57.04,
+    "stages": [
+      "saunter:detail:nearby-planting"
+    ],
+    "maxCmdWait": 0,
+    "gc": 1.64,
+    "decode": 0
+  },
+  {
+    "t": 10779.27,
+    "duration": 337.01,
+    "stages": [
+      "saunter:detail:nearby-planting",
+      "saunter:prepare-compile:Phase 04A nearby-planting"
+    ],
+    "maxCmdWait": 0,
+    "gc": 2.17,
+    "decode": 0,
+    "maxGL": [
+      "compileShader",
+      0.10000000894069672
+    ]
+  },
+  {
+    "t": 18168.08,
+    "duration": 53.35,
+    "stages": [
+      "saunter:detail:meadow",
+      "saunter:detail:blend-ground",
+      "saunter:prepare-compile:Phase 04A meadow"
+    ],
+    "maxCmdWait": 0,
+    "gc": 0,
+    "decode": 0
+  }
+]

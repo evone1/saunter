@@ -55,3 +55,8 @@
 ## 2026-12-17｜F6、F7
 - 13ae702 之後，cf86753 接入 G2 manifest、來源檢查、Worker mipmap、Kit 與分區動態索引。使用相機至建築平面邊界距離，40 m 內強制原近景，離開至超過 48 m 才切換。f6-trim、f6-geo、f6-metal 各設 off 可停用。04c-f-final/paint.json、paint.jpg、verified-e.json 為 F6 初測。
 - f66e7d9 在 SceneCanvas 和 streamer 分批預上傳頂點與索引，f7=off 回退。retained-f 增設 21 輪雙 GC 與四次 Heap Snapshot 分類彙總，不保存原始頁面字串。Build 通過，vue-tsc 9 筆。第一輪白沙港行走建立峰值 66.5 ms，尚未通過。下一步以 F_FINAL=1、F_NEXT=1 續跑 walk-next-f（跳過已完整的樣本），再依序執行資源與跨幅回歸。
+
+## 2026-12-17｜F8 接續與 G3
+- 4b988ce 保留 f66e7d9 全部驗收，0476ad6 合入 ff921b6。cbabab4 修改 manifest、verify-e、串流、paint、building、materials、SceneCanvas 及測試，f90b33d 合批。其後只修正 mipUpload.ts 的 TS 類型，補驗厚石與 LOD。
+- artifacts/phase04c/04c-f-final/g3 保存新版本 15 筆實走、6 組冷暖、21 次退出、309 區、GPU、Trace、回歸與圖集讀回。詳見 phase-04c-f-report.md 末節。建置通過，既有 9 筆 TS，綜合驗收失敗。不要重跑舊證據。
+- 下次先重新登記共用鎖。優先量測角色就緒至首幀 935 ms 與背景植栽 337 ms 長任務，拆分最重區 12.5 ms Buffer 準備，再追查冷退出幾何與 Int32Array 保留鏈。LOD 需協同核對 0.3 遠景覆蓋率及窗格反射。未合併功能。
