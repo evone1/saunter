@@ -6,9 +6,9 @@ const root='artifacts/phase04c/04c-f/perf/'
 const configs={official:'',tile:'?phase04b=tile&phase04c-stream=off',stream:'?phase04b=tile&phase04c-stream=on&phase04e=on'}
 const args=process.argv.slice(2),duration=Number(process.env.WALK_SECONDS??60)
 const key=(tab,down)=>tab.send('Input.dispatchKeyEvent',{type:down?'rawKeyDown':'keyUp',key:'w',code:'KeyW',windowsVirtualKeyCode:87})
-export async function enter(tab,cold,query,tile='3826-E186000-N2472000'){
+export async function enter(tab,cold,query,tile='3826-E186000-N2472000',samePage=false){
   await tab.send('Network.setCacheDisabled',{cacheDisabled:cold})
-  await tab.navigate(BASE+query)
+  if(!samePage)await tab.navigate(BASE+query)
   await tab.run(`performance.clearMeasures();window.enterAt=performance.now();app.enterGridById('${tile}');true`)
   await tab.until('window.__saunterLoad?.status==="ready"&&!!document.querySelector(".grid-view-switch")',180000,40)
   await tab.run("document.querySelector('.grid-view-switch button:last-child').click();true")

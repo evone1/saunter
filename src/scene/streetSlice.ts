@@ -30,7 +30,7 @@ export const streetSliceSpec=(tileId:string)=>slices.find(item=>item.tileId===ti
 export type StreetSlice=NonNullable<ReturnType<typeof streetSlice>>
 export type SlicePlant={x:number;n:number;height:number;yaw:number;spread:number;depth:number;kind:'tree'|'shrub'|'palm'|'groundcover';source:'regional-template'|'gis';referenceId?:string}
 
-export function planStreetGroves(geo:Geography,structure:Structure,slice:StreetSlice,isPaved:(point:Point)=>boolean){
+export function* planStreetGroveSteps(geo:Geography,structure:Structure,slice:StreetSlice,isPaved:(point:Point)=>boolean){
   const [oe,on]=geo.manifest.sceneOrigin
   const {widthMeters,heightMeters}=geo.cell.properties
   const plants:SlicePlant[]=[]
@@ -62,6 +62,7 @@ export function planStreetGroves(geo:Geography,structure:Structure,slice:StreetS
   const candidates:{p:Point;score:number;seed:number;building:number;green:boolean}[]=[]
   for(let e=Math.max(3,bounds[0]-175);e<Math.min(widthMeters-3,bounds[2]+175);e+=7)
     for(let n=Math.max(3,bounds[1]-180);n<Math.min(heightMeters-3,bounds[3]+180);n+=7){
+      yield
       const seed=Math.imul(Math.round(e+oe),73856093)^Math.imul(Math.round(n+on),19349663)
       const p=[e+(stableNoise(seed,2)-.5)*5,n+(stableNoise(seed,3)-.5)*5], gap=slice.gap(p)
       if(gap>slice.groveReachMeters||!suitable(p,gap<28?4.60:3.2))continue
@@ -74,6 +75,7 @@ export function planStreetGroves(geo:Geography,structure:Structure,slice:StreetS
   candidates.sort((a,b)=>a.score-b.score)
   let streetCount=0, groveCount=0
   for(const {p,seed,building,green} of candidates){
+    yield
     const street=slice.gap(p)<28
     if((street?streetCount>=14:groveCount>=70)||!spaced(p,street?9:6.8))continue
     const kind=street&&building>5&&stableNoise(seed,62)>.80?'palm':'tree'

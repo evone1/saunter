@@ -7,10 +7,34 @@ import { paintedCoast } from './artProfile'
 import { isApprovedAsset, type EnvironmentManifest } from './environmentAssets'
 
 import {prepareImage,disposeImage,feature} from './streaming/prepare'
-const imageCache = new Map<string,{promise:Promise<THREE.Texture>;users:number}>()
+type PoolImage={key:string;promise:Promise<THREE.Texture>;users:number;bytes:number;idle:Map<string,THREE.Texture>}
+const imageCache=new Map<string,PoolImage>()
+const idleImages=new Map<string,PoolImage>()
+const maxBytes=96*1024*1024,maxEntries=64
+let idleBytes=0,hits=0,evictions=0
+function unpark(key:string,entry:PoolImage){
+  if(idleImages.delete(key))idleBytes-=entry.bytes
+}
+function releaseImage(key:string,entry:PoolImage){
+  if(entry.users||imageCache.get(key)!==entry)return
+  unpark(key,entry)
+  imageCache.delete(key)
+  for(const v of entry.idle.values())v.dispose()
+  entry.idle.clear()
+  void entry.promise.then(disposeImage,()=>{})
+}
+export function clearIdleImages(){
+  for(const [key,entry] of idleImages)releaseImage(key,entry)
+}
+export function imageResidency(){
+  return {idleBytes,maxBytes,maxEntries,idle:idleImages.size,active:imageCache.size-idleImages.size,hits,evictions}
+}
 
 function createTexturePool(){
   const images=new Set<string>()
+  let disposed=false
+  const keep=feature('close-cache')
+  const owners=new Map<string,PoolImage>()
   const variants=new Map<string,Promise<THREE.Texture>>()
   function acquire(path:string,repeat:number,color:boolean,panorama:boolean){
     const key=JSON.stringify([path,!!repeat,color,panorama])
@@ -28,10 +52,29 @@ function createTexturePool(){
         texture.anisotropy=4
         return texture
       })
-      entry={promise,users:0}
+      const pending:PoolImage={key,promise,users:0,bytes:0,idle:new Map()}
+      entry=pending
+      void promise.then(t=>{
+        const image=t.image as {width:number;height:number}
+        // Estimate decoded RGBA plus full GPU mip chain. Duplicate UV
+        // variants share the source in Three's texture cache.
+        pending.bytes=Math.ceil(image.width*image.height*4*(1+4/3))
+      },()=>{})
       imageCache.set(key,entry)
     }
-    if(!images.has(key)){images.add(key);entry.users++}
+    if(!images.has(key)){
+      if(idleImages.has(key))hits++
+      unpark(key,entry)
+      images.add(key);entry.users++
+    }
+    owners.set(variantKey,entry)
+    const cached=entry.idle.get(variantKey)
+    if(cached){
+      entry.idle.delete(variantKey)
+      const ready=Promise.resolve(cached)
+      variants.set(variantKey,ready)
+      return ready
+    }
     const request=entry.promise.then(source=>{
       const texture=source.clone()
       texture.repeat.setScalar(repeat||1)
@@ -44,12 +87,26 @@ function createTexturePool(){
     optional:(path:string|undefined,repeat:number,color=true,panorama=false)=>
       path?acquire(path,repeat,color,panorama).catch(()=>null):Promise.resolve(null),
     dispose(){
-      for(const variant of variants.values())void variant.then(value=>value.dispose(),()=>{})
+      if(disposed)return
+      disposed=true
+      for(const [key,variant] of variants){
+        const owner=owners.get(key)!
+        void variant.then(value=>{
+          if(!keep||!owner.bytes||imageCache.get(owner.key)!==owner||owner.idle.has(key)||owner.idle.size>=4)value.dispose()
+          else owner.idle.set(key,value)
+        },()=>{})
+      }
       for(const key of images){
         const entry=imageCache.get(key)
         if(entry&&--entry.users===0){
-          imageCache.delete(key)
-          void entry.promise.then(disposeImage,()=>{})
+          if(!keep||!entry.bytes||entry.bytes>16*1024*1024)releaseImage(key,entry)
+          else{
+            idleImages.set(key,entry);idleBytes+=entry.bytes
+            while(idleImages.size>maxEntries||idleBytes>maxBytes){
+              const [oldest,value]=idleImages.entries().next().value!
+              releaseImage(oldest,value);evictions++
+            }
+          }
         }
       }
     },

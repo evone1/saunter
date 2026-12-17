@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {clearIdleImages,imageResidency} from '../scene/materials'
 import {uploadMips} from '../scene/streaming/mipUpload'
 import { nextTick,onMounted,onBeforeUnmount,reactive,ref,shallowRef,watch } from 'vue'
 import * as THREE from 'three'
@@ -80,12 +81,26 @@ const sceneModels=createModelLoader(gltfLoader)
 let travelerPromise:Promise<Traveler>|undefined
 let islandGeneration:Awaited<ReturnType<typeof loadIslandScene>>|undefined
 
-function loadTravelerAsset(){
-  travelerPromise ??= loadTraveler(gltfLoader).catch(error=>{
+function debugResidency(purge=false){
+  if(!import.meta.env.DEV)return
+  if(purge&&props.mode!=='grid'&&!activeTraveler&&!islandGeneration){
+    clearIdleImages()
+    sceneModels.dispose()
+    const old=travelerPromise
     travelerPromise=undefined
+    void old?.then(({vrm})=>VRMUtils.deepDispose(vrm.scene),()=>{})
+    renderer.renderLists.dispose()
+  }
+  return {...imageResidency(),avatar:Number(!!travelerPromise)}
+}
+function loadTravelerAsset(){
+  if(travelerPromise)return travelerPromise
+  const request=loadTraveler(gltfLoader).catch(error=>{
+    if(travelerPromise===request)travelerPromise=undefined
     throw new Error(`旅人角色載入失敗：${error instanceof Error?error.message:String(error)}`)
   })
-  return travelerPromise
+  travelerPromise=request
+  return request
 }
 const box=(g:THREE.Group,x:number,y:number,z:number,w:number,h:number,d:number,m:THREE.Material,rz=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y+h/2,z);o.rotation.y=rz;o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
 function buildWorld(){
@@ -962,7 +977,7 @@ watch([()=>props.focus,()=>props.globeRevision],([value])=>{
   }
   else if(props.mode==='island'&&geographicMap)geographicMap.flyTo({center:[value.lon,value.lat],zoom:15.8,pitch:62,duration:850})
 },{deep:true})
-onBeforeUnmount(()=>{cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);window.removeEventListener('blur',resetMovement);window.removeEventListener('focusin',resetOnEditorFocus);document.removeEventListener('visibilitychange',resetMovement);clear();void travelerPromise?.then(({vrm})=>VRMUtils.deepDispose(vrm.scene),()=>{});sceneModels.dispose();ktx2Loader?.dispose();renderer?.dispose()})
+onBeforeUnmount(()=>{cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);window.removeEventListener('blur',resetMovement);window.removeEventListener('focusin',resetOnEditorFocus);document.removeEventListener('visibilitychange',resetMovement);clear();clearIdleImages();void travelerPromise?.then(({vrm})=>VRMUtils.deepDispose(vrm.scene),()=>{});sceneModels.dispose();ktx2Loader?.dispose();renderer?.dispose()})
 function gridMovementSnapshot(){return{gridId:activeGridScene?.id||'',position:player?.position.toArray()||[],localEastNorth:player?[player.position.x,-player.position.z]:[],roadDistance:player?gridRoadDistance([player.position.x,-player.position.z]):null,reason:movementDiagnostic.value.reason,grade:player?terrainGrade([player.position.x,-player.position.z]):null}}
 const debugGridTools=import.meta.env.DEV?{findWalkablePoints:findGridWalkablePoints,placePlayer:debugPlaceGridPlayer,walk:debugWalkGrid,findMergedBoundaryCrossing,findBuildingApproachCase,findCoastApproachCase,probe:(east:number,north:number)=>gridBlockReason([east,north])}:undefined
 defineExpose({loadView,islandLoad,retryIsland,retryGridScene,resetMovement,focusIslandAt,gridError,gridDiagnostics,debugGIS,movementDiagnostic,gridMovementSnapshot,debugGridTools,gridAvatarStatus})

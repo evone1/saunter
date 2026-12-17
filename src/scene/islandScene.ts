@@ -24,7 +24,7 @@ import {dressMeadowSteps} from './meadowVegetation'
 import { buildLivingSurfaces } from './livingSurfaces'
 import { createSurfaceClassification } from './surfaces'
 import { attachmentAssetId, describeBuilding, readAppearance } from './buildingAppearance'
-import {streetSlice,streetSliceSpec,refineStreetFacade,planStreetGroves} from './streetSlice'
+import {streetSlice,streetSliceSpec,refineStreetFacade,planStreetGroveSteps} from './streetSlice'
 import {paintStreetFrontage} from './facadeArt'
 import {addReefShelf} from './reefShelf'
 import {dressRoadDetails,dressRoadDetailsSteps,paintTerrainDetail,terrainDetailSteps} from './groundArt'
@@ -242,8 +242,10 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const isPaved=(point:number[])=>paving?.isPaved(point)||living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
   const bark=await materials.getMaterial('bark')
   const groveStart=performance.now()
-  const groves=slice?planStreetGroves(geography,structure,slice,isPaved):[]
-  measure('grove-planning',groveStart)
+  const plan=slice?planStreetGroveSteps(geography,structure,slice,isPaved):undefined
+  const later=deferred&&dev.get('close-groves')!=='off'
+  const groves=plan&&!later?runSync(plan):[]
+  if(!later)measure('grove-planning',groveStart)
   // Collision-relevant ground for the traveller: terrain, roads and thresholds.
   const surfaces=[terrain,...roadMeshes.filter(mesh=>!mesh.name.endsWith('marking')),...(living.thresholds?[living.thresholds]:[])]
   const indexedSurfaces=slice?surfaces.filter(mesh=>mesh.geometry.getAttribute('position').count>250):[]
@@ -309,7 +311,16 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
       if(detailsDone)return
       const budget=options.budgetMs??(streaming?3:6),stop=()=>disposed
       const parts:[string,(g:THREE.Group)=>void|Promise<void>][]=[
-        ['nearby-planting',async g=>{landscape=await runSliced(nearbySteps(g),budget,stop)}],
+        ['nearby-planting',async g=>{
+          if(plan&&later){
+            const start=performance.now()
+            const planted=await runSliced(plan,budget,stop)
+            if(!planted||disposed)return
+            groves.push(...planted)
+            measure('grove-planning',start)
+          }
+          landscape=await runSliced(nearbySteps(g),budget,stop)
+        }],
         ['meadow',async g=>{vegetation=await runSliced(grassSteps(g),budget,stop);if(!disposed){const t=performance.now();blendGround();measure('detail:blend-ground',t)}}],
         ['road-details',async g=>{const art=await runSliced(roadSteps(g),budget,stop);if(art){roadArt=art;surfaceAudit.decals=art.placements}}],
         ['neighbour-previews',async g=>{await runSliced(neighbourSteps(g),budget,stop)}],
