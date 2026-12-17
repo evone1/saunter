@@ -1,12 +1,31 @@
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
 const t=await openTab({width:1440,height:900})
-const samples=[],save=()=>writeJSON('artifacts/phase04c/04c-f-next/retained.json',{samples,errors:t.errors})
+const samples=[],save=()=>writeJSON((process.env.F_FINAL?'artifacts/phase04c/04c-f-final/retained.json':'artifacts/phase04c/04c-f-next/retained.json'),{samples,errors:t.errors})
+// Keep only aggregate constructor counts. No page strings, URLs or raw heap dumps on disk.
+let parts
+t.on('HeapProfiler.addHeapSnapshotChunk',e=>parts?.push(e.chunk))
+async function census(){
+  parts=[]
+  await t.send('HeapProfiler.takeHeapSnapshot',{reportProgress:false})
+  const {snapshot,nodes,strings}=JSON.parse(parts.join(''))
+  parts=undefined
+  const {node_fields:f,node_types:types}=snapshot.meta,groups=Object.create(null)
+  for(let i=0;i<nodes.length;i+=f.length){
+    const type=types[0][nodes[i]],name=strings[nodes[i+f.indexOf('name')]]
+    const key=type==='object'&&/^[A-Za-z_$][A-Za-z0-9_$]{0,60}$/.test(name)?'obj.'+name:type
+    const g=groups[key]??={count:0,bytes:0}
+    g.count++;g.bytes+=nodes[i+f.indexOf('self_size')]
+  }
+  return groups
+}
 async function sample(label){
   await t.send('HeapProfiler.collectGarbage')
   await wait(200)
   await t.send('HeapProfiler.collectGarbage')
   const usage=await t.send('Runtime.getHeapUsage')
-  samples.push({label,usage,...await t.run('({...sc.renderer.info.memory,workers:workers.size,measures:performance.getEntriesByType("measure").length,retained:refs.map(r=>Object.keys(r).filter(k=>r[k].deref())),programs:sc.renderer.info.programs.length,attached:!!sc.scene.getObjectByName("SceneChunk detail")})'),heap:(await t.send('Runtime.getHeapUsage')).usedSize})
+  const dom=await t.send('Memory.getDOMCounters')
+  samples.push({label,usage,dom,...await t.run('({...sc.renderer.info.memory,workers:workers.size,measures:performance.getEntriesByType("measure").length,retained:refs.map(r=>Object.keys(r).filter(k=>r[k].deref())),programs:sc.renderer.info.programs.length,attached:!!sc.scene.getObjectByName("SceneChunk detail")})'),heap:(await t.send('Runtime.getHeapUsage')).usedSize})
+  if(process.env.F_FINAL&&['exit-0','exit-5','exit-10','exit-20'].includes(label))samples.at(-1).census=await census()
   save()
 }
 try{
@@ -17,7 +36,7 @@ try{
       terminate(){workers.delete(this);super.terminate()}
     };true`)
   await wait(3000);await sample('home')
-  for(let i=0;i<=15;i++){
+  for(let i=0;i<=(process.env.F_FINAL?20:15);i++){
     await t.run("app.enterGridById('3826-E186000-N2472000');true")
     await t.until('window.__saunterLoad?.status==="ready"&&!!document.querySelector(".grid-view-switch")',180000)
     await t.run('document.querySelector(".grid-view-switch button:last-child").click();true')

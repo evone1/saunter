@@ -523,7 +523,7 @@ async function buildGridSceneData(load:number){
    if(signal.aborted||!isCurrent())return
    // Compile unseen materials in small batches. The first call discovers shadow
    // programs, so leave the rest for the next animation frame.
-   const prep=object.userData.prep={compileCpu:0,compileElapsed:0,textureCpu:0,maxCall:0}
+   const prep=object.userData.prep={compileCpu:0,compileElapsed:0,textureCpu:0,bufferCpu:0,bufferBytes:0,maxCall:0}
    const pending=object.children.filter(o=>o instanceof THREE.Mesh&&!compiled.has(o.material))
    for(let i=0;i<pending.length;i++){
      if(signal.aborted||!isCurrent())return
@@ -553,6 +553,41 @@ async function buildGridSceneData(load:number){
      const cost=performance.now()-start
      prep.textureCpu+=cost;prep.maxCall=Math.max(prep.maxCall,cost)
    }
+   if(new URLSearchParams(location.search).get('f7')==='off')return
+   // Three uploads vertex attributes during projection. Submit one triangle
+   // to also bind the index, without drawing into the visible framebuffer.
+   const scratch=new THREE.Scene(),target=new THREE.WebGLRenderTarget(1,1,{depthBuffer:false})
+   const material=new THREE.MeshBasicMaterial({depthTest:false,depthWrite:false})
+   try{
+     let start=0,batchBytes=0
+     for(const mesh of object.children){
+       if(!(mesh instanceof THREE.Mesh))continue
+       const geo:THREE.BufferGeometry=mesh.geometry
+       const size=Object.values(geo.attributes).reduce((n,a)=>n+a.array.byteLength,geo.index?.array.byteLength??0)
+       if(!start||performance.now()-start>=2||batchBytes+size>2097152){
+         await frameDone()
+         if(signal.aborted||!isCurrent())return
+         start=performance.now();batchBytes=0
+       }
+       const before=performance.now(),previous=renderer.getRenderTarget()
+       const proxy=new THREE.Mesh(geo,material),range={...geo.drawRange}
+       proxy.frustumCulled=false
+       scratch.add(proxy)
+       try{
+         geo.setDrawRange(0,3)
+         renderer.setRenderTarget(target)
+         renderer.render(scratch,camera)
+       }finally{
+         renderer.setRenderTarget(previous)
+         geo.setDrawRange(range.start,range.count)
+         scratch.remove(proxy)
+       }
+       batchBytes+=size;prep.bufferBytes+=size
+       prep.bufferCpu+=performance.now()-before
+       prep.maxCall=Math.max(prep.maxCall,performance.now()-start)
+     }
+   }finally{target.dispose();material.dispose()}
+
  }
  const assembled=await loadIslandScene(props.selectedGridId,sceneModels,'liu-qiu',{prepareChunk,stage:id=>{if(isCurrent())setLoadStage(id)},alive:isCurrent,deferDetails:true})
  if(!isCurrent()||props.selectedGridId!==assembled.cell.id){assembled.dispose();return}

@@ -122,7 +122,7 @@ export function createChunkStreamer({index,root,massing,builders,resources,signa
           t.prepared=true
           const prep=object.userData?.prep
           if(prep){
-            t.cpu+=prep.compileCpu+prep.textureCpu
+            t.cpu+=prep.compileCpu+prep.textureCpu+(prep.bufferCpu??0)
             longestSliceMs=Math.max(longestSliceMs,prep.maxCall)
             if(movingNow)longestMovingMs=Math.max(longestMovingMs,prep.maxCall)
           }
