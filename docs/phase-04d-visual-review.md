@@ -13,7 +13,7 @@ python scripts/phase04d/compare.py artifacts/phase04d/rc6256dc7/views artifacts/
 node scripts/phase04d/review.mjs demo01 owners
 ```
 
-views 使用候選版完整 query、白沙港、Balanced 1440×900，等待背景完成及串流就緒。玩家錨點 (639,615)，隱藏角色與 UI，固定 g.update(18,...)，讀回 canvas JPEG。固定視角檢查建築與環境，不能代替角色移動與實際串流路線。俯瞰切換正式微縮模式後才指定機位，首次試拍僅切更新參數而沿用步行霧，trial 留本機，不納入比較。
+views 使用候選版完整 query、白沙港、Balanced 1440×900，等待背景完成及串流就緒。玩家錨點 (639,615)，隱藏角色與 UI，固定 g.update(18,...)，讀回 canvas JPEG。固定視角檢查建築與環境，不能代替角色移動與實際串流路線。俯瞰切換正式微縮模式後才指定機位，首次試拍僅切更新參數而沿用步行霧，trial 作失敗樣本封存，不納入比較。
 
 |畫面|用途|
 |---|---|
