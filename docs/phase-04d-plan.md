@@ -1,0 +1,96 @@
+# Phase 04D：地表語意與高品質示範街區（計畫）
+
+日期 2026-12-18。作者 Claude Code。本輪 04D-0 只做診斷、資料規劃與離線原型提案，不改正式執行期與正式場景預設。
+
+## 1. 起點與 Phase 04C 狀態
+
+| 項目 | 版本（2026-12-18 實際 Git） |
+|---|---|
+| develop | 5e43d8d（Codex：記錄 04C 驗收缺口、解除場景鎖定） |
+| Claude 最後交付 | ed33f98（已在 develop） |
+| Codex 候選 | 6256dc7（`codex/phase04c`，**未合併**；證據 bff0670、報告 3d40a47） |
+| 本分支 | `claude/phase04d`，自 develop 5e43d8d 建立 |
+
+**Phase 04C 沒有全部通過驗收。**
+- Codex 報告：309 區批次與 Worker 通過；載入、長幀、切片、退出基準及 LOD 未全過。
+- 白沙冷／暖載入 5.894／5.522 秒，最長幀 58.2 ms，切片 19.3 ms，TS 9 個錯誤。
+- 素材方面：G2 1.5% 不合格紀錄保留，B3–B5 未全過，人工比較未完整簽核。
+- 04C 的所有程式、素材、驗收證據與未通過紀錄都保留不動。
+- Codex 的功能分支不由 Claude 合併，等使用者決定是否列為技術債。
+
+04C 留給 Claude 的待辦（不屬於 04D-0，另列）：
+- Codex 回報遮罩直條 L5 實測 0.375，與 `checkVector` 0.3646 差 0.0104，超過 0.01，需要對照編碼前後的 alpha。
+- 列為 **04C-G5**，下一輪處理。
+
+## 2. 使用者觀察與診斷結論
+
+詳見 `phase-04d-gis-audit.md` §5。
+
+| 觀察 | 主因 |
+|---|---|
+| 建築與道路之間大片草地 | D 地表 fallback＋A 原始資料缺失；地形 10 m 頂點也畫不出 2.5 m 的交界 |
+| 道路與前庭缺乏過渡 | E 生成規則不足 |
+| 俯瞰大片綠地 | D＋C（白名單排除墓地、停車場等，占全島 10.8%）＋F（俯瞰隱藏細節）；B 相鄰圖幅只有地形預覽 |
+| 港口缺少環境物件 | A（OSM 沒有港口設施）＋E |
+| 遠景灰色方塊 | F（串流量體盒／舊版外殼） |
+
+全島 71.2% 陸地在執行期是「草 fallback」；建物 10 m 內 94.6% 顯示為草。
+
+## 3. 階段
+
+| 階段 | 內容 | 擁有者 | 產出 |
+|---|---|---|---|
+| **04D-0（本輪）** | GIS 診斷、地表語意提案、示範區選定、美術驗收規格、資產規劃 | Claude | 6 份文件、`scripts/phase04d/gis_audit.py`、`artifacts/phase04d/04d-0/` |
+| 04D-1 資料層 | 下列四項，全部只在 `data-src` 與 `scripts`，不動執行期 | Claude | 語意資料、Gate、相機組 |
+| 04D-1 執行期 | 在旗標 `?phase04d=pilot` 後實作，示範區優先 | Codex | 旗標後的示範區畫面 |
+| 04D-2 建築 | 下列三項 | Claude（規則）、Codex（kit 與量體） | |
+| 04D-3 港口 | 第二示範區立項（需新資料或人工判讀） | 雙方 | |
+
+04D-1 資料層（Claude）：
+- `SurfaceSemanticsTile` schema、匯出腳本與 Asset Gate 檢查；
+- 示範區 `PilotArea` 與相機組 `camera-poses`；
+- 修正 catalog 白名單的提案：只增加類別、不改既有 ID，需先在 TASK_BOARD 取得同意。
+
+04D-1 執行期（Codex）：
+- 讀取語意遮罩取代逐頂點分類；
+- 未知地表改用中性底色；
+- 建物與道路交界（路緣、排水溝、台階）。
+
+04D-2 建築：
+- 型態規則修正，例如公共設施改為小型模組；
+- 屋頂設備；
+- 遠景量體色帶；
+- 依語意放置生活物件。
+
+各階段都要依 `phase-04d-art-direction.md` §4–§6 提交證據。
+
+## 4. 分工與鎖定
+
+依 `docs/AI_COLLABORATION.md` §2。
+
+| 檔案 | 擁有者 | 04D-0 |
+|---|---|---|
+| `scripts/phase04d/**`、`artifacts/phase04d/**`、`docs/phase-04d-*.md` | Claude | 新增 |
+| `data-src/phase04/**`、`scripts/phase04/**` | Claude | 本輪不改 |
+| `src/scene/phase04b/{types,seed,recipe,index}.ts` | Claude | 不改 |
+| `surfaces.ts`、`materials.ts`、`groundArt.ts`、`landscape.ts`、`phase04b/forecourt.ts`、`streaming/*` | Codex | 唯讀 |
+| `SceneCanvas.vue`、`islandScene.ts` | 共用 | 不改；04D-1 動之前要先在 TASK_BOARD 登記 |
+| GIS 原始資料、`public/assets/scenes/**` | 雙方唯讀 | 不改 |
+
+## 5. 需要使用者決定的事項
+
+1. **新的土地利用資料來源。** 例如國土利用調查：授權與覆蓋未查證，本輪沒有下載。若不使用，未知地表約占全島 56%，只能以中性底色呈現，不能填成真實類別。
+2. **示範區是否允許人工標註。** 依正射或現場照片判讀，標成 `manual-annotation`，不得標為實測。
+3. **示範區範圍。** 建議範圍為 [186591.0, 2472502.8, 186691.0, 2472602.8]，或改用以廟為中心的範圍。
+4. **Catalog 白名單擴充。** 加入墓地、停車、公園、運動場、池塘與 grave_yard relation。這需要重產 `liu-qiu.catalog.json`：道路與建物 ID 不變，但屬於 GIS 產物的重產（`AI_COLLABORATION.md` §2）。
+5. **Codex 04C 功能分支的去留。**
+
+## 6. 本輪不做
+
+- 不修改 Codex worktree 或功能分支。
+- 不修改鎖定中的執行期模組。
+- 不修改 main。
+- 不變更正式場景預設。
+- 不新增素材需求或要求使用者生成圖片。
+- 不進行港口建造。
+- 不合併 `codex/phase04c`。
