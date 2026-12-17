@@ -1,0 +1,2977 @@
+{
+  "label": "rc6256dc7",
+  "url": "http://127.0.0.1:5183/?phase04b=tile&phase04c-stream=on&phase04e=on",
+  "mode": "owners",
+  "errors": [],
+  "records": {
+    "home": {
+      "memory": {
+        "geometries": 11,
+        "textures": 6
+      },
+      "cache": {
+        "idleBytes": 0,
+        "maxBytes": 100663296,
+        "maxEntries": 64,
+        "idle": 0,
+        "active": 0,
+        "hits": 0,
+        "evictions": 0,
+        "avatar": 0,
+        "models": 0
+      },
+      "geometries": [
+        {
+          "id": 7,
+          "type": "LatheGeometry",
+          "count": 1620,
+          "owner": "Desktop globe/Fixed brass meridian and wooden stand",
+          "alive": true
+        },
+        {
+          "id": 8,
+          "type": "TorusGeometry",
+          "count": 810,
+          "owner": "Desktop globe/Fixed brass meridian and wooden stand",
+          "alive": true
+        },
+        {
+          "id": 9,
+          "type": "TorusGeometry",
+          "count": 810,
+          "owner": "Desktop globe/Fixed brass meridian and wooden stand",
+          "alive": true
+        },
+        {
+          "id": 10,
+          "type": "ExtrudeGeometry",
+          "count": 10428,
+          "owner": "Desktop globe/Fixed brass meridian and wooden stand",
+          "alive": true
+        },
+        {
+          "id": 11,
+          "type": "TubeGeometry",
+          "count": 455,
+          "owner": "Desktop globe/Fixed brass meridian and wooden stand",
+          "alive": true
+        },
+        {
+          "id": 12,
+          "type": "CylinderGeometry",
+          "count": 148,
+          "owner": "Desktop globe/Fixed brass meridian and wooden stand",
+          "alive": true
+        },
+        {
+          "id": 13,
+          "type": "SphereGeometry",
+          "count": 391,
+          "owner": "Desktop globe/Fixed brass meridian and wooden stand",
+          "alive": true
+        },
+        {
+          "id": 14,
+          "type": "CylinderGeometry",
+          "count": 196,
+          "owner": "Desktop globe/Fixed brass meridian and wooden stand",
+          "alive": true
+        },
+        {
+          "id": 15,
+          "type": "TubeGeometry",
+          "count": 275,
+          "owner": "Desktop globe/Fixed brass meridian and wooden stand",
+          "alive": true
+        },
+        {
+          "id": 16,
+          "type": "PlaneGeometry",
+          "count": 4,
+          "owner": "Desktop globe/Fixed brass meridian and wooden stand",
+          "alive": true
+        },
+        {
+          "id": 17,
+          "type": "SphereGeometry",
+          "count": 6305,
+          "owner": "Desktop globe/Geographic rotation",
+          "alive": true
+        }
+      ]
+    },
+    "active1": {
+      "memory": {
+        "geometries": 141,
+        "textures": 106
+      },
+      "cache": {
+        "idleBytes": 0,
+        "maxBytes": 100663296,
+        "maxEntries": 64,
+        "idle": 0,
+        "active": 56,
+        "hits": 0,
+        "evictions": 0,
+        "avatar": 1,
+        "models": 24
+      },
+      "geometries": [
+        {
+          "id": 140,
+          "type": "PlaneGeometry",
+          "count": 4,
+          "owner": "liu-qiu:3826-E186000-N2472000/World-phase ocean and GIS shoreline",
+          "alive": true
+        },
+        {
+          "id": 141,
+          "type": "SphereGeometry",
+          "count": 1225,
+          "owner": "liu-qiu:3826-E186000-N2472000/Painted cloud panorama",
+          "alive": true
+        },
+        {
+          "id": 26,
+          "type": "BufferGeometry",
+          "count": 15704,
+          "owner": "liu-qiu:3826-E186000-N2472000/DEM surface clipped to the GIS land polygon",
+          "alive": true
+        },
+        {
+          "id": 21,
+          "type": "BufferGeometry",
+          "count": 14112,
+          "owner": "liu-qiu:3826-E186000-N2472000/Joined GIS road network: asphalt",
+          "alive": true
+        },
+        {
+          "id": 22,
+          "type": "BufferGeometry",
+          "count": 1566,
+          "owner": "liu-qiu:3826-E186000-N2472000/Joined GIS road network: gravel",
+          "alive": true
+        },
+        {
+          "id": 23,
+          "type": "BufferGeometry",
+          "count": 1738,
+          "owner": "liu-qiu:3826-E186000-N2472000/Joined GIS road network: pavers",
+          "alive": true
+        },
+        {
+          "id": 24,
+          "type": "BufferGeometry",
+          "count": 284,
+          "owner": "liu-qiu:3826-E186000-N2472000/Joined GIS road network: marking",
+          "alive": true
+        },
+        {
+          "id": 25,
+          "type": "BufferGeometry",
+          "count": 937,
+          "owner": "liu-qiu:3826-E186000-N2472000/Joined GIS road network: concrete",
+          "alive": true
+        },
+        {
+          "id": 142,
+          "type": "BufferGeometry",
+          "count": 60,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E185875-N2472625",
+          "alive": true
+        },
+        {
+          "id": 143,
+          "type": "BufferGeometry",
+          "count": 66,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472125",
+          "alive": true
+        },
+        {
+          "id": 144,
+          "type": "BufferGeometry",
+          "count": 336,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472250",
+          "alive": true
+        },
+        {
+          "id": 145,
+          "type": "BufferGeometry",
+          "count": 240,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472375",
+          "alive": true
+        },
+        {
+          "id": 146,
+          "type": "BufferGeometry",
+          "count": 471,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472500",
+          "alive": true
+        },
+        {
+          "id": 147,
+          "type": "BufferGeometry",
+          "count": 324,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472625",
+          "alive": true
+        },
+        {
+          "id": 148,
+          "type": "BufferGeometry",
+          "count": 108,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472750",
+          "alive": true
+        },
+        {
+          "id": 149,
+          "type": "BufferGeometry",
+          "count": 30,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472000",
+          "alive": true
+        },
+        {
+          "id": 150,
+          "type": "BufferGeometry",
+          "count": 168,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472375",
+          "alive": true
+        },
+        {
+          "id": 151,
+          "type": "BufferGeometry",
+          "count": 630,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472500",
+          "alive": true
+        },
+        {
+          "id": 152,
+          "type": "BufferGeometry",
+          "count": 849,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472625",
+          "alive": true
+        },
+        {
+          "id": 153,
+          "type": "BufferGeometry",
+          "count": 1092,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472750",
+          "alive": true
+        },
+        {
+          "id": 154,
+          "type": "BufferGeometry",
+          "count": 162,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472875",
+          "alive": true
+        },
+        {
+          "id": 155,
+          "type": "BufferGeometry",
+          "count": 30,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2473000",
+          "alive": true
+        },
+        {
+          "id": 156,
+          "type": "BufferGeometry",
+          "count": 30,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472125",
+          "alive": true
+        },
+        {
+          "id": 157,
+          "type": "BufferGeometry",
+          "count": 105,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472375",
+          "alive": true
+        },
+        {
+          "id": 158,
+          "type": "BufferGeometry",
+          "count": 321,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472500",
+          "alive": true
+        },
+        {
+          "id": 159,
+          "type": "BufferGeometry",
+          "count": 318,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472625",
+          "alive": true
+        },
+        {
+          "id": 160,
+          "type": "BufferGeometry",
+          "count": 456,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472750",
+          "alive": true
+        },
+        {
+          "id": 161,
+          "type": "BufferGeometry",
+          "count": 222,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472875",
+          "alive": true
+        },
+        {
+          "id": 162,
+          "type": "BufferGeometry",
+          "count": 90,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472000",
+          "alive": true
+        },
+        {
+          "id": 163,
+          "type": "BufferGeometry",
+          "count": 312,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472250",
+          "alive": true
+        },
+        {
+          "id": 164,
+          "type": "BufferGeometry",
+          "count": 1221,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472375",
+          "alive": true
+        },
+        {
+          "id": 165,
+          "type": "BufferGeometry",
+          "count": 360,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472500",
+          "alive": true
+        },
+        {
+          "id": 166,
+          "type": "BufferGeometry",
+          "count": 60,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472625",
+          "alive": true
+        },
+        {
+          "id": 167,
+          "type": "BufferGeometry",
+          "count": 99,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472750",
+          "alive": true
+        },
+        {
+          "id": 168,
+          "type": "BufferGeometry",
+          "count": 66,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2471875",
+          "alive": true
+        },
+        {
+          "id": 169,
+          "type": "BufferGeometry",
+          "count": 366,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472000",
+          "alive": true
+        },
+        {
+          "id": 170,
+          "type": "BufferGeometry",
+          "count": 246,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472125",
+          "alive": true
+        },
+        {
+          "id": 171,
+          "type": "BufferGeometry",
+          "count": 60,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472250",
+          "alive": true
+        },
+        {
+          "id": 172,
+          "type": "BufferGeometry",
+          "count": 537,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472375",
+          "alive": true
+        },
+        {
+          "id": 173,
+          "type": "BufferGeometry",
+          "count": 429,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472500",
+          "alive": true
+        },
+        {
+          "id": 174,
+          "type": "BufferGeometry",
+          "count": 342,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472625",
+          "alive": true
+        },
+        {
+          "id": 175,
+          "type": "BufferGeometry",
+          "count": 234,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186625-N2472000",
+          "alive": true
+        },
+        {
+          "id": 176,
+          "type": "BufferGeometry",
+          "count": 336,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186625-N2472125",
+          "alive": true
+        },
+        {
+          "id": 177,
+          "type": "BufferGeometry",
+          "count": 213,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186625-N2472250",
+          "alive": true
+        },
+        {
+          "id": 178,
+          "type": "BufferGeometry",
+          "count": 1248,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186625-N2472375",
+          "alive": true
+        },
+        {
+          "id": 179,
+          "type": "BufferGeometry",
+          "count": 813,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186625-N2472500",
+          "alive": true
+        },
+        {
+          "id": 180,
+          "type": "BufferGeometry",
+          "count": 123,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2471875",
+          "alive": true
+        },
+        {
+          "id": 181,
+          "type": "BufferGeometry",
+          "count": 504,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2472000",
+          "alive": true
+        },
+        {
+          "id": 182,
+          "type": "BufferGeometry",
+          "count": 312,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2472125",
+          "alive": true
+        },
+        {
+          "id": 183,
+          "type": "BufferGeometry",
+          "count": 1290,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2472250",
+          "alive": true
+        },
+        {
+          "id": 184,
+          "type": "BufferGeometry",
+          "count": 855,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2472375",
+          "alive": true
+        },
+        {
+          "id": 185,
+          "type": "BufferGeometry",
+          "count": 60,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2472500",
+          "alive": true
+        },
+        {
+          "id": 186,
+          "type": "BufferGeometry",
+          "count": 99,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2471875",
+          "alive": true
+        },
+        {
+          "id": 187,
+          "type": "BufferGeometry",
+          "count": 1173,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2472000",
+          "alive": true
+        },
+        {
+          "id": 188,
+          "type": "BufferGeometry",
+          "count": 1044,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2472125",
+          "alive": true
+        },
+        {
+          "id": 189,
+          "type": "BufferGeometry",
+          "count": 1104,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2472250",
+          "alive": true
+        },
+        {
+          "id": 190,
+          "type": "BufferGeometry",
+          "count": 105,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2472375",
+          "alive": true
+        },
+        {
+          "id": 191,
+          "type": "BufferGeometry",
+          "count": 48,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2472500",
+          "alive": true
+        },
+        {
+          "id": 192,
+          "type": "BufferGeometry",
+          "count": 96,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E187000-N2472000",
+          "alive": true
+        },
+        {
+          "id": 193,
+          "type": "BufferGeometry",
+          "count": 90,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E187000-N2472125",
+          "alive": true
+        },
+        {
+          "id": 843,
+          "type": "BufferGeometry",
+          "count": 936,
+          "owner": "liu-qiu:3826-E186000-N2472000/Inferred quay face on mapped water boundary",
+          "alive": true
+        },
+        {
+          "id": 848,
+          "type": "BufferGeometry",
+          "count": 1806,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 03E-4B Baisha quay/Quay LOD 2/Phase 03E-4B quay cap",
+          "alive": true
+        },
+        {
+          "id": 849,
+          "type": "BufferGeometry",
+          "count": 1806,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 03E-4B Baisha quay/Quay LOD 2/Phase 03E-4B quay wall",
+          "alive": true
+        },
+        {
+          "id": 850,
+          "type": "BufferGeometry",
+          "count": 2688,
+          "owner": "liu-qiu:3826-E186000-N2472000/Inferred low entry thresholds",
+          "alive": true
+        },
+        {
+          "id": 27,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)",
+          "alive": true
+        },
+        {
+          "id": 28,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_1",
+          "alive": true
+        },
+        {
+          "id": 29,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_2",
+          "alive": true
+        },
+        {
+          "id": 30,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_3",
+          "alive": true
+        },
+        {
+          "id": 31,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_4",
+          "alive": true
+        },
+        {
+          "id": 32,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_5",
+          "alive": true
+        },
+        {
+          "id": 33,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_6",
+          "alive": true
+        },
+        {
+          "id": 34,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)",
+          "alive": true
+        },
+        {
+          "id": 35,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_1",
+          "alive": true
+        },
+        {
+          "id": 36,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_2",
+          "alive": true
+        },
+        {
+          "id": 37,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_3",
+          "alive": true
+        },
+        {
+          "id": 38,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)",
+          "alive": true
+        },
+        {
+          "id": 39,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_1",
+          "alive": true
+        },
+        {
+          "id": 40,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_2",
+          "alive": true
+        },
+        {
+          "id": 41,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_3",
+          "alive": true
+        },
+        {
+          "id": 844,
+          "type": "BufferGeometry",
+          "count": 3612,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 03E-4B Baisha quay/Quay LOD 0/Phase 03E-4B quay cap",
+          "alive": true
+        },
+        {
+          "id": 845,
+          "type": "BufferGeometry",
+          "count": 7224,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 03E-4B Baisha quay/Quay LOD 0/Phase 03E-4B quay wall",
+          "alive": true
+        },
+        {
+          "id": 924,
+          "type": "BufferGeometry",
+          "count": 46294,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A paving/Living surfaces / concrete",
+          "alive": true
+        },
+        {
+          "id": 931,
+          "type": "BufferGeometry",
+          "count": 145,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A paving/Living surfaces / tile",
+          "alive": true
+        },
+        {
+          "id": 1001,
+          "type": "BufferGeometry",
+          "count": 31051,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A paving/Living surfaces / drain",
+          "alive": true
+        },
+        {
+          "id": 1002,
+          "type": "BufferGeometry",
+          "count": 2910,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/tile",
+          "alive": true
+        },
+        {
+          "id": 1003,
+          "type": "BufferGeometry",
+          "count": 4656,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/plaster",
+          "alive": true
+        },
+        {
+          "id": 1004,
+          "type": "BufferGeometry",
+          "count": 20832,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/trim",
+          "alive": true
+        },
+        {
+          "id": 1005,
+          "type": "BufferGeometry",
+          "count": 732,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/dark",
+          "alive": true
+        },
+        {
+          "id": 1006,
+          "type": "BufferGeometry",
+          "count": 80394,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/metal",
+          "alive": true
+        },
+        {
+          "id": 1007,
+          "type": "BufferGeometry",
+          "count": 60,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/glass",
+          "alive": true
+        },
+        {
+          "id": 1008,
+          "type": "BufferGeometry",
+          "count": 1800,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/stone",
+          "alive": true
+        },
+        {
+          "id": 1009,
+          "type": "BufferGeometry",
+          "count": 627,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/concrete",
+          "alive": true
+        },
+        {
+          "id": 1010,
+          "type": "BufferGeometry",
+          "count": 648,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/wood",
+          "alive": true
+        },
+        {
+          "id": 1011,
+          "type": "BufferGeometry",
+          "count": 228,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/metal-wall",
+          "alive": true
+        },
+        {
+          "id": 1012,
+          "type": "BufferGeometry",
+          "count": 1092,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/window",
+          "alive": true
+        },
+        {
+          "id": 1013,
+          "type": "BufferGeometry",
+          "count": 1092,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/window-framed",
+          "alive": true
+        },
+        {
+          "id": 1014,
+          "type": "BufferGeometry",
+          "count": 1098,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/ironwork",
+          "alive": true
+        },
+        {
+          "id": 1015,
+          "type": "BufferGeometry",
+          "count": 48,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/awning",
+          "alive": true
+        },
+        {
+          "id": 1016,
+          "type": "BufferGeometry",
+          "count": 66,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/tile-roof",
+          "alive": true
+        },
+        {
+          "id": 1032,
+          "type": "BufferGeometry",
+          "count": 2160,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/tile",
+          "alive": true
+        },
+        {
+          "id": 1033,
+          "type": "BufferGeometry",
+          "count": 3234,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/plaster",
+          "alive": true
+        },
+        {
+          "id": 1034,
+          "type": "BufferGeometry",
+          "count": 15252,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/trim",
+          "alive": true
+        },
+        {
+          "id": 1035,
+          "type": "BufferGeometry",
+          "count": 606,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/wood",
+          "alive": true
+        },
+        {
+          "id": 1036,
+          "type": "BufferGeometry",
+          "count": 2160,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/stone",
+          "alive": true
+        },
+        {
+          "id": 1037,
+          "type": "BufferGeometry",
+          "count": 60012,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/metal",
+          "alive": true
+        },
+        {
+          "id": 1038,
+          "type": "BufferGeometry",
+          "count": 240,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/awning",
+          "alive": true
+        },
+        {
+          "id": 1039,
+          "type": "BufferGeometry",
+          "count": 1146,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/concrete",
+          "alive": true
+        },
+        {
+          "id": 1040,
+          "type": "BufferGeometry",
+          "count": 864,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/dark",
+          "alive": true
+        },
+        {
+          "id": 1041,
+          "type": "BufferGeometry",
+          "count": 726,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/window",
+          "alive": true
+        },
+        {
+          "id": 1042,
+          "type": "BufferGeometry",
+          "count": 750,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/window-framed",
+          "alive": true
+        },
+        {
+          "id": 1043,
+          "type": "BufferGeometry",
+          "count": 168,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/metal-wall",
+          "alive": true
+        },
+        {
+          "id": 1044,
+          "type": "BufferGeometry",
+          "count": 42,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/glass",
+          "alive": true
+        },
+        {
+          "id": 1045,
+          "type": "BufferGeometry",
+          "count": 300,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/ironwork",
+          "alive": true
+        },
+        {
+          "id": 1046,
+          "type": "BufferGeometry",
+          "count": 132,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/tile-roof",
+          "alive": true
+        },
+        {
+          "id": 1047,
+          "type": "BufferGeometry",
+          "count": 3984,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/tile",
+          "alive": true
+        },
+        {
+          "id": 1048,
+          "type": "BufferGeometry",
+          "count": 6888,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/plaster",
+          "alive": true
+        },
+        {
+          "id": 1049,
+          "type": "BufferGeometry",
+          "count": 26148,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/trim",
+          "alive": true
+        },
+        {
+          "id": 1050,
+          "type": "BufferGeometry",
+          "count": 4776,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/wood",
+          "alive": true
+        },
+        {
+          "id": 1051,
+          "type": "BufferGeometry",
+          "count": 6036,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/stone",
+          "alive": true
+        },
+        {
+          "id": 1052,
+          "type": "BufferGeometry",
+          "count": 150,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/glass",
+          "alive": true
+        },
+        {
+          "id": 1053,
+          "type": "BufferGeometry",
+          "count": 130548,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/metal",
+          "alive": true
+        },
+        {
+          "id": 1054,
+          "type": "BufferGeometry",
+          "count": 1314,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/concrete",
+          "alive": true
+        },
+        {
+          "id": 1055,
+          "type": "BufferGeometry",
+          "count": 240,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/awning",
+          "alive": true
+        },
+        {
+          "id": 1056,
+          "type": "BufferGeometry",
+          "count": 1734,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/dark",
+          "alive": true
+        },
+        {
+          "id": 1057,
+          "type": "BufferGeometry",
+          "count": 1212,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/window",
+          "alive": true
+        },
+        {
+          "id": 1058,
+          "type": "BufferGeometry",
+          "count": 1242,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/window-framed",
+          "alive": true
+        },
+        {
+          "id": 1059,
+          "type": "BufferGeometry",
+          "count": 1338,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/ironwork",
+          "alive": true
+        },
+        {
+          "id": 1060,
+          "type": "BufferGeometry",
+          "count": 3534,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/tile-roof",
+          "alive": true
+        },
+        {
+          "id": 1061,
+          "type": "BufferGeometry",
+          "count": 762,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/metal-wall",
+          "alive": true
+        },
+        {
+          "id": 1062,
+          "type": "BufferGeometry",
+          "count": 738,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/brick",
+          "alive": true
+        },
+        {
+          "id": 1922,
+          "type": "BufferGeometry",
+          "count": 12,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · near",
+          "alive": true
+        },
+        {
+          "id": 1926,
+          "type": "BufferGeometry",
+          "count": 12,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · near",
+          "alive": true
+        },
+        {
+          "id": 1927,
+          "type": "BufferGeometry",
+          "count": 12,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · near",
+          "alive": true
+        },
+        {
+          "id": 117,
+          "type": "BufferGeometry",
+          "count": 734,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 118,
+          "type": "BufferGeometry",
+          "count": 764,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 119,
+          "type": "BufferGeometry",
+          "count": 216,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 120,
+          "type": "BufferGeometry",
+          "count": 1272,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 121,
+          "type": "BufferGeometry",
+          "count": 510,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 122,
+          "type": "BufferGeometry",
+          "count": 348,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 1962,
+          "type": "BufferGeometry",
+          "count": 66105,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Ground contact shading",
+          "alive": true
+        },
+        {
+          "id": 3398,
+          "type": "BufferGeometry",
+          "count": 907,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A neighbour-previews/Low detail terrain preview: 3826-E185000-N2472000",
+          "alive": true
+        }
+      ]
+    },
+    "exit1": {
+      "memory": {
+        "geometries": 21,
+        "textures": 59
+      },
+      "cache": {
+        "idleBytes": 100352008,
+        "maxBytes": 100663296,
+        "maxEntries": 64,
+        "idle": 12,
+        "active": 0,
+        "hits": 0,
+        "evictions": 40,
+        "avatar": 1,
+        "models": 24
+      },
+      "geometries": [
+        {
+          "id": 27,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)",
+          "alive": true
+        },
+        {
+          "id": 28,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_1",
+          "alive": true
+        },
+        {
+          "id": 29,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_2",
+          "alive": true
+        },
+        {
+          "id": 30,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_3",
+          "alive": true
+        },
+        {
+          "id": 31,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_4",
+          "alive": true
+        },
+        {
+          "id": 32,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_5",
+          "alive": true
+        },
+        {
+          "id": 33,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_6",
+          "alive": true
+        },
+        {
+          "id": 34,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)",
+          "alive": true
+        },
+        {
+          "id": 35,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_1",
+          "alive": true
+        },
+        {
+          "id": 36,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_2",
+          "alive": true
+        },
+        {
+          "id": 37,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_3",
+          "alive": true
+        },
+        {
+          "id": 38,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)",
+          "alive": true
+        },
+        {
+          "id": 39,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_1",
+          "alive": true
+        },
+        {
+          "id": 40,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_2",
+          "alive": true
+        },
+        {
+          "id": 41,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_3",
+          "alive": true
+        },
+        {
+          "id": 117,
+          "type": "BufferGeometry",
+          "count": 734,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 118,
+          "type": "BufferGeometry",
+          "count": 764,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 119,
+          "type": "BufferGeometry",
+          "count": 216,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 120,
+          "type": "BufferGeometry",
+          "count": 1272,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 121,
+          "type": "BufferGeometry",
+          "count": 510,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 122,
+          "type": "BufferGeometry",
+          "count": 348,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        }
+      ]
+    },
+    "active2": {
+      "memory": {
+        "geometries": 214,
+        "textures": 109
+      },
+      "cache": {
+        "idleBytes": 0,
+        "maxBytes": 100663296,
+        "maxEntries": 64,
+        "idle": 0,
+        "active": 56,
+        "hits": 12,
+        "evictions": 40,
+        "avatar": 1,
+        "models": 24
+      },
+      "geometries": [
+        {
+          "id": 27,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)",
+          "alive": true
+        },
+        {
+          "id": 28,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_1",
+          "alive": true
+        },
+        {
+          "id": 29,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_2",
+          "alive": true
+        },
+        {
+          "id": 30,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_3",
+          "alive": true
+        },
+        {
+          "id": 31,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_4",
+          "alive": true
+        },
+        {
+          "id": 32,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_5",
+          "alive": true
+        },
+        {
+          "id": 33,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_6",
+          "alive": true
+        },
+        {
+          "id": 34,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)",
+          "alive": true
+        },
+        {
+          "id": 35,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_1",
+          "alive": true
+        },
+        {
+          "id": 36,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_2",
+          "alive": true
+        },
+        {
+          "id": 37,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_3",
+          "alive": true
+        },
+        {
+          "id": 38,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)",
+          "alive": true
+        },
+        {
+          "id": 39,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_1",
+          "alive": true
+        },
+        {
+          "id": 40,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_2",
+          "alive": true
+        },
+        {
+          "id": 41,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_3",
+          "alive": true
+        },
+        {
+          "id": 117,
+          "type": "BufferGeometry",
+          "count": 734,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 118,
+          "type": "BufferGeometry",
+          "count": 764,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 119,
+          "type": "BufferGeometry",
+          "count": 216,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 120,
+          "type": "BufferGeometry",
+          "count": 1272,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 121,
+          "type": "BufferGeometry",
+          "count": 510,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 122,
+          "type": "BufferGeometry",
+          "count": 348,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 3406,
+          "type": "PlaneGeometry",
+          "count": 4,
+          "owner": "liu-qiu:3826-E186000-N2472000/World-phase ocean and GIS shoreline",
+          "alive": true
+        },
+        {
+          "id": 3407,
+          "type": "SphereGeometry",
+          "count": 1225,
+          "owner": "liu-qiu:3826-E186000-N2472000/Painted cloud panorama",
+          "alive": true
+        },
+        {
+          "id": 3405,
+          "type": "BufferGeometry",
+          "count": 15704,
+          "owner": "liu-qiu:3826-E186000-N2472000/DEM surface clipped to the GIS land polygon",
+          "alive": true
+        },
+        {
+          "id": 3400,
+          "type": "BufferGeometry",
+          "count": 14112,
+          "owner": "liu-qiu:3826-E186000-N2472000/Joined GIS road network: asphalt",
+          "alive": true
+        },
+        {
+          "id": 3401,
+          "type": "BufferGeometry",
+          "count": 1566,
+          "owner": "liu-qiu:3826-E186000-N2472000/Joined GIS road network: gravel",
+          "alive": true
+        },
+        {
+          "id": 3402,
+          "type": "BufferGeometry",
+          "count": 1738,
+          "owner": "liu-qiu:3826-E186000-N2472000/Joined GIS road network: pavers",
+          "alive": true
+        },
+        {
+          "id": 3403,
+          "type": "BufferGeometry",
+          "count": 284,
+          "owner": "liu-qiu:3826-E186000-N2472000/Joined GIS road network: marking",
+          "alive": true
+        },
+        {
+          "id": 3404,
+          "type": "BufferGeometry",
+          "count": 937,
+          "owner": "liu-qiu:3826-E186000-N2472000/Joined GIS road network: concrete",
+          "alive": true
+        },
+        {
+          "id": 3408,
+          "type": "BufferGeometry",
+          "count": 60,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E185875-N2472625",
+          "alive": true
+        },
+        {
+          "id": 3409,
+          "type": "BufferGeometry",
+          "count": 66,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472125",
+          "alive": true
+        },
+        {
+          "id": 3410,
+          "type": "BufferGeometry",
+          "count": 336,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472250",
+          "alive": true
+        },
+        {
+          "id": 3411,
+          "type": "BufferGeometry",
+          "count": 240,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472375",
+          "alive": true
+        },
+        {
+          "id": 3412,
+          "type": "BufferGeometry",
+          "count": 471,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472500",
+          "alive": true
+        },
+        {
+          "id": 3413,
+          "type": "BufferGeometry",
+          "count": 324,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472625",
+          "alive": true
+        },
+        {
+          "id": 3414,
+          "type": "BufferGeometry",
+          "count": 108,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186000-N2472750",
+          "alive": true
+        },
+        {
+          "id": 3415,
+          "type": "BufferGeometry",
+          "count": 30,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472000",
+          "alive": true
+        },
+        {
+          "id": 3416,
+          "type": "BufferGeometry",
+          "count": 168,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472375",
+          "alive": true
+        },
+        {
+          "id": 3417,
+          "type": "BufferGeometry",
+          "count": 630,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472500",
+          "alive": true
+        },
+        {
+          "id": 3418,
+          "type": "BufferGeometry",
+          "count": 849,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472625",
+          "alive": true
+        },
+        {
+          "id": 3419,
+          "type": "BufferGeometry",
+          "count": 1092,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472750",
+          "alive": true
+        },
+        {
+          "id": 3420,
+          "type": "BufferGeometry",
+          "count": 162,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2472875",
+          "alive": true
+        },
+        {
+          "id": 3421,
+          "type": "BufferGeometry",
+          "count": 30,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186125-N2473000",
+          "alive": true
+        },
+        {
+          "id": 3422,
+          "type": "BufferGeometry",
+          "count": 30,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472125",
+          "alive": true
+        },
+        {
+          "id": 3423,
+          "type": "BufferGeometry",
+          "count": 105,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472375",
+          "alive": true
+        },
+        {
+          "id": 3424,
+          "type": "BufferGeometry",
+          "count": 321,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472500",
+          "alive": true
+        },
+        {
+          "id": 3425,
+          "type": "BufferGeometry",
+          "count": 318,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472625",
+          "alive": true
+        },
+        {
+          "id": 3426,
+          "type": "BufferGeometry",
+          "count": 456,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472750",
+          "alive": true
+        },
+        {
+          "id": 3427,
+          "type": "BufferGeometry",
+          "count": 222,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186250-N2472875",
+          "alive": true
+        },
+        {
+          "id": 3428,
+          "type": "BufferGeometry",
+          "count": 90,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472000",
+          "alive": true
+        },
+        {
+          "id": 3429,
+          "type": "BufferGeometry",
+          "count": 312,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472250",
+          "alive": true
+        },
+        {
+          "id": 3430,
+          "type": "BufferGeometry",
+          "count": 1221,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472375",
+          "alive": true
+        },
+        {
+          "id": 3431,
+          "type": "BufferGeometry",
+          "count": 360,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472500",
+          "alive": true
+        },
+        {
+          "id": 3432,
+          "type": "BufferGeometry",
+          "count": 60,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472625",
+          "alive": true
+        },
+        {
+          "id": 3433,
+          "type": "BufferGeometry",
+          "count": 99,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186375-N2472750",
+          "alive": true
+        },
+        {
+          "id": 3434,
+          "type": "BufferGeometry",
+          "count": 66,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2471875",
+          "alive": true
+        },
+        {
+          "id": 3435,
+          "type": "BufferGeometry",
+          "count": 366,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472000",
+          "alive": true
+        },
+        {
+          "id": 3436,
+          "type": "BufferGeometry",
+          "count": 246,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472125",
+          "alive": true
+        },
+        {
+          "id": 3437,
+          "type": "BufferGeometry",
+          "count": 60,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472250",
+          "alive": true
+        },
+        {
+          "id": 3438,
+          "type": "BufferGeometry",
+          "count": 537,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472375",
+          "alive": true
+        },
+        {
+          "id": 3439,
+          "type": "BufferGeometry",
+          "count": 429,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472500",
+          "alive": true
+        },
+        {
+          "id": 3440,
+          "type": "BufferGeometry",
+          "count": 342,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186500-N2472625",
+          "alive": true
+        },
+        {
+          "id": 3441,
+          "type": "BufferGeometry",
+          "count": 234,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186625-N2472000",
+          "alive": true
+        },
+        {
+          "id": 3442,
+          "type": "BufferGeometry",
+          "count": 336,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186625-N2472125",
+          "alive": true
+        },
+        {
+          "id": 3443,
+          "type": "BufferGeometry",
+          "count": 213,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186625-N2472250",
+          "alive": true
+        },
+        {
+          "id": 3444,
+          "type": "BufferGeometry",
+          "count": 1248,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186625-N2472375",
+          "alive": true
+        },
+        {
+          "id": 3445,
+          "type": "BufferGeometry",
+          "count": 813,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186625-N2472500",
+          "alive": true
+        },
+        {
+          "id": 3446,
+          "type": "BufferGeometry",
+          "count": 123,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2471875",
+          "alive": true
+        },
+        {
+          "id": 3447,
+          "type": "BufferGeometry",
+          "count": 504,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2472000",
+          "alive": true
+        },
+        {
+          "id": 3448,
+          "type": "BufferGeometry",
+          "count": 312,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2472125",
+          "alive": true
+        },
+        {
+          "id": 3449,
+          "type": "BufferGeometry",
+          "count": 1290,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2472250",
+          "alive": true
+        },
+        {
+          "id": 3450,
+          "type": "BufferGeometry",
+          "count": 855,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2472375",
+          "alive": true
+        },
+        {
+          "id": 3451,
+          "type": "BufferGeometry",
+          "count": 60,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186750-N2472500",
+          "alive": true
+        },
+        {
+          "id": 3453,
+          "type": "BufferGeometry",
+          "count": 1173,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2472000",
+          "alive": true
+        },
+        {
+          "id": 3454,
+          "type": "BufferGeometry",
+          "count": 1044,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2472125",
+          "alive": true
+        },
+        {
+          "id": 3455,
+          "type": "BufferGeometry",
+          "count": 1104,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2472250",
+          "alive": true
+        },
+        {
+          "id": 3456,
+          "type": "BufferGeometry",
+          "count": 105,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2472375",
+          "alive": true
+        },
+        {
+          "id": 3457,
+          "type": "BufferGeometry",
+          "count": 48,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2472500",
+          "alive": true
+        },
+        {
+          "id": 3459,
+          "type": "BufferGeometry",
+          "count": 90,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E187000-N2472125",
+          "alive": true
+        },
+        {
+          "id": 4109,
+          "type": "BufferGeometry",
+          "count": 936,
+          "owner": "liu-qiu:3826-E186000-N2472000/Inferred quay face on mapped water boundary",
+          "alive": true
+        },
+        {
+          "id": 4114,
+          "type": "BufferGeometry",
+          "count": 1806,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 03E-4B Baisha quay/Quay LOD 2/Phase 03E-4B quay cap",
+          "alive": true
+        },
+        {
+          "id": 4115,
+          "type": "BufferGeometry",
+          "count": 1806,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 03E-4B Baisha quay/Quay LOD 2/Phase 03E-4B quay wall",
+          "alive": true
+        },
+        {
+          "id": 4116,
+          "type": "BufferGeometry",
+          "count": 2688,
+          "owner": "liu-qiu:3826-E186000-N2472000/Inferred low entry thresholds",
+          "alive": true
+        },
+        {
+          "id": 3452,
+          "type": "BufferGeometry",
+          "count": 99,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E186875-N2471875",
+          "alive": true
+        },
+        {
+          "id": 3458,
+          "type": "BufferGeometry",
+          "count": 96,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk massing/3826-c125-E187000-N2472000",
+          "alive": true
+        },
+        {
+          "id": 4110,
+          "type": "BufferGeometry",
+          "count": 3612,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 03E-4B Baisha quay/Quay LOD 0/Phase 03E-4B quay cap",
+          "alive": true
+        },
+        {
+          "id": 4111,
+          "type": "BufferGeometry",
+          "count": 7224,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 03E-4B Baisha quay/Quay LOD 0/Phase 03E-4B quay wall",
+          "alive": true
+        },
+        {
+          "id": 4190,
+          "type": "BufferGeometry",
+          "count": 46294,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A paving/Living surfaces / concrete",
+          "alive": true
+        },
+        {
+          "id": 4197,
+          "type": "BufferGeometry",
+          "count": 145,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A paving/Living surfaces / tile",
+          "alive": true
+        },
+        {
+          "id": 4267,
+          "type": "BufferGeometry",
+          "count": 31051,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A paving/Living surfaces / drain",
+          "alive": true
+        },
+        {
+          "id": 4268,
+          "type": "BufferGeometry",
+          "count": 2910,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/tile",
+          "alive": true
+        },
+        {
+          "id": 4269,
+          "type": "BufferGeometry",
+          "count": 4656,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/plaster",
+          "alive": true
+        },
+        {
+          "id": 4270,
+          "type": "BufferGeometry",
+          "count": 20832,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/trim",
+          "alive": true
+        },
+        {
+          "id": 4271,
+          "type": "BufferGeometry",
+          "count": 732,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/dark",
+          "alive": true
+        },
+        {
+          "id": 4272,
+          "type": "BufferGeometry",
+          "count": 80394,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/metal",
+          "alive": true
+        },
+        {
+          "id": 4273,
+          "type": "BufferGeometry",
+          "count": 60,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/glass",
+          "alive": true
+        },
+        {
+          "id": 4274,
+          "type": "BufferGeometry",
+          "count": 1800,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/stone",
+          "alive": true
+        },
+        {
+          "id": 4275,
+          "type": "BufferGeometry",
+          "count": 627,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/concrete",
+          "alive": true
+        },
+        {
+          "id": 4276,
+          "type": "BufferGeometry",
+          "count": 648,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/wood",
+          "alive": true
+        },
+        {
+          "id": 4277,
+          "type": "BufferGeometry",
+          "count": 228,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/metal-wall",
+          "alive": true
+        },
+        {
+          "id": 4278,
+          "type": "BufferGeometry",
+          "count": 1092,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/window",
+          "alive": true
+        },
+        {
+          "id": 4279,
+          "type": "BufferGeometry",
+          "count": 1092,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/window-framed",
+          "alive": true
+        },
+        {
+          "id": 4280,
+          "type": "BufferGeometry",
+          "count": 1098,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/ironwork",
+          "alive": true
+        },
+        {
+          "id": 4281,
+          "type": "BufferGeometry",
+          "count": 48,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/awning",
+          "alive": true
+        },
+        {
+          "id": 4282,
+          "type": "BufferGeometry",
+          "count": 66,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472625/tile-roof",
+          "alive": true
+        },
+        {
+          "id": 4298,
+          "type": "BufferGeometry",
+          "count": 2160,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/tile",
+          "alive": true
+        },
+        {
+          "id": 4299,
+          "type": "BufferGeometry",
+          "count": 3234,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/plaster",
+          "alive": true
+        },
+        {
+          "id": 4300,
+          "type": "BufferGeometry",
+          "count": 15252,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/trim",
+          "alive": true
+        },
+        {
+          "id": 4301,
+          "type": "BufferGeometry",
+          "count": 606,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/wood",
+          "alive": true
+        },
+        {
+          "id": 4302,
+          "type": "BufferGeometry",
+          "count": 2160,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/stone",
+          "alive": true
+        },
+        {
+          "id": 4303,
+          "type": "BufferGeometry",
+          "count": 60012,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/metal",
+          "alive": true
+        },
+        {
+          "id": 4304,
+          "type": "BufferGeometry",
+          "count": 240,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/awning",
+          "alive": true
+        },
+        {
+          "id": 4305,
+          "type": "BufferGeometry",
+          "count": 1146,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/concrete",
+          "alive": true
+        },
+        {
+          "id": 4306,
+          "type": "BufferGeometry",
+          "count": 864,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/dark",
+          "alive": true
+        },
+        {
+          "id": 4307,
+          "type": "BufferGeometry",
+          "count": 726,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/window",
+          "alive": true
+        },
+        {
+          "id": 4308,
+          "type": "BufferGeometry",
+          "count": 750,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/window-framed",
+          "alive": true
+        },
+        {
+          "id": 4309,
+          "type": "BufferGeometry",
+          "count": 168,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/metal-wall",
+          "alive": true
+        },
+        {
+          "id": 4310,
+          "type": "BufferGeometry",
+          "count": 42,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/glass",
+          "alive": true
+        },
+        {
+          "id": 4311,
+          "type": "BufferGeometry",
+          "count": 300,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/ironwork",
+          "alive": true
+        },
+        {
+          "id": 4312,
+          "type": "BufferGeometry",
+          "count": 132,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472500/tile-roof",
+          "alive": true
+        },
+        {
+          "id": 4313,
+          "type": "BufferGeometry",
+          "count": 3984,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/tile",
+          "alive": true
+        },
+        {
+          "id": 4314,
+          "type": "BufferGeometry",
+          "count": 6888,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/plaster",
+          "alive": true
+        },
+        {
+          "id": 4315,
+          "type": "BufferGeometry",
+          "count": 26148,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/trim",
+          "alive": true
+        },
+        {
+          "id": 4316,
+          "type": "BufferGeometry",
+          "count": 4776,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/wood",
+          "alive": true
+        },
+        {
+          "id": 4317,
+          "type": "BufferGeometry",
+          "count": 6036,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/stone",
+          "alive": true
+        },
+        {
+          "id": 4318,
+          "type": "BufferGeometry",
+          "count": 150,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/glass",
+          "alive": true
+        },
+        {
+          "id": 4319,
+          "type": "BufferGeometry",
+          "count": 130548,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/metal",
+          "alive": true
+        },
+        {
+          "id": 4320,
+          "type": "BufferGeometry",
+          "count": 1314,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/concrete",
+          "alive": true
+        },
+        {
+          "id": 4321,
+          "type": "BufferGeometry",
+          "count": 240,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/awning",
+          "alive": true
+        },
+        {
+          "id": 4322,
+          "type": "BufferGeometry",
+          "count": 1734,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/dark",
+          "alive": true
+        },
+        {
+          "id": 4323,
+          "type": "BufferGeometry",
+          "count": 1212,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/window",
+          "alive": true
+        },
+        {
+          "id": 4324,
+          "type": "BufferGeometry",
+          "count": 1242,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/window-framed",
+          "alive": true
+        },
+        {
+          "id": 4325,
+          "type": "BufferGeometry",
+          "count": 1338,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/ironwork",
+          "alive": true
+        },
+        {
+          "id": 4326,
+          "type": "BufferGeometry",
+          "count": 3534,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/tile-roof",
+          "alive": true
+        },
+        {
+          "id": 4327,
+          "type": "BufferGeometry",
+          "count": 762,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/metal-wall",
+          "alive": true
+        },
+        {
+          "id": 4328,
+          "type": "BufferGeometry",
+          "count": 738,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472500/brick",
+          "alive": true
+        },
+        {
+          "id": 5188,
+          "type": "BufferGeometry",
+          "count": 12,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · near",
+          "alive": true
+        },
+        {
+          "id": 5192,
+          "type": "BufferGeometry",
+          "count": 12,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · near",
+          "alive": true
+        },
+        {
+          "id": 5193,
+          "type": "BufferGeometry",
+          "count": 12,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · near",
+          "alive": true
+        },
+        {
+          "id": 5228,
+          "type": "BufferGeometry",
+          "count": 66105,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Ground contact shading",
+          "alive": true
+        },
+        {
+          "id": 6664,
+          "type": "BufferGeometry",
+          "count": 907,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A neighbour-previews/Low detail terrain preview: 3826-E185000-N2472000",
+          "alive": true
+        },
+        {
+          "id": 4583,
+          "type": "BufferGeometry",
+          "count": 12,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · near",
+          "alive": true
+        },
+        {
+          "id": 4585,
+          "type": "BufferGeometry",
+          "count": 12,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · near",
+          "alive": true
+        },
+        {
+          "id": 5764,
+          "type": "PlaneGeometry",
+          "count": 6,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A meadow/Phase 03E-3 meadow section",
+          "alive": true
+        },
+        {
+          "id": 5765,
+          "type": "PlaneGeometry",
+          "count": 6,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A meadow/Phase 03E-3 meadow section",
+          "alive": true
+        },
+        {
+          "id": 4529,
+          "type": "BufferGeometry",
+          "count": 12,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · near",
+          "alive": true
+        },
+        {
+          "id": 4589,
+          "type": "BufferGeometry",
+          "count": 12,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · near",
+          "alive": true
+        },
+        {
+          "id": 4592,
+          "type": "PlaneGeometry",
+          "count": 6,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · far",
+          "alive": true
+        },
+        {
+          "id": 4594,
+          "type": "PlaneGeometry",
+          "count": 6,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · far",
+          "alive": true
+        },
+        {
+          "id": 4942,
+          "type": "PlaneGeometry",
+          "count": 6,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/Painted vegetation · far",
+          "alive": true
+        },
+        {
+          "id": 5767,
+          "type": "PlaneGeometry",
+          "count": 6,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A meadow/Phase 03E-3 meadow section",
+          "alive": true
+        },
+        {
+          "id": 6430,
+          "type": "PlaneGeometry",
+          "count": 6,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A meadow/Phase 03E-3 meadow section",
+          "alive": true
+        },
+        {
+          "id": 5769,
+          "type": "PlaneGeometry",
+          "count": 6,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A meadow/Phase 03E-3 meadow section",
+          "alive": true
+        },
+        {
+          "id": 5783,
+          "type": "PlaneGeometry",
+          "count": 6,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A meadow/Phase 03E-3 meadow section",
+          "alive": true
+        },
+        {
+          "id": 6666,
+          "type": "BufferGeometry",
+          "count": 7710,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/tile",
+          "alive": true
+        },
+        {
+          "id": 6667,
+          "type": "BufferGeometry",
+          "count": 12396,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/plaster",
+          "alive": true
+        },
+        {
+          "id": 6668,
+          "type": "BufferGeometry",
+          "count": 50814,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/trim",
+          "alive": true
+        },
+        {
+          "id": 6669,
+          "type": "BufferGeometry",
+          "count": 2778,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/wood",
+          "alive": true
+        },
+        {
+          "id": 6670,
+          "type": "BufferGeometry",
+          "count": 7128,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/stone",
+          "alive": true
+        },
+        {
+          "id": 6671,
+          "type": "BufferGeometry",
+          "count": 432,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/awning",
+          "alive": true
+        },
+        {
+          "id": 6672,
+          "type": "BufferGeometry",
+          "count": 1965,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/concrete",
+          "alive": true
+        },
+        {
+          "id": 6673,
+          "type": "BufferGeometry",
+          "count": 182892,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/metal",
+          "alive": true
+        },
+        {
+          "id": 6674,
+          "type": "BufferGeometry",
+          "count": 2220,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/dark",
+          "alive": true
+        },
+        {
+          "id": 6675,
+          "type": "BufferGeometry",
+          "count": 2448,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/window",
+          "alive": true
+        },
+        {
+          "id": 6676,
+          "type": "BufferGeometry",
+          "count": 2448,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/window-framed",
+          "alive": true
+        },
+        {
+          "id": 6677,
+          "type": "BufferGeometry",
+          "count": 744,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/metal-wall",
+          "alive": true
+        },
+        {
+          "id": 6678,
+          "type": "BufferGeometry",
+          "count": 162,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/glass",
+          "alive": true
+        },
+        {
+          "id": 6679,
+          "type": "BufferGeometry",
+          "count": 552,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/ironwork",
+          "alive": true
+        },
+        {
+          "id": 6680,
+          "type": "BufferGeometry",
+          "count": 450,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/tile-roof",
+          "alive": true
+        },
+        {
+          "id": 6681,
+          "type": "BufferGeometry",
+          "count": 390,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186625-N2472375/brick",
+          "alive": true
+        },
+        {
+          "id": 6682,
+          "type": "BufferGeometry",
+          "count": 6414,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/plaster",
+          "alive": true
+        },
+        {
+          "id": 6683,
+          "type": "BufferGeometry",
+          "count": 18996,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/trim",
+          "alive": true
+        },
+        {
+          "id": 6684,
+          "type": "BufferGeometry",
+          "count": 1152,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/wood",
+          "alive": true
+        },
+        {
+          "id": 6685,
+          "type": "BufferGeometry",
+          "count": 2520,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/stone",
+          "alive": true
+        },
+        {
+          "id": 6686,
+          "type": "BufferGeometry",
+          "count": 78,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/glass",
+          "alive": true
+        },
+        {
+          "id": 6687,
+          "type": "BufferGeometry",
+          "count": 63294,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/metal",
+          "alive": true
+        },
+        {
+          "id": 6688,
+          "type": "BufferGeometry",
+          "count": 921,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/concrete",
+          "alive": true
+        },
+        {
+          "id": 6689,
+          "type": "BufferGeometry",
+          "count": 750,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/metal-wall",
+          "alive": true
+        },
+        {
+          "id": 6690,
+          "type": "BufferGeometry",
+          "count": 1038,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/dark",
+          "alive": true
+        },
+        {
+          "id": 6691,
+          "type": "BufferGeometry",
+          "count": 918,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/window",
+          "alive": true
+        },
+        {
+          "id": 6692,
+          "type": "BufferGeometry",
+          "count": 918,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/window-framed",
+          "alive": true
+        },
+        {
+          "id": 6693,
+          "type": "BufferGeometry",
+          "count": 198,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/tile-roof",
+          "alive": true
+        },
+        {
+          "id": 6694,
+          "type": "BufferGeometry",
+          "count": 1086,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/tile",
+          "alive": true
+        },
+        {
+          "id": 6695,
+          "type": "BufferGeometry",
+          "count": 276,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/ironwork",
+          "alive": true
+        },
+        {
+          "id": 6696,
+          "type": "BufferGeometry",
+          "count": 240,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186500-N2472375/awning",
+          "alive": true
+        },
+        {
+          "id": 6697,
+          "type": "BufferGeometry",
+          "count": 402,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/tile",
+          "alive": true
+        },
+        {
+          "id": 6698,
+          "type": "BufferGeometry",
+          "count": 192,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/plaster",
+          "alive": true
+        },
+        {
+          "id": 6699,
+          "type": "BufferGeometry",
+          "count": 1320,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/trim",
+          "alive": true
+        },
+        {
+          "id": 6700,
+          "type": "BufferGeometry",
+          "count": 78,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/wood",
+          "alive": true
+        },
+        {
+          "id": 6701,
+          "type": "BufferGeometry",
+          "count": 180,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/stone",
+          "alive": true
+        },
+        {
+          "id": 6702,
+          "type": "BufferGeometry",
+          "count": 6,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/glass",
+          "alive": true
+        },
+        {
+          "id": 6703,
+          "type": "BufferGeometry",
+          "count": 10980,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/metal",
+          "alive": true
+        },
+        {
+          "id": 6704,
+          "type": "BufferGeometry",
+          "count": 132,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/concrete",
+          "alive": true
+        },
+        {
+          "id": 6705,
+          "type": "BufferGeometry",
+          "count": 72,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/window",
+          "alive": true
+        },
+        {
+          "id": 6706,
+          "type": "BufferGeometry",
+          "count": 72,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/window-framed",
+          "alive": true
+        },
+        {
+          "id": 6707,
+          "type": "BufferGeometry",
+          "count": 78,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/ironwork",
+          "alive": true
+        },
+        {
+          "id": 6708,
+          "type": "BufferGeometry",
+          "count": 6,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/dark",
+          "alive": true
+        },
+        {
+          "id": 6709,
+          "type": "BufferGeometry",
+          "count": 66,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472500/metal-wall",
+          "alive": true
+        },
+        {
+          "id": 6710,
+          "type": "BufferGeometry",
+          "count": 10908,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/plaster",
+          "alive": true
+        },
+        {
+          "id": 6711,
+          "type": "BufferGeometry",
+          "count": 40344,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/trim",
+          "alive": true
+        },
+        {
+          "id": 6712,
+          "type": "BufferGeometry",
+          "count": 1806,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/wood",
+          "alive": true
+        },
+        {
+          "id": 6713,
+          "type": "BufferGeometry",
+          "count": 4608,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/stone",
+          "alive": true
+        },
+        {
+          "id": 6714,
+          "type": "BufferGeometry",
+          "count": 66,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/glass",
+          "alive": true
+        },
+        {
+          "id": 6715,
+          "type": "BufferGeometry",
+          "count": 139416,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/metal",
+          "alive": true
+        },
+        {
+          "id": 6716,
+          "type": "BufferGeometry",
+          "count": 933,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/concrete",
+          "alive": true
+        },
+        {
+          "id": 6717,
+          "type": "BufferGeometry",
+          "count": 1098,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/dark",
+          "alive": true
+        },
+        {
+          "id": 6718,
+          "type": "BufferGeometry",
+          "count": 2244,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/window",
+          "alive": true
+        },
+        {
+          "id": 6719,
+          "type": "BufferGeometry",
+          "count": 2244,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/window-framed",
+          "alive": true
+        },
+        {
+          "id": 6720,
+          "type": "BufferGeometry",
+          "count": 360,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/ironwork",
+          "alive": true
+        },
+        {
+          "id": 6721,
+          "type": "BufferGeometry",
+          "count": 3516,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/tile",
+          "alive": true
+        },
+        {
+          "id": 6722,
+          "type": "BufferGeometry",
+          "count": 204,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/metal-wall",
+          "alive": true
+        },
+        {
+          "id": 6723,
+          "type": "BufferGeometry",
+          "count": 240,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/awning",
+          "alive": true
+        },
+        {
+          "id": 6724,
+          "type": "BufferGeometry",
+          "count": 648,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/brick",
+          "alive": true
+        },
+        {
+          "id": 6725,
+          "type": "BufferGeometry",
+          "count": 384,
+          "owner": "liu-qiu:3826-E186000-N2472000/SceneChunk detail/Detail 3826-c125-E186750-N2472375/tile-roof",
+          "alive": true
+        }
+      ]
+    },
+    "exit2": {
+      "memory": {
+        "geometries": 21,
+        "textures": 59
+      },
+      "cache": {
+        "idleBytes": 100352008,
+        "maxBytes": 100663296,
+        "maxEntries": 64,
+        "idle": 12,
+        "active": 0,
+        "hits": 12,
+        "evictions": 80,
+        "avatar": 1,
+        "models": 24
+      },
+      "geometries": [
+        {
+          "id": 27,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)",
+          "alive": true
+        },
+        {
+          "id": 28,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_1",
+          "alive": true
+        },
+        {
+          "id": 29,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_2",
+          "alive": true
+        },
+        {
+          "id": 30,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_3",
+          "alive": true
+        },
+        {
+          "id": 31,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_4",
+          "alive": true
+        },
+        {
+          "id": 32,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_5",
+          "alive": true
+        },
+        {
+          "id": 33,
+          "type": "BufferGeometry",
+          "count": 4060,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Face/Face_(merged)(Clone)_6",
+          "alive": true
+        },
+        {
+          "id": 34,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)",
+          "alive": true
+        },
+        {
+          "id": 35,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_1",
+          "alive": true
+        },
+        {
+          "id": 36,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_2",
+          "alive": true
+        },
+        {
+          "id": 37,
+          "type": "BufferGeometry",
+          "count": 7964,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Body/Body_(merged)_3",
+          "alive": true
+        },
+        {
+          "id": 38,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)",
+          "alive": true
+        },
+        {
+          "id": 39,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_1",
+          "alive": true
+        },
+        {
+          "id": 40,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_2",
+          "alive": true
+        },
+        {
+          "id": 41,
+          "type": "BufferGeometry",
+          "count": 7902,
+          "owner": "liu-qiu:3826-E186000-N2472000/Traveler controller/Saunter Traveler VRM/Hair/Hair001_(merged)_3",
+          "alive": true
+        },
+        {
+          "id": 117,
+          "type": "BufferGeometry",
+          "count": 734,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 118,
+          "type": "BufferGeometry",
+          "count": 764,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 119,
+          "type": "BufferGeometry",
+          "count": 216,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 120,
+          "type": "BufferGeometry",
+          "count": 1272,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 121,
+          "type": "BufferGeometry",
+          "count": 510,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        },
+        {
+          "id": 122,
+          "type": "BufferGeometry",
+          "count": 348,
+          "owner": "liu-qiu:3826-E186000-N2472000/Phase 04A scenery details/Phase 04A nearby-planting/fishing-boat / Saunter Blender 5.3.1 procedural Python generation",
+          "alive": true
+        }
+      ]
+    },
+    "purge": {
+      "memory": {
+        "geometries": 0,
+        "textures": 3
+      },
+      "cache": {
+        "idleBytes": 0,
+        "maxBytes": 100663296,
+        "maxEntries": 64,
+        "idle": 0,
+        "active": 0,
+        "hits": 12,
+        "evictions": 80,
+        "avatar": 0,
+        "models": 0
+      },
+      "geometries": []
+    }
+  }
+}
