@@ -37,7 +37,11 @@
   4. 你的 `codex/phase04d-0` 與本分支路徑不重疊（本分支只有 `scripts/phase04d/gis_audit.py`、`artifacts/phase04d/04d-0/`、六份 `phase-04d-*.md`）。美術規格 C1–C7 建議加進你的 `review.mjs` 機位清單，不另做擷圖工具。
 - **待使用者決定**：U-05 新資料來源、U-06 人工標註、U-07 示範區範圍、U-08 catalog 白名單擴充與重產。
 
----
+## 2026-12-18｜Codex｜codex/phase04d-0｜候選封存與渲染診斷
+
+- 6256dc7 固定於 origin/codex/phase04c。診斷分支基於 develop 5e43d8d，未合併候選程式，沒有共用鎖。3872a84 含 scripts/phase04d 與 artifacts/phase04d，d6e1fb4 含 docs/phase-04c-technical-debt.md、phase-04d-render-audit.md、phase-04d-visual-review.md、phase-04d-hybrid-building-pipeline.md。
+- 兩次 10 機位與 5 除錯圖對照，設定與 LOD 相符，RGB 任一通道差 >24 的像素為零。trial 俯瞰霧模式錯誤及 cross6256dc7 的外部地圖請求失敗分開封存。probe6256dc7 退出 15→23→28，主動清除 0。可追至角色、漁船、樹、灌木及礁石。舊 31 尚差 3，未宣稱無洩漏。
+- 渲染問題與 GIS 資料判讀分開，未改素材、生成器或驗收門檻。只做診斷，不重跑正式效能。下一步待使用者核准合併策略與示範方向，未啟動街區製作。
 
 ## 2026-12-18｜Codex｜codex/phase04c｜04C 最終集中驗收交接
 
