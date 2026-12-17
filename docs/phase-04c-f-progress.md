@@ -65,3 +65,6 @@
 - 自 c102b0a 接續，develop 4968c6c，協作鎖 3f9b037。c5b3dc6 將地面陰影、電線避障、樹冠與預編譯分批，補 Vue、rAF 與首次提交診斷。183ea61 移動純視覺樹叢規劃，快取上限 64 張、估算 96 MiB、每張上限 16 MiB，僅實驗旗標。close/before 與 plant 含 Trace；cache、small 是不同快取策略。
 - close/whole、split 的最重區峰值同為 5.9 ms，分屬性上傳無顯著收益。改用場景級 1×1 目標與共用預上傳材質，reuse 峰值 1.3 ms。未改幾何或細節預算。索引只重寫變動後綴。
 - preload.json 的 cancel 測試誤用 home，該列無效，改以實際 world 及在途 VRM 重測，保留原列。F_FINAL=close、F_NEXT=1、5183、9253，結果僅寫入 artifacts/phase04c/04c-f-final/close。尚待最終實走、快照保留路徑及跨幅回歸。舊測不混合。
+
+## 2026-12-18｜集中收尾停止
+b1243df 整合材質、門、Worker、SceneCanvas 與 sampler 釋放，30b6f26 固定測試，bff0670 保存 release 證據和光學探針。舊 close 未覆蓋。正式三輪、21 次退出及 11 幅已完成。見 phase-04c-f-report.md 末節。載入、長幀、切片、冷退出基準、LOD 仍未全過。下一步僅待使用者決定技術債，未合併功能。
