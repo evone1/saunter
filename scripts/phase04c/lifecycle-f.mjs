@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
-const dir='artifacts/phase04c/04c-f/'
+const dir=(process.env.F_NEXT?'artifacts/phase04c/04c-f-next/':'artifacts/phase04c/04c-f/')
 const tab=await openTab({width:1440,height:900})
 const {run,until,send}=tab
 const report={samples:[],cancel:[],errors:tab.errors}
@@ -104,7 +104,7 @@ try{
   report.events=await run('sc.islandGeneration.streaming.events')
   report.jobs=await run('sc.islandGeneration.chunkTimings')
   save()
-  for(let i=0;i<5;i++){
+  for(let i=0;i<(process.env.F_NEXT?15:5);i++){
     const target=i%2===0?reef:harbor
     await run("window.prior=sc.islandGeneration;true")
     await run("document.querySelector('.grid-view-switch button:first-child').click();true")

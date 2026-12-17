@@ -1,0 +1,1014 @@
+{
+  "samples": [
+    {
+      "label": "home",
+      "usage": {
+        "usedSize": 9571040,
+        "totalSize": 10489856,
+        "embedderHeapUsedSize": 7444408,
+        "backingStorageSize": 8865940
+      },
+      "geometries": 11,
+      "textures": 6,
+      "workers": 0,
+      "measures": 0,
+      "retained": [],
+      "programs": 3,
+      "attached": false,
+      "heap": 9602088
+    },
+    {
+      "label": "walk-0",
+      "usage": {
+        "usedSize": 52024192,
+        "totalSize": 53309440,
+        "embedderHeapUsedSize": 8847856,
+        "backingStorageSize": 112514322
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 56,
+      "retained": [
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 52472376
+    },
+    {
+      "label": "exit-0",
+      "usage": {
+        "usedSize": 25706348,
+        "totalSize": 26923008,
+        "embedderHeapUsedSize": 10042944,
+        "backingStorageSize": 79437573
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 56,
+      "retained": [
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 25715916
+    },
+    {
+      "label": "walk-1",
+      "usage": {
+        "usedSize": 57890552,
+        "totalSize": 59076608,
+        "embedderHeapUsedSize": 9778680,
+        "backingStorageSize": 115023624
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 42,
+      "retained": [
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 58313092
+    },
+    {
+      "label": "exit-1",
+      "usage": {
+        "usedSize": 26859472,
+        "totalSize": 28233728,
+        "embedderHeapUsedSize": 10468616,
+        "backingStorageSize": 79437564
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 42,
+      "retained": [
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 26869196
+    },
+    {
+      "label": "walk-2",
+      "usage": {
+        "usedSize": 58643444,
+        "totalSize": 60387328,
+        "embedderHeapUsedSize": 10465888,
+        "backingStorageSize": 115023510
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 41,
+      "retained": [
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 59103944
+    },
+    {
+      "label": "exit-2",
+      "usage": {
+        "usedSize": 27608824,
+        "totalSize": 29282304,
+        "embedderHeapUsedSize": 10734720,
+        "backingStorageSize": 79494529
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 41,
+      "retained": [
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 27618576
+    },
+    {
+      "label": "walk-3",
+      "usage": {
+        "usedSize": 59072104,
+        "totalSize": 60911616,
+        "embedderHeapUsedSize": 10612424,
+        "backingStorageSize": 115061301
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 43,
+      "retained": [
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 59531660
+    },
+    {
+      "label": "exit-3",
+      "usage": {
+        "usedSize": 27842928,
+        "totalSize": 29282304,
+        "embedderHeapUsedSize": 10826032,
+        "backingStorageSize": 79487945
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 43,
+      "retained": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 27852872
+    },
+    {
+      "label": "walk-4",
+      "usage": {
+        "usedSize": 59546500,
+        "totalSize": 61173760,
+        "embedderHeapUsedSize": 10629744,
+        "backingStorageSize": 115061049
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 44,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 60004632
+    },
+    {
+      "label": "exit-4",
+      "usage": {
+        "usedSize": 28149620,
+        "totalSize": 29806592,
+        "embedderHeapUsedSize": 10869968,
+        "backingStorageSize": 79450510
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 44,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 28162560
+    },
+    {
+      "label": "walk-5",
+      "usage": {
+        "usedSize": 59812908,
+        "totalSize": 61173760,
+        "embedderHeapUsedSize": 10628944,
+        "backingStorageSize": 115036442
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 42,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 60232496
+    },
+    {
+      "label": "exit-5",
+      "usage": {
+        "usedSize": 28218716,
+        "totalSize": 29806592,
+        "embedderHeapUsedSize": 10906752,
+        "backingStorageSize": 79437582
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 42,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 28225948
+    },
+    {
+      "label": "walk-6",
+      "usage": {
+        "usedSize": 59961224,
+        "totalSize": 61698048,
+        "embedderHeapUsedSize": 10757760,
+        "backingStorageSize": 115023514
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 44,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 60419544
+    },
+    {
+      "label": "exit-6",
+      "usage": {
+        "usedSize": 28407036,
+        "totalSize": 30068736,
+        "embedderHeapUsedSize": 11009920,
+        "backingStorageSize": 79437198
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 44,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 28416736
+    },
+    {
+      "label": "walk-7",
+      "usage": {
+        "usedSize": 59980392,
+        "totalSize": 61960192,
+        "embedderHeapUsedSize": 10773616,
+        "backingStorageSize": 115023130
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 42,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 60437228
+    },
+    {
+      "label": "exit-7",
+      "usage": {
+        "usedSize": 28529680,
+        "totalSize": 30593024,
+        "embedderHeapUsedSize": 10996544,
+        "backingStorageSize": 79437454
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 42,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 28537176
+    },
+    {
+      "label": "walk-8",
+      "usage": {
+        "usedSize": 60365216,
+        "totalSize": 62222336,
+        "embedderHeapUsedSize": 10839208,
+        "backingStorageSize": 115023386
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 44,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 60825108
+    },
+    {
+      "label": "exit-8",
+      "usage": {
+        "usedSize": 28924364,
+        "totalSize": 30593024,
+        "embedderHeapUsedSize": 11102736,
+        "backingStorageSize": 79437454
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 44,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 28937288
+    },
+    {
+      "label": "walk-9",
+      "usage": {
+        "usedSize": 60665968,
+        "totalSize": 62484480,
+        "embedderHeapUsedSize": 10854472,
+        "backingStorageSize": 115023386
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 46,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 61088084
+    },
+    {
+      "label": "exit-9",
+      "usage": {
+        "usedSize": 29043756,
+        "totalSize": 30855168,
+        "embedderHeapUsedSize": 11057344,
+        "backingStorageSize": 79437710
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 46,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 29057620
+    },
+    {
+      "label": "walk-10",
+      "usage": {
+        "usedSize": 60762196,
+        "totalSize": 62484480,
+        "embedderHeapUsedSize": 10878000,
+        "backingStorageSize": 115023642
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 45,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 61218384
+    },
+    {
+      "label": "exit-10",
+      "usage": {
+        "usedSize": 29119168,
+        "totalSize": 30855168,
+        "embedderHeapUsedSize": 11119280,
+        "backingStorageSize": 79458675
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 45,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 29127164
+    },
+    {
+      "label": "walk-11",
+      "usage": {
+        "usedSize": 60688968,
+        "totalSize": 62484480,
+        "embedderHeapUsedSize": 10892984,
+        "backingStorageSize": 115044285
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 44,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 61146224
+    },
+    {
+      "label": "exit-11",
+      "usage": {
+        "usedSize": 29013488,
+        "totalSize": 30855168,
+        "embedderHeapUsedSize": 11167648,
+        "backingStorageSize": 79437243
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 44,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 29023828
+    },
+    {
+      "label": "walk-12",
+      "usage": {
+        "usedSize": 60898348,
+        "totalSize": 63008768,
+        "embedderHeapUsedSize": 10974136,
+        "backingStorageSize": 115023156
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 43,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 61353500
+    },
+    {
+      "label": "exit-12",
+      "usage": {
+        "usedSize": 29341600,
+        "totalSize": 31379456,
+        "embedderHeapUsedSize": 11187568,
+        "backingStorageSize": 79491708
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 43,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 29349788
+    },
+    {
+      "label": "walk-13",
+      "usage": {
+        "usedSize": 60926156,
+        "totalSize": 62746624,
+        "embedderHeapUsedSize": 10967472,
+        "backingStorageSize": 115061776
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 41,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 61345200
+    },
+    {
+      "label": "exit-13",
+      "usage": {
+        "usedSize": 29166360,
+        "totalSize": 30855168,
+        "embedderHeapUsedSize": 11277648,
+        "backingStorageSize": 79448232
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 41,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 29176888
+    },
+    {
+      "label": "walk-14",
+      "usage": {
+        "usedSize": 61236268,
+        "totalSize": 63270912,
+        "embedderHeapUsedSize": 11011800,
+        "backingStorageSize": 115034164
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 42,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 61692944
+    },
+    {
+      "label": "exit-14",
+      "usage": {
+        "usedSize": 29574948,
+        "totalSize": 31641600,
+        "embedderHeapUsedSize": 11276128,
+        "backingStorageSize": 79492092
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 42,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 29583380
+    },
+    {
+      "label": "walk-15",
+      "usage": {
+        "usedSize": 61158140,
+        "totalSize": 63008768,
+        "embedderHeapUsedSize": 11042824,
+        "backingStorageSize": 115062160
+      },
+      "geometries": 113,
+      "textures": 104,
+      "workers": 4,
+      "measures": 42,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "generation",
+          "root",
+          "registry",
+          "mesh",
+          "material",
+          "geo",
+          "buffer",
+          "bvh"
+        ]
+      ],
+      "programs": 50,
+      "attached": true,
+      "heap": 61614892
+    },
+    {
+      "label": "exit-15",
+      "usage": {
+        "usedSize": 29466496,
+        "totalSize": 31641600,
+        "embedderHeapUsedSize": 11347288,
+        "backingStorageSize": 79437608
+      },
+      "geometries": 21,
+      "textures": 59,
+      "workers": 4,
+      "measures": 42,
+      "retained": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "programs": 16,
+      "attached": false,
+      "heap": 29475052
+    }
+  ],
+  "errors": []
+}

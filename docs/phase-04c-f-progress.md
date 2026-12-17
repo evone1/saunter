@@ -30,3 +30,7 @@
 ## 2026-12-17｜F2
 - 83f7024 已整合 0c05e7e。街樹計算使用最寬半路幅作排除下界，串流的角色使用既有足印及道路索引，拜訪維持原本 2.5 m 判定。SceneCanvas 將材質編譯與上傳分幀並記錄同步呼叫；streamer 統計納入 prepare 耗時。相鄰地形分幅、工作輸入及幾何切片。移除手繪配方重複請求、並行載入材質，手繪圖片先 decode。
 - 04c-f-next/slices.json 中間版追蹤首次移動 7.40 s，單次 texSubImage2D 150.5 ms。含 profiler 成本。實跑使用 walk-next-f.mjs，輸出保留在 04c-f-next/perf，完成項目自動跳過。未移除細節或變更可視距離。
+
+## 2026-12-17｜F3 同頁卸載
+- 96a3309。retained-f.mjs 同頁完整暖機一趟加十五趟，逐次兩次要求 GC。retained.json 退出均 21 geometries、59 textures、16 programs，弱引用追蹤的舊 root、generation、registry、mesh、material、geometry、buffer、BVH 全數回收。頁面 Worker 計數 4 不增加，尚待分類。heap 24.53 → 28.11 MiB，上升趨緩，不能保證完全無洩漏。
+- 容量為單一圖幅的 kit，取消時中止工作，場景切換清除舊 User Timing 量測。正式實走進行中，下一步快速切換和分區實測。scene:check、Build、83/83 Gate、39 筆零阻擋、78/78 策略、27/27 Region、12/12 Override、verify-e、快取單測通過，vue-tsc 仍 9。
