@@ -16,12 +16,30 @@ for(const [id,entry] of Object.entries(manifest.textures)){
 }
 const trims=read('data-src/phase04/textures/lod-trim-contract-v1.json')
 const v2=read('data-src/phase04/textures/lod-trim-contract-v2.json')
+const v3=read('data-src/phase04/textures/lod-trim-contract-v3.json')
+const door=read('data-src/phase04/textures/temple-door-v3-contract.json')
+const doorInfo=manifest.textures['p04-card-temple-door-v3']
+assert.equal(doorInfo.contract,door.id)
+assert.equal(door.assetId,'p04-card-temple-door-v3')
+const doorOrigin=read('data-src/phase04/provenance/'+doorInfo.provenanceId+'.json')
+assert.equal(doorOrigin.outputLicense,'project-owned')
+assert(doorOrigin.inputs.some(i=>i.id==='text-prompt-spec:docs/phase-04c-g3-art-audit.md#3.1'))
+for(const role of ['near','far']){
+  const record=read('data-src/phase04/texture-assets/'+door.assetId+'.json').outputs.find(x=>x.role===role)
+  assert.equal(record.path,door.texture[role])
+  assert.equal(record.path,'public'+doorInfo[role])
+  assert.equal(createHash('sha256').update(fs.readFileSync(record.path)).digest('hex'),record.sha256)
+}
+const parents={
+  'p04-atlas-lod-mask-v3':['p04-atlas-lod-mask-v2'],
+  'p04-trim-window-framed-v2':['p04-trim-window-framed-v1','p04-trim-ironwork-v1','p04-trim-window-bronze-v1','p04-trim-storefront-glass-v1','p04-trim-window-glazing-v1']
+}
 const approved=['tex-temple-brick','tex-temple-roof-tile','tex-plaster-warm','tex-mosaic-tile','tex-roof-concrete','card-painted-beam','card-swallowtail-ridge','trim-ironwork','trim-window-framed']
-assert.deepEqual(Object.keys(manifest.textures).sort(),[...approved.map(k=>'p04-'+k+'-v1'),'p04-atlas-lod-mask-v2'].sort())
+assert.deepEqual(Object.keys(manifest.textures).sort(),[...approved.map(k=>'p04-'+k+'-v1'),'p04-atlas-lod-mask-v2',...Object.keys(parents),door.assetId].sort())
 assert.equal(v2.atlases.window.assetId,trims.atlases.window.assetId)
 assert.equal(v2.atlases.window.near,trims.atlases.window.near)
-for(const atlas of [...Object.values(trims.atlases),v2.atlases.mask]){
-  const schema=atlas===v2.atlases.mask?v2:trims
+for(const atlas of [...Object.values(trims.atlases),v2.atlases.mask,...Object.values(v3.atlases)]){
+  const schema=parents[atlas.assetId]?v3:atlas===v2.atlases.mask?v2:trims
   const asset=read('data-src/phase04/texture-assets/'+atlas.assetId+'.json')
   const info=manifest.textures[atlas.assetId]
   const origin=read('data-src/phase04/provenance/'+asset.provenanceId+'.json')
@@ -29,7 +47,10 @@ for(const atlas of [...Object.values(trims.atlases),v2.atlases.mask]){
   assert.equal(asset.provenanceId,atlas.provenanceId)
   assert.equal(origin.id,atlas.provenanceId)
   assert.equal(origin.outputLicense,'project-owned')
-  if(schema===v2)assert.deepEqual(origin.inputs.map(x=>x.id.split(' ')[0]).sort(),['texture:p04-card-painted-beam-v1','texture:p04-card-swallowtail-ridge-v1','texture:p04-trim-ironwork-v1'])
+  if(schema===v3){
+    assert.deepEqual(origin.inputs.map(x=>x.id.split(' ')[0]).sort(),parents[asset.assetId].map(id=>'texture:'+id).sort())
+    for(const id of parents[asset.assetId])assert.equal(read('data-src/phase04/texture-assets/'+id+'.json').status,'ready')
+  }else if(schema===v2)assert.deepEqual(origin.inputs.map(x=>x.id.split(' ')[0]).sort(),['texture:p04-card-painted-beam-v1','texture:p04-card-swallowtail-ridge-v1','texture:p04-trim-ironwork-v1'])
   else assert(origin.inputs.some(i=>i.id.endsWith('/'+asset.assetId)))
   assert.equal(info.alphaTest,atlas.renderState==='alpha-test'?.3:0)
   for(const role of ['near','far']){
@@ -110,8 +131,8 @@ for(const label of ['before','painted']){
   }
   summary[label]={explorableMs:mean(group.map(r=>r.explorableMs)),views}
 }
-fs.mkdirSync('artifacts/phase04c/04c-f-final/g3',{recursive:true})
-fs.writeFileSync('artifacts/phase04c/04c-f-final/g3/verified-e.json',JSON.stringify({provenance,poi:poi.length,paired,summary},null,2)+'\n')
+fs.mkdirSync('artifacts/phase04c/04c-f-final/release',{recursive:true})
+fs.writeFileSync('artifacts/phase04c/04c-f-final/release/verified-e.json',JSON.stringify({provenance,poi:poi.length,paired,summary},null,2)+'\n')
 console.log(summary.before.explorableMs,summary.painted.explorableMs)
 console.table(summary.before.views)
 console.table(summary.painted.views)

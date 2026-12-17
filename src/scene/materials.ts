@@ -7,7 +7,7 @@ import { paintedCoast } from './artProfile'
 import { isApprovedAsset, type EnvironmentManifest } from './environmentAssets'
 
 import {prepareImage,disposeImage,feature} from './streaming/prepare'
-type PoolImage={key:string;promise:Promise<THREE.Texture>;users:number;bytes:number;idle:Map<string,THREE.Texture>}
+type PoolImage={key:string;promise:Promise<THREE.Texture>;users:number;bytes:number}
 const imageCache=new Map<string,PoolImage>()
 const idleImages=new Map<string,PoolImage>()
 const maxBytes=96*1024*1024,maxEntries=64
@@ -19,8 +19,6 @@ function releaseImage(key:string,entry:PoolImage){
   if(entry.users||imageCache.get(key)!==entry)return
   unpark(key,entry)
   imageCache.delete(key)
-  for(const v of entry.idle.values())v.dispose()
-  entry.idle.clear()
   void entry.promise.then(disposeImage,()=>{})
 }
 export function clearIdleImages(){
@@ -35,7 +33,6 @@ function createTexturePool(){
   const images=new Set<string>()
   let disposed=false
   const caching=feature('close-cache'),created=epoch
-  const owners=new Map<string,PoolImage>()
   const variants=new Map<string,Promise<THREE.Texture>>()
   function acquire(path:string,repeat:number,color:boolean,panorama:boolean){
     const key=JSON.stringify([path,!!repeat,color,panorama])
@@ -53,7 +50,7 @@ function createTexturePool(){
         texture.anisotropy=4
         return texture
       })
-      const pending:PoolImage={key,promise,users:0,bytes:0,idle:new Map()}
+      const pending:PoolImage={key,promise,users:0,bytes:0}
       entry=pending
       void promise.then(t=>{
         const image=t.image as {width:number;height:number}
@@ -67,14 +64,6 @@ function createTexturePool(){
       if(idleImages.has(key))hits++
       unpark(key,entry)
       images.add(key);entry.users++
-    }
-    owners.set(variantKey,entry)
-    const cached=entry.idle.get(variantKey)
-    if(cached){
-      entry.idle.delete(variantKey)
-      const ready=Promise.resolve(cached)
-      variants.set(variantKey,ready)
-      return ready
     }
     const request=entry.promise.then(source=>{
       const texture=source.clone()
@@ -91,13 +80,9 @@ function createTexturePool(){
       if(disposed)return
       disposed=true
       const keep=caching&&created===epoch
-      for(const [key,variant] of variants){
-        const owner=owners.get(key)!
-        void variant.then(value=>{
-          if(!keep||!owner.bytes||imageCache.get(owner.key)!==owner||owner.idle.has(key)||owner.idle.size>=4)value.dispose()
-          else owner.idle.set(key,value)
-        },()=>{})
-      }
+      // Every scene sampler must fire its disposal event exactly once.
+      // Only the decoded source may survive in the bounded idle pool.
+      for(const variant of variants.values())void variant.then(value=>value.dispose(),()=>{})
       for(const key of images){
         const entry=imageCache.get(key)
         if(entry&&--entry.users===0){

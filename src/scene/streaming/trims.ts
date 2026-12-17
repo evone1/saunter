@@ -1,10 +1,11 @@
 import * as THREE from 'three'
+import v3 from '../../../data-src/phase04/textures/lod-trim-contract-v3.json'
 import v2 from '../../../data-src/phase04/textures/lod-trim-contract-v2.json'
 import schema from '../../../data-src/phase04/textures/lod-trim-contract-v1.json'
 import type {LodTrimContract} from './trimContract'
 import {feature} from './prepare'
 
-export async function loadTrims(signal:AbortSignal,mask=feature('g3')):Promise<{result:Map<string,THREE.Material>;mask:boolean;dispose:()=>void}|undefined>{
+export async function loadTrims(signal:AbortSignal,mask=feature('g3'),current=mask&&feature('final-art')):Promise<{result:Map<string,THREE.Material>;mask:boolean;dispose:()=>void}|undefined>{
   if(!feature('f6-trim')||!globalThis.OffscreenCanvas)return
   const contract=schema as unknown as LodTrimContract
   const owned:THREE.Material[]=[]
@@ -15,7 +16,8 @@ export async function loadTrims(signal:AbortSignal,mask=feature('g3')):Promise<{
     const result=new Map<string,THREE.Material>()
     worker=new Worker(new URL('./trims.worker.ts',import.meta.url),{type:'module'})
     for(const key of ['window','ironwork'] as const){
-      const atlas=mask&&key==='ironwork'?v2.atlases.mask as unknown as typeof contract.atlases.ironwork:contract.atlases[key],path=atlas.near.slice(6)
+      const atlas=current?v3.atlases[key==='window'?'window':'mask'] as unknown as typeof contract.atlases.window:
+        mask&&key==='ironwork'?v2.atlases.mask as unknown as typeof contract.atlases.ironwork:contract.atlases[key],path=atlas.near.slice(6)
       const start=performance.now()
       const response=await fetch(path,{signal})
       if(!response.ok)throw Error('Trim unavailable')
@@ -60,7 +62,7 @@ export async function loadTrims(signal:AbortSignal,mask=feature('g3')):Promise<{
     dispose()
     if(mask&&!signal.aborted){
       worker?.terminate()
-      return loadTrims(signal,false)
+      return loadTrims(signal,current,false)
     }
     if(!signal.aborted)console.warn('Trim unavailable, preserving full geometry',e)
   }finally{worker?.terminate()}

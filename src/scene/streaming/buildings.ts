@@ -1,3 +1,5 @@
+import doorContract from '../../../data-src/phase04/textures/temple-door-v3-contract.json'
+import {prepareImage,disposeImage} from './prepare'
 import * as THREE from 'three'
 import {feature} from './prepare'
 import {loadTrims} from './trims'
@@ -69,8 +71,11 @@ async function sharedKit(materials:Materials,painted:boolean,tile:string,signal:
   const palette=paintings.get(style)
   const mats=new Map<string,THREE.Material>(palette?.near)
   trims?.result.forEach((m,k)=>mats.set(k,m))
+  const current=(mats.get('window-framed') as THREE.MeshStandardMaterial)?.map?.name==='p04-trim-window-framed-v2'
+  if(current)(mats.get('window') as THREE.MeshStandardMaterial|undefined)?.color.multiplyScalar(1.4)
   const owned:THREE.Material[]=[]
-  const dispose=()=>{trims?.dispose();disposePaint?.();owned.forEach(m=>m.dispose())}
+  let door:THREE.Texture|undefined
+  const dispose=()=>{if(door)disposeImage(door);trims?.dispose();disposePaint?.();owned.forEach(m=>m.dispose())}
   try{
     const textures:Record<string,string>={plaster:'plaster',tile:'tile',brick:'brick',concrete:'concrete',
       'metal-wall':'roof-corrugated-metal','tile-roof':'roof-red-tile','metal-roof':'roof-corrugated-metal',
@@ -86,10 +91,24 @@ async function sharedKit(materials:Materials,painted:boolean,tile:string,signal:
       const m=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,
         roughness:key==='metal'?.55:.62,metalness:key==='metal'?.18:.04})
       if(key==='metal'&&trims?.mask&&feature('g3-finish')){
+        if(current&&feature('door-v3')){
+          try{
+            door=await prepareImage(doorContract.texture.near.slice(6))
+            door.name=doorContract.assetId;door.colorSpace=THREE.SRGBColorSpace
+            door.anisotropy=doorContract.texture.anisotropy
+            door.wrapS=door.wrapT=THREE.ClampToEdgeWrapping
+            m.map=door
+          }catch{console.warn('Door unavailable, retaining geometric panels')}
+        }
+        m.userData.door=!!door
         m.userData.finish=true
-        m.customProgramCacheKey=()=> 'saunter-stream-pbr-uv-v1'
+        m.customProgramCacheKey=()=>m.map?'saunter-door-v3':'saunter-stream-pbr-uv-v1'
+        const white=doorContract.sharedMaterial.whiteUv.join(',')
+        // Negative U encodes the untextured material. All three vertices of
+        // each face use the same branch, so no interpolation across cells.
+        const finish=m.map?'if(uv.x<0.){vMapUv=vec2('+white+');vFinish=vec2(-uv.x,uv.y);}else{vFinish=vec2(.62,.04);}':'vFinish=uv;'
         m.onBeforeCompile=shader=>{
-          shader.vertexShader='varying vec2 vFinish;\n'+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vFinish=uv;')
+          shader.vertexShader='varying vec2 vFinish;\n'+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n '+finish)
           shader.fragmentShader='varying vec2 vFinish;\n'+shader.fragmentShader
             .replace('#include <roughnessmap_fragment>','float roughnessFactor=vFinish.x;')
             .replace('#include <metalnessmap_fragment>','float metalnessFactor=vFinish.y;')
@@ -162,7 +181,7 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
         const compatible=roof.isMeshStandardMaterial&&wall.isMeshStandardMaterial&&roof.color.equals(wall.color)
           &&(['map','normalMap','roughnessMap','metalnessMap','roughness','metalness','side','transparent','opacity',
             'alphaTest','depthWrite','vertexColors','onBeforeCompile'] as const).every(k=>roof[k]===wall[k])
-        const job:Job={finish:!!mats.get('metal')?.userData.finish,mask:(mats.get('ironwork') as THREE.MeshStandardMaterial)?.map?.name==='p04-atlas-lod-mask-v2',trim:mats.has('ironwork')&&mats.has('window-framed'),geometry:feature('f6-geo'),
+        const job:Job={door:!!mats.get('metal')?.userData.door,finish:!!mats.get('metal')?.userData.finish,current:(mats.get('window-framed') as THREE.MeshStandardMaterial)?.map?.name==='p04-trim-window-framed-v2',mask:!!(mats.get('ironwork') as THREE.MeshStandardMaterial)?.map?.name?.startsWith('p04-atlas-lod-mask-'),trim:mats.has('ironwork')&&mats.has('window-framed'),geometry:feature('f6-geo'),
           mergeMetal:feature('f6-metal')&&compatible,style,inputs,keys:[...palette?.near.keys()??[]],windows:palette?.windows??{}}
         worker.postMessage(job)
         const deadline=performance.now()+20000

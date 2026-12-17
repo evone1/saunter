@@ -252,6 +252,42 @@
       "alphaTest": 0.3,
       "contract": "lod-trim-contract-v2",
       "colorMultiplier": "#ffffff"
+    },
+    "p04-atlas-lod-mask-v3": {
+      "near": "/assets/phase04/textures/p04-atlas-lod-mask-v3/base-color.webp",
+      "far": "/assets/phase04/textures/p04-atlas-lod-mask-v3/base-color-far.webp",
+      "sha256": "92f6c264fdf196afe858c92698d1f2cd1e0960be4906350498bd0aa0e3edd570",
+      "provenanceId": "prov-p04c-p04-atlas-lod-mask-v3",
+      "wrapS": "clamp",
+      "wrapT": "clamp",
+      "alphaMode": "alpha-test",
+      "alphaTest": 0.3,
+      "contract": "lod-trim-contract-v3",
+      "colorMultiplier": "#ffffff"
+    },
+    "p04-trim-window-framed-v2": {
+      "near": "/assets/phase04/textures/p04-trim-window-framed-v2/base-color.webp",
+      "far": "/assets/phase04/textures/p04-trim-window-framed-v2/base-color-far.webp",
+      "sha256": "7b17d9c5cf960e16b06d1150d7771005e08250c5114934b0e0f4ff943703550a",
+      "provenanceId": "prov-p04c-p04-trim-window-framed-v2",
+      "wrapS": "clamp",
+      "wrapT": "clamp",
+      "alphaMode": "opaque",
+      "alphaTest": 0,
+      "contract": "lod-trim-contract-v3",
+      "colorMultiplier": "#ffffff"
+    },
+    "p04-card-temple-door-v3": {
+      "near": "/assets/phase04/textures/p04-card-temple-door-v3/base-color.webp",
+      "far": "/assets/phase04/textures/p04-card-temple-door-v3/base-color-far.webp",
+      "sha256": "14a4fbdfb43fffa7979a377add2ad6d9b378ae8a1c0ff4f92c7176a27960262c",
+      "provenanceId": "prov-p04c-p04-card-temple-door-v3",
+      "wrapS": "clamp",
+      "wrapT": "clamp",
+      "alphaMode": "opaque",
+      "alphaTest": 0,
+      "contract": "temple-door-v3-contract",
+      "colorMultiplier": "#ffffff"
     }
   }
 }

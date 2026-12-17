@@ -71,7 +71,7 @@ export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshSt
 }
 
 // Keep detail faces batched without extending the public Kit material keys.
-export function panel(kit:Kit,role:'window'|'beam'|'ridge'|'window-framed'|'ironwork',points:THREE.Vector3[],uv=[0,0,1,1]){
+export function panel(kit:Kit,role:'window'|'beam'|'ridge'|'window-framed'|'ironwork'|'temple-door',points:THREE.Vector3[],uv=[0,0,1,1]){
   if((role==='ridge'||role==='beam')&&paintings.get(kit.style)?.near.has('mask-v2')){
     const cell=maskContract.atlases.mask.cells.find(c=>c.role===role)!
     const [x,y,X,Y]=cell.uv,[l,b,r,t]=uv

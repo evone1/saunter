@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import { parts, reduced, frameEnds } from './levels'
 import { pickWindow, moduleQuads, type LodTrimContract } from '../streaming/trimContract'
+import finalContract from '../../../data-src/phase04/textures/lod-trim-contract-v3.json'
 import v2 from '../../../data-src/phase04/textures/lod-trim-contract-v2.json'
 import schema from '../../../data-src/phase04/textures/lod-trim-contract-v1.json'
 import { paintings, panel } from './paint'
@@ -15,6 +16,8 @@ export type Hole={l:number;r:number;b:number;t:number;kind:'window'|'door'|'shut
 type Edge={a:Pt;b:Pt;len:number;dir:Pt;out:Pt;index:number}
 
 const trims=schema as unknown as LodTrimContract
+const currentWindow=new Map(finalContract.atlases.window.cells.map(c=>[c.id,c]))
+const glassOrder=finalContract.atlases.window.glazingRule.order
 const FINISH:Record<string,MatKey>={plaster:'plaster',tile:'tile',brick:'brick',concrete:'concrete',metal:'metal-wall'}
 const edgesOf=(ring:Pt[]):Edge[]=>ring.map((a,i)=>{
   const b=ring[(i+1)%ring.length],len=Math.hypot(b[0]-a[0],b[1]-a[1])||1e-6
@@ -54,13 +57,32 @@ function fillHole(kit:Kit,e:Edge,h:Hole,r:Recipe,random:Random,offset=0){
   const inner=-depth+.04
   if(h.kind==='window'||h.kind==='glazing'||h.kind==='balcony-door'){
     const split=parts.get(kit)
-    if(split&&h.kind==='window'){
+    const current=paintings.get(kit.style)?.near.has('window-v2')
+    const glassIndex=(i:number)=>Math.abs(Math.round(e.a[0]*7+e.a[1]*13+mid*5+h.b*3)+i)
+    const pane=(l:number,r:number,uv:number[])=>{
+      panel(split!.mid,'window-framed',[P(l,h.b,inner),P(r,h.b,inner),P(r,h.t,inner),P(l,h.t,inner)],uv)
+    }
+    if(split&&current&&h.kind==='glazing'&&w>=2.3){
+      // Only the two approved modules. Fit the original opening without
+      // changing the footprint, near glazing or door collision.
+      const bay=currentWindow.get('sf-bay')!,door=currentWindow.get('sf-door')!
+      const n=Math.max(1,Math.round((w-door.moduleM[0])/bay.moduleM[0]))
+      const step=w*bay.moduleM[0]/(n*bay.moduleM[0]+door.moduleM[0])
+      for(let i=0;i<n;i++)pane(h.l+i*step,h.l+(i+1)*step,bay.uv)
+      pane(h.l+n*step,h.r,door.uv)
+      kit=split.close
+    }else if(split&&h.kind==='window'){
       const choice=pickWindow(trims,r.typology.value,w,ht,h.grille?'vbar':'none',(r.seed>>>0)/4294967296)
       if(choice&&(!h.grille||choice.cell.id.endsWith('-vbar'))){
-        const n=choice.modules
+        // Keep v1's typology selection. IDs migrate, UV rectangles do not.
+        // Bronze is a regional style inference, never a surveyed attribute.
+        const bronze=current&&w/ht>.87&&w/ht<1.3&&(r.seed>>>0)%7===0
+        const type=bronze?'bronze-4pane'+(h.grille?'-vbar':''):choice.cell.id
+        const n=current?Math.max(1,Math.round(w/ht)):choice.modules
         for(let j=0;j<n;j++){
-          const left=h.l+j*w/n,right=h.l+(j+1)*w/n
-          panel(split.mid,'window-framed',[P(left,h.b,inner),P(right,h.b,inner),P(right,h.t,inner),P(left,h.t,inner)],choice.cell.uv)
+          const glass=glassOrder[glassIndex(j)%glassOrder.length]
+          const cell=current?(currentWindow.get(type+'--'+glass)??currentWindow.get(type)!):choice.cell
+          pane(h.l+j*w/n,h.l+(j+1)*w/n,cell.uv)
         }
         kit=split.close
       }
@@ -71,7 +93,7 @@ function fillHole(kit:Kit,e:Edge,h:Hole,r:Recipe,random:Random,offset=0){
       const count=Math.max(1,Math.round(w/ht))
       for(let i=0;i<count;i++){
         const l=h.l+w*i/count,r=h.l+w*(i+1)/count
-        const cell=cells[Math.abs(Math.round(e.a[0]*7+e.a[1]*13+mid*5+h.b*3)+i)%cells.length]
+        const cell=cells[glassIndex(i)%cells.length]
         panel(kit,'window',[P(l,h.b,inner),P(r,h.b,inner),P(r,h.t,inner),P(l,h.t,inner)],cell.uv)
       }
       kit.box('trim',center(mid,h.b-.035,.045),ax,w+.14,.07,.18,pal.trim,'flat')

@@ -7,7 +7,7 @@ import {paintings} from '../phase04b/paint'
 import type {StyleProfile} from '../phase04b/types'
 import type {FacadeAtlas} from '../environmentAssets'
 
-export type Job={finish:boolean;mask:boolean;trim:boolean;geometry:boolean;mergeMetal:boolean;inputs:BuildInput[];style:StyleProfile;keys:string[];windows:FacadeAtlas['cells']}
+export type Job={door:boolean;current:boolean;finish:boolean;mask:boolean;trim:boolean;geometry:boolean;mergeMetal:boolean;inputs:BuildInput[];style:StyleProfile;keys:string[];windows:FacadeAtlas['cells']}
 export type Batch={ranges:[number,number,number][];key:string;sphere:number[];attributes:Record<string,Float32Array>}
 export type Reply={bounds:number[][];batches:Batch[];failed:number[];ms:number}
 self.onmessage=({data}:MessageEvent<Job>)=>{
@@ -15,6 +15,8 @@ self.onmessage=({data}:MessageEvent<Job>)=>{
   const start=performance.now(),failed:number[]=[]
   const dummy=new THREE.MeshBasicMaterial()
   const near=new Map(keys.map(k=>[k,dummy]))
+  if(data.door)near.set('temple-door',dummy)
+  if(data.current)near.set('window-v2',dummy)
   if(data.mask)near.set('mask-v2',dummy)
   if(keys.length)paintings.set(style,{near,far:new Map(),windows})
   const owners=new WeakMap<THREE.BufferGeometry,number>()
@@ -40,9 +42,10 @@ self.onmessage=({data}:MessageEvent<Job>)=>{
           // otherwise unused UVs for the original roughness and metalness.
           const attr=geom.attributes.uv
           const metal=key==='metal'
-          for(let v=0;v<attr.count;v++)attr.setXY(v,metal?.55:.62,metal?.18:.04)
+          for(let v=0;v<attr.count;v++)attr.setXY(v,(data.door?-1:1)*(metal?.55:.62),metal?.18:.04)
           key='metal'
         }
+        if(key==='temple-door'&&data.door)key='metal'
         if(!groups.has(key))groups.set(key,[])
         if(level){
           owners.set(geom,level===1?i+1:-(i+1))

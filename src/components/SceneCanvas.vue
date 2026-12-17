@@ -601,7 +601,7 @@ async function buildGridSceneData(load:number){
      if(count>=1||bytes+size>4194304){await frameDone();count=0;bytes=0}
      if(signal.aborted||!isCurrent())return
      const start=performance.now()
-     if(tex instanceof THREE.DataTexture&&tex.userData.maxLevel===6&&feature('g3-stripes')){
+     if(tex instanceof THREE.DataTexture&&(tex.userData.maxLevel===6||tex.userData.maxLevel===5)&&feature('g3-stripes')){
        const slices=await uploadMips(renderer,tex,()=>isCurrent()&&!signal.aborted,frameDone)
        if(!slices)return
        uploaded.add(tex);count++

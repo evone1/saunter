@@ -42,15 +42,21 @@ export interface LodTrimContract {
 /** Box mips (premultiplied) capped at maxLevel; ironwork: alpha × mipAlphaScale per cell (slots are POT-aligned). */
 export function trimMips(src: ImageData, atlas: LodTrimAtlas): ImageData[] {
   const levels = [src]
+  let raw=src
   for (let L = 1; L <= atlas.mips.maxLevel; L++) {
-    const a = levels[L - 1], w = a.width >> 1, h = a.height >> 1, d = new ImageData(w, h)
+    const a = raw, w = a.width >> 1, h = a.height >> 1, d = new ImageData(w, h)
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       let r = 0, g = 0, b = 0, al = 0
-      for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const i = ((y * 2 + dy) * a.width + x * 2 + dx) * 4, A = a.data[i + 3]; r += a.data[i] * A; g += a.data[i + 1] * A; b += a.data[i + 2] * A; al += A }
+      // Match box_down normalized alpha and summation order at half-byte ties.
+      for (const [dx, dy] of [[0, 0], [0, 1], [1, 0], [1, 1]]) { const i = ((y * 2 + dy) * a.width + x * 2 + dx) * 4, A = a.data[i + 3] / 255; r += a.data[i] * A; g += a.data[i + 1] * A; b += a.data[i + 2] * A; al += A }
       const o = (y * w + x) * 4, i0 = (y * 2 * a.width + x * 2) * 4
-      d.data[o] = al ? r / al : a.data[i0]; d.data[o + 1] = al ? g / al : a.data[i0 + 1]; d.data[o + 2] = al ? b / al : a.data[i0 + 2]; d.data[o + 3] = al / 4
+      d.data[o] = al ? r / al : a.data[i0]; d.data[o + 1] = al ? g / al : a.data[i0 + 1]; d.data[o + 2] = al ? b / al : a.data[i0 + 2]; d.data[o + 3] = al / 4 * 255
     }
+    // Keep raw input independent of the scaled version sent to WebGL.
+    raw=atlas.renderState==='alpha-test'&&L<atlas.mips.maxLevel
+      ?new ImageData(d.data.slice(),w,h):d
     for (const c of atlas.cells) {
+
       const s = c.mipAlphaScale?.[L - 1]; if (!s || s === 1) continue
       const f = 2 ** L, [sx, sy, sw, sh] = c.slotPx
       for (let y = sy / f; y < (sy + sh) / f; y++) for (let x = sx / f; x < (sx + sw) / f; x++) { const o = (y * w + x) * 4 + 3; d.data[o] = Math.min(255, d.data[o] * s) }
