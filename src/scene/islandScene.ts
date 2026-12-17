@@ -343,6 +343,11 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     },
     update(seconds:number,camera:THREE.Camera,overview:boolean,viewer?:StreamView){
       if(viewer)streaming?.update(viewer,seconds)
+      if(streaming&&!overview){
+        // Camera-to-facade distance, conservative in plan even for tall buildings.
+        for(const chunk of detailRoot.children)if(chunk.visible)
+          chunk.userData.setLod?.(camera.position.x,-camera.position.z)
+      }
       environment.update(seconds)
       architecture.update(camera,overview)
       phase04bScene?.update(camera,overview)

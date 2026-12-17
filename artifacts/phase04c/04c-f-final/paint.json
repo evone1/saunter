@@ -1,0 +1,297 @@
+{
+  "rows": [
+    {
+      "stats": {
+        "loaded": 0,
+        "queued": 6,
+        "retiring": 0,
+        "failed": 0,
+        "failures": 0,
+        "building": 1,
+        "cancelled": 0,
+        "nearTriangles": 0,
+        "drawCalls": 0,
+        "longestSliceMs": 5.5,
+        "longestMovingMs": 0,
+        "lastChunkBuildMs": 0,
+        "cache": {
+          "entries": 1,
+          "refs": 1,
+          "bytesEstimate": 99595263.99999996
+        }
+      },
+      "progress": {
+        "nearReady": 0,
+        "nearWanted": 7,
+        "pending": 7,
+        "failed": 0,
+        "settled": false
+      },
+      "events": [],
+      "worker": [],
+      "calls": 54
+    },
+    {
+      "stats": {
+        "loaded": 0,
+        "queued": 6,
+        "retiring": 0,
+        "failed": 0,
+        "failures": 0,
+        "building": 1,
+        "cancelled": 0,
+        "nearTriangles": 0,
+        "drawCalls": 0,
+        "longestSliceMs": 5.5,
+        "longestMovingMs": 0,
+        "lastChunkBuildMs": 0,
+        "cache": {
+          "entries": 1,
+          "refs": 1,
+          "bytesEstimate": 99595263.99999996
+        }
+      },
+      "progress": {
+        "nearReady": 0,
+        "nearWanted": 7,
+        "pending": 7,
+        "failed": 0,
+        "settled": false
+      },
+      "events": [],
+      "worker": [
+        {
+          "id": "3826-c125-E186500-N2472625",
+          "workerMs": 358.80000001192093,
+          "failed": 0
+        }
+      ],
+      "calls": 57
+    },
+    {
+      "stats": {
+        "loaded": 2,
+        "queued": 4,
+        "retiring": 0,
+        "failed": 0,
+        "failures": 0,
+        "building": 1,
+        "cancelled": 0,
+        "nearTriangles": 102665,
+        "drawCalls": 35,
+        "longestSliceMs": 110,
+        "longestMovingMs": 0,
+        "lastChunkBuildMs": 454.69999998807907,
+        "cache": {
+          "entries": 1,
+          "refs": 3,
+          "bytesEstimate": 99595263.99999996
+        }
+      },
+      "progress": {
+        "nearReady": 2,
+        "nearWanted": 7,
+        "pending": 5,
+        "failed": 0,
+        "settled": false
+      },
+      "events": [
+        {
+          "id": "3826-c125-E186500-N2472625",
+          "event": "ready",
+          "at": 13.974,
+          "ms": 2927.5,
+          "cpu": 212.70000004768372,
+          "triangles": 38877,
+          "calls": 16
+        },
+        {
+          "id": "3826-c125-E186625-N2472500",
+          "event": "ready",
+          "at": 14.5492,
+          "ms": 454.69999998807907,
+          "cpu": 13.599999979138374,
+          "triangles": 63788,
+          "calls": 19
+        }
+      ],
+      "worker": [
+        {
+          "id": "3826-c125-E186625-N2472500",
+          "workerMs": 278.20000000298023,
+          "failed": 0
+        }
+      ],
+      "calls": 85
+    },
+    {
+      "stats": {
+        "loaded": 4,
+        "queued": 2,
+        "retiring": 0,
+        "failed": 0,
+        "failures": 0,
+        "building": 1,
+        "cancelled": 0,
+        "nearTriangles": 224392,
+        "drawCalls": 68,
+        "longestSliceMs": 110,
+        "longestMovingMs": 0,
+        "lastChunkBuildMs": 589.2000000029802,
+        "cache": {
+          "entries": 1,
+          "refs": 5,
+          "bytesEstimate": 99595263.99999996
+        }
+      },
+      "progress": {
+        "nearReady": 4,
+        "nearWanted": 7,
+        "pending": 3,
+        "failed": 0,
+        "settled": false
+      },
+      "events": [
+        {
+          "id": "3826-c125-E186500-N2472500",
+          "event": "ready",
+          "at": 14.790700000000001,
+          "ms": 199.79999999701977,
+          "cpu": 2.2000000029802322,
+          "triangles": 29352,
+          "calls": 16
+        },
+        {
+          "id": "3826-c125-E186625-N2472375",
+          "event": "ready",
+          "at": 15.4413,
+          "ms": 589.2000000029802,
+          "cpu": 16.700000017881393,
+          "triangles": 92375,
+          "calls": 17
+        }
+      ],
+      "worker": [
+        {
+          "id": "3826-c125-E186625-N2472375",
+          "workerMs": 338.59999999403954,
+          "failed": 0
+        }
+      ],
+      "calls": 171
+    },
+    {
+      "stats": {
+        "loaded": 7,
+        "queued": 0,
+        "retiring": 0,
+        "failed": 0,
+        "failures": 0,
+        "building": 0,
+        "cancelled": 0,
+        "nearTriangles": 331540,
+        "drawCalls": 114,
+        "longestSliceMs": 110,
+        "longestMovingMs": 0,
+        "lastChunkBuildMs": 369,
+        "cache": {
+          "entries": 1,
+          "refs": 7,
+          "bytesEstimate": 99595263.99999996
+        }
+      },
+      "progress": {
+        "nearReady": 7,
+        "nearWanted": 7,
+        "pending": 0,
+        "failed": 0,
+        "settled": true
+      },
+      "events": [
+        {
+          "id": "3826-c125-E186750-N2472500",
+          "event": "ready",
+          "at": 15.8491,
+          "ms": 105.6000000089407,
+          "cpu": 1.300000011920929,
+          "triangles": 4528,
+          "calls": 13
+        },
+        {
+          "id": "3826-c125-E186750-N2472375",
+          "event": "ready",
+          "at": 16.249100000000002,
+          "ms": 369,
+          "cpu": 7.19999997317791,
+          "triangles": 69675,
+          "calls": 17
+        }
+      ],
+      "worker": [
+        {
+          "id": "3826-c125-E186750-N2472375",
+          "workerMs": 250.40000000596046,
+          "failed": 0
+        }
+      ],
+      "calls": 199
+    },
+    {
+      "stats": {
+        "loaded": 7,
+        "queued": 0,
+        "retiring": 0,
+        "failed": 0,
+        "failures": 0,
+        "building": 0,
+        "cancelled": 0,
+        "nearTriangles": 331540,
+        "drawCalls": 114,
+        "longestSliceMs": 110,
+        "longestMovingMs": 0,
+        "lastChunkBuildMs": 369,
+        "cache": {
+          "entries": 1,
+          "refs": 7,
+          "bytesEstimate": 99595263.99999996
+        }
+      },
+      "progress": {
+        "nearReady": 7,
+        "nearWanted": 7,
+        "pending": 0,
+        "failed": 0,
+        "settled": true
+      },
+      "events": [
+        {
+          "id": "3826-c125-E186750-N2472500",
+          "event": "ready",
+          "at": 15.8491,
+          "ms": 105.6000000089407,
+          "cpu": 1.300000011920929,
+          "triangles": 4528,
+          "calls": 13
+        },
+        {
+          "id": "3826-c125-E186750-N2472375",
+          "event": "ready",
+          "at": 16.249100000000002,
+          "ms": 369,
+          "cpu": 7.19999997317791,
+          "triangles": 69675,
+          "calls": 17
+        }
+      ],
+      "worker": [
+        {
+          "id": "3826-c125-E186750-N2472375",
+          "workerMs": 250.40000000596046,
+          "failed": 0
+        }
+      ],
+      "calls": 136
+    }
+  ],
+  "errors": []
+}

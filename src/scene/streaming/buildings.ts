@@ -1,4 +1,7 @@
 import * as THREE from 'three'
+import {feature} from './prepare'
+import {loadTrims} from './trims'
+import {createLevels} from './levels'
 import {loadPhase04bProfiles,partyEdges} from '../phase04b'
 import {buildRecipe,GENERATOR_ID,type Pt} from '../phase04b/recipe'
 import type {BuildInput} from '../phase04b/building'
@@ -59,12 +62,15 @@ async function sharedKit(materials:Materials,painted:boolean,tile:string,signal:
     })
     if(set&&set.regionProfileId===region.id&&set.generator===GENERATOR_ID)published=set.recipes
   }
+  const trimLoad=painted?loadTrims(signal):undefined
   const disposePaint=painted?await loadPaint(style,materials.facadeAtlases.get('window-atlas'),true):undefined
-  if(painted&&!disposePaint)throw Error('Missing paint')
+  const trims=await trimLoad
+  if(painted&&!disposePaint){trims?.dispose();throw Error('Missing paint')}
   const palette=paintings.get(style)
   const mats=new Map<string,THREE.Material>(palette?.near)
+  trims?.result.forEach((m,k)=>mats.set(k,m))
   const owned:THREE.Material[]=[]
-  const dispose=()=>{disposePaint?.();owned.forEach(m=>m.dispose())}
+  const dispose=()=>{trims?.dispose();disposePaint?.();owned.forEach(m=>m.dispose())}
   try{
     const textures:Record<string,string>={plaster:'plaster',tile:'tile',brick:'brick',concrete:'concrete',
       'metal-wall':'roof-corrugated-metal','tile-roof':'roof-red-tile','metal-roof':'roof-corrugated-metal',
@@ -85,7 +91,8 @@ async function sharedKit(materials:Materials,painted:boolean,tile:string,signal:
     const uniqueMaps=new Set<THREE.Texture>()
     for(const m of mats.values())for(const v of Object.values(m))if(v instanceof THREE.Texture)uniqueMaps.add(v)
     let byteLength=0
-    for(const t of uniqueMaps)byteLength+=(t.image?.width??0)*(t.image?.height??0)*4*(t.generateMipmaps?4/3:1)
+    for(const t of uniqueMaps)byteLength+=t.mipmaps?.length?t.mipmaps.reduce((sum,level)=>sum+level.width*level.height*4,0):
+      (t.image?.width??0)*(t.image?.height??0)*4*(t.generateMipmaps?4/3:1)
     return {region,style,dispose,palette,mats,published,byteLength}
   }catch(e){dispose();throw e}
 }
@@ -140,7 +147,8 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
         worker.onmessage=(e:MessageEvent<Reply>)=>{reply=e.data}
         worker.onerror=e=>{error=e.message||'Worker failed'}
         worker.onmessageerror=()=>{error='Invalid geometry reply'}
-        const job:Job={style,inputs,keys:[...palette?.near.keys()??[]],windows:palette?.windows??{}}
+        const job:Job={trim:mats.has('ironwork')&&mats.has('window-framed'),geometry:feature('f6-geo'),
+          mergeMetal:feature('f6-metal')&&mats.get('metal-wall')?.type===mats.get('metal-roof')?.type,style,inputs,keys:[...palette?.near.keys()??[]],windows:palette?.windows??{}}
         worker.postMessage(job)
         const deadline=performance.now()+20000
         while(!reply&&!error){if(performance.now()>deadline)throw Error('Worker timeout');yield}
@@ -154,7 +162,8 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
         yield
         let triangles=0
         start=performance.now()
-        for(const {key,attributes,sphere} of result.batches){
+        const levels=createLevels(result.bounds)
+        for(const {key,attributes,sphere,ranges} of result.batches){
           ctx.signal.throwIfAborted()
           const mat=mats.get(key)
           if(!mat)throw Error('Unknown material '+key)
@@ -164,9 +173,14 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
           const mesh=new THREE.Mesh(g,mat)
           mesh.name=key;mesh.receiveShadow=true;mesh.castShadow=!['glass','dark','window'].includes(key)
           mesh.userData.sharedMaterial=true
+          if(job.trim)levels.add(mesh,ranges)
           group.add(mesh)
           g.boundingSphere=new THREE.Sphere(new THREE.Vector3().fromArray(sphere),sphere[3])
           if(performance.now()-start>=Math.min(1.5,ctx.frameBudgetMs()*.4)){yield;start=performance.now()}
+        }
+        if(job.trim){
+          group.userData.lod=levels.stats
+          group.userData.setLod=levels.update
         }
         delivered=true
         return {object:group,triangles,drawCalls:group.children.length,

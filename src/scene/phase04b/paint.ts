@@ -69,7 +69,7 @@ export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshSt
 }
 
 // Keep detail faces batched without extending the public Kit material keys.
-export function panel(kit:Kit,role:'window'|'beam'|'ridge',points:THREE.Vector3[],uv=[0,0,1,1]){
+export function panel(kit:Kit,role:'window'|'beam'|'ridge'|'window-framed'|'ironwork',points:THREE.Vector3[],uv=[0,0,1,1]){
   const g=new THREE.BufferGeometry(),[l,b,r,t]=uv
   g.userData.paintRole=role
   g.setAttribute('position',new THREE.Float32BufferAttribute([0,1,2,0,2,3].flatMap(i=>points[i].toArray()),3))
