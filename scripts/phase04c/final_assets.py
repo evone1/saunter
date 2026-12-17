@@ -168,7 +168,9 @@ RESTRICT = g2.RESTRICT
 # ---------------------------------------------------------------- 1a. temple door v3
 DOOR_SPEC = {'minShortEdge1to2': 1024, 'minLongEdgeSquare': 1536, 'studColumnsPerLeaf': 5, 'studRowsPerFieldMin': 3, 'saturationMax': 0.42,
              'runtimeDoorsM': {'main': {'opening': [2.1, 3.0], 'leaf': [1.05, 3.0]}, 'side': {'opening': [1.3, 2.5], 'leaf': [0.65, 2.5]}},
-             'specDensityPxPerM': round(1024 / 1.2, 1)}
+             # spec intent: one 1024-px leaf over the real main-door leaf (temple.ts 1.05 m). The first closeout wrote
+             # 1024 / 1.2 = 853.3, but 1.2 m is not a door size in temple.ts; corrected 2026-12-17 (scripts/phase04c/door_v3.py).
+             'specDensityPxPerM': round(1024 / 1.05, 1)}
 
 
 def door_review() -> dict:
@@ -562,6 +564,11 @@ def cov(al, s=1.0, t=ALPHA_RUNTIME):
     return float((np.minimum(255, al * s) >= t * 255).mean()) if al.size else 0.0
 
 
+def cov_u8(al, s=1.0, t=ALPHA_RUNTIME):
+    """Coverage after the upload rounding: alpha x s clamped and rounded to uint8, kept when alpha / 255 >= t."""
+    return float((np.round(np.minimum(255, al * s)) >= t * 255).mean()) if al.size else 0.0
+
+
 def cell_box(c, L):
     f = 2 ** L
     x, y, w, h = c['content']
@@ -578,11 +585,16 @@ def scales_v3(chain, cells) -> tuple[list[list[float]], list[list[dict]]]:
         for L in range(1, len(chain)):
             x0, y0, x1, y1 = cell_box(c, L)
             al = chain[L][y0:y1, x0:x1, 3]
-            errs = np.array([abs(cov(al, s) - target) for s in cand])
+            # coverage as uploaded: alpha x scale rounded to uint8, then the alphaTest compare (cov_u8)
+            errs = np.array([abs(cov_u8(al, round(float(s), 3)) - target) for s in cand])
             best = errs.min()
-            s = float(cand[np.where(errs <= best + 1e-9)[0][0]])  # smallest scale with the minimum error (prefers thin over solid)
-            row.append(round(s, 3))
-            inf.append({'target': round(target, 4), 'achieved': round(cov(al, s), 4), 'absError': round(float(best), 4),
+            # erratum 2026-12-17: ties used to take the SMALLEST scale. For a fully opaque cell (beam-painted) every scale
+            # >= 0.3 ties, 0.3 x 255 rounds to 76 < 76.5 and the cell vanished from mip 1 on. Ties now take the scale
+            # closest to 1 (log distance): the smallest change to the unscaled chain.
+            tied = cand[errs <= best + 1e-9]
+            s = round(float(tied[np.argmin(np.abs(np.log(tied)))]), 3)
+            row.append(s)
+            inf.append({'target': round(target, 4), 'achieved': round(cov_u8(al, s), 4), 'absError': round(float(best), 4),
                         'alphaStd': round(float(al.std() / 255), 4), 'texels': int(al.size)})
         S.append(row); info.append(inf)
     return S, info
@@ -837,22 +849,9 @@ def sheets(bronze, bm, simgs, sm, atlas, wcells, glz):
 
 
 def publish(door, bronze, bm, simgs, sm, atlas, wcells, winfo, mv, metrics):
-    # --- door v3: needs regeneration, nothing published
-    pd = provenance_card(DOOR, SRC[DOOR], '3.1', 'Rejected for size in the 04C final closeout; not published.')
-    write_json(PROV / f'prov-p04c-{DOOR}.json', pd)
-    v = door['verdict']
-    rec = card_record(DOOR, '廟門門板 v3（紅木門＋門釘）', 'card', SRC[DOOR], [], None, None,
-                      {'wrapS': 'clamp', 'wrapT': 'clamp', 'alphaMode': 'opaque', 'colorMultiplier': '#ffffff', 'surfaces': ['temple.front-door (pending)'], 'mipmaps': True, 'worldSizeM': [2.1, 3.0]},
-                      {'visual': 'pass-with-notes', 'seamless': 'not-applicable', 'alphaEdges': 'not-applicable', 'styleConsistency': 'pass-with-notes',
-                       'notes': [f'{k}：{val}' for k, val in v.items()] + [
-                           f"密度：當雙扇貼圖用於主門 2.1 m 為 {door['pxPerMAsPair']['main']} px/m、側門 1.3 m 為 {door['pxPerMAsPair']['side']} px/m；規格單扇 1024 px／1.2 m＝{door['specDensityPxPerM']} px/m。",
-                           '映射（預覽、未發佈）：雙扇可整組用在門洞；主門 2.1×3.0 m 刪 3 列門釘、側門 1.3×2.5 m 不刪列，水平拉伸都在 ±5% 內；從中縫切開即為單扇。見 artifacts/phase04c/04c-final/door-v3-review.jpg。'],
-                       'reviewedBy': REVIEWER, 'reviewedAt': TODAY, 'metrics': {'file': rel(OUT / 'metrics.json')}, 'previews': [rel(OUT / 'door-v3-review.jpg')]},
-                      status='needs-regeneration', known=['不發佈到 public/。廟門維持 temple.ts 的幾何素面門＋門釘。'],
-                      extra={'regeneration': {'reasons': [v['尺寸'], v['版面'],
-                                                          'ChatGPT 目前每張約 1.57 MP（1:2 時 887×1774），1:2 單扇無法達到 1024×2048；改用「單扇 1:2」時寬 887 px／1.05 m＝845 px/m，接近規格原意（853 px/m）。是否以密度取代尺寸門檻，需使用者確認，本次沒有改門檻。'],
-                                              'prompt': spec_blocks('3.1')[0], 'negative': spec_blocks('3.1')[1], 'size': [1024, 2048]}})
-    write_json(RECORDS / f'{DOOR}.json', rec)
+    # --- door v3: the record, provenance and outputs are written by scripts/phase04c/door_v3.py (texel-density
+    # acceptance, owner decision 2026-12-17). The size verdict of door_review() (fail) stays in metrics.json and in
+    # the door record's review notes; this script no longer writes the door record.
     # --- bronze window trim
     outs, cells = single_trim(bronze, [('bronze-4pane', '古銅色四分格窗', bronze, bm['moduleM'], ['detached', 'townhouse', 'large-block'])], BRONZE)
     cells[0]['sourceBox'] = bm['frameBox']; cells[0]['measured'] = {k: bm[k] for k in ('frame', 'glassLab', 'meanLuma', 'lumaDiffVsV1Pct', 'cropSize', 'whiteMarginPx', 'sillRowsRemoved')}
