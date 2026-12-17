@@ -1,0 +1,4377 @@
+{
+  "tile": "3826-E186000-N2472000",
+  "painted": true,
+  "errors": [],
+  "rows": [
+    {
+      "id": "3826-c125-E185875-N2472625",
+      "local": {
+        "near": 2,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 2126,
+        "commonTriangles": 268
+      },
+      "distant": {
+        "near": 0,
+        "mid": 2,
+        "switches": 2,
+        "visibleTriangles": 406,
+        "commonTriangles": 268
+      },
+      "buildings": 2,
+      "estimate": {
+        "triangles": 6020,
+        "buildMs": 13,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 2140,
+        "drawCalls": 10,
+        "geometries": 10,
+        "materials": 10,
+        "textures": 10,
+        "geometryBytes": 293712,
+        "textureBytesEstimate": 61385387,
+        "isolatedRenderCpuMs": 7.5999999940395355,
+        "rendererCalls": 16,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 20,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 2160,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 8.200000017881393,
+      "failed": 0,
+      "mainMs": 6.4000000059604645,
+      "readyMs": 81.2999999821186,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 4.600000023841858,
+        "bufferBytes": 293712,
+        "maxCall": 2.300000011920929,
+        "slowestBuffer": {
+          "ms": 1.300000011920929,
+          "key": "plaster",
+          "pass": "all",
+          "size": 7392
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186000-N2472125",
+      "local": {
+        "near": 1,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 4774,
+        "commonTriangles": 494
+      },
+      "distant": {
+        "near": 0,
+        "mid": 1,
+        "switches": 1,
+        "visibleTriangles": 1134,
+        "commonTriangles": 494
+      },
+      "buildings": 1,
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 4858,
+        "drawCalls": 10,
+        "geometries": 10,
+        "materials": 10,
+        "textures": 12,
+        "geometryBytes": 667440,
+        "textureBytesEstimate": 62980096,
+        "isolatedRenderCpuMs": 3.9000000059604645,
+        "rendererCalls": 17,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 22,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 2376,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 49.29999998211861,
+      "failed": 0,
+      "mainMs": 2.8000000417232513,
+      "readyMs": 257.59999999403954,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.0999999642372131,
+        "bufferBytes": 667440,
+        "maxCall": 1.199999988079071,
+        "slowestBuffer": {
+          "ms": 0.5999999940395355,
+          "key": "tile",
+          "pass": "all",
+          "size": 31416
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186000-N2472250",
+      "local": {
+        "near": 6,
+        "mid": 4,
+        "switches": 0,
+        "visibleTriangles": 26726,
+        "commonTriangles": 3730
+      },
+      "distant": {
+        "near": 0,
+        "mid": 10,
+        "switches": 6,
+        "visibleTriangles": 9380,
+        "commonTriangles": 3730
+      },
+      "buildings": 10,
+      "estimate": {
+        "triangles": 30100,
+        "buildMs": 65,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 32042,
+        "drawCalls": 15,
+        "geometries": 15,
+        "materials": 15,
+        "textures": 15,
+        "geometryBytes": 4399416,
+        "textureBytesEstimate": 79582549,
+        "isolatedRenderCpuMs": 6.9000000059604645,
+        "rendererCalls": 27,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 112,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 12096,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 90.89999997615814,
+      "failed": 0,
+      "mainMs": 5.199999928474426,
+      "readyMs": 191.5,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.799999952316284,
+        "bufferBytes": 4399416,
+        "maxCall": 1.199999988079071,
+        "slowestBuffer": {
+          "ms": 1,
+          "key": "metal",
+          "pass": "all",
+          "size": 2810508
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186000-N2472375",
+      "local": {
+        "near": 4,
+        "mid": 4,
+        "switches": 0,
+        "visibleTriangles": 13650,
+        "commonTriangles": 2698
+      },
+      "distant": {
+        "near": 0,
+        "mid": 8,
+        "switches": 4,
+        "visibleTriangles": 6658,
+        "commonTriangles": 2698
+      },
+      "buildings": 8,
+      "estimate": {
+        "triangles": 24080,
+        "buildMs": 52,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 18254,
+        "drawCalls": 15,
+        "geometries": 15,
+        "materials": 15,
+        "textures": 15,
+        "geometryBytes": 2502864,
+        "textureBytesEstimate": 79582549,
+        "isolatedRenderCpuMs": 3.199999988079071,
+        "rendererCalls": 27,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 80,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 8640,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 47.5,
+      "failed": 0,
+      "mainMs": 4.200000017881393,
+      "readyMs": 133.19999998807907,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.399999976158142,
+        "bufferBytes": 2502864,
+        "maxCall": 1.5,
+        "slowestBuffer": {
+          "ms": 0.30000001192092896,
+          "key": "plaster",
+          "pass": "all",
+          "size": 151272
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186000-N2472500",
+      "local": {
+        "near": 8,
+        "mid": 5,
+        "switches": 0,
+        "visibleTriangles": 33287,
+        "commonTriangles": 4539
+      },
+      "distant": {
+        "near": 0,
+        "mid": 13,
+        "switches": 8,
+        "visibleTriangles": 11741,
+        "commonTriangles": 4539
+      },
+      "buildings": 13,
+      "estimate": {
+        "triangles": 39130,
+        "buildMs": 85,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 47105,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 6672072,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 4.5999999940395355,
+        "rendererCalls": 27,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 157,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 16956,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 99.30000001192093,
+      "failed": 0,
+      "mainMs": 6.399999976158142,
+      "readyMs": 200.19999998807907,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 3.9999999701976776,
+        "bufferBytes": 6672072,
+        "maxCall": 1.4000000059604645,
+        "slowestBuffer": {
+          "ms": 1.4000000059604645,
+          "key": "metal",
+          "pass": "all",
+          "size": 4771584
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186000-N2472625",
+      "local": {
+        "near": 4,
+        "mid": 5,
+        "switches": 0,
+        "visibleTriangles": 13140,
+        "commonTriangles": 2630
+      },
+      "distant": {
+        "near": 0,
+        "mid": 9,
+        "switches": 4,
+        "visibleTriangles": 6046,
+        "commonTriangles": 2630
+      },
+      "buildings": 9,
+      "estimate": {
+        "triangles": 27090,
+        "buildMs": 59,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 20774,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 2851032,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 4.5,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 108,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 11664,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 50,
+      "failed": 0,
+      "mainMs": 4.300000041723251,
+      "readyMs": 133.2999999821186,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.4000000059604645,
+        "bufferBytes": 2851032,
+        "maxCall": 1,
+        "slowestBuffer": {
+          "ms": 0.5,
+          "key": "metal",
+          "pass": "all",
+          "size": 1878732
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186000-N2472750",
+      "local": {
+        "near": 3,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 6832,
+        "commonTriangles": 1342
+      },
+      "distant": {
+        "near": 0,
+        "mid": 3,
+        "switches": 3,
+        "visibleTriangles": 3280,
+        "commonTriangles": 1342
+      },
+      "buildings": 3,
+      "estimate": {
+        "triangles": 9030,
+        "buildMs": 20,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 6948,
+        "drawCalls": 13,
+        "geometries": 13,
+        "materials": 13,
+        "textures": 13,
+        "geometryBytes": 950772,
+        "textureBytesEstimate": 68572501,
+        "isolatedRenderCpuMs": 3.9000000059604645,
+        "rendererCalls": 21,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 36,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 3888,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 19.099999994039536,
+      "failed": 0,
+      "mainMs": 2.7000000178813934,
+      "readyMs": 83.09999999403954,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.300000011920929,
+        "bufferBytes": 950772,
+        "maxCall": 1.300000011920929,
+        "slowestBuffer": {
+          "ms": 0.5,
+          "key": "tile",
+          "pass": "all",
+          "size": 38280
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186125-N2472000",
+      "local": {
+        "near": 1,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 3794,
+        "commonTriangles": 474
+      },
+      "distant": {
+        "near": 0,
+        "mid": 1,
+        "switches": 1,
+        "visibleTriangles": 1284,
+        "commonTriangles": 474
+      },
+      "buildings": 1,
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 3880,
+        "drawCalls": 10,
+        "geometries": 10,
+        "materials": 10,
+        "textures": 10,
+        "geometryBytes": 532596,
+        "textureBytesEstimate": 55989589,
+        "isolatedRenderCpuMs": 3.0999999940395355,
+        "rendererCalls": 15,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 10,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 1080,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 9.200000017881393,
+      "failed": 0,
+      "mainMs": 1.800000011920929,
+      "readyMs": 74.69999998807907,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1,
+        "bufferBytes": 532596,
+        "maxCall": 1,
+        "slowestBuffer": {
+          "ms": 0.4000000059604645,
+          "key": "concrete",
+          "pass": "all",
+          "size": 29040
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186125-N2472375",
+      "local": {
+        "near": 4,
+        "mid": 1,
+        "switches": 0,
+        "visibleTriangles": 13951,
+        "commonTriangles": 1717
+      },
+      "distant": {
+        "near": 0,
+        "mid": 5,
+        "switches": 4,
+        "visibleTriangles": 4851,
+        "commonTriangles": 1717
+      },
+      "buildings": 5,
+      "estimate": {
+        "triangles": 15050,
+        "buildMs": 33,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 14381,
+        "drawCalls": 13,
+        "geometries": 13,
+        "materials": 13,
+        "textures": 13,
+        "geometryBytes": 1974276,
+        "textureBytesEstimate": 83951616,
+        "isolatedRenderCpuMs": 3.699999988079071,
+        "rendererCalls": 21,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 56,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 6048,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 34.599999994039536,
+      "failed": 0,
+      "mainMs": 4.499999940395355,
+      "readyMs": 116.59999999403954,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.799999952316284,
+        "bufferBytes": 1974276,
+        "maxCall": 1.199999988079071,
+        "slowestBuffer": {
+          "ms": 0.7999999821186066,
+          "key": "metal",
+          "pass": "all",
+          "size": 1376688
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186125-N2472500",
+      "local": {
+        "near": 8,
+        "mid": 5,
+        "switches": 0,
+        "visibleTriangles": 23875,
+        "commonTriangles": 4245
+      },
+      "distant": {
+        "near": 0,
+        "mid": 13,
+        "switches": 8,
+        "visibleTriangles": 10935,
+        "commonTriangles": 4245
+      },
+      "buildings": 15,
+      "estimate": {
+        "triangles": 45150,
+        "buildMs": 98,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 32891,
+        "drawCalls": 15,
+        "geometries": 15,
+        "materials": 15,
+        "textures": 15,
+        "geometryBytes": 4513488,
+        "textureBytesEstimate": 90767360,
+        "isolatedRenderCpuMs": 3.9000000059604645,
+        "rendererCalls": 27,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 210,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 22680,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 71.09999999403954,
+      "failed": 0,
+      "mainMs": 6.200000017881393,
+      "readyMs": 166.59999999403954,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 3.0999999940395355,
+        "bufferBytes": 4513488,
+        "maxCall": 1.5,
+        "slowestBuffer": {
+          "ms": 0.6000000238418579,
+          "key": "metal",
+          "pass": "all",
+          "size": 2897724
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186125-N2472625",
+      "local": {
+        "near": 12,
+        "mid": 10,
+        "switches": 0,
+        "visibleTriangles": 48917,
+        "commonTriangles": 8875
+      },
+      "distant": {
+        "near": 0,
+        "mid": 22,
+        "switches": 12,
+        "visibleTriangles": 24909,
+        "commonTriangles": 8875
+      },
+      "buildings": 22,
+      "estimate": {
+        "triangles": 66220,
+        "buildMs": 143,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 64737,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 9123372,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 3.800000011920929,
+        "rendererCalls": 27,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 283,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 30564,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 154.5,
+      "failed": 0,
+      "mainMs": 9.599999964237213,
+      "readyMs": 274.90000000596046,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 4.599999964237213,
+        "bufferBytes": 9123372,
+        "maxCall": 1.399999976158142,
+        "slowestBuffer": {
+          "ms": 1.0999999940395355,
+          "key": "metal",
+          "pass": "all",
+          "size": 5829984
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186125-N2472750",
+      "local": {
+        "near": 15,
+        "mid": 19,
+        "switches": 0,
+        "visibleTriangles": 58510,
+        "commonTriangles": 12092
+      },
+      "distant": {
+        "near": 0,
+        "mid": 34,
+        "switches": 15,
+        "visibleTriangles": 33558,
+        "commonTriangles": 12092
+      },
+      "buildings": 34,
+      "estimate": {
+        "triangles": 102340,
+        "buildMs": 221,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 97706,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 13817640,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 3.800000011920929,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 364,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 39312,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 204.89999997615814,
+      "failed": 0,
+      "mainMs": 10.499999940395355,
+      "readyMs": 325.09999999403954,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 3.6999999582767487,
+        "bufferBytes": 13817640,
+        "maxCall": 1.0999999940395355,
+        "slowestBuffer": {
+          "ms": 1.0999999940395355,
+          "key": "metal",
+          "pass": "all",
+          "size": 9762336
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": true
+      }
+    },
+    {
+      "id": "3826-c125-E186250-N2472750",
+      "local": {
+        "near": 4,
+        "mid": 10,
+        "switches": 0,
+        "visibleTriangles": 26816,
+        "commonTriangles": 5362
+      },
+      "distant": {
+        "near": 0,
+        "mid": 14,
+        "switches": 4,
+        "visibleTriangles": 15002,
+        "commonTriangles": 5362
+      },
+      "buildings": 14,
+      "estimate": {
+        "triangles": 42140,
+        "buildMs": 91,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 45918,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 6495996,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 5.4000000059604645,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 152,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 16416,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 77.5,
+      "failed": 0,
+      "mainMs": 7.200000047683716,
+      "readyMs": 183.2000000178814,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 3.5,
+        "bufferBytes": 6495996,
+        "maxCall": 1.2000000178813934,
+        "slowestBuffer": {
+          "ms": 0.9000000059604645,
+          "key": "metal",
+          "pass": "all",
+          "size": 4595616
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186125-N2472875",
+      "local": {
+        "near": 2,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 18546,
+        "commonTriangles": 4868
+      },
+      "distant": {
+        "near": 0,
+        "mid": 2,
+        "switches": 2,
+        "visibleTriangles": 13544,
+        "commonTriangles": 4868
+      },
+      "buildings": 3,
+      "estimate": {
+        "triangles": 9030,
+        "buildMs": 20,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 18676,
+        "drawCalls": 14,
+        "geometries": 14,
+        "materials": 14,
+        "textures": 14,
+        "geometryBytes": 2548080,
+        "textureBytesEstimate": 89369259,
+        "isolatedRenderCpuMs": 4.700000017881393,
+        "rendererCalls": 23,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 54,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 5832,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 78.7000000178814,
+      "failed": 0,
+      "mainMs": 5,
+      "readyMs": 166.69999998807907,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 3.4000000059604645,
+        "bufferBytes": 2548080,
+        "maxCall": 1.5999999940395355,
+        "slowestBuffer": {
+          "ms": 0.5,
+          "key": "brick",
+          "pass": "all",
+          "size": 40656
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186125-N2473000",
+      "local": {
+        "near": 1,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 6028,
+        "commonTriangles": 484
+      },
+      "distant": {
+        "near": 0,
+        "mid": 1,
+        "switches": 1,
+        "visibleTriangles": 1244,
+        "commonTriangles": 484
+      },
+      "buildings": 1,
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 6084,
+        "drawCalls": 11,
+        "geometries": 11,
+        "materials": 11,
+        "textures": 11,
+        "geometryBytes": 836688,
+        "textureBytesEstimate": 61581995,
+        "isolatedRenderCpuMs": 3.0999999940395355,
+        "rendererCalls": 17,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 10,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 1080,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 14.900000005960464,
+      "failed": 0,
+      "mainMs": 1.7000000178813934,
+      "readyMs": 74.69999998807907,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1,
+        "bufferBytes": 836688,
+        "maxCall": 1,
+        "slowestBuffer": {
+          "ms": 0.30000001192092896,
+          "key": "plaster",
+          "pass": "all",
+          "size": 43296
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186250-N2472125",
+      "local": {
+        "near": 1,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 1944,
+        "commonTriangles": 156
+      },
+      "distant": {
+        "near": 0,
+        "mid": 1,
+        "switches": 1,
+        "visibleTriangles": 252,
+        "commonTriangles": 156
+      },
+      "buildings": 1,
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 1960,
+        "drawCalls": 8,
+        "geometries": 8,
+        "materials": 8,
+        "textures": 8,
+        "geometryBytes": 269544,
+        "textureBytesEstimate": 50200576,
+        "isolatedRenderCpuMs": 3.0999999940395355,
+        "rendererCalls": 12,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 10,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 1080,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 26.400000005960464,
+      "failed": 0,
+      "mainMs": 1.4999999701976776,
+      "readyMs": 158.09999999403954,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 0.5,
+        "bufferBytes": 269544,
+        "maxCall": 0.5999999940395355,
+        "slowestBuffer": {
+          "ms": 0.20000001788139343,
+          "key": "trim",
+          "pass": "all",
+          "size": 30912
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186375-N2472250",
+      "local": {
+        "near": 3,
+        "mid": 2,
+        "switches": 0,
+        "visibleTriangles": 16518,
+        "commonTriangles": 2788
+      },
+      "distant": {
+        "near": 0,
+        "mid": 5,
+        "switches": 3,
+        "visibleTriangles": 7092,
+        "commonTriangles": 2788
+      },
+      "buildings": 5,
+      "estimate": {
+        "triangles": 15050,
+        "buildMs": 33,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 20860,
+        "drawCalls": 13,
+        "geometries": 13,
+        "materials": 13,
+        "textures": 14,
+        "geometryBytes": 2861952,
+        "textureBytesEstimate": 73990144,
+        "isolatedRenderCpuMs": 3,
+        "rendererCalls": 24,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 104,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 11232,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 72.2000000178814,
+      "failed": 0,
+      "mainMs": 3.400000035762787,
+      "readyMs": 149.80000001192093,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.100000023841858,
+        "bufferBytes": 2861952,
+        "maxCall": 0.9000000059604645,
+        "slowestBuffer": {
+          "ms": 0.5,
+          "key": "metal",
+          "pass": "all",
+          "size": 1554708
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186250-N2472375",
+      "local": {
+        "near": 2,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 5669,
+        "commonTriangles": 561
+      },
+      "distant": {
+        "near": 0,
+        "mid": 2,
+        "switches": 2,
+        "visibleTriangles": 1777,
+        "commonTriangles": 561
+      },
+      "buildings": 2,
+      "estimate": {
+        "triangles": 6020,
+        "buildMs": 13,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 5721,
+        "drawCalls": 11,
+        "geometries": 11,
+        "materials": 11,
+        "textures": 12,
+        "geometryBytes": 786132,
+        "textureBytesEstimate": 62980096,
+        "isolatedRenderCpuMs": 3.600000023841858,
+        "rendererCalls": 18,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 35,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 3780,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 14.800000011920929,
+      "failed": 0,
+      "mainMs": 2.2999999821186066,
+      "readyMs": 75.40000000596046,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.300000011920929,
+        "bufferBytes": 786132,
+        "maxCall": 1.4000000059604645,
+        "slowestBuffer": {
+          "ms": 0.30000001192092896,
+          "key": "plaster",
+          "pass": "all",
+          "size": 38544
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186250-N2472500",
+      "local": {
+        "near": 4,
+        "mid": 4,
+        "switches": 0,
+        "visibleTriangles": 12951,
+        "commonTriangles": 2359
+      },
+      "distant": {
+        "near": 0,
+        "mid": 8,
+        "switches": 4,
+        "visibleTriangles": 5671,
+        "commonTriangles": 2359
+      },
+      "buildings": 8,
+      "estimate": {
+        "triangles": 24080,
+        "buildMs": 52,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 19505,
+        "drawCalls": 13,
+        "geometries": 13,
+        "materials": 13,
+        "textures": 13,
+        "geometryBytes": 2677536,
+        "textureBytesEstimate": 72592043,
+        "isolatedRenderCpuMs": 2.800000011920929,
+        "rendererCalls": 23,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 107,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 11556,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 45.400000005960464,
+      "failed": 0,
+      "mainMs": 3.8000000417232513,
+      "readyMs": 125.19999998807907,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.9000000059604645,
+        "bufferBytes": 2677536,
+        "maxCall": 0.9000000059604645,
+        "slowestBuffer": {
+          "ms": 0.30000001192092896,
+          "key": "tile",
+          "pass": "all",
+          "size": 68640
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186250-N2472625",
+      "local": {
+        "near": 8,
+        "mid": 2,
+        "switches": 0,
+        "visibleTriangles": 15772,
+        "commonTriangles": 2762
+      },
+      "distant": {
+        "near": 0,
+        "mid": 10,
+        "switches": 8,
+        "visibleTriangles": 6800,
+        "commonTriangles": 2762
+      },
+      "buildings": 10,
+      "estimate": {
+        "triangles": 30100,
+        "buildMs": 65,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 20904,
+        "drawCalls": 15,
+        "geometries": 15,
+        "materials": 15,
+        "textures": 15,
+        "geometryBytes": 2868180,
+        "textureBytesEstimate": 94961664,
+        "isolatedRenderCpuMs": 3.0999999940395355,
+        "rendererCalls": 25,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 106,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 11448,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 56.099999994039536,
+      "failed": 0,
+      "mainMs": 3.5,
+      "readyMs": 133.40000000596046,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.7000000178813934,
+        "bufferBytes": 2868180,
+        "maxCall": 0.6000000238418579,
+        "slowestBuffer": {
+          "ms": 0.6000000238418579,
+          "key": "metal",
+          "pass": "all",
+          "size": 1904124
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186375-N2472750",
+      "local": {
+        "near": 2,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 18773,
+        "commonTriangles": 4755
+      },
+      "distant": {
+        "near": 0,
+        "mid": 2,
+        "switches": 2,
+        "visibleTriangles": 12909,
+        "commonTriangles": 4755
+      },
+      "buildings": 3,
+      "estimate": {
+        "triangles": 9030,
+        "buildMs": 20,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 18855,
+        "drawCalls": 14,
+        "geometries": 14,
+        "materials": 14,
+        "textures": 14,
+        "geometryBytes": 2573460,
+        "textureBytesEstimate": 89369259,
+        "isolatedRenderCpuMs": 3.9000000059604645,
+        "rendererCalls": 23,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 33,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 3564,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 87.40000000596046,
+      "failed": 0,
+      "mainMs": 2.800000011920929,
+      "readyMs": 166.69999998807907,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.699999988079071,
+        "bufferBytes": 2573460,
+        "maxCall": 0.7999999821186066,
+        "slowestBuffer": {
+          "ms": 0.4000000059604645,
+          "key": "metal",
+          "pass": "all",
+          "size": 1702092
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186250-N2472875",
+      "local": {
+        "near": 3,
+        "mid": 1,
+        "switches": 0,
+        "visibleTriangles": 19168,
+        "commonTriangles": 2150
+      },
+      "distant": {
+        "near": 0,
+        "mid": 4,
+        "switches": 3,
+        "visibleTriangles": 6032,
+        "commonTriangles": 2150
+      },
+      "buildings": 5,
+      "estimate": {
+        "triangles": 15050,
+        "buildMs": 33,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 20446,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 2808648,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 4.399999976158142,
+        "rendererCalls": 27,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 74,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 7992,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 53.900000005960464,
+      "failed": 0,
+      "mainMs": 4.199999958276749,
+      "readyMs": 133.40000000596046,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.699999988079071,
+        "bufferBytes": 2808648,
+        "maxCall": 1.5,
+        "slowestBuffer": {
+          "ms": 0.5999999940395355,
+          "key": "metal",
+          "pass": "all",
+          "size": 1936968
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186375-N2472000",
+      "local": {
+        "near": 3,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 9038,
+        "commonTriangles": 708
+      },
+      "distant": {
+        "near": 0,
+        "mid": 3,
+        "switches": 3,
+        "visibleTriangles": 1950,
+        "commonTriangles": 708
+      },
+      "buildings": 3,
+      "estimate": {
+        "triangles": 9030,
+        "buildMs": 20,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 9212,
+        "drawCalls": 12,
+        "geometries": 12,
+        "materials": 12,
+        "textures": 12,
+        "geometryBytes": 1267008,
+        "textureBytesEstimate": 78359211,
+        "isolatedRenderCpuMs": 3.0999999940395355,
+        "rendererCalls": 17,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 30,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 3240,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 22.80000001192093,
+      "failed": 0,
+      "mainMs": 2.7000000178813934,
+      "readyMs": 99.7999999821186,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.800000011920929,
+        "bufferBytes": 1267008,
+        "maxCall": 1,
+        "slowestBuffer": {
+          "ms": 0.4000000059604645,
+          "key": "metal",
+          "pass": "all",
+          "size": 1003536
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186375-N2472375",
+      "local": {
+        "near": 14,
+        "mid": 14,
+        "switches": 0,
+        "visibleTriangles": 56175,
+        "commonTriangles": 11515
+      },
+      "distant": {
+        "near": 0,
+        "mid": 28,
+        "switches": 14,
+        "visibleTriangles": 33307,
+        "commonTriangles": 11515
+      },
+      "buildings": 29,
+      "estimate": {
+        "triangles": 87290,
+        "buildMs": 189,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 76299,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 10769160,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 5.0999999940395355,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 407,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 43956,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 234.40000000596046,
+      "failed": 0,
+      "mainMs": 8.999999970197678,
+      "readyMs": 424.69999998807907,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.9999999701976776,
+        "bufferBytes": 10769160,
+        "maxCall": 1,
+        "slowestBuffer": {
+          "ms": 0.699999988079071,
+          "key": "metal",
+          "pass": "all",
+          "size": 7415712
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": true
+      }
+    },
+    {
+      "id": "3826-c125-E186375-N2472500",
+      "local": {
+        "near": 9,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 23954,
+        "commonTriangles": 3102
+      },
+      "distant": {
+        "near": 0,
+        "mid": 9,
+        "switches": 9,
+        "visibleTriangles": 8638,
+        "commonTriangles": 3102
+      },
+      "buildings": 9,
+      "estimate": {
+        "triangles": 27090,
+        "buildMs": 59,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 24208,
+        "drawCalls": 14,
+        "geometries": 14,
+        "materials": 14,
+        "textures": 14,
+        "geometryBytes": 3322092,
+        "textureBytesEstimate": 85349717,
+        "isolatedRenderCpuMs": 3.699999988079071,
+        "rendererCalls": 21,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 120,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 12960,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 68.2000000178814,
+      "failed": 0,
+      "mainMs": 3.800000011920929,
+      "readyMs": 150,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.9999999701976776,
+        "bufferBytes": 3322092,
+        "maxCall": 0.7999999821186066,
+        "slowestBuffer": {
+          "ms": 0.5,
+          "key": "metal",
+          "pass": "all",
+          "size": 2354556
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186375-N2472625",
+      "local": {
+        "near": 1,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 12492,
+        "commonTriangles": 3952
+      },
+      "distant": {
+        "near": 0,
+        "mid": 1,
+        "switches": 1,
+        "visibleTriangles": 10904,
+        "commonTriangles": 3952
+      },
+      "buildings": 2,
+      "estimate": {
+        "triangles": 6020,
+        "buildMs": 13,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 12508,
+        "drawCalls": 12,
+        "geometries": 12,
+        "materials": 12,
+        "textures": 13,
+        "geometryBytes": 1702392,
+        "textureBytesEstimate": 83776853,
+        "isolatedRenderCpuMs": 4.5999999940395355,
+        "rendererCalls": 20,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 20,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 2160,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 38.20000001788139,
+      "failed": 0,
+      "mainMs": 3,
+      "readyMs": 116.59999999403954,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2,
+        "bufferBytes": 1702392,
+        "maxCall": 1.0999999940395355,
+        "slowestBuffer": {
+          "ms": 0.4000000059604645,
+          "key": "trim",
+          "pass": "all",
+          "size": 38088
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186500-N2471875",
+      "local": {
+        "near": 1,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 3206,
+        "commonTriangles": 390
+      },
+      "distant": {
+        "near": 0,
+        "mid": 1,
+        "switches": 1,
+        "visibleTriangles": 934,
+        "commonTriangles": 390
+      },
+      "buildings": 1,
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 3236,
+        "drawCalls": 10,
+        "geometries": 10,
+        "materials": 10,
+        "textures": 11,
+        "geometryBytes": 444228,
+        "textureBytesEstimate": 61407232,
+        "isolatedRenderCpuMs": 4.4000000059604645,
+        "rendererCalls": 16,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 22,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 2376,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 46.69999998807907,
+      "failed": 0,
+      "mainMs": 2.3000000715255737,
+      "readyMs": 183,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.0999999940395355,
+        "bufferBytes": 444228,
+        "maxCall": 1.4000000059604645,
+        "slowestBuffer": {
+          "ms": 0.30000001192092896,
+          "key": "brick",
+          "pass": "all",
+          "size": 18480
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186500-N2472000",
+      "local": {
+        "near": 1,
+        "mid": 10,
+        "switches": 0,
+        "visibleTriangles": 14964,
+        "commonTriangles": 3208
+      },
+      "distant": {
+        "near": 0,
+        "mid": 11,
+        "switches": 1,
+        "visibleTriangles": 8628,
+        "commonTriangles": 3208
+      },
+      "buildings": 11,
+      "estimate": {
+        "triangles": 33110,
+        "buildMs": 72,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 31338,
+        "drawCalls": 14,
+        "geometries": 14,
+        "materials": 14,
+        "textures": 14,
+        "geometryBytes": 4436676,
+        "textureBytesEstimate": 89369259,
+        "isolatedRenderCpuMs": 3.300000011920929,
+        "rendererCalls": 25,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 122,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 13176,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 96.59999999403954,
+      "failed": 0,
+      "mainMs": 4.100000083446503,
+      "readyMs": 175,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.600000023841858,
+        "bufferBytes": 4436676,
+        "maxCall": 1.300000011920929,
+        "slowestBuffer": {
+          "ms": 0.699999988079071,
+          "key": "metal",
+          "pass": "all",
+          "size": 3150720
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186625-N2472000",
+      "local": {
+        "near": 6,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 16946,
+        "commonTriangles": 1846
+      },
+      "distant": {
+        "near": 0,
+        "mid": 6,
+        "switches": 6,
+        "visibleTriangles": 4616,
+        "commonTriangles": 1846
+      },
+      "buildings": 6,
+      "estimate": {
+        "triangles": 18060,
+        "buildMs": 39,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 17216,
+        "drawCalls": 15,
+        "geometries": 15,
+        "materials": 15,
+        "textures": 15,
+        "geometryBytes": 2364732,
+        "textureBytesEstimate": 90767360,
+        "isolatedRenderCpuMs": 5.0999999940395355,
+        "rendererCalls": 23,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 78,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 8424,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 39.5,
+      "failed": 0,
+      "mainMs": 3.100000023841858,
+      "readyMs": 116.69999998807907,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.9000000357627869,
+        "bufferBytes": 2364732,
+        "maxCall": 0.9000000059604645,
+        "slowestBuffer": {
+          "ms": 0.4000000059604645,
+          "key": "metal-wall",
+          "pass": "all",
+          "size": 7920
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186500-N2472125",
+      "local": {
+        "near": 6,
+        "mid": 1,
+        "switches": 0,
+        "visibleTriangles": 24724,
+        "commonTriangles": 2238
+      },
+      "distant": {
+        "near": 0,
+        "mid": 7,
+        "switches": 6,
+        "visibleTriangles": 5484,
+        "commonTriangles": 2238
+      },
+      "buildings": 7,
+      "estimate": {
+        "triangles": 21070,
+        "buildMs": 46,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 25208,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 3465276,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 4.4000000059604645,
+        "rendererCalls": 27,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 82,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 8856,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 61.400000005960464,
+      "failed": 0,
+      "mainMs": 3.4999999403953552,
+      "readyMs": 141.09999999403954,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.899999976158142,
+        "bufferBytes": 3465276,
+        "maxCall": 0.9000000059604645,
+        "slowestBuffer": {
+          "ms": 0.4000000059604645,
+          "key": "tile",
+          "pass": "all",
+          "size": 40656
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186500-N2472250",
+      "local": {
+        "near": 2,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 5514,
+        "commonTriangles": 482
+      },
+      "distant": {
+        "near": 0,
+        "mid": 2,
+        "switches": 2,
+        "visibleTriangles": 1026,
+        "commonTriangles": 482
+      },
+      "buildings": 2,
+      "estimate": {
+        "triangles": 6020,
+        "buildMs": 13,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 5580,
+        "drawCalls": 12,
+        "geometries": 12,
+        "materials": 12,
+        "textures": 13,
+        "geometryBytes": 767148,
+        "textureBytesEstimate": 72592043,
+        "isolatedRenderCpuMs": 4.0999999940395355,
+        "rendererCalls": 20,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 20,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 2160,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 11.599999994039536,
+      "failed": 0,
+      "mainMs": 1.9000000357627869,
+      "readyMs": 75.2999999821186,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.2000000178813934,
+        "bufferBytes": 767148,
+        "maxCall": 1.300000011920929,
+        "slowestBuffer": {
+          "ms": 0.4000000059604645,
+          "key": "tile",
+          "pass": "all",
+          "size": 16368
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186500-N2472375",
+      "local": {
+        "near": 15,
+        "mid": 2,
+        "switches": 0,
+        "visibleTriangles": 30135,
+        "commonTriangles": 4799
+      },
+      "distant": {
+        "near": 0,
+        "mid": 17,
+        "switches": 15,
+        "visibleTriangles": 12691,
+        "commonTriangles": 4799
+      },
+      "buildings": 17,
+      "estimate": {
+        "triangles": 51170,
+        "buildMs": 111,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 32945,
+        "drawCalls": 15,
+        "geometries": 15,
+        "materials": 15,
+        "textures": 15,
+        "geometryBytes": 4517616,
+        "textureBytesEstimate": 90767360,
+        "isolatedRenderCpuMs": 4.5999999940395355,
+        "rendererCalls": 25,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 179,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 19332,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 138.5,
+      "failed": 0,
+      "mainMs": 5.199999988079071,
+      "readyMs": 316.7000000178814,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.9000000059604645,
+        "bufferBytes": 4517616,
+        "maxCall": 0.800000011920929,
+        "slowestBuffer": {
+          "ms": 0.4000000059604645,
+          "key": "metal",
+          "pass": "all",
+          "size": 2911524
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": true
+      }
+    },
+    {
+      "id": "3826-c125-E186625-N2472500",
+      "local": {
+        "near": 8,
+        "mid": 9,
+        "switches": 0,
+        "visibleTriangles": 44482,
+        "commonTriangles": 10058
+      },
+      "distant": {
+        "near": 0,
+        "mid": 17,
+        "switches": 8,
+        "visibleTriangles": 27102,
+        "commonTriangles": 10058
+      },
+      "buildings": 19,
+      "estimate": {
+        "triangles": 57190,
+        "buildMs": 124,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 63922,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 9023244,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 3.800000011920929,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 271,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 29268,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 187.5,
+      "failed": 0,
+      "mainMs": 5.300000011920929,
+      "readyMs": 282.7999999821186,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.9000000059604645,
+        "bufferBytes": 9023244,
+        "maxCall": 0.9000000059604645,
+        "slowestBuffer": {
+          "ms": 0.5999999940395355,
+          "key": "metal",
+          "pass": "all",
+          "size": 6296544
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186500-N2472500",
+      "local": {
+        "near": 8,
+        "mid": 3,
+        "switches": 0,
+        "visibleTriangles": 25446,
+        "commonTriangles": 3584
+      },
+      "distant": {
+        "near": 0,
+        "mid": 11,
+        "switches": 8,
+        "visibleTriangles": 10938,
+        "commonTriangles": 3584
+      },
+      "buildings": 11,
+      "estimate": {
+        "triangles": 33110,
+        "buildMs": 72,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 29352,
+        "drawCalls": 15,
+        "geometries": 15,
+        "materials": 15,
+        "textures": 15,
+        "geometryBytes": 4029072,
+        "textureBytesEstimate": 90767360,
+        "isolatedRenderCpuMs": 4.5,
+        "rendererCalls": 25,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 143,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 15444,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 66.7000000178814,
+      "failed": 0,
+      "mainMs": 7.699999958276749,
+      "readyMs": 173.7999999821186,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.699999988079071,
+        "bufferBytes": 4029072,
+        "maxCall": 0.5999999940395355,
+        "slowestBuffer": {
+          "ms": 0.4000000059604645,
+          "key": "metal",
+          "pass": "all",
+          "size": 2760552
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186500-N2472625",
+      "local": {
+        "near": 8,
+        "mid": 1,
+        "switches": 0,
+        "visibleTriangles": 36739,
+        "commonTriangles": 3925
+      },
+      "distant": {
+        "near": 0,
+        "mid": 9,
+        "switches": 8,
+        "visibleTriangles": 11265,
+        "commonTriangles": 3925
+      },
+      "buildings": 9,
+      "estimate": {
+        "triangles": 27090,
+        "buildMs": 59,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 38877,
+        "drawCalls": 15,
+        "geometries": 15,
+        "materials": 15,
+        "textures": 15,
+        "geometryBytes": 5502264,
+        "textureBytesEstimate": 90767360,
+        "isolatedRenderCpuMs": 3.5,
+        "rendererCalls": 25,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 114,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 12312,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 77.30000001192093,
+      "failed": 0,
+      "mainMs": 3.5,
+      "readyMs": 166.69999998807907,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.600000023841858,
+        "bufferBytes": 5502264,
+        "maxCall": 1.4000000059604645,
+        "slowestBuffer": {
+          "ms": 0.5,
+          "key": "metal",
+          "pass": "all",
+          "size": 3858912
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186625-N2472375",
+      "local": {
+        "near": 20,
+        "mid": 17,
+        "switches": 0,
+        "visibleTriangles": 69119,
+        "commonTriangles": 12125
+      },
+      "distant": {
+        "near": 0,
+        "mid": 37,
+        "switches": 20,
+        "visibleTriangles": 35871,
+        "commonTriangles": 12125
+      },
+      "buildings": 38,
+      "estimate": {
+        "triangles": 114380,
+        "buildMs": 247,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 92375,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 13040784,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 4.800000011920929,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 416,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 44928,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 201.90000000596046,
+      "failed": 0,
+      "mainMs": 8.699999988079071,
+      "readyMs": 316.30000001192093,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.8000000417232513,
+        "bufferBytes": 13040784,
+        "maxCall": 1.0999999940395355,
+        "slowestBuffer": {
+          "ms": 1.0999999940395355,
+          "key": "metal",
+          "pass": "all",
+          "size": 8778816
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": true
+      }
+    },
+    {
+      "id": "3826-c125-E186625-N2472125",
+      "local": {
+        "near": 7,
+        "mid": 3,
+        "switches": 0,
+        "visibleTriangles": 33914,
+        "commonTriangles": 3382
+      },
+      "distant": {
+        "near": 0,
+        "mid": 10,
+        "switches": 7,
+        "visibleTriangles": 8272,
+        "commonTriangles": 3382
+      },
+      "buildings": 10,
+      "estimate": {
+        "triangles": 30100,
+        "buildMs": 65,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 37910,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 5379372,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 5.0999999940395355,
+        "rendererCalls": 27,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 112,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 12096,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 64.69999998807907,
+      "failed": 0,
+      "mainMs": 4.39999994635582,
+      "readyMs": 158.40000000596046,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2,
+        "bufferBytes": 5379372,
+        "maxCall": 0.699999988079071,
+        "slowestBuffer": {
+          "ms": 0.4000000059604645,
+          "key": "metal",
+          "pass": "all",
+          "size": 4034016
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186625-N2472250",
+      "local": {
+        "near": 5,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 15105,
+        "commonTriangles": 1941
+      },
+      "distant": {
+        "near": 0,
+        "mid": 5,
+        "switches": 5,
+        "visibleTriangles": 5321,
+        "commonTriangles": 1941
+      },
+      "buildings": 5,
+      "estimate": {
+        "triangles": 15050,
+        "buildMs": 33,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 15415,
+        "drawCalls": 15,
+        "geometries": 15,
+        "materials": 15,
+        "textures": 15,
+        "geometryBytes": 2115624,
+        "textureBytesEstimate": 90767360,
+        "isolatedRenderCpuMs": 3.0999999940395355,
+        "rendererCalls": 23,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 71,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 7668,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 47.10000002384186,
+      "failed": 0,
+      "mainMs": 3.399999976158142,
+      "readyMs": 125.80000001192093,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.7999999821186066,
+        "bufferBytes": 2115624,
+        "maxCall": 1.0999999940395355,
+        "slowestBuffer": {
+          "ms": 0.5,
+          "key": "metal",
+          "pass": "all",
+          "size": 1396284
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186750-N2471875",
+      "local": {
+        "near": 2,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 10535,
+        "commonTriangles": 1185
+      },
+      "distant": {
+        "near": 0,
+        "mid": 2,
+        "switches": 2,
+        "visibleTriangles": 3143,
+        "commonTriangles": 1185
+      },
+      "buildings": 2,
+      "estimate": {
+        "triangles": 6020,
+        "buildMs": 13,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 10647,
+        "drawCalls": 13,
+        "geometries": 13,
+        "materials": 13,
+        "textures": 13,
+        "geometryBytes": 1462176,
+        "textureBytesEstimate": 83951616,
+        "isolatedRenderCpuMs": 3.5,
+        "rendererCalls": 19,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 41,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 4428,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 16.799999982118607,
+      "failed": 0,
+      "mainMs": 2.3000000417232513,
+      "readyMs": 100,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.100000023841858,
+        "bufferBytes": 1462176,
+        "maxCall": 0.5999999940395355,
+        "slowestBuffer": {
+          "ms": 0.30000001192092896,
+          "key": "tile",
+          "pass": "all",
+          "size": 78144
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186750-N2472000",
+      "local": {
+        "near": 7,
+        "mid": 4,
+        "switches": 0,
+        "visibleTriangles": 39318,
+        "commonTriangles": 7830
+      },
+      "distant": {
+        "near": 0,
+        "mid": 11,
+        "switches": 7,
+        "visibleTriangles": 20846,
+        "commonTriangles": 7830
+      },
+      "buildings": 12,
+      "estimate": {
+        "triangles": 36120,
+        "buildMs": 78,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 47162,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 6651180,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 4,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 168,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 18144,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 104.7000000178814,
+      "failed": 0,
+      "mainMs": 5.600000023841858,
+      "readyMs": 207.90000000596046,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.699999988079071,
+        "bufferBytes": 6651180,
+        "maxCall": 0.800000011920929,
+        "slowestBuffer": {
+          "ms": 0.800000011920929,
+          "key": "metal",
+          "pass": "all",
+          "size": 4555296
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186875-N2472000",
+      "local": {
+        "near": 13,
+        "mid": 19,
+        "switches": 0,
+        "visibleTriangles": 53900,
+        "commonTriangles": 11528
+      },
+      "distant": {
+        "near": 0,
+        "mid": 32,
+        "switches": 13,
+        "visibleTriangles": 29592,
+        "commonTriangles": 11528
+      },
+      "buildings": 34,
+      "estimate": {
+        "triangles": 102340,
+        "buildMs": 221,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 92238,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 13038360,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 3.4000000059604645,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 391,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 42228,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 201,
+      "failed": 0,
+      "mainMs": 8.599999994039536,
+      "readyMs": 324.09999999403954,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 3,
+        "bufferBytes": 13038360,
+        "maxCall": 0.7000000178813934,
+        "slowestBuffer": {
+          "ms": 0.7000000178813934,
+          "key": "metal",
+          "pass": "all",
+          "size": 9088416
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": true
+      }
+    },
+    {
+      "id": "3826-c125-E186750-N2472125",
+      "local": {
+        "near": 1,
+        "mid": 4,
+        "switches": 0,
+        "visibleTriangles": 8196,
+        "commonTriangles": 2760
+      },
+      "distant": {
+        "near": 0,
+        "mid": 5,
+        "switches": 1,
+        "visibleTriangles": 6504,
+        "commonTriangles": 2760
+      },
+      "buildings": 5,
+      "estimate": {
+        "triangles": 15050,
+        "buildMs": 33,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 18482,
+        "drawCalls": 14,
+        "geometries": 14,
+        "materials": 14,
+        "textures": 14,
+        "geometryBytes": 2533956,
+        "textureBytesEstimate": 73990144,
+        "isolatedRenderCpuMs": 3.0999999940395355,
+        "rendererCalls": 25,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 104,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 11232,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 54,
+      "failed": 0,
+      "mainMs": 3.2999999821186066,
+      "readyMs": 133.40000000596046,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.9000000059604645,
+        "bufferBytes": 2533956,
+        "maxCall": 1,
+        "slowestBuffer": {
+          "ms": 0.4000000059604645,
+          "key": "plaster",
+          "pass": "all",
+          "size": 131208
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186750-N2472250",
+      "local": {
+        "near": 16,
+        "mid": 21,
+        "switches": 0,
+        "visibleTriangles": 57051,
+        "commonTriangles": 11821
+      },
+      "distant": {
+        "near": 0,
+        "mid": 37,
+        "switches": 16,
+        "visibleTriangles": 32605,
+        "commonTriangles": 11821
+      },
+      "buildings": 37,
+      "estimate": {
+        "triangles": 111370,
+        "buildMs": 241,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 94193,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 13298424,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 3.300000011920929,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 430,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 46440,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 200.89999997615814,
+      "failed": 0,
+      "mainMs": 12.199999988079071,
+      "readyMs": 332.90000000596046,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 3.9999999701976776,
+        "bufferBytes": 13298424,
+        "maxCall": 1.4000000059604645,
+        "slowestBuffer": {
+          "ms": 0.9000000059604645,
+          "key": "metal",
+          "pass": "all",
+          "size": 8897184
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": true
+      }
+    },
+    {
+      "id": "3826-c125-E186750-N2472375",
+      "local": {
+        "near": 11,
+        "mid": 10,
+        "switches": 0,
+        "visibleTriangles": 48487,
+        "commonTriangles": 8137
+      },
+      "distant": {
+        "near": 0,
+        "mid": 21,
+        "switches": 11,
+        "visibleTriangles": 20339,
+        "commonTriangles": 8137
+      },
+      "buildings": 21,
+      "estimate": {
+        "triangles": 63210,
+        "buildMs": 137,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 69675,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 9845160,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 4.0999999940395355,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 285,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 30780,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 149.5,
+      "failed": 0,
+      "mainMs": 9.599999904632568,
+      "readyMs": 274.59999999403954,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.1999999582767487,
+        "bufferBytes": 9845160,
+        "maxCall": 0.699999988079071,
+        "slowestBuffer": {
+          "ms": 0.699999988079071,
+          "key": "metal",
+          "pass": "all",
+          "size": 6691968
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186750-N2472500",
+      "local": {
+        "near": 1,
+        "mid": 1,
+        "switches": 0,
+        "visibleTriangles": 4358,
+        "commonTriangles": 354
+      },
+      "distant": {
+        "near": 0,
+        "mid": 2,
+        "switches": 1,
+        "visibleTriangles": 952,
+        "commonTriangles": 354
+      },
+      "buildings": 2,
+      "estimate": {
+        "triangles": 6020,
+        "buildMs": 13,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 4528,
+        "drawCalls": 13,
+        "geometries": 13,
+        "materials": 13,
+        "textures": 13,
+        "geometryBytes": 622740,
+        "textureBytesEstimate": 83951616,
+        "isolatedRenderCpuMs": 3.5,
+        "rendererCalls": 21,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 20,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 2160,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 12,
+      "failed": 0,
+      "mainMs": 1.9000000059604645,
+      "readyMs": 74.80000001192093,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1,
+        "bufferBytes": 622740,
+        "maxCall": 1,
+        "slowestBuffer": {
+          "ms": 0.30000001192092896,
+          "key": "tile",
+          "pass": "all",
+          "size": 17688
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186875-N2471875",
+      "local": {
+        "near": 3,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 7123,
+        "commonTriangles": 1177
+      },
+      "distant": {
+        "near": 0,
+        "mid": 3,
+        "switches": 3,
+        "visibleTriangles": 2959,
+        "commonTriangles": 1177
+      },
+      "buildings": 3,
+      "estimate": {
+        "triangles": 9030,
+        "buildMs": 20,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 7203,
+        "drawCalls": 15,
+        "geometries": 15,
+        "materials": 15,
+        "textures": 15,
+        "geometryBytes": 986952,
+        "textureBytesEstimate": 79582549,
+        "isolatedRenderCpuMs": 8.100000023841858,
+        "rendererCalls": 25,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 33,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 3564,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 24.100000023841858,
+      "failed": 0,
+      "mainMs": 1.800000011920929,
+      "readyMs": 82.90000000596046,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 0.7000000178813934,
+        "bufferBytes": 986952,
+        "maxCall": 0.9000000059604645,
+        "slowestBuffer": {
+          "ms": 0.30000001192092896,
+          "key": "brick",
+          "pass": "all",
+          "size": 19800
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E187000-N2472000",
+      "local": {
+        "near": 2,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 5294,
+        "commonTriangles": 932
+      },
+      "distant": {
+        "near": 0,
+        "mid": 2,
+        "switches": 2,
+        "visibleTriangles": 2450,
+        "commonTriangles": 932
+      },
+      "buildings": 2,
+      "estimate": {
+        "triangles": 6020,
+        "buildMs": 13,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 5382,
+        "drawCalls": 13,
+        "geometries": 13,
+        "materials": 13,
+        "textures": 13,
+        "geometryBytes": 737124,
+        "textureBytesEstimate": 83951616,
+        "isolatedRenderCpuMs": 2.800000011920929,
+        "rendererCalls": 19,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 32,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 3456,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 10.700000017881393,
+      "failed": 0,
+      "mainMs": 1.5999999940395355,
+      "readyMs": 74.40000000596046,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1,
+        "bufferBytes": 737124,
+        "maxCall": 1,
+        "slowestBuffer": {
+          "ms": 0.29999998211860657,
+          "key": "tile",
+          "pass": "all",
+          "size": 60192
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186875-N2472125",
+      "local": {
+        "near": 13,
+        "mid": 14,
+        "switches": 0,
+        "visibleTriangles": 49178,
+        "commonTriangles": 10184
+      },
+      "distant": {
+        "near": 0,
+        "mid": 27,
+        "switches": 13,
+        "visibleTriangles": 26238,
+        "commonTriangles": 10184
+      },
+      "buildings": 27,
+      "estimate": {
+        "triangles": 81270,
+        "buildMs": 176,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 79480,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 11222688,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 8.400000005960464,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 348,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 37584,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 148.40000000596046,
+      "failed": 0,
+      "mainMs": 10.799999952316284,
+      "readyMs": 275.30000001192093,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.699999988079071,
+        "bufferBytes": 11222688,
+        "maxCall": 1,
+        "slowestBuffer": {
+          "ms": 1,
+          "key": "metal",
+          "pass": "all",
+          "size": 7573248
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186875-N2472250",
+      "local": {
+        "near": 28,
+        "mid": 3,
+        "switches": 0,
+        "visibleTriangles": 69482,
+        "commonTriangles": 9222
+      },
+      "distant": {
+        "near": 0,
+        "mid": 31,
+        "switches": 28,
+        "visibleTriangles": 23948,
+        "commonTriangles": 9222
+      },
+      "buildings": 32,
+      "estimate": {
+        "triangles": 96320,
+        "buildMs": 208,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 72706,
+        "drawCalls": 15,
+        "geometries": 15,
+        "materials": 15,
+        "textures": 15,
+        "geometryBytes": 10272072,
+        "textureBytesEstimate": 90767360,
+        "isolatedRenderCpuMs": 4.5,
+        "rendererCalls": 27,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 368,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 39744,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 124.80000001192093,
+      "failed": 0,
+      "mainMs": 9.100000023841858,
+      "readyMs": 249.90000000596046,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 2.600000023841858,
+        "bufferBytes": 10272072,
+        "maxCall": 0.9000000059604645,
+        "slowestBuffer": {
+          "ms": 0.9000000059604645,
+          "key": "metal",
+          "pass": "all",
+          "size": 7055424
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186875-N2472375",
+      "local": {
+        "near": 2,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 11581,
+        "commonTriangles": 945
+      },
+      "distant": {
+        "near": 0,
+        "mid": 2,
+        "switches": 2,
+        "visibleTriangles": 2605,
+        "commonTriangles": 945
+      },
+      "buildings": 2,
+      "estimate": {
+        "triangles": 6020,
+        "buildMs": 13,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 11685,
+        "drawCalls": 12,
+        "geometries": 12,
+        "materials": 12,
+        "textures": 12,
+        "geometryBytes": 1606860,
+        "textureBytesEstimate": 67174400,
+        "isolatedRenderCpuMs": 3.699999988079071,
+        "rendererCalls": 19,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 35,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 3780,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 23.899999976158142,
+      "failed": 0,
+      "mainMs": 2.299999952316284,
+      "readyMs": 99.09999999403954,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.6999999582767487,
+        "bufferBytes": 1606860,
+        "maxCall": 0.699999988079071,
+        "slowestBuffer": {
+          "ms": 0.3999999761581421,
+          "key": "metal",
+          "pass": "all",
+          "size": 1195080
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E186875-N2472500",
+      "local": {
+        "near": 0,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 362,
+        "commonTriangles": 362
+      },
+      "distant": {
+        "near": 0,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 362,
+        "commonTriangles": 362
+      },
+      "buildings": 1,
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 362,
+        "drawCalls": 6,
+        "geometries": 6,
+        "materials": 6,
+        "textures": 7,
+        "geometryBytes": 47784,
+        "textureBytesEstimate": 39015765,
+        "isolatedRenderCpuMs": 3.4000000059604645,
+        "rendererCalls": 12,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 16,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 1728,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 1.4000000059604645,
+      "failed": 0,
+      "mainMs": 1.1000000536441803,
+      "readyMs": 57.80000001192093,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 0.5,
+        "bufferBytes": 47784,
+        "maxCall": 0.5,
+        "slowestBuffer": {
+          "ms": 0.30000001192092896,
+          "key": "metal",
+          "pass": "all",
+          "size": 26400
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    },
+    {
+      "id": "3826-c125-E187000-N2472125",
+      "local": {
+        "near": 2,
+        "mid": 0,
+        "switches": 0,
+        "visibleTriangles": 9156,
+        "commonTriangles": 808
+      },
+      "distant": {
+        "near": 0,
+        "mid": 2,
+        "switches": 2,
+        "visibleTriangles": 2090,
+        "commonTriangles": 808
+      },
+      "buildings": 3,
+      "estimate": {
+        "triangles": 9030,
+        "buildMs": 20,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 9250,
+        "drawCalls": 13,
+        "geometries": 13,
+        "materials": 13,
+        "textures": 13,
+        "geometryBytes": 1271652,
+        "textureBytesEstimate": 83776853,
+        "isolatedRenderCpuMs": 3,
+        "rendererCalls": 21,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 30,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 3240,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 17.400000005960464,
+      "failed": 0,
+      "mainMs": 2.7000000178813934,
+      "readyMs": 91.19999998807907,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 1.5999999940395355,
+        "bufferBytes": 1271652,
+        "maxCall": 1,
+        "slowestBuffer": {
+          "ms": 0.5,
+          "key": "metal",
+          "pass": "all",
+          "size": 968208
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": false
+      }
+    }
+  ],
+  "budget": {
+    "chunk": {
+      "triangles": 160000,
+      "drawCalls": 16,
+      "buildMs": 300
+    },
+    "frame": {
+      "buildMsMoving": 4,
+      "buildMsIdle": 8,
+      "attachPerFrame": 1,
+      "textureUploadsPerFrame": 2,
+      "textureUploadBytesPerFrame": 4194304
+    },
+    "scene": {
+      "nearTriangles": 900000,
+      "drawCalls": 300,
+      "gpuTextureMB": 256
+    }
+  },
+  "textures": {
+    "count": 16,
+    "estimatedBytes": 96359762
+  },
+  "events": [
+    {
+      "id": "3826-c125-E186500-N2472625",
+      "event": "ready",
+      "at": 8.175,
+      "ms": 2117.800000011921,
+      "cpu": 95.99999997019768,
+      "triangles": 38877,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186500-N2472500",
+      "event": "ready",
+      "at": 8.399799999999999,
+      "ms": 207.09999999403954,
+      "cpu": 6.5999999940395355,
+      "triangles": 29352,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186625-N2472500",
+      "event": "ready",
+      "at": 8.7499,
+      "ms": 299.40000000596046,
+      "cpu": 9.400000005960464,
+      "triangles": 63922,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186500-N2472625",
+      "event": "dispose",
+      "at": 21.524900000000002,
+      "ms": 1.9000000059604645,
+      "cpu": 96.79999995231628,
+      "triangles": 38877,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186500-N2472500",
+      "event": "dispose",
+      "at": 21.524900000000002,
+      "ms": 0.20000001788139343,
+      "cpu": 6.699999988079071,
+      "triangles": 29352,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186625-N2472500",
+      "event": "dispose",
+      "at": 21.524900000000002,
+      "ms": 0.19999998807907104,
+      "cpu": 9.599999994039536,
+      "triangles": 63922,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E185875-N2472625",
+      "event": "ready",
+      "at": 21.70859999999404,
+      "ms": 81.2999999821186,
+      "cpu": 6.4000000059604645,
+      "triangles": 2140,
+      "calls": 10
+    },
+    {
+      "id": "3826-c125-E186000-N2472125",
+      "event": "ready",
+      "at": 22.0585,
+      "ms": 257.59999999403954,
+      "cpu": 2.8000000417232513,
+      "triangles": 4858,
+      "calls": 10
+    },
+    {
+      "id": "3826-c125-E186000-N2472250",
+      "event": "ready",
+      "at": 22.32509999999404,
+      "ms": 191.5,
+      "cpu": 5.199999928474426,
+      "triangles": 32042,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186000-N2472375",
+      "event": "ready",
+      "at": 22.51669999998808,
+      "ms": 133.19999998807907,
+      "cpu": 4.200000017881393,
+      "triangles": 18254,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186000-N2472500",
+      "event": "ready",
+      "at": 22.775299999982117,
+      "ms": 200.19999998807907,
+      "cpu": 6.399999976158142,
+      "triangles": 47105,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186000-N2472625",
+      "event": "ready",
+      "at": 22.925199999988077,
+      "ms": 133.2999999821186,
+      "cpu": 4.300000041723251,
+      "triangles": 20774,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186000-N2472750",
+      "event": "ready",
+      "at": 23.041799999982118,
+      "ms": 83.09999999403954,
+      "cpu": 2.7000000178813934,
+      "triangles": 6948,
+      "calls": 13
+    },
+    {
+      "id": "3826-c125-E186125-N2472000",
+      "event": "ready",
+      "at": 23.19179999998212,
+      "ms": 74.69999998807907,
+      "cpu": 1.800000011920929,
+      "triangles": 3880,
+      "calls": 10
+    },
+    {
+      "id": "3826-c125-E186125-N2472375",
+      "event": "ready",
+      "at": 23.40859999999404,
+      "ms": 116.59999999403954,
+      "cpu": 4.499999940395355,
+      "triangles": 14381,
+      "calls": 13
+    },
+    {
+      "id": "3826-c125-E186125-N2472500",
+      "event": "ready",
+      "at": 23.58359999999404,
+      "ms": 166.59999999403954,
+      "cpu": 6.200000017881393,
+      "triangles": 32891,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186125-N2472625",
+      "event": "ready",
+      "at": 23.90009999999404,
+      "ms": 274.90000000596046,
+      "cpu": 9.599999964237213,
+      "triangles": 64737,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186125-N2472750",
+      "event": "ready",
+      "at": 24.2835,
+      "ms": 325.09999999403954,
+      "cpu": 10.499999940395355,
+      "triangles": 97706,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186250-N2472750",
+      "event": "ready",
+      "at": 24.517099999994038,
+      "ms": 183.2000000178814,
+      "cpu": 7.200000047683716,
+      "triangles": 45918,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186125-N2472875",
+      "event": "ready",
+      "at": 24.72539999997616,
+      "ms": 166.69999998807907,
+      "cpu": 5,
+      "triangles": 18676,
+      "calls": 14
+    },
+    {
+      "id": "3826-c125-E186125-N2473000",
+      "event": "ready",
+      "at": 24.850199999988078,
+      "ms": 74.69999998807907,
+      "cpu": 1.7000000178813934,
+      "triangles": 6084,
+      "calls": 11
+    },
+    {
+      "id": "3826-c125-E186250-N2472125",
+      "event": "ready",
+      "at": 25.100199999988078,
+      "ms": 158.09999999403954,
+      "cpu": 1.4999999701976776,
+      "triangles": 1960,
+      "calls": 8
+    },
+    {
+      "id": "3826-c125-E186375-N2472250",
+      "event": "ready",
+      "at": 25.341899999976157,
+      "ms": 149.80000001192093,
+      "cpu": 3.400000035762787,
+      "triangles": 20860,
+      "calls": 13
+    },
+    {
+      "id": "3826-c125-E186250-N2472375",
+      "event": "ready",
+      "at": 25.45919999998808,
+      "ms": 75.40000000596046,
+      "cpu": 2.2999999821186066,
+      "triangles": 5721,
+      "calls": 11
+    },
+    {
+      "id": "3826-c125-E186250-N2472500",
+      "event": "ready",
+      "at": 25.63359999999404,
+      "ms": 125.19999998807907,
+      "cpu": 3.8000000417232513,
+      "triangles": 19505,
+      "calls": 13
+    },
+    {
+      "id": "3826-c125-E186250-N2472625",
+      "event": "ready",
+      "at": 25.84179999998212,
+      "ms": 133.40000000596046,
+      "cpu": 3.5,
+      "triangles": 20904,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186375-N2472750",
+      "event": "ready",
+      "at": 26.041799999982118,
+      "ms": 166.69999998807907,
+      "cpu": 2.800000011920929,
+      "triangles": 18855,
+      "calls": 14
+    },
+    {
+      "id": "3826-c125-E186250-N2472875",
+      "event": "ready",
+      "at": 26.191899999976158,
+      "ms": 133.40000000596046,
+      "cpu": 4.199999958276749,
+      "triangles": 20446,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186375-N2472000",
+      "event": "ready",
+      "at": 26.350199999988078,
+      "ms": 99.7999999821186,
+      "cpu": 2.7000000178813934,
+      "triangles": 9212,
+      "calls": 12
+    },
+    {
+      "id": "3826-c125-E186375-N2472375",
+      "event": "ready",
+      "at": 26.850199999988078,
+      "ms": 424.69999998807907,
+      "cpu": 8.999999970197678,
+      "triangles": 76299,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186375-N2472500",
+      "event": "ready",
+      "at": 27.050199999988077,
+      "ms": 150,
+      "cpu": 3.800000011920929,
+      "triangles": 24208,
+      "calls": 14
+    },
+    {
+      "id": "3826-c125-E186375-N2472625",
+      "event": "ready",
+      "at": 27.18359999999404,
+      "ms": 116.59999999403954,
+      "cpu": 3,
+      "triangles": 12508,
+      "calls": 12
+    },
+    {
+      "id": "3826-c125-E186500-N2471875",
+      "event": "ready",
+      "at": 27.416799999982118,
+      "ms": 183,
+      "cpu": 2.3000000715255737,
+      "triangles": 3236,
+      "calls": 10
+    },
+    {
+      "id": "3826-c125-E186500-N2472000",
+      "event": "ready",
+      "at": 27.6585,
+      "ms": 175,
+      "cpu": 4.100000083446503,
+      "triangles": 31338,
+      "calls": 14
+    },
+    {
+      "id": "3826-c125-E186625-N2472000",
+      "event": "ready",
+      "at": 27.80869999998808,
+      "ms": 116.69999998807907,
+      "cpu": 3.100000023841858,
+      "triangles": 17216,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E185875-N2472625",
+      "event": "dispose",
+      "at": 27.85869999998808,
+      "ms": 0.4000000059604645,
+      "cpu": 6.5999999940395355,
+      "triangles": 2140,
+      "calls": 10
+    },
+    {
+      "id": "3826-c125-E186500-N2472125",
+      "event": "ready",
+      "at": 28.00019999998808,
+      "ms": 141.09999999403954,
+      "cpu": 3.4999999403953552,
+      "triangles": 25208,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186500-N2472250",
+      "event": "ready",
+      "at": 28.142099999994038,
+      "ms": 75.2999999821186,
+      "cpu": 1.9000000357627869,
+      "triangles": 5580,
+      "calls": 12
+    },
+    {
+      "id": "3826-c125-E186000-N2472125",
+      "event": "dispose",
+      "at": 28.191899999976158,
+      "ms": 0.5,
+      "cpu": 2.900000035762787,
+      "triangles": 4858,
+      "calls": 10
+    },
+    {
+      "id": "3826-c125-E186500-N2472375",
+      "event": "ready",
+      "at": 28.559,
+      "ms": 316.7000000178814,
+      "cpu": 5.199999988079071,
+      "triangles": 32945,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186000-N2472250",
+      "event": "dispose",
+      "at": 28.617,
+      "ms": 0.5,
+      "cpu": 5.299999922513962,
+      "triangles": 32042,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186000-N2472375",
+      "event": "dispose",
+      "at": 28.85029999998212,
+      "ms": 0.5,
+      "cpu": 4.300000011920929,
+      "triangles": 18254,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186625-N2472500",
+      "event": "ready",
+      "at": 28.900299999982117,
+      "ms": 282.7999999821186,
+      "cpu": 5.300000011920929,
+      "triangles": 63922,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186000-N2472500",
+      "event": "dispose",
+      "at": 28.97539999997616,
+      "ms": 0.5999999940395355,
+      "cpu": 6.499999970197678,
+      "triangles": 47105,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186000-N2472625",
+      "event": "dispose",
+      "at": 28.97539999997616,
+      "ms": 0.29999998211860657,
+      "cpu": 4.300000041723251,
+      "triangles": 20774,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186000-N2472750",
+      "event": "dispose",
+      "at": 29.1,
+      "ms": 0.29999998211860657,
+      "cpu": 2.800000011920929,
+      "triangles": 6948,
+      "calls": 13
+    },
+    {
+      "id": "3826-c125-E186500-N2472500",
+      "event": "ready",
+      "at": 29.15019999998808,
+      "ms": 173.7999999821186,
+      "cpu": 7.699999958276749,
+      "triangles": 29352,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186125-N2472000",
+      "event": "dispose",
+      "at": 29.333699999988077,
+      "ms": 0.4000000059604645,
+      "cpu": 1.800000011920929,
+      "triangles": 3880,
+      "calls": 10
+    },
+    {
+      "id": "3826-c125-E186500-N2472625",
+      "event": "ready",
+      "at": 29.37519999998808,
+      "ms": 166.69999998807907,
+      "cpu": 3.5,
+      "triangles": 38877,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186625-N2472375",
+      "event": "ready",
+      "at": 29.77509999999404,
+      "ms": 316.30000001192093,
+      "cpu": 8.699999988079071,
+      "triangles": 92375,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186125-N2472375",
+      "event": "dispose",
+      "at": 29.916799999982118,
+      "ms": 0.30000001192092896,
+      "cpu": 4.499999940395355,
+      "triangles": 14381,
+      "calls": 13
+    },
+    {
+      "id": "3826-c125-E186625-N2472125",
+      "event": "ready",
+      "at": 29.95009999999404,
+      "ms": 158.40000000596046,
+      "cpu": 4.39999994635582,
+      "triangles": 37910,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186125-N2472500",
+      "event": "dispose",
+      "at": 30.15009999999404,
+      "ms": 0.5999999940395355,
+      "cpu": 6.200000017881393,
+      "triangles": 32891,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186125-N2472625",
+      "event": "dispose",
+      "at": 30.15009999999404,
+      "ms": 0.19999998807907104,
+      "cpu": 9.599999964237213,
+      "triangles": 64737,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186625-N2472250",
+      "event": "ready",
+      "at": 30.15009999999404,
+      "ms": 125.80000001192093,
+      "cpu": 3.399999976158142,
+      "triangles": 15415,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186750-N2471875",
+      "event": "ready",
+      "at": 30.3085,
+      "ms": 100,
+      "cpu": 2.3000000417232513,
+      "triangles": 10647,
+      "calls": 13
+    },
+    {
+      "id": "3826-c125-E186125-N2472750",
+      "event": "dispose",
+      "at": 30.36689999997616,
+      "ms": 0.5,
+      "cpu": 10.59999993443489,
+      "triangles": 97706,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186750-N2472000",
+      "event": "ready",
+      "at": 30.54169999998808,
+      "ms": 207.90000000596046,
+      "cpu": 5.600000023841858,
+      "triangles": 47162,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186250-N2472750",
+      "event": "dispose",
+      "at": 30.61689999997616,
+      "ms": 0.5,
+      "cpu": 7.200000047683716,
+      "triangles": 45918,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186125-N2472875",
+      "event": "dispose",
+      "at": 30.80859999999404,
+      "ms": 0.4000000059604645,
+      "cpu": 5,
+      "triangles": 18676,
+      "calls": 14
+    },
+    {
+      "id": "3826-c125-E186125-N2473000",
+      "event": "dispose",
+      "at": 30.9335,
+      "ms": 0.29999998211860657,
+      "cpu": 1.800000011920929,
+      "triangles": 6084,
+      "calls": 11
+    },
+    {
+      "id": "3826-c125-E186875-N2472000",
+      "event": "ready",
+      "at": 30.94179999998212,
+      "ms": 324.09999999403954,
+      "cpu": 8.599999994039536,
+      "triangles": 92238,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186750-N2472125",
+      "event": "ready",
+      "at": 31.19179999998212,
+      "ms": 133.40000000596046,
+      "cpu": 3.2999999821186066,
+      "triangles": 18482,
+      "calls": 14
+    },
+    {
+      "id": "3826-c125-E186250-N2472125",
+      "event": "dispose",
+      "at": 31.3085,
+      "ms": 0.29999998211860657,
+      "cpu": 1.5999999642372131,
+      "triangles": 1960,
+      "calls": 8
+    },
+    {
+      "id": "3826-c125-E186250-N2472375",
+      "event": "dispose",
+      "at": 31.6,
+      "ms": 0.29999998211860657,
+      "cpu": 2.2999999821186066,
+      "triangles": 5721,
+      "calls": 11
+    },
+    {
+      "id": "3826-c125-E186750-N2472250",
+      "event": "ready",
+      "at": 31.64179999998212,
+      "ms": 332.90000000596046,
+      "cpu": 12.199999988079071,
+      "triangles": 94193,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186250-N2472500",
+      "event": "dispose",
+      "at": 31.79189999997616,
+      "ms": 0.3999999761581421,
+      "cpu": 3.900000035762787,
+      "triangles": 19505,
+      "calls": 13
+    },
+    {
+      "id": "3826-c125-E186250-N2472625",
+      "event": "dispose",
+      "at": 31.916799999982118,
+      "ms": 0.30000001192092896,
+      "cpu": 3.7000000178813934,
+      "triangles": 20904,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186750-N2472375",
+      "event": "ready",
+      "at": 31.941699999988078,
+      "ms": 274.59999999403954,
+      "cpu": 9.599999904632568,
+      "triangles": 69675,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186750-N2472500",
+      "event": "ready",
+      "at": 32.075,
+      "ms": 74.80000001192093,
+      "cpu": 1.9000000059604645,
+      "triangles": 4528,
+      "calls": 13
+    },
+    {
+      "id": "3826-c125-E186875-N2472500",
+      "event": "dispose",
+      "at": 32.17539999997616,
+      "ms": 0.10000002384185791,
+      "cpu": 0.7999999821186066,
+      "triangles": 362,
+      "calls": 6
+    },
+    {
+      "id": "3826-c125-E186875-N2471875",
+      "event": "ready",
+      "at": 32.2585,
+      "ms": 82.90000000596046,
+      "cpu": 1.800000011920929,
+      "triangles": 7203,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186250-N2472875",
+      "event": "dispose",
+      "at": 32.30019999998808,
+      "ms": 0.4000000059604645,
+      "cpu": 4.399999976158142,
+      "triangles": 20446,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E187000-N2472000",
+      "event": "ready",
+      "at": 32.37509999999404,
+      "ms": 74.40000000596046,
+      "cpu": 1.5999999940395355,
+      "triangles": 5382,
+      "calls": 13
+    },
+    {
+      "id": "3826-c125-E186375-N2472000",
+      "event": "dispose",
+      "at": 32.46679999998212,
+      "ms": 0.5,
+      "cpu": 2.800000011920929,
+      "triangles": 9212,
+      "calls": 12
+    },
+    {
+      "id": "3826-c125-E186875-N2472125",
+      "event": "ready",
+      "at": 32.7425,
+      "ms": 275.30000001192093,
+      "cpu": 10.799999952316284,
+      "triangles": 79480,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186375-N2472375",
+      "event": "dispose",
+      "at": 32.96679999998212,
+      "ms": 0.5,
+      "cpu": 9.099999964237213,
+      "triangles": 76299,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186875-N2472250",
+      "event": "ready",
+      "at": 33.09189999997616,
+      "ms": 249.90000000596046,
+      "cpu": 9.100000023841858,
+      "triangles": 72706,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186375-N2472500",
+      "event": "dispose",
+      "at": 33.15879999998212,
+      "ms": 0.5,
+      "cpu": 3.9000000059604645,
+      "triangles": 24208,
+      "calls": 14
+    },
+    {
+      "id": "3826-c125-E186875-N2472375",
+      "event": "ready",
+      "at": 33.25829999998212,
+      "ms": 99.09999999403954,
+      "cpu": 2.299999952316284,
+      "triangles": 11685,
+      "calls": 12
+    },
+    {
+      "id": "3826-c125-E186375-N2472625",
+      "event": "dispose",
+      "at": 33.28579999998212,
+      "ms": 0.9000000059604645,
+      "cpu": 3.0999999940395355,
+      "triangles": 12508,
+      "calls": 12
+    },
+    {
+      "id": "3826-c125-E186875-N2472500",
+      "event": "ready",
+      "at": 33.35,
+      "ms": 57.80000001192093,
+      "cpu": 1.1000000536441803,
+      "triangles": 362,
+      "calls": 6
+    },
+    {
+      "id": "3826-c125-E186500-N2471875",
+      "event": "dispose",
+      "at": 33.51679999998212,
+      "ms": 0.30000001192092896,
+      "cpu": 2.4000000655651093,
+      "triangles": 3236,
+      "calls": 10
+    },
+    {
+      "id": "3826-c125-E187000-N2472125",
+      "event": "ready",
+      "at": 33.60839999997616,
+      "ms": 91.19999998807907,
+      "cpu": 2.7000000178813934,
+      "triangles": 9250,
+      "calls": 13
+    }
+  ],
+  "complete": true
+}
