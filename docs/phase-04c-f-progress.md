@@ -22,3 +22,7 @@
 
 - 95986db，新增 scripts/phase04c 的覆蓋、生命週期、卸載、跨幅、UI、彙總與驗收腳本，見 [報告](phase-04c-f-report.md) 及 artifacts/phase04c/04c-f。UI 27/27、碰撞 1577 筆無差異、5 次快速取消通過，三輪實走數據保留在 perf。
 - audit-f.mjs 回傳 1。冷載 9.99 秒、行走 P99 38.9 ms、1% Low 20.24 FPS、單切片 21.7 ms、退出後未回冷基準。未合併功能。續作前重新登記共用檔鎖，先追蹤生活地表、首幀、GC、長幀與資源保留，再重新量測新版本。不要覆寫本輪樣本。
+
+## 2026-12-17｜F1 中斷點
+- 8f101df，鎖 15cbc23 仍有效。trace-f.mjs 的 baseline、optimized 保存在 artifacts/phase04c/04c-f-next，首次位移 9024.5／7927.9 ms，單次帶追蹤，非正式樣本。geography、structure、islandScene、materials、portQuay、vrmTraveler 加入分段量測、查詢優化與平行載入。
+- 已讀 0c05e7e 的 C1–C3、G、G2。下一步整合遠端後追蹤長幀及切片，驗證資源與實走。不更動資料契約。

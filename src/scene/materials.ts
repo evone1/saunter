@@ -111,23 +111,23 @@ export async function createMaterials(manifest?:EnvironmentManifest, profile=pai
     pending.set(key,request)
     return request
   }
-  const skyEntry=manifest?.sky
-  const panorama=isApprovedAsset(skyEntry)?await optionalTexture(skyEntry!.path,0,true,true):null
-  const sky=panorama??await optionalTexture(skyEntry?.fallback??profile.sky,0)
-  const skyProjection=panorama?(skyEntry?.projection??'equirectangular'):'legacy' as const
   const cards=new Map<string,THREE.Texture>()
-  await Promise.all(Object.entries(manifest?.cards??{}).map(async ([id,item])=>{
+  const cardLoad=Promise.all(Object.entries(manifest?.cards??{}).map(async ([id,item])=>{
     if(!isApprovedAsset(item))return
     const map=await optionalTexture(item.path,0)
     if(map)cards.set(id,map)
   }))
   const vegetationTextures=new Map<string,THREE.Texture>()
-  await Promise.all(Object.entries(manifest?.vegetationAtlases??{}).map(async ([id,item])=>{
+  const plantsLoad=Promise.all(Object.entries(manifest?.vegetationAtlases??{}).map(async ([id,item])=>{
     if(!extraPlants&&['grass-blade-atlas','roadside-weed-atlas','wildflower-atlas','broadleaf-side-cluster','palm-single-frond','creeping-vine-atlas'].includes(id))return
     if(!isApprovedAsset(item))return
     const map=await optionalTexture(item.runtimePath,0)??await optionalTexture(item.path,0)
     if(map)vegetationTextures.set(id,map)
   }))
+  const skyEntry=manifest?.sky
+  const panorama=isApprovedAsset(skyEntry)?await optionalTexture(skyEntry!.path,0,true,true):null
+  const sky=panorama??await optionalTexture(skyEntry?.fallback??profile.sky,0)
+  const skyProjection=panorama?(skyEntry?.projection??'equirectangular'):'legacy' as const
   const [grass,rock,soil,sand,asphalt,concrete,gravel,wood,shutter,walls,roofs,tile]=await Promise.all([
     getMaterial(profile.terrain.grass,7),getMaterial(profile.terrain.rock,7),getMaterial(profile.terrain.soil,7),getMaterial(profile.terrain.sand,7),
     getMaterial('asphalt',5),getMaterial('concrete',5),getMaterial('rock',5),getMaterial('wood'),getMaterial('metal'),
@@ -145,6 +145,7 @@ export async function createMaterials(manifest?:EnvironmentManifest, profile=pai
     groundArt?.shore?groundMaterial('port-quay-wall',1):null,
     groundArt?.shore?groundMaterial('reef-cliff',1):null,
   ])
+  await Promise.all([cardLoad,plantsLoad])
   for(const wall of [quay,reefCliff])if(wall?.map){
     wall.map.wrapT=THREE.ClampToEdgeWrapping
     wall.map.needsUpdate=true

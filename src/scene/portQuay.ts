@@ -29,8 +29,10 @@ export function buildPortQuay(root:THREE.Group,geo:Geography,structure:Structure
   }
 
   const [east,north]=geo.manifest.sceneOrigin
+  // Width saturates at .43 m, so distant road edges cannot change it.
+  const maxReach=structure.segments.reduce((v,r)=>Math.max(v,r.width*.5+.64),0)
   function station(point:Point,along:number,normal:Point):Station{
-    const free=structure.segments.reduce((min,r)=>Math.min(min,segmentDistance(point,r.a,r.b)-r.width*.5),Infinity)
+    const free=structure.roadDistance(point)>maxReach?Infinity:structure.segments.reduce((min,r)=>Math.min(min,segmentDistance(point,r.a,r.b)-r.width*.5),Infinity)
     let width=Math.min(.43,Math.max(0,free-.20))
     while(width>=.035&&!inLand(shifted(point,normal,width),geo.cell.land))width*=.5
     if(width<.035)width=0

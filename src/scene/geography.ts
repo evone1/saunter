@@ -90,9 +90,16 @@ const cells = new Map<string,Promise<GridSceneCell>>()
 function cachedJson<T>(cache:Map<string,Promise<T>>,url:string){
   let request=cache.get(url)
   if(!request){
-    request=fetch(url).then(response=>{
+    const start=performance.now()
+    request=fetch(url).then(async response=>{
       if(!response.ok)throw new Error(`Scene data unavailable (${response.status}): ${url}`)
-      return response.json() as Promise<T>
+      const data=await response.text()
+      const parse=performance.now()
+      const value=JSON.parse(data) as T
+      const file=url.split('/').pop()
+      performance.measure('saunter:download:'+file,{start,end:parse})
+      performance.measure('saunter:parse:'+file,{start:parse})
+      return value
     }).catch(error=>{cache.delete(url);throw error})
     cache.set(url,request)
   }
@@ -200,18 +207,24 @@ export function segmentIndex(segments:ReadonlyArray<readonly [Point,Point]>,_cel
     return id
   }
   if(n)build(0,n)
-  const boxDistance=(id:number,x:number,y:number)=>{const dx=Math.max(nx0[id]-x,0,x-nx1[id]),dy=Math.max(ny0[id]-y,0,y-ny1[id]);return Math.hypot(dx,dy)}
+  const boxDistance=(id:number,x:number,y:number)=>{const dx=Math.max(nx0[id]-x,0,x-nx1[id]),dy=Math.max(ny0[id]-y,0,y-ny1[id]);return dx*dx+dy*dy}
   const stack:number[]=[]
   return (point:Point)=>{
     if(!n)return Infinity
     const x=point[0],y=point[1]
-    let best=Infinity
+    let best=Infinity,bx=0,by=0
     stack.length=0;stack.push(0)
     while(stack.length){
       const id=stack.pop()!
       if(boxDistance(id,x,y)>best)continue
       if(left[id]<0){
-        for(let k=start[id];k<end[id];k++){const i=order[k];const d=segmentDistance(point,segments[i][0],segments[i][1]);if(d<best)best=d}
+        for(let k=start[id];k<end[id];k++){
+          const edge=segments[order[k]],a=edge[0],b=edge[1]
+          const dx=b[0]-a[0],dy=b[1]-a[1],px=x-a[0],py=y-a[1]
+          const t=Math.min(1,Math.max(0,(px*dx+py*dy)/(dx*dx+dy*dy||1)))
+          const ex=px-t*dx,ey=py-t*dy,d=ex*ex+ey*ey
+          if(d<best){best=d;bx=ex;by=ey}
+        }
         continue
       }
       const a=left[id],b=right[id],da=boxDistance(a,x,y),db=boxDistance(b,x,y)
@@ -219,7 +232,7 @@ export function segmentIndex(segments:ReadonlyArray<readonly [Point,Point]>,_cel
       if(da<db){if(db<=best)stack.push(b);if(da<=best)stack.push(a)}
       else{if(da<=best)stack.push(a);if(db<=best)stack.push(b)}
     }
-    return best
+    return Math.hypot(bx,by)
   }
 }
 

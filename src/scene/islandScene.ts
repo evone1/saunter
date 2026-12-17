@@ -140,6 +140,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   measure('materials-models',clock);clock=performance.now()
   const environment=buildEnvironment(geography,structure,materials.sky,materials.skyProjection,profile,oceanOptions)
   root.add(environment.ocean,environment.sky)
+  measure('ocean-sky',clock)
   paintTerrain(structure.terrain,geography,structure)
   if(deferred&&materials.groundArt.enabled)structure.terrain.setAttribute('terrainDetail',
     new THREE.BufferAttribute(new Float32Array(structure.terrain.attributes.position.count*3),3))
@@ -207,7 +208,9 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     mode:phase04bMode,center:[632.2,600.7],radius:Number(dev.get('phase04b-radius')??100),fresh:dev.has('phase04b-fresh')}).catch(error=>{console.warn('Phase 04B disabled',error);return undefined}):undefined
   const disposePaint=paintedPilot&&phase04b?
     await loadPaint(phase04b.style,materials.facadeAtlases.get('window-atlas')):undefined
+  const massStart=performance.now()
   const massing=index?createMassing(index,structure):undefined
+  measure('massing',massStart)
   const detailRoot=new THREE.Group()
   detailRoot.name='SceneChunk detail'
   if(massing)root.add(massing.group,detailRoot)
@@ -228,6 +231,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   await step('architecture','traveler')
   const living=await buildLivingSurfaces(root,geography,structure,materials,appearances,placements,slice,residential,
     dev.get('phase03e4b')==='off'?undefined:{debug:dev.get('port-debug')},deferred)
+  measure('living',clock)
   const ground=createSurfaceClassification(geography,structure)
   const isPaved=(point:number[])=>paving?.isPaved(point)||living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
   const bark=await materials.getMaterial('bark')
@@ -235,10 +239,12 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   // Collision-relevant ground for the traveller: terrain, roads and thresholds.
   const surfaces=[terrain,...roadMeshes.filter(mesh=>!mesh.name.endsWith('marking')),...(living.thresholds?[living.thresholds]:[])]
   const indexedSurfaces=slice?surfaces.filter(mesh=>mesh.geometry.getAttribute('position').count>250):[]
+  const bvhStart=performance.now()
   for(const mesh of indexedSurfaces){
     computeBoundsTree.call(mesh.geometry,{indirect:true})
     mesh.raycast=acceleratedRaycast
   }
+  measure('bvh',bvhStart)
   await step('living-ground-bvh')
 
   // --- Purely visual dressing: built now, or later through finishDetails(). ---
