@@ -84,6 +84,23 @@ for(const mode of ['walk','run','sanmin','overview','reef']){
 if(fs.existsSync(root+'cost')){
   const all=fs.readdirSync(root+'cost').filter(n=>n.endsWith('.json')).map(n=>read('cost/'+n.slice(0,-5)))
   const rows=all.flatMap(x=>x.rows)
+  if(all.length===11&&all.every(t=>t.complete)){
+    const index=[]
+    for(const tile of all){
+      const filename=tile.tile+'.json'
+      const source=JSON.parse(fs.readFileSync('public/assets/phase04/chunks/'+filename))
+      for(const ch of source.chunks){
+        const row=tile.rows.findIndex(x=>x.id===ch.chunkId)
+        const runtimeBuildings=row<0?0:tile.rows[row].buildings
+        const excluded=ch.buildings.filter(id=>['osm:way:1223121331','osm:way:1444317867'].includes(id)&&runtimeBuildings<ch.buildings.length)
+        assert.equal(runtimeBuildings+excluded.length,ch.buildings.length)
+        index.push({tile:tile.tile,id:ch.chunkId,file:'cost/'+filename,row:row<0?null:row,
+          status:row<0?'empty-after-footprint-filter':'measured',runtimeBuildings,excluded})
+      }
+    }
+    assert.equal(index.length,310)
+    save('chunk-index',{runtime:'96a3309',key:['tile','id'],index})
+  }
   summary.cost={tiles:all.filter(x=>x.complete).length,rows:rows.length,buildings:sum(rows.map(x=>x.buildings)),failed:sum(rows.map(x=>x.failed)),
     over:Object.fromEntries(['triangles','drawCalls','workerBuild','wall'].map(k=>[k,rows.filter(x=>x.over[k]).length])),
     maxUpload:max(rows.map(x=>x.near.bufferUploadCpuMs)),maxPrep:max(rows.map(x=>x.prep.maxCall)),maxWorker:max(rows.map(x=>x.workerMs))}

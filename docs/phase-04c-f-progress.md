@@ -39,3 +39,7 @@
 
 - 96a3309 實作，c8e6228 增加測試。walk-next-f.mjs 三輪交錯共 15 個 60 秒樣本，白沙／厚石冷暖各三輪。資料在 04c-f-next/perf，analysis-next-f.mjs 重建彙總與圖。樣本均有效，無重複表示。
 - 白沙港冷載 7746.73 ms、暖載 6810.17 ms，行走 75.28 FPS、P99 36.2 ms、1% Low 21.67，未過。下一步完成 F3 快速切換、F4 分區掃描及功能回歸，GPU 計時與正式樣本分開。
+
+## 2026-12-17｜F4
+- 765813f 後完成 cost-next-f.mjs，analysis-next-f.mjs 匯出 chunk-index.json 與 cost/。309 個有效分區，1 個空格，1919 筆建築，0 失敗，3 區超過 16 批。詳見報告。未套用 Claude 的成本或契約變更。
+- 下一步完成瀏覽器回歸及額外 Worker 在途取消、GPU 測試，交接給 Claude。
