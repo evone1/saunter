@@ -81,17 +81,20 @@ const sceneModels=createModelLoader(gltfLoader)
 let travelerPromise:Promise<Traveler>|undefined
 let islandGeneration:Awaited<ReturnType<typeof loadIslandScene>>|undefined
 
+function releaseResidency(){
+  if(activeTraveler||islandGeneration)return
+  clearIdleImages()
+  sceneModels.dispose()
+  const old=travelerPromise
+  travelerPromise=undefined
+  // GLTFLoader has no per-request cancellation. Never attach a late result.
+  void old?.then(({vrm})=>VRMUtils.deepDispose(vrm.scene),()=>{})
+  renderer.renderLists.dispose()
+}
 function debugResidency(purge=false){
   if(!import.meta.env.DEV)return
-  if(purge&&props.mode!=='grid'&&!activeTraveler&&!islandGeneration){
-    clearIdleImages()
-    sceneModels.dispose()
-    const old=travelerPromise
-    travelerPromise=undefined
-    void old?.then(({vrm})=>VRMUtils.deepDispose(vrm.scene),()=>{})
-    renderer.renderLists.dispose()
-  }
-  return {...imageResidency(),avatar:Number(!!travelerPromise)}
+  if(purge&&props.mode!=='grid')releaseResidency()
+  return {...imageResidency(),avatar:Number(!!travelerPromise),models:sceneModels.size()}
 }
 function loadTravelerAsset(){
   if(travelerPromise)return travelerPromise
@@ -566,11 +569,13 @@ async function buildGridSceneData(load:number){
  travelerReady.catch(()=>{})
  const compiled=new WeakSet<THREE.Material>()
  const uploaded=new WeakSet<THREE.Texture>()
+ let bufferTarget:THREE.WebGLRenderTarget|undefined,bufferMaterial:THREE.MeshBasicMaterial|undefined
+ const releaseBuffers=()=>{bufferTarget?.dispose();bufferMaterial?.dispose();bufferTarget=undefined;bufferMaterial=undefined}
  async function prepareChunk(object:THREE.Object3D,signal:AbortSignal){
    if(signal.aborted||!isCurrent())return
    // Compile unseen materials in small batches. The first call discovers shadow
    // programs, so leave the rest for the next animation frame.
-   const prep=object.userData.prep={compileCpu:0,compileElapsed:0,textureCpu:0,bufferCpu:0,bufferBytes:0,maxCall:0}
+   const prep=object.userData.prep={compileCpu:0,compileElapsed:0,textureCpu:0,bufferCpu:0,bufferBytes:0,maxCall:0,slowestBuffer:{ms:0,key:"",pass:"",size:0}}
    const pending=object.children.filter(o=>o instanceof THREE.Mesh&&!compiled.has(o.material))
    for(let i=0;i<pending.length;i++){
      if(signal.aborted||!isCurrent())return
@@ -613,40 +618,54 @@ async function buildGridSceneData(load:number){
    if(new URLSearchParams(location.search).get('f7')==='off')return
    // Three uploads vertex attributes during projection. Submit one triangle
    // to also bind the index, without drawing into the visible framebuffer.
-   const scratch=new THREE.Scene(),target=new THREE.WebGLRenderTarget(1,1,{depthBuffer:false})
-   const material=new THREE.MeshBasicMaterial({depthTest:false,depthWrite:false})
-   try{
+   const scratch=new THREE.Scene()
+   const target=bufferTarget??=new THREE.WebGLRenderTarget(1,1,{depthBuffer:false})
+   const material=bufferMaterial??=new THREE.MeshBasicMaterial({depthTest:false,depthWrite:false})
+   const splitAttributes=new URLSearchParams(location.search).get('close-buffers')==='on'
+   {
      let start=0,batchBytes=0
      for(const mesh of object.children){
        if(!(mesh instanceof THREE.Mesh))continue
        const geo:THREE.BufferGeometry=mesh.geometry
-       const size=Object.values(geo.attributes).reduce((n,a)=>n+a.array.byteLength,geo.index?.array.byteLength??0)
-       if(!start||performance.now()-start>=2||batchBytes+size>2097152){
-         await frameDone()
-         if(signal.aborted||!isCurrent())return
-         start=performance.now();batchBytes=0
+       const attrs=geo.attributes,index=geo.index
+       const total=Object.values(attrs).reduce((n,a)=>n+a.array.byteLength,index?.array.byteLength??0)
+       const split=splitAttributes&&total>1048576
+       // Keep the same attribute objects (WebGLAttributes keys). Position is
+       // bound on every draw but only transferred on the first one.
+       const passes=split?Object.keys(attrs):['all']
+       for(const pass of passes){
+         const size=split?attrs[pass].array.byteLength+(pass==='position'&&index?index.array.byteLength:0):total
+         if(!start||performance.now()-start>=1.5||batchBytes+size>1048576){
+           await frameDone()
+           if(signal.aborted||!isCurrent())return
+           start=performance.now();batchBytes=0
+         }
+         const before=performance.now(),previous=renderer.getRenderTarget()
+         const proxy=new THREE.Mesh(geo,material),range={...geo.drawRange}
+         proxy.frustumCulled=false
+         scratch.add(proxy)
+         try{
+           if(split)geo.attributes={position:attrs.position,[pass]:attrs[pass]}
+           geo.setDrawRange(0,3)
+           renderer.setRenderTarget(target)
+           renderer.render(scratch,camera)
+         }finally{
+           geo.attributes=attrs
+           renderer.setRenderTarget(previous)
+           geo.setDrawRange(range.start,range.count)
+           scratch.remove(proxy)
+         }
+         const elapsed=performance.now()-before
+         batchBytes+=size;prep.bufferBytes+=size
+         prep.bufferCpu+=elapsed
+         prep.maxCall=Math.max(prep.maxCall,performance.now()-start)
+         if(elapsed>prep.slowestBuffer.ms)prep.slowestBuffer={ms:elapsed,key:mesh.name,pass,size}
        }
-       const before=performance.now(),previous=renderer.getRenderTarget()
-       const proxy=new THREE.Mesh(geo,material),range={...geo.drawRange}
-       proxy.frustumCulled=false
-       scratch.add(proxy)
-       try{
-         geo.setDrawRange(0,3)
-         renderer.setRenderTarget(target)
-         renderer.render(scratch,camera)
-       }finally{
-         renderer.setRenderTarget(previous)
-         geo.setDrawRange(range.start,range.count)
-         scratch.remove(proxy)
-       }
-       batchBytes+=size;prep.bufferBytes+=size
-       prep.bufferCpu+=performance.now()-before
-       prep.maxCall=Math.max(prep.maxCall,performance.now()-start)
      }
-   }finally{target.dispose();material.dispose()}
+   }
 
  }
- const assembled=await loadIslandScene(props.selectedGridId,sceneModels,'liu-qiu',{prepareChunk,stage:id=>{if(isCurrent())setLoadStage(id)},alive:isCurrent,deferDetails:true})
+ const assembled=await loadIslandScene(props.selectedGridId,sceneModels,'liu-qiu',{prepareChunk,releaseBuffers,stage:id=>{if(isCurrent())setLoadStage(id)},alive:isCurrent,deferDetails:true})
  if(!isCurrent()||props.selectedGridId!==assembled.cell.id){assembled.dispose();return}
  markLoad('coreWorldReady')
  setLoadStage('traveler')
@@ -813,7 +832,9 @@ function focusIslandAt(lat:number,lon:number){if(!geographicMap){pendingIslandFo
 function clear(){if(homeGlobe){scene.remove(homeGlobe.root);homeGlobe.dispose();homeGlobe=undefined;world=undefined as any}if(host.value){host.value.style.cursor='';host.value.removeAttribute('title')}drag=false;globePressed=false;poiInteraction=undefined;poiMarkers.value=[];resetMovement();resetJump();if(sun){sun.color.set('#fff0d4');sun.intensity=2.25;sun.shadow.normalBias=.025;configureShadow(1024,5,500,0);sunOffset.set(-18,30,12)}
 if(hemisphere){hemisphere.color.set('#fff7e7');hemisphere.groundColor.set('#647d72');hemisphere.intensity=1.45}
 if(renderer)renderer.toneMappingExposure=1;cameraObstacles.length=0;followHits.length=0;followDistance=0;gridLoad++;travelerGroundSurfaces.length=0;travelerGroundHits.length=0;islandRun++;if(islandLoad.status!=='idle')Object.assign(islandLoad,{status:'idle',stage:0,label:'',fraction:0,error:''});geographicMap?.remove();geographicMap=undefined;mapMarkers=[];pendingIslandFocus=undefined;activeGridScene=undefined;gridRoadSegments=[];visitBins.clear();gridBuildingPolygons=[];gridDebugHelpers=[];gridSpawnMarker=undefined;gridAttemptMarker=undefined;gridPlayerCollider=undefined;gridCameraHelper=undefined;playerMixer?.stopAllAction();activeTraveler?.vrm.scene.removeFromParent();activeTraveler=undefined;player=undefined as any;playerMixer=undefined;actions=undefined;gridDiagnostics.value=null;gridError.value='';if(loadView.status!=='idle'){loadView.status='idle';loadView.background=false;publishLoad()}loadMarks=undefined;for(const obj of [world,island,street])if(obj){scene.remove(obj);if(obj===islandGeneration?.root){obj.children.filter(o=>o.userData.debugOnly).forEach(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()});islandGeneration.dispose()}else obj.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()})}islandGeneration=undefined;world=island=street=undefined as any}
-function setMode(){clear();scene.background=new THREE.Color('#e9f1ef');if(props.mode==='world'){camera.near=.1;camera.far=200;camera.position.set(0,0,45);camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);scene.fog=null;scene.background=null;buildWorld()}else if(props.mode==='island'){void buildIsland()}else if(props.mode==='grid'){void buildGeographicGridScene()}else{camera.far=200;camera.updateProjectionMatrix();scene.fog=new THREE.Fog('#e9f1ef',45,95);chapterCompleteEmitted=props.completed.includes('harbor');buildStreet();camera.position.set(0,7,19);camera.lookAt(0,1,5)}}
+function setMode(){clear()
+ if(props.mode==='world'&&feature('close-cache'))releaseResidency()
+ scene.background=new THREE.Color('#e9f1ef');if(props.mode==='world'){camera.near=.1;camera.far=200;camera.position.set(0,0,45);camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);scene.fog=null;scene.background=null;buildWorld()}else if(props.mode==='island'){void buildIsland()}else if(props.mode==='grid'){void buildGeographicGridScene()}else{camera.far=200;camera.updateProjectionMatrix();scene.fog=new THREE.Fog('#e9f1ef',45,95);chapterCompleteEmitted=props.completed.includes('harbor');buildStreet();camera.position.set(0,7,19);camera.lookAt(0,1,5)}}
 function animate(timestamp=performance.now()){
  frame=requestAnimationFrame(animate);const dt=previousFrameTime?Math.min(.1,(timestamp-previousFrameTime)/1000):1/60;previousFrameTime=timestamp
  const walking=props.mode==='street'||(props.mode==='grid'&&props.gridView==='walk')

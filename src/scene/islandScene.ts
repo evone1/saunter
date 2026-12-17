@@ -38,6 +38,7 @@ export type SceneStage='data'|'terrain'|'roads'|'traveler'|'scenery'|'arrive'
 export type SceneLoadHooks={
   stage?:(stage:SceneStage,detail?:{done:number;total:number})=>void
   alive?:()=>boolean
+  releaseBuffers?:()=>void
   prepareChunk?:(object:THREE.Object3D,signal:AbortSignal)=>Promise<void>
   deferDetails?:boolean
 }
@@ -50,6 +51,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   let clock=performance.now()
   const lifetime=new AbortController()
   const onCancel=new Set<()=>void>()
+  if(hooks.releaseBuffers)onCancel.add(hooks.releaseBuffers)
   lifetime.signal.addEventListener('abort',()=>{for(const cleanup of onCancel)cleanup();onCancel.clear()},{once:true})
   const step=async(name:string,next?:SceneStage)=>{
     measure(name,clock)

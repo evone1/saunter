@@ -1,16 +1,19 @@
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const dir=(process.env.F_FINAL?(process.env.F_FINAL==='close'?'artifacts/phase04c/04c-f-final/close/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'cost/':'artifacts/phase04c/04c-f-next/cost/')
+const focus=process.argv[2]
+if(focus)assert(['split','whole','reuse'].includes(focus))
+const dir=focus?'artifacts/phase04c/04c-f-final/close/'+focus+'/':(process.env.F_FINAL?(process.env.F_FINAL==='close'?'artifacts/phase04c/04c-f-final/close/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'cost/':'artifacts/phase04c/04c-f-next/cost/')
 const tiles=fs.readdirSync('public/assets/phase04/chunks').filter(f=>f.endsWith('.json')).sort().reverse()
 for(const f of tiles){
+  if(focus&&!f.startsWith('3826-E186000-N2472000'))continue
   const path=dir+f,tile=f.slice(0,-5)
   if(fs.existsSync(path)&&JSON.parse(fs.readFileSync(path)).complete)continue
   const t=await openTab({width:1440,height:900})
   const data={tile,painted:tile==='3826-E186000-N2472000',errors:t.errors,rows:[]}
   const save=()=>writeJSON(path,data)
   try{
-    await t.navigate(BASE+'?phase04b=tile&phase04c-stream=on&phase04e=on')
+    await t.navigate(BASE+'?phase04b=tile&phase04c-stream=on&phase04e=on'+(focus==='split'?'&close-buffers=on':''))
     await t.run("app.enterGridById('"+tile+"');true")
     await t.until('window.__saunterLoad?.status==="ready"&&!!document.querySelector(".grid-view-switch")',180000)
     await t.run('document.querySelector(".grid-view-switch button:last-child").click();true')
@@ -89,7 +92,8 @@ for(const f of tiles){
     })()`)
     data.budget=await t.run('sc.islandGeneration.streaming.index.budgets')
     let start=true
-    for(const ch of chunks){
+    const targets=focus?chunks.filter(x=>x.chunkId==='3826-c125-E186125-N2472750'):chunks
+    for(const ch of targets){
       if(data.rows.some(x=>x.id===ch.chunkId))continue
       const [x,y,X,Y]=ch.visualBoundsLocal
       await t.run('window.pos='+JSON.stringify([(x+X)/2,(y+Y)/2])+(start?';tick()':'')+';true')
@@ -100,7 +104,7 @@ for(const f of tiles){
     }
     data.textures=await t.run('textureTotals()')
     data.events=await t.run('sc.islandGeneration.streaming.events')
-    data.complete=data.rows.length===chunks.length&&!data.errors.length&&data.rows.every(x=>x.failed===0)
+    data.complete=(focus?targets.length===1&&targets.every(ch=>data.rows.some(r=>r.id===ch.chunkId)):data.rows.length===chunks.length)&&!data.errors.length&&data.rows.every(x=>x.failed===0)
     save()
     console.log(tile,data.complete,data.rows.length)
     assert(data.complete)
