@@ -57,6 +57,15 @@ d.RegionProfile = {
     streetFurniture: { type: 'array' }, vegetation: { type: 'object' },
   },
 }
+// 04C-C1: experimental patch over a RegionProfile (kept out of the production profile; selected only by an explicit flag)
+d.RegionProfileVariant = {
+  type: 'object', required: ['$type', 'schemaVersion', 'id', 'baseProfileId', 'status', 'purpose', 'patches'],
+  properties: {
+    $type: { const: 'RegionProfileVariant' }, schemaVersion: { const: 1 }, id: { type: 'string', pattern: '^[a-z0-9-]+$' }, baseProfileId: str,
+    status: { enum: ['experiment', 'accepted', 'rejected'] }, purpose: str, flag: str, evidence: { $ref: '#/$defs/EvidenceRef' },
+    patches: { type: 'array', minItems: 1, items: { type: 'object', required: ['path', 'value'], properties: { path: { type: 'string', pattern: '^[A-Za-z0-9_.*-]+$' }, value: {}, note: str } } },
+  },
+}
 d.BuildingRecipe = {
   type: 'object',
   required: ['schemaVersion', 'geographicFeatureId', 'tileId', 'regionProfileId', 'styleProfileId', 'seed', 'generator', 'footprint', 'typology', 'module', 'storeys', 'roof', 'palette'],
@@ -94,7 +103,9 @@ d.AssetProvenance.properties.generation = {
     prompt: { type: 'string', description: 'Only when promptStatus is verbatim-record: the prompt exactly as recorded at generation time.' },
     requestedPrompt: { type: 'string', description: 'The prompt the project asked for (e.g. temple-pilot §4.1); not evidence of what was actually typed.' },
     requestedNegative: str,
-    generatedAt: str, dateStatus: enumOf('recorded', 'missing'),
+    generatedAt: str, dateStatus: { enum: ['recorded', 'c2pa-unverified', 'missing'], description: 'c2pa-unverified (04C-G2): generatedAt was read from a C2PA manifest embedded in the source file; its signature was not verified.' },
+    c2pa: { type: 'object', additionalProperties: false, required: ['manifestId', 'claimGenerator', 'signatureVerified'], description: 'Facts read from the C2PA manifest embedded in the source image (04C-G2).',
+      properties: { manifestId: str, claimGenerator: str, actions: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['action'], properties: { action: str, when: str } } }, signer: str, signatureVerified: bool, note: str } },
     firstSeen: { type: 'string', description: 'Earliest verifiable trace (e.g. commit), when the generation date is missing.' },
     referenceImages: enumOf('none', 'used', 'not-recorded'),
     note: str,
@@ -105,9 +116,9 @@ d.TextureAsset = {
   required: ['$type', 'schemaVersion', 'assetId', 'kind', 'status', 'provenanceId', 'styleProfileId', 'depicts', 'colorSpace', 'source', 'outputs', 'usage', 'review'],
   properties: {
     $type: { const: 'TextureAsset' }, schemaVersion: { const: 1 },
-    assetId: { type: 'string', pattern: '^p04-(tex|card)-[a-z0-9-]+-v[0-9]+$' },
+    assetId: { type: 'string', pattern: '^p04-(tex|card|trim|atlas)-[a-z0-9-]+-v[0-9]+$' },
     label: str,
-    kind: enumOf('tileable', 'strip', 'card'),
+    kind: { enum: ['tileable', 'strip', 'card', 'trim', 'atlas'], description: 'trim (04C-G2): sheet of cells cut from one source; atlas: cells from several TextureAssets (derivedFrom). Both clamp; cells are addressed by UV rect, one quad per module.' },
     status: enumOf('draft', 'ready', 'needs-regeneration', 'rejected'),
     provenanceId: str, styleProfileId: str,
     depicts: { enum: ['generic-regional-motif', 'documented-real-object'], description: 'AI-generated images may only be generic-regional-motif.' },
@@ -140,6 +151,30 @@ d.TextureAsset = {
         styleConsistency: enumOf('pass', 'pass-with-notes', 'fail'),
         minification: enumOf('pass', 'pass-with-notes', 'fail'),
         notes: { type: 'array', items: str }, reviewedBy: str, reviewedAt: str, metrics: { type: 'object' }, previews: { type: 'array', items: str },
+      },
+    },
+    derivedFrom: { type: 'array', items: { type: 'string', pattern: '^p04-(tex|card|trim|atlas)-[a-z0-9-]+-v[0-9]+$' }, description: 'Other TextureAssets whose pixels are composited into this one (04C-G2).' },
+    atlasLayout: {
+      type: 'object', additionalProperties: false, required: ['slotPx', 'paddingPx', 'paddingMode', 'maxMipLevel', 'mipFilter'],
+      description: 'Pixel layout of a trim / atlas near output (04C-G2). Slots are power-of-two squares aligned to their size, so box-filtered mips never mix slots down to maxMipLevel.',
+      properties: {
+        slotPx: int, paddingPx: int, paddingMode: { enum: ['wrap-u-clamp-v', 'wrap-u-per-cell-v', 'clamp'], description: 'wrap-u-per-cell-v: U wraps, V as given by cells[].padV' }, maxMipLevel: int,
+        mipFilter: enumOf('box', 'coverage-preserving'),
+        notes: { type: 'array', items: str },
+      },
+    },
+    cells: {
+      type: 'array',
+      items: {
+        type: 'object', additionalProperties: false, required: ['id', 'slot', 'content'],
+        properties: {
+          id: { type: 'string', pattern: '^[a-z0-9-]+$' }, label: str,
+          slot: { type: 'array', items: int, minItems: 4, maxItems: 4, description: '[x, y, w, h] px in the near output' },
+          content: { type: 'array', items: int, minItems: 4, maxItems: 4, description: '[x, y, w, h] px: the part a quad maps (UV rect); the rest of the slot is padding' },
+          sourceBox: { type: 'array', items: int, minItems: 4, maxItems: 4, description: '[x0, y0, x1, y1] px in the source image' },
+          derivedFrom: { type: 'array', items: str }, moduleM: pair, stretchV: bool, padV: enumOf('clamp', 'wrap', 'transparent'), tags: { type: 'array', items: str },
+          excluded: bool, mipAlphaScale: { type: 'array', items: num }, measured: { type: 'object' }, notes: { type: 'array', items: str },
+        },
       },
     },
     restrictions: { type: 'array', items: str }, knownIssues: { type: 'array', items: str },

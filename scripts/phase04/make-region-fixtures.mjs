@@ -23,6 +23,15 @@ write('invalid', 'region-palette-missing', 'Palette slot used by the generator i
 write('invalid', 'region-temple-spec', 'Temple module without temple proportions',
   [mutate(x => { delete x.typologies.temple.temple })], ['region.temple-spec'])
 
+// 04C-C1: RegionProfileVariant (experimental patches over a profile)
+const variant = JSON.parse(fs.readFileSync('data-src/phase04/region-variants/taiwan-subtropical-island-v1-arcade-v2.json', 'utf8'))
+const vmut = fn => { const x = structuredClone(variant); fn(x); return x }
+write('valid', 'region-variant-valid', 'Arcade v2 experiment patches the production profile without touching it', [variant])
+write('invalid', 'region-variant-base-unknown', 'Variant of a profile that does not exist', [vmut(x => { x.baseProfileId = 'no-such-profile' })], ['variant.base-unknown'])
+write('invalid', 'region-variant-path-missing', 'Patch path matches nothing (typo would silently do nothing)', [vmut(x => { x.patches[0].path = 'typologies.*.arcades.fit' })], ['variant.path-missing'])
+write('invalid', 'region-variant-id-collision', 'Variant reuses the production id (its recipes would pass as production recipes)', [vmut(x => { x.id = x.baseProfileId })], ['variant.id-collision'])
+write('invalid', 'region-variant-bad-fit', 'Unknown arcade fit rule', [vmut(x => { x.patches[0].value = 'always' })], ['region.unknown-arcade-fit'])
+
 // A recipe set built from synthetic GIS must never enter a recipe dataset, even with valid provenance.
 const mod = await loadRecipe()
 const recipes = generate(mod, syntheticInputs(), good, loadStyle('painted-coast-v1')).slice(0, 2)
@@ -33,4 +42,4 @@ const provenance = { $type: 'AssetProvenance', id: 'prov-fixture-synthetic', ass
 const set = { $type: 'BuildingRecipeSet', schemaVersion: 1, tileId: recipes[0].tileId, regionProfileId: good.id, styleProfileId: 'painted-coast-v1',
   generator: recipes[0].generator, provenanceId: provenance.id, recipes: Object.fromEntries(recipes.map(r => [r.geographicFeatureId, { $type: 'BuildingRecipe', ...r }])) }
 write('invalid', 'recipe-synthetic-in-dataset', 'Recipes generated from synthetic GIS submitted as a dataset', [provenance, set], ['evidence.synthetic-in-dataset'])
-console.log('region fixtures: 1 valid, 6 invalid')
+console.log('region fixtures: 2 valid, 10 invalid')

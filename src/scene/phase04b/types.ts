@@ -13,7 +13,7 @@ export type Railing='masonry'|'metal'|'enclosed'
 export type TypologySpec={
   label:string; module:'townhouse'|'shed'|'shelter'|'temple'
   storeys:Weighted<number>; roof:Weighted<RoofKind>; wallFinish:Weighted<string>
-  arcade:{probability:number;depthM:[number,number];requiresFrontage:boolean;minFrontM:number}
+  arcade:{probability:number;depthM:[number,number];requiresFrontage:boolean;minFrontM:number;fit?:'obb'|'frontage-depth'}
   balcony:{probability:number;depthM:[number,number];railing:Weighted<Railing>}
   groundFloor:Weighted<GroundFloor>
   grilles:number; airConditioners:[number,number]; waterTanks:[number,number]; stairHousing:number

@@ -1,0 +1,96 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-card-temple-door-v2",
+  "label": "廟門門板（門釘，替代 v1）",
+  "kind": "card",
+  "status": "rejected",
+  "provenanceId": "prov-p04c-p04-card-temple-door-v2",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-card-temple-door-v2.png",
+    "sha256": "73349e16a8c7f18742a06cb1721eb47761c810a94efde4059779798e1e7d6a82",
+    "size": [
+      887,
+      1774
+    ],
+    "format": "png",
+    "alpha": true
+  },
+  "processing": [],
+  "outputs": [],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "worldSizeM": [
+      1.2,
+      2.4
+    ],
+    "alphaMode": "opaque",
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "temple.front-door"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4
+  },
+  "review": {
+    "visual": "fail",
+    "seamless": "not-applicable",
+    "alphaEdges": "not-applicable",
+    "styleConsistency": "pass-with-notes",
+    "notes": [
+      "門板中央畫了一位戴冠、著甲、披帛的門神人物，違反 U-03 驗收「門釘門板；無人物、神祇、武器、文字、對聯、牌匾、廟名」。無文字、無兵器。",
+      "尺寸 887×1774，規格 1024×2048。",
+      "不是不透明 RGB：門板只佔畫布中央（不透明範圍 [143, 18, 742, 1755]），四周透明；左緣外側有紅色暈染。",
+      "門釘只有上下各 3 顆（規格 7×5 格狀門釘）。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C-G2 visual + metric acceptance; user acceptance pending)",
+    "reviewedAt": "2026-12-17",
+    "metrics": {
+      "size": [
+        887,
+        1774
+      ],
+      "alpha": {
+        "transparentPct": 32.42,
+        "opaque255Pct": 0.0,
+        "near240to254Pct": 65.73,
+        "faint1to15Pct": 1.33,
+        "mid16to223Pct": 0.43
+      },
+      "opaqueBox": [
+        143,
+        18,
+        742,
+        1755
+      ]
+    },
+    "previews": [
+      "artifacts/phase04c/04c-g2/validation/door-v2-review.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實建物、街屋或廟宇的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "不發佈到 public/。廟門維持 temple.ts 的幾何素面門＋門釘。"
+  ],
+  "regeneration": {
+    "reasons": [
+      "畫面主體是門神人物（人物／神祇），違反 U-03 內容要求。",
+      "尺寸 887×1774 低於 1024×2048。",
+      "透明背景、門板未填滿畫布；規格為不透明 RGB、門板填滿。"
+    ],
+    "prompt": "Front orthographic view of a single tall red lacquered wooden Taiwanese temple door leaf, portrait 1:2, the door leaf fills the entire image edge to edge with no background. A regular grid of round golden door studs, 7 rows by 5 columns, evenly spaced over the whole leaf; a pair of round bronze door-knocker rings at mid height; a thin carved gold border; small painted cloud and peony scroll bands at the very top and bottom only. The rest of the leaf is plain red lacquer with soft hand-painted brush texture. Flat even lighting, no cast shadows, no perspective, muted warm vermilion red, soft gouache in the style of a Japanese animated film background.",
+    "negative": "people, person, figure, face, deity, god, guardian, door god, warrior, armour, crown, robe, ribbons, animal, weapon, text, calligraphy, couplets, plaque, temple name, transparent background, margin around the door, frame of the wall, perspective, cast shadow, photorealistic",
+    "size": [
+      1024,
+      2048
+    ]
+  }
+}

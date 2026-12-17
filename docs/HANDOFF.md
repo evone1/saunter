@@ -12,6 +12,165 @@
 
 ---
 
+## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C-G2 P0 素材驗收、共用 LOD 圖集與遠景評估
+
+- **結果**：
+  - `p04-trim-ironwork-v1`、`p04-trim-window-framed-v1` 通過（附註），已發佈到 `public/assets/phase04/textures/p04-trim-*/`；
+  - `p04-card-temple-door-v2` 不通過（門神人物、尺寸、透明背景），`status: rejected`，未發佈。
+  - 詳見 [最終報告](phase-04c-g2-final-report.md)。
+- **沒有修改**：
+  - Codex 的分支、worktree、程序；
+  - `SceneCanvas.vue`、`islandScene.ts`、`src/scene/streaming/**`；
+  - 建造器與 `paint.ts`；
+  - **`public/assets/phase04/textures/manifest.json`**：`verify-e.mjs` 斷言恰好 7 筆，加入 trim 留給 Codex。
+- **新增／修改**：
+  - schema／`validate.mjs`／fixture 只增加檢查：trim／atlas 版面、`derivedFrom`、C2PA 日期；
+  - `scripts/phase04c/g2_process.py`；
+  - 紀錄 3 筆、provenance 3 筆；
+  - 合約 `data-src/phase04/textures/lod-trim-contract-v1.json`；
+  - `experiments/phase04c-g2/`（含 TS 草案 `lod-trims.contract.ts`）；
+  - `experiments/phase04c-g/{variants.ts（可選 G2 mapper，預設行為不變）, bench-build.mjs（A/B/C 合併規則與 --out）}`；
+  - 產物 `artifacts/phase04c/04c-g2/`。
+- **測試**：
+
+  | 檢查 | 結果 |
+  |---|---|
+  | validate | 39 筆、0 BLOCK |
+  | test-gate | 83/83 |
+  | test-overrides | 12/12 |
+  | test-region | 27/27 |
+  | test-chunks | 78/78 |
+  | verify-e | 通過 |
+  | scene:check | 11 scenes |
+  | build | OK |
+  | vue-tsc | 14（基準） |
+
+- **重點數字**：
+  - 最重分區街側俯瞰：48,001 → 12,113 面（LOD1）；
+  - 遠景欄杆：覆蓋率保持 mip 加 alphaTest 0.3，5–120 m 覆蓋率 0.98–1.08；
+  - 超過 16 calls 的分區：A 59、C＋M1 12、C3M 0、B 0（B 畫質不合格）。
+- **未驗證**：GPU 幀時間（只渲染靜態單幀，Codex Chrome 9253 當時閒置）、KTX2、C2PA 簽章。
+- **請 Codex 注意（接續清單見最終報告 §8）**：
+  1. 確認合約、RegionProfile／StyleProfile 提案 P-1／P-2、SceneChunk 提案 S-1／S-2。
+  2. 把 trim 加入 manifest，同時把 `verify-e` 的斷言改為 9 筆。
+  3. `paint.ts` 加入 `window-framed`、`ironwork` 角色，mip 只到第 6 級，鐵件 alphaTest 0.3。
+  4. 建造器 LOD1 分支依 `pickWindow`／`moduleQuads`；LOD0 維持 V2。
+  5. 先做 M1 金屬合併；仍超過 16 次時，與 Claude 協調遮罩圖集 v2（P-3）。
+- **使用者待辦**：
+  - U-03 重新生成門板；
+  - U-04 補窗型缺項與提示詞紀錄，並決定新窗在 60 m 的亮度差是否接受。
+- **程序**：本次啟動的 vite 5190、Chrome 9310 已關閉；沒有動 Codex 的 5183／9253。
+
+## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C-G 建築構件資產庫與 LOD 素材產線準備
+
+- **沒有修改**：
+  - Codex 的分支與 worktree（`codex/phase04c` 有未提交變更，只唯讀盤點）、04C-F 的鎖定檔案（`SceneCanvas.vue`、`islandScene.ts`）、`src/scene/streaming/**`；
+  - 建造器（`kit.ts`、`building.ts`、`temple.ts`、`paint.ts`）；
+  - `public/**`、schema、SceneChunk 契約、GIS、碰撞、POI。
+- **新增**：
+  - 文件：`docs/phase-04c-g-{asset-library,component-lod,texture-generation,cost-validation,progress}.md`；
+  - 原型：`experiments/phase04c-g/`（`variants.ts` 在實驗時包裝 `Kit.add`，建造器本身不改）；
+  - 腳本：`scripts/phase04c/g_inventory.py`；
+  - 產物：`artifacts/phase04c/04c-g/`（盤點、量測 JSON、比較圖 `bench/lod-compare.jpg`、`bench/lod-detail.jpg`）。
+- **修改**：`scripts/phase04c/kit-harness.mjs` 匯出 `componentOf()`（C2 的構件歸屬，結果不變）。
+- **測試**：
+
+  | 檢查 | 結果 |
+  |---|---|
+  | validate | 33 筆、0 BLOCK |
+  | test-gate | 71/71 |
+  | test-overrides | 12/12 |
+  | test-region | 27/27 |
+  | test-chunks | 78/78 |
+  | scene:check | 11 scenes |
+  | build | OK，實驗程式未進入 dist |
+  | vue-tsc | 14（基準） |
+
+  - 量測基準與 C2 相符：最重分區 109,924 面，全島 3,784／E1 2,991。
+  - GPU 只做 54 幀靜態截圖，執行前確認 Codex 程序閒置，**沒有做 FPS 測試**。
+- **給 Codex（恢復 04C-F1–F4 後可直接接續；全部是建議，未實作）**：
+  1. **先做、不需新素材，外觀不變**：
+     - 材質合併 M1（C3 已提）；
+     - `Kit.box` 帶立面外法向，略過朝牆內的面與 ≤ 0.01 m² 端面（V2）；
+     - 水塔改 10 段、無底蓋。
+
+     實測：像素差 0.00%；最重分區 109,924 → 68,384 面、頂點 13.84 → 8.61 MiB；全島每棟 3,784 → 2,480。可以直接對照 `experiments/phase04c-g/variants.ts`。
+  2. **LOD1 分區**（`buildTownhouse(..., {lod:1})`）：
+     - 窗框、窗台、鐵窗烘入有框窗戶 trim（取代玻璃圖集，同一批次）；
+     - 欄杆直柱改共用卡片 trim（與 beam、ridge 同一張圖集，M2）。
+
+     實測：最重分區 25,472 面、3.21 MiB；全島每棟 1,045 面；25 m 像素差 4.4%、60 m 1.0%。
+  3. **卡片的實測限制**：
+     - 片段數不減（9 m 多 2.5%）；
+     - 30 m 外 alpha-test 直條斷裂，即使用覆蓋率保持 mip，120 m 覆蓋率也只有 6%；
+     - 單獨成批時超標分區 14 → 65。
+
+     所以：近景鐵窗保留幾何；遠景用不透明圖集；卡片必須共用圖集。alpha-to-coverage 值得一試（未驗證）。
+  4. **契約草案**：分區新增 `detail1` 等級與逐級 estimate、預算；共用貼圖改為場景級參考計數。詳見 component-lod §6，需要雙方確認才動。
+  5. **素材**：P0 兩張待使用者生成（U-04）。在那之前，可以用 LOD0 幾何離線烘焙的過渡圖；這需要 schema 新增 `procedural-bake` 來源類型，並取得使用者同意。
+- **未完成／待決定**：
+  - Codex 確認 LOD 介面與契約草案；
+  - 使用者 U-03（門板）、U-04（P0 素材）。
+
+## 2026-12-17｜Claude Code｜claude/phase04c → develop｜04C-C1 騎樓實驗、C2 成本拆解、C3 預算複查、門板驗收規格
+
+- **沒有修改**：
+  - Codex 的分支、worktree、`src/scene/streaming/**`、`SceneCanvas.vue`、`islandScene.ts`；
+  - `kit.ts`、`building.ts`、`temple.ts`、`paint.ts`、`forecourt.ts`；
+  - GIS、足跡、道路、碰撞、POI、分區 ID 與所有權、`data-src/phase04/chunks/`、`public/**`。
+- **修改**：
+  - `src/scene/phase04b/{recipe,types}.ts`（Claude 規則層）：
+    - 新增 `arcade.fit`、`arcadeFits`、`frontageRuns`、`RecipeContext.rowKey?`；
+    - 預設行為不變，正式資料輸出與 11b4303 逐位元組相同（1919 棟），`GENERATOR_ID` 不變。
+  - schema 新增 `RegionProfileVariant`，validate 新增 `applyVariant`、`gateRegionVariant` 與 fixtures；
+  - 變體 `data-src/phase04/region-variants/taiwan-subtropical-island-v1-arcade-v2.json`（status `experiment`）。
+- **新增**：
+  - `scripts/phase04c/{kit-harness,arcade-eval,arcade-capture,cost-analysis,budget-review}.mjs`、`arcade_composite.py`；
+  - 開發用預覽頁 `scripts/phase04c/arcade-preview/`（不進 build）；
+  - `artifacts/phase04c/04c-c1|04c-c2|04c-c3/`；
+  - 報告 [C1](phase-04c-c1-arcade.md)、[C2](phase-04c-c2-cost.md)、[C3](phase-04c-c3-budget.md)；
+  - [asset-handoff](phase-04c-asset-handoff.md) 新增「現行 fallback 與替換驗收規格」。
+- **測試**：
+
+  | 檢查 | 結果 |
+  |---|---|
+  | vue-tsc | 14（基準） |
+  | build | OK |
+  | scene:check | 11 scenes |
+  | test-overrides | 12/12 |
+  | validate | 33 筆、0 BLOCK |
+  | test-chunks | 78/78 |
+  | test-gate | 71/71 |
+  | test-region | 27/27 |
+  | arcade-eval | 6/6 |
+
+  執行期未改，所以 UI QA 與 03E-4C 回歸沒有重跑；POI 未動。
+- **請 Codex 注意（全部是建議，沒有實作在你的模組）**：
+  1. **成本最大來源**：窗戶系統佔三角形 68.5%。最便宜的兩項如下，外觀不變：
+     - `Kit` 細構件去端面（E1）：−21%；
+     - 材質鍵合併（`metal-roof`→`metal-wall`、`beam`＋`ridge`）：draw call 超過 16 的分區 14 → 0。
+
+     LOD1 卡片（鐵窗、欄杆直條）需要新的 alpha 卡片素材，必須經 Asset Gate。分級表見 C2 §6。
+  2. **契約變更草案（C3 §5）**，需要你確認：
+     - 量測式 `cost` 模型、`estimate.vertexBytes`；
+     - `buildMs` 拆成 `workerMs`／`attachMs`；
+     - `geometryUploadBytesPerFrame`、`scene.vertexMB`；
+     - 閘門 `chunk.cost-stale`、`chunk.vertex-budget`。
+
+     **在你回覆前，Claude 不會改 `export-chunks.mjs`、schema 或索引。** `gpuTextureMB` 仍標示未驗證。
+  3. **騎樓 v2 執行期接線**（若要試用）：
+     - `index.ts` 在 `?phase04c-arcade=v2` 時套用變體（`applyVariant` 的 TS 版，或載入已套用的 profile），並呼叫 `frontageRuns(...)`，把 `rowKey` 傳入 `RecipeContext`。
+     - 建造器建議見 C1 §5：派對線共用柱或柱礎內縮。v2 有 44 對雙柱，相鄰柱礎在派對線上重疊 83 處。
+  4. **碰撞**：
+     - 騎樓仍被完整足跡碰撞擋住。這是既有限制，本次未改。
+     - collision proxy 設計見 C1 §4：一樓牆線加柱子小矩形，只在 v2 啟用，並以 1577 筆探針比對。
+     - 需要碰撞擁有者同意。
+  5. **門板**：維持拒絕。fallback 仍是 temple.ts 的幾何門。替換驗收表與新 ID `p04-card-temple-door-v2` 見 asset-handoff。
+     - 若要接卡片，建議 `panel()` 的角色加入 `'door'`。這是介面建議，未修改。
+- **未完成／待決定**：
+  - Codex 確認 C3 契約變更與建造器建議；
+  - 使用者 U-03 重新生成門板。
+
 ## 2026-12-16｜Codex｜codex/phase04c｜04C-F 實驗交付，效能未達標
 
 - 功能與證據留在 [c222e99 報告](https://github.com/evone1/saunter/blob/c222e99/docs/phase-04c-f-report.md)。656bcbc、1ba65c6、825068c、95986db 修改 streaming、islandScene、SceneCanvas、地表及建築接入，發佈 11 份索引。已納入 cfea16f 的重試規則。未動原始 GIS。僅協調文件進 develop。釋放兩個共用檔鎖。

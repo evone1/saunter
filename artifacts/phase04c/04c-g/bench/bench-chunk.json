@@ -1,0 +1,1313 @@
+{
+ "generatedBy": "experiments/phase04c-g/bench-build.mjs",
+ "tile": "3826-E184000-N2471000",
+ "chunkId": "3826-c125-E184750-N2471375",
+ "buildings": 30,
+ "target": "osm:way:679329442",
+ "bytesPerVertex": 44,
+ "repeat": 5,
+ "components": {
+  "grille": 29124,
+  "window-frame": 23544,
+  "balcony-railing": 17652,
+  "window-reveal": 9120,
+  "window-sill": 7104,
+  "water-tank": 6708,
+  "bands-plinth": 4200,
+  "parapet": 3168,
+  "walls": 2824,
+  "shutter": 2006,
+  "aircon": 1872,
+  "door": 760,
+  "pipes": 528,
+  "stair-housing": 504,
+  "other": 372,
+  "balcony": 336,
+  "roof-pitched": 140,
+  "roof-addition": 112,
+  "awning": 96,
+  "roof-flat": 78,
+  "sign": 48
+ },
+ "chunk": {
+  "full": {
+   "variant": "full",
+   "buildings": 30,
+   "triangles": 109924,
+   "vertices": 329772,
+   "vertexBytes": 14509968,
+   "drawCalls": 16,
+   "drawCallsM1": 15,
+   "drawCallsM2": 15,
+   "batches": [
+    "awning",
+    "brick",
+    "concrete",
+    "dark",
+    "glass",
+    "metal",
+    "metal-roof",
+    "metal-wall",
+    "ornament",
+    "plaster",
+    "stone",
+    "tile",
+    "tile-roof",
+    "trim",
+    "window",
+    "wood"
+   ],
+   "cards": 0,
+   "textures": 6,
+   "gpuBytes": 38972075,
+   "rows": [
+    {
+     "id": "osm:way:679329430",
+     "typology": "detached-house",
+     "triangles": 2102
+    },
+    {
+     "id": "osm:way:679329434",
+     "typology": "detached-house",
+     "triangles": 2862
+    },
+    {
+     "id": "osm:way:679329436",
+     "typology": "detached-house",
+     "triangles": 2334
+    },
+    {
+     "id": "osm:way:679329437",
+     "typology": "street-house",
+     "triangles": 2695
+    },
+    {
+     "id": "osm:way:679329438",
+     "typology": "street-house",
+     "triangles": 2564
+    },
+    {
+     "id": "osm:way:679329440",
+     "typology": "street-house",
+     "triangles": 3028
+    },
+    {
+     "id": "osm:way:679329441",
+     "typology": "street-house",
+     "triangles": 2638
+    },
+    {
+     "id": "osm:way:679329442",
+     "typology": "street-house",
+     "triangles": 9076
+    },
+    {
+     "id": "osm:way:679329444",
+     "typology": "street-house",
+     "triangles": 7350
+    },
+    {
+     "id": "osm:way:679329445",
+     "typology": "detached-house",
+     "triangles": 5204
+    },
+    {
+     "id": "osm:way:679329446",
+     "typology": "detached-house",
+     "triangles": 6492
+    },
+    {
+     "id": "osm:way:679329448",
+     "typology": "detached-house",
+     "triangles": 7706
+    },
+    {
+     "id": "osm:way:679329449",
+     "typology": "detached-house",
+     "triangles": 1690
+    },
+    {
+     "id": "osm:way:679329451",
+     "typology": "detached-house",
+     "triangles": 4844
+    },
+    {
+     "id": "osm:way:679329452",
+     "typology": "bungalow",
+     "triangles": 1098
+    },
+    {
+     "id": "osm:way:679329453",
+     "typology": "detached-house",
+     "triangles": 6006
+    },
+    {
+     "id": "osm:way:679329456",
+     "typology": "street-house",
+     "triangles": 5184
+    },
+    {
+     "id": "osm:way:679329457",
+     "typology": "street-house",
+     "triangles": 4042
+    },
+    {
+     "id": "osm:way:679329459",
+     "typology": "street-house",
+     "triangles": 1338
+    },
+    {
+     "id": "osm:way:679329460",
+     "typology": "street-house",
+     "triangles": 1266
+    },
+    {
+     "id": "osm:way:679329461",
+     "typology": "street-house",
+     "triangles": 2721
+    },
+    {
+     "id": "osm:way:679329463",
+     "typology": "street-house",
+     "triangles": 2852
+    },
+    {
+     "id": "osm:way:679329479",
+     "typology": "street-house",
+     "triangles": 2164
+    },
+    {
+     "id": "osm:way:679329480",
+     "typology": "street-house",
+     "triangles": 2416
+    },
+    {
+     "id": "osm:way:679329481",
+     "typology": "detached-house",
+     "triangles": 8110
+    },
+    {
+     "id": "osm:way:679329482",
+     "typology": "detached-house",
+     "triangles": 1606
+    },
+    {
+     "id": "osm:way:679329483",
+     "typology": "detached-house",
+     "triangles": 998
+    },
+    {
+     "id": "osm:way:679329485",
+     "typology": "detached-house",
+     "triangles": 1986
+    },
+    {
+     "id": "osm:way:679329486",
+     "typology": "detached-house",
+     "triangles": 6394
+    },
+    {
+     "id": "osm:way:679329487",
+     "typology": "detached-house",
+     "triangles": 1158
+    }
+   ],
+   "buildMs": 236.9
+  },
+  "e1": {
+   "variant": "e1",
+   "buildings": 30,
+   "triangles": 84372,
+   "vertices": 253116,
+   "vertexBytes": 11137104,
+   "drawCalls": 16,
+   "drawCallsM1": 15,
+   "drawCallsM2": 15,
+   "batches": [
+    "awning",
+    "brick",
+    "concrete",
+    "dark",
+    "glass",
+    "metal",
+    "metal-roof",
+    "metal-wall",
+    "ornament",
+    "plaster",
+    "stone",
+    "tile",
+    "tile-roof",
+    "trim",
+    "window",
+    "wood"
+   ],
+   "cards": 0,
+   "textures": 6,
+   "gpuBytes": 38972075,
+   "rows": [
+    {
+     "id": "osm:way:679329430",
+     "typology": "detached-house",
+     "triangles": 1642
+    },
+    {
+     "id": "osm:way:679329434",
+     "typology": "detached-house",
+     "triangles": 2378
+    },
+    {
+     "id": "osm:way:679329436",
+     "typology": "detached-house",
+     "triangles": 1762
+    },
+    {
+     "id": "osm:way:679329437",
+     "typology": "street-house",
+     "triangles": 2187
+    },
+    {
+     "id": "osm:way:679329438",
+     "typology": "street-house",
+     "triangles": 2076
+    },
+    {
+     "id": "osm:way:679329440",
+     "typology": "street-house",
+     "triangles": 2508
+    },
+    {
+     "id": "osm:way:679329441",
+     "typology": "street-house",
+     "triangles": 2206
+    },
+    {
+     "id": "osm:way:679329442",
+     "typology": "street-house",
+     "triangles": 6524
+    },
+    {
+     "id": "osm:way:679329444",
+     "typology": "street-house",
+     "triangles": 5338
+    },
+    {
+     "id": "osm:way:679329445",
+     "typology": "detached-house",
+     "triangles": 3884
+    },
+    {
+     "id": "osm:way:679329446",
+     "typology": "detached-house",
+     "triangles": 4904
+    },
+    {
+     "id": "osm:way:679329448",
+     "typology": "detached-house",
+     "triangles": 5646
+    },
+    {
+     "id": "osm:way:679329449",
+     "typology": "detached-house",
+     "triangles": 1442
+    },
+    {
+     "id": "osm:way:679329451",
+     "typology": "detached-house",
+     "triangles": 3540
+    },
+    {
+     "id": "osm:way:679329452",
+     "typology": "bungalow",
+     "triangles": 850
+    },
+    {
+     "id": "osm:way:679329453",
+     "typology": "detached-house",
+     "triangles": 4430
+    },
+    {
+     "id": "osm:way:679329456",
+     "typology": "street-house",
+     "triangles": 4152
+    },
+    {
+     "id": "osm:way:679329457",
+     "typology": "street-house",
+     "triangles": 3010
+    },
+    {
+     "id": "osm:way:679329459",
+     "typology": "street-house",
+     "triangles": 1154
+    },
+    {
+     "id": "osm:way:679329460",
+     "typology": "street-house",
+     "triangles": 1102
+    },
+    {
+     "id": "osm:way:679329461",
+     "typology": "street-house",
+     "triangles": 2125
+    },
+    {
+     "id": "osm:way:679329463",
+     "typology": "street-house",
+     "triangles": 2240
+    },
+    {
+     "id": "osm:way:679329479",
+     "typology": "street-house",
+     "triangles": 1816
+    },
+    {
+     "id": "osm:way:679329480",
+     "typology": "street-house",
+     "triangles": 1944
+    },
+    {
+     "id": "osm:way:679329481",
+     "typology": "detached-house",
+     "triangles": 6042
+    },
+    {
+     "id": "osm:way:679329482",
+     "typology": "detached-house",
+     "triangles": 1358
+    },
+    {
+     "id": "osm:way:679329483",
+     "typology": "detached-house",
+     "triangles": 862
+    },
+    {
+     "id": "osm:way:679329485",
+     "typology": "detached-house",
+     "triangles": 1586
+    },
+    {
+     "id": "osm:way:679329486",
+     "typology": "detached-house",
+     "triangles": 4658
+    },
+    {
+     "id": "osm:way:679329487",
+     "typology": "detached-house",
+     "triangles": 1006
+    }
+   ],
+   "buildMs": 242
+  },
+  "trim": {
+   "variant": "trim",
+   "buildings": 30,
+   "triangles": 68384,
+   "vertices": 205152,
+   "vertexBytes": 9026688,
+   "drawCalls": 16,
+   "drawCallsM1": 15,
+   "drawCallsM2": 15,
+   "batches": [
+    "awning",
+    "brick",
+    "concrete",
+    "dark",
+    "glass",
+    "metal",
+    "metal-roof",
+    "metal-wall",
+    "ornament",
+    "plaster",
+    "stone",
+    "tile",
+    "tile-roof",
+    "trim",
+    "window",
+    "wood"
+   ],
+   "cards": 0,
+   "textures": 6,
+   "gpuBytes": 38972075,
+   "rows": [
+    {
+     "id": "osm:way:679329430",
+     "typology": "detached-house",
+     "triangles": 1376
+    },
+    {
+     "id": "osm:way:679329434",
+     "typology": "detached-house",
+     "triangles": 1966
+    },
+    {
+     "id": "osm:way:679329436",
+     "typology": "detached-house",
+     "triangles": 1404
+    },
+    {
+     "id": "osm:way:679329437",
+     "typology": "street-house",
+     "triangles": 1801
+    },
+    {
+     "id": "osm:way:679329438",
+     "typology": "street-house",
+     "triangles": 1712
+    },
+    {
+     "id": "osm:way:679329440",
+     "typology": "street-house",
+     "triangles": 2110
+    },
+    {
+     "id": "osm:way:679329441",
+     "typology": "street-house",
+     "triangles": 1836
+    },
+    {
+     "id": "osm:way:679329442",
+     "typology": "street-house",
+     "triangles": 5110
+    },
+    {
+     "id": "osm:way:679329444",
+     "typology": "street-house",
+     "triangles": 4186
+    },
+    {
+     "id": "osm:way:679329445",
+     "typology": "detached-house",
+     "triangles": 3104
+    },
+    {
+     "id": "osm:way:679329446",
+     "typology": "detached-house",
+     "triangles": 3970
+    },
+    {
+     "id": "osm:way:679329448",
+     "typology": "detached-house",
+     "triangles": 4488
+    },
+    {
+     "id": "osm:way:679329449",
+     "typology": "detached-house",
+     "triangles": 1240
+    },
+    {
+     "id": "osm:way:679329451",
+     "typology": "detached-house",
+     "triangles": 2820
+    },
+    {
+     "id": "osm:way:679329452",
+     "typology": "bungalow",
+     "triangles": 714
+    },
+    {
+     "id": "osm:way:679329453",
+     "typology": "detached-house",
+     "triangles": 3486
+    },
+    {
+     "id": "osm:way:679329456",
+     "typology": "street-house",
+     "triangles": 3514
+    },
+    {
+     "id": "osm:way:679329457",
+     "typology": "street-house",
+     "triangles": 2442
+    },
+    {
+     "id": "osm:way:679329459",
+     "typology": "street-house",
+     "triangles": 966
+    },
+    {
+     "id": "osm:way:679329460",
+     "typology": "street-house",
+     "triangles": 912
+    },
+    {
+     "id": "osm:way:679329461",
+     "typology": "street-house",
+     "triangles": 1733
+    },
+    {
+     "id": "osm:way:679329463",
+     "typology": "street-house",
+     "triangles": 1852
+    },
+    {
+     "id": "osm:way:679329479",
+     "typology": "street-house",
+     "triangles": 1544
+    },
+    {
+     "id": "osm:way:679329480",
+     "typology": "street-house",
+     "triangles": 1588
+    },
+    {
+     "id": "osm:way:679329481",
+     "typology": "detached-house",
+     "triangles": 4842
+    },
+    {
+     "id": "osm:way:679329482",
+     "typology": "detached-house",
+     "triangles": 1114
+    },
+    {
+     "id": "osm:way:679329483",
+     "typology": "detached-house",
+     "triangles": 728
+    },
+    {
+     "id": "osm:way:679329485",
+     "typology": "detached-house",
+     "triangles": 1278
+    },
+    {
+     "id": "osm:way:679329486",
+     "typology": "detached-house",
+     "triangles": 3680
+    },
+    {
+     "id": "osm:way:679329487",
+     "typology": "detached-house",
+     "triangles": 868
+    }
+   ],
+   "buildMs": 221.8
+  },
+  "ribbon": {
+   "variant": "ribbon",
+   "buildings": 30,
+   "triangles": 54160,
+   "vertices": 162480,
+   "vertexBytes": 7149120,
+   "drawCalls": 16,
+   "drawCallsM1": 15,
+   "drawCallsM2": 15,
+   "batches": [
+    "awning",
+    "brick",
+    "concrete",
+    "dark",
+    "glass",
+    "metal",
+    "metal-roof",
+    "metal-wall",
+    "ornament",
+    "plaster",
+    "stone",
+    "tile",
+    "tile-roof",
+    "trim",
+    "window",
+    "wood"
+   ],
+   "cards": 0,
+   "textures": 6,
+   "gpuBytes": 38972075,
+   "rows": [
+    {
+     "id": "osm:way:679329430",
+     "typology": "detached-house",
+     "triangles": 1152
+    },
+    {
+     "id": "osm:way:679329434",
+     "typology": "detached-house",
+     "triangles": 1966
+    },
+    {
+     "id": "osm:way:679329436",
+     "typology": "detached-house",
+     "triangles": 1052
+    },
+    {
+     "id": "osm:way:679329437",
+     "typology": "street-house",
+     "triangles": 1617
+    },
+    {
+     "id": "osm:way:679329438",
+     "typology": "street-house",
+     "triangles": 1552
+    },
+    {
+     "id": "osm:way:679329440",
+     "typology": "street-house",
+     "triangles": 2110
+    },
+    {
+     "id": "osm:way:679329441",
+     "typology": "street-house",
+     "triangles": 1836
+    },
+    {
+     "id": "osm:way:679329442",
+     "typology": "street-house",
+     "triangles": 3074
+    },
+    {
+     "id": "osm:way:679329444",
+     "typology": "street-house",
+     "triangles": 2682
+    },
+    {
+     "id": "osm:way:679329445",
+     "typology": "detached-house",
+     "triangles": 2316
+    },
+    {
+     "id": "osm:way:679329446",
+     "typology": "detached-house",
+     "triangles": 3058
+    },
+    {
+     "id": "osm:way:679329448",
+     "typology": "detached-house",
+     "triangles": 3044
+    },
+    {
+     "id": "osm:way:679329449",
+     "typology": "detached-house",
+     "triangles": 1240
+    },
+    {
+     "id": "osm:way:679329451",
+     "typology": "detached-house",
+     "triangles": 2004
+    },
+    {
+     "id": "osm:way:679329452",
+     "typology": "bungalow",
+     "triangles": 554
+    },
+    {
+     "id": "osm:way:679329453",
+     "typology": "detached-house",
+     "triangles": 2466
+    },
+    {
+     "id": "osm:way:679329456",
+     "typology": "street-house",
+     "triangles": 3014
+    },
+    {
+     "id": "osm:way:679329457",
+     "typology": "street-house",
+     "triangles": 1806
+    },
+    {
+     "id": "osm:way:679329459",
+     "typology": "street-house",
+     "triangles": 966
+    },
+    {
+     "id": "osm:way:679329460",
+     "typology": "street-house",
+     "triangles": 912
+    },
+    {
+     "id": "osm:way:679329461",
+     "typology": "street-house",
+     "triangles": 1325
+    },
+    {
+     "id": "osm:way:679329463",
+     "typology": "street-house",
+     "triangles": 1556
+    },
+    {
+     "id": "osm:way:679329479",
+     "typology": "street-house",
+     "triangles": 1544
+    },
+    {
+     "id": "osm:way:679329480",
+     "typology": "street-house",
+     "triangles": 1380
+    },
+    {
+     "id": "osm:way:679329481",
+     "typology": "detached-house",
+     "triangles": 3678
+    },
+    {
+     "id": "osm:way:679329482",
+     "typology": "detached-house",
+     "triangles": 1114
+    },
+    {
+     "id": "osm:way:679329483",
+     "typology": "detached-house",
+     "triangles": 728
+    },
+    {
+     "id": "osm:way:679329485",
+     "typology": "detached-house",
+     "triangles": 1074
+    },
+    {
+     "id": "osm:way:679329486",
+     "typology": "detached-house",
+     "triangles": 2472
+    },
+    {
+     "id": "osm:way:679329487",
+     "typology": "detached-house",
+     "triangles": 868
+    }
+   ],
+   "buildMs": 190.5
+  },
+  "card": {
+   "variant": "card",
+   "buildings": 30,
+   "triangles": 47728,
+   "vertices": 143184,
+   "vertexBytes": 6300096,
+   "drawCalls": 17,
+   "drawCallsM1": 16,
+   "drawCallsM2": 16,
+   "batches": [
+    "awning",
+    "brick",
+    "concrete",
+    "dark",
+    "glass",
+    "ironwork",
+    "metal",
+    "metal-roof",
+    "metal-wall",
+    "ornament",
+    "plaster",
+    "stone",
+    "tile",
+    "tile-roof",
+    "trim",
+    "window",
+    "wood"
+   ],
+   "cards": 172,
+   "textures": 7,
+   "gpuBytes": 41768277,
+   "rows": [
+    {
+     "id": "osm:way:679329430",
+     "typology": "detached-house",
+     "triangles": 1066
+    },
+    {
+     "id": "osm:way:679329434",
+     "typology": "detached-house",
+     "triangles": 1966
+    },
+    {
+     "id": "osm:way:679329436",
+     "typology": "detached-house",
+     "triangles": 890
+    },
+    {
+     "id": "osm:way:679329437",
+     "typology": "street-house",
+     "triangles": 1533
+    },
+    {
+     "id": "osm:way:679329438",
+     "typology": "street-house",
+     "triangles": 1498
+    },
+    {
+     "id": "osm:way:679329440",
+     "typology": "street-house",
+     "triangles": 2110
+    },
+    {
+     "id": "osm:way:679329441",
+     "typology": "street-house",
+     "triangles": 1836
+    },
+    {
+     "id": "osm:way:679329442",
+     "typology": "street-house",
+     "triangles": 2124
+    },
+    {
+     "id": "osm:way:679329444",
+     "typology": "street-house",
+     "triangles": 1982
+    },
+    {
+     "id": "osm:way:679329445",
+     "typology": "detached-house",
+     "triangles": 1952
+    },
+    {
+     "id": "osm:way:679329446",
+     "typology": "detached-house",
+     "triangles": 2638
+    },
+    {
+     "id": "osm:way:679329448",
+     "typology": "detached-house",
+     "triangles": 2384
+    },
+    {
+     "id": "osm:way:679329449",
+     "typology": "detached-house",
+     "triangles": 1240
+    },
+    {
+     "id": "osm:way:679329451",
+     "typology": "detached-house",
+     "triangles": 1624
+    },
+    {
+     "id": "osm:way:679329452",
+     "typology": "bungalow",
+     "triangles": 480
+    },
+    {
+     "id": "osm:way:679329453",
+     "typology": "detached-house",
+     "triangles": 1992
+    },
+    {
+     "id": "osm:way:679329456",
+     "typology": "street-house",
+     "triangles": 2784
+    },
+    {
+     "id": "osm:way:679329457",
+     "typology": "street-house",
+     "triangles": 1514
+    },
+    {
+     "id": "osm:way:679329459",
+     "typology": "street-house",
+     "triangles": 966
+    },
+    {
+     "id": "osm:way:679329460",
+     "typology": "street-house",
+     "triangles": 912
+    },
+    {
+     "id": "osm:way:679329461",
+     "typology": "street-house",
+     "triangles": 1179
+    },
+    {
+     "id": "osm:way:679329463",
+     "typology": "street-house",
+     "triangles": 1460
+    },
+    {
+     "id": "osm:way:679329479",
+     "typology": "street-house",
+     "triangles": 1544
+    },
+    {
+     "id": "osm:way:679329480",
+     "typology": "street-house",
+     "triangles": 1284
+    },
+    {
+     "id": "osm:way:679329481",
+     "typology": "detached-house",
+     "triangles": 3158
+    },
+    {
+     "id": "osm:way:679329482",
+     "typology": "detached-house",
+     "triangles": 1114
+    },
+    {
+     "id": "osm:way:679329483",
+     "typology": "detached-house",
+     "triangles": 728
+    },
+    {
+     "id": "osm:way:679329485",
+     "typology": "detached-house",
+     "triangles": 980
+    },
+    {
+     "id": "osm:way:679329486",
+     "typology": "detached-house",
+     "triangles": 1922
+    },
+    {
+     "id": "osm:way:679329487",
+     "typology": "detached-house",
+     "triangles": 868
+    }
+   ],
+   "buildMs": 154.9
+  },
+  "atlas": {
+   "variant": "atlas",
+   "buildings": 30,
+   "triangles": 25472,
+   "vertices": 76416,
+   "vertexBytes": 3362304,
+   "drawCalls": 17,
+   "drawCallsM1": 16,
+   "drawCallsM2": 16,
+   "batches": [
+    "awning",
+    "brick",
+    "concrete",
+    "dark",
+    "glass",
+    "ironwork",
+    "metal",
+    "metal-roof",
+    "metal-wall",
+    "ornament",
+    "plaster",
+    "stone",
+    "tile",
+    "tile-roof",
+    "trim",
+    "window-framed",
+    "wood"
+   ],
+   "cards": 14,
+   "textures": 7,
+   "gpuBytes": 52953088,
+   "rows": [
+    {
+     "id": "osm:way:679329430",
+     "typology": "detached-house",
+     "triangles": 528
+    },
+    {
+     "id": "osm:way:679329434",
+     "typology": "detached-house",
+     "triangles": 866
+    },
+    {
+     "id": "osm:way:679329436",
+     "typology": "detached-house",
+     "triangles": 430
+    },
+    {
+     "id": "osm:way:679329437",
+     "typology": "street-house",
+     "triangles": 1077
+    },
+    {
+     "id": "osm:way:679329438",
+     "typology": "street-house",
+     "triangles": 998
+    },
+    {
+     "id": "osm:way:679329440",
+     "typology": "street-house",
+     "triangles": 1210
+    },
+    {
+     "id": "osm:way:679329441",
+     "typology": "street-house",
+     "triangles": 894
+    },
+    {
+     "id": "osm:way:679329442",
+     "typology": "street-house",
+     "triangles": 1194
+    },
+    {
+     "id": "osm:way:679329444",
+     "typology": "street-house",
+     "triangles": 1096
+    },
+    {
+     "id": "osm:way:679329445",
+     "typology": "detached-house",
+     "triangles": 768
+    },
+    {
+     "id": "osm:way:679329446",
+     "typology": "detached-house",
+     "triangles": 1200
+    },
+    {
+     "id": "osm:way:679329448",
+     "typology": "detached-house",
+     "triangles": 1032
+    },
+    {
+     "id": "osm:way:679329449",
+     "typology": "detached-house",
+     "triangles": 710
+    },
+    {
+     "id": "osm:way:679329451",
+     "typology": "detached-house",
+     "triangles": 516
+    },
+    {
+     "id": "osm:way:679329452",
+     "typology": "bungalow",
+     "triangles": 282
+    },
+    {
+     "id": "osm:way:679329453",
+     "typology": "detached-house",
+     "triangles": 822
+    },
+    {
+     "id": "osm:way:679329456",
+     "typology": "street-house",
+     "triangles": 1588
+    },
+    {
+     "id": "osm:way:679329457",
+     "typology": "street-house",
+     "triangles": 728
+    },
+    {
+     "id": "osm:way:679329459",
+     "typology": "street-house",
+     "triangles": 798
+    },
+    {
+     "id": "osm:way:679329460",
+     "typology": "street-house",
+     "triangles": 862
+    },
+    {
+     "id": "osm:way:679329461",
+     "typology": "street-house",
+     "triangles": 919
+    },
+    {
+     "id": "osm:way:679329463",
+     "typology": "street-house",
+     "triangles": 872
+    },
+    {
+     "id": "osm:way:679329479",
+     "typology": "street-house",
+     "triangles": 820
+    },
+    {
+     "id": "osm:way:679329480",
+     "typology": "street-house",
+     "triangles": 966
+    },
+    {
+     "id": "osm:way:679329481",
+     "typology": "detached-house",
+     "triangles": 1264
+    },
+    {
+     "id": "osm:way:679329482",
+     "typology": "detached-house",
+     "triangles": 622
+    },
+    {
+     "id": "osm:way:679329483",
+     "typology": "detached-house",
+     "triangles": 434
+    },
+    {
+     "id": "osm:way:679329485",
+     "typology": "detached-house",
+     "triangles": 618
+    },
+    {
+     "id": "osm:way:679329486",
+     "typology": "detached-house",
+     "triangles": 796
+    },
+    {
+     "id": "osm:way:679329487",
+     "typology": "detached-house",
+     "triangles": 562
+    }
+   ],
+   "buildMs": 94.5
+  },
+  "lod2": {
+   "variant": "lod2",
+   "buildings": 30,
+   "triangles": 372,
+   "vertices": 1116,
+   "vertexBytes": 49104,
+   "drawCalls": 5,
+   "drawCallsM1": 5,
+   "drawCallsM2": 5,
+   "batches": [
+    "brick",
+    "concrete",
+    "plaster",
+    "tile",
+    "tile-roof"
+   ],
+   "cards": 0,
+   "textures": 5,
+   "gpuBytes": 27787264,
+   "rows": [
+    {
+     "id": "osm:way:679329430",
+     "typology": "detached-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329434",
+     "typology": "detached-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329436",
+     "typology": "detached-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329437",
+     "typology": "street-house",
+     "triangles": 13
+    },
+    {
+     "id": "osm:way:679329438",
+     "typology": "street-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329440",
+     "typology": "street-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329441",
+     "typology": "street-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329442",
+     "typology": "street-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329444",
+     "typology": "street-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329445",
+     "typology": "detached-house",
+     "triangles": 16
+    },
+    {
+     "id": "osm:way:679329446",
+     "typology": "detached-house",
+     "triangles": 22
+    },
+    {
+     "id": "osm:way:679329448",
+     "typology": "detached-house",
+     "triangles": 22
+    },
+    {
+     "id": "osm:way:679329449",
+     "typology": "detached-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329451",
+     "typology": "detached-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329452",
+     "typology": "bungalow",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329453",
+     "typology": "detached-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329456",
+     "typology": "street-house",
+     "triangles": 40
+    },
+    {
+     "id": "osm:way:679329457",
+     "typology": "street-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329459",
+     "typology": "street-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329460",
+     "typology": "street-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329461",
+     "typology": "street-house",
+     "triangles": 13
+    },
+    {
+     "id": "osm:way:679329463",
+     "typology": "street-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329479",
+     "typology": "street-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329480",
+     "typology": "street-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329481",
+     "typology": "detached-house",
+     "triangles": 16
+    },
+    {
+     "id": "osm:way:679329482",
+     "typology": "detached-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329483",
+     "typology": "detached-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329485",
+     "typology": "detached-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329486",
+     "typology": "detached-house",
+     "triangles": 10
+    },
+    {
+     "id": "osm:way:679329487",
+     "typology": "detached-house",
+     "triangles": 10
+    }
+   ],
+   "buildMs": 218.1
+  }
+ }
+}

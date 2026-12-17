@@ -183,6 +183,33 @@ function gateRegionProfile(region, out) {
     if ((t.wallFinish ?? []).some(w => w.value === 'tile')) need.add('tileWall')
   }
   for (const k of need) if (!region.palettes?.[k]?.length) issue(out, 'block', 'region.palette-missing', `${region.id}: palette "${k}" is used by the generator but missing (would fall back to grey)`)
+  for (const [id, t] of Object.entries(types)) if (t.arcade?.fit !== undefined && !['obb', 'frontage-depth'].includes(t.arcade.fit)) issue(out, 'block', 'region.unknown-arcade-fit', `${region.id}/${id}: arcade.fit "${t.arcade.fit}"`)
+}
+
+/** Apply a RegionProfileVariant: dotted paths, '*' matches every key at that level. Returns { profile, missing }. */
+export function applyVariant(base, variant) {
+  const profile = structuredClone(base), missing = []
+  profile.id = variant.id
+  for (const { path: p, value } of variant.patches) {
+    const keys = p.split('.')
+    const walk = (node, i) => {
+      if (i === keys.length - 1) { if (node && typeof node === 'object' && (keys[i] in node || i > 0)) { node[keys[i]] = structuredClone(value); return 1 } return 0 }
+      const targets = keys[i] === '*' ? Object.values(node ?? {}) : node?.[keys[i]] !== undefined ? [node[keys[i]]] : []
+      return targets.reduce((s, t) => s + walk(t, i + 1), 0)
+    }
+    if (!walk(profile, 0)) missing.push(p)
+  }
+  return { profile, missing }
+}
+function gateRegionVariant(variant, ctx, out) {
+  const base = ctx.regionProfiles.get(variant.baseProfileId)
+  if (!base) { issue(out, 'block', 'variant.base-unknown', `${variant.id}: base profile ${variant.baseProfileId} not found`); return }
+  if (variant.id === base.id) issue(out, 'block', 'variant.id-collision', `${variant.id}: must not reuse the base id (recipes would look like production recipes)`)
+  const { profile, missing } = applyVariant(base, variant)
+  for (const p of missing) issue(out, 'block', 'variant.path-missing', `${variant.id}: patch path "${p}" matches nothing in ${base.id}`)
+  for (const e of schemaErrors(profile, 'RegionProfile')) issue(out, 'block', 'variant.invalid-result', `${variant.id}: ${e}`)
+  const sub = []; gateRegionProfile(profile, sub)
+  for (const i of sub) issue(out, i.level, i.code, `${variant.id} (patched): ${i.message}`)
 }
 
 function gateAsset(asset, ctx, out) {
@@ -248,7 +275,33 @@ export function inspectImage(buf) {
   return null
 }
 const sha256Of = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
-const WRAP_BY_KIND = { tileable: ['repeat', 'repeat'], strip: ['repeat', 'clamp'], card: ['clamp', 'clamp'] }
+const WRAP_BY_KIND = { tileable: ['repeat', 'repeat'], strip: ['repeat', 'clamp'], card: ['clamp', 'clamp'], trim: ['clamp', 'clamp'], atlas: ['clamp', 'clamp'] }
+// 04C-G2: trim / atlas layout. Cells sit in power-of-two slots aligned to their size, so a box-filtered mip level L keeps every
+// slot separate while slot / 2^L >= 1; bilinear filtering stays inside the slot while the padding at that level is >= 1 texel.
+function gateAtlas(t, out) {
+  const id = t.assetId, L = t.atlasLayout, cells = t.cells ?? []
+  const near = (t.outputs ?? []).find(o => o.role === 'near')
+  if ((t.kind === 'trim' || t.kind === 'atlas') && (!L || !cells.length)) { issue(out, 'block', 'atlas.layout-missing', `${id}: ${t.kind} needs atlasLayout and cells`); return }
+  if (t.kind === 'atlas' && !(t.derivedFrom ?? []).length) issue(out, 'block', 'atlas.derived-missing', `${id}: atlas without derivedFrom`)
+  if (!L) return
+  const pow2 = n => n > 0 && (n & (n - 1)) === 0
+  if (!pow2(L.slotPx)) issue(out, 'block', 'atlas.slot-unaligned', `${id}: slotPx ${L.slotPx} is not a power of two`)
+  if (L.paddingPx < 2 ** L.maxMipLevel) issue(out, 'block', 'atlas.mip-bleed', `${id}: paddingPx ${L.paddingPx} < 2^maxMipLevel (${2 ** L.maxMipLevel}); level ${L.maxMipLevel} would sample the neighbouring slot`)
+  if (L.slotPx / 2 ** L.maxMipLevel < 2) issue(out, 'block', 'atlas.mip-bleed', `${id}: maxMipLevel ${L.maxMipLevel} shrinks a ${L.slotPx} px slot below 2 texels`)
+  const seen = new Set()
+  for (const c of cells) {
+    if (seen.has(c.id)) issue(out, 'block', 'atlas.cell-duplicate', `${id}: cell id ${c.id} repeated`); seen.add(c.id)
+    const [x, y, w, h] = c.slot, [cx, cy, cw, ch] = c.content
+    if (w !== L.slotPx || h !== L.slotPx || x % L.slotPx || y % L.slotPx) issue(out, 'block', 'atlas.slot-unaligned', `${id}/${c.id}: slot ${c.slot} is not a ${L.slotPx} px square aligned to its size`)
+    if (near && (x + w > near.size[0] || y + h > near.size[1])) issue(out, 'block', 'atlas.cell-bounds', `${id}/${c.id}: slot ${c.slot} outside the ${near.size.join('x')} output`)
+    if (cx - x < L.paddingPx || cy - y < L.paddingPx || x + w - cx - cw < L.paddingPx || y + h - cy - ch < L.paddingPx)
+      issue(out, 'block', 'atlas.cell-bounds', `${id}/${c.id}: content ${c.content} leaves less than ${L.paddingPx} px padding inside slot ${c.slot}`)
+  }
+  for (let i = 0; i < cells.length; i++) for (let j = i + 1; j < cells.length; j++) {
+    const [ax, ay, aw, ah] = cells[i].slot, [bx, by, bw, bh] = cells[j].slot
+    if (ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah) issue(out, 'block', 'atlas.cell-overlap', `${id}: slots of ${cells[i].id} and ${cells[j].id} overlap`)
+  }
+}
 
 function gateTexture(t, ctx, out) {
   const id = t.assetId
@@ -267,6 +320,9 @@ function gateTexture(t, ctx, out) {
       if (g.promptStatus !== 'verbatim-record' && g.prompt) issue(out, 'block', 'provenance.prompt-claimed', `${id}: a prompt is given but promptStatus is ${g.promptStatus}; use requestedPrompt for the spec`)
       if (g.promptStatus !== 'verbatim-record') issue(out, 'warn', 'provenance.prompt-missing', `${id}: original prompt not recorded (${g.promptStatus})`)
       if (g.dateStatus === 'recorded' && !g.generatedAt) issue(out, 'block', 'provenance.date-claimed', `${id}: dateStatus recorded without generatedAt`)
+      if (g.dateStatus === 'c2pa-unverified' && !(g.generatedAt && g.c2pa?.manifestId)) issue(out, 'block', 'provenance.date-claimed', `${id}: dateStatus c2pa-unverified needs generatedAt and the c2pa manifest id it was read from`)
+      if (g.dateStatus === 'c2pa-unverified') issue(out, 'warn', 'provenance.date-unverified', `${id}: generation time ${g.generatedAt} read from an embedded C2PA manifest whose signature was not verified`)
+      if (g.c2pa?.signatureVerified) issue(out, 'warn', 'provenance.c2pa-verified-claim', `${id}: c2pa.signatureVerified true - keep the verification report with the record`)
       if (g.dateStatus === 'missing') issue(out, 'warn', 'provenance.date-missing', `${id}: generation date not recorded${g.firstSeen ? ` (first seen ${g.firstSeen})` : ''}`)
     }
   }
@@ -302,8 +358,15 @@ function gateTexture(t, ctx, out) {
     if (!(t.outputs ?? []).some(o => o.role === 'near')) issue(out, 'block', 'texture.no-output', `${id}: ready without a near output`)
     if (!t.review?.reviewedBy || !prov?.reviewedBy) issue(out, 'block', 'review.missing', `${id}: ready requires review.reviewedBy and provenance.reviewedBy`)
     if (t.review?.visual === 'fail' || t.review?.styleConsistency === 'fail') issue(out, 'block', 'review.failed', `${id}: ready but the visual review failed`)
-    if (t.kind !== 'card' && t.review?.seamless !== 'pass') issue(out, 'block', 'texture.seam-unverified', `${id}: ${t.kind} texture must have review.seamless = pass`)
+    const tiles = t.kind === 'tileable' || t.kind === 'strip' || String(t.atlasLayout?.paddingMode).startsWith('wrap-u')
+    if (tiles && t.review?.seamless !== 'pass') issue(out, 'block', 'texture.seam-unverified', `${id}: ${t.kind} texture${t.atlasLayout ? ' with modules repeating in U' : ''} must have review.seamless = pass`)
     if (t.usage?.alphaMode !== 'opaque' && t.review?.alphaEdges !== 'pass') issue(out, 'block', 'texture.alpha-unverified', `${id}: transparent card must have review.alphaEdges = pass`)
+  }
+  gateAtlas(t, out)
+  for (const d of t.derivedFrom ?? []) {
+    const src = ctx.textureById?.get(d)
+    if (!src) issue(out, 'block', 'texture.derived-unknown', `${id}: derivedFrom ${d} is not a TextureAsset in this bundle`)
+    else if (t.status === 'ready' && src.status !== 'ready') issue(out, 'block', 'texture.derived-not-ready', `${id}: ready but derives from ${d} (${src.status})`)
   }
   if ((t.status === 'needs-regeneration' || t.status === 'rejected') && !t.regeneration) issue(out, 'block', 'texture.regeneration-missing', `${id}: ${t.status} needs regeneration.reasons and a new prompt`)
 }
@@ -353,7 +416,7 @@ function gateChunkIndex(x, ctx, out) {
 }
 
 // ---------------------------------------------------------------- bundles
-const FOLDER_TYPES = { 'texture-assets': 'TextureAsset', 'region-profiles': 'RegionProfile', 'style-profiles': 'StyleProfile', provenance: 'AssetProvenance', 'reconstruction-assets': 'ReconstructionAsset',
+const FOLDER_TYPES = { 'texture-assets': 'TextureAsset', 'region-profiles': 'RegionProfile', 'region-variants': 'RegionProfileVariant', 'style-profiles': 'StyleProfile', provenance: 'AssetProvenance', 'reconstruction-assets': 'ReconstructionAsset',
   'scene-objects': 'SceneObject', 'street-segments': 'StreetSegment', observations: 'SemanticObservation', 'camera-poses': 'CameraPose', images: 'StreetImageRecord',
   chunks: 'SceneChunk', 'building-appearances': 'BuildingRecipeSet' }
 
@@ -361,6 +424,10 @@ const FOLDER_TYPES = { 'texture-assets': 'TextureAsset', 'region-profiles': 'Reg
 export function validateBundle(records, resolve = p => path.resolve(ROOT, p)) {
   const results = []
   const provenanceById = new Map(records.filter(r => r.type === 'AssetProvenance').map(r => [r.record.id, r.record]))
+  const textureById = new Map(records.filter(r => r.type === 'TextureAsset').map(r => [r.record.assetId, r.record]))
+  // variants may patch a profile from the real tree even when validated alone (fixtures)
+  const regionProfiles = new Map(loadPath(path.join(ROOT, 'data-src/phase04/region-profiles')).map(r => [r.record.id, r.record]))
+  for (const r of records) if (r.type === 'RegionProfile') regionProfiles.set(r.record.id, r.record)
   const ids = new Map()
   for (const { type, record, source, previous } of records) {
     const out = []
@@ -370,9 +437,10 @@ export function validateBundle(records, resolve = p => path.resolve(ROOT, p)) {
     if (id !== undefined) { if (ids.has(idKey)) issue(out, 'block', 'id.duplicate', `${type} id "${id}" also in ${ids.get(idKey)}`); else ids.set(idKey, source) }
     if (type === 'AssetProvenance') gateProvenance(record, { assetKind: record.assetKind }, out)
     if (type === 'ReconstructionAsset') gateAsset(record, { provenanceById, resolve }, out)
-    if (type === 'TextureAsset') gateTexture(record, { provenanceById, resolve }, out)
+    if (type === 'TextureAsset') gateTexture(record, { provenanceById, textureById, resolve }, out)
     if (type === 'SceneChunkIndex') gateChunkIndex(record, { resolve }, out)
     if (type === 'RegionProfile') gateRegionProfile(record, out)
+    if (type === 'RegionProfileVariant') gateRegionVariant(record, { regionProfiles }, out)
     if (type === 'BuildingRecipeSet') {
       const prov = provenanceById.get(record.provenanceId)
       if (!prov) issue(out, 'block', 'provenance.unknown', `recipe set ${record.tileId}: provenance ${record.provenanceId} not found`)

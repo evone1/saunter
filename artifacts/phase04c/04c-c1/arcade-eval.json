@@ -1,0 +1,207 @@
+{
+ "generatedBy": "scripts/phase04c/arcade-eval.mjs",
+ "variant": "taiwan-subtropical-island-v1-arcade-v2",
+ "tiles": 11,
+ "v1": {
+  "arcades": 56,
+  "byTypology": {
+   "street-house": 40,
+   "large-block": 3,
+   "shophouse": 9,
+   "guesthouse": 4
+  },
+  "byFront": {
+   "<15": 26,
+   ">=15": 7,
+   "<9": 19,
+   "<6": 4
+  }
+ },
+ "v2": {
+  "arcades": 134,
+  "byTypology": {
+   "street-house": 114,
+   "large-block": 7,
+   "shophouse": 11,
+   "guesthouse": 2
+  },
+  "byFront": {
+   "<6": 75,
+   ">=15": 14,
+   "<15": 22,
+   "<9": 18,
+   "<4": 5
+  }
+ },
+ "buildings": 1919,
+ "eligible": 639,
+ "eligibleByTypology": {
+  "large-block": 153,
+  "street-house": 423,
+  "shophouse": 33,
+  "guesthouse": 30
+ },
+ "v2Rejected": {
+  "row-not-selected-or-party-front": 137,
+  "setback>=9m": 105,
+  "no-room-or-oblique": 99,
+  "complex-footprint": 159,
+  "front<minFront": 5
+ },
+ "dropped": {
+  "row-decision (run key)": 24,
+  "oblique-or-shallow (v1 geometry overhang)": 13
+ },
+ "rows": {
+  "total": 63,
+  "mixed": 26,
+  "mixedReasons": {
+   "setback>=9m": 16,
+   "other-street-line-or-row-roll": 14,
+   "no-room-or-oblique": 36,
+   "complex-footprint": 5,
+   "front<minFront": 2
+  }
+ },
+ "doublePiers": {
+  "count": 44,
+  "sample": [
+   [
+    "osm:way:690060965",
+    "osm:way:690060967"
+   ],
+   [
+    "osm:way:674668484",
+    "osm:way:674668485"
+   ],
+   [
+    "osm:way:679329459",
+    "osm:way:679329460"
+   ],
+   [
+    "osm:way:679329460",
+    "osm:way:679329461"
+   ],
+   [
+    "osm:way:679329461",
+    "osm:way:679329463"
+   ]
+  ]
+ },
+ "triangles": {
+  "arcadeBuildings": 134,
+  "v1": 423667,
+  "v2": 426573,
+  "deltaPerBuilding": 22
+ },
+ "geometry": {
+  "v1": {
+   "buildings": 56,
+   "outside": 16,
+   "maxOverhangM": 2.071,
+   "intrusions": [
+    [
+     "osm:way:674681608",
+     1.89
+    ],
+    [
+     "osm:way:685724527",
+     0.38
+    ],
+    [
+     "osm:way:701953156",
+     2.07
+    ],
+    [
+     "osm:way:701956330",
+     0.51
+    ],
+    [
+     "osm:way:701956344",
+     0.52
+    ]
+   ],
+   "maxIntrusionM": 2.071,
+   "worst": [
+    [
+     "osm:way:701953156",
+     2.07
+    ],
+    [
+     "osm:way:674681608",
+     1.89
+    ],
+    [
+     "osm:way:701956344",
+     1.66
+    ],
+    [
+     "osm:way:685724531",
+     1.05
+    ],
+    [
+     "osm:way:701956330",
+     0.51
+    ],
+    [
+     "osm:way:684298412",
+     0.42
+    ],
+    [
+     "osm:way:685724527",
+     0.38
+    ],
+    [
+     "osm:way:674681609",
+     0.33
+    ]
+   ],
+   "plinthOverlaps": 22
+  },
+  "v2": {
+   "buildings": 134,
+   "outside": 18,
+   "maxOverhangM": 0.135,
+   "intrusions": [],
+   "maxIntrusionM": 0.135,
+   "worst": [
+    [
+     "osm:way:685724535",
+     0.14
+    ],
+    [
+     "osm:way:674681572",
+     0.13
+    ],
+    [
+     "osm:way:685724543",
+     0.13
+    ],
+    [
+     "osm:way:685724517",
+     0.12
+    ],
+    [
+     "osm:way:701956342",
+     0.12
+    ],
+    [
+     "osm:way:679329459",
+     0.11
+    ],
+    [
+     "osm:way:674668484",
+     0.1
+    ],
+    [
+     "osm:way:728215535",
+     0.1
+    ]
+   ],
+   "plinthOverlaps": 83
+  }
+ },
+ "checks": {
+  "fieldDiffs": 0
+ }
+}

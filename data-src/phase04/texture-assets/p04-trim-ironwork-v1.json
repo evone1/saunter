@@ -1,0 +1,632 @@
+{
+  "$type": "TextureAsset",
+  "schemaVersion": 1,
+  "assetId": "p04-trim-ironwork-v1",
+  "label": "鐵窗、欄杆、花格 trim（6 種模組）",
+  "kind": "trim",
+  "status": "ready",
+  "provenanceId": "prov-p04c-p04-trim-ironwork-v1",
+  "styleProfileId": "painted-coast-v1",
+  "depicts": "generic-regional-motif",
+  "colorSpace": "srgb",
+  "source": {
+    "path": "data-src/phase04/images/incoming/p04-trim-ironwork-v1.png",
+    "sha256": "a340f5bbea1aa05e98828f7978bdef1a33447a63efb6efe456ea15298aef2171",
+    "size": [
+      1254,
+      1254
+    ],
+    "format": "png",
+    "alpha": true
+  },
+  "processing": [
+    {
+      "step": "segment",
+      "params": {
+        "panels": 6,
+        "method": "connected components of alpha > 127, row-major"
+      }
+    },
+    {
+      "step": "alpha-cleanup",
+      "params": {
+        "pixelsDropped": 220277,
+        "pixelsSnapped": 328597,
+        "specksRemoved": 39
+      },
+      "note": "body alpha was 238-252 (would read slightly see-through); faint 1-15 haze in the openings and isolated specks removed"
+    },
+    {
+      "step": "period-crop",
+      "params": {
+        "cut": "centres of the outermost vertical posts",
+        "rows": "tight to alpha >= 128"
+      },
+      "note": "panels are framed modules, not edge-to-edge strips; cutting through the end posts makes repeated modules share one post"
+    },
+    {
+      "step": "colour-bleed",
+      "params": {
+        "known": "alpha >= 128",
+        "iterations": 48
+      },
+      "note": "RGB under soft and transparent pixels = nearest opaque colour (no halo in filtering or mips)"
+    },
+    {
+      "step": "atlas-pack",
+      "params": {
+        "size": [
+          2048,
+          1024
+        ],
+        "slotPx": 512,
+        "contentFitPx": 384,
+        "paddingPx": 64,
+        "padding": "wrap U; V wrap (grille-hbar) or transparent",
+        "resize": "lanczos per channel"
+      }
+    },
+    {
+      "step": "coverage-mips",
+      "params": {
+        "alphaTest": 0.5,
+        "levels": 6,
+        "method": "per cell alpha scale restoring level-0 coverage (binary search)"
+      },
+      "note": "far output = level 1 with the scale applied; levels 2..6 scales stored in cells[].mipAlphaScale"
+    },
+    {
+      "step": "encode",
+      "params": {
+        "format": "webp",
+        "quality": 90,
+        "alphaQuality": 100,
+        "exact": true
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "role": "near",
+      "path": "public/assets/phase04/textures/p04-trim-ironwork-v1/base-color.webp",
+      "sha256": "f803072b0ee4058d7659cec1488e206551e4612dc5d6547e2f8896fb0a76b83c",
+      "size": [
+        2048,
+        1024
+      ],
+      "format": "webp",
+      "alpha": true,
+      "bytes": 207712
+    },
+    {
+      "role": "far",
+      "path": "public/assets/phase04/textures/p04-trim-ironwork-v1/base-color-far.webp",
+      "sha256": "06f402a1449fd5bed884a7cb41520d144a7ff89a2eccb2dbddb9e3b829f6dbdc",
+      "size": [
+        1024,
+        512
+      ],
+      "format": "webp",
+      "alpha": true,
+      "bytes": 96508
+    }
+  ],
+  "usage": {
+    "wrapS": "clamp",
+    "wrapT": "clamp",
+    "alphaMode": "alpha-test",
+    "alphaTest": 0.5,
+    "colorMultiplier": "#ffffff",
+    "surfaces": [
+      "townhouse.window-grille (LOD1, via window trim composites)",
+      "townhouse.balcony-railing (LOD1 card)",
+      "townhouse.decorative-grille (LOD0/LOD1 card)",
+      "townhouse.breeze-block-parapet (LOD0/LOD1 card)"
+    ],
+    "mipmaps": true,
+    "anisotropy": 4,
+    "nearFar": {
+      "near": "base-color.webp：LOD0 卡片、LOD1 近端（< 約 90 m）",
+      "far": "base-color-far.webp：半解析度＝mip level 1；低畫質設定或只用 LOD1（≥ 40 m）時可只載入 far"
+    },
+    "notes": [
+      "一個模組一個 quad（2 面），UV 對應 cells[].content；不要用 RepeatWrapping（圖集內不能平鋪）。",
+      "雙面（DoubleSide）、可寫深度、不需排序；有 MSAA 時可開 alphaToCoverage。"
+    ]
+  },
+  "atlasLayout": {
+    "slotPx": 512,
+    "paddingPx": 64,
+    "paddingMode": "wrap-u-per-cell-v",
+    "maxMipLevel": 6,
+    "mipFilter": "coverage-preserving",
+    "notes": [
+      "slots 512 px aligned to their size; content fitted in 384 px (aspect kept); padding ≥ 64 px → bleed-free to mip level 6 (slot 8 px, padding 1 px)",
+      "runtime must cap the chain at maxMipLevel (WebGL2: upload levels 0..maxMipLevel via texture.mipmaps, or TEXTURE_MAX_LEVEL)"
+    ]
+  },
+  "cells": [
+    {
+      "id": "grille-vbar",
+      "label": "直條鐵窗",
+      "slot": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        118,
+        64,
+        276,
+        384
+      ],
+      "moduleM": [
+        0.75,
+        1.4
+      ],
+      "stretchV": true,
+      "padV": "transparent",
+      "sourceBox": [
+        62,
+        164,
+        356,
+        573
+      ],
+      "mipAlphaScale": [
+        1.306,
+        1.0,
+        1.0,
+        1.0,
+        1.128,
+        1.157
+      ],
+      "measured": {
+        "modulePx": [
+          294,
+          409
+        ],
+        "seamMismatchPct": 0.98,
+        "seamStepRatio": 0.2,
+        "edgeWidthPxBefore": 1.57,
+        "edgeWidthPxAfter": 1.35,
+        "alphaBefore": {
+          "transparentPct": 41.33,
+          "opaque255Pct": 0.28,
+          "near240to254Pct": 29.16,
+          "faint1to15Pct": 21.68,
+          "mid16to223Pct": 6.48
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 32588,
+          "pixelsSnapped": 45444,
+          "specksRemoved": 0
+        },
+        "meanRGB": [
+          85,
+          97,
+          83
+        ],
+        "barPx": 15.0,
+        "pitchPx": 49.5,
+        "barToPitch": 0.303,
+        "specBarToPitch": 0.176,
+        "barWidthMAtSpecPitch": 0.0379,
+        "barDeviationPct": 72.2,
+        "pitches": 6
+      },
+      "notes": [
+        "用途：LOD1 (baked into window trim); not for LOD0 cards；規格：22 mm bars, ~125 mm pitch",
+        "直條寬／間距 0.303（規格 0.176，+72.2%）：以規格間距 0.125 m 設 UV 時，條寬約 38 mm。超出 ±20%，只准用於 LOD1（≥ 40 m）。"
+      ]
+    },
+    {
+      "id": "grille-hbar",
+      "label": "橫條鐵窗",
+      "slot": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        576,
+        126,
+        384,
+        260
+      ],
+      "moduleM": [
+        0.67,
+        0.44
+      ],
+      "stretchV": false,
+      "padV": "wrap",
+      "sourceBox": [
+        442,
+        241,
+        803,
+        485
+      ],
+      "mipAlphaScale": [
+        1.068,
+        1.0,
+        1.173,
+        1.0,
+        1.464,
+        1.462
+      ],
+      "measured": {
+        "modulePx": [
+          361,
+          244
+        ],
+        "seamMismatchPct": 0.0,
+        "seamStepRatio": 0.0,
+        "edgeWidthPxBefore": 1.76,
+        "edgeWidthPxAfter": 1.26,
+        "alphaBefore": {
+          "transparentPct": 38.81,
+          "opaque255Pct": 0.14,
+          "near240to254Pct": 27.23,
+          "faint1to15Pct": 26.3,
+          "mid16to223Pct": 6.37
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 33749,
+          "pixelsSnapped": 36408,
+          "specksRemoved": 3
+        },
+        "meanRGB": [
+          84,
+          96,
+          83
+        ],
+        "barPx": 16.0,
+        "pitchPx": 59.2,
+        "barToPitch": 0.27,
+        "specBarToPitch": 0.227,
+        "barWidthMAtSpecPitch": 0.0297,
+        "barDeviationPct": 18.8,
+        "pitches": 4,
+        "verticalRepeatHint": "4 pitches per module (cut at outer bar centres): repeat round(openingHeight / 0.44) times in V",
+        "seamMismatchPctV": 0.0
+      },
+      "notes": [
+        "用途：LOD1 (baked into window trim); not for LOD0 cards；規格：25 mm flat bars, ~110 mm pitch",
+        "直條寬／間距 0.27（規格 0.227，+18.8%）：以規格間距 0.11 m 設 UV 時，條寬約 30 mm。超出 ±20%，只准用於 LOD1（≥ 40 m）。"
+      ]
+    },
+    {
+      "id": "grille-floral",
+      "label": "傳統窗花（五瓣花）",
+      "slot": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1120,
+        64,
+        319,
+        384
+      ],
+      "moduleM": [
+        1.163,
+        1.4
+      ],
+      "stretchV": false,
+      "padV": "transparent",
+      "sourceBox": [
+        875,
+        169,
+        1204,
+        565
+      ],
+      "mipAlphaScale": [
+        1.126,
+        1.008,
+        1.214,
+        1.0,
+        1.133,
+        1.462
+      ],
+      "measured": {
+        "modulePx": [
+          329,
+          396
+        ],
+        "seamMismatchPct": 0.0,
+        "seamStepRatio": 0.16,
+        "edgeWidthPxBefore": 1.65,
+        "edgeWidthPxAfter": 1.4,
+        "alphaBefore": {
+          "transparentPct": 42.93,
+          "opaque255Pct": 0.27,
+          "near240to254Pct": 24.44,
+          "faint1to15Pct": 24.85,
+          "mid16to223Pct": 6.08
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 38326,
+          "pixelsSnapped": 39892,
+          "specksRemoved": 2
+        },
+        "meanRGB": [
+          81,
+          93,
+          78
+        ]
+      },
+      "notes": [
+        "用途：LOD0 card with geometric frame; LOD1 card；規格：0.6-0.8 m period"
+      ]
+    },
+    {
+      "id": "rail-vbar",
+      "label": "直條欄杆",
+      "slot": [
+        1536,
+        0,
+        512,
+        512
+      ],
+      "content": [
+        1633,
+        64,
+        317,
+        384
+      ],
+      "moduleM": [
+        0.84,
+        0.9
+      ],
+      "stretchV": true,
+      "padV": "transparent",
+      "sourceBox": [
+        48,
+        730,
+        360,
+        1108
+      ],
+      "mipAlphaScale": [
+        1.061,
+        1.111,
+        1.062,
+        1.014,
+        1.206,
+        1.434
+      ],
+      "measured": {
+        "modulePx": [
+          312,
+          378
+        ],
+        "seamMismatchPct": 0.26,
+        "seamStepRatio": 0.03,
+        "edgeWidthPxBefore": 1.55,
+        "edgeWidthPxAfter": 1.3,
+        "alphaBefore": {
+          "transparentPct": 37.22,
+          "opaque255Pct": 0.35,
+          "near240to254Pct": 27.11,
+          "faint1to15Pct": 28.12,
+          "mid16to223Pct": 6.14
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 40351,
+          "pixelsSnapped": 40432,
+          "specksRemoved": 4
+        },
+        "meanRGB": [
+          87,
+          100,
+          87
+        ],
+        "barPx": 13.0,
+        "pitchPx": 52.0,
+        "barToPitch": 0.25,
+        "specBarToPitch": 0.157,
+        "barWidthMAtSpecPitch": 0.035,
+        "barDeviationPct": 59.1,
+        "pitches": 6,
+        "topRailPx": 24,
+        "contentNoTopRail": [
+          1633,
+          88,
+          317,
+          360
+        ]
+      },
+      "notes": [
+        "用途：LOD1 card；規格：22 mm posts, ~140 mm pitch, no handrail",
+        "直條寬／間距 0.25（規格 0.157，+59.1%）：以規格間距 0.14 m 設 UV 時，條寬約 35 mm。超出 ±20%，只准用於 LOD1（≥ 40 m）。",
+        "圖中含上扶手（規格要求不畫）。幾何已有扶手時改用 measured.contentNoTopRail 的 UV 範圍。"
+      ]
+    },
+    {
+      "id": "rail-castiron",
+      "label": "鑄鐵花欄",
+      "slot": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        80,
+        576,
+        351,
+        384
+      ],
+      "moduleM": [
+        0.822,
+        0.9
+      ],
+      "stretchV": false,
+      "padV": "transparent",
+      "sourceBox": [
+        446,
+        727,
+        795,
+        1109
+      ],
+      "mipAlphaScale": [
+        1.0,
+        1.032,
+        1.0,
+        1.0,
+        1.031,
+        1.083
+      ],
+      "measured": {
+        "modulePx": [
+          349,
+          382
+        ],
+        "seamMismatchPct": 0.26,
+        "seamStepRatio": 0.04,
+        "edgeWidthPxBefore": 1.8,
+        "edgeWidthPxAfter": 1.62,
+        "alphaBefore": {
+          "transparentPct": 27.7,
+          "opaque255Pct": 0.1,
+          "near240to254Pct": 36.74,
+          "faint1to15Pct": 25.37,
+          "mid16to223Pct": 7.97
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 41581,
+          "pixelsSnapped": 63695,
+          "specksRemoved": 11
+        },
+        "meanRGB": [
+          86,
+          100,
+          87
+        ],
+        "topRailPx": 21,
+        "contentNoTopRail": [
+          80,
+          597,
+          351,
+          363
+        ]
+      },
+      "notes": [
+        "用途：LOD0 card, LOD1 card；規格：0.6-0.9 m period, no handrail",
+        "圖中含上扶手（規格要求不畫）。幾何已有扶手時改用 measured.contentNoTopRail 的 UV 範圍。"
+      ]
+    },
+    {
+      "id": "rail-breezeblock",
+      "label": "水泥花格欄杆",
+      "slot": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "content": [
+        596,
+        576,
+        344,
+        384
+      ],
+      "moduleM": [
+        0.805,
+        0.9
+      ],
+      "stretchV": false,
+      "padV": "transparent",
+      "sourceBox": [
+        870,
+        716,
+        1218,
+        1105
+      ],
+      "mipAlphaScale": [
+        1.0,
+        1.0,
+        1.0,
+        1.101,
+        1.0,
+        1.0
+      ],
+      "measured": {
+        "modulePx": [
+          348,
+          389
+        ],
+        "seamMismatchPct": 0.0,
+        "seamStepRatio": 0.05,
+        "edgeWidthPxBefore": 1.7,
+        "edgeWidthPxAfter": 1.48,
+        "alphaBefore": {
+          "transparentPct": 5.12,
+          "opaque255Pct": 0.28,
+          "near240to254Pct": 64.74,
+          "faint1to15Pct": 21.65,
+          "mid16to223Pct": 6.93
+        },
+        "cleanup": {
+          "dropBelow": 16,
+          "snapToOpaqueFrom": 224,
+          "pixelsDropped": 33682,
+          "pixelsSnapped": 102726,
+          "specksRemoved": 19
+        },
+        "meanRGB": [
+          180,
+          174,
+          161
+        ]
+      },
+      "notes": [
+        "用途：LOD0 card, LOD1 card；規格：0.4-0.6 m period"
+      ]
+    }
+  ],
+  "review": {
+    "visual": "pass-with-notes",
+    "seamless": "pass",
+    "alphaEdges": "pass",
+    "styleConsistency": "pass-with-notes",
+    "notes": [
+      "六種圖樣齊全、正面正交、透明背景、無文字與符號；手繪筆觸與 painted-coast 一致。",
+      "偏差：原圖 1:1（規格 2:1）；每格是有外框與角飾的獨立面板，不是延伸到兩側的連續帶 → 以兩端立柱中心裁切成可重複模組，接縫處覆蓋率不一致的列比例見 cells[].measured.seamMismatchPct（門檻 ≤ 3%）。",
+      "偏差：鐵件為低彩度綠色（規格為藍灰／石墨）。仍在色票內，台灣鐵窗常見綠漆；不做色彩轉換。",
+      "偏差：直條鐵窗與直條欄杆的條寬約為規格的 1.7–1.8 倍（見 cells）。只准用於 LOD1，遠景反而有助覆蓋率。",
+      "偏差：兩種欄杆含上扶手；有幾何扶手時用 contentNoTopRail。",
+      "Alpha：主體 238–252 → 255；220277 個 alpha 1–15 雜訊像素與 39 個孤立斑點移除；處理後軟邊寬度 ≤ 2 px。"
+    ],
+    "reviewedBy": "Claude Code (Phase 04C-G2 visual + metric acceptance; user acceptance pending)",
+    "reviewedAt": "2026-12-17",
+    "previews": [
+      "artifacts/phase04c/04c-g2/validation/ironwork-modules.jpg",
+      "artifacts/phase04c/04c-g2/validation/ironwork-backgrounds.jpg",
+      "artifacts/phase04c/04c-g2/validation/ironwork-alpha-source.png",
+      "artifacts/phase04c/04c-g2/validation/ironwork-alpha-processed.png",
+      "artifacts/phase04c/04c-g2/validation/ironwork-mip-coverage.jpg"
+    ]
+  },
+  "restrictions": [
+    "AI 生成的通用地區語彙圖像，不是任何真實建物、街屋或廟宇的照片或紀錄外觀。",
+    "使用此貼圖的外觀欄位只能標 regional-template 或 ai-estimated，不得升級為 photo-checked／measured。",
+    "輸出使用權：依 OpenAI 使用條款由使用者取得並提供給 Saunter 使用；未另行登記其他授權，不可單獨轉售或宣稱第三方授權。"
+  ],
+  "knownIssues": [
+    "孔洞內原有的半透明霧（alpha 1–15）已刪除；若要「髒玻璃」效果應由窗戶 trim 提供。",
+    "保留的兩格空槽（slot 6、7）為透明，供後續 P1 圖樣使用。"
+  ]
+}
