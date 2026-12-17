@@ -1,0 +1,940 @@
+{
+  "load": {
+    "cold": true,
+    "firstMovement": 6280.5999999940395,
+    "spawn": [
+      689.6356868228177,
+      1.1192463310349283,
+      -719.230238065822
+    ],
+    "stream": true,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "resolution": [
+      1440,
+      900
+    ],
+    "quality": "balanced",
+    "marks": {
+      "start": 8.599999994039536,
+      "coreWorldReady": 5043.199999988079,
+      "playerReady": 5112.0999999940395,
+      "firstSceneFrame": 6067.899999991059,
+      "timeToExplore": 6087.79999999702
+    },
+    "stages": [
+      [
+        "vrm-models",
+        9.399999991059303,
+        1070.7000000029802
+      ],
+      [
+        "data",
+        18.399999991059303,
+        301.70000000298023
+      ],
+      [
+        "download:liu-qiu.catalog.json",
+        18.69999998807907,
+        234.20000000298023
+      ],
+      [
+        "parse:liu-qiu.catalog.json",
+        252.8999999910593,
+        1.9000000059604645
+      ],
+      [
+        "download:3826-E186000-N2472000.json",
+        254.8999999910593,
+        48.900000005960464
+      ],
+      [
+        "download:3826-E185000-N2471000.json",
+        255.29999999701977,
+        45
+      ],
+      [
+        "download:3826-E185000-N2472000.json",
+        255.3999999910593,
+        43.1000000089407
+      ],
+      [
+        "download:3826-E186000-N2471000.json",
+        255.3999999910593,
+        46.400000005960464
+      ],
+      [
+        "parse:3826-E185000-N2472000.json",
+        298.5,
+        1.699999988079071
+      ],
+      [
+        "parse:3826-E185000-N2471000.json",
+        300.29999999701977,
+        1.5
+      ],
+      [
+        "parse:3826-E186000-N2471000.json",
+        301.79999999701977,
+        0.8999999910593033
+      ],
+      [
+        "parse:3826-E186000-N2472000.json",
+        303.79999999701977,
+        3
+      ],
+      [
+        "structure",
+        356.29999999701977,
+        213.8999999910593
+      ],
+      [
+        "road-collision",
+        358,
+        96.3999999910593
+      ],
+      [
+        "terrain-grid",
+        454.3999999910593,
+        115.70000000298023
+      ],
+      [
+        "appearances",
+        591.5999999940395,
+        92.90000000596046
+      ],
+      [
+        "materials-models",
+        815.8999999910593,
+        2412.2000000029802
+      ],
+      [
+        "image-download:grass-clump-runtime.webp",
+        817.3999999910593,
+        142.1000000089407
+      ],
+      [
+        "image-download:wildflower-clump-runtime.webp",
+        822,
+        153.29999999701977
+      ],
+      [
+        "image-download:leaf-clump-runtime.webp",
+        822.1999999880791,
+        153.6000000089407
+      ],
+      [
+        "image-download:broadleaf-branch-phase03b-runtime.webp",
+        822.3999999910593,
+        153.5
+      ],
+      [
+        "image-download:broadleaf-crown-phase03b-runtime.webp",
+        822.6999999880791,
+        153.20000000298023
+      ],
+      [
+        "image-download:palm-frond-phase03b-runtime.webp",
+        822.7999999970198,
+        153.09999999403954
+      ],
+      [
+        "image-download:vine-decal-phase03b-runtime.webp",
+        822.8999999910593,
+        153.1000000089407
+      ],
+      [
+        "image-download:bougainvillea-cards-phase03b-runtime.webp",
+        823,
+        153
+      ],
+      [
+        "image-download:fern-cards-phase03b-runtime.webp",
+        823.0999999940395,
+        152.90000000596046
+      ],
+      [
+        "image-download:base-color-phase03e3-runtime.webp",
+        823.2999999970198,
+        156.20000000298023
+      ],
+      [
+        "image-download:base-color-phase03e3-runtime.webp",
+        823.5,
+        156.3999999910593
+      ],
+      [
+        "image-download:base-color-phase03e3-runtime.webp",
+        823.5999999940395,
+        156.29999999701977
+      ],
+      [
+        "image-download:base-color-phase03e3-runtime.webp",
+        823.6999999880791,
+        156.20000000298023
+      ],
+      [
+        "image-download:base-color-phase03e3-runtime.webp",
+        823.7999999970198,
+        156.20000000298023
+      ],
+      [
+        "image-download:base-color-phase03e3-runtime.webp",
+        823.8999999910593,
+        156.1000000089407
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        824.5,
+        156.3999999910593
+      ],
+      [
+        "image-download:roughness.webp",
+        825.0999999940395,
+        156
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        825.0999999940395,
+        161.09999999403954
+      ],
+      [
+        "image-download:normal.png",
+        825.2999999970198,
+        194
+      ],
+      [
+        "image-download:roughness.webp",
+        825.5999999940395,
+        159
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        825.8999999910593,
+        167.90000000596046
+      ],
+      [
+        "image-download:roughness.webp",
+        826.0999999940395,
+        159.79999999701977
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        826.1999999880791,
+        167.80000001192093
+      ],
+      [
+        "image-download:roughness.webp",
+        826.3999999910593,
+        168
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        826.3999999910593,
+        173.5
+      ],
+      [
+        "image-download:roughness.webp",
+        826.5999999940395,
+        176.20000000298023
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        826.8999999910593,
+        176
+      ],
+      [
+        "image-download:roughness.webp",
+        827.2999999970198,
+        175.8999999910593
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        827.6999999880791,
+        192.80000001192093
+      ],
+      [
+        "image-download:roughness.webp",
+        827.8999999910593,
+        181
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        828.1999999880791,
+        187.70000000298023
+      ],
+      [
+        "image-download:roughness.webp",
+        828.5,
+        192.8999999910593
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        828.7999999970198,
+        197.8999999910593
+      ],
+      [
+        "image-download:roughness.webp",
+        828.8999999910593,
+        197.40000000596046
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        829.0999999940395,
+        213.29999999701977
+      ],
+      [
+        "image-download:normal.png",
+        829.1999999880791,
+        1248.6000000089407
+      ],
+      [
+        "image-download:roughness.webp",
+        829.2999999970198,
+        1230.5999999940395
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        829.5,
+        1248.699999988079
+      ],
+      [
+        "image-download:normal.png",
+        829.5999999940395,
+        1303.4000000059605
+      ],
+      [
+        "image-download:roughness.webp",
+        829.6999999880791,
+        1303.5
+      ],
+      [
+        "image-download:base-color-phase03d-runtime.webp",
+        830.1999999880791,
+        1303
+      ],
+      [
+        "image-download:base-color-phase03d-runtime.webp",
+        830.6999999880791,
+        1302.5
+      ],
+      [
+        "image-download:base-color-phase03d-runtime.webp",
+        830.7999999970198,
+        1302.3999999910593
+      ],
+      [
+        "image-download:base-color-phase03d-runtime.webp",
+        831,
+        1410
+      ],
+      [
+        "image-download:summer-afternoon-band.webp",
+        831.1999999880791,
+        1409.800000011921
+      ],
+      [
+        "image-decode:grass-clump-runtime.webp",
+        959.5999999940395,
+        77.40000000596046
+      ],
+      [
+        "image-decode:wildflower-clump-runtime.webp",
+        975.2999999970198,
+        76.8999999910593
+      ],
+      [
+        "image-decode:leaf-clump-runtime.webp",
+        975.7999999970198,
+        71
+      ],
+      [
+        "image-decode:broadleaf-branch-phase03b-runtime.webp",
+        1037,
+        1029.5999999940395
+      ],
+      [
+        "image-decode:broadleaf-crown-phase03b-runtime.webp",
+        1046.7999999970198,
+        1144
+      ],
+      [
+        "image-decode:palm-frond-phase03b-runtime.webp",
+        1052.199999988079,
+        1132.800000011921
+      ],
+      [
+        "vrm-animation",
+        1080.199999988079,
+        975.2000000029802
+      ],
+      [
+        "image-decode:vine-decal-phase03b-runtime.webp",
+        2066.5999999940395,
+        182.5
+      ],
+      [
+        "image-decode:fern-cards-phase03b-runtime.webp",
+        2185,
+        132.29999999701977
+      ],
+      [
+        "image-decode:bougainvillea-cards-phase03b-runtime.webp",
+        2190.7999999970198,
+        169
+      ],
+      [
+        "image-decode:base-color-phase03e3-runtime.webp",
+        2249.0999999940395,
+        78.79999999701977
+      ],
+      [
+        "image-decode:base-color-phase03e3-runtime.webp",
+        2317.2999999970198,
+        130
+      ],
+      [
+        "image-decode:base-color-phase03e3-runtime.webp",
+        2327.8999999910593,
+        126.90000000596046
+      ],
+      [
+        "image-decode:base-color-phase03e3-runtime.webp",
+        2359.7999999970198,
+        103.3999999910593
+      ],
+      [
+        "image-decode:base-color-phase03e3-runtime.webp",
+        2447.3999999910593,
+        27.900000005960464
+      ],
+      [
+        "image-decode:base-color-phase03e3-runtime.webp",
+        2454.7999999970198,
+        47.599999994039536
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        2463.199999988079,
+        50.900000005960464
+      ],
+      [
+        "image-decode:roughness.webp",
+        2475.2999999970198,
+        19.299999997019768
+      ],
+      [
+        "image-decode:roughness.webp",
+        2494.5999999940395,
+        14.900000005960464
+      ],
+      [
+        "image-decode:roughness.webp",
+        2502.3999999910593,
+        12.200000002980232
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        2509.5999999940395,
+        56.599999994039536
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        2514.0999999940395,
+        47.599999994039536
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        2514.5999999940395,
+        26.200000002980232
+      ],
+      [
+        "image-decode:roughness.webp",
+        2540.7999999970198,
+        3.7000000029802322
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        2544.5,
+        29
+      ],
+      [
+        "image-decode:roughness.webp",
+        2561.7999999970198,
+        16.799999997019768
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        2566.2999999970198,
+        37.5
+      ],
+      [
+        "image-decode:roughness.webp",
+        2573.5,
+        10
+      ],
+      [
+        "image-decode:roughness.webp",
+        2578.5999999940395,
+        5.5999999940395355
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        2583.5,
+        24.69999998807907
+      ],
+      [
+        "image-decode:normal.png",
+        2584.199999988079,
+        30.80000001192093
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        2604,
+        60.69999998807907
+      ],
+      [
+        "image-decode:roughness.webp",
+        2608.2999999970198,
+        11.299999997019768
+      ],
+      [
+        "image-decode:roughness.webp",
+        2615.0999999940395,
+        5.299999997019768
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        2619.5999999940395,
+        30.5
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        2620.5,
+        37.3999999910593
+      ],
+      [
+        "image-decode:roughness.webp",
+        2650.0999999940395,
+        18.400000005960464
+      ],
+      [
+        "image-decode:normal.png",
+        2658,
+        30.399999991059303
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        2664.699999988079,
+        40.80000001192093
+      ],
+      [
+        "image-decode:normal.png",
+        2668.5,
+        28
+      ],
+      [
+        "image-decode:roughness.webp",
+        2688.3999999910593,
+        12.299999997019768
+      ],
+      [
+        "image-decode:base-color-phase03d-runtime.webp",
+        2696.5,
+        51.29999999701977
+      ],
+      [
+        "image-decode:base-color-phase03d-runtime.webp",
+        2700.699999988079,
+        43.1000000089407
+      ],
+      [
+        "image-decode:base-color-phase03d-runtime.webp",
+        2705.5,
+        50.599999994039536
+      ],
+      [
+        "image-decode:base-color-phase03d-runtime.webp",
+        2743.7999999970198,
+        66.29999999701977
+      ],
+      [
+        "image-decode:summer-afternoon-band.webp",
+        2747.7999999970198,
+        155.79999999701977
+      ],
+      [
+        "image-download:base-color-phase03a-runtime.webp",
+        2904,
+        16.19999998807907
+      ],
+      [
+        "image-decode:base-color-phase03a-runtime.webp",
+        2920.199999988079,
+        44.400000005960464
+      ],
+      [
+        "image-download:base-color-phase03a-runtime.webp",
+        2964.8999999910593,
+        12.299999997019768
+      ],
+      [
+        "image-download:base-color-phase03a-runtime.webp",
+        2965.5999999940395,
+        17.099999994039536
+      ],
+      [
+        "image-decode:base-color-phase03a-runtime.webp",
+        2977.199999988079,
+        35.80000001192093
+      ],
+      [
+        "image-decode:base-color-phase03a-runtime.webp",
+        2982.7999999970198,
+        91.79999999701977
+      ],
+      [
+        "image-download:base-color-phase03c-runtime.webp",
+        3075,
+        16.599999994039536
+      ],
+      [
+        "image-download:base-color-phase03c-runtime.webp",
+        3075.5,
+        15.599999994039536
+      ],
+      [
+        "image-download:base-color-phase03c-runtime.webp",
+        3075.699999988079,
+        17.200000002980232
+      ],
+      [
+        "image-decode:base-color-phase03c-runtime.webp",
+        3091.0999999940395,
+        23.200000002980232
+      ],
+      [
+        "image-decode:base-color-phase03c-runtime.webp",
+        3091.5999999940395,
+        36.70000000298023
+      ],
+      [
+        "image-decode:base-color-phase03c-runtime.webp",
+        3092.8999999910593,
+        12.400000005960464
+      ],
+      [
+        "image-download:base-color-phase03c-runtime.webp",
+        3128.5,
+        21.299999997019768
+      ],
+      [
+        "image-decode:base-color-phase03c-runtime.webp",
+        3149.7999999970198,
+        35.599999994039536
+      ],
+      [
+        "image-download:base-color-phase03d-runtime.webp",
+        3185.7999999970198,
+        14.200000002980232
+      ],
+      [
+        "image-decode:base-color-phase03d-runtime.webp",
+        3200,
+        27.69999998807907
+      ],
+      [
+        "ocean-sky",
+        3228.0999999940395,
+        266.70000000298023
+      ],
+      [
+        "terrain-ocean",
+        3228.0999999940395,
+        335.40000000596046
+      ],
+      [
+        "architecture",
+        3566.8999999910593,
+        306.29999999701977
+      ],
+      [
+        "massing",
+        3568,
+        15.199999988079071
+      ],
+      [
+        "living",
+        3881,
+        728.0999999940395
+      ],
+      [
+        "living-ground-bvh",
+        3881,
+        1157.2999999970198
+      ],
+      [
+        "image-download:base-color-runtime.webp",
+        4609.899999991059,
+        17.799999997019768
+      ],
+      [
+        "image-download:normal.png",
+        4610.29999999702,
+        35.70000000298023
+      ],
+      [
+        "image-download:roughness.webp",
+        4610.5999999940395,
+        17.5
+      ],
+      [
+        "image-decode:base-color-runtime.webp",
+        4627.699999988079,
+        45.400000005960464
+      ],
+      [
+        "image-decode:roughness.webp",
+        4628.0999999940395,
+        0.5999999940395355
+      ],
+      [
+        "image-decode:normal.png",
+        4646,
+        34
+      ],
+      [
+        "grove-planning",
+        4680.0999999940395,
+        306.09999999403954
+      ],
+      [
+        "bvh",
+        4986.29999999702,
+        52
+      ],
+      [
+        "scenery-inline",
+        5042.399999991059,
+        0.6000000089406967
+      ],
+      [
+        "prepare-compile:",
+        5112.899999991059,
+        113.29999999701977
+      ],
+      [
+        "prepare-texture:base-color-runtime.webp",
+        5227.5999999940395,
+        5.9000000059604645
+      ],
+      [
+        "prepare-texture:roughness.webp",
+        5255.79999999702,
+        0.29999999701976776
+      ],
+      [
+        "prepare-texture:base-color-runtime.webp",
+        5256.0999999940395,
+        4.700000002980232
+      ],
+      [
+        "prepare-texture:roughness.webp",
+        5267.899999991059,
+        1.9000000059604645
+      ],
+      [
+        "prepare-texture:base-color-phase03d-runtime.webp",
+        5269.79999999702,
+        5.899999991059303
+      ],
+      [
+        "prepare-texture:base-color-phase03a-runtime.webp",
+        5295.699999988079,
+        4.600000008940697
+      ],
+      [
+        "prepare-texture:base-color-runtime.webp",
+        5308.899999991059,
+        13
+      ],
+      [
+        "prepare-texture:roughness.webp",
+        5332.5999999940395,
+        0.20000000298023224
+      ],
+      [
+        "prepare-texture:base-color-phase03d-runtime.webp",
+        5332.899999991059,
+        2.7000000029802322
+      ],
+      [
+        "prepare-texture:base-color-runtime.webp",
+        5335.5999999940395,
+        0.20000000298023224
+      ],
+      [
+        "prepare-texture:roughness.webp",
+        5335.79999999702,
+        0
+      ]
+    ]
+  },
+  "info": {
+    "uploads": [
+      [
+        "saunter:upload:p04-trim-window-framed-v1",
+        26.799999997019768
+      ],
+      [
+        "saunter:upload:p04-atlas-lod-mask-v2",
+        27.200000002980232
+      ]
+    ],
+    "levels": [
+      {
+        "i": 0,
+        "complete": true,
+        "coverage": {
+          "grille-vbar": 0.3559773763020833,
+          "grille-hbar": 0.3220621744791667,
+          "grille-floral": 0.29820149739583335,
+          "rail-vbar": 0.33396809895833335,
+          "rail-castiron": 0.4876790364583333,
+          "rail-breezeblock": 0.7316569010416667,
+          "ridge-swallowtail": 0.4016341582774049,
+          "beam-painted": 1
+        },
+        "error": 0
+      },
+      {
+        "i": 1,
+        "complete": true,
+        "coverage": {
+          "grille-vbar": 0.3624267578125,
+          "grille-hbar": 0.3246663411458333,
+          "grille-floral": 0.30514322916666664,
+          "rail-vbar": 0.345703125,
+          "rail-castiron": 0.4943033854166667,
+          "rail-breezeblock": 0.73583984375,
+          "ridge-swallowtail": 0.4030865492170022,
+          "beam-painted": 1
+        },
+        "error": 0
+      },
+      {
+        "i": 2,
+        "complete": true,
+        "coverage": {
+          "grille-vbar": 0.3873697916666667,
+          "grille-hbar": 0.3466796875,
+          "grille-floral": 0.3177083333333333,
+          "rail-vbar": 0.3438802083333333,
+          "rail-castiron": 0.5106770833333333,
+          "rail-breezeblock": 0.7524739583333333,
+          "ridge-swallowtail": 0.40778803131991054,
+          "beam-painted": 1
+        },
+        "error": 0
+      },
+      {
+        "i": 3,
+        "complete": true,
+        "coverage": {
+          "grille-vbar": 0.443359375,
+          "grille-hbar": 0.3782552083333333,
+          "grille-floral": 0.3385416666666667,
+          "rail-vbar": 0.37552083333333336,
+          "rail-castiron": 0.5515625,
+          "rail-breezeblock": 0.7838541666666666,
+          "ridge-swallowtail": 0.41644444444444445,
+          "beam-painted": 1
+        },
+        "error": 0
+      },
+      {
+        "i": 4,
+        "complete": true,
+        "coverage": {
+          "grille-vbar": 0.5442708333333334,
+          "grille-hbar": 0.5416666666666666,
+          "grille-floral": 0.38958333333333334,
+          "rail-vbar": 0.5083333333333333,
+          "rail-castiron": 0.6375,
+          "rail-breezeblock": 0.85,
+          "ridge-swallowtail": 0.4436936936936937,
+          "beam-painted": 1
+        },
+        "error": 0
+      },
+      {
+        "i": 5,
+        "complete": true,
+        "coverage": {
+          "grille-vbar": 0.8854166666666666,
+          "grille-hbar": 1,
+          "grille-floral": 0.5416666666666666,
+          "rail-vbar": 0.6083333333333333,
+          "rail-castiron": 0.7416666666666667,
+          "rail-breezeblock": 0.9666666666666667,
+          "ridge-swallowtail": 0.4517543859649123,
+          "beam-painted": 1
+        },
+        "error": 0
+      },
+      {
+        "i": 6,
+        "complete": true,
+        "coverage": {
+          "grille-vbar": 1,
+          "grille-hbar": 1,
+          "grille-floral": 0.9333333333333333,
+          "rail-vbar": 1,
+          "rail-castiron": 0.8,
+          "rail-breezeblock": 1,
+          "ridge-swallowtail": 0.4666666666666667,
+          "beam-painted": 1
+        },
+        "error": 0
+      }
+    ],
+    "immutable": 7,
+    "aa": true,
+    "cut": 0.3,
+    "cards": 7,
+    "materials": 1,
+    "requests": 1
+  },
+  "timings": [
+    {
+      "cut": false,
+      "ms": 0.273174,
+      "disjoint": false
+    },
+    {
+      "cut": true,
+      "ms": 0.263707,
+      "disjoint": false
+    },
+    {
+      "cut": true,
+      "ms": 0.271015,
+      "disjoint": false
+    },
+    {
+      "cut": false,
+      "ms": 0.259718,
+      "disjoint": false
+    },
+    {
+      "cut": false,
+      "ms": 0.266007,
+      "disjoint": false
+    },
+    {
+      "cut": true,
+      "ms": 0.266473,
+      "disjoint": false
+    }
+  ],
+  "errors": []
+}

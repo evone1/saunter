@@ -1,7 +1,7 @@
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const root=process.env.F_FINAL?'artifacts/phase04c/04c-f-final/':'artifacts/phase04c/04c-f-next/'
+const root=process.env.F_FINAL?(process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/'
 const configs={official:'',tile:'?phase04b=tile&phase04c-stream=off',stream:'?phase04b=tile&phase04c-stream=on&phase04e=on'}
 const args=process.argv.slice(2),duration=Number(process.env.WALK_SECONDS??60)
 const key=(tab,down)=>tab.send('Input.dispatchKeyEvent',{type:down?'rawKeyDown':'keyUp',key:'w',code:'KeyW',windowsVirtualKeyCode:87})

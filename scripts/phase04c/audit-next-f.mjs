@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const dir=process.env.F_FINAL?'artifacts/phase04c/04c-f-final/':'artifacts/phase04c/04c-f-next/'
+const dir=process.env.F_FINAL?(process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/'
 const get=name=>JSON.parse(fs.readFileSync(dir+name+'.json'))
 const qa={}
 for(const mode of ['stream','official']){

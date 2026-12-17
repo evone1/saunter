@@ -1,7 +1,7 @@
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
 import assert from 'node:assert/strict'
 const t=await openTab({width:1440,height:900})
-const file=(process.env.F_FINAL?'artifacts/phase04c/04c-f-final/inflight.json':'artifacts/phase04c/04c-f-next/inflight.json'),data={tests:[],errors:t.errors}
+const file=(process.env.F_FINAL?(process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'inflight.json':'artifacts/phase04c/04c-f-next/inflight.json'),data={tests:[],errors:t.errors}
 const save=()=>writeJSON(file,data)
 const harbor='3826-E186000-N2472000',reef='3826-E184000-N2469000'
 try{

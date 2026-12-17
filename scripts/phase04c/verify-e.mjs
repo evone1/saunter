@@ -15,17 +15,22 @@ for(const [id,entry] of Object.entries(manifest.textures)){
   provenance.push(entry.provenanceId)
 }
 const trims=read('data-src/phase04/textures/lod-trim-contract-v1.json')
+const v2=read('data-src/phase04/textures/lod-trim-contract-v2.json')
 const approved=['tex-temple-brick','tex-temple-roof-tile','tex-plaster-warm','tex-mosaic-tile','tex-roof-concrete','card-painted-beam','card-swallowtail-ridge','trim-ironwork','trim-window-framed']
-assert.deepEqual(Object.keys(manifest.textures).sort(),approved.map(k=>'p04-'+k+'-v1').sort())
-for(const atlas of Object.values(trims.atlases)){
+assert.deepEqual(Object.keys(manifest.textures).sort(),[...approved.map(k=>'p04-'+k+'-v1'),'p04-atlas-lod-mask-v2'].sort())
+assert.equal(v2.atlases.window.assetId,trims.atlases.window.assetId)
+assert.equal(v2.atlases.window.near,trims.atlases.window.near)
+for(const atlas of [...Object.values(trims.atlases),v2.atlases.mask]){
+  const schema=atlas===v2.atlases.mask?v2:trims
   const asset=read('data-src/phase04/texture-assets/'+atlas.assetId+'.json')
   const info=manifest.textures[atlas.assetId]
   const origin=read('data-src/phase04/provenance/'+asset.provenanceId+'.json')
-  assert.equal(info.contract,trims.id)
+  assert.equal(info.contract,schema.id)
   assert.equal(asset.provenanceId,atlas.provenanceId)
   assert.equal(origin.id,atlas.provenanceId)
   assert.equal(origin.outputLicense,'project-owned')
-  assert(origin.inputs.some(i=>i.id.endsWith('/'+asset.assetId)))
+  if(schema===v2)assert.deepEqual(origin.inputs.map(x=>x.id.split(' ')[0]).sort(),['texture:p04-card-painted-beam-v1','texture:p04-card-swallowtail-ridge-v1','texture:p04-trim-ironwork-v1'])
+  else assert(origin.inputs.some(i=>i.id.endsWith('/'+asset.assetId)))
   assert.equal(info.alphaTest,atlas.renderState==='alpha-test'?.3:0)
   for(const role of ['near','far']){
     const output=asset.outputs.find(x=>x.role===role)
@@ -105,8 +110,8 @@ for(const label of ['before','painted']){
   }
   summary[label]={explorableMs:mean(group.map(r=>r.explorableMs)),views}
 }
-fs.mkdirSync('artifacts/phase04c/04c-f-final',{recursive:true})
-fs.writeFileSync('artifacts/phase04c/04c-f-final/verified-e.json',JSON.stringify({provenance,poi:poi.length,paired,summary},null,2)+'\n')
+fs.mkdirSync('artifacts/phase04c/04c-f-final/g3',{recursive:true})
+fs.writeFileSync('artifacts/phase04c/04c-f-final/g3/verified-e.json',JSON.stringify({provenance,poi:poi.length,paired,summary},null,2)+'\n')
 console.log(summary.before.explorableMs,summary.painted.explorableMs)
 console.table(summary.before.views)
 console.table(summary.painted.views)

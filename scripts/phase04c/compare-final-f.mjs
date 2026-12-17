@@ -3,7 +3,8 @@ import {openTab,wait,writeJSON} from '../phase04a/cdp.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 
-const dir='artifacts/phase04c/04c-f-final/compare/'
+const g3=process.env.F_FINAL==='g3'
+const dir='artifacts/phase04c/04c-f-final/'+(g3?'g3/':'')+'compare/'
 const switches=['f5','f6-geo','f6-metal','f6-trim','f7']
 const poses={
   temple:[[638,605,3],[632,596,4],58],
@@ -28,13 +29,14 @@ function render([eye,target,fov]){
     detail:groups.map(x=>({name:x.name,lod:x.userData.lod,prep:x.userData.prep,
       cards:x.children.filter(m=>m.visible&&m.material.map?.mipmaps.length).map(m=>[m.material.name,m.material.map.mipmaps.length,m.geometry.drawRange.count])}))}
 }
-for(const label of ['before','after',...switches]){
+for(const label of (g3?['before','after','g3-parallel','g3-stripes','fallback']:['before','after',...switches])){
   const path=dir+label+'.json'
   if(fs.existsSync(path))continue
-  const off=label==='before'?switches:label==='after'?[]:[label]
+  const off=label==='before'?(g3?['g3']:switches):['after','fallback'].includes(label)?[]:[label]
   const query='?phase04b=tile&phase04c-stream=on&phase04e=on'+off.map(x=>'&'+x+'=off').join('')
   const t=await openTab()
   try{
+    if(label==='fallback')await t.send('Network.setBlockedURLs',{urls:['*p04-atlas-lod-mask-v2*']})
     const load=await enter(t,true,query)
     const settled='!!window.__saunterLoad.marks.backgroundComplete&&sc.islandGeneration.streaming.progress().settled'
     await t.until(settled,180000)
@@ -43,6 +45,22 @@ for(const label of ['before','after',...switches]){
     await wait(1400);await t.until(settled,180000)
     const stats=await t.run('sc.islandGeneration.streaming.stats()')
     const images={}
+    if(g3){
+      const names=await t.run("Array.from(new Set(sc.islandGeneration.root.getObjectByName('SceneChunk detail').children.flatMap(o=>o.children.filter(m=>m.name==='ironwork').map(m=>m.material.map.name))))")
+      assert.deepEqual(names,[['fallback','before'].includes(label)?'p04-trim-ironwork-v1':'p04-atlas-lod-mask-v2'])
+      if(['before','after'].includes(label)){
+        await t.send('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'w',code:'KeyW',windowsVirtualKeyCode:87})
+        try{
+          for(let i=0;i<8;i++){
+            await wait(140)
+            images['move'+i]=await t.run('[sc.player.position.toArray(),sc.camera.position.toArray(),sc.animationState]')
+            await t.capture(dir+label+'-move'+i+'.jpg')
+          }
+        }finally{await t.send('Input.dispatchKeyEvent',{type:'keyUp',key:'w',code:'KeyW',windowsVirtualKeyCode:87})}
+        await t.run('sc.debugPlaceGridPlayer(639,615);sc.resetMovement();true')
+        await wait(1400);await t.until(settled,180000)
+      }
+    }
     for(const [key,pose] of Object.entries(poses)){
       images[key]=await t.run('('+render.toString()+')('+JSON.stringify(pose)+')')
       if(['before','after'].includes(label))await t.capture(dir+label+'-'+key+'.jpg')

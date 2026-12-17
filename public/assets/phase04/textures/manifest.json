@@ -240,6 +240,18 @@
       "alphaTest": 0,
       "contract": "lod-trim-contract-v1",
       "colorMultiplier": "#ffffff"
+    },
+    "p04-atlas-lod-mask-v2": {
+      "near": "/assets/phase04/textures/p04-atlas-lod-mask-v2/base-color.webp",
+      "far": "/assets/phase04/textures/p04-atlas-lod-mask-v2/base-color-far.webp",
+      "sha256": "92f6c264fdf196afe858c92698d1f2cd1e0960be4906350498bd0aa0e3edd570",
+      "provenanceId": "prov-p04c-p04-atlas-lod-mask-v2",
+      "wrapS": "clamp",
+      "wrapT": "clamp",
+      "alphaMode": "alpha-test",
+      "alphaTest": 0.3,
+      "contract": "lod-trim-contract-v2",
+      "colorMultiplier": "#ffffff"
     }
   }
 }

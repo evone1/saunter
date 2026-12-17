@@ -1,6 +1,6 @@
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
 const t=await openTab({width:1440,height:900})
-const samples=[],save=()=>writeJSON((process.env.F_FINAL?'artifacts/phase04c/04c-f-final/retained.json':'artifacts/phase04c/04c-f-next/retained.json'),{samples,errors:t.errors})
+const samples=[],save=()=>writeJSON((process.env.F_FINAL?(process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'retained.json':'artifacts/phase04c/04c-f-next/retained.json'),{samples,errors:t.errors})
 // Keep only aggregate constructor counts. No page strings, URLs or raw heap dumps on disk.
 let parts
 t.on('HeapProfiler.addHeapSnapshotChunk',e=>parts?.push(e.chunk))

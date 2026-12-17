@@ -6,7 +6,7 @@ import type { Structure } from './structure'
 import { paintedCoast } from './artProfile'
 import { isApprovedAsset, type EnvironmentManifest } from './environmentAssets'
 
-import {prepareImage,disposeImage} from './streaming/prepare'
+import {prepareImage,disposeImage,feature} from './streaming/prepare'
 const imageCache = new Map<string,{promise:Promise<THREE.Texture>;users:number}>()
 
 function createTexturePool(){
@@ -141,6 +141,21 @@ export async function createMaterials(manifest?:EnvironmentManifest, profile=pai
     groundArt?.shore?groundMaterial('port-quay-wall',1):null,
     groundArt?.shore?groundMaterial('reef-cliff',1):null,
   ])
+  // Start independent requests through the existing scene pool. The original
+  // consumers below still choose approved fallbacks and own the resources.
+  if(feature('g3-parallel')){
+    if(useSetts)void getMaterial('paved-setts',5).catch(()=>{})
+    if(useAtlases)for(const id of ['window-atlas','door-storefront-atlas'] as const){
+      const atlas=manifest?.atlases?.[id]
+      if(atlas&&isApprovedAsset(atlas))void optionalTexture(atlas.runtimePath??atlas.path,0)
+    }
+    if(useFinishes)for(const id of ['roof-red-tile','roof-corrugated-metal','awning-fabric']){
+      if(isApprovedAsset(manifest?.materials[id]))void getMaterial(id).catch(()=>{})
+    }
+    for(const item of [useFinishes?manifest?.wallWeathering:null,groundArt?.roads?manifest?.roadDetail:null]){
+      if(item&&isApprovedAsset(item))void optionalTexture(item.runtimePath,0)
+    }
+  }
   const skyEntry=manifest?.sky
   const panorama=isApprovedAsset(skyEntry)?await optionalTexture(skyEntry!.path,0,true,true):null
   const sky=panorama??await optionalTexture(skyEntry?.fallback??profile.sky,0)

@@ -1,3 +1,4 @@
+import maskContract from '../../../data-src/phase04/textures/lod-trim-contract-v2.json'
 import * as THREE from 'three'
 import {prepareImage,disposeImage} from '../streaming/prepare'
 import type { StyleProfile } from './types'
@@ -13,7 +14,7 @@ type Palette={near:Map<string,THREE.Material>;far:Map<string,THREE.Material>;win
 export const paintings=new WeakMap<StyleProfile,Palette>()
 
 // One palette per pilot. The style object is unique to this scene generation.
-export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshStandardMaterial;cells:FacadeAtlas['cells']},streamed=false){
+export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshStandardMaterial;cells:FacadeAtlas['cells']},streamed=false,mask?:Promise<boolean>){
   const maps:THREE.Texture[]=[]
   const palette:Palette={near:new Map(),far:new Map(),windows:atlas?.cells??{}}
   const dispose=()=>{
@@ -30,6 +31,7 @@ export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshSt
     const tasks=Object.entries(ids).flatMap(([key,id])=>{
       const levels:('near'|'far')[]=streamed||key==='ridge'||key==='beam'?['near']:['near','far']
       return levels.map(async level=>{
+        if((key==='beam'||key==='ridge')&&await mask)return
         const entry=manifest.textures['p04-'+id+'-v1']
         const compact=streamed&&(key==='beam'||key==='ridge')
         const map=await (streamed?prepareImage:loader.loadAsync.bind(loader))(entry[compact?'far':level])
@@ -70,6 +72,19 @@ export async function loadPaint(style:StyleProfile,atlas?:{material:THREE.MeshSt
 
 // Keep detail faces batched without extending the public Kit material keys.
 export function panel(kit:Kit,role:'window'|'beam'|'ridge'|'window-framed'|'ironwork',points:THREE.Vector3[],uv=[0,0,1,1]){
+  if((role==='ridge'||role==='beam')&&paintings.get(kit.style)?.near.has('mask-v2')){
+    const cell=maskContract.atlases.mask.cells.find(c=>c.role===role)!
+    const [x,y,X,Y]=cell.uv,[l,b,r,t]=uv
+    const count=role==='beam'?Math.max(1,Math.round(r-l)):1
+    const u0=role==='beam'?x:x+l*(X-x),u1=role==='beam'?X:x+r*(X-x)
+    const [a,d,e,f]=points
+    for(let i=0;i<count;i++){
+      const start=i/count,end=(i+1)/count
+      panel(kit,'ironwork',[a.clone().lerp(d,start),a.clone().lerp(d,end),
+        f.clone().lerp(e,end),f.clone().lerp(e,start)],[u0,y+b*(Y-y),u1,y+t*(Y-y)])
+    }
+    return
+  }
   const g=new THREE.BufferGeometry(),[l,b,r,t]=uv
   g.userData.paintRole=role
   g.setAttribute('position',new THREE.Float32BufferAttribute([0,1,2,0,2,3].flatMap(i=>points[i].toArray()),3))

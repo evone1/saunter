@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {uploadMips} from '../scene/streaming/mipUpload'
 import { onMounted,onBeforeUnmount,reactive,ref,shallowRef,watch } from 'vue'
 import * as THREE from 'three'
 import {feature} from '../scene/streaming/prepare'
@@ -549,8 +550,18 @@ async function buildGridSceneData(load:number){
      if(count>=1||bytes+size>4194304){await frameDone();count=0;bytes=0}
      if(signal.aborted||!isCurrent())return
      const start=performance.now()
+     if(tex instanceof THREE.DataTexture&&tex.userData.maxLevel===6&&feature('g3-stripes')){
+       const slices=await uploadMips(renderer,tex,()=>isCurrent()&&!signal.aborted,frameDone)
+       if(!slices)return
+       uploaded.add(tex);count++
+       prep.textureCpu+=slices.reduce((a,b)=>a+b,0)
+       prep.maxCall=Math.max(prep.maxCall,...slices)
+       tex.userData.uploadSlices=slices
+       continue
+     }
      renderer.initTexture(tex);uploaded.add(tex);bytes+=size;count++
      const cost=performance.now()-start
+     if(tex.name.startsWith('p04-'))performance.measure('saunter:upload:'+tex.name,{start})
      prep.textureCpu+=cost;prep.maxCall=Math.max(prep.maxCall,cost)
    }
    if(new URLSearchParams(location.search).get('f7')==='off')return

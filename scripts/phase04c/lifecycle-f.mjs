@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
-const dir=(process.env.F_NEXT?(process.env.F_FINAL?'artifacts/phase04c/04c-f-final/':'artifacts/phase04c/04c-f-next/'):'artifacts/phase04c/04c-f/')
+const dir=(process.env.F_NEXT?(process.env.F_FINAL?(process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/'):'artifacts/phase04c/04c-f/')
 const tab=await openTab({width:1440,height:900})
 const {run,until,send}=tab
 const report={samples:[],cancel:[],errors:tab.errors}

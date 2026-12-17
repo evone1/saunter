@@ -63,7 +63,7 @@ async function sharedKit(materials:Materials,painted:boolean,tile:string,signal:
     if(set&&set.regionProfileId===region.id&&set.generator===GENERATOR_ID)published=set.recipes
   }
   const trimLoad=painted?loadTrims(signal):undefined
-  const disposePaint=painted?await loadPaint(style,materials.facadeAtlases.get('window-atlas'),true):undefined
+  const disposePaint=painted?await loadPaint(style,materials.facadeAtlases.get('window-atlas'),true,trimLoad?.then(x=>!!x?.mask)):undefined
   const trims=await trimLoad
   if(painted&&!disposePaint){trims?.dispose();throw Error('Missing paint')}
   const palette=paintings.get(style)
@@ -147,8 +147,13 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
         worker.onmessage=(e:MessageEvent<Reply>)=>{reply=e.data}
         worker.onerror=e=>{error=e.message||'Worker failed'}
         worker.onmessageerror=()=>{error='Invalid geometry reply'}
-        const job:Job={trim:mats.has('ironwork')&&mats.has('window-framed'),geometry:feature('f6-geo'),
-          mergeMetal:feature('f6-metal')&&mats.get('metal-wall')?.type===mats.get('metal-roof')?.type,style,inputs,keys:[...palette?.near.keys()??[]],windows:palette?.windows??{}}
+        const roof=mats.get('metal-roof') as THREE.MeshStandardMaterial
+        const wall=mats.get('metal-wall') as THREE.MeshStandardMaterial
+        const compatible=roof.isMeshStandardMaterial&&wall.isMeshStandardMaterial&&roof.color.equals(wall.color)
+          &&(['map','normalMap','roughnessMap','metalnessMap','roughness','metalness','side','transparent','opacity',
+            'alphaTest','depthWrite','vertexColors','onBeforeCompile'] as const).every(k=>roof[k]===wall[k])
+        const job:Job={mask:(mats.get('ironwork') as THREE.MeshStandardMaterial)?.map?.name==='p04-atlas-lod-mask-v2',trim:mats.has('ironwork')&&mats.has('window-framed'),geometry:feature('f6-geo'),
+          mergeMetal:feature('f6-metal')&&compatible,style,inputs,keys:[...palette?.near.keys()??[]],windows:palette?.windows??{}}
         worker.postMessage(job)
         const deadline=performance.now()+20000
         while(!reply&&!error){if(performance.now()>deadline)throw Error('Worker timeout');yield}

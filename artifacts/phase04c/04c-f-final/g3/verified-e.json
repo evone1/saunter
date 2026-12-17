@@ -1,0 +1,172 @@
+{
+  "provenance": [
+    "prov-p04c-p04-tex-temple-brick-v1",
+    "prov-p04c-p04-tex-temple-roof-tile-v1",
+    "prov-p04c-p04-tex-plaster-warm-v1",
+    "prov-p04c-p04-tex-mosaic-tile-v1",
+    "prov-p04c-p04-tex-roof-concrete-v1",
+    "prov-p04c-p04-card-painted-beam-v1",
+    "prov-p04c-p04-card-swallowtail-ridge-v1",
+    "prov-p04c-p04-trim-ironwork-v1",
+    "prov-p04c-p04-trim-window-framed-v1",
+    "prov-p04c-p04-atlas-lod-mask-v2"
+  ],
+  "poi": 221,
+  "paired": [
+    "temple-front",
+    "temple-front-high",
+    "temple-side",
+    "temple-block",
+    "street-third",
+    "facade-close",
+    "roofline",
+    "street-edge",
+    "row-variants",
+    "overview",
+    "mainBeam",
+    "entrance",
+    "ridge",
+    "sidewall",
+    "windows",
+    "lane2",
+    "lane3",
+    "beam",
+    "door",
+    "tiles",
+    "brick",
+    "lane",
+    "distant"
+  ],
+  "summary": {
+    "before": {
+      "explorableMs": 12433,
+      "views": {
+        "walk": {
+          "fps": 81.69,
+          "low1": 16.85,
+          "avgMs": 12.25,
+          "p95": 24.5,
+          "p99": 49.95,
+          "calls": 94.86,
+          "triangles": 486590.39,
+          "geometries": 109,
+          "textures": 107,
+          "max": 91.59999999999854
+        },
+        "temple-front": {
+          "fps": 109.84,
+          "low1": 27.9,
+          "avgMs": 9.1,
+          "p95": 16.55,
+          "p99": 25.1,
+          "calls": 107,
+          "triangles": 418148,
+          "geometries": 159,
+          "textures": 108,
+          "max": 58.900000000001455
+        },
+        "street-third": {
+          "fps": 110.09,
+          "low1": 24.34,
+          "avgMs": 9.08,
+          "p95": 8.65,
+          "p99": 33.3,
+          "calls": 63,
+          "triangles": 374697,
+          "geometries": 163,
+          "textures": 108,
+          "max": 58.400000000001455
+        },
+        "temple-block": {
+          "fps": 108.93,
+          "low1": 23.12,
+          "avgMs": 9.19,
+          "p95": 12.65,
+          "p99": 29.2,
+          "calls": 68,
+          "triangles": 387469,
+          "geometries": 165,
+          "textures": 108,
+          "max": 66.70000000000437
+        },
+        "roofline": {
+          "fps": 109.67,
+          "low1": 24.38,
+          "avgMs": 9.12,
+          "p95": 12.6,
+          "p99": 33.3,
+          "calls": 64,
+          "triangles": 379796,
+          "geometries": 167,
+          "textures": 108,
+          "max": 58.39999999999418
+        }
+      }
+    },
+    "painted": {
+      "explorableMs": 13100.5,
+      "views": {
+        "walk": {
+          "fps": 87.82,
+          "low1": 19.08,
+          "avgMs": 11.39,
+          "p95": 16.85,
+          "p99": 45.85,
+          "calls": 97.52,
+          "triangles": 494897.5,
+          "geometries": 110,
+          "textures": 120,
+          "max": 74.80000000000291
+        },
+        "temple-front": {
+          "fps": 107.84,
+          "low1": 24.76,
+          "avgMs": 9.27,
+          "p95": 16.65,
+          "p99": 25.1,
+          "calls": 110,
+          "triangles": 422738,
+          "geometries": 161,
+          "textures": 121,
+          "max": 66.60000000000582
+        },
+        "street-third": {
+          "fps": 112.58,
+          "low1": 27.11,
+          "avgMs": 8.88,
+          "p95": 8.55,
+          "p99": 24.95,
+          "calls": 65,
+          "triangles": 378627,
+          "geometries": 165,
+          "textures": 121,
+          "max": 58.400000000001455
+        },
+        "temple-block": {
+          "fps": 111.34,
+          "low1": 23.38,
+          "avgMs": 8.98,
+          "p95": 8.55,
+          "p99": 25.05,
+          "calls": 72,
+          "triangles": 392507,
+          "geometries": 168,
+          "textures": 121,
+          "max": 66.70000000000437
+        },
+        "roofline": {
+          "fps": 114.42,
+          "low1": 31.84,
+          "avgMs": 8.75,
+          "p95": 8.5,
+          "p99": 20.8,
+          "calls": 67,
+          "triangles": 384258,
+          "geometries": 169,
+          "textures": 121,
+          "max": 66.60000000000582
+        }
+      }
+    }
+  }
+}

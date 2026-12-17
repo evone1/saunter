@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import { parts, reduced, frameEnds } from './levels'
 import { pickWindow, moduleQuads, type LodTrimContract } from '../streaming/trimContract'
+import v2 from '../../../data-src/phase04/textures/lod-trim-contract-v2.json'
 import schema from '../../../data-src/phase04/textures/lod-trim-contract-v1.json'
 import { paintings, panel } from './paint'
 import { Kit, v3, type MatKey } from './kit'
@@ -312,7 +313,8 @@ export function buildTownhouse(kit:Kit,low:Kit,input:BuildInput){
         kit.box('metal',v3(o[0],o[1],y+1.0),ax,L,.05,.05,rail,'flat')
         const barsKit=split?.close??kit
         if(split){
-          const cell=trims.atlases.ironwork.cells.find(c=>c.id===trims.selection.railing.metal)!
+          const atlas=paintings.get(kit.style)?.near.has('mask-v2')?v2.atlases.mask as unknown as typeof trims.atlases.ironwork:trims.atlases.ironwork
+          const cell=atlas.cells.find(c=>c.id===trims.selection.railing.metal)!
           for(const {s0,s1,uv} of moduleQuads(cell,L)){
             const a=along(e,.25+s0,d-.05),b=along(e,.25+s1,d-.05)
             panel(split.mid,'ironwork',[v3(...a,y+.1),v3(...b,y+.1),v3(...b,y+.98),v3(...a,y+.98)],uv)

@@ -1,5 +1,5 @@
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
-const tile='3826-E186000-N2472000',out=(process.env.F_NEXT?(process.env.F_FINAL?'artifacts/phase04c/04c-f-final/':'artifacts/phase04c/04c-f-next/'):'artifacts/phase04c/04c-f/')
+const tile='3826-E186000-N2472000',out=(process.env.F_NEXT?(process.env.F_FINAL?(process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/'):'artifacts/phase04c/04c-f/')
 const t=await openTab({width:1440,height:900})
 const label=process.argv[2]??'stream'
 try{

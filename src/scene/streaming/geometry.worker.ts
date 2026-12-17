@@ -7,7 +7,7 @@ import {paintings} from '../phase04b/paint'
 import type {StyleProfile} from '../phase04b/types'
 import type {FacadeAtlas} from '../environmentAssets'
 
-export type Job={trim:boolean;geometry:boolean;mergeMetal:boolean;inputs:BuildInput[];style:StyleProfile;keys:string[];windows:FacadeAtlas['cells']}
+export type Job={mask:boolean;trim:boolean;geometry:boolean;mergeMetal:boolean;inputs:BuildInput[];style:StyleProfile;keys:string[];windows:FacadeAtlas['cells']}
 export type Batch={ranges:[number,number,number][];key:string;sphere:number[];attributes:Record<string,Float32Array>}
 export type Reply={bounds:number[][];batches:Batch[];failed:number[];ms:number}
 self.onmessage=({data}:MessageEvent<Job>)=>{
@@ -15,6 +15,7 @@ self.onmessage=({data}:MessageEvent<Job>)=>{
   const start=performance.now(),failed:number[]=[]
   const dummy=new THREE.MeshBasicMaterial()
   const near=new Map(keys.map(k=>[k,dummy]))
+  if(data.mask)near.set('mask-v2',dummy)
   if(keys.length)paintings.set(style,{near,far:new Map(),windows})
   const owners=new WeakMap<THREE.BufferGeometry,number>()
   const bounds=inputs.map(()=>[Infinity,Infinity,-Infinity,-Infinity])
