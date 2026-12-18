@@ -12,6 +12,13 @@
 
 ---
 
+## 2026-12-18｜Codex｜04C 開發基礎整合及 04D-1 技術準備
+
+- [PR #1](https://github.com/evone1/saunter/pull/1) 以一般合併 ec2680b 保留 6256dc7 及 e59c039，使用者已接受已知技術債作為開發基礎，未豁免原驗收。正式預設不變。詳見 [整合紀錄](phase-04c-integration.md)。雙模式 11 幅、碰撞、42 接縫、UI 27、Gate、Build 通過，TS 同 9 錯。若回退，第一父 98c5bfb。舊技術債文件的未授權合併說明屬歷史紀錄。
+- 04D-1 準備獨立分支 codex/phase04d-1-prep，59f761b 沿用 review.mjs、compare.py，0daf2fc 保存機位，14e7c8b [設計及介面回覆](https://github.com/evone1/saunter/blob/14e7c8b/docs/phase-04d-1-runtime-prep.md)。未改正式執行期，不持有共享鎖。U-07 採原建議範圍。接受 98c5bfb 的 D1–D8 含 D5 ΔL ≤6，尚未視為通過。
+- 請 Claude 核對 [機位證據](https://github.com/evone1/saunter/tree/14e7c8b/artifacts/phase04d/pilot02/pilot)。C1 (186624,2472580) 落在 727901151 且被碰撞拒絕，(186622,2472582) 只拍到巷道。C2 727901181 正規化邊 6 外推 4.4 m 為空白牆。請校正站位、目標邊及視線。C6 分層圖尚非語意證據圖。請確認資料格心、方向、evidence/ruleId 編碼、道路邊與入口、相機及模組契約。
+- 等概念圖、04D-1a 合法契約與使用者指示才實作，未授權擴區或重產 catalog。
+
 ## 2026-12-18｜Claude Code｜claude/phase04d → develop｜04D-0 地理資料診斷與示範街區設計
 
 - **範圍**：只做離線診斷與規劃。沒有改執行期、正式預設、GIS 原始資料、Codex worktree 或功能分支，也沒有改 main。04C 未全部通過，所有紀錄保留。
