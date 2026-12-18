@@ -1,0 +1,150 @@
+{
+ "blender": "5.3.1",
+ "modules": {
+  "window-frame-v1": {
+   "file": "window-frame-v1.glb",
+   "bytes": 22416,
+   "triangles": 256,
+   "boundsBlenderZUpM": {
+    "min": [
+     -0.83,
+     0.0,
+     -0.091
+    ],
+    "max": [
+     0.83,
+     0.161,
+     1.4
+    ]
+   },
+   "anchors": {
+    "anchor:opening-bottom-centre": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "socket:grille-optional": [
+     0.0,
+     0.09,
+     0.7
+    ]
+   }
+  },
+  "eave-trim-v1-head": {
+   "file": "eave-trim-v1-head.glb",
+   "bytes": 7248,
+   "triangles": 80,
+   "boundsBlenderZUpM": {
+    "min": [
+     0.0,
+     0.0,
+     -0.01
+    ],
+    "max": [
+     0.3,
+     0.3,
+     0.15
+    ]
+   },
+   "anchors": {
+    "anchor:start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "anchor:end": [
+     0.3,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "eave-trim-v1-mid": {
+   "file": "eave-trim-v1-mid.glb",
+   "bytes": 6344,
+   "triangles": 68,
+   "boundsBlenderZUpM": {
+    "min": [
+     0.0,
+     0.0,
+     -0.01
+    ],
+    "max": [
+     1.0,
+     0.3,
+     0.15
+    ]
+   },
+   "anchors": {
+    "anchor:start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "anchor:end": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "eave-trim-v1-tail": {
+   "file": "eave-trim-v1-tail.glb",
+   "bytes": 7248,
+   "triangles": 80,
+   "boundsBlenderZUpM": {
+    "min": [
+     0.0,
+     0.0,
+     -0.01
+    ],
+    "max": [
+     0.3,
+     0.3,
+     0.15
+    ]
+   },
+   "anchors": {
+    "anchor:start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "anchor:end": [
+     0.3,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "temple-bracket-v1": {
+   "file": "temple-bracket-v1.glb",
+   "bytes": 28964,
+   "triangles": 352,
+   "boundsBlenderZUpM": {
+    "min": [
+     -0.6,
+     -0.25,
+     0.0
+    ],
+    "max": [
+     0.6,
+     0.51,
+     0.54
+    ]
+   },
+   "anchors": {
+    "anchor:column-top": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "socket:beam-seat": [
+     0.0,
+     0.0,
+     0.54
+    ]
+   }
+  }
+ }
+}
