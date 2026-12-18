@@ -1,0 +1,7442 @@
+{
+ "$type": "StreetBlockSurfaceLayer",
+ "schemaVersion": 1,
+ "status": "candidate",
+ "blockId": "liu-qiu/baisha-pilot-01",
+ "regionProfileId": "taiwan-subtropical-island-v1",
+ "tileId": "3826-E186000-N2472000",
+ "regionRules": "data-src/phase04d/region-rules/taiwan-subtropical-island-v1.street-block.json",
+ "crs": "EPSG:3826",
+ "boundsEPSG3826": [
+  186591.0,
+  2472502.8,
+  186691.0,
+  2472602.8
+ ],
+ "resolutionM": 0.25,
+ "raster": {
+  "classes": "pilot-semantics.png (R=class, G=source, B=rule)",
+  "features": "pilot-features.png (uint16 feature index, 0 = none)",
+  "origin": "top-left = (minE, maxN)",
+  "rows": 400,
+  "cols": 400
+ },
+ "classes": [
+  {
+   "id": 0,
+   "key": "outside",
+   "label": "範圍外",
+   "semantic": null,
+   "surfaceHint": null
+  },
+  {
+   "id": 1,
+   "key": "water",
+   "label": "水域",
+   "semantic": "S01",
+   "surfaceHint": "water"
+  },
+  {
+   "id": 2,
+   "key": "building",
+   "label": "建物足跡",
+   "semantic": "S02",
+   "surfaceHint": null
+  },
+  {
+   "id": 3,
+   "key": "carriageway",
+   "label": "車道",
+   "semantic": "S03",
+   "surfaceHint": "asphalt"
+  },
+  {
+   "id": 4,
+   "key": "footway",
+   "label": "人行通道／步道",
+   "semantic": "S04",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 5,
+   "key": "shoulder",
+   "label": "路肩",
+   "semantic": "S03",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 6,
+   "key": "drain",
+   "label": "排水溝",
+   "semantic": "S24",
+   "surfaceHint": "concrete-drain"
+  },
+  {
+   "id": 7,
+   "key": "parking",
+   "label": "停車空間（OSM）",
+   "semantic": "S05",
+   "surfaceHint": "asphalt"
+  },
+  {
+   "id": 8,
+   "key": "temple-plaza",
+   "label": "廟埕",
+   "semantic": "S06",
+   "surfaceHint": "paving-stones"
+  },
+  {
+   "id": 9,
+   "key": "forecourt",
+   "label": "建築前庭",
+   "semantic": "S20",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 10,
+   "key": "apron",
+   "label": "建物周邊硬鋪面",
+   "semantic": "S21",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 11,
+   "key": "building-gap",
+   "label": "建築間隙",
+   "semantic": "S25",
+   "surfaceHint": "unknown-narrow"
+  },
+  {
+   "id": 12,
+   "key": "scooter-parking",
+   "label": "機車停放帶（樣板）",
+   "semantic": "S26",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 13,
+   "key": "vegetation-osm",
+   "label": "植栽群落（OSM）",
+   "semantic": "S10",
+   "surfaceHint": "vegetation"
+  },
+  {
+   "id": 14,
+   "key": "vegetation-survey",
+   "label": "植被（調查：林地／旱田）",
+   "semantic": "S10",
+   "surfaceHint": "vegetation"
+  },
+  {
+   "id": 15,
+   "key": "planter",
+   "label": "花圃／盆栽帶（樣板）",
+   "semantic": "S27",
+   "surfaceHint": "planter"
+  },
+  {
+   "id": 16,
+   "key": "vacant",
+   "label": "空置地（調查：未使用地）",
+   "semantic": "S28",
+   "surfaceHint": "bare-weedy"
+  },
+  {
+   "id": 17,
+   "key": "construction",
+   "label": "興建中（調查）",
+   "semantic": "S29",
+   "surfaceHint": "bare"
+  },
+  {
+   "id": 18,
+   "key": "park-plaza-survey",
+   "label": "公園綠地廣場（調查，地表未定）",
+   "semantic": "S10/S06",
+   "surfaceHint": "unknown-green-or-paved"
+  },
+  {
+   "id": 19,
+   "key": "hard-survey",
+   "label": "道路用地內未繪部分（調查）",
+   "semantic": "S07",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 20,
+   "key": "unknown",
+   "label": "未知地表",
+   "semantic": "S30",
+   "surfaceHint": null
+  }
+ ],
+ "sources": [
+  {
+   "id": 0,
+   "key": "none",
+   "label": "無資料",
+   "phase04Evidence": "unknown"
+  },
+  {
+   "id": 1,
+   "key": "osm-mapped",
+   "label": "OSM 繪製（面或足跡）",
+   "phase04Evidence": "gis"
+  },
+  {
+   "id": 2,
+   "key": "osm-centreline",
+   "label": "OSM 中心線＋推估寬度",
+   "phase04Evidence": "gis"
+  },
+  {
+   "id": 3,
+   "key": "official-survey",
+   "label": "國土利用現況調查（2023，4 m 取樣）",
+   "phase04Evidence": "gis"
+  },
+  {
+   "id": 4,
+   "key": "rule-inferred",
+   "label": "幾何規則推估",
+   "phase04Evidence": "data-inferred"
+  },
+  {
+   "id": 5,
+   "key": "regional-template",
+   "label": "區域樣板推估（美術性）",
+   "phase04Evidence": "regional-template"
+  },
+  {
+   "id": 6,
+   "key": "manual-annotation",
+   "label": "人工判讀（本輪無：影像授權未確認）",
+   "phase04Evidence": "manual"
+  }
+ ],
+ "rules": [
+  {
+   "id": 1,
+   "key": "M-building",
+   "class": "building",
+   "source": "osm-mapped",
+   "baseConfidence": 0.95,
+   "parameters": {},
+   "description": "OSM building footprint"
+  },
+  {
+   "id": 2,
+   "key": "M-road",
+   "class": "carriageway",
+   "source": "osm-centreline",
+   "baseConfidence": 0.7,
+   "parameters": {
+    "widths": "structure.ts makeRoads"
+   },
+   "description": "OSM car-road centreline buffered by the runtime width rule"
+  },
+  {
+   "id": 3,
+   "key": "M-footway",
+   "class": "footway",
+   "source": "osm-centreline",
+   "baseConfidence": 0.7,
+   "parameters": {
+    "widthM": 1.65
+   },
+   "description": "OSM footway/path/steps/pedestrian centreline, runtime width"
+  },
+  {
+   "id": 4,
+   "key": "M-parking",
+   "class": "parking",
+   "source": "osm-mapped",
+   "baseConfidence": 0.9,
+   "parameters": {},
+   "description": "OSM amenity=parking polygon"
+  },
+  {
+   "id": 5,
+   "key": "M-vegetation",
+   "class": "vegetation-osm",
+   "source": "osm-mapped",
+   "baseConfidence": 0.85,
+   "parameters": {},
+   "description": "OSM natural=wood/scrub, landuse=grass/forest, leisure=park polygon"
+  },
+  {
+   "id": 6,
+   "key": "M-water",
+   "class": "water",
+   "source": "osm-mapped",
+   "baseConfidence": 0.95,
+   "parameters": {},
+   "description": "outside tile land (harbour basin carved by catalog)"
+  },
+  {
+   "id": 7,
+   "key": "R-shoulder",
+   "class": "shoulder",
+   "source": "rule-inferred",
+   "baseConfidence": 0.5,
+   "parameters": {
+    "widthM": 0.58,
+    "minRoadWidthM": 3.1,
+    "nearBuildingM": 13,
+    "baseConfidence": 0.5
+   },
+   "description": "concrete strip outside a car road near buildings; same parameters as livingSurfaces.ts"
+  },
+  {
+   "id": 8,
+   "key": "R-drain",
+   "class": "drain",
+   "source": "rule-inferred",
+   "baseConfidence": 0.45,
+   "parameters": {
+    "widthM": 0.18,
+    "baseConfidence": 0.45
+   },
+   "description": "open drain beyond the shoulder; same parameters as livingSurfaces.ts"
+  },
+  {
+   "id": 9,
+   "key": "R-landmark-forecourt",
+   "class": "temple-plaza",
+   "source": "rule-inferred",
+   "baseConfidence": 0.6,
+   "parameters": {
+    "maxDepthM": 30,
+    "sideMarginM": 2.0,
+    "baseConfidence": 0.6,
+    "typologies": [
+     "temple",
+     "church",
+     "shrine"
+    ]
+   },
+   "description": "ground in front of a landmark front edge, up to the first car road"
+  },
+  {
+   "id": 10,
+   "key": "R-forecourt",
+   "class": "forecourt",
+   "source": "rule-inferred",
+   "baseConfidence": 0.5,
+   "parameters": {
+    "maxBuildingM": 8,
+    "maxRoadM": 8,
+    "maxSumM": 12,
+    "frontHalfPlane": true,
+    "baseConfidence": 0.5
+   },
+   "description": "ground between a building front edge and a road"
+  },
+  {
+   "id": 11,
+   "key": "R-gap",
+   "class": "building-gap",
+   "source": "rule-inferred",
+   "baseConfidence": 0.6,
+   "parameters": {
+    "maxEachM": 2.5,
+    "baseConfidence": 0.6
+   },
+   "description": "narrow ground between two different footprints"
+  },
+  {
+   "id": 12,
+   "key": "R-apron",
+   "class": "apron",
+   "source": "rule-inferred",
+   "baseConfidence": 0.35,
+   "parameters": {
+    "maxBuildingM": 1.5,
+    "baseConfidence": 0.35
+   },
+   "description": "remaining strip around a footprint"
+  },
+  {
+   "id": 13,
+   "key": "T-scooter",
+   "class": "scooter-parking",
+   "source": "regional-template",
+   "baseConfidence": 0.3,
+   "parameters": {
+    "stripM": 2.2,
+    "shopPoiWithinM": 4,
+    "baseConfidence": 0.3,
+    "when": "groundFloor=commercial or shop POI near the footprint"
+   },
+   "description": "scooter strip on the road side of a commercial forecourt (regional template)"
+  },
+  {
+   "id": 14,
+   "key": "T-planter",
+   "class": "planter",
+   "source": "regional-template",
+   "baseConfidence": 0.25,
+   "parameters": {
+    "stripM": 0.8,
+    "minDepthM": 4,
+    "baseConfidence": 0.25,
+    "when": "groundFloor=residential"
+   },
+   "description": "potted-plant strip along a residential facade (regional template)"
+  },
+  {
+   "id": 15,
+   "key": "S-vegetation",
+   "class": "vegetation-survey",
+   "source": "official-survey",
+   "baseConfidence": 0.55,
+   "parameters": {
+    "codes": "01xxxx, 02xxxx"
+   },
+   "description": "survey class forest or farmland"
+  },
+  {
+   "id": 16,
+   "key": "S-vacant",
+   "class": "vacant",
+   "source": "official-survey",
+   "baseConfidence": 0.55,
+   "parameters": {
+    "codes": "0905xx"
+   },
+   "description": "survey class vacant land"
+  },
+  {
+   "id": 17,
+   "key": "S-construction",
+   "class": "construction",
+   "source": "official-survey",
+   "baseConfidence": 0.5,
+   "parameters": {
+    "codes": "050801"
+   },
+   "description": "survey class under construction"
+  },
+  {
+   "id": 18,
+   "key": "S-park",
+   "class": "park-plaza-survey",
+   "source": "official-survey",
+   "baseConfidence": 0.45,
+   "parameters": {
+    "codes": "070200"
+   },
+   "description": "survey class park/green/plaza; surface not implied"
+  },
+  {
+   "id": 19,
+   "key": "S-road-land",
+   "class": "hard-survey",
+   "source": "official-survey",
+   "baseConfidence": 0.5,
+   "parameters": {
+    "codes": "0305xx"
+   },
+   "description": "survey class road land not covered by a mapped road ribbon"
+  },
+  {
+   "id": 20,
+   "key": "U-unknown",
+   "class": "unknown",
+   "source": "none",
+   "baseConfidence": 0.0,
+   "parameters": {},
+   "description": "no evidence"
+  }
+ ],
+ "confidence": "rule base value; +0.15 when >= 60% of survey samples in the feature support the class, -0.15 when < 20%",
+ "provenance": {
+  "osm": {
+   "snapshot": "2026-12-09T17:20:05Z",
+   "license": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  },
+  "survey": {
+   "name": "國土利用現況調查成果（指定坐標查詢 API）",
+   "provider": "內政部國土測繪中心",
+   "dataset": "https://data.gov.tw/dataset/168062",
+   "license": "政府資料開放授權條款-第1版",
+   "surveyYear": [
+    "2023"
+   ],
+   "sampling": "4 m grid, cell = nearest sample",
+   "kept": "separate layer (source id 3); never merged into OSM-derived records"
+  },
+  "recipes": "prov-phase04b-pilot-3826-E186000-N2472000",
+  "manualAnnotation": "none: no orthophoto with a verified open licence (docs/phase-04d-data-sources.md)"
+ },
+ "stats": {
+  "areaM2": 10000.0,
+  "landM2": 10000.0,
+  "byClassM2": {
+   "building": 3403.6,
+   "carriageway": 1233.9,
+   "footway": 119.5,
+   "shoulder": 168.2,
+   "drain": 49.4,
+   "parking": 429.2,
+   "temple-plaza": 7.0,
+   "forecourt": 272.8,
+   "apron": 425.9,
+   "building-gap": 213.3,
+   "scooter-parking": 18.1,
+   "vegetation-osm": 502.2,
+   "vegetation-survey": 166.2,
+   "planter": 11.8,
+   "vacant": 194.2,
+   "construction": 233.0,
+   "park-plaza-survey": 308.3,
+   "hard-survey": 573.1,
+   "unknown": 1670.0
+  },
+  "bySourceLandPct": {
+   "none": 16.7,
+   "osm-mapped": 43.35,
+   "osm-centreline": 13.53,
+   "official-survey": 14.75,
+   "rule-inferred": 11.37,
+   "regional-template": 0.3,
+   "manual-annotation": 0.0
+  },
+  "unknownLandPct": 16.7,
+  "unknownBySurveyM2": {
+   "0502": 624.7,
+   "0503": 426.2,
+   "0501": 366.8,
+   "none": 217.0,
+   "0505": 20.1,
+   "0606": 15.2
+  },
+  "surveyOverridesPx": {
+   "U-unknown->S-vegetation": 1974,
+   "R-apron->S-vegetation": 686,
+   "R-apron->S-vacant": 986,
+   "U-unknown->S-vacant": 1799,
+   "R-gap->S-vacant": 323,
+   "U-unknown->S-construction": 3728
+  },
+  "surveySamples": 625,
+  "surveyHistogram": {
+   "050102 服務業": 195,
+   "030504 一般道路": 108,
+   "030505 道路相關設施": 46,
+   "050200 純住宅": 45,
+   "050302 兼商業使用住宅": 41,
+   "none ": 39,
+   "090501 未使用地": 35,
+   "070200 公園綠地廣場": 33,
+   "050600 宗教": 26,
+   "050801 興建中": 15,
+   "020200 闊葉林": 14,
+   "050500 倉儲": 9,
+   "010102 旱田": 9,
+   "060600 環保設施": 5,
+   "050303 兼其他使用住宅": 4,
+   "050101 零售批發": 1
+  },
+  "lines": {
+   "curb": 26,
+   "drain": 26,
+   "candidate-wall": 1
+  },
+  "lineLengthM": {
+   "candidate-wall": 4.8,
+   "drain": 285.3,
+   "curb": 285.3
+  },
+  "features": 153
+ },
+ "frontages": [
+  {
+   "buildingId": "osm:way:685724526",
+   "frontEdge": {
+    "lengthM": 5.05,
+    "outwardBearingDeg": 326
+   },
+   "zones": [
+    {
+     "kind": "forecourt",
+     "class": "forecourt",
+     "fromFacadeM": 0.8,
+     "toFacadeM": 5.0,
+     "areaM2": 20.38,
+     "evidence": "data-inferred",
+     "rule": "R-forecourt",
+     "surfaceFeatureIds": [
+      "pf-0035"
+     ]
+    },
+    {
+     "kind": "planter",
+     "class": "planter",
+     "fromFacadeM": 0.05,
+     "toFacadeM": 0.8,
+     "areaM2": 4.38,
+     "evidence": "regional-template",
+     "rule": "T-planter",
+     "surfaceFeatureIds": [
+      "pf-0080"
+     ]
+    }
+   ]
+  },
+  {
+   "buildingId": "osm:way:685724527",
+   "frontEdge": {
+    "lengthM": 9.84,
+    "outwardBearingDeg": 305
+   },
+   "zones": [
+    {
+     "kind": "forecourt",
+     "class": "forecourt",
+     "fromFacadeM": 0.81,
+     "toFacadeM": 4.9,
+     "areaM2": 33.06,
+     "evidence": "data-inferred",
+     "rule": "R-forecourt",
+     "surfaceFeatureIds": [
+      "pf-0035"
+     ]
+    },
+    {
+     "kind": "planter",
+     "class": "planter",
+     "fromFacadeM": 0.01,
+     "toFacadeM": 0.8,
+     "areaM2": 7.38,
+     "evidence": "regional-template",
+     "rule": "T-planter",
+     "surfaceFeatureIds": [
+      "pf-0080"
+     ]
+    }
+   ]
+  },
+  {
+   "buildingId": "osm:way:685724528",
+   "frontEdge": {
+    "lengthM": 14.91,
+    "outwardBearingDeg": 312
+   },
+   "zones": [
+    {
+     "kind": "forecourt",
+     "class": "forecourt",
+     "fromFacadeM": 0.01,
+     "toFacadeM": 3.22,
+     "areaM2": 42.62,
+     "evidence": "data-inferred",
+     "rule": "R-forecourt",
+     "surfaceFeatureIds": [
+      "pf-0035"
+     ]
+    }
+   ]
+  },
+  {
+   "buildingId": "osm:way:685724529",
+   "frontEdge": {
+    "lengthM": 12.49,
+    "outwardBearingDeg": 220
+   },
+   "zones": [
+    {
+     "kind": "forecourt",
+     "class": "forecourt",
+     "fromFacadeM": 0.11,
+     "toFacadeM": 3.9,
+     "areaM2": 24.44,
+     "evidence": "data-inferred",
+     "rule": "R-forecourt",
+     "surfaceFeatureIds": [
+      "pf-0037"
+     ]
+    }
+   ]
+  },
+  {
+   "buildingId": "osm:way:685724560",
+   "frontEdge": {
+    "lengthM": 5.18,
+    "outwardBearingDeg": 40
+   },
+   "zones": []
+  },
+  {
+   "buildingId": "osm:way:685724561",
+   "frontEdge": {
+    "lengthM": 4.22,
+    "outwardBearingDeg": 42
+   },
+   "zones": []
+  },
+  {
+   "buildingId": "osm:way:727901150",
+   "frontEdge": {
+    "lengthM": 14.67,
+    "outwardBearingDeg": 128
+   },
+   "zones": []
+  },
+  {
+   "buildingId": "osm:way:727901151",
+   "frontEdge": {
+    "lengthM": 5.16,
+    "outwardBearingDeg": 131
+   },
+   "zones": [
+    {
+     "kind": "forecourt",
+     "class": "forecourt",
+     "fromFacadeM": 0.13,
+     "toFacadeM": 8.08,
+     "areaM2": 13.94,
+     "evidence": "data-inferred",
+     "rule": "R-forecourt",
+     "surfaceFeatureIds": [
+      "pf-0033"
+     ]
+    },
+    {
+     "kind": "scooter",
+     "class": "scooter-parking",
+     "fromFacadeM": 0.15,
+     "toFacadeM": 8.0,
+     "areaM2": 11.5,
+     "evidence": "regional-template",
+     "rule": "T-scooter",
+     "surfaceFeatureIds": [
+      "pf-0078"
+     ]
+    }
+   ]
+  },
+  {
+   "buildingId": "osm:way:727901152",
+   "frontEdge": {
+    "lengthM": 35.77,
+    "outwardBearingDeg": 218
+   },
+   "zones": []
+  },
+  {
+   "buildingId": "osm:way:727901153",
+   "frontEdge": {
+    "lengthM": 2.53,
+    "outwardBearingDeg": 209
+   },
+   "zones": [
+    {
+     "kind": "forecourt",
+     "class": "forecourt",
+     "fromFacadeM": 0.01,
+     "toFacadeM": 2.62,
+     "areaM2": 10.44,
+     "evidence": "data-inferred",
+     "rule": "R-forecourt",
+     "surfaceFeatureIds": [
+      "pf-0036"
+     ]
+    },
+    {
+     "kind": "scooter",
+     "class": "scooter-parking",
+     "fromFacadeM": 2.13,
+     "toFacadeM": 4.08,
+     "areaM2": 6.62,
+     "evidence": "regional-template",
+     "rule": "T-scooter",
+     "surfaceFeatureIds": [
+      "pf-0079"
+     ]
+    }
+   ]
+  },
+  {
+   "buildingId": "osm:way:727901159",
+   "frontEdge": {
+    "lengthM": 8.32,
+    "outwardBearingDeg": 312
+   },
+   "zones": []
+  },
+  {
+   "buildingId": "osm:way:727901160",
+   "frontEdge": {
+    "lengthM": 6.63,
+    "outwardBearingDeg": 313
+   },
+   "zones": [
+    {
+     "kind": "forecourt",
+     "class": "forecourt",
+     "fromFacadeM": 0.0,
+     "toFacadeM": 2.83,
+     "areaM2": 23.94,
+     "evidence": "data-inferred",
+     "rule": "R-forecourt",
+     "surfaceFeatureIds": [
+      "pf-0034"
+     ]
+    }
+   ]
+  },
+  {
+   "buildingId": "osm:way:727901178",
+   "frontEdge": {
+    "lengthM": 7.22,
+    "outwardBearingDeg": 28
+   },
+   "zones": []
+  },
+  {
+   "buildingId": "osm:way:727901179",
+   "frontEdge": {
+    "lengthM": 5.43,
+    "outwardBearingDeg": 28
+   },
+   "zones": []
+  },
+  {
+   "buildingId": "osm:way:727901180",
+   "frontEdge": {
+    "lengthM": 7.19,
+    "outwardBearingDeg": 25
+   },
+   "zones": [
+    {
+     "kind": "forecourt",
+     "class": "temple-plaza",
+     "fromFacadeM": 0.02,
+     "toFacadeM": 0.89,
+     "areaM2": 7.0,
+     "evidence": "data-inferred",
+     "rule": "R-landmark-forecourt",
+     "surfaceFeatureIds": [
+      "pf-0030"
+     ]
+    }
+   ]
+  },
+  {
+   "buildingId": "osm:way:727901181",
+   "frontEdge": {
+    "lengthM": 14.76,
+    "outwardBearingDeg": 117
+   },
+   "zones": [
+    {
+     "kind": "forecourt",
+     "class": "forecourt",
+     "fromFacadeM": 0.12,
+     "toFacadeM": 8.06,
+     "areaM2": 75.12,
+     "evidence": "data-inferred",
+     "rule": "R-forecourt",
+     "surfaceFeatureIds": [
+      "pf-0031",
+      "pf-0032"
+     ]
+    }
+   ]
+  },
+  {
+   "buildingId": "osm:way:1211216868",
+   "frontEdge": {
+    "lengthM": 17.27,
+    "outwardBearingDeg": 221
+   },
+   "zones": []
+  },
+  {
+   "buildingId": "osm:way:1211216869",
+   "frontEdge": {
+    "lengthM": 4.06,
+    "outwardBearingDeg": 220
+   },
+   "zones": []
+  }
+ ],
+ "features": [
+  {
+   "id": "pf-0001",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 1.0,
+   "replaceable": false,
+   "areaM2": 65.94,
+   "centroidEPSG3826": [
+    186616.86,
+    2472599.1
+   ],
+   "bboxEPSG3826": [
+    186611.0,
+    2472593.3,
+    186623.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0501": 1009,
+    "0506": 46
+   },
+   "surveyAgreement": 1.0,
+   "derivedFrom": "osm:way:727901178"
+  },
+  {
+   "id": "pf-0002",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 1.0,
+   "replaceable": false,
+   "areaM2": 158.31,
+   "centroidEPSG3826": [
+    186632.71,
+    2472598.46
+   ],
+   "bboxEPSG3826": [
+    186618.25,
+    2472589.8,
+    186647.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0506": 2460,
+    "0501": 62
+   },
+   "surveyAgreement": 1.0,
+   "derivedFrom": "osm:way:1211555070"
+  },
+  {
+   "id": "pf-0003",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 1.0,
+   "replaceable": false,
+   "areaM2": 1574.62,
+   "centroidEPSG3826": [
+    186620.26,
+    2472575.34
+   ],
+   "bboxEPSG3826": [
+    186591.0,
+    2472552.05,
+    186652.75,
+    2472601.8
+   ],
+   "surveyCodes": {
+    "0501": 22225,
+    "0506": 1428,
+    "0502": 460,
+    "0101": 289
+   },
+   "surveyAgreement": 0.99,
+   "derivedFrom": "osm:way:727901152"
+  },
+  {
+   "id": "pf-0004",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 1.0,
+   "replaceable": false,
+   "areaM2": 102.31,
+   "centroidEPSG3826": [
+    186631.04,
+    2472592.77
+   ],
+   "bboxEPSG3826": [
+    186624.5,
+    2472584.8,
+    186637.75,
+    2472600.55
+   ],
+   "surveyCodes": {
+    "0506": 1468,
+    "0501": 169
+   },
+   "surveyAgreement": 1.0,
+   "derivedFrom": "osm:way:727901180"
+  },
+  {
+   "id": "pf-0005",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 0.8,
+   "replaceable": false,
+   "areaM2": 86.44,
+   "centroidEPSG3826": [
+    186687.92,
+    2472566.07
+   ],
+   "bboxEPSG3826": [
+    186681.75,
+    2472557.3,
+    186691.0,
+    2472575.8
+   ],
+   "surveyCodes": {
+    "0305": 627,
+    "0905": 512
+   },
+   "surveyAgreement": 0.0,
+   "derivedFrom": "osm:way:727901154"
+  },
+  {
+   "id": "pf-0006",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 1.0,
+   "replaceable": false,
+   "areaM2": 243.5,
+   "centroidEPSG3826": [
+    186633.29,
+    2472543.66
+   ],
+   "bboxEPSG3826": [
+    186621.5,
+    2472531.8,
+    186645.25,
+    2472556.55
+   ],
+   "surveyCodes": {
+    "0501": 3803,
+    "0503": 50
+   },
+   "surveyAgreement": 1.0,
+   "derivedFrom": "osm:way:727901153"
+  },
+  {
+   "id": "pf-0007",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 0.8,
+   "replaceable": false,
+   "areaM2": 61.94,
+   "centroidEPSG3826": [
+    186672.12,
+    2472548.38
+   ],
+   "bboxEPSG3826": [
+    186666.5,
+    2472542.8,
+    186677.75,
+    2472554.05
+   ],
+   "surveyCodes": {
+    "0305": 955
+   },
+   "surveyAgreement": 0.0,
+   "derivedFrom": "osm:way:727901160"
+  },
+  {
+   "id": "pf-0008",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 1.0,
+   "replaceable": false,
+   "areaM2": 766.56,
+   "centroidEPSG3826": [
+    186662.38,
+    2472526.83
+   ],
+   "bboxEPSG3826": [
+    186642.0,
+    2472502.8,
+    186686.75,
+    2472545.3
+   ],
+   "surveyCodes": {
+    "0501": 7675,
+    "0505": 1264,
+    "0905": 786,
+    "0606": 774
+   },
+   "surveyAgreement": 0.9,
+   "derivedFrom": "osm:way:727901159"
+  },
+  {
+   "id": "pf-0009",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 1.0,
+   "replaceable": false,
+   "areaM2": 91.81,
+   "centroidEPSG3826": [
+    186645.01,
+    2472513.9
+   ],
+   "bboxEPSG3826": [
+    186636.25,
+    2472504.3,
+    186653.75,
+    2472522.05
+   ],
+   "surveyCodes": {
+    "0501": 954,
+    "0305": 153,
+    "0505": 38
+   },
+   "surveyAgreement": 0.87,
+   "derivedFrom": "osm:way:1211216868"
+  },
+  {
+   "id": "pf-0010",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 1.0,
+   "replaceable": false,
+   "areaM2": 149.38,
+   "centroidEPSG3826": [
+    186635.34,
+    2472507.15
+   ],
+   "bboxEPSG3826": [
+    186625.25,
+    2472502.8,
+    186648.0,
+    2472515.3
+   ],
+   "surveyCodes": {
+    "0503": 2213,
+    "0501": 43,
+    "0305": 35
+   },
+   "surveyAgreement": 0.98,
+   "derivedFrom": "osm:way:685724560"
+  },
+  {
+   "id": "pf-0011",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 0.95,
+   "replaceable": false,
+   "areaM2": 100.69,
+   "centroidEPSG3826": [
+    186682.0,
+    2472505.67
+   ],
+   "bboxEPSG3826": [
+    186668.5,
+    2472502.8,
+    186691.0,
+    2472511.8
+   ],
+   "surveyCodes": {
+    "0905": 1142,
+    "0501": 469
+   },
+   "surveyAgreement": 0.29,
+   "derivedFrom": "osm:way:685724530"
+  },
+  {
+   "id": "pf-0012",
+   "class": "building",
+   "rule": "M-building",
+   "source": "osm-mapped",
+   "confidence": 1.0,
+   "replaceable": false,
+   "areaM2": 2.06,
+   "centroidEPSG3826": [
+    186666.28,
+    2472503.32
+   ],
+   "bboxEPSG3826": [
+    186665.0,
+    2472502.8,
+    186667.5,
+    2472504.3
+   ],
+   "surveyCodes": {
+    "0505": 30,
+    "0905": 3
+   },
+   "surveyAgreement": 0.91,
+   "derivedFrom": "osm:way:727901162"
+  },
+  {
+   "id": "pf-0013",
+   "class": "carriageway",
+   "rule": "M-road",
+   "source": "osm-centreline",
+   "confidence": 0.85,
+   "replaceable": true,
+   "areaM2": 1231.19,
+   "centroidEPSG3826": [
+    186641.67,
+    2472546.78
+   ],
+   "bboxEPSG3826": [
+    186591.0,
+    2472502.8,
+    186691.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0305": 16521,
+    "0503": 978,
+    "0501": 472,
+    "0502": 377
+   },
+   "surveyAgreement": 0.89
+  },
+  {
+   "id": "pf-0014",
+   "class": "carriageway",
+   "rule": "M-road",
+   "source": "osm-centreline",
+   "confidence": 0.55,
+   "replaceable": true,
+   "areaM2": 2.75,
+   "centroidEPSG3826": [
+    186690.03,
+    2472602.16
+   ],
+   "bboxEPSG3826": [
+    186688.25,
+    2472601.05,
+    186691.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0501": 44
+   },
+   "surveyAgreement": 0.0
+  },
+  {
+   "id": "pf-0015",
+   "class": "footway",
+   "rule": "M-footway",
+   "source": "osm-centreline",
+   "confidence": 0.85,
+   "replaceable": true,
+   "areaM2": 99.12,
+   "centroidEPSG3826": [
+    186649.88,
+    2472579.98
+   ],
+   "bboxEPSG3826": [
+    186639.0,
+    2472558.8,
+    186666.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0702": 832,
+    "0305": 591,
+    "0501": 93,
+    "0506": 39
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0016",
+   "class": "footway",
+   "rule": "M-footway",
+   "source": "osm-centreline",
+   "confidence": 0.85,
+   "replaceable": true,
+   "areaM2": 18.31,
+   "centroidEPSG3826": [
+    186686.03,
+    2472599.41
+   ],
+   "bboxEPSG3826": [
+    186680.0,
+    2472595.3,
+    186691.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0501": 293
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0017",
+   "class": "footway",
+   "rule": "M-footway",
+   "source": "osm-centreline",
+   "confidence": 0.85,
+   "replaceable": true,
+   "areaM2": 2.06,
+   "centroidEPSG3826": [
+    186690.48,
+    2472584.12
+   ],
+   "bboxEPSG3826": [
+    186689.5,
+    2472583.05,
+    186691.0,
+    2472585.8
+   ],
+   "surveyCodes": {
+    "0305": 33
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0018",
+   "class": "parking",
+   "rule": "M-parking",
+   "source": "osm-mapped",
+   "confidence": 1.0,
+   "replaceable": false,
+   "areaM2": 419.75,
+   "centroidEPSG3826": [
+    186660.22,
+    2472577.81
+   ],
+   "bboxEPSG3826": [
+    186645.5,
+    2472562.05,
+    186676.0,
+    2472593.05
+   ],
+   "surveyCodes": {
+    "0305": 5183,
+    "0702": 1277
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0019",
+   "class": "parking",
+   "rule": "M-parking",
+   "source": "osm-mapped",
+   "confidence": 0.9,
+   "replaceable": false,
+   "areaM2": 8.88,
+   "centroidEPSG3826": [
+    186648.16,
+    2472571.98
+   ],
+   "bboxEPSG3826": [
+    186643.75,
+    2472567.3,
+    186654.25,
+    2472575.55
+   ],
+   "surveyCodes": {
+    "0305": 68,
+    "0501": 65,
+    "0702": 9
+   },
+   "surveyAgreement": 0.54
+  },
+  {
+   "id": "pf-0020",
+   "class": "vegetation-osm",
+   "rule": "M-vegetation",
+   "source": "osm-mapped",
+   "confidence": 1.0,
+   "replaceable": false,
+   "areaM2": 502.25,
+   "centroidEPSG3826": [
+    186680.38,
+    2472524.7
+   ],
+   "bboxEPSG3826": [
+    186660.75,
+    2472507.05,
+    186691.0,
+    2472551.3
+   ],
+   "surveyCodes": {
+    "0905": 3409,
+    "0202": 2866,
+    "0501": 1055,
+    "0305": 25
+   },
+   "surveyAgreement": 0.85
+  },
+  {
+   "id": "pf-0021",
+   "class": "shoulder",
+   "rule": "R-shoulder",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 3.31,
+   "centroidEPSG3826": [
+    186657.22,
+    2472600.87
+   ],
+   "bboxEPSG3826": [
+    186654.75,
+    2472599.05,
+    186659.75,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0305": 51,
+    "0702": 2
+   },
+   "surveyAgreement": 0.96
+  },
+  {
+   "id": "pf-0022",
+   "class": "shoulder",
+   "rule": "R-shoulder",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 3.56,
+   "centroidEPSG3826": [
+    186686.96,
+    2472585.1
+   ],
+   "bboxEPSG3826": [
+    186684.25,
+    2472583.05,
+    186689.75,
+    2472587.05
+   ],
+   "surveyCodes": {
+    "0305": 54,
+    "0501": 3
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0023",
+   "class": "shoulder",
+   "rule": "R-shoulder",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 13.62,
+   "centroidEPSG3826": [
+    186679.7,
+    2472576.01
+   ],
+   "bboxEPSG3826": [
+    186671.5,
+    2472569.55,
+    186685.75,
+    2472584.05
+   ],
+   "surveyCodes": {
+    "0305": 172,
+    "0702": 11
+   },
+   "surveyAgreement": 0.94
+  },
+  {
+   "id": "pf-0024",
+   "class": "shoulder",
+   "rule": "R-shoulder",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 58.94,
+   "centroidEPSG3826": [
+    186657.28,
+    2472539.95
+   ],
+   "bboxEPSG3826": [
+    186632.5,
+    2472502.8,
+    186691.0,
+    2472578.8
+   ],
+   "surveyCodes": {
+    "0305": 842,
+    "0501": 26
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0025",
+   "class": "shoulder",
+   "rule": "R-shoulder",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 7.19,
+   "centroidEPSG3826": [
+    186669.68,
+    2472564.84
+   ],
+   "bboxEPSG3826": [
+    186665.5,
+    2472560.05,
+    186672.75,
+    2472569.55
+   ],
+   "surveyCodes": {
+    "0305": 115
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0026",
+   "class": "shoulder",
+   "rule": "R-shoulder",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 10.25,
+   "centroidEPSG3826": [
+    186657.87,
+    2472556.67
+   ],
+   "bboxEPSG3826": [
+    186651.0,
+    2472553.05,
+    186664.75,
+    2472561.05
+   ],
+   "surveyCodes": {
+    "0305": 116,
+    "0501": 48
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0027",
+   "class": "shoulder",
+   "rule": "R-shoulder",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 39.69,
+   "centroidEPSG3826": [
+    186635.57,
+    2472538.03
+   ],
+   "bboxEPSG3826": [
+    186609.25,
+    2472524.3,
+    186656.0,
+    2472557.05
+   ],
+   "surveyCodes": {
+    "0305": 491,
+    "0501": 68,
+    "0503": 35
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0028",
+   "class": "shoulder",
+   "rule": "R-shoulder",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 19.69,
+   "centroidEPSG3826": [
+    186617.57,
+    2472520.0
+   ],
+   "bboxEPSG3826": [
+    186609.75,
+    2472506.8,
+    186624.5,
+    2472532.3
+   ],
+   "surveyCodes": {
+    "0305": 196,
+    "0508": 41,
+    "0503": 14
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0029",
+   "class": "shoulder",
+   "rule": "R-shoulder",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 11.94,
+   "centroidEPSG3826": [
+    186625.14,
+    2472510.65
+   ],
+   "bboxEPSG3826": [
+    186617.5,
+    2472502.8,
+    186632.75,
+    2472517.05
+   ],
+   "surveyCodes": {
+    "0305": 185,
+    "0503": 6
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0030",
+   "class": "temple-plaza",
+   "rule": "R-landmark-forecourt",
+   "source": "rule-inferred",
+   "confidence": 0.75,
+   "replaceable": true,
+   "areaM2": 7.0,
+   "centroidEPSG3826": [
+    186633.58,
+    2472599.73
+   ],
+   "bboxEPSG3826": [
+    186629.25,
+    2472596.55,
+    186639.5,
+    2472602.05
+   ],
+   "surveyCodes": {
+    "0506": 112
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0031",
+   "class": "forecourt",
+   "rule": "R-forecourt",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 48.44,
+   "centroidEPSG3826": [
+    186643.12,
+    2472588.51
+   ],
+   "bboxEPSG3826": [
+    186637.5,
+    2472578.8,
+    186648.75,
+    2472597.55
+   ],
+   "surveyCodes": {
+    "0506": 286,
+    "0702": 259
+   },
+   "surveyAgreement": 0.52
+  },
+  {
+   "id": "pf-0032",
+   "class": "forecourt",
+   "rule": "R-forecourt",
+   "source": "rule-inferred",
+   "confidence": 0.35,
+   "replaceable": true,
+   "areaM2": 55.56,
+   "centroidEPSG3826": [
+    186648.16,
+    2472587.77
+   ],
+   "bboxEPSG3826": [
+    186642.5,
+    2472581.05,
+    186653.5,
+    2472595.3
+   ],
+   "surveyCodes": {
+    "0702": 883,
+    "0305": 6
+   },
+   "surveyAgreement": 0.01
+  },
+  {
+   "id": "pf-0033",
+   "class": "forecourt",
+   "rule": "R-forecourt",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 13.94,
+   "centroidEPSG3826": [
+    186655.76,
+    2472560.09
+   ],
+   "bboxEPSG3826": [
+    186652.25,
+    2472556.8,
+    186659.25,
+    2472563.3
+   ],
+   "surveyCodes": {
+    "0501": 166,
+    "0305": 57
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0034",
+   "class": "forecourt",
+   "rule": "R-forecourt",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 23.94,
+   "centroidEPSG3826": [
+    186667.66,
+    2472552.29
+   ],
+   "bboxEPSG3826": [
+    186663.75,
+    2472548.3,
+    186671.5,
+    2472556.3
+   ],
+   "surveyCodes": {
+    "0305": 383
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0035",
+   "class": "forecourt",
+   "rule": "R-forecourt",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 96.06,
+   "centroidEPSG3826": [
+    186649.75,
+    2472534.31
+   ],
+   "bboxEPSG3826": [
+    186639.0,
+    2472523.3,
+    186662.5,
+    2472547.3
+   ],
+   "surveyCodes": {
+    "0305": 734,
+    "0501": 88,
+    "0503": 10,
+    "0606": 3
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0036",
+   "class": "forecourt",
+   "rule": "R-forecourt",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 10.44,
+   "centroidEPSG3826": [
+    186625.57,
+    2472531.45
+   ],
+   "bboxEPSG3826": [
+    186623.0,
+    2472529.3,
+    186628.0,
+    2472533.8
+   ],
+   "surveyCodes": {
+    "0501": 131
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0037",
+   "class": "forecourt",
+   "rule": "R-forecourt",
+   "source": "rule-inferred",
+   "confidence": 0.65,
+   "replaceable": true,
+   "areaM2": 24.44,
+   "centroidEPSG3826": [
+    186657.16,
+    2472505.95
+   ],
+   "bboxEPSG3826": [
+    186653.0,
+    2472502.8,
+    186661.25,
+    2472510.8
+   ],
+   "surveyCodes": {
+    "0505": 391
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0038",
+   "class": "building-gap",
+   "rule": "R-gap",
+   "source": "rule-inferred",
+   "confidence": 0.75,
+   "replaceable": true,
+   "areaM2": 99.75,
+   "centroidEPSG3826": [
+    186626.77,
+    2472589.25
+   ],
+   "bboxEPSG3826": [
+    186615.0,
+    2472573.8,
+    186644.5,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0506": 791,
+    "0501": 787
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0039",
+   "class": "building-gap",
+   "rule": "R-gap",
+   "source": "rule-inferred",
+   "confidence": 0.75,
+   "replaceable": true,
+   "areaM2": 6.25,
+   "centroidEPSG3826": [
+    186610.64,
+    2472599.86
+   ],
+   "bboxEPSG3826": [
+    186609.0,
+    2472598.05,
+    186612.25,
+    2472601.55
+   ],
+   "surveyCodes": {
+    "0501": 100
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0040",
+   "class": "building-gap",
+   "rule": "R-gap",
+   "source": "rule-inferred",
+   "confidence": 0.75,
+   "replaceable": true,
+   "areaM2": 8.62,
+   "centroidEPSG3826": [
+    186594.84,
+    2472588.93
+   ],
+   "bboxEPSG3826": [
+    186593.25,
+    2472586.3,
+    186597.0,
+    2472590.8
+   ],
+   "surveyCodes": {
+    "0502": 80,
+    "0501": 58
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0041",
+   "class": "building-gap",
+   "rule": "R-gap",
+   "source": "rule-inferred",
+   "confidence": 0.75,
+   "replaceable": true,
+   "areaM2": 6.25,
+   "centroidEPSG3826": [
+    186630.17,
+    2472562.36
+   ],
+   "bboxEPSG3826": [
+    186628.5,
+    2472560.55,
+    186631.75,
+    2472564.05
+   ],
+   "surveyCodes": {
+    "0501": 40
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0042",
+   "class": "building-gap",
+   "rule": "R-gap",
+   "source": "rule-inferred",
+   "confidence": 0.75,
+   "replaceable": true,
+   "areaM2": 19.19,
+   "centroidEPSG3826": [
+    186640.88,
+    2472554.45
+   ],
+   "bboxEPSG3826": [
+    186635.25,
+    2472550.3,
+    186646.5,
+    2472558.55
+   ],
+   "surveyCodes": {
+    "0501": 307
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0043",
+   "class": "building-gap",
+   "rule": "R-gap",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "areaM2": 13.25,
+   "centroidEPSG3826": [
+    186675.65,
+    2472543.18
+   ],
+   "bboxEPSG3826": [
+    186672.0,
+    2472540.3,
+    186679.25,
+    2472546.05
+   ],
+   "surveyCodes": {
+    "0305": 211
+   },
+   "surveyAgreement": 0.0
+  },
+  {
+   "id": "pf-0044",
+   "class": "building-gap",
+   "rule": "R-gap",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "areaM2": 8.62,
+   "centroidEPSG3826": [
+    186667.98,
+    2472541.12
+   ],
+   "bboxEPSG3826": [
+    186665.5,
+    2472538.8,
+    186669.75,
+    2472542.8
+   ],
+   "surveyCodes": {
+    "0606": 138
+   },
+   "surveyAgreement": 0.0
+  },
+  {
+   "id": "pf-0045",
+   "class": "building-gap",
+   "rule": "R-gap",
+   "source": "rule-inferred",
+   "confidence": 0.75,
+   "replaceable": true,
+   "areaM2": 6.25,
+   "centroidEPSG3826": [
+    186669.24,
+    2472525.59
+   ],
+   "bboxEPSG3826": [
+    186667.5,
+    2472523.8,
+    186671.0,
+    2472527.3
+   ],
+   "surveyCodes": {
+    "0501": 100
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0046",
+   "class": "building-gap",
+   "rule": "R-gap",
+   "source": "rule-inferred",
+   "confidence": 0.75,
+   "replaceable": true,
+   "areaM2": 36.62,
+   "centroidEPSG3826": [
+    186646.97,
+    2472515.96
+   ],
+   "bboxEPSG3826": [
+    186639.5,
+    2472505.55,
+    186656.0,
+    2472524.3
+   ],
+   "surveyCodes": {
+    "0501": 430,
+    "0505": 130
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0047",
+   "class": "building-gap",
+   "rule": "R-gap",
+   "source": "rule-inferred",
+   "confidence": 0.75,
+   "replaceable": true,
+   "areaM2": 1.25,
+   "centroidEPSG3826": [
+    186666.12,
+    2472523.3
+   ],
+   "bboxEPSG3826": [
+    186665.25,
+    2472522.8,
+    186666.75,
+    2472524.05
+   ],
+   "surveyCodes": {
+    "0501": 20
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0048",
+   "class": "building-gap",
+   "rule": "R-gap",
+   "source": "rule-inferred",
+   "confidence": 0.75,
+   "replaceable": true,
+   "areaM2": 4.56,
+   "centroidEPSG3826": [
+    186665.35,
+    2472504.02
+   ],
+   "bboxEPSG3826": [
+    186663.0,
+    2472502.8,
+    186667.0,
+    2472505.8
+   ],
+   "surveyCodes": {
+    "0505": 73
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0049",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 27.69,
+   "centroidEPSG3826": [
+    186602.43,
+    2472597.5
+   ],
+   "bboxEPSG3826": [
+    186595.75,
+    2472590.3,
+    186609.75,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0501": 431,
+    "0502": 12
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0050",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 3.81,
+   "centroidEPSG3826": [
+    186612.45,
+    2472601.7
+   ],
+   "bboxEPSG3826": [
+    186611.25,
+    2472600.3,
+    186614.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0501": 61
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0051",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.35,
+   "replaceable": true,
+   "areaM2": 8.12,
+   "centroidEPSG3826": [
+    186647.51,
+    2472600.09
+   ],
+   "bboxEPSG3826": [
+    186646.5,
+    2472597.05,
+    186648.5,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0702": 24,
+    "0506": 21
+   },
+   "surveyAgreement": 0.47
+  },
+  {
+   "id": "pf-0052",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 6.31,
+   "centroidEPSG3826": [
+    186592.34,
+    2472585.27
+   ],
+   "bboxEPSG3826": [
+    186591.0,
+    2472582.55,
+    186594.0,
+    2472587.8
+   ],
+   "surveyCodes": {
+    "0501": 91,
+    "0502": 10
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0053",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 13.75,
+   "centroidEPSG3826": [
+    186620.94,
+    2472581.8
+   ],
+   "bboxEPSG3826": [
+    186617.0,
+    2472577.3,
+    186624.5,
+    2472586.05
+   ],
+   "surveyCodes": {
+    "0501": 220
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0054",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 14.25,
+   "centroidEPSG3826": [
+    186623.1,
+    2472580.41
+   ],
+   "bboxEPSG3826": [
+    186619.0,
+    2472575.8,
+    186627.0,
+    2472584.55
+   ],
+   "surveyCodes": {
+    "0501": 228
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0055",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 41.0,
+   "centroidEPSG3826": [
+    186596.57,
+    2472571.86
+   ],
+   "bboxEPSG3826": [
+    186591.0,
+    2472562.8,
+    186606.75,
+    2472582.3
+   ],
+   "surveyCodes": {
+    "0502": 586,
+    "0501": 25
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0056",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 27.25,
+   "centroidEPSG3826": [
+    186647.09,
+    2472570.3
+   ],
+   "bboxEPSG3826": [
+    186640.5,
+    2472562.8,
+    186654.0,
+    2472578.3
+   ],
+   "surveyCodes": {
+    "0501": 421,
+    "0702": 12,
+    "0305": 3
+   },
+   "surveyAgreement": 0.97
+  },
+  {
+   "id": "pf-0057",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 40.94,
+   "centroidEPSG3826": [
+    186685.85,
+    2472566.17
+   ],
+   "bboxEPSG3826": [
+    186680.25,
+    2472555.8,
+    186691.0,
+    2472577.3
+   ],
+   "surveyCodes": {
+    "0305": 643
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0058",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 8.88,
+   "centroidEPSG3826": [
+    186633.86,
+    2472560.1
+   ],
+   "bboxEPSG3826": [
+    186631.0,
+    2472557.8,
+    186636.75,
+    2472562.55
+   ],
+   "surveyCodes": {
+    "0501": 139,
+    "0503": 3
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0059",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 14.25,
+   "centroidEPSG3826": [
+    186625.99,
+    2472557.76
+   ],
+   "bboxEPSG3826": [
+    186622.75,
+    2472552.8,
+    186629.5,
+    2472562.05
+   ],
+   "surveyCodes": {
+    "0503": 143,
+    "0501": 14
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0060",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 5.75,
+   "centroidEPSG3826": [
+    186646.59,
+    2472554.62
+   ],
+   "bboxEPSG3826": [
+    186644.75,
+    2472552.55,
+    186648.5,
+    2472556.55
+   ],
+   "surveyCodes": {
+    "0501": 92
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0061",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.35,
+   "replaceable": true,
+   "areaM2": 1.75,
+   "centroidEPSG3826": [
+    186615.73,
+    2472555.34
+   ],
+   "bboxEPSG3826": [
+    186615.0,
+    2472554.8,
+    186617.0,
+    2472556.3
+   ],
+   "surveyCodes": {},
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0062",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 42.12,
+   "centroidEPSG3826": [
+    186627.46,
+    2472544.54
+   ],
+   "bboxEPSG3826": [
+    186620.0,
+    2472532.55,
+    186637.0,
+    2472556.05
+   ],
+   "surveyCodes": {
+    "0501": 293,
+    "0503": 270
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0063",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 34.75,
+   "centroidEPSG3826": [
+    186673.03,
+    2472547.8
+   ],
+   "bboxEPSG3826": [
+    186665.25,
+    2472541.55,
+    186679.25,
+    2472555.55
+   ],
+   "surveyCodes": {
+    "0305": 456,
+    "0606": 1
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0064",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 39.44,
+   "centroidEPSG3826": [
+    186637.52,
+    2472540.24
+   ],
+   "bboxEPSG3826": [
+    186627.5,
+    2472530.3,
+    186646.75,
+    2472551.05
+   ],
+   "surveyCodes": {
+    "0501": 579
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0065",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.35,
+   "replaceable": true,
+   "areaM2": 7.75,
+   "centroidEPSG3826": [
+    186664.12,
+    2472544.24
+   ],
+   "bboxEPSG3826": [
+    186661.75,
+    2472542.05,
+    186666.75,
+    2472546.8
+   ],
+   "surveyCodes": {
+    "0606": 96,
+    "0305": 28
+   },
+   "surveyAgreement": 0.23
+  },
+  {
+   "id": "pf-0066",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 30.69,
+   "centroidEPSG3826": [
+    186679.4,
+    2472539.75
+   ],
+   "bboxEPSG3826": [
+    186669.25,
+    2472534.8,
+    186688.25,
+    2472544.8
+   ],
+   "surveyCodes": {
+    "0501": 227,
+    "0305": 130,
+    "0606": 25
+   },
+   "surveyAgreement": 0.93
+  },
+  {
+   "id": "pf-0067",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 2.12,
+   "centroidEPSG3826": [
+    186682.19,
+    2472531.39
+   ],
+   "bboxEPSG3826": [
+    186680.75,
+    2472530.8,
+    186683.0,
+    2472532.55
+   ],
+   "surveyCodes": {
+    "0501": 34
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0068",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 7.12,
+   "centroidEPSG3826": [
+    186677.01,
+    2472527.4
+   ],
+   "bboxEPSG3826": [
+    186675.0,
+    2472525.3,
+    186679.0,
+    2472529.55
+   ],
+   "surveyCodes": {
+    "0501": 81
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0069",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 0.88,
+   "centroidEPSG3826": [
+    186670.64,
+    2472524.76
+   ],
+   "bboxEPSG3826": [
+    186670.0,
+    2472524.05,
+    186671.0,
+    2472525.55
+   ],
+   "surveyCodes": {
+    "0501": 14
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0070",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 2.88,
+   "centroidEPSG3826": [
+    186667.34,
+    2472524.2
+   ],
+   "bboxEPSG3826": [
+    186666.25,
+    2472522.8,
+    186668.5,
+    2472525.3
+   ],
+   "surveyCodes": {
+    "0501": 46
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0071",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 8.31,
+   "centroidEPSG3826": [
+    186637.61,
+    2472521.05
+   ],
+   "bboxEPSG3826": [
+    186635.25,
+    2472518.55,
+    186640.0,
+    2472523.55
+   ],
+   "surveyCodes": {
+    "0501": 13,
+    "0305": 7
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0072",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 1.88,
+   "centroidEPSG3826": [
+    186662.31,
+    2472519.47
+   ],
+   "bboxEPSG3826": [
+    186661.25,
+    2472518.8,
+    186663.0,
+    2472520.55
+   ],
+   "surveyCodes": {
+    "0501": 30
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0073",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 22.31,
+   "centroidEPSG3826": [
+    186627.57,
+    2472508.59
+   ],
+   "bboxEPSG3826": [
+    186623.75,
+    2472502.8,
+    186632.5,
+    2472514.8
+   ],
+   "surveyCodes": {
+    "0305": 139,
+    "0503": 109,
+    "0501": 109
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0074",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 1.31,
+   "centroidEPSG3826": [
+    186666.46,
+    2472510.26
+   ],
+   "bboxEPSG3826": [
+    186665.5,
+    2472509.3,
+    186667.0,
+    2472510.8
+   ],
+   "surveyCodes": {
+    "0505": 21
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0075",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 5.94,
+   "centroidEPSG3826": [
+    186653.9,
+    2472505.54
+   ],
+   "bboxEPSG3826": [
+    186652.5,
+    2472503.55,
+    186655.25,
+    2472507.55
+   ],
+   "surveyCodes": {
+    "0505": 12
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0076",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 2.69,
+   "centroidEPSG3826": [
+    186675.93,
+    2472506.15
+   ],
+   "bboxEPSG3826": [
+    186675.0,
+    2472505.05,
+    186677.5,
+    2472506.8
+   ],
+   "surveyCodes": {
+    "0501": 43
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0077",
+   "class": "apron",
+   "rule": "R-apron",
+   "source": "rule-inferred",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 1.38,
+   "centroidEPSG3826": [
+    186661.62,
+    2472503.36
+   ],
+   "bboxEPSG3826": [
+    186661.0,
+    2472502.8,
+    186662.5,
+    2472504.3
+   ],
+   "surveyCodes": {
+    "0505": 22
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0078",
+   "class": "scooter-parking",
+   "rule": "T-scooter",
+   "source": "regional-template",
+   "confidence": 0.45,
+   "replaceable": true,
+   "areaM2": 11.5,
+   "centroidEPSG3826": [
+    186654.63,
+    2472558.96
+   ],
+   "bboxEPSG3826": [
+    186651.25,
+    2472555.8,
+    186658.0,
+    2472562.05
+   ],
+   "surveyCodes": {
+    "0501": 109,
+    "0305": 75
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0079",
+   "class": "scooter-parking",
+   "rule": "T-scooter",
+   "source": "regional-template",
+   "confidence": 0.45,
+   "replaceable": true,
+   "areaM2": 6.62,
+   "centroidEPSG3826": [
+    186624.57,
+    2472529.87
+   ],
+   "bboxEPSG3826": [
+    186622.5,
+    2472528.05,
+    186626.75,
+    2472531.8
+   ],
+   "surveyCodes": {
+    "0501": 18,
+    "0305": 3
+   },
+   "surveyAgreement": 1.0
+  },
+  {
+   "id": "pf-0080",
+   "class": "planter",
+   "rule": "T-planter",
+   "source": "regional-template",
+   "confidence": 0.4,
+   "replaceable": true,
+   "areaM2": 11.75,
+   "centroidEPSG3826": [
+    186646.73,
+    2472528.19
+   ],
+   "bboxEPSG3826": [
+    186640.75,
+    2472522.55,
+    186651.75,
+    2472534.55
+   ],
+   "surveyCodes": {
+    "0501": 102,
+    "0305": 15
+   },
+   "surveyAgreement": 0.87
+  },
+  {
+   "id": "pf-0081",
+   "class": "vegetation-survey",
+   "rule": "S-vegetation",
+   "source": "official-survey",
+   "confidence": 0.55,
+   "replaceable": true,
+   "areaM2": 125.94,
+   "centroidEPSG3826": [
+    186610.67,
+    2472555.67
+   ],
+   "bboxEPSG3826": [
+    186603.0,
+    2472550.8,
+    186623.0,
+    2472562.8
+   ],
+   "surveyCodes": {
+    "0101": 2015
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0082",
+   "class": "vegetation-survey",
+   "rule": "S-vegetation",
+   "source": "official-survey",
+   "confidence": 0.55,
+   "replaceable": true,
+   "areaM2": 16.25,
+   "centroidEPSG3826": [
+    186682.96,
+    2472531.27
+   ],
+   "bboxEPSG3826": [
+    186679.0,
+    2472527.05,
+    186688.25,
+    2472534.8
+   ],
+   "surveyCodes": {
+    "0202": 260
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0083",
+   "class": "vegetation-survey",
+   "rule": "S-vegetation",
+   "source": "official-survey",
+   "confidence": 0.55,
+   "replaceable": true,
+   "areaM2": 24.06,
+   "centroidEPSG3826": [
+    186689.06,
+    2472513.8
+   ],
+   "bboxEPSG3826": [
+    186685.75,
+    2472510.8,
+    186691.0,
+    2472517.55
+   ],
+   "surveyCodes": {
+    "0202": 385
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0084",
+   "class": "vacant",
+   "rule": "S-vacant",
+   "source": "official-survey",
+   "confidence": 0.55,
+   "replaceable": true,
+   "areaM2": 1.12,
+   "centroidEPSG3826": [
+    186670.43,
+    2472538.36
+   ],
+   "bboxEPSG3826": [
+    186669.5,
+    2472537.55,
+    186671.0,
+    2472538.8
+   ],
+   "surveyCodes": {
+    "0905": 18
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0085",
+   "class": "vacant",
+   "rule": "S-vacant",
+   "source": "official-survey",
+   "confidence": 0.55,
+   "replaceable": true,
+   "areaM2": 23.06,
+   "centroidEPSG3826": [
+    186670.14,
+    2472523.07
+   ],
+   "bboxEPSG3826": [
+    186663.0,
+    2472519.3,
+    186675.0,
+    2472526.8
+   ],
+   "surveyCodes": {
+    "0905": 369
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0086",
+   "class": "vacant",
+   "rule": "S-vacant",
+   "source": "official-survey",
+   "confidence": 0.55,
+   "replaceable": true,
+   "areaM2": 106.06,
+   "centroidEPSG3826": [
+    186675.96,
+    2472509.67
+   ],
+   "bboxEPSG3826": [
+    186659.5,
+    2472502.8,
+    186691.0,
+    2472518.8
+   ],
+   "surveyCodes": {
+    "0905": 1697
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0087",
+   "class": "vacant",
+   "rule": "S-vacant",
+   "source": "official-survey",
+   "confidence": 0.55,
+   "replaceable": true,
+   "areaM2": 64.0,
+   "centroidEPSG3826": [
+    186601.0,
+    2472506.8
+   ],
+   "bboxEPSG3826": [
+    186595.0,
+    2472502.8,
+    186607.0,
+    2472510.8
+   ],
+   "surveyCodes": {
+    "0905": 1024
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0088",
+   "class": "construction",
+   "rule": "S-construction",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 233.0,
+   "centroidEPSG3826": [
+    186610.12,
+    2472516.26
+   ],
+   "bboxEPSG3826": [
+    186599.0,
+    2472506.8,
+    186619.0,
+    2472526.8
+   ],
+   "surveyCodes": {
+    "0508": 3728
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0089",
+   "class": "park-plaza-survey",
+   "rule": "S-park",
+   "source": "official-survey",
+   "confidence": 0.45,
+   "replaceable": true,
+   "areaM2": 1.75,
+   "centroidEPSG3826": [
+    186651.47,
+    2472601.97
+   ],
+   "bboxEPSG3826": [
+    186651.0,
+    2472600.55,
+    186652.25,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0702": 28
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0090",
+   "class": "park-plaza-survey",
+   "rule": "S-park",
+   "source": "official-survey",
+   "confidence": 0.45,
+   "replaceable": true,
+   "areaM2": 247.12,
+   "centroidEPSG3826": [
+    186665.3,
+    2472588.79
+   ],
+   "bboxEPSG3826": [
+    186647.75,
+    2472574.8,
+    186683.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0702": 3954
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0091",
+   "class": "park-plaza-survey",
+   "rule": "S-park",
+   "source": "official-survey",
+   "confidence": 0.45,
+   "replaceable": true,
+   "areaM2": 39.88,
+   "centroidEPSG3826": [
+    186669.9,
+    2472600.97
+   ],
+   "bboxEPSG3826": [
+    186663.0,
+    2472598.8,
+    186675.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0702": 638
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0092",
+   "class": "park-plaza-survey",
+   "rule": "S-park",
+   "source": "official-survey",
+   "confidence": 0.45,
+   "replaceable": true,
+   "areaM2": 3.38,
+   "centroidEPSG3826": [
+    186648.88,
+    2472597.84
+   ],
+   "bboxEPSG3826": [
+    186648.0,
+    2472596.3,
+    186650.25,
+    2472598.8
+   ],
+   "surveyCodes": {
+    "0702": 54
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0093",
+   "class": "park-plaza-survey",
+   "rule": "S-park",
+   "source": "official-survey",
+   "confidence": 0.45,
+   "replaceable": true,
+   "areaM2": 15.31,
+   "centroidEPSG3826": [
+    186644.74,
+    2472579.57
+   ],
+   "bboxEPSG3826": [
+    186641.75,
+    2472576.8,
+    186647.0,
+    2472581.55
+   ],
+   "surveyCodes": {
+    "0702": 245
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0094",
+   "class": "park-plaza-survey",
+   "rule": "S-park",
+   "source": "official-survey",
+   "confidence": 0.45,
+   "replaceable": true,
+   "areaM2": 0.88,
+   "centroidEPSG3826": [
+    186643.66,
+    2472575.8
+   ],
+   "bboxEPSG3826": [
+    186643.0,
+    2472575.05,
+    186644.25,
+    2472576.55
+   ],
+   "surveyCodes": {
+    "0702": 14
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0095",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 6.88,
+   "centroidEPSG3826": [
+    186656.45,
+    2472599.85
+   ],
+   "bboxEPSG3826": [
+    186655.0,
+    2472598.8,
+    186659.25,
+    2472601.8
+   ],
+   "surveyCodes": {
+    "0305": 110
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0096",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 3.88,
+   "centroidEPSG3826": [
+    186669.91,
+    2472598.01
+   ],
+   "bboxEPSG3826": [
+    186668.0,
+    2472596.55,
+    186671.0,
+    2472598.8
+   ],
+   "surveyCodes": {
+    "0305": 62
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0097",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 3.25,
+   "centroidEPSG3826": [
+    186664.0,
+    2472595.53
+   ],
+   "bboxEPSG3826": [
+    186663.0,
+    2472594.8,
+    186665.75,
+    2472596.8
+   ],
+   "surveyCodes": {
+    "0305": 52
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0098",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 1.19,
+   "centroidEPSG3826": [
+    186674.38,
+    2472594.37
+   ],
+   "bboxEPSG3826": [
+    186673.25,
+    2472593.55,
+    186675.0,
+    2472594.8
+   ],
+   "surveyCodes": {
+    "0305": 19
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0099",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 7.38,
+   "centroidEPSG3826": [
+    186668.49,
+    2472591.9
+   ],
+   "bboxEPSG3826": [
+    186667.0,
+    2472590.8,
+    186671.25,
+    2472594.05
+   ],
+   "surveyCodes": {
+    "0305": 118
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0100",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 6.81,
+   "centroidEPSG3826": [
+    186681.56,
+    2472589.74
+   ],
+   "bboxEPSG3826": [
+    186678.75,
+    2472587.8,
+    186683.0,
+    2472590.8
+   ],
+   "surveyCodes": {
+    "0305": 109
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0101",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 1.38,
+   "centroidEPSG3826": [
+    186675.65,
+    2472587.28
+   ],
+   "bboxEPSG3826": [
+    186675.0,
+    2472586.8,
+    186676.75,
+    2472588.05
+   ],
+   "surveyCodes": {
+    "0305": 22
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0102",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 1.62,
+   "centroidEPSG3826": [
+    186651.52,
+    2472586.1
+   ],
+   "bboxEPSG3826": [
+    186651.0,
+    2472584.8,
+    186652.5,
+    2472586.8
+   ],
+   "surveyCodes": {
+    "0305": 26
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0103",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 9.56,
+   "centroidEPSG3826": [
+    186688.79,
+    2472585.72
+   ],
+   "bboxEPSG3826": [
+    186685.5,
+    2472583.8,
+    186691.0,
+    2472586.8
+   ],
+   "surveyCodes": {
+    "0305": 153
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0104",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 3.19,
+   "centroidEPSG3826": [
+    186679.76,
+    2472583.76
+   ],
+   "bboxEPSG3826": [
+    186679.0,
+    2472582.8,
+    186681.0,
+    2472585.3
+   ],
+   "surveyCodes": {
+    "0305": 51
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0105",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 4.5,
+   "centroidEPSG3826": [
+    186647.94,
+    2472581.51
+   ],
+   "bboxEPSG3826": [
+    186647.0,
+    2472579.3,
+    186649.5,
+    2472582.8
+   ],
+   "surveyCodes": {
+    "0305": 72
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0106",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 2.81,
+   "centroidEPSG3826": [
+    186683.6,
+    2472580.07
+   ],
+   "bboxEPSG3826": [
+    186683.0,
+    2472578.55,
+    186684.75,
+    2472581.55
+   ],
+   "surveyCodes": {
+    "0305": 45
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0107",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 0.56,
+   "centroidEPSG3826": [
+    186690.6,
+    2472577.45
+   ],
+   "bboxEPSG3826": [
+    186690.0,
+    2472577.05,
+    186691.0,
+    2472578.05
+   ],
+   "surveyCodes": {
+    "0305": 9
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0108",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 23.62,
+   "centroidEPSG3826": [
+    186675.04,
+    2472573.66
+   ],
+   "bboxEPSG3826": [
+    186671.25,
+    2472570.55,
+    186679.5,
+    2472577.8
+   ],
+   "surveyCodes": {
+    "0305": 378
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0109",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 203.44,
+   "centroidEPSG3826": [
+    186680.22,
+    2472556.94
+   ],
+   "bboxEPSG3826": [
+    186669.75,
+    2472546.8,
+    186691.0,
+    2472575.8
+   ],
+   "surveyCodes": {
+    "0305": 3255
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0110",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 1.44,
+   "centroidEPSG3826": [
+    186647.77,
+    2472571.36
+   ],
+   "bboxEPSG3826": [
+    186647.0,
+    2472570.8,
+    186649.0,
+    2472572.3
+   ],
+   "surveyCodes": {
+    "0305": 23
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0111",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 31.06,
+   "centroidEPSG3826": [
+    186667.57,
+    2472565.0
+   ],
+   "bboxEPSG3826": [
+    186663.5,
+    2472560.3,
+    186671.75,
+    2472570.05
+   ],
+   "surveyCodes": {
+    "0305": 497
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0112",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 4.94,
+   "centroidEPSG3826": [
+    186652.24,
+    2472567.69
+   ],
+   "bboxEPSG3826": [
+    186651.0,
+    2472566.8,
+    186654.5,
+    2472569.3
+   ],
+   "surveyCodes": {
+    "0305": 79
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0113",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 38.81,
+   "centroidEPSG3826": [
+    186659.55,
+    2472559.85
+   ],
+   "bboxEPSG3826": [
+    186655.0,
+    2472554.05,
+    186664.25,
+    2472566.55
+   ],
+   "surveyCodes": {
+    "0305": 621
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0114",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 86.31,
+   "centroidEPSG3826": [
+    186644.02,
+    2472541.45
+   ],
+   "bboxEPSG3826": [
+    186627.5,
+    2472525.3,
+    186655.0,
+    2472553.3
+   ],
+   "surveyCodes": {
+    "0305": 1381
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0115",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 7.5,
+   "centroidEPSG3826": [
+    186601.55,
+    2472549.64
+   ],
+   "bboxEPSG3826": [
+    186599.0,
+    2472547.3,
+    186603.0,
+    2472550.8
+   ],
+   "surveyCodes": {
+    "0305": 120
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0116",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 10.56,
+   "centroidEPSG3826": [
+    186663.62,
+    2472547.93
+   ],
+   "bboxEPSG3826": [
+    186661.0,
+    2472546.3,
+    186666.5,
+    2472550.05
+   ],
+   "surveyCodes": {
+    "0305": 169
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0117",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 6.62,
+   "centroidEPSG3826": [
+    186605.74,
+    2472545.63
+   ],
+   "bboxEPSG3826": [
+    186603.25,
+    2472543.55,
+    186607.0,
+    2472546.8
+   ],
+   "surveyCodes": {
+    "0305": 106
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0118",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 0.56,
+   "centroidEPSG3826": [
+    186678.68,
+    2472546.2
+   ],
+   "bboxEPSG3826": [
+    186678.25,
+    2472545.8,
+    186679.0,
+    2472546.8
+   ],
+   "surveyCodes": {
+    "0305": 9
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0119",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 3.81,
+   "centroidEPSG3826": [
+    186609.7,
+    2472542.12
+   ],
+   "bboxEPSG3826": [
+    186607.75,
+    2472540.8,
+    186611.0,
+    2472542.8
+   ],
+   "surveyCodes": {
+    "0305": 61
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0120",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 4.75,
+   "centroidEPSG3826": [
+    186671.73,
+    2472540.65
+   ],
+   "bboxEPSG3826": [
+    186671.0,
+    2472538.8,
+    186673.0,
+    2472542.8
+   ],
+   "surveyCodes": {
+    "0305": 76
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0121",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 1.75,
+   "centroidEPSG3826": [
+    186614.38,
+    2472538.17
+   ],
+   "bboxEPSG3826": [
+    186613.25,
+    2472537.05,
+    186615.0,
+    2472538.8
+   ],
+   "surveyCodes": {
+    "0305": 28
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0122",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 1.25,
+   "centroidEPSG3826": [
+    186618.44,
+    2472534.3
+   ],
+   "bboxEPSG3826": [
+    186617.5,
+    2472533.55,
+    186619.0,
+    2472534.8
+   ],
+   "surveyCodes": {
+    "0305": 20
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0123",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 5.38,
+   "centroidEPSG3826": [
+    186637.83,
+    2472523.98
+   ],
+   "bboxEPSG3826": [
+    186635.75,
+    2472522.8,
+    186639.0,
+    2472526.05
+   ],
+   "surveyCodes": {
+    "0305": 86
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0124",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 19.25,
+   "centroidEPSG3826": [
+    186620.55,
+    2472519.49
+   ],
+   "bboxEPSG3826": [
+    186619.0,
+    2472515.05,
+    186623.5,
+    2472522.8
+   ],
+   "surveyCodes": {
+    "0305": 308
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0125",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 2.31,
+   "centroidEPSG3826": [
+    186634.47,
+    2472520.92
+   ],
+   "bboxEPSG3826": [
+    186633.5,
+    2472519.55,
+    186635.0,
+    2472522.3
+   ],
+   "surveyCodes": {
+    "0305": 37
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0126",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 31.0,
+   "centroidEPSG3826": [
+    186624.88,
+    2472508.66
+   ],
+   "bboxEPSG3826": [
+    186618.5,
+    2472502.8,
+    186631.5,
+    2472516.05
+   ],
+   "surveyCodes": {
+    "0305": 496
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0127",
+   "class": "hard-survey",
+   "rule": "S-road-land",
+   "source": "official-survey",
+   "confidence": 0.5,
+   "replaceable": true,
+   "areaM2": 34.56,
+   "centroidEPSG3826": [
+    186611.85,
+    2472508.32
+   ],
+   "bboxEPSG3826": [
+    186607.0,
+    2472502.8,
+    186618.75,
+    2472514.8
+   ],
+   "surveyCodes": {
+    "0305": 553
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0128",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 124.44,
+   "centroidEPSG3826": [
+    186595.71,
+    2472596.92
+   ],
+   "bboxEPSG3826": [
+    186591.0,
+    2472585.05,
+    186605.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0502": 1688,
+    "0501": 303
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0129",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 5.62,
+   "centroidEPSG3826": [
+    186609.9,
+    2472602.11
+   ],
+   "bboxEPSG3826": [
+    186607.25,
+    2472600.8,
+    186612.25,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0501": 90
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0130",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 10.12,
+   "centroidEPSG3826": [
+    186649.6,
+    2472600.84
+   ],
+   "bboxEPSG3826": [
+    186648.25,
+    2472598.8,
+    186651.0,
+    2472602.8
+   ],
+   "surveyCodes": {},
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0131",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 189.5,
+   "centroidEPSG3826": [
+    186682.14,
+    2472594.85
+   ],
+   "bboxEPSG3826": [
+    186671.0,
+    2472586.8,
+    186691.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0501": 2855
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0132",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 22.0,
+   "centroidEPSG3826": [
+    186687.92,
+    2472600.7
+   ],
+   "bboxEPSG3826": [
+    186682.75,
+    2472597.05,
+    186691.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0501": 352
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0133",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 11.5,
+   "centroidEPSG3826": [
+    186672.68,
+    2472588.35
+   ],
+   "bboxEPSG3826": [
+    186671.0,
+    2472586.8,
+    186675.0,
+    2472590.8
+   ],
+   "surveyCodes": {},
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0134",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 7.75,
+   "centroidEPSG3826": [
+    186591.91,
+    2472577.98
+   ],
+   "bboxEPSG3826": [
+    186591.0,
+    2472575.05,
+    186593.75,
+    2472580.55
+   ],
+   "surveyCodes": {
+    "0502": 124
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0135",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 9.69,
+   "centroidEPSG3826": [
+    186680.44,
+    2472577.3
+   ],
+   "bboxEPSG3826": [
+    186679.0,
+    2472574.8,
+    186683.0,
+    2472578.8
+   ],
+   "surveyCodes": {},
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0136",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 0.56,
+   "centroidEPSG3826": [
+    186642.43,
+    2472576.98
+   ],
+   "bboxEPSG3826": [
+    186641.75,
+    2472576.3,
+    186643.0,
+    2472577.55
+   ],
+   "surveyCodes": {
+    "0501": 9
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0137",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 546.5,
+   "centroidEPSG3826": [
+    186611.66,
+    2472552.16
+   ],
+   "bboxEPSG3826": [
+    186591.0,
+    2472530.8,
+    186636.0,
+    2472573.3
+   ],
+   "surveyCodes": {
+    "0502": 4122,
+    "0503": 3476,
+    "0501": 292,
+    "0505": 256
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0138",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 0.69,
+   "centroidEPSG3826": [
+    186646.51,
+    2472572.4
+   ],
+   "bboxEPSG3826": [
+    186645.75,
+    2472571.55,
+    186647.0,
+    2472573.05
+   ],
+   "surveyCodes": {
+    "0501": 11
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0139",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 5.38,
+   "centroidEPSG3826": [
+    186649.76,
+    2472569.29
+   ],
+   "bboxEPSG3826": [
+    186647.75,
+    2472567.05,
+    186651.0,
+    2472570.8
+   ],
+   "surveyCodes": {
+    "0501": 86
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0140",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 19.69,
+   "centroidEPSG3826": [
+    186655.68,
+    2472563.12
+   ],
+   "bboxEPSG3826": [
+    186651.25,
+    2472558.8,
+    186659.0,
+    2472566.8
+   ],
+   "surveyCodes": {
+    "0501": 315
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0141",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 97.88,
+   "centroidEPSG3826": [
+    186639.65,
+    2472540.13
+   ],
+   "bboxEPSG3826": [
+    186626.0,
+    2472526.8,
+    186651.0,
+    2472555.55
+   ],
+   "surveyCodes": {
+    "0501": 1087
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0142",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 24.88,
+   "centroidEPSG3826": [
+    186689.19,
+    2472551.61
+   ],
+   "bboxEPSG3826": [
+    186686.75,
+    2472546.8,
+    186691.0,
+    2472554.8
+   ],
+   "surveyCodes": {
+    "0501": 141
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0143",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 3.12,
+   "centroidEPSG3826": [
+    186683.9,
+    2472550.02
+   ],
+   "bboxEPSG3826": [
+    186683.0,
+    2472548.55,
+    186685.5,
+    2472550.8
+   ],
+   "surveyCodes": {},
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0144",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 32.0,
+   "centroidEPSG3826": [
+    186592.94,
+    2472544.07
+   ],
+   "bboxEPSG3826": [
+    186591.0,
+    2472538.8,
+    186596.75,
+    2472549.3
+   ],
+   "surveyCodes": {
+    "0502": 249,
+    "0503": 199
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0145",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 22.75,
+   "centroidEPSG3826": [
+    186667.52,
+    2472544.0
+   ],
+   "bboxEPSG3826": [
+    186663.0,
+    2472539.3,
+    186671.0,
+    2472546.8
+   ],
+   "surveyCodes": {
+    "0606": 243
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0146",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 15.88,
+   "centroidEPSG3826": [
+    186684.08,
+    2472540.61
+   ],
+   "bboxEPSG3826": [
+    186679.0,
+    2472534.8,
+    186689.75,
+    2472546.8
+   ],
+   "surveyCodes": {
+    "0501": 114
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0147",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 489.19,
+   "centroidEPSG3826": [
+    186599.1,
+    2472524.23
+   ],
+   "bboxEPSG3826": [
+    186591.0,
+    2472502.8,
+    186614.75,
+    2472542.05
+   ],
+   "surveyCodes": {
+    "0502": 3812,
+    "0503": 3137
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0148",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 4.81,
+   "centroidEPSG3826": [
+    186676.86,
+    2472525.79
+   ],
+   "bboxEPSG3826": [
+    186675.0,
+    2472523.8,
+    186679.0,
+    2472527.8
+   ],
+   "surveyCodes": {
+    "0501": 14
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0149",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 1.69,
+   "centroidEPSG3826": [
+    186639.36,
+    2472524.5
+   ],
+   "bboxEPSG3826": [
+    186639.0,
+    2472523.3,
+    186640.0,
+    2472526.05
+   ],
+   "surveyCodes": {},
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0150",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 4.88,
+   "centroidEPSG3826": [
+    186669.26,
+    2472523.48
+   ],
+   "bboxEPSG3826": [
+    186667.0,
+    2472522.8,
+    186671.0,
+    2472524.55
+   ],
+   "surveyCodes": {
+    "0501": 78
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0151",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 5.44,
+   "centroidEPSG3826": [
+    186636.06,
+    2472521.55
+   ],
+   "bboxEPSG3826": [
+    186635.0,
+    2472519.3,
+    186638.0,
+    2472522.8
+   ],
+   "surveyCodes": {},
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0152",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 6.5,
+   "centroidEPSG3826": [
+    186624.01,
+    2472504.3
+   ],
+   "bboxEPSG3826": [
+    186623.0,
+    2472502.8,
+    186626.25,
+    2472506.8
+   ],
+   "surveyCodes": {
+    "0501": 104
+   },
+   "surveyAgreement": null
+  },
+  {
+   "id": "pf-0153",
+   "class": "unknown",
+   "rule": "U-unknown",
+   "source": "none",
+   "confidence": 0.0,
+   "replaceable": true,
+   "areaM2": 5.62,
+   "centroidEPSG3826": [
+    186655.4,
+    2472503.95
+   ],
+   "bboxEPSG3826": [
+    186653.75,
+    2472502.8,
+    186656.75,
+    2472506.05
+   ],
+   "surveyCodes": {
+    "0505": 66
+   },
+   "surveyAgreement": null
+  }
+ ],
+ "lines": [
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186609.13,
+     2472541.48
+    ],
+    [
+     186609.89,
+     2472540.78
+    ],
+    [
+     186610.65,
+     2472540.08
+    ],
+    [
+     186611.41,
+     2472539.37
+    ],
+    [
+     186612.17,
+     2472538.67
+    ],
+    [
+     186612.93,
+     2472537.97
+    ],
+    [
+     186613.69,
+     2472537.27
+    ],
+    [
+     186614.45,
+     2472536.57
+    ],
+    [
+     186615.21,
+     2472535.87
+    ],
+    [
+     186615.97,
+     2472535.17
+    ],
+    [
+     186616.73,
+     2472534.47
+    ],
+    [
+     186617.49,
+     2472533.77
+    ],
+    [
+     186618.25,
+     2472533.06
+    ],
+    [
+     186619.01,
+     2472532.36
+    ],
+    [
+     186619.77,
+     2472531.66
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186611.01,
+     2472531.31
+    ],
+    [
+     186611.77,
+     2472530.61
+    ],
+    [
+     186612.53,
+     2472529.91
+    ],
+    [
+     186613.29,
+     2472529.21
+    ],
+    [
+     186614.05,
+     2472528.51
+    ],
+    [
+     186614.81,
+     2472527.81
+    ],
+    [
+     186615.57,
+     2472527.1
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186619.54,
+     2472531.85
+    ],
+    [
+     186620.37,
+     2472531.23
+    ],
+    [
+     186621.19,
+     2472530.61
+    ],
+    [
+     186622.01,
+     2472529.98
+    ],
+    [
+     186622.83,
+     2472529.36
+    ],
+    [
+     186623.65,
+     2472528.74
+    ],
+    [
+     186624.48,
+     2472528.11
+    ],
+    [
+     186625.3,
+     2472527.49
+    ],
+    [
+     186626.12,
+     2472526.87
+    ],
+    [
+     186626.94,
+     2472526.24
+    ],
+    [
+     186627.77,
+     2472525.62
+    ],
+    [
+     186628.59,
+     2472525.0
+    ],
+    [
+     186629.41,
+     2472524.37
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186615.8,
+     2472526.91
+    ],
+    [
+     186616.62,
+     2472526.29
+    ],
+    [
+     186617.44,
+     2472525.67
+    ],
+    [
+     186618.26,
+     2472525.04
+    ],
+    [
+     186619.09,
+     2472524.42
+    ],
+    [
+     186619.91,
+     2472523.8
+    ],
+    [
+     186620.73,
+     2472523.17
+    ],
+    [
+     186621.55,
+     2472522.55
+    ],
+    [
+     186622.38,
+     2472521.93
+    ],
+    [
+     186623.2,
+     2472521.3
+    ],
+    [
+     186624.02,
+     2472520.68
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186609.58,
+     2472541.97
+    ],
+    [
+     186610.34,
+     2472541.27
+    ],
+    [
+     186611.1,
+     2472540.57
+    ],
+    [
+     186611.86,
+     2472539.87
+    ],
+    [
+     186612.62,
+     2472539.17
+    ],
+    [
+     186613.38,
+     2472538.46
+    ],
+    [
+     186614.14,
+     2472537.76
+    ],
+    [
+     186614.91,
+     2472537.06
+    ],
+    [
+     186615.67,
+     2472536.36
+    ],
+    [
+     186616.43,
+     2472535.66
+    ],
+    [
+     186617.19,
+     2472534.96
+    ],
+    [
+     186617.95,
+     2472534.26
+    ],
+    [
+     186618.71,
+     2472533.56
+    ],
+    [
+     186619.47,
+     2472532.86
+    ],
+    [
+     186620.23,
+     2472532.15
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186610.55,
+     2472530.82
+    ],
+    [
+     186611.31,
+     2472530.12
+    ],
+    [
+     186612.07,
+     2472529.42
+    ],
+    [
+     186612.83,
+     2472528.72
+    ],
+    [
+     186613.59,
+     2472528.01
+    ],
+    [
+     186614.35,
+     2472527.31
+    ],
+    [
+     186615.11,
+     2472526.61
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186619.95,
+     2472532.39
+    ],
+    [
+     186620.77,
+     2472531.76
+    ],
+    [
+     186621.59,
+     2472531.14
+    ],
+    [
+     186622.42,
+     2472530.52
+    ],
+    [
+     186623.24,
+     2472529.89
+    ],
+    [
+     186624.06,
+     2472529.27
+    ],
+    [
+     186624.88,
+     2472528.65
+    ],
+    [
+     186625.7,
+     2472528.02
+    ],
+    [
+     186626.53,
+     2472527.4
+    ],
+    [
+     186627.35,
+     2472526.78
+    ],
+    [
+     186628.17,
+     2472526.15
+    ],
+    [
+     186628.99,
+     2472525.53
+    ],
+    [
+     186629.82,
+     2472524.91
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186615.39,
+     2472526.38
+    ],
+    [
+     186616.22,
+     2472525.76
+    ],
+    [
+     186617.04,
+     2472525.13
+    ],
+    [
+     186617.86,
+     2472524.51
+    ],
+    [
+     186618.68,
+     2472523.89
+    ],
+    [
+     186619.5,
+     2472523.26
+    ],
+    [
+     186620.33,
+     2472522.64
+    ],
+    [
+     186621.15,
+     2472522.01
+    ],
+    [
+     186621.97,
+     2472521.39
+    ],
+    [
+     186622.79,
+     2472520.77
+    ],
+    [
+     186623.62,
+     2472520.14
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186690.39,
+     2472583.31
+    ],
+    [
+     186689.36,
+     2472582.92
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186689.96,
+     2472578.19
+    ],
+    [
+     186689.23,
+     2472577.44
+    ],
+    [
+     186688.5,
+     2472576.68
+    ],
+    [
+     186687.77,
+     2472575.93
+    ],
+    [
+     186687.04,
+     2472575.18
+    ],
+    [
+     186686.31,
+     2472574.43
+    ],
+    [
+     186685.58,
+     2472573.68
+    ],
+    [
+     186684.85,
+     2472572.93
+    ],
+    [
+     186684.12,
+     2472572.18
+    ],
+    [
+     186683.39,
+     2472571.43
+    ],
+    [
+     186682.67,
+     2472570.68
+    ],
+    [
+     186681.94,
+     2472569.93
+    ],
+    [
+     186681.21,
+     2472569.18
+    ],
+    [
+     186680.48,
+     2472568.43
+    ],
+    [
+     186679.75,
+     2472567.68
+    ],
+    [
+     186679.02,
+     2472566.93
+    ],
+    [
+     186678.29,
+     2472566.18
+    ],
+    [
+     186677.56,
+     2472565.43
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186685.35,
+     2472579.75
+    ],
+    [
+     186684.62,
+     2472579.0
+    ],
+    [
+     186683.89,
+     2472578.25
+    ],
+    [
+     186683.16,
+     2472577.5
+    ],
+    [
+     186682.43,
+     2472576.75
+    ],
+    [
+     186681.7,
+     2472576.0
+    ],
+    [
+     186680.97,
+     2472575.25
+    ],
+    [
+     186680.24,
+     2472574.5
+    ],
+    [
+     186679.51,
+     2472573.75
+    ],
+    [
+     186678.78,
+     2472573.0
+    ],
+    [
+     186678.05,
+     2472572.25
+    ],
+    [
+     186677.32,
+     2472571.5
+    ],
+    [
+     186676.59,
+     2472570.74
+    ],
+    [
+     186675.86,
+     2472569.99
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186690.15,
+     2472583.94
+    ],
+    [
+     186689.12,
+     2472583.54
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186690.44,
+     2472577.72
+    ],
+    [
+     186689.71,
+     2472576.97
+    ],
+    [
+     186688.98,
+     2472576.22
+    ],
+    [
+     186688.25,
+     2472575.47
+    ],
+    [
+     186687.52,
+     2472574.72
+    ],
+    [
+     186686.79,
+     2472573.97
+    ],
+    [
+     186686.06,
+     2472573.22
+    ],
+    [
+     186685.33,
+     2472572.46
+    ],
+    [
+     186684.6,
+     2472571.71
+    ],
+    [
+     186683.88,
+     2472570.96
+    ],
+    [
+     186683.15,
+     2472570.21
+    ],
+    [
+     186682.42,
+     2472569.46
+    ],
+    [
+     186681.69,
+     2472568.71
+    ],
+    [
+     186680.96,
+     2472567.96
+    ],
+    [
+     186680.23,
+     2472567.21
+    ],
+    [
+     186679.5,
+     2472566.46
+    ],
+    [
+     186678.77,
+     2472565.71
+    ],
+    [
+     186678.04,
+     2472564.96
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186684.87,
+     2472580.22
+    ],
+    [
+     186684.14,
+     2472579.47
+    ],
+    [
+     186683.41,
+     2472578.72
+    ],
+    [
+     186682.68,
+     2472577.97
+    ],
+    [
+     186681.95,
+     2472577.22
+    ],
+    [
+     186681.22,
+     2472576.47
+    ],
+    [
+     186680.49,
+     2472575.72
+    ],
+    [
+     186679.76,
+     2472574.96
+    ],
+    [
+     186679.03,
+     2472574.21
+    ],
+    [
+     186678.3,
+     2472573.46
+    ],
+    [
+     186677.57,
+     2472572.71
+    ],
+    [
+     186676.84,
+     2472571.96
+    ],
+    [
+     186676.11,
+     2472571.21
+    ],
+    [
+     186675.38,
+     2472570.46
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186685.37,
+     2472580.49
+    ],
+    [
+     186684.55,
+     2472581.09
+    ],
+    [
+     186683.74,
+     2472581.68
+    ],
+    [
+     186682.92,
+     2472582.28
+    ],
+    [
+     186682.11,
+     2472582.88
+    ],
+    [
+     186681.29,
+     2472583.48
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186659.27,
+     2472599.61
+    ],
+    [
+     186658.45,
+     2472600.21
+    ],
+    [
+     186657.63,
+     2472600.81
+    ],
+    [
+     186656.82,
+     2472601.4
+    ],
+    [
+     186656.0,
+     2472602.0
+    ],
+    [
+     186655.19,
+     2472602.6
+    ],
+    [
+     186654.37,
+     2472603.2
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186689.6,
+     2472582.84
+    ],
+    [
+     186688.78,
+     2472583.44
+    ],
+    [
+     186687.97,
+     2472584.04
+    ],
+    [
+     186687.15,
+     2472584.64
+    ],
+    [
+     186686.34,
+     2472585.23
+    ],
+    [
+     186685.52,
+     2472585.83
+    ],
+    [
+     186684.71,
+     2472586.43
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186684.97,
+     2472579.95
+    ],
+    [
+     186684.16,
+     2472580.55
+    ],
+    [
+     186683.34,
+     2472581.14
+    ],
+    [
+     186682.53,
+     2472581.74
+    ],
+    [
+     186681.71,
+     2472582.34
+    ],
+    [
+     186680.89,
+     2472582.94
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186658.87,
+     2472599.07
+    ],
+    [
+     186658.05,
+     2472599.67
+    ],
+    [
+     186657.24,
+     2472600.27
+    ],
+    [
+     186656.42,
+     2472600.86
+    ],
+    [
+     186655.61,
+     2472601.46
+    ],
+    [
+     186654.79,
+     2472602.06
+    ],
+    [
+     186653.98,
+     2472602.66
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186690.0,
+     2472583.38
+    ],
+    [
+     186689.18,
+     2472583.98
+    ],
+    [
+     186688.36,
+     2472584.58
+    ],
+    [
+     186687.55,
+     2472585.18
+    ],
+    [
+     186686.73,
+     2472585.77
+    ],
+    [
+     186685.92,
+     2472586.37
+    ],
+    [
+     186685.1,
+     2472586.97
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186671.36,
+     2472572.6
+    ],
+    [
+     186672.16,
+     2472571.97
+    ],
+    [
+     186672.96,
+     2472571.35
+    ],
+    [
+     186673.76,
+     2472570.72
+    ],
+    [
+     186674.56,
+     2472570.1
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186670.19,
+     2472569.45
+    ],
+    [
+     186670.99,
+     2472568.83
+    ],
+    [
+     186671.79,
+     2472568.2
+    ],
+    [
+     186672.59,
+     2472567.58
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186671.77,
+     2472573.13
+    ],
+    [
+     186672.57,
+     2472572.5
+    ],
+    [
+     186673.37,
+     2472571.88
+    ],
+    [
+     186674.17,
+     2472571.25
+    ],
+    [
+     186674.97,
+     2472570.63
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186669.78,
+     2472568.92
+    ],
+    [
+     186670.58,
+     2472568.3
+    ],
+    [
+     186671.38,
+     2472567.67
+    ],
+    [
+     186672.18,
+     2472567.05
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186653.92,
+     2472502.47
+    ],
+    [
+     186653.14,
+     2472503.12
+    ],
+    [
+     186652.35,
+     2472503.78
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186632.42,
+     2472515.0
+    ],
+    [
+     186631.64,
+     2472515.66
+    ],
+    [
+     186630.86,
+     2472516.33
+    ],
+    [
+     186630.08,
+     2472516.99
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186641.49,
+     2472513.04
+    ],
+    [
+     186640.71,
+     2472513.7
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186636.83,
+     2472517.02
+    ],
+    [
+     186636.05,
+     2472517.68
+    ],
+    [
+     186635.27,
+     2472518.35
+    ],
+    [
+     186634.5,
+     2472519.01
+    ],
+    [
+     186633.72,
+     2472519.67
+    ],
+    [
+     186632.94,
+     2472520.34
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186654.35,
+     2472502.98
+    ],
+    [
+     186653.57,
+     2472503.64
+    ],
+    [
+     186652.78,
+     2472504.29
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186631.98,
+     2472514.49
+    ],
+    [
+     186631.2,
+     2472515.15
+    ],
+    [
+     186630.43,
+     2472515.82
+    ],
+    [
+     186629.65,
+     2472516.48
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186641.92,
+     2472513.55
+    ],
+    [
+     186641.15,
+     2472514.21
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186637.26,
+     2472517.53
+    ],
+    [
+     186636.48,
+     2472518.19
+    ],
+    [
+     186635.71,
+     2472518.86
+    ],
+    [
+     186634.93,
+     2472519.52
+    ],
+    [
+     186634.15,
+     2472520.18
+    ],
+    [
+     186633.38,
+     2472520.85
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186629.48,
+     2472516.33
+    ],
+    [
+     186628.8,
+     2472515.58
+    ],
+    [
+     186628.13,
+     2472514.82
+    ],
+    [
+     186627.46,
+     2472514.07
+    ],
+    [
+     186626.79,
+     2472513.32
+    ],
+    [
+     186626.11,
+     2472512.56
+    ],
+    [
+     186625.44,
+     2472511.81
+    ],
+    [
+     186624.77,
+     2472511.06
+    ],
+    [
+     186624.1,
+     2472510.3
+    ],
+    [
+     186623.42,
+     2472509.55
+    ],
+    [
+     186622.75,
+     2472508.79
+    ],
+    [
+     186622.08,
+     2472508.04
+    ],
+    [
+     186621.41,
+     2472507.29
+    ],
+    [
+     186620.73,
+     2472506.53
+    ],
+    [
+     186620.06,
+     2472505.78
+    ],
+    [
+     186619.39,
+     2472505.03
+    ],
+    [
+     186618.72,
+     2472504.27
+    ],
+    [
+     186618.04,
+     2472503.52
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186624.18,
+     2472519.7
+    ],
+    [
+     186623.51,
+     2472518.95
+    ],
+    [
+     186622.83,
+     2472518.2
+    ],
+    [
+     186622.16,
+     2472517.44
+    ],
+    [
+     186621.49,
+     2472516.69
+    ],
+    [
+     186620.82,
+     2472515.94
+    ],
+    [
+     186620.14,
+     2472515.18
+    ],
+    [
+     186619.47,
+     2472514.43
+    ],
+    [
+     186618.8,
+     2472513.68
+    ],
+    [
+     186618.13,
+     2472512.92
+    ],
+    [
+     186617.45,
+     2472512.17
+    ],
+    [
+     186616.78,
+     2472511.42
+    ],
+    [
+     186616.11,
+     2472510.66
+    ],
+    [
+     186615.43,
+     2472509.91
+    ],
+    [
+     186614.76,
+     2472509.16
+    ],
+    [
+     186614.09,
+     2472508.4
+    ],
+    [
+     186613.42,
+     2472507.65
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186629.98,
+     2472515.88
+    ],
+    [
+     186629.3,
+     2472515.13
+    ],
+    [
+     186628.63,
+     2472514.38
+    ],
+    [
+     186627.96,
+     2472513.62
+    ],
+    [
+     186627.29,
+     2472512.87
+    ],
+    [
+     186626.61,
+     2472512.12
+    ],
+    [
+     186625.94,
+     2472511.36
+    ],
+    [
+     186625.27,
+     2472510.61
+    ],
+    [
+     186624.6,
+     2472509.86
+    ],
+    [
+     186623.92,
+     2472509.1
+    ],
+    [
+     186623.25,
+     2472508.35
+    ],
+    [
+     186622.58,
+     2472507.59
+    ],
+    [
+     186621.91,
+     2472506.84
+    ],
+    [
+     186621.23,
+     2472506.09
+    ],
+    [
+     186620.56,
+     2472505.33
+    ],
+    [
+     186619.89,
+     2472504.58
+    ],
+    [
+     186619.22,
+     2472503.83
+    ],
+    [
+     186618.54,
+     2472503.07
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186623.68,
+     2472520.15
+    ],
+    [
+     186623.01,
+     2472519.4
+    ],
+    [
+     186622.33,
+     2472518.64
+    ],
+    [
+     186621.66,
+     2472517.89
+    ],
+    [
+     186620.99,
+     2472517.14
+    ],
+    [
+     186620.32,
+     2472516.38
+    ],
+    [
+     186619.64,
+     2472515.63
+    ],
+    [
+     186618.97,
+     2472514.88
+    ],
+    [
+     186618.3,
+     2472514.12
+    ],
+    [
+     186617.63,
+     2472513.37
+    ],
+    [
+     186616.95,
+     2472512.62
+    ],
+    [
+     186616.28,
+     2472511.86
+    ],
+    [
+     186615.61,
+     2472511.11
+    ],
+    [
+     186614.94,
+     2472510.35
+    ],
+    [
+     186614.26,
+     2472509.6
+    ],
+    [
+     186613.59,
+     2472508.85
+    ],
+    [
+     186612.92,
+     2472508.09
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186677.57,
+     2472565.44
+    ],
+    [
+     186676.84,
+     2472564.68
+    ],
+    [
+     186676.11,
+     2472563.92
+    ],
+    [
+     186675.39,
+     2472563.16
+    ],
+    [
+     186674.66,
+     2472562.4
+    ],
+    [
+     186673.93,
+     2472561.64
+    ],
+    [
+     186673.2,
+     2472560.88
+    ],
+    [
+     186672.48,
+     2472560.12
+    ],
+    [
+     186671.75,
+     2472559.36
+    ],
+    [
+     186671.02,
+     2472558.6
+    ],
+    [
+     186670.29,
+     2472557.84
+    ],
+    [
+     186669.57,
+     2472557.08
+    ],
+    [
+     186668.84,
+     2472556.32
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186672.93,
+     2472566.96
+    ],
+    [
+     186672.21,
+     2472566.2
+    ],
+    [
+     186671.48,
+     2472565.44
+    ],
+    [
+     186670.75,
+     2472564.68
+    ],
+    [
+     186670.02,
+     2472563.92
+    ],
+    [
+     186669.3,
+     2472563.16
+    ],
+    [
+     186668.57,
+     2472562.4
+    ],
+    [
+     186667.84,
+     2472561.64
+    ],
+    [
+     186667.11,
+     2472560.88
+    ],
+    [
+     186666.39,
+     2472560.12
+    ],
+    [
+     186665.66,
+     2472559.36
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186668.82,
+     2472556.3
+    ],
+    [
+     186668.11,
+     2472555.57
+    ],
+    [
+     186667.4,
+     2472554.85
+    ],
+    [
+     186666.69,
+     2472554.13
+    ],
+    [
+     186665.98,
+     2472553.41
+    ],
+    [
+     186665.27,
+     2472552.69
+    ],
+    [
+     186664.56,
+     2472551.96
+    ],
+    [
+     186663.85,
+     2472551.24
+    ],
+    [
+     186663.14,
+     2472550.52
+    ],
+    [
+     186662.43,
+     2472549.8
+    ],
+    [
+     186661.72,
+     2472549.08
+    ],
+    [
+     186661.01,
+     2472548.35
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186665.68,
+     2472559.38
+    ],
+    [
+     186664.97,
+     2472558.66
+    ],
+    [
+     186664.26,
+     2472557.94
+    ],
+    [
+     186663.55,
+     2472557.21
+    ],
+    [
+     186662.84,
+     2472556.49
+    ],
+    [
+     186662.13,
+     2472555.77
+    ],
+    [
+     186661.42,
+     2472555.05
+    ],
+    [
+     186660.71,
+     2472554.33
+    ],
+    [
+     186660.0,
+     2472553.61
+    ],
+    [
+     186659.29,
+     2472552.88
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186660.97,
+     2472548.31
+    ],
+    [
+     186660.25,
+     2472547.62
+    ],
+    [
+     186659.53,
+     2472546.92
+    ],
+    [
+     186658.81,
+     2472546.23
+    ],
+    [
+     186658.09,
+     2472545.53
+    ],
+    [
+     186657.37,
+     2472544.83
+    ],
+    [
+     186656.65,
+     2472544.14
+    ],
+    [
+     186655.93,
+     2472543.44
+    ],
+    [
+     186655.2,
+     2472542.74
+    ],
+    [
+     186654.48,
+     2472542.05
+    ],
+    [
+     186653.76,
+     2472541.35
+    ],
+    [
+     186653.04,
+     2472540.66
+    ],
+    [
+     186652.32,
+     2472539.96
+    ],
+    [
+     186651.6,
+     2472539.26
+    ],
+    [
+     186650.88,
+     2472538.57
+    ],
+    [
+     186650.16,
+     2472537.87
+    ],
+    [
+     186649.44,
+     2472537.18
+    ],
+    [
+     186648.72,
+     2472536.48
+    ],
+    [
+     186648.0,
+     2472535.78
+    ],
+    [
+     186647.28,
+     2472535.09
+    ],
+    [
+     186646.56,
+     2472534.39
+    ],
+    [
+     186645.84,
+     2472533.69
+    ],
+    [
+     186645.12,
+     2472533.0
+    ],
+    [
+     186644.4,
+     2472532.3
+    ],
+    [
+     186643.68,
+     2472531.61
+    ],
+    [
+     186642.96,
+     2472530.91
+    ],
+    [
+     186642.24,
+     2472530.21
+    ],
+    [
+     186641.52,
+     2472529.52
+    ],
+    [
+     186640.8,
+     2472528.82
+    ],
+    [
+     186640.08,
+     2472528.12
+    ],
+    [
+     186639.36,
+     2472527.43
+    ],
+    [
+     186638.64,
+     2472526.73
+    ],
+    [
+     186637.91,
+     2472526.04
+    ],
+    [
+     186637.19,
+     2472525.34
+    ],
+    [
+     186636.47,
+     2472524.64
+    ],
+    [
+     186635.75,
+     2472523.95
+    ],
+    [
+     186635.03,
+     2472523.25
+    ],
+    [
+     186634.31,
+     2472522.55
+    ],
+    [
+     186633.59,
+     2472521.86
+    ],
+    [
+     186632.87,
+     2472521.16
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186655.75,
+     2472549.39
+    ],
+    [
+     186655.03,
+     2472548.69
+    ],
+    [
+     186654.31,
+     2472548.0
+    ],
+    [
+     186653.59,
+     2472547.3
+    ],
+    [
+     186652.87,
+     2472546.61
+    ],
+    [
+     186652.15,
+     2472545.91
+    ],
+    [
+     186651.43,
+     2472545.21
+    ],
+    [
+     186650.71,
+     2472544.52
+    ],
+    [
+     186649.99,
+     2472543.82
+    ],
+    [
+     186649.27,
+     2472543.12
+    ],
+    [
+     186648.55,
+     2472542.43
+    ],
+    [
+     186647.82,
+     2472541.73
+    ],
+    [
+     186647.1,
+     2472541.04
+    ],
+    [
+     186646.38,
+     2472540.34
+    ],
+    [
+     186645.66,
+     2472539.64
+    ],
+    [
+     186644.94,
+     2472538.95
+    ],
+    [
+     186644.22,
+     2472538.25
+    ],
+    [
+     186643.5,
+     2472537.55
+    ],
+    [
+     186642.78,
+     2472536.86
+    ],
+    [
+     186642.06,
+     2472536.16
+    ],
+    [
+     186641.34,
+     2472535.47
+    ],
+    [
+     186640.62,
+     2472534.77
+    ],
+    [
+     186639.9,
+     2472534.07
+    ],
+    [
+     186639.18,
+     2472533.38
+    ],
+    [
+     186638.46,
+     2472532.68
+    ],
+    [
+     186637.74,
+     2472531.98
+    ],
+    [
+     186637.02,
+     2472531.29
+    ],
+    [
+     186636.3,
+     2472530.59
+    ],
+    [
+     186635.58,
+     2472529.9
+    ],
+    [
+     186634.86,
+     2472529.2
+    ],
+    [
+     186634.14,
+     2472528.5
+    ],
+    [
+     186633.42,
+     2472527.81
+    ],
+    [
+     186632.7,
+     2472527.11
+    ],
+    [
+     186631.98,
+     2472526.41
+    ],
+    [
+     186631.26,
+     2472525.72
+    ],
+    [
+     186630.53,
+     2472525.02
+    ],
+    [
+     186629.81,
+     2472524.33
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186678.05,
+     2472564.97
+    ],
+    [
+     186677.32,
+     2472564.21
+    ],
+    [
+     186676.6,
+     2472563.45
+    ],
+    [
+     186675.87,
+     2472562.69
+    ],
+    [
+     186675.14,
+     2472561.93
+    ],
+    [
+     186674.41,
+     2472561.17
+    ],
+    [
+     186673.69,
+     2472560.41
+    ],
+    [
+     186672.96,
+     2472559.65
+    ],
+    [
+     186672.23,
+     2472558.89
+    ],
+    [
+     186671.5,
+     2472558.13
+    ],
+    [
+     186670.78,
+     2472557.37
+    ],
+    [
+     186670.05,
+     2472556.61
+    ],
+    [
+     186669.32,
+     2472555.85
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186672.45,
+     2472567.42
+    ],
+    [
+     186671.72,
+     2472566.66
+    ],
+    [
+     186671.0,
+     2472565.9
+    ],
+    [
+     186670.27,
+     2472565.14
+    ],
+    [
+     186669.54,
+     2472564.38
+    ],
+    [
+     186668.81,
+     2472563.62
+    ],
+    [
+     186668.09,
+     2472562.86
+    ],
+    [
+     186667.36,
+     2472562.1
+    ],
+    [
+     186666.63,
+     2472561.34
+    ],
+    [
+     186665.9,
+     2472560.58
+    ],
+    [
+     186665.18,
+     2472559.82
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186669.29,
+     2472555.83
+    ],
+    [
+     186668.58,
+     2472555.1
+    ],
+    [
+     186667.88,
+     2472554.38
+    ],
+    [
+     186667.17,
+     2472553.66
+    ],
+    [
+     186666.46,
+     2472552.94
+    ],
+    [
+     186665.75,
+     2472552.22
+    ],
+    [
+     186665.04,
+     2472551.49
+    ],
+    [
+     186664.33,
+     2472550.77
+    ],
+    [
+     186663.62,
+     2472550.05
+    ],
+    [
+     186662.91,
+     2472549.33
+    ],
+    [
+     186662.2,
+     2472548.61
+    ],
+    [
+     186661.49,
+     2472547.88
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186665.2,
+     2472559.85
+    ],
+    [
+     186664.49,
+     2472559.13
+    ],
+    [
+     186663.78,
+     2472558.41
+    ],
+    [
+     186663.07,
+     2472557.68
+    ],
+    [
+     186662.36,
+     2472556.96
+    ],
+    [
+     186661.65,
+     2472556.24
+    ],
+    [
+     186660.94,
+     2472555.52
+    ],
+    [
+     186660.23,
+     2472554.8
+    ],
+    [
+     186659.52,
+     2472554.07
+    ],
+    [
+     186658.81,
+     2472553.35
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186661.43,
+     2472547.83
+    ],
+    [
+     186660.71,
+     2472547.14
+    ],
+    [
+     186659.99,
+     2472546.44
+    ],
+    [
+     186659.27,
+     2472545.74
+    ],
+    [
+     186658.55,
+     2472545.05
+    ],
+    [
+     186657.83,
+     2472544.35
+    ],
+    [
+     186657.11,
+     2472543.66
+    ],
+    [
+     186656.39,
+     2472542.96
+    ],
+    [
+     186655.67,
+     2472542.26
+    ],
+    [
+     186654.95,
+     2472541.57
+    ],
+    [
+     186654.23,
+     2472540.87
+    ],
+    [
+     186653.51,
+     2472540.17
+    ],
+    [
+     186652.79,
+     2472539.48
+    ],
+    [
+     186652.07,
+     2472538.78
+    ],
+    [
+     186651.35,
+     2472538.09
+    ],
+    [
+     186650.63,
+     2472537.39
+    ],
+    [
+     186649.91,
+     2472536.69
+    ],
+    [
+     186649.19,
+     2472536.0
+    ],
+    [
+     186648.47,
+     2472535.3
+    ],
+    [
+     186647.75,
+     2472534.6
+    ],
+    [
+     186647.03,
+     2472533.91
+    ],
+    [
+     186646.31,
+     2472533.21
+    ],
+    [
+     186645.58,
+     2472532.52
+    ],
+    [
+     186644.86,
+     2472531.82
+    ],
+    [
+     186644.14,
+     2472531.12
+    ],
+    [
+     186643.42,
+     2472530.43
+    ],
+    [
+     186642.7,
+     2472529.73
+    ],
+    [
+     186641.98,
+     2472529.03
+    ],
+    [
+     186641.26,
+     2472528.34
+    ],
+    [
+     186640.54,
+     2472527.64
+    ],
+    [
+     186639.82,
+     2472526.95
+    ],
+    [
+     186639.1,
+     2472526.25
+    ],
+    [
+     186638.38,
+     2472525.55
+    ],
+    [
+     186637.66,
+     2472524.86
+    ],
+    [
+     186636.94,
+     2472524.16
+    ],
+    [
+     186636.22,
+     2472523.46
+    ],
+    [
+     186635.5,
+     2472522.77
+    ],
+    [
+     186634.78,
+     2472522.07
+    ],
+    [
+     186634.06,
+     2472521.38
+    ],
+    [
+     186633.34,
+     2472520.68
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186655.28,
+     2472549.87
+    ],
+    [
+     186654.56,
+     2472549.18
+    ],
+    [
+     186653.84,
+     2472548.48
+    ],
+    [
+     186653.12,
+     2472547.78
+    ],
+    [
+     186652.4,
+     2472547.09
+    ],
+    [
+     186651.68,
+     2472546.39
+    ],
+    [
+     186650.96,
+     2472545.69
+    ],
+    [
+     186650.24,
+     2472545.0
+    ],
+    [
+     186649.52,
+     2472544.3
+    ],
+    [
+     186648.8,
+     2472543.61
+    ],
+    [
+     186648.08,
+     2472542.91
+    ],
+    [
+     186647.36,
+     2472542.21
+    ],
+    [
+     186646.64,
+     2472541.52
+    ],
+    [
+     186645.92,
+     2472540.82
+    ],
+    [
+     186645.2,
+     2472540.12
+    ],
+    [
+     186644.48,
+     2472539.43
+    ],
+    [
+     186643.76,
+     2472538.73
+    ],
+    [
+     186643.04,
+     2472538.04
+    ],
+    [
+     186642.32,
+     2472537.34
+    ],
+    [
+     186641.6,
+     2472536.64
+    ],
+    [
+     186640.88,
+     2472535.95
+    ],
+    [
+     186640.15,
+     2472535.25
+    ],
+    [
+     186639.43,
+     2472534.55
+    ],
+    [
+     186638.71,
+     2472533.86
+    ],
+    [
+     186637.99,
+     2472533.16
+    ],
+    [
+     186637.27,
+     2472532.47
+    ],
+    [
+     186636.55,
+     2472531.77
+    ],
+    [
+     186635.83,
+     2472531.07
+    ],
+    [
+     186635.11,
+     2472530.38
+    ],
+    [
+     186634.39,
+     2472529.68
+    ],
+    [
+     186633.67,
+     2472528.98
+    ],
+    [
+     186632.95,
+     2472528.29
+    ],
+    [
+     186632.23,
+     2472527.59
+    ],
+    [
+     186631.51,
+     2472526.9
+    ],
+    [
+     186630.79,
+     2472526.2
+    ],
+    [
+     186630.07,
+     2472525.5
+    ],
+    [
+     186629.35,
+     2472524.81
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186655.62,
+     2472550.3
+    ],
+    [
+     186654.83,
+     2472550.98
+    ],
+    [
+     186654.04,
+     2472551.67
+    ],
+    [
+     186653.25,
+     2472552.36
+    ],
+    [
+     186652.45,
+     2472553.05
+    ],
+    [
+     186651.66,
+     2472553.73
+    ],
+    [
+     186650.87,
+     2472554.42
+    ],
+    [
+     186650.08,
+     2472555.11
+    ],
+    [
+     186649.29,
+     2472555.79
+    ],
+    [
+     186648.49,
+     2472556.48
+    ],
+    [
+     186647.7,
+     2472557.17
+    ]
+   ]
+  },
+  {
+   "class": "curb",
+   "rule": "R-curb",
+   "source": "rule-inferred",
+   "confidence": 0.45,
+   "replaceable": true,
+   "heightM": 0.12,
+   "polylineEPSG3826": [
+    [
+     186659.3,
+     2472552.93
+    ],
+    [
+     186658.51,
+     2472553.62
+    ],
+    [
+     186657.71,
+     2472554.31
+    ],
+    [
+     186656.92,
+     2472554.99
+    ],
+    [
+     186656.13,
+     2472555.68
+    ],
+    [
+     186655.34,
+     2472556.37
+    ],
+    [
+     186654.55,
+     2472557.06
+    ],
+    [
+     186653.75,
+     2472557.74
+    ],
+    [
+     186652.96,
+     2472558.43
+    ],
+    [
+     186652.17,
+     2472559.12
+    ],
+    [
+     186651.38,
+     2472559.8
+    ],
+    [
+     186650.59,
+     2472560.49
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186655.18,
+     2472549.79
+    ],
+    [
+     186654.39,
+     2472550.48
+    ],
+    [
+     186653.6,
+     2472551.17
+    ],
+    [
+     186652.81,
+     2472551.85
+    ],
+    [
+     186652.02,
+     2472552.54
+    ],
+    [
+     186651.22,
+     2472553.23
+    ],
+    [
+     186650.43,
+     2472553.91
+    ],
+    [
+     186649.64,
+     2472554.6
+    ],
+    [
+     186648.85,
+     2472555.29
+    ],
+    [
+     186648.06,
+     2472555.98
+    ],
+    [
+     186647.26,
+     2472556.66
+    ]
+   ]
+  },
+  {
+   "class": "drain",
+   "rule": "R-drain",
+   "source": "rule-inferred",
+   "confidence": 0.4,
+   "replaceable": true,
+   "widthM": 0.18,
+   "polylineEPSG3826": [
+    [
+     186659.74,
+     2472553.44
+    ],
+    [
+     186658.94,
+     2472554.13
+    ],
+    [
+     186658.15,
+     2472554.81
+    ],
+    [
+     186657.36,
+     2472555.5
+    ],
+    [
+     186656.57,
+     2472556.19
+    ],
+    [
+     186655.78,
+     2472556.87
+    ],
+    [
+     186654.99,
+     2472557.56
+    ],
+    [
+     186654.19,
+     2472558.25
+    ],
+    [
+     186653.4,
+     2472558.94
+    ],
+    [
+     186652.61,
+     2472559.62
+    ],
+    [
+     186651.82,
+     2472560.31
+    ],
+    [
+     186651.03,
+     2472561.0
+    ]
+   ]
+  },
+  {
+   "class": "candidate-wall",
+   "rule": "T-lot-wall",
+   "source": "regional-template",
+   "confidence": 0.2,
+   "replaceable": true,
+   "heightM": 1.15,
+   "between": [
+    "osm:way:685724526",
+    "osm:way:685724527"
+   ],
+   "polylineEPSG3826": [
+    [
+     186642.43,
+     2472529.48
+    ],
+    [
+     186645.82,
+     2472526.12
+    ]
+   ]
+  }
+ ]
+}

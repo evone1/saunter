@@ -1,0 +1,29 @@
+{
+  "$type": "StreetBlockRegionRules",
+  "schemaVersion": 1,
+  "status": "candidate",
+  "regionProfileId": "taiwan-subtropical-island-v1",
+  "note": "Proposed `streetBlock` section of the RegionProfile, kept as its own file until the contract with Codex is confirmed. Every number used by scripts/phase04d/pilot_semantics.py comes from here. Edge values copy src/scene/livingSurfaces.ts so the candidate matches what the runtime already paints.",
+  "surfaceRules": {
+    "R-shoulder": {"widthM": 0.58, "minRoadWidthM": 3.1, "nearBuildingM": 13, "baseConfidence": 0.5},
+    "R-drain": {"widthM": 0.18, "baseConfidence": 0.45},
+    "R-landmark-forecourt": {"maxDepthM": 30, "sideMarginM": 2.0, "baseConfidence": 0.6},
+    "R-forecourt": {"maxBuildingM": 8, "maxRoadM": 8, "maxSumM": 12, "frontHalfPlane": true, "baseConfidence": 0.5},
+    "R-gap": {"maxEachM": 2.5, "baseConfidence": 0.6},
+    "R-apron": {"maxBuildingM": 1.5, "baseConfidence": 0.35},
+    "T-scooter": {"stripM": 2.2, "shopPoiWithinM": 4, "baseConfidence": 0.3},
+    "T-planter": {"stripM": 0.8, "minDepthM": 4, "baseConfidence": 0.25},
+    "T-lot-wall": {"minPixels": 8, "minLengthM": 1.5, "baseConfidence": 0.2}
+  },
+  "frontage": {"scooterStripM": 2.2, "planterStripM": 0.8, "planterMinDepthM": 4, "lotWallHeightM": [0.9, 1.4]},
+  "edge": {"shoulderM": 0.58, "drainM": 0.18, "curbHeightM": 0.12, "minRoadWidthM": 3.1, "nearBuildingM": 13},
+  "landmarkTypologies": ["temple", "church", "shrine"],
+  "surveyCodeMap": {
+    "01": "vegetation-survey",
+    "02": "vegetation-survey",
+    "0905": "vacant",
+    "050801": "construction",
+    "070200": "park-plaza-survey",
+    "0305": "hard-survey"
+  }
+}

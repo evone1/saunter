@@ -1,0 +1,29 @@
+{
+  "$type": "StreetBlockRegionRules",
+  "schemaVersion": 1,
+  "status": "candidate",
+  "regionProfileId": "taiwan-west-coast-fishing-village-v1",
+  "note": "Second region, only to show the rules are data: wider work aprons, deeper forecourts used for drying nets, no scooter strip by default. Values are a proposal (regional-template), not measured; no block uses this file yet.",
+  "surfaceRules": {
+    "R-shoulder": {"widthM": 0.45, "minRoadWidthM": 3.1, "nearBuildingM": 10, "baseConfidence": 0.45},
+    "R-drain": {"widthM": 0.25, "baseConfidence": 0.4},
+    "R-landmark-forecourt": {"maxDepthM": 40, "sideMarginM": 3.0, "baseConfidence": 0.6},
+    "R-forecourt": {"maxBuildingM": 12, "maxRoadM": 10, "maxSumM": 18, "frontHalfPlane": true, "baseConfidence": 0.45},
+    "R-gap": {"maxEachM": 3.0, "baseConfidence": 0.55},
+    "R-apron": {"maxBuildingM": 2.5, "baseConfidence": 0.35},
+    "T-scooter": {"stripM": 0, "shopPoiWithinM": 4, "baseConfidence": 0.2},
+    "T-planter": {"stripM": 0.6, "minDepthM": 6, "baseConfidence": 0.2},
+    "T-lot-wall": {"minPixels": 8, "minLengthM": 2.0, "baseConfidence": 0.25}
+  },
+  "frontage": {"scooterStripM": 0, "planterStripM": 0.6, "planterMinDepthM": 6, "lotWallHeightM": [1.0, 1.8]},
+  "edge": {"shoulderM": 0.45, "drainM": 0.25, "curbHeightM": 0.1, "minRoadWidthM": 3.1, "nearBuildingM": 10},
+  "landmarkTypologies": ["temple", "shrine"],
+  "surveyCodeMap": {
+    "01": "vegetation-survey",
+    "02": "vegetation-survey",
+    "0905": "vacant",
+    "050801": "construction",
+    "070200": "park-plaza-survey",
+    "0305": "hard-survey"
+  }
+}
