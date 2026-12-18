@@ -1,4 +1,4 @@
-# Phase 04D-1：示範街區語意圖層
+# Phase 04D-1／04D-2：示範街區語意圖層
 
 範圍是 U-07 選定的 100 × 100 m，EPSG:3826 [186591.0, 2472502.8, 186691.0, 2472602.8]，位於圖幅 3826-E186000-N2472000。
 
@@ -129,3 +129,30 @@
 - 路肩、排水溝、路緣沿用 `livingSurfaces.ts` 的參數，目的是和執行期一致，不代表實測。
 - 調查的 4 m 取樣有約 ±2 m 的邊界誤差，所以調查類別的邊緣呈階梯狀。這是資料本身的性質，不應在畫面上平滑成「真實邊界」。
 - 沒有人工判讀，原因見 [資料來源稽核](phase-04d-data-sources.md) §4。
+
+## 6. 04D-2：Context Area（U-09）
+
+使用者決定保留 100 × 100 m 為 Core，另設 Context Area。
+
+- **定義檔**：`data-src/phase04d/pilot/areas.json`
+- **範圍**：[186571.0, 2472482.8, 186711.0, 2472642.8]，140 × 160 m。涵蓋完整的城隍廟、廟前頂棚、北側道路與石階，以及街屋 727901173–179。
+- **產生**：`SAUNTER_BLOCK_AREA=context python scripts/phase04d/pilot_semantics.py`，使用同一套規則與地區檔。
+  - 輸出 `data-src/phase04d/context/context-semantics.{json,png}`、`context-features.png`
+  - 審查圖 `artifacts/phase04d/04d-2/context-{semantics,evidence,lui}.jpg`
+- **Core 不變**：
+  - Core 的 JSON、PNG、JPG 與 04D-1 逐位元組相同，連跑 3 次都一樣。
+  - 04D-1 的 `lineLengthM` 鍵順序原本依 Python set 走訪，每次可能不同；現在固定為已提交的順序。
+
+| 指標 | Core | Context |
+|---|---:|---:|
+| 範圍 | 100 × 100 m | 140 × 160 m |
+| 陸地 | 10,000 m² | 20,906 m² |
+| 未知陸地 | 16.7% | 25.05% |
+| 來源比例（陸地）：OSM 面／中心線／調查／規則／樣板 | 43.35／13.53／14.75／11.37／0.3 | 34.10／14.87／16.55／9.26／0.16 |
+| 頂棚下覆頂地面 | 84.6 m²（只含 Core 內） | 213.9 m²（整個頂棚） |
+| 調查樣本 | 625 | 1,400 |
+
+- **重疊比對**（`data-src/phase04d/tiles/*.surface-tile.json` 的 `overlap`）：Core 範圍內 160,000 像素，類別 99.74% 相同，共 415 像素不同。不同的像素多在 Core 邊界附近，中位距離 2.5 m。原因是 Context 看得到 Core 外的鄰接建物、道路與調查樣本。執行期在 Core 內一律讀 Core 圖層。
+- **Context 的 unknown 比較高**：外圈多是沒有 OSM 面的住宅後院與港邊空地。調查顯示其中以純住宅（2,001 m²）與商業（1,079 m²）最多。WorldCover 提示有 92.9% 是建成區，所以中性底色應選聚落地面，不是草。
+- **`SurfaceSemanticsTile`**：每個範圍一份外層描述（`data-src/phase04d/tiles/`），以 sha256 引用三個檔案。另附一張 WorldCover 提示柵格，只在 unknown 像素有值。
+- **最小測試資料**：`data-src/phase04d/fixtures/`，共 11 種，由 `validate-street-block.mjs --self-test` 檢查（見 [契約同步](phase-04d-2-contract-sync.md)）。

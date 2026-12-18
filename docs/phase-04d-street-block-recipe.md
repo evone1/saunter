@@ -1,4 +1,4 @@
-# Phase 04D-1：StreetBlockRecipe 與 Schema 提案
+# Phase 04D-1／04D-2：StreetBlockRecipe 與 Schema 提案
 
 **目的**：讓地表、建築、植栽與街道物件共同描述同一個街區，而不是各自獨立隨機生成。Recipe 只放**引用與主張**，不複製任何來源幾何：
 - 建物與道路以 OSM ID 引用；
@@ -132,3 +132,30 @@ StreetBlockRecipe
 2. `$defs` 原樣移入 `phase04.schema.json`，只新增、不修改既有定義。`validate.mjs` 的 `FOLDER_TYPES` 新增 `street-blocks: StreetBlockRecipe`。
 3. 把 B1–B8 移入 `validate.mjs`，並新增 fixtures（valid／invalid），`test-gate.mjs` 加入對應案例。
 4. 狀態由 `candidate` 改為 `approved`，需要使用者確認示範區的畫面驗收（04D 美術驗收 D1–D8）。
+
+## 6. 04D-2 增補
+
+**Context Recipe**：`data-src/phase04d/context/baisha-pilot-01.context.street-block.json`
+- `areaRole: context`；`extends` 以 sha256 引用 Core Recipe；`areaSet`、`moduleCatalog` 也以 sha256 引用。
+- 只列 Core Recipe 沒有的建物與街道：建物 12 棟、街道 9 條，不重複（Gate B9.disjoint）。
+- 足跡內**沒有 Phase 04B recipe** 的 8 棟另列在 `unrecipedBuildings`，附資料問題說明，不給模組，也不假裝有 recipe。
+- 廟前頂棚 `1211555070` 依 recipe 的 `roof: temple-canopy` 歸為 `landmark-annex`，套用柱珠、柱頭與斗拱。這條規則依屋頂類型判斷，不依 ID。
+- 模組欄位使用目錄的正式 ID。Core Recipe 保留 04D-1 的通用名稱，由目錄 `aliases` 對應。
+- 物件槽新增 `module-pool:frontage-life`（前庭生活物件）與 `module-pool:temple-forecourt`（頂棚下）。
+
+**地區規則檔的 `modulePools`**：
+- 每個模組池列出模組與權重。`allowTags` 決定帶文化標籤（例如 `custom:folk-religion-han`）的模組能否使用。
+- 兩個地區檔的模組池不同，證明地方特色是資料。
+
+**Schema 增補**（`data-src/phase04d/schemas/street-block.schema.json`，只新增，不改既有欄位）：
+- `StreetBlockAreaSet`、`StreetBlockArea`
+- `SurfaceSemanticsTile`、`EncodedFileRef`
+- `AuxiliaryLandCover`
+- `StreetModuleCatalog`、`StreetModule`
+- `StreetBlockRecipe`：新增 `areaRole`、`extends`、`areaSet`、`moduleCatalog`、`unrecipedBuildings`；`blockId` 允許 `/core`、`/context` 字尾
+- `StreetBlockRegionRules.modulePools`；`BlockBuildingRef.role` 增加 `landmark-annex`
+
+**Gate**（`validate-street-block.mjs`）：
+- 新增 B9 範圍、B10 SurfaceSemanticsTile、B11 輔助土地覆蓋、B12 模組目錄 schema；
+- B6 接受 `module-pool:` 物件槽；
+- 自測共 33 項：原 12 項、04D-2 的 10 項，加上 11 個 fixture。

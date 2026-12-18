@@ -1,8 +1,8 @@
-# Phase 04D-1：Blender 模組規格與產製計畫
+# Phase 04D-1／04D-2：Blender 模組規格、產製計畫與正式模組 v1
 
 本文件與 Codex 的 `docs/phase-04d-hybrid-building-pipeline.md`（`codex/phase04d-0`，未合併）對齊。座標、Socket／Anchor、選款雜湊、資產池與回退這些規則都**沿用該文件**，這裡不另訂一套。本文件補上四件事：模組清單、公尺尺寸、材質角色、替換後的淨成本。
 
-**本輪只做規格與 1 個量測探針。** 沒有製作正式 GLB，沒有生成新圖片，也沒有修改 `public/`、manifest 或 Codex 的模組。
+**04D-1 只做規格與 1 個量測探針。04D-2 依 Codex 896e633 的要求產製正式模組 v1，見 §5。** 兩輪都沒有生成新圖片，也沒有修改 manifest 或 Codex 的模組。
 
 ## 1. 量測探針（實測）
 
@@ -123,3 +123,94 @@ blender --background --factory-startup --python experiments/phase04d-1/blender_m
    - 材質名稱必須屬於 MatKey 集合；
    - 三角形不得超過模組類別上限。
 5. **不生成新圖片**。需要的細節由幾何表現，或沿用既有 trim、遮罩圖集。
+
+## 5. 04D-2：正式模組 v1
+
+Codex 在 896e633 要求「Gate 合格且含 Anchor 的正式 GLB，探針不接入場景」。依此，Claude 產製以下 20 個模組。
+
+- **目錄**：`data-src/phase04d/modules/street-modules.catalog.json`（`StreetModuleCatalog`）
+- **產製**：`scripts/phase04d/build_street_modules.py`，以 Blender 5.3.1 背景模式執行。輸出是確定性的，連跑兩次的 GLB 雜湊完全相同。
+- **輸出**：`public/assets/modules/phase04d/*.glb`；產製報告在 `artifacts/phase04d/04d-2/modules-build.json`
+- **Gate**：
+  - `node scripts/phase04d/validate-modules.mjs`，加 `--self-test` 共 12 項；
+  - Asset Gate 紀錄：`data-src/phase04/reconstruction-assets/p04d-*.json`、`data-src/phase04/provenance/prov-p04d-street-modules-v1.json`；
+  - `status: review`。改成 `ready` 需要審查者，由使用者決定。
+- **總覽圖**：`artifacts/phase04d/04d-2/modules-sheet.jpg`，從外側（−Z）看；紅點為 Anchor。
+
+```
+blender --background --factory-startup --python scripts/phase04d/build_street_modules.py
+node scripts/phase04d/module-records.mjs
+node scripts/phase04d/validate-modules.mjs && node scripts/phase04d/validate-modules.mjs --self-test
+blender --background --factory-startup --python experiments/phase04d-2/render_modules.py
+```
+
+### 5.1 與 04D-1 規格不同的地方
+
+- **原點改為包圍盒底部中心**，不再放在主 Anchor。
+  - 原因：既有 Asset Gate 的 `geometry.pivot` 要求底部中心（容差 0.25 m），而且不能放寬。
+  - 牆面與接點一律用具名 Anchor（`anchor:*`、`socket:*`）表示。建造器以 Socket 世界矩陣乘 Anchor 局部矩陣的逆矩陣定位，與 hybrid-building-pipeline 相同。
+  - 牆面安裝的模組，牆在 +Z 側。
+- **網格節點變換必須是單位矩陣**，Gate 會檢查。04D-1 探針的問題（網格節點位移）在正式模組中不存在；探針本身被 Gate 擋下，作為反例保留在自測裡。
+- **不寫隱藏面**：貼牆面、平鋪接縫面、被樓板或梁蓋住的面都不產生。所以三角形遠低於 04D-1 的減面目標，例如窗框 42–54（目標 ≤ 160）、斗拱 94（探針 352）。
+- **材質**：每個角色一個材質，名稱就是 Kit 的 `MatKey`，顏色是灰色。實際顏色由 Kit tint 與 StyleProfile 決定。不含貼圖、UV 與頂點色。
+- **窗框分三種固定尺寸**，不做非等比拉伸。
+- **04D-1 Recipe 的通用名稱**（例如 `temple-column-v1`）由目錄的 `aliases` 對應到正式模組；一個通用名稱可以對應多個模組。
+
+### 5.2 清單（實測）
+
+| assetId | 優先 | 尺寸 m（x × y × z） | 三角形／上限 | bytes | 材質角色 | Anchor／Socket |
+|---|---|---|---:|---:|---|---|
+| `window-frame-v1-0912` | P1 | 1.08 × 1.37 × 0.13 | 42 / 160 | 5,080 | metal、glass、trim | opening-bottom-centre、grille-optional |
+| `window-frame-v1-1514` | P1 | 1.68 × 1.57 × 0.13 | 54 / 160 | 5,700 | metal、glass、trim | opening-bottom-centre、grille-optional |
+| `window-frame-v1-1814` | P1 | 1.98 × 1.57 × 0.13 | 54 / 160 | 5,728 | metal、glass、trim | opening-bottom-centre、grille-optional |
+| `eave-trim-v1-head` | P2 | 0.3 × 0.18 × 0.28 | 22 / 60 | 2,488 | trim | start、end |
+| `eave-trim-v1-mid` | P2 | 1.0 × 0.18 × 0.28 | 10 / 40 | 1,724 | trim | start、end |
+| `eave-trim-v1-tail` | P2 | 0.3 × 0.18 × 0.28 | 22 / 60 | 2,488 | trim | start、end |
+| `balcony-rail-v1-mid` | P2 | 1.0 × 1.05 × 0.05 | 46 / 96 | 3,644 | metal | start、end |
+| `balcony-rail-v1-post` | P2 | 0.08 × 1.1 × 0.08 | 10 / 24 | 1,656 | metal | ground |
+| `balcony-bracket-v1` | P3 | 0.12 × 0.4 × 0.3 | 8 / 24 | 1,604 | concrete | wall-top |
+| `rain-awning-v1-1200` | P2 | 1.2 × 0.35 × 0.6 | 36 / 72 | 3,992 | metal-roof、metal | wall-mount |
+| `rain-awning-v1-2000` | P2 | 2.0 × 0.35 × 0.6 | 36 / 72 | 3,924 | metal-roof、metal | wall-mount |
+| `temple-column-v1-base` | P1 | 0.6 × 0.43 × 0.6 | 64 / 120 | 4,556 | stone | base、shaft-start |
+| `temple-column-v1-capital` | P1 | 0.5 × 0.18 × 0.5 | 28 / 120 | 3,424 | wood、ornament | shaft-top、beam-seat |
+| `temple-bracket-v1` | P1 | 1.2 × 0.54 × 0.86 | 94 / 300 | 7,036 | wood、ornament | column-top、beam-seat |
+| `temple-beam-end-v1` | P2 | 0.4 × 0.3 × 0.6 | 22 / 120 | 3,116 | wood、ornament | beam-end |
+| `laundry-rack-v1` | P2 | 1.8 × 1.6 × 0.6 | 68 / 200 | 4,784 | metal | ground |
+| `gas-cylinder-v1` | P2 | 0.32 × 0.68 × 0.32 | 118 / 160 | 7,340 | metal | ground |
+| `plastic-stool-v1` | P2 | 0.3 × 0.45 × 0.3 | 76 / 120 | 4,932 | awning（彩色片材，顏色由 tint 決定） | ground |
+| `offering-table-v1` | P3 | 0.9 × 0.8 × 0.6 | 52 / 120 | 3,924 | wood | ground |
+| `incense-burner-v1` | P3 | 0.55 × 0.75 × 0.43 | 114 / 240 | 7,844 | metal、ornament | ground |
+
+合計 976 個三角形、84,872 bytes。
+
+**未產製**（列在目錄的 `planned`）：女兒牆壓頂、騎樓柱頭與柱腳、店面、鐵捲門箱、燕尾脊端、簷口瓦、路燈、排水溝蓋、車阻。盆栽沿用既有的 `planter` 模型，不另做植物模組：Kit 的 MatKey 沒有葉材，而且新增材質鍵會改動 Codex 的 Kit 公開介面。
+
+### 5.3 地方特色放在資料，不放在模組
+
+- 模組本身不含地名。Gate 會擋下模組資料中出現的地名。
+- 哪個地區用哪些模組、比例多少，由地區規則檔的 `modulePools` 決定：
+  - 小琉球型：窗型以 1.5 m 為主，生活物件以瓦斯桶最多；
+  - 西海岸漁村樣板：窗型偏小、雨遮偏寬，曬衣架最多。
+  - 兩者都是區域樣板，不是逐戶觀察。
+- 帶 `custom:folk-religion-han` 標籤的模組（供桌、香爐），只有在地區檔的 `allowTags` 列入時才能使用。其他文化圈的地區不會自動出現漢人民間信仰物件。
+- 生活物件的位置由 StreetBlockRecipe 的 `module-pool:*` 物件槽決定：前庭密度 0.12、廟埕頂棚下 0.02，都要避開門與排水溝，並使用確定性種子。
+
+### 5.4 淨成本（更新估計）
+
+以下以實測模組三角形，取代 §3 的估計。Kit 一側仍是依構件數計算的估計，必須由 Codex 在固定機位量測取代。
+
+| 項目 | 模組（實測） | Kit 現況（估計） | 淨增 |
+|---|---:|---:|---:|
+| 窗框，每扇 | 42–54 | 72–96 | **−18 至 −54** |
+| 屋簷，每 6 m 臨街面（5 段 mid＋head＋tail） | 5 × 10 ＋ 2 × 22 = 94 | 約 24 | +70 |
+| 雨遮，每個 | 36 | 約 12 | +24 |
+| 斗拱，每座 | 94 | 12–24 | +70 至 +82 |
+| 柱珠＋柱頭，每柱 | 92 | 約 24 | +68 |
+
+- **每棟街屋**（8 扇窗、2 段 6 m 屋簷、2 個雨遮）：8 × (−18 至 −54) ＋ 2 × 70 ＋ 2 × 24 ＝ −0.24k 至 +0.04k，幾乎不變。
+- **示範區**：
+  - 17 棟街屋約 −4.1k 至 +0.7k；
+  - 城隍廟（8 座斗拱、4 柱、8 個梁頭）約 +1.1k；
+  - 生活物件若上限 40 件、每件平均 85 面，約 +3.4k；
+  - 合計約 **+0.3k 至 +5.2k**，遠低於 04D-1 估計的 +25k。
+- **Codex 回報的分區現況**：29,264 面／15 批、63,548 面／16 批，單區上限 160k 面、16 批。三角形有充足空間；但右區已滿 16 批，所以模組幾何**必須併入既有 Kit 批次**，新增 draw call 為 0。生活物件若改用 InstancedMesh，只能放在左區。
