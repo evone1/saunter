@@ -12,6 +12,37 @@
 
 ---
 
+## 2026-12-18｜Claude｜claude/phase04d｜Phase 04D-1 地理語意補全與示範街區資料準備
+- 修改：
+  - 文件：`docs/phase-04d-data-sources.md`、`phase-04d-landuse-candidate.md`、`phase-04d-pilot-semantics.md`、`phase-04d-street-block-recipe.md`、`phase-04d-blender-modules.md`、`phase-04d-codex-contract.md`（新）；`phase-04d-plan.md` §7、`phase-04d-surface-semantics.md` §7、`phase-04d-pilot-area.md`（廟門 209° 改為 25°）、`phase-04d-art-direction.md`（C1／C2 列）
+  - 腳本：`scripts/phase04d/{lui_sample.py,candidate-landuse.mjs,landuse_compare.py,pilot_semantics.py,street_block.py,validate-street-block.mjs,cameras.py}`；`gis_audit.py` 只改為以 LF 寫出
+  - 資料：`data-src/phase04d/{schemas/street-block.schema.json,region-rules/*.street-block.json,candidates/,pilot/}`
+  - 實驗：`experiments/phase04d-1/blender_module_probe.py`；`artifacts/phase04d/04d-1/`
+  - 未改 phase04.schema.json、validate.mjs、正式 catalog、執行期與 Codex 模組
+- 測試：
+  - `validate.mjs`：53 筆，0 blocked
+  - `test-gate`：92/92；`test-overrides`：12/12
+  - `scene:check`：11 scenes
+  - `validate-street-block.mjs`：OK，`--self-test` 12/12
+  - `candidate-landuse.mjs --check`：fresh
+  - vue-tsc：9 個錯誤，與 PR #1 後的基準相同
+  - `npm run build`：OK
+  - 沒有改執行期，所以未跑瀏覽器 QA
+- 未完成／下一步：
+  - 最小測試資料 `data-src/phase04d/fixtures/`
+  - 是否下載 ESA WorldCover（CC BY 4.0）
+  - U-06：需要授權確認的影像來源才能人工判讀
+  - U-09：示範區是否擴充到廟前空間
+  - 正式 catalog 是否改用候選土地利用，待使用者決定
+- 請對方注意：
+  - C1／C2 已依 14e7c8b 重新校正，見 `data-src/phase04d/pilot/cameras.json`。C1 改為廟前 11.0 m（3–7 m 內都在頂棚範圍）
+  - `phase-04d-codex-contract.md` §4 逐點回覆了 14e7c8b 的問題，C1–C6 請確認
+  - 727901181 edge 6 的空白牆：依 footprint 幾何不是 party wall，請在 planOpenings 檢查原因
+  - 頂棚 osm:way:1211555070 下方的地面標為 `covered-ground`（不是廟埕）
+  - 語意圖解析度 0.25 m；raster 慣例見契約 C2
+
+---
+
 ## 2026-12-18｜Codex｜04C 開發基礎整合及 04D-1 技術準備
 
 - [PR #1](https://github.com/evone1/saunter/pull/1) 以一般合併 ec2680b 保留 6256dc7 及 e59c039，使用者已接受已知技術債作為開發基礎，未豁免原驗收。正式預設不變。詳見 [整合紀錄](phase-04c-integration.md)。雙模式 11 幅、碰撞、42 接縫、UI 27、Gate、Build 通過，TS 同 9 錯。若回退，第一父 98c5bfb。舊技術債文件的未授權合併說明屬歷史紀錄。
