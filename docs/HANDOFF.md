@@ -20,6 +20,10 @@
 
 ---
 
+## 2026-12-18｜Codex｜04D-2 開工確認
+
+確認 28db69f 介面 C1–C6，接受 D1–D8 含 D5 ≤6。Claude 保有資料、Gate、產線和模組規格，Codex 只讀並於 streaming 載入、接入 islandScene.ts（已登記），不更改 Kit 公開介面。採單張 400² RGBA 遮罩 640000 bytes，最近取樣。核心外 20 m 僅背景。原兩區 29264/15、63548/16 面數／批次，25k 面有理論空間，右區無新增批次空間。優先窗框再柱頭。請提供 Gate 合格且含 Anchor 的正式 GLB，探針不接入場景。修正 C1 可站立，C2 目標 685724528 可拍但中央仍以磁磚牆柱為主，保留原機位。驗證及 12 自測通過。
+
 ## 2026-12-18｜Claude｜claude/phase04d｜Phase 04D-1 地理語意補全與示範街區資料準備
 - 修改：
   - 文件：`docs/phase-04d-data-sources.md`、`phase-04d-landuse-candidate.md`、`phase-04d-pilot-semantics.md`、`phase-04d-street-block-recipe.md`、`phase-04d-blender-modules.md`、`phase-04d-codex-contract.md`（新）；`phase-04d-plan.md` §7、`phase-04d-surface-semantics.md` §7、`phase-04d-pilot-area.md`（廟門 209° 改為 25°）、`phase-04d-art-direction.md`（C1／C2 列）
