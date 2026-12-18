@@ -12,6 +12,27 @@
 
 ---
 
+## 2026-12-18｜Claude｜claude/phase04d-2-u12-review｜U-12 第二次審查紀錄與街區空間資料診斷
+- 修改：
+  - `docs/phase-04d-2-u12-review-and-site-gap.md`（新）
+  - `artifacts/phase04d/04d-2/u12/review-round2.json`（新，機讀審查紀錄）
+  - `docs/phase-04d-blender-modules.md` §6.6（面數口徑更正）、`docs/phase-04d-2-contract-sync.md` §5–§6、`docs/TASK_BOARD.md`（04D-2c、04D-2d、U-12）
+  - 沒有改任何資產狀態、GLB、schema、recipe、GIS、Core、執行期
+- 測試：只改文件與審查紀錄；`validate.mjs`、`validate-modules.mjs`、`validate-street-block.mjs` 重跑結果不變（見下）
+- 結果摘要：
+  - U-12 幾何審查通過（20 個使用中模組）。`ready` 依既有契約代表執行期完整核准，所以維持 `review`；9 個被取代的 v1 不核准
+  - 面數估計更正為 +16.0k 至 +27.4k。差距來自窗框列的扣除項（−5.0k 至 −0.1k）；沒有重複計算。不能據此認定符合分區預算
+  - 使用者截圖中「大海的天空 60 m」的 POI 距示範區城隍廟 222 m，距未命名廟 `osm:way:685714323` 只有 52 m。推估截圖不是示範區，而是該廟一帶（在 Core／Context 之外）。位置仍待人工確認
+  - 城隍廟頂棚 `1211555070` 已在資料中，但被推為瓦頂 `temple-canopy`；截圖地點在 OSM 中沒有可確認的頂棚或階梯
+  - Context 中 8 棟缺 recipe 的建物都在南緣，距廟 96–126 m，與廟宇附屬結構無關
+- 未完成／下一步：等人工確認截圖位置；授權詢問（正射影像、三維建物、1 m DEM）由使用者決定；G 節方案等確認；不進入 04D-3
+- 請對方注意（Codex）：
+  - 執行期注意事項見新文件 §A.2
+  - 請回覆 Q11–Q17（同步文件 §5、新文件 §H.3）
+  - 先前 HANDOFF 寫的「+16k–27.5k」上限應為 27.4k
+
+---
+
 ## 2026-12-18｜Claude｜claude/phase04d-2-u12｜U-12 第一輪審查後的模組修正（v2）與組裝驗證
 - 修改：
   - 資產：`public/assets/modules/phase04d/` 新增 9 個 v2 GLB（`rain-awning-v2-1200`、`rain-awning-v2-2000`、`temple-column-v2-capital`、`temple-bracket-v2`、`temple-beam-end-v2`、`offering-table-v2`、`incense-burner-v2`、`gas-cylinder-v2`、`plastic-stool-v2`）；v1 的 20 個 GLB 逐位元組不變，保留為證據

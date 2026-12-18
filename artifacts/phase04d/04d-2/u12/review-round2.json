@@ -1,0 +1,51 @@
+{
+  "$type": "U12GeometryReviewRecord",
+  "round": 2,
+  "date": "2026-12-18",
+  "reviewer": "使用者（專案擁有者，人工視覺審查）",
+  "recordedBy": "Claude Code",
+  "scope": "geometry-only",
+  "scopeNote": "只核准基礎幾何（比例、結構、接點、可辨識性）。最終美術、材質、執行期整合、效能與實際場景配置都不在本次核准範圍內。",
+  "evidenceViewed": [
+    "artifacts/phase04d/04d-2/modules-sheet.jpg",
+    "artifacts/phase04d/04d-2/u12/closeups-v1-v2.jpg",
+    "artifacts/phase04d/04d-2/u12/assembly-A.jpg",
+    "artifacts/phase04d/04d-2/u12/assembly-B.jpg",
+    "artifacts/phase04d/04d-2/u12/assembly-C.jpg",
+    "artifacts/phase04d/04d-2/u12/assembly-D.jpg"
+  ],
+  "evidenceCommit": "9393947",
+  "result": {
+    "activeModules": "geometry-review-passed",
+    "v2Modules": "geometry-review-passed",
+    "assemblyPreviews": "passed",
+    "keptV1": ["balcony-bracket-v1", "temple-column-v1-base"],
+    "thirdRoundRequired": false
+  },
+  "statusDecision": {
+    "assetStatus": "review",
+    "reason": "既有契約中 status: ready 代表可被執行期載入的完整核准：isApprovedAsset 只載入 ready（docs/phase-04a-current-architecture.md），新項目在整合驗證後才設為 ready（docs/phase-03-asset-specification.md），而 ready 需要 provenance.reviewedBy（scripts/phase04/validate.mjs review.missing）。本次是幾何審查，執行期整合、效能與材質尚未驗證，所以不改為 ready，也不在 provenance 填 reviewedBy。",
+    "nextStep": "Codex 完成執行期整合、效能實測與材質處理後，由使用者決定是否改為 ready 並填 reviewedBy。"
+  },
+  "activeModules": [
+    "window-frame-v1-0912", "window-frame-v1-1514", "window-frame-v1-1814",
+    "eave-trim-v1-head", "eave-trim-v1-mid", "eave-trim-v1-tail",
+    "balcony-rail-v1-mid", "balcony-rail-v1-post", "balcony-bracket-v1",
+    "rain-awning-v2-1200", "rain-awning-v2-2000",
+    "temple-column-v1-base", "temple-column-v2-capital", "temple-bracket-v2", "temple-beam-end-v2",
+    "laundry-rack-v1", "gas-cylinder-v2", "plastic-stool-v2", "offering-table-v2", "incense-burner-v2"
+  ],
+  "supersededNotApproved": [
+    "rain-awning-v1-1200", "rain-awning-v1-2000", "temple-column-v1-capital", "temple-bracket-v1", "temple-beam-end-v1",
+    "gas-cylinder-v1", "plastic-stool-v1", "offering-table-v1", "incense-burner-v1"
+  ],
+  "runtimeNotes": [
+    "柱頭 v2 的 socket:beam-seat 為 0.24 m（v1 0.18 m）：柱身長度與斗拱、梁體的接合高度由執行期決定。",
+    "雨遮：雨遮寬 ≥ 開口寬 + 0.3 m，或 anchor 高於開口上緣 ≥ 0.36 m；托架底板必須落在牆面，不得落在開口內。",
+    "瓦斯桶、塑膠凳、曬衣架不得阻擋出入口、門前通道與排水溝（PropSlot avoid）。",
+    "香爐高 0.74 m，需要台座；台座高度與實際放置位置由執行期與場景資料決定，不由模組決定。",
+    "供桌桌裙與香爐配色由 Codex 的材質系統（Kit tint、StyleProfile）處理。",
+    "近距離物件的平滑法線與材質品質待 Codex 決定（模組目前為平面著色）。",
+    "新版資產的效能必須在網站實測，估計值不能代替量測。"
+  ]
+}
