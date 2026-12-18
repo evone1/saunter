@@ -3,6 +3,14 @@
 最新的放最上面。每筆格式：
 
 ```
+## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO Phase 0：景點照片功能現況調查
+
+- 新 worktree `c:\dev\saunter-worktrees\claude-poi-photos`，從 origin/develop 77aee76 建立。
+- 結論：專案沒有後端、帳號、資料庫、伺服器檔案儲存與部署設定，無法在現況下做跨使用者照片與後端權限；Phase 1 起暫停，等 U-13。
+- POI 關聯鍵：`osm:*` 直接使用（215 筆）；6 個策展短 ID 加地區前綴，例如 `liu-qiu:cave`。不用名稱、tileId 或場景物件 ID。
+- 衝突：所有進行中分支都未改 App.vue、components、stores、services、styles、package.json；本功能不碰 SceneCanvas.vue、islandScene.ts、src/scene。
+- 詳見 `docs/feature-poi-photo-memories.md`。
+
 ## Codex｜04D-2 接續 f3ff42f｜介面確認
 - Q6–9 接受 C1–C8 補充。Context 為底、Core 覆寫合成一張，Context 失效回 Core。C7 僅 unknown 微調，不改分類。C8 接受目錄、區域池權重及 UTF-8 FNV-1a，依 supersedes 排除舊款，review 限試接。
 - Q10 d2final C1 見棚底、柱列與正殿，C2 見窗牆，無完整騎樓陽台，保留原機位另補近景。Q11 沿用 Kit 鍵，合批與淨增待實測。Q12 縮柱身 0.06 m 固定梁底。Q13 接受最多 40 件，避讓優先，可減量。

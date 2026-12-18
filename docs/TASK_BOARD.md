@@ -46,6 +46,12 @@
 | 04D-2d | U-12 第二次審查紀錄（幾何通過、狀態維持 `review`）；面數估算口徑更正；使用者截圖的資料端位置診斷（推估為 `osm:way:685714323` 一帶，不是示範區城隍廟）；資料與 recipe 能力矩陣；候選資料來源與授權；通用街區語意方案；真實程度分級（[文件](phase-04d-2-u12-review-and-site-gap.md)）。不改執行期、GIS、Core、契約、生成器 | Claude | 完成，等人工確認截圖位置與 Codex 回覆 Q11–Q17 | 04D-2c | `docs/phase-04d-*.md`、`artifacts/phase04d/04d-2/u12/review-round2.json` | — | `claude/phase04d-2-u12-review` |
 | 04C-G5 | 04C 遺留：遮罩直條 L5 實測 0.375 vs checkVector 0.3646（差 0.0104），對照編碼前後 alpha | Claude | 待辦 | 04C-G4 | `scripts/phase04c/final_assets.py`、遮罩 v3 紀錄 | — | `claude/phase04d` |
 
+## 1c. 獨立功能
+
+| ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
+|---|---|---|---|---|---|---|---|
+| F-PHOTO | 景點照片上傳與旅遊記憶分享（公開／私人、跨使用者、旅行冊照片頁籤）。不改場景、GIS、探索進度（[文件](feature-poi-photo-memories.md)） | Claude | Phase 0 完成；**Phase 1 起暫停：專案沒有後端、帳號、資料庫與檔案儲存，等使用者選擇基礎設施方案（U-13）** | U-13 | `server/`、`src/features/poiPhotos/`、`scripts/poi-photos/`、`src/App.vue`（插入元件）、`package.json`、`vite.config.ts`、`.gitignore` | —（不碰 SceneCanvas.vue、islandScene.ts、src/scene） | `claude/poi-photo-memories`／`claude-poi-photos` |
+
 ## 2. 使用者待辦
 
 | ID | 任務 | 狀態 |
@@ -61,6 +67,7 @@
 | U-10 | 04D：正式 catalog 是否改用候選土地利用。使用者 04D-2 決定**暫不替換**，等執行期整合與驗收完成後再決定 | 擱置至 04D 驗收 |
 | U-11 | 04D：ESA WorldCover。使用者 04D-2 同意下載整合，只作大範圍輔助證據，不視為高精度實測 | 已決定 |
 | U-12 | 04D：審查正式街區模組。第一次審查（2026-12-18）：未正式核准，要求修正。第二次審查（2026-12-18）：使用中 20 個模組（含 9 個 v2）**幾何審查通過**，陽台托架與柱礎維持 v1，不需第三輪。核准範圍只限基礎幾何；因 `ready` 代表執行期完整核准，紀錄維持 `status: review`，被取代的 9 個 v1 不核准（[紀錄](phase-04d-2-u12-review-and-site-gap.md) §A、`artifacts/phase04d/04d-2/u12/review-round2.json`） | 幾何已通過；`ready` 待 Codex 整合、效能與材質驗證後由使用者決定 |
+| U-13 | F-PHOTO：選擇後端基礎設施（A 自架 Node＋SQLite＋sharp／B Supabase／C 只做前端契約）、是否同意新增 `sharp`、帳號形式、照片限制（[文件](feature-poi-photo-memories.md) §10） | 待決定 |
 
 ## 3. 已完成
 
