@@ -1,0 +1,8 @@
+{
+ "case": "missing-file",
+ "note": "檔案缺失：要素柵格不存在。退回現行規則；不得把缺檔當成 class 20 unknown。",
+ "gate": "B10.sha256",
+ "runtime": "fallback",
+ "reason": "missing",
+ "probes": []
+}

@@ -1,0 +1,34 @@
+{
+  "$type": "StreetBlockAreaSet",
+  "schemaVersion": 1,
+  "blockId": "liu-qiu/baisha-pilot-01",
+  "crs": "EPSG:3826",
+  "decision": "U-09（2026-12-18 使用者決定）：保留原 100 × 100 m 示範區為 Core Area，另設 Context Area 涵蓋完整廟宇、廟前頂棚、相鄰道路及街屋。Core 的範圍、檔案、雜湊與固定機位不變。",
+  "areas": [
+    {
+      "role": "core",
+      "id": "liu-qiu/baisha-pilot-01/core",
+      "boundsEPSG3826": [186591.0, 2472502.8, 186691.0, 2472602.8],
+      "purpose": "比較基準。固定機位 C1–C7、04D-1 的語意圖與 StreetBlockRecipe 都以此為準，不重產、不改雜湊。",
+      "surfaceLayer": "data-src/phase04d/pilot/pilot-semantics.json"
+    },
+    {
+      "role": "context",
+      "id": "liu-qiu/baisha-pilot-01/context",
+      "boundsEPSG3826": [186571.0, 2472482.8, 186711.0, 2472642.8],
+      "expandM": {"west": 20, "south": 20, "east": 20, "north": 40},
+      "gridAlignedTo": "core",
+      "purpose": "完整呈現城隍廟 osm:way:727901180、廟前頂棚 osm:way:1211555070、北側道路 osm:way:232294160／1211216859／232294168 與石階 232294158／232294159，以及街屋 727901173–727901179。只作背景與脈絡；驗收數字仍以 Core 計算。",
+      "includes": {
+        "buildings": ["osm:way:727901180", "osm:way:1211555070", "osm:way:727901173", "osm:way:727901174", "osm:way:727901175", "osm:way:727901176", "osm:way:727901177", "osm:way:727901178", "osm:way:727901179"],
+        "roads": ["osm:way:232294160", "osm:way:1211216859", "osm:way:232294168", "osm:way:232294158", "osm:way:232294159", "osm:way:232294170"]
+      },
+      "surfaceLayer": "data-src/phase04d/context/context-semantics.json"
+    }
+  ],
+  "rules": [
+    "Context 的柵格以 Core 的格線為準（0.25 m，西界與北界和 Core 差整數個像素），兩者重疊處可以逐像素比對。",
+    "Context 圖層不取代 Core 圖層。執行期在 Core 內一律讀 Core 圖層，Core 外、Context 內才讀 Context 圖層。",
+    "固定機位 C1–C7 的位置與視線不變。Context 只會讓 C1 視野北側的地面多一份語意資料。"
+  ]
+}

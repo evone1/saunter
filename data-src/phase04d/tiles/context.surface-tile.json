@@ -1,0 +1,123 @@
+{
+ "$type": "SurfaceSemanticsTile",
+ "schemaVersion": 1,
+ "status": "candidate",
+ "tileId": "liu-qiu/baisha-pilot-01/context",
+ "areaRole": "context",
+ "blockId": "liu-qiu/baisha-pilot-01",
+ "areaSet": {
+  "path": "data-src/phase04d/pilot/areas.json",
+  "sha256": "8a0ae5ae1be012c85b493c5710f49ddb70c5847c59a4a5baa108b31e050c338b"
+ },
+ "crs": "EPSG:3826",
+ "boundsEPSG3826": [
+  186571.0,
+  2472482.8,
+  186711.0,
+  2472642.8
+ ],
+ "resolutionM": 0.25,
+ "rows": 640,
+ "cols": 560,
+ "grid": {
+  "origin": "top-left = (minE, maxN); row 0 = north edge, column 0 = west edge",
+  "sample": "value of the cell centre; cell (i, j) covers E in [minE + res*j, minE + res*(j+1)), N in (maxN - res*(i+1), maxN - res*i]",
+  "extent": "half-open [minE, maxE) x [minN, maxN)"
+ },
+ "layers": {
+  "semantics": {
+   "path": "data-src/phase04d/context/context-semantics.json",
+   "sha256": "5b5f455ec31d5c7a27b2301b79ae8d24c2b2f0b11c7a6e1e33b728ea3a8a26b1"
+  },
+  "classes": {
+   "path": "data-src/phase04d/context/context-semantics.png",
+   "sha256": "e77d1a4385f166d05b5bd43954353bacefea6dc8d8897c2141203282b43e4e63",
+   "encoding": "PNG RGB8: R = class id, G = source id, B = rule id (ids in the semantics JSON)"
+  },
+  "features": {
+   "path": "data-src/phase04d/context/context-features.png",
+   "sha256": "eda39e60a7f7cca1588768050a5ec39fbc03fa8042d84414fc53fe265c0def5f",
+   "encoding": "PNG grey 16-bit big-endian: feature index, 0 = none"
+  }
+ },
+ "auxiliary": [
+  {
+   "id": "liu-qiu/esa-worldcover-v200-2021",
+   "kind": "AuxiliaryLandCover",
+   "meta": {
+    "path": "data-src/phase04d/worldcover/liu-qiu.worldcover-v200.json",
+    "sha256": "ebc4ae67483ec1d81f7282372c26ff0751dc5f35aa6e206efd84c71074e744c4"
+   },
+   "hintRaster": {
+    "path": "data-src/phase04d/tiles/context-hint.png",
+    "sha256": "2114ea205af7eb7d15f18bc2687593082635281e6f50e4eebbc381fce455ab25",
+    "encoding": "PNG grey 8-bit on this grid: WorldCover class value at the pixel centre where the class is unknown; 0 elsewhere"
+   },
+   "use": "neutral-tint-hint-only",
+   "appliesToClasses": [
+    "unknown"
+   ],
+   "sourceResolutionM": 10.0,
+   "minBlendM": 10,
+   "license": "CC-BY-4.0",
+   "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+   "rules": [
+    "不得改變類別、來源或證據等級",
+    "不得畫出 10 m 方格邊界（過渡至少 10 m）",
+    "不得決定 10 m 以下的細節"
+   ]
+  }
+ ],
+ "evidenceSummary": {
+  "landM2": 20906.0,
+  "unknownLandPct": 25.05,
+  "bySourceLandPct": {
+   "none": 25.05,
+   "osm-mapped": 34.1,
+   "osm-centreline": 14.87,
+   "official-survey": 16.55,
+   "rule-inferred": 9.26,
+   "regional-template": 0.16,
+   "manual-annotation": 0.0
+  }
+ },
+ "unknownHint": {
+  "unknownLandPx": 83805,
+  "byWorldCover": {
+   "built-up": {
+    "px": 77811,
+    "share": 0.9285
+   },
+   "permanent-water": {
+    "px": 3495,
+    "share": 0.0417
+   },
+   "tree-cover": {
+    "px": 2499,
+    "share": 0.0298
+   }
+  }
+ },
+ "overlap": [
+  {
+   "withArea": "liu-qiu/baisha-pilot-01/core",
+   "aligned": true,
+   "pixels": 160000,
+   "identical": {
+    "class": 0.99741,
+    "source": 0.99785,
+    "rule": 0.99741
+   },
+   "differingPx": 415,
+   "differingMedianDistanceToOverlapEdgeM": 2.5,
+   "note": "差異來自 Context 看得到 Core 外的鄰接要素（建物、道路、調查樣本），所以邊界附近的推估可能不同。執行期在 Core 內一律讀 Core 圖層。"
+  }
+ ],
+ "runtime": {
+  "texture": "Codex 896e633: single RGBA mask, nearest sampling, no mip, NoColorSpace. Suggested packing R class, G source, B rule, A hint (from hintRaster).",
+  "bytesRGBA": 1433600,
+  "priority": "core inside core bounds; context only outside core and inside context bounds; current rules outside context",
+  "fallback": "任一 sha256 不符、schemaVersion 不是 1，或兩個範圍的格線不對齊時，只停用該範圍並退回現行規則。Core 失效時 Context 一起停用。"
+ },
+ "generator": "scripts/phase04d/surface_tiles.py"
+}

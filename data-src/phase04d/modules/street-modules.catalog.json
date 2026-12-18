@@ -1,0 +1,1270 @@
+{
+ "$type": "StreetModuleCatalog",
+ "schemaVersion": 1,
+ "id": "phase04d-street-modules-v1",
+ "status": "candidate",
+ "note": "04D 街區模組目錄。模組本身不含地名；哪個地區用哪些模組、權重多少，由地區規則檔的 modulePools 決定（docs/phase-04d-2-contract-sync.md §2.4）。",
+ "conventions": {
+  "units": "metre",
+  "up": "+Y",
+  "outward": "-Z",
+  "pivot": "bottom-center（包圍盒底部中心，Asset Gate geometry.pivot）",
+  "wallPlane": "牆面安裝的模組，牆在 +Z 側；接點一律用具名 anchor，建造器以 Socket 世界矩陣乘 anchor 局部矩陣的逆矩陣定位。",
+  "meshNode": "網格節點平移必須為 0（04D-1 探針發現的問題）。",
+  "materials": "材質名稱必須屬於 phase04b/kit.ts 的 MatKey；顏色由 Kit tint 決定，GLB 不含貼圖與頂點色。模組幾何併入既有 Kit 批次，不新增 draw call。",
+  "uv": "不含 UV；Kit 以 world UV 計算。",
+  "selection": "FNV-1a 32，輸入「建物ID|邊ID|樓層|開口序號|用途|樣式版本」，與 hybrid-building-pipeline 相同。",
+  "lodHysteresis": "LOD0 40 m 內，48 m 遲滯；LOD1 40–150 m；LOD2 150 m 外。"
+ },
+ "matKeys": [
+  "plaster",
+  "tile",
+  "brick",
+  "concrete",
+  "metal-wall",
+  "tile-roof",
+  "metal-roof",
+  "wood",
+  "metal",
+  "glass",
+  "dark",
+  "trim",
+  "awning",
+  "stone",
+  "ornament"
+ ],
+ "aliases": {
+  "temple-column-v1": [
+   "temple-column-v1-base",
+   "temple-column-v2-capital"
+  ],
+  "window-frame-v1": [
+   "window-frame-v1-0912",
+   "window-frame-v1-1514",
+   "window-frame-v1-1814"
+  ],
+  "eave-trim-v1": [
+   "eave-trim-v1-head",
+   "eave-trim-v1-mid",
+   "eave-trim-v1-tail"
+  ],
+  "balcony-rail-v1": [
+   "balcony-rail-v1-mid",
+   "balcony-rail-v1-post"
+  ],
+  "temple-eave-v1": [
+   "temple-eave-tile-v1"
+  ]
+ },
+ "planned": [
+  "parapet-cap-v1",
+  "arcade-column-v1",
+  "storefront-v1",
+  "shutter-box-v1",
+  "temple-ridge-end-v1",
+  "temple-eave-tile-v1",
+  "street-lamp-v1",
+  "drain-grate-v1",
+  "bollard-v1"
+ ],
+ "output": {
+  "dir": "public/assets/modules/phase04d",
+  "generator": "scripts/phase04d/build_street_modules.py",
+  "gate": "scripts/phase04d/validate-modules.mjs"
+ },
+ "modules": [
+  {
+   "assetId": "window-frame-v1-0912",
+   "family": "facade",
+   "category": "window-frame",
+   "sizeM": [
+    1.08,
+    1.37,
+    0.13
+   ],
+   "materialRoles": [
+    "metal",
+    "glass",
+    "trim"
+   ],
+   "triangleCap": 160,
+   "anchors": [
+    "anchor:opening-bottom-centre"
+   ],
+   "sockets": [
+    "socket:grille-optional"
+   ],
+   "params": {
+    "openingW": 0.9,
+    "openingH": 1.2,
+    "memberM": 0.06,
+    "depthM": 0.07,
+    "sillH": 0.05,
+    "sillOutM": 0.06,
+    "mullion": false
+   },
+   "priority": "P1",
+   "appliesTo": [
+    "opening:window"
+   ],
+   "replacesKit": [
+    "window frame boxes",
+    "window sill",
+    "mullions"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "固定尺寸，不做非等比拉伸。框以牆外表面為中心；anchor 對齊開口底邊中點。"
+  },
+  {
+   "assetId": "window-frame-v1-1514",
+   "family": "facade",
+   "category": "window-frame",
+   "sizeM": [
+    1.68,
+    1.57,
+    0.13
+   ],
+   "materialRoles": [
+    "metal",
+    "glass",
+    "trim"
+   ],
+   "triangleCap": 160,
+   "anchors": [
+    "anchor:opening-bottom-centre"
+   ],
+   "sockets": [
+    "socket:grille-optional"
+   ],
+   "params": {
+    "openingW": 1.5,
+    "openingH": 1.4,
+    "memberM": 0.06,
+    "depthM": 0.07,
+    "sillH": 0.05,
+    "sillOutM": 0.06,
+    "mullion": true
+   },
+   "priority": "P1",
+   "appliesTo": [
+    "opening:window"
+   ],
+   "replacesKit": [
+    "window frame boxes",
+    "window sill",
+    "mullions"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "固定尺寸，不做非等比拉伸。框以牆外表面為中心；anchor 對齊開口底邊中點。"
+  },
+  {
+   "assetId": "window-frame-v1-1814",
+   "family": "facade",
+   "category": "window-frame",
+   "sizeM": [
+    1.98,
+    1.57,
+    0.13
+   ],
+   "materialRoles": [
+    "metal",
+    "glass",
+    "trim"
+   ],
+   "triangleCap": 160,
+   "anchors": [
+    "anchor:opening-bottom-centre"
+   ],
+   "sockets": [
+    "socket:grille-optional"
+   ],
+   "params": {
+    "openingW": 1.8,
+    "openingH": 1.4,
+    "memberM": 0.06,
+    "depthM": 0.07,
+    "sillH": 0.05,
+    "sillOutM": 0.06,
+    "mullion": true
+   },
+   "priority": "P1",
+   "appliesTo": [
+    "opening:window"
+   ],
+   "replacesKit": [
+    "window frame boxes",
+    "window sill",
+    "mullions"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "固定尺寸，不做非等比拉伸。框以牆外表面為中心；anchor 對齊開口底邊中點。"
+  },
+  {
+   "assetId": "eave-trim-v1-head",
+   "family": "facade",
+   "category": "eave-trim",
+   "sizeM": [
+    0.3,
+    0.18,
+    0.28
+   ],
+   "materialRoles": [
+    "trim"
+   ],
+   "triangleCap": 60,
+   "anchors": [
+    "anchor:start",
+    "anchor:end"
+   ],
+   "sockets": [],
+   "params": {
+    "lengthM": 0.3,
+    "fasciaDepthM": 0.28,
+    "fasciaH": 0.1,
+    "stepDepthM": 0.18,
+    "stepH": 0.08,
+    "endCap": "head"
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "roof:flat",
+    "roof:parapet",
+    "roof:pitched"
+   ],
+   "replacesKit": [
+    "eave/cornice boxes along roof edge"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "mid 以 1.0 m 平鋪，head／tail 在兩端；anchor 位於牆面（+Z 側）底線。"
+  },
+  {
+   "assetId": "eave-trim-v1-mid",
+   "family": "facade",
+   "category": "eave-trim",
+   "sizeM": [
+    1.0,
+    0.18,
+    0.28
+   ],
+   "materialRoles": [
+    "trim"
+   ],
+   "triangleCap": 40,
+   "anchors": [
+    "anchor:start",
+    "anchor:end"
+   ],
+   "sockets": [],
+   "params": {
+    "lengthM": 1.0,
+    "fasciaDepthM": 0.28,
+    "fasciaH": 0.1,
+    "stepDepthM": 0.18,
+    "stepH": 0.08,
+    "endCap": "mid"
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "roof:flat",
+    "roof:parapet",
+    "roof:pitched"
+   ],
+   "replacesKit": [
+    "eave/cornice boxes along roof edge"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "mid 以 1.0 m 平鋪，head／tail 在兩端；anchor 位於牆面（+Z 側）底線。",
+   "tiling": {
+    "mode": "repeat",
+    "unitM": 1.0,
+    "ends": [
+     "eave-trim-v1-head",
+     "eave-trim-v1-tail"
+    ]
+   }
+  },
+  {
+   "assetId": "eave-trim-v1-tail",
+   "family": "facade",
+   "category": "eave-trim",
+   "sizeM": [
+    0.3,
+    0.18,
+    0.28
+   ],
+   "materialRoles": [
+    "trim"
+   ],
+   "triangleCap": 60,
+   "anchors": [
+    "anchor:start",
+    "anchor:end"
+   ],
+   "sockets": [],
+   "params": {
+    "lengthM": 0.3,
+    "fasciaDepthM": 0.28,
+    "fasciaH": 0.1,
+    "stepDepthM": 0.18,
+    "stepH": 0.08,
+    "endCap": "tail"
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "roof:flat",
+    "roof:parapet",
+    "roof:pitched"
+   ],
+   "replacesKit": [
+    "eave/cornice boxes along roof edge"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "mid 以 1.0 m 平鋪，head／tail 在兩端；anchor 位於牆面（+Z 側）底線。"
+  },
+  {
+   "assetId": "balcony-rail-v1-mid",
+   "family": "facade",
+   "category": "balcony-rail",
+   "sizeM": [
+    1.0,
+    1.05,
+    0.05
+   ],
+   "materialRoles": [
+    "metal"
+   ],
+   "triangleCap": 96,
+   "anchors": [
+    "anchor:start",
+    "anchor:end"
+   ],
+   "sockets": [],
+   "params": {
+    "lengthM": 1.0,
+    "heightM": 1.05,
+    "railM": 0.05,
+    "balusters": 4,
+    "balusterM": 0.02
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "storey:upper",
+    "frontage:balcony"
+   ],
+   "replacesKit": [
+    "balcony parapet box"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "1.0 m 平鋪；底部 0.04 m 踢腳橫桿貼齊樓板。遠景退回遮罩卡 p04-atlas-lod-mask-v3。",
+   "tiling": {
+    "mode": "repeat",
+    "unitM": 1.0,
+    "ends": [
+     "balcony-rail-v1-post"
+    ]
+   }
+  },
+  {
+   "assetId": "balcony-rail-v1-post",
+   "family": "facade",
+   "category": "balcony-rail",
+   "sizeM": [
+    0.08,
+    1.1,
+    0.08
+   ],
+   "materialRoles": [
+    "metal"
+   ],
+   "triangleCap": 24,
+   "anchors": [
+    "anchor:ground"
+   ],
+   "sockets": [],
+   "params": {
+    "sizeM": 0.08,
+    "heightM": 1.1
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "storey:upper",
+    "frontage:balcony"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "欄杆兩端與轉角的立柱。"
+  },
+  {
+   "assetId": "balcony-bracket-v1",
+   "family": "facade",
+   "category": "balcony-bracket",
+   "sizeM": [
+    0.12,
+    0.4,
+    0.3
+   ],
+   "materialRoles": [
+    "concrete"
+   ],
+   "triangleCap": 24,
+   "anchors": [
+    "anchor:wall-top"
+   ],
+   "sockets": [],
+   "params": {
+    "widthM": 0.12,
+    "heightM": 0.4,
+    "depthM": 0.3
+   },
+   "priority": "P3",
+   "appliesTo": [
+    "storey:upper",
+    "frontage:balcony"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "樓板下的托架，間距由建造器決定。"
+  },
+  {
+   "assetId": "rain-awning-v1-1200",
+   "family": "facade",
+   "category": "rain-awning",
+   "sizeM": [
+    1.2,
+    0.35,
+    0.6
+   ],
+   "materialRoles": [
+    "metal-roof",
+    "metal"
+   ],
+   "triangleCap": 72,
+   "anchors": [
+    "anchor:wall-mount"
+   ],
+   "sockets": [],
+   "params": {
+    "widthM": 1.2,
+    "depthM": 0.6,
+    "riseM": 0.35,
+    "sheetM": 0.02,
+    "lipH": 0.06
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "opening:window",
+    "opening:door"
+   ],
+   "replacesKit": [
+    "awning box over openings"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "窗門上方的金屬雨遮；anchor 在牆面頂邊中點，建造器把它放在開口上緣以上 0.15–0.25 m。",
+   "supersededBy": "rain-awning-v2-1200"
+  },
+  {
+   "assetId": "rain-awning-v2-1200",
+   "family": "facade",
+   "category": "rain-awning",
+   "sizeM": [
+    1.2,
+    0.38,
+    0.6
+   ],
+   "materialRoles": [
+    "metal-roof",
+    "metal"
+   ],
+   "triangleCap": 320,
+   "anchors": [
+    "anchor:wall-mount"
+   ],
+   "sockets": [],
+   "params": {
+    "widthM": 1.2,
+    "depthM": 0.6,
+    "riseM": 0.35,
+    "slopeDeg": 12,
+    "pitchM": 0.2,
+    "ribH": 0.018,
+    "sheetM": 0.006,
+    "flashH": 0.03,
+    "brackets": 2
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "opening:window",
+    "opening:door"
+   ],
+   "replacesKit": [
+    "awning box over openings"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "窗門上方的浪板雨遮：泛水條、牆側與前緣檁條、L 形托架加斜撐。浪距放大到約 0.2 m（實物常見較密），以便中距離辨識。anchor 在牆面、浪板頂面高度，建造器把它放在開口上緣以上 0.15–0.25 m。",
+   "supersedes": "rain-awning-v1-1200"
+  },
+  {
+   "assetId": "rain-awning-v1-2000",
+   "family": "facade",
+   "category": "rain-awning",
+   "sizeM": [
+    2.0,
+    0.35,
+    0.6
+   ],
+   "materialRoles": [
+    "metal-roof",
+    "metal"
+   ],
+   "triangleCap": 72,
+   "anchors": [
+    "anchor:wall-mount"
+   ],
+   "sockets": [],
+   "params": {
+    "widthM": 2.0,
+    "depthM": 0.6,
+    "riseM": 0.35,
+    "sheetM": 0.02,
+    "lipH": 0.06
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "opening:window",
+    "opening:door"
+   ],
+   "replacesKit": [
+    "awning box over openings"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "窗門上方的金屬雨遮；anchor 在牆面頂邊中點，建造器把它放在開口上緣以上 0.15–0.25 m。",
+   "supersededBy": "rain-awning-v2-2000"
+  },
+  {
+   "assetId": "rain-awning-v2-2000",
+   "family": "facade",
+   "category": "rain-awning",
+   "sizeM": [
+    2.0,
+    0.38,
+    0.6
+   ],
+   "materialRoles": [
+    "metal-roof",
+    "metal"
+   ],
+   "triangleCap": 480,
+   "anchors": [
+    "anchor:wall-mount"
+   ],
+   "sockets": [],
+   "params": {
+    "widthM": 2.0,
+    "depthM": 0.6,
+    "riseM": 0.35,
+    "slopeDeg": 12,
+    "pitchM": 0.2,
+    "ribH": 0.018,
+    "sheetM": 0.006,
+    "flashH": 0.03,
+    "brackets": 3
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "opening:window",
+    "opening:door"
+   ],
+   "replacesKit": [
+    "awning box over openings"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "窗門上方的浪板雨遮：泛水條、牆側與前緣檁條、L 形托架加斜撐。浪距放大到約 0.2 m（實物常見較密），以便中距離辨識。anchor 在牆面、浪板頂面高度，建造器把它放在開口上緣以上 0.15–0.25 m。",
+   "supersedes": "rain-awning-v1-2000"
+  },
+  {
+   "assetId": "temple-column-v1-base",
+   "family": "temple",
+   "category": "temple-column",
+   "sizeM": [
+    0.6,
+    0.43,
+    0.6
+   ],
+   "materialRoles": [
+    "stone"
+   ],
+   "triangleCap": 120,
+   "anchors": [
+    "anchor:base"
+   ],
+   "sockets": [
+    "socket:shaft-start"
+   ],
+   "params": {
+    "plinthM": 0.6,
+    "plinthH": 0.12,
+    "drumR": 0.25,
+    "drumH": 0.25,
+    "ringR": 0.23,
+    "ringH": 0.06,
+    "sides": 8
+   },
+   "priority": "P1",
+   "appliesTo": [
+    "typology:temple"
+   ],
+   "replacesKit": [
+    "column base box"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "柱珠（柱礎）。柱身仍由 temple.ts 程序化產生，柱徑 0.32–0.40。"
+  },
+  {
+   "assetId": "temple-column-v1-capital",
+   "family": "temple",
+   "category": "temple-column",
+   "sizeM": [
+    0.5,
+    0.18,
+    0.5
+   ],
+   "materialRoles": [
+    "wood",
+    "ornament"
+   ],
+   "triangleCap": 120,
+   "anchors": [
+    "anchor:shaft-top"
+   ],
+   "sockets": [
+    "socket:beam-seat"
+   ],
+   "params": {
+    "collarR": 0.22,
+    "collarH": 0.08,
+    "abacusM": 0.5,
+    "abacusH": 0.1,
+    "sides": 8
+   },
+   "priority": "P1",
+   "appliesTo": [
+    "typology:temple"
+   ],
+   "replacesKit": [
+    "column top box"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "柱頭；斗拱或梁坐在 socket:beam-seat。",
+   "supersededBy": "temple-column-v2-capital"
+  },
+  {
+   "assetId": "temple-column-v2-capital",
+   "family": "temple",
+   "category": "temple-column",
+   "sizeM": [
+    0.48,
+    0.24,
+    0.48
+   ],
+   "materialRoles": [
+    "wood",
+    "ornament"
+   ],
+   "triangleCap": 160,
+   "anchors": [
+    "anchor:shaft-top"
+   ],
+   "sockets": [
+    "socket:beam-seat"
+   ],
+   "params": {
+    "sides": 8
+   },
+   "priority": "P1",
+   "appliesTo": [
+    "typology:temple"
+   ],
+   "replacesKit": [
+    "column top box"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "柱頭（分層）：彩繪束帶、柱頸、斗座外擴、方形大斗（斗欹、斗腰、斗耳、斗口邊）。斗拱或梁坐在 socket:beam-seat。",
+   "supersedes": "temple-column-v1-capital"
+  },
+  {
+   "assetId": "temple-bracket-v1",
+   "family": "temple",
+   "category": "temple-bracket",
+   "sizeM": [
+    1.2,
+    0.54,
+    0.86
+   ],
+   "materialRoles": [
+    "wood",
+    "ornament"
+   ],
+   "triangleCap": 300,
+   "anchors": [
+    "anchor:column-top"
+   ],
+   "sockets": [
+    "socket:beam-seat"
+   ],
+   "params": {
+    "lengthM": 1.2,
+    "crossM": 0.86,
+    "heightM": 0.54
+   },
+   "priority": "P1",
+   "appliesTo": [
+    "typology:temple"
+   ],
+   "replacesKit": [
+    "band boxes under eaves"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "簡化斗拱：坐斗、十字拱、上層散斗與第二跳拱。",
+   "supersededBy": "temple-bracket-v2"
+  },
+  {
+   "assetId": "temple-bracket-v2",
+   "family": "temple",
+   "category": "temple-bracket",
+   "sizeM": [
+    1.2,
+    0.54,
+    0.86
+   ],
+   "materialRoles": [
+    "wood",
+    "ornament"
+   ],
+   "triangleCap": 300,
+   "anchors": [
+    "anchor:column-top"
+   ],
+   "sockets": [
+    "socket:beam-seat"
+   ],
+   "params": {
+    "lengthM": 1.2,
+    "crossM": 0.86,
+    "heightM": 0.54
+   },
+   "priority": "P1",
+   "appliesTo": [
+    "typology:temple"
+   ],
+   "replacesKit": [
+    "band boxes under eaves"
+   ],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "簡化斗拱：坐斗、十字拱、上層散斗與第二跳拱。（v2：佈局、尺寸、Anchor 與 v1 相同，補回 v1 省略的拱與散斗上下面；U-12 背面剔除組裝檢查發現從上方看會呈中空。）",
+   "supersedes": "temple-bracket-v1"
+  },
+  {
+   "assetId": "temple-beam-end-v1",
+   "family": "temple",
+   "category": "temple-beam",
+   "sizeM": [
+    0.4,
+    0.3,
+    0.6
+   ],
+   "materialRoles": [
+    "wood",
+    "ornament"
+   ],
+   "triangleCap": 120,
+   "anchors": [
+    "anchor:beam-end"
+   ],
+   "sockets": [],
+   "params": {
+    "widthM": 0.4,
+    "heightM": 0.3,
+    "depthM": 0.6
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "typology:temple"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "梁頭，成對放在梁端。",
+   "supersededBy": "temple-beam-end-v2"
+  },
+  {
+   "assetId": "temple-beam-end-v2",
+   "family": "temple",
+   "category": "temple-beam",
+   "sizeM": [
+    0.4,
+    0.3,
+    0.6
+   ],
+   "materialRoles": [
+    "wood",
+    "ornament"
+   ],
+   "triangleCap": 160,
+   "anchors": [
+    "anchor:beam-end"
+   ],
+   "sockets": [],
+   "params": {
+    "widthM": 0.4,
+    "heightM": 0.3,
+    "depthM": 0.6
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "typology:temple"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "kit-procedural",
+    "lod2": "massing-only"
+   },
+   "evidence": "regional-template",
+   "note": "梁頭（簡化雕刻輪廓）：梁身、出挑上層、內縮彩繪中層、下方卷頭、兩側彩繪板。成對放在梁端。",
+   "supersedes": "temple-beam-end-v1"
+  },
+  {
+   "assetId": "laundry-rack-v1",
+   "family": "prop",
+   "category": "life-prop",
+   "sizeM": [
+    1.8,
+    1.6,
+    0.6
+   ],
+   "materialRoles": [
+    "metal"
+   ],
+   "triangleCap": 200,
+   "anchors": [
+    "anchor:ground"
+   ],
+   "sockets": [],
+   "params": {
+    "lengthM": 1.8,
+    "heightM": 1.6,
+    "spreadM": 0.6
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "frontage:forecourt",
+    "roof:flat"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "module",
+    "lod2": "hidden"
+   },
+   "evidence": "regional-template",
+   "note": "不鏽鋼曬衣架。放在前庭或屋頂平台，不擋門。"
+  },
+  {
+   "assetId": "gas-cylinder-v1",
+   "family": "prop",
+   "category": "life-prop",
+   "sizeM": [
+    0.32,
+    0.68,
+    0.32
+   ],
+   "materialRoles": [
+    "metal"
+   ],
+   "triangleCap": 160,
+   "anchors": [
+    "anchor:ground"
+   ],
+   "sockets": [],
+   "params": {
+    "radiusM": 0.16,
+    "heightM": 0.68,
+    "sides": 10
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "frontage:forecourt",
+    "frontage:service"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "module",
+    "lod2": "hidden"
+   },
+   "evidence": "regional-template",
+   "note": "20 kg 桶裝瓦斯，靠牆成對或單支。",
+   "supersededBy": "gas-cylinder-v2"
+  },
+  {
+   "assetId": "gas-cylinder-v2",
+   "family": "prop",
+   "category": "life-prop",
+   "sizeM": [
+    0.33,
+    0.7,
+    0.33
+   ],
+   "materialRoles": [
+    "metal"
+   ],
+   "triangleCap": 520,
+   "anchors": [
+    "anchor:ground"
+   ],
+   "sockets": [],
+   "params": {
+    "radiusM": 0.16,
+    "heightM": 0.7,
+    "sides": 12
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "frontage:forecourt",
+    "frontage:service"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "module",
+    "lod2": "hidden"
+   },
+   "evidence": "regional-template",
+   "note": "家用 20 kg 桶裝瓦斯（一般形制）：鋼裙底座、下封頭、筒身環焊縫、上封頭、閥體與手輪及出口、護圈與兩側提手孔。尺寸為一般形制的近似值，不是逐瓶量測。",
+   "supersedes": "gas-cylinder-v1"
+  },
+  {
+   "assetId": "plastic-stool-v1",
+   "family": "prop",
+   "category": "life-prop",
+   "sizeM": [
+    0.3,
+    0.45,
+    0.3
+   ],
+   "materialRoles": [
+    "awning"
+   ],
+   "triangleCap": 120,
+   "anchors": [
+    "anchor:ground"
+   ],
+   "sockets": [],
+   "params": {
+    "seatR": 0.15,
+    "heightM": 0.45,
+    "sides": 10
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "frontage:forecourt",
+    "frontage:arcade"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "module",
+    "lod2": "hidden"
+   },
+   "evidence": "regional-template",
+   "note": "塑膠矮凳。材質角色借用 awning（彩色片材），顏色由 tint 決定。",
+   "supersededBy": "plastic-stool-v2"
+  },
+  {
+   "assetId": "plastic-stool-v2",
+   "family": "prop",
+   "category": "life-prop",
+   "sizeM": [
+    0.34,
+    0.45,
+    0.34
+   ],
+   "materialRoles": [
+    "awning"
+   ],
+   "triangleCap": 320,
+   "anchors": [
+    "anchor:ground"
+   ],
+   "sockets": [],
+   "params": {
+    "seatR": 0.15,
+    "heightM": 0.45,
+    "sides": 12,
+    "footR": 0.19
+   },
+   "priority": "P2",
+   "appliesTo": [
+    "frontage:forecourt",
+    "frontage:arcade"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "module",
+    "lod2": "hidden"
+   },
+   "evidence": "regional-template",
+   "note": "可堆疊圓形塑膠凳：座面握孔、短裙邊、四支外張 U 形槽腳（開口朝內，便於堆疊）。材質角色借用 awning（彩色片材），顏色由 tint 決定。",
+   "supersedes": "plastic-stool-v1"
+  },
+  {
+   "assetId": "offering-table-v1",
+   "family": "prop",
+   "category": "life-prop",
+   "sizeM": [
+    0.9,
+    0.8,
+    0.6
+   ],
+   "materialRoles": [
+    "wood"
+   ],
+   "triangleCap": 120,
+   "anchors": [
+    "anchor:ground"
+   ],
+   "sockets": [],
+   "params": {
+    "lengthM": 0.9,
+    "heightM": 0.8,
+    "depthM": 0.6
+   },
+   "priority": "P3",
+   "appliesTo": [
+    "frontage:forecourt",
+    "custom:folk-religion-han"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "module",
+    "lod2": "hidden"
+   },
+   "evidence": "regional-template",
+   "note": "門前供桌。只在地區模組池列入 custom:folk-religion-han 的地區使用。",
+   "supersededBy": "offering-table-v2"
+  },
+  {
+   "assetId": "offering-table-v2",
+   "family": "prop",
+   "category": "life-prop",
+   "sizeM": [
+    0.9,
+    0.8,
+    0.6
+   ],
+   "materialRoles": [
+    "wood",
+    "ornament",
+    "awning"
+   ],
+   "triangleCap": 240,
+   "anchors": [
+    "anchor:ground"
+   ],
+   "sockets": [],
+   "params": {
+    "lengthM": 0.9,
+    "heightM": 0.8,
+    "depthM": 0.6
+   },
+   "priority": "P3",
+   "appliesTo": [
+    "frontage:forecourt",
+    "custom:folk-religion-han"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "module",
+    "lod2": "hidden"
+   },
+   "evidence": "regional-template",
+   "note": "門前供桌：束腰桌面、牙板、馬蹄足、低拉檔、前方兩段式桌裙（上段彩帶、下段布面，布面借用 awning 角色）。只在地區模組池列入 custom:folk-religion-han 的地區使用。",
+   "supersedes": "offering-table-v1"
+  },
+  {
+   "assetId": "incense-burner-v1",
+   "family": "prop",
+   "category": "life-prop",
+   "sizeM": [
+    0.55,
+    0.75,
+    0.43
+   ],
+   "materialRoles": [
+    "metal",
+    "ornament"
+   ],
+   "triangleCap": 240,
+   "anchors": [
+    "anchor:ground"
+   ],
+   "sockets": [],
+   "params": {
+    "bowlR": 0.22,
+    "heightM": 0.75,
+    "sides": 8
+   },
+   "priority": "P3",
+   "appliesTo": [
+    "typology:temple",
+    "frontage:forecourt",
+    "custom:folk-religion-han"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "module",
+    "lod2": "hidden"
+   },
+   "evidence": "regional-template",
+   "note": "立式香爐（簡化）。廟埕或住家門前；只在相應地區使用。",
+   "supersededBy": "incense-burner-v2"
+  },
+  {
+   "assetId": "incense-burner-v2",
+   "family": "prop",
+   "category": "life-prop",
+   "sizeM": [
+    0.59,
+    0.74,
+    0.47
+   ],
+   "materialRoles": [
+    "metal",
+    "ornament",
+    "stone"
+   ],
+   "triangleCap": 500,
+   "anchors": [
+    "anchor:ground"
+   ],
+   "sockets": [],
+   "params": {
+    "sides": 12
+   },
+   "priority": "P3",
+   "appliesTo": [
+    "typology:temple",
+    "frontage:forecourt",
+    "custom:folk-religion-han"
+   ],
+   "replacesKit": [],
+   "lod": {
+    "lod0": "module",
+    "lod1": "module",
+    "lod2": "hidden"
+   },
+   "evidence": "regional-template",
+   "note": "三足圓爐（簡化）：鼓腹、外翻爐口與香灰面、兩側立耳、三足帶膝。廟埕或住家門前；只在相應地區使用。",
+   "supersedes": "incense-burner-v1"
+  }
+ ],
+ "aliasNote": "04D-1 Recipe 使用的通用名稱。一個通用名稱可對應多個正式模組（例如柱 = 柱珠＋柱頭），由建造器依位置選用。"
+}

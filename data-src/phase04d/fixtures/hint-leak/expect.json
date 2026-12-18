@@ -1,0 +1,8 @@
+{
+ "case": "hint-leak",
+ "note": "提示越界：WorldCover 提示出現在非 unknown 像素。輔助資料不得影響已有類別，整個範圍停用。",
+ "gate": "B10.aux-scope",
+ "runtime": "fallback",
+ "reason": "aux-scope",
+ "probes": []
+}

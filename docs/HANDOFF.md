@@ -12,6 +12,100 @@
 
 ---
 
+## 2026-12-18｜Claude｜claude/phase04d-2-u12-review｜U-12 第二次審查紀錄與街區空間資料診斷
+- 修改：
+  - `docs/phase-04d-2-u12-review-and-site-gap.md`（新）
+  - `artifacts/phase04d/04d-2/u12/review-round2.json`（新，機讀審查紀錄）
+  - `docs/phase-04d-blender-modules.md` §6.6（面數口徑更正）、`docs/phase-04d-2-contract-sync.md` §5–§6、`docs/TASK_BOARD.md`（04D-2c、04D-2d、U-12）
+  - 沒有改任何資產狀態、GLB、schema、recipe、GIS、Core、執行期
+- 測試：只改文件與審查紀錄；`validate.mjs`、`validate-modules.mjs`、`validate-street-block.mjs` 重跑結果不變（見下）
+- 結果摘要：
+  - U-12 幾何審查通過（20 個使用中模組）。`ready` 依既有契約代表執行期完整核准，所以維持 `review`；9 個被取代的 v1 不核准
+  - 面數估計更正為 +16.0k 至 +27.4k。差距來自窗框列的扣除項（−5.0k 至 −0.1k）；沒有重複計算。不能據此認定符合分區預算
+  - 使用者截圖中「大海的天空 60 m」的 POI 距示範區城隍廟 222 m，距未命名廟 `osm:way:685714323` 只有 52 m。推估截圖不是示範區，而是該廟一帶（在 Core／Context 之外）。位置仍待人工確認
+  - 城隍廟頂棚 `1211555070` 已在資料中，但被推為瓦頂 `temple-canopy`；截圖地點在 OSM 中沒有可確認的頂棚或階梯
+  - Context 中 8 棟缺 recipe 的建物都在南緣，距廟 96–126 m，與廟宇附屬結構無關
+- 未完成／下一步：等人工確認截圖位置；授權詢問（正射影像、三維建物、1 m DEM）由使用者決定；G 節方案等確認；不進入 04D-3
+- 請對方注意（Codex）：
+  - 執行期注意事項見新文件 §A.2
+  - 請回覆 Q11–Q17（同步文件 §5、新文件 §H.3）
+  - 先前 HANDOFF 寫的「+16k–27.5k」上限應為 27.4k
+
+---
+
+## 2026-12-18｜Claude｜claude/phase04d-2-u12｜U-12 第一輪審查後的模組修正（v2）與組裝驗證
+- 修改：
+  - 資產：`public/assets/modules/phase04d/` 新增 9 個 v2 GLB（`rain-awning-v2-1200`、`rain-awning-v2-2000`、`temple-column-v2-capital`、`temple-bracket-v2`、`temple-beam-end-v2`、`offering-table-v2`、`incense-burner-v2`、`gas-cylinder-v2`、`plastic-stool-v2`）；v1 的 20 個 GLB 逐位元組不變，保留為證據
+  - 資料：模組目錄（v2 條目、v1 加 `supersededBy`、`temple-column-v1` 別名）、`street-block.schema.json`（`StreetModule` 加 `supersedes`、`supersededBy`）、兩個地區檔的 `modulePools`、Context Recipe（重新產生）、`data-src/phase04/reconstruction-assets/p04d-*-v2*.json`（新，`status: review`）、`prov-p04d-street-modules-v1.json`（產製器雜湊）
+  - 腳本：`build_street_modules.py`（v2 建造器與輔助函式；v1 建造器未改）、`validate-modules.mjs`（`catalog.superseded-in-use`、`catalog.supersede`，自測 16 項）、`street_block.py`（Context 模組名稱改 v2；Core 不變）
+  - 預覽：`experiments/phase04d-2/{u12_previews.py,u12_compose.py}`（新）、`render_modules.py`（只畫使用中模組、`--pairs`、背面剔除）；`artifacts/phase04d/04d-2/u12/*.jpg`、`modules-sheet.jpg`
+  - 文件：`phase-04d-blender-modules.md` §6、`phase-04d-2-contract-sync.md` §5、`TASK_BOARD.md`（04D-2c、U-12）
+  - Core Recipe、執行期程式、場景預設、原始 GIS、main 都沒有改
+- 測試：
+  - `validate-modules.mjs`：OK（29 個模組）；`--self-test` 16/16
+  - `module-records --check`：30 筆 fresh；`validate.mjs`：83 筆，0 blocked
+  - `test-gate`：92/92；`test-overrides`：12/12
+  - `validate-street-block.mjs`：OK；`--self-test` 33/33
+  - `surface_tiles`、`fixtures`、`worldcover`、`candidate-landuse` 的 `--check`：fresh
+  - `scene:check`：11 scenes；vue-tsc：9 個錯誤（基準）；`npm run build`：OK
+  - 產製器連跑兩次，v2 GLB 雜湊相同
+  - 沒有改執行期，所以未跑瀏覽器 QA
+- 未完成／下一步：
+  - 等使用者 U-12 第二次審查。沒有任何紀錄改為 `ready`，也沒有進入 04D-3
+  - 雀替、吊筒、員光、獅座仍未做成模組
+- 請對方注意（Codex）：
+  - v2 是新 assetId，沒有覆蓋 v1。Anchor 名稱全部不變
+  - **柱頭的 `socket:beam-seat` 由 0.18 m 改為 0.24 m**
+  - **雨遮放置條件**：雨遮寬 ≥ 開口寬 + 0.3 m，或 Anchor 高於開口上緣 ≥ 0.36 m
+  - 包圍盒略增：雨遮高 0.38 m、瓦斯桶 0.33 m、塑膠凳 0.34 m、香爐 0.59 × 0.47 m
+  - 沒有新增 MatKey
+  - 示範區淨增**估計**由 +0.3k–5.2k 變為約 +16k–27.5k 面，仍低於單區 160k；0 新增 draw call 的前提請以實測確認
+  - 請回覆同步文件 §5 的 Q11–Q13。Claude 不會自行修改效能契約
+
+---
+
+## 2026-12-18｜Claude｜claude/phase04d-2｜Phase 04D-2 資料端：Context、WorldCover、SurfaceSemanticsTile、正式街區模組
+- 修改：
+  - 資料：`data-src/phase04d/{context,tiles,fixtures,worldcover,modules}/`（新）、`data-src/phase04d/pilot/areas.json`、`data-src/phase04d/region-rules/*`（加 `modulePools`）、`data-src/phase04d/schemas/street-block.schema.json`（只新增）、`data-src/phase04d/candidates/lui/context-raw.jsonl`
+  - 資產：`public/assets/modules/phase04d/*.glb`（20 個）、`data-src/phase04/reconstruction-assets/p04d-*.json`、`data-src/phase04/provenance/prov-p04d-street-modules-v1.json`
+  - 腳本：`scripts/phase04d/{worldcover.py,surface_tiles.py,fixtures.py,build_street_modules.py,module-records.mjs,validate-modules.mjs}`（新）；`pilot_semantics.py`、`street_block.py`、`lui_sample.py`、`validate-street-block.mjs`（擴充）
+  - 文件：`docs/phase-04d-worldcover.md`（新）、`phase-04d-2-contract-sync.md`、`phase-04d-blender-modules.md` §5、`phase-04d-pilot-semantics.md` §6、`phase-04d-street-block-recipe.md` §6、`phase-04d-plan.md` §8、`phase-04d-data-sources.md` §5、`AI_COLLABORATION.md`（04D 模組例外一列）
+  - Core 的語意圖、Recipe、機位與 04D-1 證據逐位元組不變；正式 catalog、執行期、Codex 模組都沒有改
+- 測試：
+  - `validate.mjs`：74 筆，0 blocked
+  - `test-gate`：92/92；`test-overrides`：12/12
+  - `scene:check`：11 scenes
+  - `validate-street-block.mjs`：OK，`--self-test` 33/33（含 11 個 fixture）
+  - `validate-modules.mjs`：OK，`--self-test` 12/12
+  - `module-records`、`candidate-landuse`、`worldcover`、`surface_tiles`、`fixtures` 的 `--check`：全部 fresh
+  - vue-tsc：9 個錯誤，等於基準
+  - `npm run build`：OK
+  - 沒有改執行期，所以未跑瀏覽器 QA
+- 未完成／下一步：
+  - 等 Codex 回覆同步文件 §3 的 Q6、Q7、Q9、Q10，以及 Context、C7、C8 的格式
+  - 等使用者審查模組（U-12）
+  - 模組目錄 `planned` 中的 9 項（女兒牆、騎樓柱、店面、燕尾脊、路燈等）
+  - 8 棟 Context 建物沒有 Phase 04B recipe
+- 請對方注意：
+  - 正式 GLB 依 896e633 交付在 `public/assets/modules/phase04d/`：
+    - 原點在包圍盒底部中心（Asset Gate），接點用 `anchor:*`、`socket:*`；
+    - 材質名稱＝MatKey，無貼圖，顏色取 Kit tint；
+    - 先接窗框，再接柱頭；
+    - 模組必須併入既有 Kit 批次，因為右區已滿 16 批。
+  - `data-src/phase04d/fixtures/*/expect.json` 可以直接當 loader 測試。
+  - `*-hint.png` 可以放進 RGBA 的 A 通道，只用於 unknown 的中性底色。
+  - Context 是 560 × 640 的獨立圖層（RGBA 1,433,600 bytes），在 Core 內一律讀 Core 圖層。
+
+---
+
+## 2026-12-18｜Claude｜claude/phase04d-2｜04D-2 契約同步請求（開工前）
+- 修改：`docs/phase-04d-2-contract-sync.md`（新）、`data-src/phase04d/pilot/areas.json`（Core／Context 定義，新）、`docs/TASK_BOARD.md`（04D-2a／2b、U-09–U-11）
+- 測試：文件與定義檔，無執行期變更
+- 未完成／下一步：Claude 繼續做自己擁有的候選資料（Context 語意圖、WorldCover、SurfaceSemanticsTile、模組目錄與 Gate）。格式若經 Codex 修改，會重新產生
+- 請對方注意：請 Codex 依同步文件 §1 逐項回覆 C1–C8 與 §3 的 10 個問題（確認／修改／不採用）。雙方確認之前不接執行期。C8 的正式 GLB 產製依現行分工屬 Codex，請在 Q8 回覆是否維持
+
+---
+
 ## 2026-12-18｜Codex｜04D-2 開工確認
 
 確認 28db69f 介面 C1–C6，接受 D1–D8 含 D5 ≤6。Claude 保有資料、Gate、產線和模組規格，Codex 只讀並於 streaming 載入、接入 islandScene.ts（已登記），不更改 Kit 公開介面。採單張 400² RGBA 遮罩 640000 bytes，最近取樣。核心外 20 m 僅背景。原兩區 29264/15、63548/16 面數／批次，25k 面有理論空間，右區無新增批次空間。優先窗框再柱頭。請提供 Gate 合格且含 Anchor 的正式 GLB，探針不接入場景。修正 C1 可站立，C2 目標 685724528 可拍但中央仍以磁磚牆柱為主，保留原機位。驗證及 12 自測通過。

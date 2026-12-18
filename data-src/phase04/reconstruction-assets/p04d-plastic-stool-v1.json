@@ -1,0 +1,21 @@
+{
+  "$type": "ReconstructionAsset",
+  "assetId": "p04d-plastic-stool-v1",
+  "method": "procedural",
+  "lodClass": "prop",
+  "files": {
+    "glb": "public/assets/modules/phase04d/plastic-stool-v1.glb"
+  },
+  "boundsM": [
+    0.3,
+    0.45,
+    0.285
+  ],
+  "pivot": "bottom-center",
+  "forward": "-Z",
+  "triangles": 76,
+  "bytes": 4932,
+  "styleProfileId": "painted-coast-v1",
+  "provenanceId": "prov-p04d-street-modules-v1",
+  "status": "review"
+}

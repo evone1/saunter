@@ -1,0 +1,8 @@
+{
+ "case": "wrong-version",
+ "note": "錯誤版本：schemaVersion 2。執行期退回現行規則。",
+ "gate": "schema",
+ "runtime": "fallback",
+ "reason": "schemaVersion",
+ "probes": []
+}

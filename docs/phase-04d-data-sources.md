@@ -17,7 +17,7 @@
 | 4 | 正射影像 WMTS（`PHOTO2` 通用版、`PHOTO2014`–`PHOTO2025` 年度版） | 應有（未取圖） | 到 114 年 | 未查（圖磚） | EPSG:3857 | GetCapabilities 可讀 | **找不到授權頁面**，理由同第 3 項 | **不得進入產線**；本輪不做影像判讀 |
 | 5 | 臺灣通用電子地圖 `EMAP5_OPENDATA`／`EMAP6_OPENDATA` | 有 | 未查 | 最大比例尺 1/18,000 | EPSG:3857 | GetCapabilities 可讀 | 圖層名稱含 OpenData，但沒有讀到授權頁 | 未查證；地圖渲染對地表語意幫助有限，**不需要** |
 | 6 | 內政部 20 m 網格數值地形模型（[data.gov.tw/dataset/35430](https://data.gov.tw/dataset/35430)；另有 2024–2026 版） | 全國 | 元資料更新 2025-12-06 | 20 m | 頁面未標示平面坐標系 | CSV，免費 | 政府資料開放授權條款-第1版 | 比現行 10 m 取樣（AWS Terrain Tiles）粗，**不採用** |
-| 7 | ESA WorldCover（[esa-worldcover.org](https://esa-worldcover.org/en/data-access)） | 全球 | 2020／2021 | 10 m，11 類 | EPSG:4326，3°×3° COG | Terrascope、AWS Open Data、Zenodo，免費 | CC BY 4.0 | **候選**：可補聚落外的植被、裸地、建成區（全島約 35%）。示範區太粗。**未下載**，下載量未查證 |
+| 7 | ESA WorldCover（[esa-worldcover.org](https://esa-worldcover.org/en/data-access)） | 全球 | 2020／2021 | 10 m，11 類 | EPSG:4326，3°×3° COG | Terrascope、AWS Open Data、Zenodo，免費 | CC BY 4.0 | **04D-2 採用為輔助證據**（使用者同意）：圖幅 N21E120 v200，22.8 MB。只作 unknown 地面的底色提示，見 [WorldCover](phase-04d-worldcover.md) |
 | 8 | Sentinel-2（Copernicus） | 全球 | 持續 | 10 m | UTM | 免費 | Copernicus 開放資料條款 | WorldCover 已由它衍生，不另處理 |
 | 9 | OpenStreetMap（現行） | 有 | 2026-12-09 快照 | 向量 | WGS84 → EPSG:3826 | Overpass | ODbL 1.0 | 現行來源 |
 | 10 | Wikimedia Commons 照片 | 零星 | 各檔不同 | 照片 | 無 | 免費 | 每張檔案各自授權，常見 CC BY-SA | 只能作外觀參考，需要逐檔稽核；**本輪不用** |
@@ -70,3 +70,11 @@
 3. Wikimedia Commons 上逐檔稽核過的照片，限外觀參考。
 
 前庭鋪面、圍牆、花圃這類細部，目前只能用區域樣板推估。這些資料已標為 `regional-template`，信心值不超過 0.5，可以被替換。
+
+## 5. 04D-2 補充
+
+- **ESA WorldCover 2021 v200**：已下載並整合（使用者 04D-2 決策）。
+  - 授權 CC BY 4.0，顯名保留在資料夾 README、元資料與 `SurfaceSemanticsTile`。
+  - 與國土利用調查比對一致率 80.7%，但農地 0%、海岸裸地 23%，所以只當底色提示（[報告](phase-04d-worldcover.md)）。
+- **國土利用調查**：Context Area 補取樣 775 點（4 m，與示範區同一格網），0 錯誤，政府資料開放授權條款第 1 版。
+- **正射影像（U-06）**：仍沒有找到授權明確的來源。使用者已決定不把人工判讀當作開工條件，缺少的資訊維持 inferred 或 unknown。

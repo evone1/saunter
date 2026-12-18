@@ -1,0 +1,21 @@
+{
+ "case": "overlap",
+ "note": "重疊面：小面優先（停車 8×8 px 蓋在調查面上）。要素柵格在重疊處是小面的序號。",
+ "gate": "pass",
+ "runtime": "load",
+ "reason": null,
+ "probes": [
+  {
+   "E": 186602.125,
+   "N": 2472501.875,
+   "class": "parking",
+   "source": "osm-mapped"
+  },
+  {
+   "E": 186600.375,
+   "N": 2472503.625,
+   "class": "park-plaza-survey",
+   "source": "official-survey"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "$type": "ReconstructionAsset",
+  "assetId": "p04d-gas-cylinder-v1",
+  "method": "procedural",
+  "lodClass": "prop",
+  "files": {
+    "glb": "public/assets/modules/phase04d/gas-cylinder-v1.glb"
+  },
+  "boundsM": [
+    0.32,
+    0.68,
+    0.304
+  ],
+  "pivot": "bottom-center",
+  "forward": "-Z",
+  "triangles": 118,
+  "bytes": 7340,
+  "styleProfileId": "painted-coast-v1",
+  "provenanceId": "prov-p04d-street-modules-v1",
+  "status": "review"
+}

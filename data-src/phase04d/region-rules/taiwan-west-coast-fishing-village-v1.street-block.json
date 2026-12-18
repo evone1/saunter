@@ -25,5 +25,85 @@
     "050801": "construction",
     "070200": "park-plaza-survey",
     "0305": "hard-survey"
+  },
+  "modulePools": {
+    "note": "西海岸漁村樣板。窗型偏小、雨遮偏寬，門前多曬衣架；同樣允許漢人民間信仰的供桌與香爐。用來證明模組池是資料，數值不是觀察結果。",
+    "window": [
+      {
+        "assetId": "window-frame-v1-0912",
+        "weight": 5
+      },
+      {
+        "assetId": "window-frame-v1-1514",
+        "weight": 3
+      }
+    ],
+    "eave": [
+      {
+        "assetId": "eave-trim-v1-mid",
+        "weight": 1
+      }
+    ],
+    "awning": [
+      {
+        "assetId": "rain-awning-v2-2000",
+        "weight": 3
+      },
+      {
+        "assetId": "rain-awning-v2-1200",
+        "weight": 1
+      }
+    ],
+    "balcony": [
+      {
+        "assetId": "balcony-rail-v1-mid",
+        "weight": 1
+      }
+    ],
+    "temple": [
+      {
+        "assetId": "temple-column-v1-base",
+        "weight": 1
+      },
+      {
+        "assetId": "temple-column-v2-capital",
+        "weight": 1
+      },
+      {
+        "assetId": "temple-bracket-v2",
+        "weight": 1
+      },
+      {
+        "assetId": "temple-beam-end-v2",
+        "weight": 1
+      }
+    ],
+    "frontage-life": [
+      {
+        "assetId": "laundry-rack-v1",
+        "weight": 5
+      },
+      {
+        "assetId": "gas-cylinder-v2",
+        "weight": 3
+      },
+      {
+        "assetId": "plastic-stool-v2",
+        "weight": 2
+      },
+      {
+        "assetId": "offering-table-v2",
+        "weight": 1
+      }
+    ],
+    "temple-forecourt": [
+      {
+        "assetId": "incense-burner-v2",
+        "weight": 1
+      }
+    ],
+    "allowTags": [
+      "custom:folk-religion-han"
+    ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://saunter.local/schemas/phase04d-street-block.schema.json",
-  "title": "Saunter Phase 04D street block schemas (proposal, not yet in phase04.schema.json)",
+  "title": "Saunter Phase 04D street block schemas (proposal, not yet in phase04.schema.json; 04D-2 additions: areas, SurfaceSemanticsTile, AuxiliaryLandCover, module catalog)",
   "description": "Draft for review with Codex. Uses the same JSON Schema subset as scripts/phase04/validate.mjs. $ref to Evidence and Claim resolve against data-src/phase04/schemas/phase04.schema.json. After the interface contract is confirmed these $defs move into phase04.schema.json unchanged (additions only).",
   "$defs": {
     "BlockEvidence": {
@@ -84,7 +84,7 @@
         "$type": {"const": "StreetBlockSurfaceLayer"},
         "schemaVersion": {"const": 1},
         "status": {"enum": ["candidate", "approved", "retired"]},
-        "blockId": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"},
+        "blockId": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+(/(core|context))?$"},
         "regionProfileId": {"type": "string"},
         "tileId": {"type": "string", "pattern": "^3826-E[0-9]+-N[0-9]+$"},
         "crs": {"const": "EPSG:3826"},
@@ -106,7 +106,7 @@
       "required": ["featureId", "role", "recipe"],
       "properties": {
         "featureId": {"type": "string", "pattern": "^osm:way:[0-9]+$"},
-        "role": {"enum": ["landmark", "frontage", "backlot", "context"]},
+        "role": {"enum": ["landmark", "landmark-annex", "frontage", "backlot", "context"]},
         "recipe": {"type": "object", "required": ["set", "id"], "properties": {"set": {"type": "string"}, "id": {"type": "string"}}},
         "frontEdge": {"$ref": "#/$defs/Claim"},
         "frontageZones": {"type": "array", "items": {"$ref": "#/$defs/FrontageZone"}},
@@ -145,7 +145,7 @@
         "slot": {"type": "string", "pattern": "^[a-z-]+$"},
         "anchor": {"enum": ["surface-class", "line-class", "frontage-zone", "building-socket"]},
         "anchorKey": {"type": "string"},
-        "assetSlot": {"type": "string", "description": "a key in RegionProfile.streetFurniture[].where or RegionProfile.vegetation; never an asset file"},
+        "assetSlot": {"type": "string", "description": "a key in RegionProfile.streetFurniture[].where or RegionProfile.vegetation, or module-pool:<name> of the region rules modulePools (04D-2); never an asset file"},
         "placement": {"type": "object", "required": ["mode"], "properties": {
           "mode": {"enum": ["spacing", "density", "per-feature", "per-frontage"]},
           "spacingM": {"type": "number", "exclusiveMinimum": 0},
@@ -176,7 +176,7 @@
         "$type": {"const": "StreetBlockRecipe"},
         "schemaVersion": {"const": 1},
         "status": {"enum": ["candidate", "approved", "retired"]},
-        "blockId": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"},
+        "blockId": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+(/(core|context))?$"},
         "label": {"type": "string"},
         "regionProfileId": {"type": "string"},
         "styleProfileId": {"type": "string"},
@@ -203,7 +203,12 @@
           "noNewGeography": {"const": true},
           "realityLabel": {"type": "string"}
         }},
-        "openQuestions": {"type": "array", "items": {"type": "string"}}
+        "openQuestions": {"type": "array", "items": {"type": "string"}},
+        "areaRole": {"enum": ["core", "context"], "description": "04D-2 (U-09). Absent = core."},
+        "unrecipedBuildings": {"type": "array", "description": "context recipe: footprints in the area without a Phase 04B recipe; listed with their data issue, never given modules", "items": {"type": "object", "required": ["featureId", "dataIssues"], "properties": {"featureId": {"type": "string"}, "dataIssues": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}},
+        "extends": {"$ref": "#/$defs/FileRef", "description": "context recipe: the core recipe it adds to; buildings and streets must not repeat"},
+        "areaSet": {"$ref": "#/$defs/FileRef"},
+        "moduleCatalog": {"$ref": "#/$defs/FileRef"}
       }
     },
     "StreetBlockRegionRules": {
@@ -221,8 +226,126 @@
           "minRoadWidthM": {"type": "number", "minimum": 0}, "nearBuildingM": {"type": "number", "minimum": 0}
         }},
         "landmarkTypologies": {"type": "array", "items": {"type": "string"}},
-        "surveyCodeMap": {"type": "object", "additionalProperties": {"type": "string"}}
+        "surveyCodeMap": {"type": "object", "additionalProperties": {"type": "string"}},
+        "modulePools": {"type": "object", "description": "04D-2: which catalog modules a region uses and how often. Module data names no place; places live here.",
+          "properties": {"note": {"type": "string"}, "allowTags": {"type": "array", "items": {"type": "string", "pattern": "^custom:[a-z0-9-]+$"}}},
+          "additionalProperties": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["assetId", "weight"], "properties": {
+            "assetId": {"type": "string"}, "weight": {"type": "number", "exclusiveMinimum": 0}}, "additionalProperties": false}}}
       }
+    },
+    "EncodedFileRef": {
+      "type": "object",
+      "required": ["path", "sha256", "encoding"],
+      "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "encoding": {"type": "string"}},
+      "additionalProperties": false
+    },
+    "StreetBlockArea": {
+      "type": "object",
+      "required": ["role", "id", "boundsEPSG3826", "purpose", "surfaceLayer"],
+      "properties": {
+        "role": {"enum": ["core", "context"]},
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+/(core|context)$"},
+        "boundsEPSG3826": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+        "expandM": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
+        "gridAlignedTo": {"enum": ["core"]},
+        "purpose": {"type": "string"},
+        "includes": {"type": "object", "properties": {"buildings": {"type": "array", "items": {"type": "string"}}, "roads": {"type": "array", "items": {"type": "string"}}}},
+        "surfaceLayer": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "StreetBlockAreaSet": {
+      "description": "04D-2 (U-09): Core = comparison baseline, unchanged; Context = surrounding area for continuity only.",
+      "type": "object",
+      "required": ["$type", "schemaVersion", "blockId", "crs", "areas", "rules"],
+      "properties": {
+        "$type": {"const": "StreetBlockAreaSet"}, "schemaVersion": {"const": 1}, "blockId": {"type": "string"},
+        "crs": {"const": "EPSG:3826"}, "decision": {"type": "string"},
+        "areas": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/StreetBlockArea"}},
+        "rules": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "SurfaceSemanticsTile": {
+      "description": "04D-2: block-level descriptor of one area's semantic rasters (what Codex 14e7c8b called SurfaceSemanticsTile). Island-wide tiles come later.",
+      "type": "object",
+      "required": ["$type", "schemaVersion", "status", "tileId", "areaRole", "blockId", "areaSet", "crs", "boundsEPSG3826", "resolutionM", "rows", "cols", "grid", "layers", "auxiliary", "evidenceSummary", "overlap", "runtime", "generator"],
+      "properties": {
+        "$type": {"const": "SurfaceSemanticsTile"}, "schemaVersion": {"const": 1}, "status": {"enum": ["candidate", "approved", "retired"]},
+        "tileId": {"type": "string"}, "areaRole": {"enum": ["core", "context"]}, "blockId": {"type": "string"},
+        "areaSet": {"$ref": "#/$defs/FileRef"}, "crs": {"const": "EPSG:3826"},
+        "boundsEPSG3826": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+        "resolutionM": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5},
+        "rows": {"type": "integer", "minimum": 1}, "cols": {"type": "integer", "minimum": 1},
+        "grid": {"type": "object", "required": ["origin", "sample", "extent"]},
+        "layers": {"type": "object", "required": ["semantics", "classes", "features"], "properties": {
+          "semantics": {"$ref": "#/$defs/FileRef"}, "classes": {"$ref": "#/$defs/EncodedFileRef"}, "features": {"$ref": "#/$defs/EncodedFileRef"}}, "additionalProperties": false},
+        "auxiliary": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "meta", "hintRaster", "use", "appliesToClasses", "license", "attribution"], "properties": {
+          "id": {"type": "string"}, "kind": {"const": "AuxiliaryLandCover"}, "meta": {"$ref": "#/$defs/FileRef"}, "hintRaster": {"$ref": "#/$defs/EncodedFileRef"},
+          "use": {"const": "neutral-tint-hint-only"}, "appliesToClasses": {"type": "array", "items": {"const": "unknown"}, "minItems": 1, "maxItems": 1},
+          "sourceResolutionM": {"type": "number"}, "minBlendM": {"type": "number", "minimum": 10},
+          "license": {"type": "string"}, "attribution": {"type": "string", "pattern": "\\S"}, "rules": {"type": "array", "items": {"type": "string"}}}}},
+        "evidenceSummary": {"type": "object", "required": ["landM2", "unknownLandPct", "bySourceLandPct"]},
+        "unknownHint": {"type": "object"},
+        "overlap": {"type": "array", "items": {"type": "object", "required": ["withArea", "aligned"]}},
+        "runtime": {"type": "object", "required": ["fallback", "priority"]},
+        "generator": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "AuxiliaryLandCover": {
+      "description": "04D-2 (contract C7): coarse land-cover evidence. Hint only; never a class, never measured.",
+      "type": "object",
+      "required": ["$type", "schemaVersion", "id", "status", "evidence", "use", "source", "classes", "files"],
+      "properties": {
+        "$type": {"const": "AuxiliaryLandCover"}, "schemaVersion": {"const": 1}, "id": {"type": "string"},
+        "status": {"enum": ["candidate", "approved", "retired"]},
+        "evidence": {"const": "remote-sensing-classification"}, "use": {"type": "string"},
+        "source": {"type": "object", "required": ["name", "version", "url", "license", "attribution", "tileSha256"], "properties": {
+          "license": {"type": "string"}, "attribution": {"type": "string", "pattern": "\\S"}, "tileSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+        "classes": {"type": "array", "items": {"type": "object", "required": ["value", "id"]}},
+        "files": {"type": "object", "required": ["grid3826"], "additionalProperties": {"type": "object", "required": ["path", "sha256"]}},
+        "stats": {"type": "object"}, "generator": {"type": "string"}
+      }
+    },
+    "StreetModule": {
+      "type": "object",
+      "required": ["assetId", "family", "category", "sizeM", "materialRoles", "triangleCap", "anchors", "sockets", "params", "priority", "appliesTo", "lod", "evidence"],
+      "properties": {
+        "assetId": {"type": "string", "pattern": "^[a-z0-9-]+-v[0-9]+(-[a-z0-9]+)?$"},
+        "family": {"enum": ["facade", "temple", "prop"]}, "category": {"type": "string"},
+        "sizeM": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}, "minItems": 3, "maxItems": 3},
+        "materialRoles": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "triangleCap": {"type": "integer", "minimum": 1, "maximum": 5000},
+        "anchors": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^anchor:[a-z-]+$"}},
+        "sockets": {"type": "array", "items": {"type": "string", "pattern": "^socket:[a-z-]+$"}},
+        "params": {"type": "object"}, "priority": {"enum": ["P1", "P2", "P3", "P4"]},
+        "appliesTo": {"type": "array", "items": {"type": "string", "pattern": "^[a-z]+:[a-z0-9-]+$"}},
+        "replacesKit": {"type": "array", "items": {"type": "string"}},
+        "lod": {"type": "object", "required": ["lod0", "lod1", "lod2"]},
+        "evidence": {"enum": ["regional-template", "project-design"]},
+        "note": {"type": "string"},
+        "tiling": {"type": "object", "required": ["mode", "unitM"], "properties": {"mode": {"const": "repeat"}, "unitM": {"type": "number"}, "ends": {"type": "array", "items": {"type": "string"}}}},
+        "supersedes": {"type": "string", "pattern": "^[a-z0-9-]+-v[0-9]+(-[a-z0-9]+)?$", "description": "U-12: the module this one replaces. The old GLB and its records stay as evidence."},
+        "supersededBy": {"type": "string", "pattern": "^[a-z0-9-]+-v[0-9]+(-[a-z0-9]+)?$", "description": "U-12: the module that replaces this one. Region pools, aliases and recipes may not use a superseded module."}
+      },
+      "additionalProperties": false
+    },
+    "StreetModuleCatalog": {
+      "type": "object",
+      "required": ["$type", "schemaVersion", "id", "status", "conventions", "matKeys", "modules", "output"],
+      "properties": {
+        "$type": {"const": "StreetModuleCatalog"}, "schemaVersion": {"const": 1}, "id": {"type": "string"},
+        "status": {"enum": ["candidate", "approved", "retired"]}, "note": {"type": "string"},
+        "conventions": {"type": "object", "required": ["units", "up", "outward", "pivot"]},
+        "matKeys": {"type": "array", "items": {"type": "string"}},
+        "aliases": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+        "aliasNote": {"type": "string"},
+        "planned": {"type": "array", "items": {"type": "string"}},
+        "output": {"type": "object", "required": ["dir", "generator", "gate"]},
+        "modules": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/StreetModule"}}
+      },
+      "additionalProperties": false
     }
   }
 }

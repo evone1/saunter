@@ -1,0 +1,81 @@
+{
+ "$type": "SurfaceSemanticsTile",
+ "schemaVersion": 1,
+ "status": "candidate",
+ "tileId": "fixture/harbour-entrance/core",
+ "areaRole": "core",
+ "blockId": "fixture/harbour-entrance",
+ "areaSet": {
+  "path": "data-src/phase04d/pilot/areas.json",
+  "sha256": "8a0ae5ae1be012c85b493c5710f49ddb70c5847c59a4a5baa108b31e050c338b"
+ },
+ "crs": "EPSG:3826",
+ "boundsEPSG3826": [
+  186600.0,
+  2472500.0,
+  186604.0,
+  2472504.0
+ ],
+ "resolutionM": 0.25,
+ "rows": 16,
+ "cols": 16,
+ "grid": {
+  "origin": "top-left = (minE, maxN)",
+  "sample": "cell centre",
+  "extent": "half-open"
+ },
+ "layers": {
+  "semantics": {
+   "path": "data-src/phase04d/fixtures/harbour-entrance/layer.json",
+   "sha256": "4f6b8ca1e3a107e8451f6753ce14f7117377d44abf0c70a4c763c8999e8c03f9"
+  },
+  "classes": {
+   "path": "data-src/phase04d/fixtures/harbour-entrance/classes.png",
+   "sha256": "f83e7b795da3cf1e47500ec010c31a756a3206aebd59bf0ff79b2b0517761b3f",
+   "encoding": "PNG RGB8: R class, G source, B rule"
+  },
+  "features": {
+   "path": "data-src/phase04d/fixtures/harbour-entrance/features.png",
+   "sha256": "5f3bac13b4371cd9afcdb40432e01c221c3bbd529406844731d3412a8403a9cb",
+   "encoding": "PNG grey 16-bit: feature index"
+  }
+ },
+ "auxiliary": [
+  {
+   "id": "fixture-hint",
+   "kind": "AuxiliaryLandCover",
+   "meta": {
+    "path": "data-src/phase04d/worldcover/liu-qiu.worldcover-v200.json",
+    "sha256": "ebc4ae67483ec1d81f7282372c26ff0751dc5f35aa6e206efd84c71074e744c4"
+   },
+   "hintRaster": {
+    "path": "data-src/phase04d/fixtures/harbour-entrance/hint.png",
+    "sha256": "4866e8d2a86df2db29fcd72c567cfa5d5befa578b67c845de52c8ccfdd774f46",
+    "encoding": "PNG grey 8-bit: WorldCover class where unknown"
+   },
+   "use": "neutral-tint-hint-only",
+   "appliesToClasses": [
+    "unknown"
+   ],
+   "minBlendM": 10,
+   "license": "CC-BY-4.0",
+   "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium"
+  }
+ ],
+ "evidenceSummary": {
+  "landM2": 16.0,
+  "unknownLandPct": 0,
+  "bySourceLandPct": {}
+ },
+ "overlap": [
+  {
+   "withArea": "none",
+   "aligned": true
+  }
+ ],
+ "runtime": {
+  "priority": "core",
+  "fallback": "disable this area and keep current rules"
+ },
+ "generator": "scripts/phase04d/fixtures.py"
+}

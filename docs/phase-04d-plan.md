@@ -118,3 +118,28 @@ Codex 同時在 `codex/phase04d-0`（基於 develop 5e43d8d，未合併）完成
 | Codex 契約 | [codex-contract](phase-04d-codex-contract.md) | C1–C6 與 5 個待回覆問題 |
 
 新的待決事項：**U-09**，示範區是否擴充到廟前空間（廟朝北北東，廟前大部分在北緣外）。
+
+## 8. 04D-2 結果（2026-12-18，Claude 資料端）
+
+使用者決策：
+- U-09：Core＋Context；
+- U-10：正式 catalog 暫不替換；
+- U-11：WorldCover 只作輔助證據；
+- U-06：不作為開工條件。
+
+Codex 在 896e633 確認 C1–C6 與固定機位，並要求 Claude 提供正式 GLB。
+
+| 工作 | 結果 | 文件 |
+|---|---|---|
+| 契約同步 | C1–C6 已確認；Context 讀取規則、C7、C8 格式待 Codex | [同步](phase-04d-2-contract-sync.md) |
+| Core／Context | Context 140 × 160 m；Core 逐位元組不變；重疊 99.74% 相同 | [語意圖 §6](phase-04d-pilot-semantics.md) |
+| WorldCover | v200 2021，CC BY 4.0；一致率 80.7%；只作 unknown 底色提示 | [WorldCover](phase-04d-worldcover.md) |
+| SurfaceSemanticsTile | Core、Context 各一份；提示柵格；11 個 loader fixture | [Recipe §6](phase-04d-street-block-recipe.md) |
+| Recipe 與模組資料 | Context Recipe；`modulePools`；模組目錄 20＋9 項計畫 | [Recipe §6](phase-04d-street-block-recipe.md) |
+| 街區資產 | 20 個正式 GLB，976 面，85 KB；模組 Gate 與 Asset Gate 通過；示範區淨增估計 +0.3k 至 +5.2k 面，0 新增批次 | [模組 §5](phase-04d-blender-modules.md) |
+
+真實、推估、未知三者仍明確分開：
+- WorldCover 不改任何類別；
+- 模組與生活物件都標 `regional-template`；
+- 沒有 Phase 04B recipe 的建物另列，不給模組；
+- 沒有人工判讀。

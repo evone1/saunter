@@ -1,0 +1,8 @@
+{
+ "case": "misaligned",
+ "note": "格線不對齊：與另一範圍差 0.1 m。停用該範圍。",
+ "gate": "B10.overlap",
+ "runtime": "fallback",
+ "reason": "grid",
+ "probes": []
+}

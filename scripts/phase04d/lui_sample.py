@@ -7,12 +7,13 @@ Source: 內政部國土測繪中心「指定坐標回傳國土利用現況調查
 The API returns attributes for one point. We sample two regular grids in EPSG:3826:
   pilot  : 4 m grid over the 04D pilot block (U-07)     -> 25 x 25 = 625 points
   island : 100 m grid over the 11 published tiles         -> 1,100 points (sea points return nothing)
+  context: 4 m grid over the 04D-2 Context Area minus the pilot (U-09), same lattice as pilot
 
 Raw answers are cached, one line per point, so reruns never re-query a point.
 Output goes to data-src/phase04d/candidates/lui/ (a separate, non-OSM layer; see the source audit).
 The script is polite: sequential, one request every 0.3 s, stops on repeated errors.
 
-Usage:  python scripts/phase04d/lui_sample.py [pilot|island|all]
+Usage:  python scripts/phase04d/lui_sample.py [pilot|island|context|all]
 """
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'data-src/phase04d/candidates/lui'
 API = 'https://api.nlsc.gov.tw/other/LandUsePointQuery/{x:.1f}/{y:.1f}/3826'
 PILOT = (186591.0, 2472502.8, 186691.0, 2472602.8)
+CONTEXT = (186571.0, 2472482.8, 186711.0, 2472642.8)   # data-src/phase04d/pilot/areas.json
 FIELDS = ('YEAR', 'LYEAR', 'LMONTH', 'Lcode_C1', 'Lname_C1', 'Lcode_C2', 'Lname_C2', 'Lcode_C3', 'NAME')
 
 
@@ -36,6 +38,12 @@ def grid(kind: str):
         step = 4.0
         return [(x0 + step / 2 + i * step, y0 + step / 2 + j * step)
                 for j in range(int((y1 - y0) / step)) for i in range(int((x1 - x0) / step))]
+    if kind == 'context':
+        x0, y0, x1, y1 = CONTEXT
+        step = 4.0
+        inner = lambda x, y: PILOT[0] <= x < PILOT[2] and PILOT[1] <= y < PILOT[3]
+        return [(x, y) for j in range(int((y1 - y0) / step)) for i in range(int((x1 - x0) / step))
+                for x, y in [(x0 + step / 2 + i * step, y0 + step / 2 + j * step)] if not inner(x, y)]
     cat = json.loads((ROOT / 'public/assets/scenes/liu-qiu.catalog.json').read_text(encoding='utf-8'))
     pts = []
     for m in cat['manifests']:
@@ -85,5 +93,5 @@ def run(kind: str):
 
 if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
-    for kind in (['pilot', 'island'] if which == 'all' else [which]):
+    for kind in (['pilot', 'island', 'context'] if which == 'all' else [which]):
         run(kind)
