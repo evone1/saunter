@@ -49,15 +49,16 @@ Codex 同時在 `codex/phase04d-0`（基於 develop 5e43d8d，未合併）完成
 | 階段 | 內容 | 擁有者 | 產出 |
 |---|---|---|---|
 | **04D-0（本輪）** | GIS 診斷、地表語意提案、示範區選定、美術驗收規格、資產規劃 | Claude | 6 份文件、`scripts/phase04d/gis_audit.py`、`artifacts/phase04d/04d-0/` |
-| 04D-1 資料層 | 下列四項，全部只在 `data-src` 與 `scripts`，不動執行期 | Claude | 語意資料、Gate、相機組 |
+| **04D-1 資料層（完成，2026-12-18）** | 資料來源稽核、候選土地利用、示範區語意圖、StreetBlockRecipe、Blender 模組規格、Codex 契約。全部只在 `data-src/phase04d`、`scripts/phase04d`、`experiments/phase04d-1`、`docs`，不動執行期 | Claude | 見 §7 |
 | 04D-1 執行期 | 在旗標 `?phase04d=pilot` 後實作，示範區優先 | Codex | 旗標後的示範區畫面 |
 | 04D-2 建築 | 下列三項 | Claude（規則）、Codex（kit 與量體） | |
 | 04D-3 港口 | 第二示範區立項（需新資料或人工判讀） | 雙方 | |
 
-04D-1 資料層（Claude）：
-- `SurfaceSemanticsTile` schema、匯出腳本與 Asset Gate 檢查；
-- 示範區 `PilotArea` 與相機組 `camera-poses`；
-- 修正 catalog 白名單的提案：只增加類別、不改既有 ID，需先在 TASK_BOARD 取得同意。
+04D-1 資料層（Claude）原計畫與實際：
+- 原計畫的 `SurfaceSemanticsTile` 改為**街區層級**：`StreetBlockSurfaceLayer`，加上 `StreetBlockRecipe`。全島圖幅版本留待示範區驗收後再做。
+- `PilotArea` 併入 StreetBlockRecipe 的 `boundsEPSG3826`／`contextMarginM`。
+- 相機組維持在 `phase-04d-art-direction.md` C1–C7（C1 已更正），等 Codex 的 `review.mjs` 合併後再轉成 `camera-poses`。
+- catalog 白名單改為候選檔，不覆蓋正式 catalog（U-08）。
 
 04D-1 執行期（Codex）：
 - 讀取語意遮罩取代逐頂點分類；
@@ -93,7 +94,7 @@ Codex 同時在 `codex/phase04d-0`（基於 develop 5e43d8d，未合併）完成
 4. **Catalog 白名單擴充。** 加入墓地、停車、公園、運動場、池塘與 grave_yard relation。這需要重產 `liu-qiu.catalog.json`：道路與建物 ID 不變，但屬於 GIS 產物的重產（`AI_COLLABORATION.md` §2）。
 5. **Codex 04C 功能分支的去留。**
 
-## 6. 本輪不做
+## 6. 本輪不做（04D-0）
 
 - 不修改 Codex worktree 或功能分支。
 - 不修改鎖定中的執行期模組。
@@ -102,3 +103,18 @@ Codex 同時在 `codex/phase04d-0`（基於 develop 5e43d8d，未合併）完成
 - 不新增素材需求或要求使用者生成圖片。
 - 不進行港口建造。
 - 不合併 `codex/phase04c`。
+
+## 7. 04D-1 結果（2026-12-18）
+
+使用者決策：U-05、U-06 同意，U-07 採建議範圍，U-08 先做候選，04C-G5 低優先。
+
+| 子任務 | 文件 | 主要結果 |
+|---|---|---|
+| 資料來源與授權 | [data-sources](phase-04d-data-sources.md) | 只有國土利用調查點查詢 API 通過（政府資料開放授權條款第 1 版，2023 調查）；正射影像、LUIMAP 圖磚授權不明，排除，因此本輪沒有人工判讀 |
+| 候選土地利用 | [landuse-candidate](phase-04d-landuse-candidate.md) | 地表面覆蓋 14.1% → 26.7%，無資料 76.2% → 64.2%；執行期 `kind` 判斷零變化；OSM 墓地多為林地，只能當分區 |
+| 示範區語意圖 | [pilot-semantics](phase-04d-pilot-semantics.md) | 0.25 m、20 類加 3 種線；未知 24.8% → 16.7%（減少的部分來自調查，不是推估）；區域樣板占 0.3%，信心值 ≤ 0.5；更正 04D-0 的廟朝向（25°） |
+| StreetBlockRecipe | [street-block-recipe](phase-04d-street-block-recipe.md) | Schema 草案、實例、Gate B1–B8，自我測試 12/12；第二區域規則證明參數是資料 |
+| Blender 模組 | [blender-modules](phase-04d-blender-modules.md) | 清單、Socket／Anchor、MatKey 對應；探針實測窗框 256、屋簷 68／m、斗拱 352 三角形；示範區 LOD0 估計 +25k 三角形、0 新增批次 |
+| Codex 契約 | [codex-contract](phase-04d-codex-contract.md) | C1–C6 與 5 個待回覆問題 |
+
+新的待決事項：**U-09**，示範區是否擴充到廟前空間（廟朝北北東，廟前大部分在北緣外）。

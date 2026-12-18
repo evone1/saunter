@@ -107,3 +107,21 @@
 | 未知 → 草 | 未知 → S30／S31，用中性底色，並在除錯圖顯示 |
 | 入口鋪面只在有門的開間（`livingSurfaces.ts`）；連續前庭只在 04E 原型、廟周邊 204 m 內 | S20 規則化成整段臨街面，用在所有圖幅（不依建物 ID）；既有入口鋪面保留為 S20 內的細節 |
 | 港邊 15 m、海岸 30 m | 保留為 S22、S23，但標成 inferred |
+
+## 7. 04D-1 增補類別
+
+示範區語意圖層（[pilot-semantics](phase-04d-pilot-semantics.md)）新增下列類別。ID 接在原表後面，原有類別都不變。
+
+| ID | 類別 | evidence | 來源 |
+|---|---|---|---|
+| S15 | 內陸水域（池塘、濕地） | mapped | `natural=water`（非港池）、`natural=wetland`。執行期目前畫成草並種植栽 |
+| S24 | 排水溝 | inferred `R-drain` | 車道外 0.58–0.76 m，參數同 `livingSurfaces.ts`，另以線表示 |
+| S25 | 建築間隙 | inferred `R-gap` | 離兩棟不同建物都 ≤ 2.5 m |
+| S26 | 機車停放帶 | template `T-scooter` | 商業前庭靠路 2.2 m |
+| S27 | 花圃、盆栽帶 | template `T-planter` | 住宅前庭貼牆 0.8 m（前庭深度 ≥ 4 m） |
+| S28 | 空置地 | survey | 國土利用調查 0905xx |
+| S29 | 興建中 | survey | 國土利用調查 050801 |
+
+新的 evidence 等級是 `official-survey`（國土利用現況調查），對應 phase04 `Evidence` 的 `gis`。它與 OSM 分開存放，可以覆蓋推估，但不覆蓋 OSM。
+
+分區型標籤（只表示範圍，地表由其他證據決定）新增 `cemetery`。依調查樣本，OSM 墓地面有 46/69 點是林地。
