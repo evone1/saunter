@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saunter.local/schemas/phase04d-street-block.schema.json",
+  "title": "Saunter Phase 04D street block schemas (proposal, not yet in phase04.schema.json)",
+  "description": "Draft for review with Codex. Uses the same JSON Schema subset as scripts/phase04/validate.mjs. $ref to Evidence and Claim resolve against data-src/phase04/schemas/phase04.schema.json. After the interface contract is confirmed these $defs move into phase04.schema.json unchanged (additions only).",
+  "$defs": {
+    "BlockEvidence": {
+      "description": "Source of one surface/line/zone record. Maps onto phase04 Evidence: osm-mapped and osm-centreline -> gis, official-survey -> gis (sourceId names the survey), rule-inferred -> data-inferred, regional-template -> regional-template, manual-annotation -> manual.",
+      "enum": ["osm-mapped", "osm-centreline", "official-survey", "rule-inferred", "regional-template", "manual-annotation", "none"]
+    },
+    "SourceRef": {
+      "type": "object",
+      "required": ["id", "kind", "license", "attribution"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "kind": {"enum": ["gis", "official-survey", "project-rule", "regional-template", "manual"]},
+        "license": {"type": "string"},
+        "attribution": {"type": "string"},
+        "url": {"type": "string"},
+        "snapshot": {"type": "string"},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "FileRef": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "SurfaceRule": {
+      "type": "object",
+      "required": ["id", "key", "class", "source", "baseConfidence", "parameters", "description"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1, "maximum": 255},
+        "key": {"type": "string", "pattern": "^[MRSTU]-[a-z-]+$"},
+        "class": {"type": "string"},
+        "source": {"$ref": "#/$defs/BlockEvidence"},
+        "baseConfidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "parameters": {"type": "object"},
+        "description": {"type": "string"}
+      }
+    },
+    "SurfaceFeature": {
+      "type": "object",
+      "required": ["id", "class", "rule", "source", "confidence", "replaceable", "areaM2", "centroidEPSG3826", "bboxEPSG3826"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^pf-[0-9]{4}$"},
+        "class": {"type": "string"},
+        "rule": {"type": "string"},
+        "source": {"$ref": "#/$defs/BlockEvidence"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "replaceable": {"type": "boolean"},
+        "areaM2": {"type": "number", "minimum": 0},
+        "centroidEPSG3826": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "bboxEPSG3826": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+        "surveyCodes": {"type": "object"},
+        "surveyAgreement": {"type": ["number", "null"]},
+        "derivedFrom": {"type": "string"}
+      }
+    },
+    "BlockLine": {
+      "type": "object",
+      "required": ["class", "rule", "source", "confidence", "replaceable", "polylineEPSG3826"],
+      "properties": {
+        "class": {"enum": ["curb", "drain", "candidate-wall", "fence", "step"]},
+        "rule": {"type": "string"},
+        "source": {"$ref": "#/$defs/BlockEvidence"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "replaceable": {"type": "boolean"},
+        "heightM": {"type": "number", "minimum": 0, "maximum": 4},
+        "widthM": {"type": "number", "minimum": 0, "maximum": 2},
+        "between": {"type": "array", "items": {"type": "string"}},
+        "polylineEPSG3826": {"type": "array", "minItems": 2, "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}}
+      }
+    },
+    "StreetBlockSurfaceLayer": {
+      "type": "object",
+      "required": ["$type", "schemaVersion", "status", "blockId", "regionProfileId", "tileId", "crs", "boundsEPSG3826", "resolutionM", "raster", "classes", "sources", "rules", "provenance", "stats", "features", "lines"],
+      "properties": {
+        "$type": {"const": "StreetBlockSurfaceLayer"},
+        "schemaVersion": {"const": 1},
+        "status": {"enum": ["candidate", "approved", "retired"]},
+        "blockId": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"},
+        "regionProfileId": {"type": "string"},
+        "tileId": {"type": "string", "pattern": "^3826-E[0-9]+-N[0-9]+$"},
+        "crs": {"const": "EPSG:3826"},
+        "boundsEPSG3826": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+        "resolutionM": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "raster": {"type": "object", "required": ["classes", "features", "origin", "rows", "cols"]},
+        "classes": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["id", "key", "label"]}},
+        "sources": {"type": "array", "items": {"type": "object", "required": ["id", "key", "label"]}},
+        "rules": {"type": "array", "items": {"$ref": "#/$defs/SurfaceRule"}},
+        "confidence": {"type": "string"},
+        "provenance": {"type": "object"},
+        "stats": {"type": "object"},
+        "features": {"type": "array", "items": {"$ref": "#/$defs/SurfaceFeature"}},
+        "lines": {"type": "array", "items": {"$ref": "#/$defs/BlockLine"}}
+      }
+    },
+    "BlockBuildingRef": {
+      "type": "object",
+      "required": ["featureId", "role", "recipe"],
+      "properties": {
+        "featureId": {"type": "string", "pattern": "^osm:way:[0-9]+$"},
+        "role": {"enum": ["landmark", "frontage", "backlot", "context"]},
+        "recipe": {"type": "object", "required": ["set", "id"], "properties": {"set": {"type": "string"}, "id": {"type": "string"}}},
+        "frontEdge": {"$ref": "#/$defs/Claim"},
+        "frontageZones": {"type": "array", "items": {"$ref": "#/$defs/FrontageZone"}},
+        "modules": {"type": "array", "items": {"type": "string"}},
+        "dataIssues": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "FrontageZone": {
+      "type": "object",
+      "required": ["kind", "fromFacadeM", "toFacadeM", "evidence"],
+      "properties": {
+        "kind": {"enum": ["arcade", "planter", "forecourt", "scooter", "shop-display", "steps"]},
+        "fromFacadeM": {"type": "number", "minimum": -6, "maximum": 30},
+        "toFacadeM": {"type": "number", "minimum": -6, "maximum": 30},
+        "evidence": {"$ref": "#/$defs/Evidence"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "surfaceFeatureIds": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "BlockStreetRef": {
+      "type": "object",
+      "required": ["osmWayId", "highway"],
+      "properties": {
+        "osmWayId": {"type": "integer"},
+        "highway": {"type": "string"},
+        "name": {"type": "string"},
+        "widthM": {"$ref": "#/$defs/Claim"},
+        "edge": {"type": "object", "properties": {"curb": {"$ref": "#/$defs/Claim"}, "shoulderM": {"$ref": "#/$defs/Claim"}, "drain": {"$ref": "#/$defs/Claim"}}},
+        "segmentRef": {"type": "string"}
+      }
+    },
+    "PropSlot": {
+      "type": "object",
+      "required": ["slot", "anchor", "assetSlot", "placement", "evidence"],
+      "properties": {
+        "slot": {"type": "string", "pattern": "^[a-z-]+$"},
+        "anchor": {"enum": ["surface-class", "line-class", "frontage-zone", "building-socket"]},
+        "anchorKey": {"type": "string"},
+        "assetSlot": {"type": "string", "description": "a key in RegionProfile.streetFurniture[].where or RegionProfile.vegetation; never an asset file"},
+        "placement": {"type": "object", "required": ["mode"], "properties": {
+          "mode": {"enum": ["spacing", "density", "per-feature", "per-frontage"]},
+          "spacingM": {"type": "number", "exclusiveMinimum": 0},
+          "density": {"type": "number", "minimum": 0, "maximum": 10},
+          "clearanceM": {"type": "number", "minimum": 0},
+          "avoid": {"type": "array", "items": {"type": "string"}}
+        }},
+        "evidence": {"$ref": "#/$defs/Evidence"},
+        "maxCount": {"type": "integer", "minimum": 0}
+      }
+    },
+    "VegetationGroup": {
+      "type": "object",
+      "required": ["id", "kind", "anchor", "speciesSlot", "evidence"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"enum": ["tree-group", "shrub-bed", "planter-row", "groundcover", "street-tree"]},
+        "anchor": {"type": "object", "required": ["surfaceClass"], "properties": {"surfaceClass": {"type": "string"}, "featureIds": {"type": "array", "items": {"type": "string"}}}},
+        "speciesSlot": {"type": "string", "description": "key of RegionProfile.vegetation"},
+        "density": {"type": "number", "minimum": 0},
+        "evidence": {"$ref": "#/$defs/Evidence"}
+      }
+    },
+    "StreetBlockRecipe": {
+      "type": "object",
+      "required": ["$type", "schemaVersion", "status", "blockId", "label", "regionProfileId", "styleProfileId", "crs", "boundsEPSG3826", "tileIds", "seed", "sources", "surface", "buildings", "streets", "props", "vegetation", "policy"],
+      "properties": {
+        "$type": {"const": "StreetBlockRecipe"},
+        "schemaVersion": {"const": 1},
+        "status": {"enum": ["candidate", "approved", "retired"]},
+        "blockId": {"type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"},
+        "label": {"type": "string"},
+        "regionProfileId": {"type": "string"},
+        "styleProfileId": {"type": "string"},
+        "crs": {"const": "EPSG:3826"},
+        "boundsEPSG3826": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+        "contextMarginM": {"type": "number", "minimum": 0, "maximum": 100},
+        "tileIds": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^3826-E[0-9]+-N[0-9]+$"}},
+        "seed": {"type": "object", "required": ["algorithm", "value"], "properties": {"algorithm": {"const": "fnv1a32"}, "input": {"type": "string"}, "value": {"type": "integer", "minimum": 0}}},
+        "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/SourceRef"}},
+        "surface": {"type": "object", "required": ["layer", "raster", "features"], "properties": {
+          "layer": {"$ref": "#/$defs/FileRef"},
+          "raster": {"$ref": "#/$defs/FileRef"},
+          "features": {"$ref": "#/$defs/FileRef"}
+        }},
+        "buildings": {"type": "array", "items": {"$ref": "#/$defs/BlockBuildingRef"}},
+        "streets": {"type": "array", "items": {"$ref": "#/$defs/BlockStreetRef"}},
+        "props": {"type": "array", "items": {"$ref": "#/$defs/PropSlot"}},
+        "vegetation": {"type": "array", "items": {"$ref": "#/$defs/VegetationGroup"}},
+        "landmarks": {"type": "array", "items": {"type": "object", "required": ["featureId", "forecourtClass"], "properties": {
+          "featureId": {"type": "string"}, "forecourtClass": {"type": "string"}, "moduleSet": {"type": "string"}, "note": {"type": "string"}}}},
+        "policy": {"type": "object", "required": ["mappedIsImmutable", "templatesReplaceable", "noNewGeography", "realityLabel"], "properties": {
+          "mappedIsImmutable": {"const": true},
+          "templatesReplaceable": {"const": true},
+          "noNewGeography": {"const": true},
+          "realityLabel": {"type": "string"}
+        }},
+        "openQuestions": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "StreetBlockRegionRules": {
+      "description": "Proposed optional section `streetBlock` of RegionProfile: every number the block rules use, so another city changes data, not code.",
+      "type": "object",
+      "required": ["surfaceRules", "frontage", "edge"],
+      "properties": {
+        "surfaceRules": {"type": "object", "additionalProperties": {"type": "object"}},
+        "frontage": {"type": "object", "properties": {
+          "scooterStripM": {"type": "number", "minimum": 0}, "planterStripM": {"type": "number", "minimum": 0},
+          "planterMinDepthM": {"type": "number", "minimum": 0}, "lotWallHeightM": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+        }},
+        "edge": {"type": "object", "properties": {
+          "shoulderM": {"type": "number", "minimum": 0}, "drainM": {"type": "number", "minimum": 0}, "curbHeightM": {"type": "number", "minimum": 0},
+          "minRoadWidthM": {"type": "number", "minimum": 0}, "nearBuildingM": {"type": "number", "minimum": 0}
+        }},
+        "landmarkTypologies": {"type": "array", "items": {"type": "string"}},
+        "surveyCodeMap": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    }
+  }
+}

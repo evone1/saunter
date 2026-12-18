@@ -1,0 +1,1000 @@
+{
+ "$type": "StreetBlockRecipe",
+ "schemaVersion": 1,
+ "status": "candidate",
+ "blockId": "liu-qiu/baisha-pilot-01",
+ "label": "白沙港城隍廟周邊示範街區（04D-1 候選）",
+ "regionProfileId": "taiwan-subtropical-island-v1",
+ "styleProfileId": "painted-coast-v1",
+ "crs": "EPSG:3826",
+ "boundsEPSG3826": [
+  186591.0,
+  2472502.8,
+  186691.0,
+  2472602.8
+ ],
+ "contextMarginM": 20,
+ "tileIds": [
+  "3826-E186000-N2472000"
+ ],
+ "seed": {
+  "algorithm": "fnv1a32",
+  "input": "liu-qiu/baisha-pilot-01",
+  "value": 2123619429
+ },
+ "sources": [
+  {
+   "id": "osm-2026-12-09",
+   "kind": "gis",
+   "license": "ODbL-1.0",
+   "attribution": "© OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "snapshot": "2026-12-09T17:20:05Z"
+  },
+  {
+   "id": "nlsc-lui-2023",
+   "kind": "official-survey",
+   "license": "OGDL-Taiwan-1.0",
+   "attribution": "內政部國土測繪中心 2023 國土利用現況調查成果（指定坐標查詢 API）, 政府資料開放授權條款-第1版 https://data.gov.tw/license",
+   "url": "https://data.gov.tw/dataset/168062",
+   "snapshot": "2023-08",
+   "note": "sampled on a 4 m grid; kept as its own source id"
+  },
+  {
+   "id": "phase04b-recipes",
+   "kind": "project-rule",
+   "license": "project-owned",
+   "attribution": "Saunter Phase 04B generator",
+   "note": "prov-phase04b-pilot-3826-E186000-N2472000"
+  },
+  {
+   "id": "street-block-rules",
+   "kind": "regional-template",
+   "license": "project-owned",
+   "attribution": "Saunter Phase 04D region rules",
+   "note": "data-src/phase04d/region-rules/taiwan-subtropical-island-v1.street-block.json"
+  }
+ ],
+ "surface": {
+  "layer": {
+   "path": "data-src/phase04d/pilot/pilot-semantics.json",
+   "sha256": "ea7e6d32a8e172acafe05334cfbdf18adac7b5049f45036493cb0d95c5ed4262"
+  },
+  "raster": {
+   "path": "data-src/phase04d/pilot/pilot-semantics.png",
+   "sha256": "c13fd6e51ab491b6f24679941e63f533c74f6e7ed303591aabb6450e33dcc8cd"
+  },
+  "features": {
+   "path": "data-src/phase04d/pilot/pilot-features.png",
+   "sha256": "4375ec15b3976ba54fc3cdf46b9c72994c0af45ce4d3b2f174715a5492ddf4aa"
+  }
+ },
+ "buildings": [
+  {
+   "featureId": "osm:way:685724526",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:685724526"
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [
+    {
+     "kind": "forecourt",
+     "fromFacadeM": 0.8,
+     "toFacadeM": 5.0,
+     "evidence": "data-inferred",
+     "confidence": 0.65,
+     "surfaceFeatureIds": [
+      "pf-0035"
+     ]
+    },
+    {
+     "kind": "planter",
+     "fromFacadeM": 0.05,
+     "toFacadeM": 0.8,
+     "evidence": "regional-template",
+     "confidence": 0.4,
+     "surfaceFeatureIds": [
+      "pf-0080"
+     ]
+    }
+   ],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:685724527",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:685724527"
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [
+    {
+     "kind": "arcade",
+     "fromFacadeM": -3.16,
+     "toFacadeM": 0.0,
+     "evidence": "regional-template",
+     "confidence": 0.3,
+     "surfaceFeatureIds": []
+    },
+    {
+     "kind": "forecourt",
+     "fromFacadeM": 0.81,
+     "toFacadeM": 4.9,
+     "evidence": "data-inferred",
+     "confidence": 0.65,
+     "surfaceFeatureIds": [
+      "pf-0035"
+     ]
+    },
+    {
+     "kind": "planter",
+     "fromFacadeM": 0.01,
+     "toFacadeM": 0.8,
+     "evidence": "regional-template",
+     "confidence": 0.4,
+     "surfaceFeatureIds": [
+      "pf-0080"
+     ]
+    }
+   ],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1",
+    "arcade-column-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:685724528",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:685724528"
+   },
+   "frontEdge": {
+    "value": 4,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [
+    {
+     "kind": "arcade",
+     "fromFacadeM": -2.53,
+     "toFacadeM": 0.0,
+     "evidence": "regional-template",
+     "confidence": 0.3,
+     "surfaceFeatureIds": []
+    },
+    {
+     "kind": "forecourt",
+     "fromFacadeM": 0.01,
+     "toFacadeM": 3.22,
+     "evidence": "data-inferred",
+     "confidence": 0.65,
+     "surfaceFeatureIds": [
+      "pf-0035"
+     ]
+    }
+   ],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1",
+    "arcade-column-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:685724529",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:685724529"
+   },
+   "frontEdge": {
+    "value": 0,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [
+    {
+     "kind": "forecourt",
+     "fromFacadeM": 0.11,
+     "toFacadeM": 3.9,
+     "evidence": "data-inferred",
+     "confidence": 0.65,
+     "surfaceFeatureIds": [
+      "pf-0037"
+     ]
+    }
+   ],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:685724560",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:685724560"
+   },
+   "frontEdge": {
+    "value": 1,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:685724561",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:685724561"
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:727901150",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:727901150"
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:727901151",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:727901151"
+   },
+   "frontEdge": {
+    "value": 4,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [
+    {
+     "kind": "forecourt",
+     "fromFacadeM": 0.13,
+     "toFacadeM": 8.08,
+     "evidence": "data-inferred",
+     "confidence": 0.65,
+     "surfaceFeatureIds": [
+      "pf-0033"
+     ]
+    },
+    {
+     "kind": "scooter",
+     "fromFacadeM": 0.15,
+     "toFacadeM": 8.0,
+     "evidence": "regional-template",
+     "confidence": 0.45,
+     "surfaceFeatureIds": [
+      "pf-0078"
+     ]
+    }
+   ],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1"
+   ],
+   "dataIssues": [
+    "footprint 507 m2: probably several buildings merged in OSM; facade modules must follow party-wall splits, not one facade"
+   ]
+  },
+  {
+   "featureId": "osm:way:727901152",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:727901152"
+   },
+   "frontEdge": {
+    "value": 3,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1"
+   ],
+   "dataIssues": [
+    "footprint 560 m2: probably several buildings merged in OSM; facade modules must follow party-wall splits, not one facade"
+   ]
+  },
+  {
+   "featureId": "osm:way:727901153",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:727901153"
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [
+    {
+     "kind": "forecourt",
+     "fromFacadeM": 0.01,
+     "toFacadeM": 2.62,
+     "evidence": "data-inferred",
+     "confidence": 0.65,
+     "surfaceFeatureIds": [
+      "pf-0036"
+     ]
+    },
+    {
+     "kind": "scooter",
+     "fromFacadeM": 2.13,
+     "toFacadeM": 4.08,
+     "evidence": "regional-template",
+     "confidence": 0.45,
+     "surfaceFeatureIds": [
+      "pf-0079"
+     ]
+    }
+   ],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:727901159",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:727901159"
+   },
+   "frontEdge": {
+    "value": 6,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:727901160",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:727901160"
+   },
+   "frontEdge": {
+    "value": 0,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [
+    {
+     "kind": "forecourt",
+     "fromFacadeM": 0.0,
+     "toFacadeM": 2.83,
+     "evidence": "data-inferred",
+     "confidence": 0.65,
+     "surfaceFeatureIds": [
+      "pf-0034"
+     ]
+    }
+   ],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1"
+   ],
+   "dataIssues": [
+    "public toilet POI inside the footprint, recipe typology is detached-house: use mismatch (recipe needs an override)"
+   ]
+  },
+  {
+   "featureId": "osm:way:727901178",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:727901178"
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:727901179",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:727901179"
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:727901180",
+   "role": "landmark",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:727901180"
+   },
+   "frontEdge": {
+    "value": 2,
+    "evidence": "data-inferred",
+    "note": "Phase 04B: short end facing the nearest open approach; index into the counter-clockwise ring (structure.ts)"
+   },
+   "frontageZones": [
+    {
+     "kind": "forecourt",
+     "fromFacadeM": 0.02,
+     "toFacadeM": 0.89,
+     "evidence": "data-inferred",
+     "confidence": 0.75,
+     "surfaceFeatureIds": [
+      "pf-0030"
+     ]
+    }
+   ],
+   "modules": [
+    "temple-column-v1",
+    "temple-bracket-v1",
+    "temple-ridge-end-v1",
+    "temple-eave-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:727901181",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:727901181"
+   },
+   "frontEdge": {
+    "value": 6,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [
+    {
+     "kind": "forecourt",
+     "fromFacadeM": 0.12,
+     "toFacadeM": 8.06,
+     "evidence": "data-inferred",
+     "confidence": 0.35,
+     "surfaceFeatureIds": [
+      "pf-0031",
+      "pf-0032"
+     ]
+    }
+   ],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:1211216868",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:1211216868"
+   },
+   "frontEdge": {
+    "value": 0,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1"
+   ],
+   "dataIssues": []
+  },
+  {
+   "featureId": "osm:way:1211216869",
+   "role": "frontage",
+   "recipe": {
+    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
+    "id": "osm:way:1211216869"
+   },
+   "frontEdge": {
+    "value": 0,
+    "evidence": "data-inferred",
+    "note": "nearest road edge (GIS)"
+   },
+   "frontageZones": [],
+   "modules": [
+    "window-frame-v1",
+    "eave-trim-v1",
+    "parapet-cap-v1",
+    "balcony-rail-v1"
+   ],
+   "dataIssues": [
+    "footprint 6.2 m2: too small for a building module, keep as shed/annex or drop from frontage"
+   ]
+  }
+ ],
+ "streets": [
+  {
+   "osmWayId": 232292148,
+   "highway": "tertiary",
+   "name": "三民路",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {
+    "curb": {
+     "value": true,
+     "evidence": "data-inferred",
+     "note": "R-curb near buildings"
+    },
+    "shoulderM": {
+     "value": 0.58,
+     "evidence": "data-inferred"
+    },
+    "drain": {
+     "value": 0.18,
+     "evidence": "data-inferred"
+    }
+   }
+  },
+  {
+   "osmWayId": 232292160,
+   "highway": "residential",
+   "name": "觀光港路",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {
+    "curb": {
+     "value": true,
+     "evidence": "data-inferred",
+     "note": "R-curb near buildings"
+    },
+    "shoulderM": {
+     "value": 0.58,
+     "evidence": "data-inferred"
+    },
+    "drain": {
+     "value": 0.18,
+     "evidence": "data-inferred"
+    }
+   }
+  },
+  {
+   "osmWayId": 232294160,
+   "highway": "residential",
+   "name": "",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {
+    "curb": {
+     "value": true,
+     "evidence": "data-inferred",
+     "note": "R-curb near buildings"
+    },
+    "shoulderM": {
+     "value": 0.58,
+     "evidence": "data-inferred"
+    },
+    "drain": {
+     "value": 0.18,
+     "evidence": "data-inferred"
+    }
+   }
+  },
+  {
+   "osmWayId": 232294166,
+   "highway": "footway",
+   "name": "",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {}
+  },
+  {
+   "osmWayId": 547244045,
+   "highway": "service",
+   "name": "",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {
+    "curb": {
+     "value": true,
+     "evidence": "data-inferred",
+     "note": "R-curb near buildings"
+    },
+    "shoulderM": {
+     "value": 0.58,
+     "evidence": "data-inferred"
+    },
+    "drain": {
+     "value": 0.18,
+     "evidence": "data-inferred"
+    }
+   }
+  },
+  {
+   "osmWayId": 631441297,
+   "highway": "residential",
+   "name": "三民路",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {
+    "curb": {
+     "value": true,
+     "evidence": "data-inferred",
+     "note": "R-curb near buildings"
+    },
+    "shoulderM": {
+     "value": 0.58,
+     "evidence": "data-inferred"
+    },
+    "drain": {
+     "value": 0.18,
+     "evidence": "data-inferred"
+    }
+   }
+  },
+  {
+   "osmWayId": 631441298,
+   "highway": "tertiary",
+   "name": "觀光港路",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {
+    "curb": {
+     "value": true,
+     "evidence": "data-inferred",
+     "note": "R-curb near buildings"
+    },
+    "shoulderM": {
+     "value": 0.58,
+     "evidence": "data-inferred"
+    },
+    "drain": {
+     "value": 0.18,
+     "evidence": "data-inferred"
+    }
+   }
+  },
+  {
+   "osmWayId": 774657883,
+   "highway": "residential",
+   "name": "觀光港路",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {
+    "curb": {
+     "value": true,
+     "evidence": "data-inferred",
+     "note": "R-curb near buildings"
+    },
+    "shoulderM": {
+     "value": 0.58,
+     "evidence": "data-inferred"
+    },
+    "drain": {
+     "value": 0.18,
+     "evidence": "data-inferred"
+    }
+   }
+  },
+  {
+   "osmWayId": 1187625614,
+   "highway": "footway",
+   "name": "",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {}
+  },
+  {
+   "osmWayId": 1211295555,
+   "highway": "footway",
+   "name": "",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {}
+  },
+  {
+   "osmWayId": 1211295556,
+   "highway": "track",
+   "name": "",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {
+    "curb": {
+     "value": true,
+     "evidence": "data-inferred",
+     "note": "R-curb near buildings"
+    },
+    "shoulderM": {
+     "value": 0.58,
+     "evidence": "data-inferred"
+    },
+    "drain": {
+     "value": 0.18,
+     "evidence": "data-inferred"
+    }
+   }
+  },
+  {
+   "osmWayId": 1558578669,
+   "highway": "service",
+   "name": "",
+   "widthM": {
+    "value": null,
+    "evidence": "data-inferred",
+    "note": "structure.ts width rule by highway class (no width/lanes tag)"
+   },
+   "edge": {
+    "curb": {
+     "value": true,
+     "evidence": "data-inferred",
+     "note": "R-curb near buildings"
+    },
+    "shoulderM": {
+     "value": 0.58,
+     "evidence": "data-inferred"
+    },
+    "drain": {
+     "value": 0.18,
+     "evidence": "data-inferred"
+    }
+   }
+  }
+ ],
+ "props": [
+  {
+   "slot": "scooter-row",
+   "anchor": "surface-class",
+   "anchorKey": "scooter-parking",
+   "assetSlot": "frontage-parking",
+   "placement": {
+    "mode": "density",
+    "density": 0.35,
+    "clearanceM": 0.6,
+    "avoid": [
+     "door",
+     "drain"
+    ]
+   },
+   "evidence": "regional-template"
+  },
+  {
+   "slot": "street-lamp",
+   "anchor": "line-class",
+   "anchorKey": "curb",
+   "assetSlot": "road-edge",
+   "placement": {
+    "mode": "spacing",
+    "spacingM": 28,
+    "clearanceM": 0.4,
+    "avoid": [
+     "door",
+     "scooter-parking"
+    ]
+   },
+   "evidence": "regional-template"
+  },
+  {
+   "slot": "door-planter",
+   "anchor": "surface-class",
+   "anchorKey": "planter",
+   "assetSlot": "doorway",
+   "placement": {
+    "mode": "density",
+    "density": 0.25,
+    "clearanceM": 0.3,
+    "avoid": [
+     "door"
+    ]
+   },
+   "evidence": "regional-template"
+  }
+ ],
+ "vegetation": [
+  {
+   "id": "veg-vegetation-osm",
+   "kind": "tree-group",
+   "anchor": {
+    "surfaceClass": "vegetation-osm",
+    "featureIds": [
+     "pf-0020"
+    ]
+   },
+   "speciesSlot": "tree",
+   "density": 0.04,
+   "evidence": "gis"
+  },
+  {
+   "id": "veg-vegetation-survey",
+   "kind": "shrub-bed",
+   "anchor": {
+    "surfaceClass": "vegetation-survey",
+    "featureIds": [
+     "pf-0081",
+     "pf-0082",
+     "pf-0083"
+    ]
+   },
+   "speciesSlot": "shrub",
+   "density": 0.3,
+   "evidence": "gis"
+  },
+  {
+   "id": "veg-planter",
+   "kind": "planter-row",
+   "anchor": {
+    "surfaceClass": "planter",
+    "featureIds": [
+     "pf-0080"
+    ]
+   },
+   "speciesSlot": "groundcover",
+   "density": 1.2,
+   "evidence": "regional-template"
+  },
+  {
+   "id": "veg-vacant",
+   "kind": "groundcover",
+   "anchor": {
+    "surfaceClass": "vacant",
+    "featureIds": [
+     "pf-0084",
+     "pf-0085",
+     "pf-0086",
+     "pf-0087"
+    ]
+   },
+   "speciesSlot": "groundcover",
+   "density": 0.15,
+   "evidence": "gis"
+  }
+ ],
+ "landmarks": [
+  {
+   "featureId": "osm:way:727901180",
+   "forecourtClass": "temple-plaza",
+   "moduleSet": "temple-v1",
+   "note": "front edge faces ~25 deg (NNE), straight onto the street; rule forecourt is small (about 8 m2 inside the block, about 44 m2 with a 30-40 m context margin). The survey marks 公園綠地廣場 beside it; it is kept as its own class, not promoted to plaza."
+  }
+ ],
+ "policy": {
+  "mappedIsImmutable": true,
+  "templatesReplaceable": true,
+  "noNewGeography": true,
+  "realityLabel": "Only osm-mapped / official-survey records describe what exists. rule-inferred and regional-template records are scene inference and must be shown as such in debug views and docs."
+ },
+ "openQuestions": [
+  "Codex: sampling the 0.25 m class raster in the terrain shader vs baking a per-chunk mask (contract C2).",
+  "Codex: where the block recipe enters the runtime (only behind ?phase04d=pilot) and who owns the loader.",
+  "User: whether a licensed orthophoto becomes available for manual annotation (currently none verified)."
+ ]
+}
