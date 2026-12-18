@@ -1,0 +1,21 @@
+{
+  "$type": "ReconstructionAsset",
+  "assetId": "p04d-laundry-rack-v1",
+  "method": "procedural",
+  "lodClass": "prop",
+  "files": {
+    "glb": "public/assets/modules/phase04d/laundry-rack-v1.glb"
+  },
+  "boundsM": [
+    1.8,
+    1.574,
+    0.6
+  ],
+  "pivot": "bottom-center",
+  "forward": "-Z",
+  "triangles": 68,
+  "bytes": 4784,
+  "styleProfileId": "painted-coast-v1",
+  "provenanceId": "prov-p04d-street-modules-v1",
+  "status": "review"
+}

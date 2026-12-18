@@ -1,0 +1,21 @@
+{
+  "$type": "ReconstructionAsset",
+  "assetId": "p04d-temple-column-v1-base",
+  "method": "procedural",
+  "lodClass": "prop",
+  "files": {
+    "glb": "public/assets/modules/phase04d/temple-column-v1-base.glb"
+  },
+  "boundsM": [
+    0.6,
+    0.43,
+    0.6
+  ],
+  "pivot": "bottom-center",
+  "forward": "-Z",
+  "triangles": 64,
+  "bytes": 4556,
+  "styleProfileId": "painted-coast-v1",
+  "provenanceId": "prov-p04d-street-modules-v1",
+  "status": "review"
+}

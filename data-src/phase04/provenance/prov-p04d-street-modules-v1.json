@@ -1,0 +1,41 @@
+{
+  "$type": "AssetProvenance",
+  "id": "prov-p04d-street-modules-v1",
+  "assetKind": "produced-work",
+  "inputs": [
+    {
+      "kind": "manual",
+      "id": "design-spec:data-src/phase04d/modules/street-modules.catalog.json",
+      "license": "project-owned"
+    },
+    {
+      "kind": "manual",
+      "id": "design-spec:docs/phase-04d-blender-modules.md",
+      "license": "project-owned"
+    }
+  ],
+  "licenseChain": [
+    "project-owned"
+  ],
+  "outputLicense": "project-owned",
+  "attribution": "Saunter project. Parametric geometry written by Claude Code (scripts/phase04d/build_street_modules.py); no images, scans, photographs or third-party models were used.",
+  "tools": [
+    {
+      "name": "Blender",
+      "version": "5.3.1",
+      "license": "GPL-3.0-or-later",
+      "kind": "deterministic",
+      "outputTerms": "Files created with Blender are owned by the user and are not covered by the GPL (https://www.blender.org/about/license/)."
+    },
+    {
+      "name": "saunter-phase04d-build-street-modules",
+      "version": "scripts/phase04d/build_street_modules.py sha256 772d845deb70d2dd1970aa04c63419e035654c405d4820e5cb7b2c23245c6471",
+      "license": "project-owned",
+      "kind": "deterministic"
+    }
+  ],
+  "aiUsed": false,
+  "createdAt": "2026-12-18",
+  "createdBy": "Claude Code (scripts/phase04d/build_street_modules.py)",
+  "note": "Forms follow regional building practice described in the module catalog (evidence: regional-template); no module is a survey of a specific real object."
+}

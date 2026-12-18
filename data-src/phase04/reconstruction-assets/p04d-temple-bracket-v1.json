@@ -1,0 +1,21 @@
+{
+  "$type": "ReconstructionAsset",
+  "assetId": "p04d-temple-bracket-v1",
+  "method": "procedural",
+  "lodClass": "prop",
+  "files": {
+    "glb": "public/assets/modules/phase04d/temple-bracket-v1.glb"
+  },
+  "boundsM": [
+    1.2,
+    0.54,
+    0.88
+  ],
+  "pivot": "bottom-center",
+  "forward": "-Z",
+  "triangles": 94,
+  "bytes": 7036,
+  "styleProfileId": "painted-coast-v1",
+  "provenanceId": "prov-p04d-street-modules-v1",
+  "status": "review"
+}

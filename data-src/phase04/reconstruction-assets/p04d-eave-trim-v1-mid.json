@@ -1,0 +1,21 @@
+{
+  "$type": "ReconstructionAsset",
+  "assetId": "p04d-eave-trim-v1-mid",
+  "method": "procedural",
+  "lodClass": "prop",
+  "files": {
+    "glb": "public/assets/modules/phase04d/eave-trim-v1-mid.glb"
+  },
+  "boundsM": [
+    1,
+    0.18,
+    0.28
+  ],
+  "pivot": "bottom-center",
+  "forward": "-Z",
+  "triangles": 10,
+  "bytes": 1724,
+  "styleProfileId": "painted-coast-v1",
+  "provenanceId": "prov-p04d-street-modules-v1",
+  "status": "review"
+}

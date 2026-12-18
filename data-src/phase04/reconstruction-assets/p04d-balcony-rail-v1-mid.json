@@ -1,0 +1,21 @@
+{
+  "$type": "ReconstructionAsset",
+  "assetId": "p04d-balcony-rail-v1-mid",
+  "method": "procedural",
+  "lodClass": "prop",
+  "files": {
+    "glb": "public/assets/modules/phase04d/balcony-rail-v1-mid.glb"
+  },
+  "boundsM": [
+    1,
+    1.05,
+    0.05
+  ],
+  "pivot": "bottom-center",
+  "forward": "-Z",
+  "triangles": 46,
+  "bytes": 3644,
+  "styleProfileId": "painted-coast-v1",
+  "provenanceId": "prov-p04d-street-modules-v1",
+  "status": "review"
+}
