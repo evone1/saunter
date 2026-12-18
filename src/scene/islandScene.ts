@@ -65,7 +65,10 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   await step('data','terrain')
   const testMode=import.meta.env.DEV?new URLSearchParams(location.search).get('phase03d'):null
   const dev=import.meta.env.DEV?new URLSearchParams(location.search):new URLSearchParams()
-  const streamRequested=dev.get('phase04b')==='tile'&&dev.get('phase04c-stream')==='on'
+  const demo=dev.get('phase04d')==='pilot'&&tileId==='3826-E186000-N2472000'
+  const blockModule=demo?import('./streaming/pilotBlock'):undefined
+  const loadingBlock=blockModule?.then(m=>m.loadBlock(lifetime.signal)).catch(error=>{console.warn('04D fallback',error)})
+  const streamRequested=demo||dev.get('phase04b')==='tile'&&dev.get('phase04c-stream')==='on'
   const pendingIndex=streamRequested?loadIndex(tileId,lifetime.signal):undefined
   const qualityName=dev.get('vegetation-quality')
   const meadow=dev.get('phase03e3')==='off'?undefined:meadowQuality[qualityName==='high'||qualityName==='performance'?qualityName:'balanced']
@@ -79,7 +82,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   if(index){
     structure.coastDistance=segmentIndex(structure.coast.flatMap(r=>r.slice(1).map((b,i)=>[r[i],b] as const)))
   }
-  const streamPaint=!!index&&dev.get('phase04e')==='on'&&tileId==='3826-E186000-N2472000'
+  const streamPaint=!!index&&(demo||dev.get('phase04e')==='on')&&tileId==='3826-E186000-N2472000'
   const pilot=streamPaint?fetch('/assets/phase04/pilot/'+tileId+'.json',{signal:lifetime.signal})
     .then(async r=>r.ok?await r.json():undefined).catch(()=>undefined):undefined
   const slice=streetSlice(geography,structure)
@@ -120,7 +123,9 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   })
   const attachmentIds=[...appearances.values()].flatMap(a=>
     [...a.roofAttachments.value,...a.facades.flatMap(face=>face.attachments.value)].map(attachmentAssetId))
-  const ids=[...geography.manifest.assets,...Object.values(profile.vegetation),'grass-clump','palm-distance','island-tree-distance',
+  const block=index?await loadingBlock:undefined
+  const blockApi=block?await blockModule:undefined
+  const ids=[...(block?.profile.streetFurniture.map(x=>x.assetId)??[]),...geography.manifest.assets,...Object.values(profile.vegetation),'grass-clump','palm-distance','island-tree-distance',
     'shore-boulder-pillar','shore-boulder-slab',...(slice?['palm-slice']:[]),
     ...placements.map(item=>item.assetId),...replacements,...attachmentIds]
   await step('appearances')
@@ -240,8 +245,14 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const living=await buildLivingSurfaces(root,geography,structure,materials,appearances,placements,slice,residential,
     dev.get('phase03e4b')==='off'?undefined:{debug:dev.get('port-debug')},deferred)
   measure('living',clock)
+  const visual=block&&blockApi?blockApi.mountBlock(root,block,structure,height,dev.get('phase04d-debug'),materials.roads.concrete.map):undefined
+  const extras=block&&blockApi?blockApi.decorations(block,living.entrances.flatMap(x=>x.anchor?[x.anchor]:[]),living.placements,structure):[]
   const ground=createSurfaceClassification(geography,structure)
-  const isPaved=(point:number[])=>paving?.isPaved(point)||living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
+  const excludesGrass=(point:number[])=>{
+    const id=block?.sample(point[0],point[1])
+    return !!id&&id!==13&&id!==14
+  }
+  const isPaved=(point:number[])=>excludesGrass(point)||paving?.isPaved(point)||living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
   const bark=await materials.getMaterial('bark')
   const groveStart=performance.now()
   const plan=slice?planStreetGroveSteps(geography,structure,slice,isPaved):undefined
@@ -274,9 +285,9 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   let disposed=false,detailsDone=false
   const details=new THREE.Group()
   details.name='Phase 04A scenery details'
-  const nearbySteps=(target:THREE.Group)=>dressLandscapeSteps(target,geography,structure,assets,profile,artAssets,materials.cards,materialOverrides,bark,living.placements,isPaved,groves,appearances,materials.vegetationTextures,meadow)
+  const nearbySteps=(target:THREE.Group)=>dressLandscapeSteps(target,geography,structure,assets,profile,artAssets,materials.cards,materialOverrides,bark,[...living.placements,...extras],isPaved,groves,appearances,materials.vegetationTextures,meadow)
   const grassSteps=(target:THREE.Group)=>dressMeadowSteps(target,geography,structure,artAssets?.vegetationAtlases,materials.vegetationTextures,meadow,p=>{
-      if(paving?.isPaved(p)||living.isPaved(p))return false
+      if(excludesGrass(p)||paving?.isPaved(p)||living.isPaved(p))return false
       const value=ground(p,false).surface
       return value==='grass'||value==='soil'||value==='gravel'
     },dev.get('vegetation-debug')==='density')
@@ -302,6 +313,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     get vegetationStats(){return landscape?.vegetationStats},
     phase04b:phase04bScene?{stats:phase04bScene.stats,recipes:phase04bScene.recipes}:undefined,
     facadeFinishes:architecture.facadeFinishes,residential,buildingLod:architecture.stats,
+    pilotBlock:visual?{...visual,extras,context:block?.block.contextMarginM}:undefined,
     surfaceAudit,get meadowStats(){return vegetation?.stats},reefStats:reef?.audit,portStats:living.quay?.stats,oceanStats:environment.stats,
     surfaces,
     cameraObstacles:[terrain,...architecture.blockers],
@@ -384,6 +396,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
       vegetation?.dispose()
       reef?.dispose()
       living.dispose()
+      visual?.dispose()
       paving?.dispose()
       disposePaint?.()
       materials.dispose()

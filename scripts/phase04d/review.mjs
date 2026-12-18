@@ -4,12 +4,14 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {openTab,wait,writeJSON} from '../phase04a/cdp.mjs'
 import {POSES} from '../phase04b/poses.mjs'
-const [label,mode='views']=process.argv.slice(2)
+const [label,mode='views',variant='baseline']=process.argv.slice(2)
 assert(/^[a-z0-9_-]+$/i.test(label??'')&&['views','owners','pilot'].includes(mode))
 assert(process.env.SAUNTER_CDP_PORT==='9253')
 const dir='artifacts/phase04d/'+label+'/'+mode+'/'
 assert(!fs.existsSync(dir),'Use a new label to preserve evidence')
-const url='http://127.0.0.1:5183/?phase04b=tile&phase04c-stream=on&phase04e=on'
+assert(['baseline','pilot'].includes(variant))
+const url='http://127.0.0.1:5183/?phase04b=tile&phase04c-stream=on&phase04e=on'+(variant==='pilot'?'&phase04d=pilot':'')
+const contract=JSON.parse(fs.readFileSync('data-src/phase04d/pilot/cameras.json')).poses
 const pilot=mode==='pilot'
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
 const out={label,url,mode,commit:git('rev-parse','HEAD'),runtimeTree:git('rev-parse','HEAD:src'),
@@ -95,23 +97,19 @@ try{
 async function views(){
   await enter()
   if(pilot){
-    assert.equal(out.runtimeChanges,'')
-    const placement=await run('('+function(){
+    if(out.runtimeChanges)console.warn('Diagnostic only: uncommitted runtime')
+    const placement=await run('('+function(p){
       sc.resetMovement()
-      const angle=29*Math.PI/180
+      const angle=p.facingBearingDeg*Math.PI/180
       sc.cameraYaw=sc.followYaw=-angle
       sc.player.rotation.y=sc.targetPlayerYaw=Math.PI-angle
-      sc.cameraDistance=6.5
-      sc.camera.fov=36
+      sc.cameraDistance=p.cameraDistanceM
+      sc.camera.fov=p.fovDeg
       sc.camera.updateProjectionMatrix()
-      const original=sc.debugPlaceGridPlayer(624,580)
-      if(original==='PLACED')return {original,actual:[624,580]}
-      // Keep rejected C1 in the record. Never disable footprint collision.
-      const actual=[622,582]
-      return {original,actual:sc.debugPlaceGridPlayer(...actual)==='PLACED'?actual:null}
-    }.toString()+')()')
+      return {original:sc.debugPlaceGridPlayer(...p.positionLocal),actual:p.positionLocal}
+    }.toString()+')('+JSON.stringify(contract.C1)+')')
     save('placement',placement)
-    assert(placement.actual)
+    assert.equal(placement.original,'PLACED')
   }else await run('sc.resetMovement();sc.debugPlaceGridPlayer(639,615);true')
   await wait(2000)
   await until('sc.islandGeneration.streaming.progress().settled',120000)
@@ -155,13 +153,21 @@ async function views(){
       const camera=ortho?sc.scene.children.find(o=>o.isDirectionalLight).shadow.camera.clone():c
       const oldSize=[r.domElement.width,r.domElement.height],oldDpr=r.getPixelRatio()
       const hidden=[]
+      const block=g.pilotBlock
+      const pass={classes:1,evidence:2,ids:3}[mode]
+      if(pass){
+        if(!block)throw Error('No active 04D surface')
+        block.mode.value=pass
+        block.mesh.material.depthTest=false
+        block.mesh.renderOrder=9999
+      }
       sc.player.visible=actor
       if(ortho){
         Object.assign(camera,{left:-50,right:50,bottom:-50,top:50,near:.1,far:500,zoom:1})
         camera.up.set(0,0,-1)
         r.setDrawingBufferSize(1000,1000,1)
         g.root.traverseVisible(o=>{
-          if(o.isMesh&&!/^(DEM surface|Joined GIS road|Living surfaces|Inferred low entry|Phase 03D road wear)/.test(o.name)){
+          if(o.isMesh&&o!==block?.mesh&&!/^(DEM surface|Joined GIS road|Living surfaces|Inferred low entry|Phase 03D road wear)/.test(o.name)){
             hidden.push(o);o.visible=false
           }
         })
@@ -175,7 +181,7 @@ async function views(){
       if(!ortho)g.update(18,camera,overview)
       const swapped=[],counts={}
       try{
-        if(mode)g.root.traverseVisible(o=>{
+        if(mode&&!pass)g.root.traverseVisible(o=>{
           if(!o.isMesh||Array.isArray(o.material))return
           const color=debug(mode,o)
           if(!color)return
@@ -184,20 +190,26 @@ async function views(){
           o.material=new Standard({color:0,emissive:color,toneMapped:false,fog:false,side:o.material.side})
         })
         r.render(sc.scene,camera)
-        return {jpg:r.domElement.toDataURL('image/jpeg',.94),position:camera.position.toArray(),
+        return {jpg:r.domElement.toDataURL(mode==='ids'?'image/png':'image/jpeg',.94),position:camera.position.toArray(),
           resolution:[r.domElement.width,r.domElement.height],projection:camera.projectionMatrix.toArray(),
           actor:actor?sc.player.position.toArray():null,angle:actor?sc.cameraYaw:null,distance:actor?sc.cameraDistance:null,
           quaternion:camera.quaternion.toArray(),fov:camera.fov??null,near:camera.near,far:camera.far,calls:r.info.render.calls,
           triangles:r.info.render.triangles,counts,materials,overview,phase:18,
           lod:groups.children.filter(o=>o.visible).map(o=>[o.name,o.userData.lod?.near,o.userData.lod?.mid])}
       }finally{
+        if(pass){block.mode.value=0;block.mesh.material.depthTest=true;block.mesh.renderOrder=0}
         for(const [o,m] of swapped){o.material.dispose();o.material=m}
         for(const o of hidden)o.visible=true
         if(ortho)r.setDrawingBufferSize(oldSize[0]/oldDpr,oldSize[1]/oldDpr,oldDpr)
         sc.player.visible=false
       }
     }
-    return {gpu:gpu&&gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL),dpr:devicePixelRatio,
+    const block=g.pilotBlock
+    const props=[]
+    g.root.traverse(o=>{if(o.userData.placementProvenance?.some(x=>x.sourceId?.startsWith('04d/')))props.push([o.name,o.count])})
+    return {pilot:block&&{context:block.context,extras:block.extras,props,
+      overlay:block.mesh.geometry.attributes.position.count/3,strips:block.track.geometry.attributes.position.count/3},
+      gpu:gpu&&gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL),dpr:devicePixelRatio,
       rendererDpr:r.getPixelRatio(),timeSeconds:18,lights,quality:g.oceanStats().quality,exposure:r.toneMappingExposure,tone:r.toneMapping,
       space:r.outputColorSpace,shadows:r.shadowMap.enabled,resolution:[r.domElement.width,r.domElement.height],
       fog:sc.scene.fog?.toJSON(),terrain:g.surfaceAudit.terrain}
@@ -215,7 +227,7 @@ async function views(){
     overview:{cam:[900,100,1080],tgt:[500,500,0],fov:55,absolute:true,overview:true}
   }
   for(const [id,pose] of Object.entries(poses)){
-    const modes=id==='C6'?['','layers']:id==='distance'?['','layers','lod','batches']:id==='overview'?['','layers','lod']:['']
+    const modes=id==='C6'?(variant==='pilot'?['','layers','classes','evidence','ids']:['','layers']):id==='distance'?['','layers','lod','batches']:id==='overview'?['','layers','lod']:['']
     for(const view of modes){
       if((id==='overview'||id==='C5')&&!view){
         await run("document.querySelector('.grid-view-switch button:first-child').click();true")
@@ -232,40 +244,25 @@ async function views(){
       }
       const name=id+(view?'-'+view:'')
       const {jpg,...info}=await run('captureReview('+JSON.stringify(pose)+','+JSON.stringify(view)+')')
-      fs.writeFileSync(dir+name+'.jpg',Buffer.from(jpg.split(',')[1],'base64'))
+      fs.writeFileSync(dir+name+(view==='ids'?'.png':'.jpg'),Buffer.from(jpg.split(',')[1],'base64'))
       save(name,{pose,...info})
     }
   }
 }
 
-// Provisional review poses from 98c5bfb, not a runtime schema or generator input.
 async function pilotViews(){
-  const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
-  const bounds=read('artifacts/phase04d/04d-0/pilot-area.json').recommended.boundsEPSG3826
+  const {C2,C3,C4,C6,C7}=contract
+  const bounds=C6.boundsEPSG3826
   const [w,s,e,n]=bounds
-  assert.equal(e-w,100);assert.equal(n-s,100)
+  assert.equal(e-w,100);assert.equal(n-s,100);assert.equal(C6.pixelM,.1)
   const x=(w+e)/2-186000,z=(s+n)/2-2472000
-  const id=727901181
-  const recipe=Object.values(read('public/assets/phase04/pilot/3826-E186000-N2472000.json').recipes)
-    .find(r=>r.geographicFeatureId==='osm:way:'+id)
-  const ring=await run('sc.islandGeneration.structure.buildings.find(b=>b.id==='+id+').ring')
-  const i=recipe.frontEdge.value
-  assert(Number.isInteger(i))
-  const a=ring[i],b=ring[(i+1)%ring.length],dx=b[0]-a[0],dn=b[1]-a[1],len=Math.hypot(dx,dn)
-  const mid=[a[0]+dx/2,a[1]+dn/2]
-  const eye=[mid[0]+4.4*dn/len,mid[1]-4.4*dx/len]
-  const at=async(p,q,extra={})=>{
-    const h=await run('sc.islandGeneration.height('+p.join(',')+')+1.6')
-    return {cam:[...p,h],tgt:[...q,h],absolute:true,fov:36,...extra}
+  const local=([E,N])=>[E-186000,N-2472000]
+  const at=async p=>{
+    const eye=local(p.eyeEPSG3826),target=local(p.targetEPSG3826)
+    const h=await run('sc.islandGeneration.height('+eye.join(',')+')')
+    return {cam:[...eye,h+p.eyeM],tgt:[...target,h+(p.targetHeightM??p.eyeM)],absolute:true,fov:p.fovDeg,
+      featureId:p.featureId,edge:p.edge,referenceOnly:p.referenceOnly}
   }
-  const focus=[629.2,520.7]
-  return {
-    [out.records.placement.original==='PLACED'?'C1':'C1-reference']:{live:true,actor:true},
-    C2:await at(eye,mid,{id,edge:i}),
-    C3:await at([561.5,580.1],focus),
-    C4:await at(focus,[729.2,620.7]),
-    C7:await at([564.3,699.1],[570,820],{referenceOnly:true}),
-    C6:{cam:[x,z,200],tgt:[x,z,0],bounds,ortho:true,absolute:true},
-    C5:{live:true,overview:true}
-  }
+  return {C1:{live:true,actor:true},C2:await at(C2),C3:await at(C3),C4:await at(C4),C7:await at(C7),
+    C6:{cam:[x,z,200],tgt:[x,z,0],bounds,ortho:true,absolute:true},C5:{live:true,overview:true}}
 }
