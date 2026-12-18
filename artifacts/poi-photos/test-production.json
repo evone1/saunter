@@ -1,0 +1,41 @@
+{
+  "ranAt": "2026-12-18T17:44:25.143Z",
+  "results": [
+    {
+      "id": "P01",
+      "title": "正式模式由同一服務提供前端：index.html no-cache、安全標頭",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "P02",
+      "title": "雜湊資產 gzip 壓縮＋長效快取；未雜湊資產 1 小時",
+      "status": "PASS",
+      "note": "/assets/index-6ba818fa.js 2893903 bytes"
+    },
+    {
+      "id": "P03",
+      "title": "單頁應用 fallback 只用於頁面導覽；缺少的資產回 404；不可跳出 dist",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "P04",
+      "title": "反向代理後（X-Forwarded-Proto/Host）：同源寫入通過、Cookie 為 Secure＋__Host-",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "P05",
+      "title": "重新啟動（模擬重新部署且掛載同一資料磁碟）：資料仍在",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "P06",
+      "title": "受限角色模型不在部署產物中時回 404（.dockerignore 排除）",
+      "status": "PASS",
+      "note": "dist 不含 VRM"
+    }
+  ]
+}

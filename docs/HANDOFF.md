@@ -3,6 +3,16 @@
 最新的放最上面。每筆格式：
 
 ```
+## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO Phase 1–4：景點照片與第一個後端
+
+- 後端 `server/`：Node 24 http＋`node:sqlite`＋本機儲存＋`sharp`（新依賴，U-13 同意）。分層為 config／db（migration）／repositories／storage／services／http。帳號只有帳號名稱與密碼（scrypt），使用 HttpOnly session Cookie（DB 只存 HMAC），寫入請求必須帶 `X-Saunter-Request: 1` 並通過 Origin 檢查。
+- 照片：重新編碼為 WebP（大圖 2048、縮圖 480），移除所有 metadata；私人照片與縮圖每次請求都檢查權限並設 `no-store`；公開照片設 `no-cache`＋ETag，改私人後立即 404。照片以 `poi_key` 關聯：`osm:*` 直接使用，策展 ID 加 `regionId:` 前綴；`poi-alias.mjs` 處理 OSM ID 變動。
+- 前端：`src/features/poiPhotos/`、`src/features/account/`、`src/stores/auth.ts`、`src/services/api.ts`。`App.vue` 只有 3 處插入（景點卡片區塊、旅行冊第 5 個頁籤、帳號對話框），`poi-paused` 加上 `!!auth.dialog`。`ProfileMenu.vue` 加入登入／登出選項。localStorage／IndexedDB 完全沒有更動。
+- 開發：`npm run server`（5191）；Vite 的 `/api` proxy 到 `SAUNTER_API_PROXY`（預設 5191）。沒有後端時前端照常運作（照片區塊顯示錯誤與重試）。
+- 測試：`scripts/poi-photos/test-api.mjs` 41/41、`test-production.mjs` 6/6、`qa-ui.mjs` 17/17（CDP 9312、Vite 5192）。既有 Phase 04A QA 本功能 21/27 兩輪，develop baseline 20/27 兩輪，失敗項目都在 baseline 的失敗集合內；03E-4C 結果相同。vue-tsc 9 個錯誤，與 baseline 相同。
+- **給 Codex**：請審查 `App.vue` 的 `poi-paused` 改動（帳號對話框開啟時暫停場景）。實測發現：缺少 `traveler.vrm` 時進入任何街區都會在第 4 階段失敗（`docs/deployment.md` §9），公開部署前需要處理。
+- 未驗證：docker build（本機無 Docker）、Linux 實機。未合併；等使用者確認。
+
 ## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO Phase 0：景點照片功能現況調查
 
 - 新 worktree `c:\dev\saunter-worktrees\claude-poi-photos`，從 origin/develop 77aee76 建立。

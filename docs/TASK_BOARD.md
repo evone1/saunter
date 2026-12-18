@@ -50,7 +50,7 @@
 
 | ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
 |---|---|---|---|---|---|---|---|
-| F-PHOTO | 景點照片上傳與旅遊記憶分享（公開／私人、跨使用者、旅行冊照片頁籤）。不改場景、GIS、探索進度（[文件](feature-poi-photo-memories.md)） | Claude | Phase 0 完成；**Phase 1 起暫停：專案沒有後端、帳號、資料庫與檔案儲存，等使用者選擇基礎設施方案（U-13）** | U-13 | `server/`、`src/features/poiPhotos/`、`scripts/poi-photos/`、`src/App.vue`（插入元件）、`package.json`、`vite.config.ts`、`.gitignore` | —（不碰 SceneCanvas.vue、islandScene.ts、src/scene） | `claude/poi-photo-memories`／`claude-poi-photos` |
+| F-PHOTO | 景點照片上傳與旅遊記憶分享：Saunter 第一個後端與帳號系統（Node 24＋內建 SQLite＋本機儲存＋sharp）、旅人的視角／我的旅行記憶、上傳、放大瀏覽、編輯、公開／私人、刪除、旅行冊「旅行照片」頁籤、訪客模式、Docker 與部署文件（[文件](feature-poi-photo-memories.md)、[部署](deployment.md)）。不改場景、GIS、探索進度 | Claude | **Phase 0–4 完成，等使用者確認後才開 PR**。API 41/41、正式模式 6/6、UI 17/17；vue-tsc 9（與 baseline 相同）；Phase 04A QA 與 03E-4C 和 develop A/B 比對，沒有新增失敗。未驗證：docker build（本機無 Docker）、Linux 實機。**部署阻礙**：缺少 `traveler.vrm` 時無法進入街區（U-02）；上線前需要檢舉／審核與帳號刪除 | U-13 | `server/**`、`src/features/**`、`src/services/api.ts`、`src/stores/auth.ts`、`scripts/poi-photos/**`、`src/App.vue`（3 處插入）、`src/components/ProfileMenu.vue`、`package.json`、`vite.config.ts`、`.gitignore`、`Dockerfile`、`.dockerignore`、`.env.example`、`docs/{feature-poi-photo-memories,deployment}.md`、`artifacts/poi-photos/` | —（不碰 SceneCanvas.vue、islandScene.ts、src/scene） | `claude/poi-photo-memories`／`claude-poi-photos` |
 
 ## 2. 使用者待辦
 

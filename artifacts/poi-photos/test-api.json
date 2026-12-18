@@ -1,0 +1,252 @@
+{
+  "ranAt": "2026-12-18T18:06:41.769Z",
+  "node": "v24.14.1",
+  "results": [
+    {
+      "id": "H01",
+      "title": "健康檢查 API",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A01",
+      "title": "註冊 A、B：201，HttpOnly／SameSite Cookie",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A02",
+      "title": "帳號名稱重複（不分大小寫）：409",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A03",
+      "title": "帳號名稱或密碼格式錯誤：400",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A04",
+      "title": "登入：錯誤密碼 401、正確 200",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A05",
+      "title": "/api/auth/me：登入者回傳使用者、訪客回傳 null",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A06",
+      "title": "登出後舊 session 失效",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A07",
+      "title": "密碼與 session token 不以明文存入資料庫",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A08",
+      "title": "CSRF：缺少驗證標頭或來源不符的寫入請求被拒",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T16",
+      "title": "未登入使用者上傳：401（要求登入）",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T15",
+      "title": "沒有照片的景點：空列表",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T01",
+      "title": "A 上傳公開照片：A、B、訪客都看得到",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T02",
+      "title": "A 上傳私人照片（未指定時預設私人）：只有 A 看得到",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T03",
+      "title": "B 直接請求 A 的私人照片 API：拒絕或看不到",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T04",
+      "title": "B／訪客取得 A 的私人原圖或縮圖：404；A 本人 200 且 no-store",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T17",
+      "title": "訪客瀏覽公開照片與縮圖：200",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T05",
+      "title": "A 將私人照片改為公開：B 看得到",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T06",
+      "title": "A 將公開照片改為私人：B 無法再取得（含舊網址與快取驗證）",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T07",
+      "title": "B 編輯 A 的照片：拒絕（404），內容不變",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T08",
+      "title": "B 刪除 A 的照片：拒絕（404），照片仍在",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S01",
+      "title": "上傳時偽造 userId 欄位無效，擁有者仍是登入者",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S02",
+      "title": "照片描述原樣以 JSON 文字回傳（不轉成 HTML）、控制字元移除、長度限制",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T14",
+      "title": "不同景點分別上傳：照片不會錯誤關聯",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T20",
+      "title": "GPS EXIF：儲存與提供的圖片不含 EXIF／GPS，方向正確",
+      "status": "PASS",
+      "note": "輸入 400×200 orientation=6 含 GPS → 輸出 200×400 WebP，無 EXIF／XMP／IPTC"
+    },
+    {
+      "id": "T10",
+      "title": "不支援的檔案：拒絕並回傳提示",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T11",
+      "title": "超過限制的圖片：15 MB 與 4000 萬像素",
+      "status": "PASS",
+      "note": "15 MB+ → 413 file_too_large/payload_too_large；8000×5001 → 413 too_many_pixels；4000×3000 → 存為 2048×1536"
+    },
+    {
+      "id": "S03",
+      "title": "分頁：公開列表 keyset cursor，無重複無遺漏",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S04",
+      "title": "不合法的景點代碼與路徑：400／404",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T09",
+      "title": "A 刪除自己的照片：列表與儲存檔案正確更新",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "Q01",
+      "title": "容量統計＝實際保存的大圖＋縮圖位元組",
+      "status": "PASS",
+      "note": "3 張，599248 bytes"
+    },
+    {
+      "id": "T12",
+      "title": "重新啟動後端：照片、帳號與 session 仍然存在",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "T13",
+      "title": "離開景點後重新進入（重複請求）：結果一致",
+      "status": "PASS",
+      "note": "API 層；介面層見 qa-ui"
+    },
+    {
+      "id": "T19",
+      "title": "同一景點的穩定鍵：前端 poiKey 與分區無關，舊鍵經 alias 仍可取得",
+      "status": "PASS",
+      "note": "tileId／名稱變動不影響鍵；alias 後新舊鍵回傳同一組照片"
+    },
+    {
+      "id": "B01",
+      "title": "備份與還原：還原後資料與圖片可用",
+      "status": "PASS",
+      "note": "8 個檔案"
+    },
+    {
+      "id": "A09",
+      "title": "Session 到期後失效（TTL 2 秒）",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A10",
+      "title": "登入頻率限制：連續失敗後 429（含正確密碼）",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "Q02",
+      "title": "上傳頻率限制：每小時上限後 429；刪除不會退回額度",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "Q03",
+      "title": "容量上限：超過後 413，拒絕的上傳不留下檔案",
+      "status": "PASS",
+      "note": "接受 1 張（87354 bytes）後拒絕"
+    },
+    {
+      "id": "S05",
+      "title": "孤立檔清理：沒有資料列的檔案與失敗刪除紀錄在啟動時清除",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A11",
+      "title": "CORS：只有設定的來源取得 Allow-Origin＋Credentials",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "A12",
+      "title": "正式環境：缺少 SESSION_SECRET 拒絕啟動；設定後 Cookie 為 Secure＋__Host-",
+      "status": "PASS",
+      "note": ""
+    }
+  ]
+}
