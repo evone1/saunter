@@ -12,6 +12,14 @@
 
 ---
 
+## 2026-12-18｜Claude｜claude/phase04d-2｜04D-2 契約同步請求（開工前）
+- 修改：`docs/phase-04d-2-contract-sync.md`（新）、`data-src/phase04d/pilot/areas.json`（Core／Context 定義，新）、`docs/TASK_BOARD.md`（04D-2a／2b、U-09–U-11）
+- 測試：文件與定義檔，無執行期變更
+- 未完成／下一步：Claude 繼續做自己擁有的候選資料（Context 語意圖、WorldCover、SurfaceSemanticsTile、模組目錄與 Gate）。格式若經 Codex 修改，會重新產生
+- 請對方注意：請 Codex 依同步文件 §1 逐項回覆 C1–C8 與 §3 的 10 個問題（確認／修改／不採用）。雙方確認之前不接執行期。C8 的正式 GLB 產製依現行分工屬 Codex，請在 Q8 回覆是否維持
+
+---
+
 ## 2026-12-18｜Claude｜claude/phase04d｜Phase 04D-1 地理語意補全與示範街區資料準備
 - 修改：
   - 文件：`docs/phase-04d-data-sources.md`、`phase-04d-landuse-candidate.md`、`phase-04d-pilot-semantics.md`、`phase-04d-street-block-recipe.md`、`phase-04d-blender-modules.md`、`phase-04d-codex-contract.md`（新）；`phase-04d-plan.md` §7、`phase-04d-surface-semantics.md` §7、`phase-04d-pilot-area.md`（廟門 209° 改為 25°）、`phase-04d-art-direction.md`（C1／C2 列）

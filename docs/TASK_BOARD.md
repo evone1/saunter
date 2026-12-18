@@ -39,6 +39,8 @@
 | 04D-1a | 地理語意補全與示範街區資料：資料來源與授權稽核、候選土地利用（白名單擴充，不覆蓋正式 catalog）、示範區 0.25 m 語意圖與證據圖、StreetBlockRecipe 與 schema 提案、Blender 模組規格、Codex 介面契約、機位 C1／C2 校正 | Claude | 完成（[計畫 §7](phase-04d-plan.md)、[來源](phase-04d-data-sources.md)、[土地利用](phase-04d-landuse-candidate.md)、[語意圖](phase-04d-pilot-semantics.md)、[Recipe](phase-04d-street-block-recipe.md)、[模組](phase-04d-blender-modules.md)、[契約](phase-04d-codex-contract.md)）。只有國土利用調查點查詢 API 通過授權（政府資料開放授權條款第 1 版）；正射影像授權不明，所以沒有人工判讀。示範區未知 24.8% → 16.7%；全島地表面覆蓋 14.1% → 26.7%（候選）。契約 C1–C6 待 Codex 確認；最小測試資料待補 | 04D-0、U-05～U-08 | `data-src/phase04d/`、`scripts/phase04d/`（不含 Codex 的 review.mjs、compare.py）、`experiments/phase04d-1/`、`artifacts/phase04d/04d-1/`、`docs/phase-04d-*.md` | —（未改 phase04.schema.json、validate.mjs、正式 catalog、執行期） | `claude/phase04d` |
 | 04D-1 準備 | 執行期設計、C1–C7 機位、D1–D8 回覆 | Codex | 完成 14e7c8b，C1 站位碰撞、C2 取景需校正。未開始場景改造 | 04D-0 | scripts/phase04d/review.mjs、compare.py、docs、artifacts | 無 | codex/phase04d-1-prep |
 | 04D-1b | 執行期：語意遮罩取代逐頂點分類、未知地表中性底色、建物道路交界；限 `?phase04d=pilot` | Codex | 待辦（Codex 已確認 D1–D8；04D-1a 已交付，等 Codex 確認契約 C1–C6、概念圖及正式指示） | 04D-1a | `surfaces.ts`、`materials.ts`、`groundArt.ts`、`forecourt.ts`；`islandScene.ts` 需先登記 | 待登記 | `codex/*` |
+| 04D-2a | 契約同步：C1–C6 確認狀態、Core／Context（U-09）、`SurfaceSemanticsTile`、C7 輔助土地覆蓋（WorldCover）、C8 模組目錄與模組 Gate、固定機位確認（[同步文件](phase-04d-2-contract-sync.md)） | Claude／Codex | 進行中：Claude 端已提出，**待 Codex 逐項回覆** | 04D-1a | `docs/phase-04d-2-contract-sync.md` | — | `claude/phase04d-2` |
+| 04D-2b | Claude 資料端：Core／Context 範圍與 Context 語意圖、WorldCover 整合、`SurfaceSemanticsTile`、Recipe 與模組目錄、模組 Gate、參考原型（不是正式資產）、最小測試資料。不改執行期、正式 catalog、Codex 模組 | Claude | 進行中 | 04D-2a（格式若經 Codex 修改則重產） | `data-src/phase04d/**`、`scripts/phase04d/**`（不含 Codex 的 review.mjs、compare.py）、`experiments/phase04d-2/`、`artifacts/phase04d/04d-2/`、`docs/phase-04d-*.md` | — | `claude/phase04d-2` |
 | 04C-G5 | 04C 遺留：遮罩直條 L5 實測 0.375 vs checkVector 0.3646（差 0.0104），對照編碼前後 alpha | Claude | 待辦 | 04C-G4 | `scripts/phase04c/final_assets.py`、遮罩 v3 紀錄 | — | `claude/phase04d` |
 
 ## 2. 使用者待辦
@@ -52,7 +54,9 @@
 | U-06 | 04D：示範區是否允許人工標註（依正射或照片判讀，標 `manual-annotation`，不得標為實測） | 已決定：同意。但目前沒有授權確認的影像，本輪沒有人工判讀；區域樣板已分開標示 |
 | U-07 | 04D：確認示範區範圍。建議 [186591.0, 2472502.8, 186691.0, 2472602.8]（EPSG:3826），或改以廟為中心（[示範區](phase-04d-pilot-area.md) §2） | 已確認採用建議 100 × 100 m |
 | U-08 | 04D：同意擴充 catalog 地表白名單（墓地、停車、公園、運動場、池塘、grave_yard relation）並重產 `liu-qiu.catalog.json`；道路與建物 ID 不變 | 已決定：先做候選。候選檔已完成，正式 catalog 未重產，見 [土地利用](phase-04d-landuse-candidate.md) |
-| U-09 | 04D：示範區是否擴充到廟前空間。廟門實際朝 25°（北北東），前方頂棚 `osm:way:1211555070` 大部分在北緣外。選項：維持 U-07 範圍並以 `contextMarginM` 20 m 作背景，或改用以廟為中心的範圍（[語意圖](phase-04d-pilot-semantics.md) §4） | 待使用者決定 |
+| U-09 | 04D：示範區是否擴充到廟前空間。廟門實際朝 25°（北北東），前方頂棚 `osm:way:1211555070` 大部分在北緣外。選項：維持 U-07 範圍並以 `contextMarginM` 20 m 作背景，或改用以廟為中心的範圍（[語意圖](phase-04d-pilot-semantics.md) §4） | 已決定（04D-2）：保留 100 × 100 m 為 Core，另設 Context Area 涵蓋完整廟宇、頂棚、相鄰道路及街屋；固定機位與比較基準不變 |
+| U-10 | 04D：正式 catalog 是否改用候選土地利用。使用者 04D-2 決定**暫不替換**，等執行期整合與驗收完成後再決定 | 擱置至 04D 驗收 |
+| U-11 | 04D：ESA WorldCover。使用者 04D-2 同意下載整合，只作大範圍輔助證據，不視為高精度實測 | 已決定 |
 
 ## 3. 已完成
 
