@@ -1,6 +1,6 @@
 # 04C 候選封存與技術債｜2026-12-18
 
-**保留候選，未通過整體驗收，未授權合併。** origin/codex/phase04c 停在 [6256dc7](https://github.com/evone1/saunter/tree/6256dc7)，本輪未重跑正式效能樣本。以 SHA 固定版本，不新增會觸發發布的標籤。[完整報告](https://github.com/evone1/saunter/blob/6256dc7/docs/phase-04c-f-report.md)及[證據庫](https://github.com/evone1/saunter/tree/6256dc7/artifacts/phase04c/04c-f-final)分開保留 close 與 release。本機原工作樹保留未納入 Git 的 PNG 和日誌。正式資料來自 30b6f26，證據 bff0670，背景 SwiftShader 的 CPU 差異限制跨版歸因。04D-0 畫面不得補作正式效能樣本。
+**原始驗收未全過。後續已獲授權以技術債開發基礎整合，見 [PR #1](https://github.com/evone1/saunter/pull/1) 與[整合回歸](phase-04c-integration.md)。** origin/codex/phase04c 停在 [6256dc7](https://github.com/evone1/saunter/tree/6256dc7)，本輪未重跑正式效能樣本。以 SHA 固定版本，不新增會觸發發布的標籤。[完整報告](https://github.com/evone1/saunter/blob/6256dc7/docs/phase-04c-f-report.md)及[證據庫](https://github.com/evone1/saunter/tree/6256dc7/artifacts/phase04c/04c-f-final)分開保留 close 與 release。本機原工作樹保留未納入 Git 的 PNG 和日誌。正式資料來自 30b6f26，證據 bff0670，背景 SwiftShader 的 CPU 差異限制跨版歸因。04D-0 畫面不得補作正式效能樣本。
 
 |項目|既有目標與缺口|需補證據及風險|
 |---|---|---|
@@ -27,7 +27,7 @@
 
 SceneCanvas 的 travelerPromise、sceneModels 跨幅存活，landscape.createModelLoader 按 path 共用。場景移除實例時不可提前 dispose 共用幾何。releaseResidency 在無活動角色與島場景時清除快取、深度釋放 VRM 和 renderLists。圖片上限 64 張／96 MiB／單張 16 MiB，未等同模型池上限。若後續授權，應針對原轉場順序記錄每個 cache key、Geometry ID、最後租用者和清除後差集，避免誤釋放。
 
-## 待批准的合併選項
+## 歷史方案（已採方案 1，merge ec2680b）
 
 1. 建議先維持分離。批准後以當日最新 develop 建立暫存整合分支，一般 merge --no-ff 固定 SHA 6256dc7。核對 Claude 素材契約和共享模組鎖，檢查差異，重新跑預設關閉與開啟的 Build、Gate、11 幅、碰撞、資源和 UI 回歸。列出上述例外逐項取得接受，PR 保留 merge commit。若不接受則仍不合併。
 2. 另一選項只接收本次文件與 CDP 工具，不帶候選程式。兩個選項均不改 main。預設無 query，測試用 ?phase04b=tile&phase04c-stream=on&phase04e=on，35 棟用 ?phase04b=pilot&phase04e=on。附加 &final-art=off 回舊圖集、&door-v3=off 回幾何門。移除 query 只關實驗路徑，不能撤銷共享快取等底層修改。
