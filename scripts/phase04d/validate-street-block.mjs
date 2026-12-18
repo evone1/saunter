@@ -1,4 +1,5 @@
-// Phase 04D-1: validate StreetBlockRecipe / StreetBlockSurfaceLayer / StreetBlockRegionRules (proposal).
+// Phase 04D-1/2: validate StreetBlockRecipe / StreetBlockSurfaceLayer / StreetBlockRegionRules (proposal),
+// and from 04D-2 the area set, the context recipe, SurfaceSemanticsTile, AuxiliaryLandCover and the module catalog schema.
 //
 // Schema: data-src/phase04d/schemas/street-block.schema.json, merged in memory with
 // data-src/phase04/schemas/phase04.schema.json (for Evidence and Claim). Same JSON Schema subset as
@@ -15,7 +16,14 @@
 //   B6 region: regionProfileId exists; prop assetSlots exist in RegionProfile.streetFurniture[].where; species slots in RegionProfile.vegetation
 //   B7 licences: every source licence is in data-src/phase04/policy/license-policy.json inputLicenses.allowed
 //   B8 bounds: block bounds inside the listed tiles
-// Self-test: node scripts/phase04d/validate-street-block.mjs --self-test  (mutates copies in memory, expects each gate to fire)
+//   B9 areas (04D-2, U-09): area set schema; core area = core recipe bounds; context contains core on the same 0.25 m grid;
+//      the context recipe extends the core recipe (sha256), names the area set (sha256), repeats no core building or street
+//   B10 tiles: SurfaceSemanticsTile schema; every referenced file exists with its sha256; rows/cols = PNG size; hint raster
+//      only non-zero where the class is unknown; overlap reported aligned
+//   B11 auxiliary land cover: schema; licence allowed; attribution present; its files match their sha256
+//   B12 module catalog: schema (module-level checks are in validate-modules.mjs)
+// Self-test: node scripts/phase04d/validate-street-block.mjs --self-test  (mutates copies in memory, expects each gate to fire;
+//            also runs every runtime fixture in data-src/phase04d/fixtures against its expect.json)
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -148,7 +156,10 @@ export function validate({ recipe, layer, rules, skipFiles = false }) {
   else {
     const region = JSON.parse(fs.readFileSync(rp, 'utf8'))
     const where = new Set((region.streetFurniture ?? []).map(f => f.where)), veg = new Set(Object.keys(region.vegetation ?? {}))
-    for (const p of recipe.props) if (!where.has(p.assetSlot)) block_('B6.slot', `${p.slot}: asset slot ${p.assetSlot} not in RegionProfile.streetFurniture`)
+    for (const p of recipe.props) {
+      const pool = p.assetSlot.startsWith('module-pool:') ? p.assetSlot.slice(12) : null
+      if (pool ? !Array.isArray(rules.modulePools?.[pool]) : !where.has(p.assetSlot)) block_('B6.slot', `${p.slot}: asset slot ${p.assetSlot} not in ${pool ? 'region rules modulePools' : 'RegionProfile.streetFurniture'}`)
+    }
     for (const g of recipe.vegetation) if (!veg.has(g.speciesSlot)) block_('B6.species', `${g.id}: species slot ${g.speciesSlot} not in RegionProfile.vegetation`)
     if (rules.regionProfileId !== recipe.regionProfileId) block_('B6.rules', `rules are for ${rules.regionProfileId}`)
   }
@@ -157,11 +168,99 @@ export function validate({ recipe, layer, rules, skipFiles = false }) {
   return [...issues]
 }
 
-function load() {
-  const recipe = read('data-src/phase04d/pilot/baisha-pilot-01.street-block.json')
+const CORE = 'data-src/phase04d/pilot/baisha-pilot-01.street-block.json'
+const CONTEXT = 'data-src/phase04d/context/baisha-pilot-01.context.street-block.json'
+const AREAS = 'data-src/phase04d/pilot/areas.json'
+const TILES = ['data-src/phase04d/tiles/core.surface-tile.json', 'data-src/phase04d/tiles/context.surface-tile.json']
+const AUX = 'data-src/phase04d/worldcover/liu-qiu.worldcover-v200.json'
+const CATALOG = 'data-src/phase04d/modules/street-modules.catalog.json'
+
+function load(file = CORE) {
+  const recipe = read(file)
   const layer = read(recipe.surface.layer.path)
   const rules = read(layer.regionRules)
   return { recipe, layer, rules }
+}
+
+const fileOk = (ref, code, what, out) => {
+  const f = path.join(ROOT, ref.path)
+  if (!fs.existsSync(f)) out.push({ level: 'block', code, msg: `${what}: ${ref.path} missing` })
+  else if (sha(f) !== ref.sha256) out.push({ level: 'block', code, msg: `${what}: ${ref.path} sha256 differs` })
+}
+
+/** B9: area set, and the context recipe against the core recipe. */
+export function validateAreas({ areas, core, context }) {
+  const out = [], b = (code, msg) => out.push({ level: 'block', code, msg })
+  const s = []; check(areas, SCHEMA.$defs.StreetBlockAreaSet, 'areas', s); s.forEach(m => b('schema', m))
+  const a = Object.fromEntries(areas.areas.map(x => [x.role, x]))
+  if (!a.core || !a.context) { b('B9.roles', 'area set needs one core and one context area'); return out }
+  if (JSON.stringify(a.core.boundsEPSG3826) !== JSON.stringify(core.boundsEPSG3826)) b('B9.core-bounds', 'core area bounds differ from the core recipe (the comparison baseline must not move)')
+  const [c0, c1, c2, c3] = a.core.boundsEPSG3826, [x0, x1, x2, x3] = a.context.boundsEPSG3826
+  if (!(x0 <= c0 && x1 <= c1 && x2 >= c2 && x3 >= c3)) b('B9.contain', 'context does not contain core')
+  const step = 0.25, off = [(c0 - x0) / step, (x3 - c3) / step]
+  if (off.some(v => Math.abs(v - Math.round(v)) > 1e-6)) b('B9.grid', `context grid not aligned to core (offsets ${off.join(', ')} px)`)
+  if (context) {
+    if (context.areaRole !== 'context') b('B9.role', 'context recipe areaRole is not context')
+    if (JSON.stringify(context.boundsEPSG3826) !== JSON.stringify(a.context.boundsEPSG3826)) b('B9.context-bounds', 'context recipe bounds differ from the context area')
+    if (!context.extends || context.extends.path !== CORE) b('B9.extends', 'context recipe must extend the core recipe')
+    else fileOk(context.extends, 'B9.extends', 'extends', out)
+    if (!context.areaSet || context.areaSet.path !== AREAS) b('B9.area-set', 'context recipe must name the area set')
+    else fileOk(context.areaSet, 'B9.area-set', 'areaSet', out)
+    if (context.moduleCatalog) fileOk(context.moduleCatalog, 'B9.catalog', 'moduleCatalog', out)
+    const cb = new Set(core.buildings.map(x => x.featureId)), cs = new Set(core.streets.map(x => x.osmWayId))
+    for (const x of context.buildings) if (cb.has(x.featureId)) b('B9.disjoint', `${x.featureId} is in both recipes`)
+    for (const x of context.streets) if (cs.has(x.osmWayId)) b('B9.disjoint', `street ${x.osmWayId} is in both recipes`)
+  }
+  return out
+}
+
+/** B10: SurfaceSemanticsTile descriptors. */
+export function validateTiles(tiles) {
+  const out = [], b = (code, msg) => out.push({ level: 'block', code, msg })
+  for (const t of tiles) {
+    const s = []; check(t, SCHEMA.$defs.SurfaceSemanticsTile, t.tileId ?? 'tile', s); s.forEach(m => b('schema', m))
+    for (const [k, ref] of [['areaSet', t.areaSet], ...Object.entries(t.layers ?? {}), ...(t.auxiliary ?? []).flatMap(x => [['aux.meta', x.meta], ['aux.hint', x.hintRaster]])]) if (ref) fileOk(ref, 'B10.sha256', `${t.tileId} ${k}`, out)
+    const [x0, y0, x1, y1] = t.boundsEPSG3826
+    if (t.rows !== Math.round((y1 - y0) / t.resolutionM) || t.cols !== Math.round((x1 - x0) / t.resolutionM)) b('B10.size', `${t.tileId}: rows/cols do not match bounds`)
+    const f = path.join(ROOT, t.layers.classes.path)
+    if (fs.existsSync(f)) {
+      const png = readPng(f)
+      if (png.w !== t.cols || png.h !== t.rows) b('B10.size', `${t.tileId}: class raster ${png.w}x${png.h}`)
+      const layer = read(t.layers.semantics.path), unknown = layer.classes.find(c => c.key === 'unknown').id
+      for (const aux of t.auxiliary) {
+        const hf = path.join(ROOT, aux.hintRaster.path)
+        if (!fs.existsSync(hf)) continue
+        const h = readPng(hf)
+        if (h.w !== t.cols || h.h !== t.rows) { b('B10.size', `${t.tileId}: hint raster ${h.w}x${h.h}`); continue }
+        let leak = 0
+        for (let i = 0; i < h.data.length; i++) if (h.data[i] && png.data[i * 3] !== unknown) leak++
+        if (leak) b('B10.aux-scope', `${t.tileId}: hint raster has ${leak} px outside unknown ground`)
+        if (!POLICY.inputLicenses.allowed.includes(aux.license)) b('B11.license', `${aux.id}: ${aux.license}`)
+      }
+    }
+    for (const o of t.overlap ?? []) if (!o.aligned) b('B10.overlap', `${t.tileId}: not aligned with ${o.withArea}`)
+  }
+  return out
+}
+
+/** B11: auxiliary land cover metadata and files. */
+export function validateAux(meta) {
+  const out = [], b = (code, msg) => out.push({ level: 'block', code, msg })
+  const s = []; check(meta, SCHEMA.$defs.AuxiliaryLandCover, 'aux', s); s.forEach(m => b('schema', m))
+  if (!POLICY.inputLicenses.allowed.includes(meta.source?.license)) b('B11.license', `${meta.id}: ${meta.source?.license} not allowed`)
+  if (!(meta.source?.attribution ?? '').trim()) b('B11.attribution', `${meta.id}: attribution missing`)
+  for (const [k, f] of Object.entries(meta.files ?? {})) fileOk(f, 'B11.sha256', `${meta.id} ${k}`, out)
+  return out
+}
+
+/** B12: module catalog schema. */
+export function validateCatalogSchema(cat) {
+  const s = []; check(cat, SCHEMA.$defs.StreetModuleCatalog, 'catalog', s)
+  return s.map(m => ({ level: 'block', code: 'schema', msg: m }))
+}
+
+function load04d2() {
+  return { areas: read(AREAS), core: read(CORE), context: read(CONTEXT), tiles: TILES.map(read), aux: read(AUX), catalog: read(CATALOG) }
 }
 
 if (process.argv.includes('--self-test')) {
@@ -187,16 +286,53 @@ if (process.argv.includes('--self-test')) {
     console.log(pass ? 'PASS' : 'FAIL', name, want ?? '(no issues)', pass ? '' : JSON.stringify(got.slice(0, 3)))
     ok += pass
   }
+  // 04D-2 cases
+  const d2 = load04d2(), ctx = load(CONTEXT)
+  const all = x => [...validate(x.ctx), ...validateAreas(x), ...validateTiles(x.tiles), ...validateAux(x.aux), ...validateCatalogSchema(x.catalog)]
+  const base2 = { ...d2, ctx }
+  const cases2 = [
+    ['04D-2 valid (context recipe, areas, tiles, aux, catalog)', d => d, null],
+    ['core area moved', d => { d.areas.areas[0].boundsEPSG3826[0] += 1; return d }, 'B9.core-bounds'],
+    ['context grid misaligned', d => { d.areas.areas[1].boundsEPSG3826[0] -= 0.1; return d }, 'B9.grid'],
+    ['context repeats a core building', d => { d.context.buildings.push(d.core.buildings[0]); return d }, 'B9.disjoint'],
+    ['core recipe changed under the context recipe', d => { d.context.extends.sha256 = '0'.repeat(64); return d }, 'B9.extends'],
+    ['tile file stale', d => { d.tiles[0].layers.classes.sha256 = '0'.repeat(64); return d }, 'B10.sha256'],
+    ['aux used beyond unknown', d => { d.tiles[1].auxiliary[0].appliesToClasses = ['vegetation-osm']; return d }, 'schema'],
+    ['aux attribution missing', d => { d.aux.source.attribution = ' '; return d }, 'B11.attribution'],
+    ['pool slot missing in region rules', d => { d.ctx.recipe.props.find(p => p.assetSlot.startsWith('module-pool:')).assetSlot = 'module-pool:nope'; return d }, 'B6.slot'],
+    ['catalog module without anchors', d => { d.catalog.modules[0].anchors = []; return d }, 'schema'],
+  ]
+  for (const [name, mutate, want] of cases2) {
+    const got = all(mutate(clone(base2)))
+    const pass = want === null ? got.length === 0 : got.some(i => i.code === want)
+    console.log(pass ? 'PASS' : 'FAIL', name, want ?? '(no issues)', pass ? '' : JSON.stringify(got.slice(0, 3)))
+    ok += pass
+  }
+  cases.push(...cases2)
+  // runtime fixtures (scripts/phase04d/fixtures.py): every tile.json must produce its expect.json gate
+  const FIX = 'data-src/phase04d/fixtures'
+  for (const name of fs.readdirSync(path.join(ROOT, FIX)).sort()) {
+    const exp = read(`${FIX}/${name}/expect.json`), got = validateTiles([read(`${FIX}/${name}/tile.json`)])
+    const pass = exp.gate === 'pass' ? got.length === 0 : got.some(i => i.code === exp.gate)
+    console.log(pass ? 'PASS' : 'FAIL', `fixture ${name}`, exp.gate === 'pass' ? '(no issues)' : exp.gate, `→ runtime ${exp.runtime}${exp.reason ? ` (${exp.reason})` : ''}`, pass ? '' : JSON.stringify(got.slice(0, 3)))
+    ok += pass; cases.push([name])
+  }
   console.log(`${ok}/${cases.length}`)
   process.exit(ok === cases.length ? 0 : 1)
 } else {
   const got = validate(load())
+  const ctxFile = path.join(ROOT, CONTEXT)
+  if (fs.existsSync(ctxFile)) {
+    const d2 = load04d2()
+    for (const i of validate(load(CONTEXT))) got.push({ ...i, msg: `[context] ${i.msg}` })
+    got.push(...validateAreas(d2), ...validateTiles(d2.tiles), ...validateAux(d2.aux), ...validateCatalogSchema(d2.catalog))
+  }
   for (const f of fs.readdirSync(path.join(ROOT, 'data-src/phase04d/region-rules'))) {
     const out = []; check(read(`data-src/phase04d/region-rules/${f}`), SCHEMA.$defs.StreetBlockRegionRules, f, out)
     out.forEach(m => got.push({ level: 'block', code: 'schema', msg: m }))
     if (SPECIFIC.test(JSON.stringify(read(`data-src/phase04d/region-rules/${f}`).surfaceRules))) got.push({ level: 'block', code: 'B5.specific', msg: f })
   }
   for (const i of got) console.log(i.level.toUpperCase(), i.code, i.msg)
-  console.log(got.length ? `BLOCKED (${got.length})` : 'OK: StreetBlockRecipe, surface layer and region rules pass all gates')
+  console.log(got.length ? `BLOCKED (${got.length})` : 'OK: core and context recipes, surface layers, region rules, area set, surface tiles, auxiliary land cover and module catalog pass all gates')
   process.exit(got.length ? 1 : 0)
 }

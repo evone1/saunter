@@ -1,0 +1,298 @@
+{
+ "$type": "StreetBlockSurfaceLayer",
+ "schemaVersion": 1,
+ "fixture": true,
+ "classes": [
+  {
+   "id": 0,
+   "key": "outside",
+   "label": "範圍外",
+   "semantic": null,
+   "surfaceHint": null
+  },
+  {
+   "id": 1,
+   "key": "water",
+   "label": "水域",
+   "semantic": "S01",
+   "surfaceHint": "water"
+  },
+  {
+   "id": 2,
+   "key": "building",
+   "label": "建物足跡",
+   "semantic": "S02",
+   "surfaceHint": null
+  },
+  {
+   "id": 3,
+   "key": "carriageway",
+   "label": "車道",
+   "semantic": "S03",
+   "surfaceHint": "asphalt"
+  },
+  {
+   "id": 4,
+   "key": "footway",
+   "label": "人行通道／步道",
+   "semantic": "S04",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 5,
+   "key": "shoulder",
+   "label": "路肩",
+   "semantic": "S03",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 6,
+   "key": "drain",
+   "label": "排水溝",
+   "semantic": "S24",
+   "surfaceHint": "concrete-drain"
+  },
+  {
+   "id": 7,
+   "key": "parking",
+   "label": "停車空間（OSM）",
+   "semantic": "S05",
+   "surfaceHint": "asphalt"
+  },
+  {
+   "id": 8,
+   "key": "temple-plaza",
+   "label": "廟埕",
+   "semantic": "S06",
+   "surfaceHint": "paving-stones"
+  },
+  {
+   "id": 9,
+   "key": "forecourt",
+   "label": "建築前庭",
+   "semantic": "S20",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 10,
+   "key": "apron",
+   "label": "建物周邊硬鋪面",
+   "semantic": "S21",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 11,
+   "key": "building-gap",
+   "label": "建築間隙",
+   "semantic": "S25",
+   "surfaceHint": "unknown-narrow"
+  },
+  {
+   "id": 12,
+   "key": "scooter-parking",
+   "label": "機車停放帶（樣板）",
+   "semantic": "S26",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 13,
+   "key": "vegetation-osm",
+   "label": "植栽群落（OSM）",
+   "semantic": "S10",
+   "surfaceHint": "vegetation"
+  },
+  {
+   "id": 14,
+   "key": "vegetation-survey",
+   "label": "植被（調查：林地／旱田）",
+   "semantic": "S10",
+   "surfaceHint": "vegetation"
+  },
+  {
+   "id": 15,
+   "key": "planter",
+   "label": "花圃／盆栽帶（樣板）",
+   "semantic": "S27",
+   "surfaceHint": "planter"
+  },
+  {
+   "id": 16,
+   "key": "vacant",
+   "label": "空置地（調查：未使用地）",
+   "semantic": "S28",
+   "surfaceHint": "bare-weedy"
+  },
+  {
+   "id": 17,
+   "key": "construction",
+   "label": "興建中（調查）",
+   "semantic": "S29",
+   "surfaceHint": "bare"
+  },
+  {
+   "id": 18,
+   "key": "park-plaza-survey",
+   "label": "公園綠地廣場（調查，地表未定）",
+   "semantic": "S10/S06",
+   "surfaceHint": "unknown-green-or-paved"
+  },
+  {
+   "id": 19,
+   "key": "hard-survey",
+   "label": "道路用地內未繪部分（調查）",
+   "semantic": "S07",
+   "surfaceHint": "concrete"
+  },
+  {
+   "id": 20,
+   "key": "unknown",
+   "label": "未知地表",
+   "semantic": "S30",
+   "surfaceHint": null
+  },
+  {
+   "id": 21,
+   "key": "covered-ground",
+   "label": "覆頂地面（開放棚架下）",
+   "semantic": "S06",
+   "surfaceHint": "paving-stones"
+  }
+ ],
+ "sources": [
+  {
+   "id": 0,
+   "key": "none",
+   "label": "無資料",
+   "phase04Evidence": "unknown"
+  },
+  {
+   "id": 1,
+   "key": "osm-mapped",
+   "label": "OSM 繪製（面或足跡）",
+   "phase04Evidence": "gis"
+  },
+  {
+   "id": 2,
+   "key": "osm-centreline",
+   "label": "OSM 中心線＋推估寬度",
+   "phase04Evidence": "gis"
+  },
+  {
+   "id": 3,
+   "key": "official-survey",
+   "label": "國土利用現況調查（2023，4 m 取樣）",
+   "phase04Evidence": "gis"
+  },
+  {
+   "id": 4,
+   "key": "rule-inferred",
+   "label": "幾何規則推估",
+   "phase04Evidence": "data-inferred"
+  },
+  {
+   "id": 5,
+   "key": "regional-template",
+   "label": "區域樣板推估（美術性）",
+   "phase04Evidence": "regional-template"
+  },
+  {
+   "id": 6,
+   "key": "manual-annotation",
+   "label": "人工判讀（本輪無：影像授權未確認）",
+   "phase04Evidence": "manual"
+  }
+ ],
+ "rules": [
+  {
+   "id": 1,
+   "key": "M-building"
+  },
+  {
+   "id": 2,
+   "key": "M-road"
+  },
+  {
+   "id": 3,
+   "key": "M-footway"
+  },
+  {
+   "id": 4,
+   "key": "M-parking"
+  },
+  {
+   "id": 5,
+   "key": "M-vegetation"
+  },
+  {
+   "id": 6,
+   "key": "M-water"
+  },
+  {
+   "id": 7,
+   "key": "R-shoulder"
+  },
+  {
+   "id": 8,
+   "key": "R-drain"
+  },
+  {
+   "id": 9,
+   "key": "R-landmark-forecourt"
+  },
+  {
+   "id": 10,
+   "key": "R-forecourt"
+  },
+  {
+   "id": 11,
+   "key": "R-gap"
+  },
+  {
+   "id": 12,
+   "key": "R-apron"
+  },
+  {
+   "id": 13,
+   "key": "T-scooter"
+  },
+  {
+   "id": 14,
+   "key": "T-planter"
+  },
+  {
+   "id": 15,
+   "key": "S-vegetation"
+  },
+  {
+   "id": 16,
+   "key": "S-vacant"
+  },
+  {
+   "id": 17,
+   "key": "S-construction"
+  },
+  {
+   "id": 18,
+   "key": "S-park"
+  },
+  {
+   "id": 19,
+   "key": "S-road-land"
+  },
+  {
+   "id": 20,
+   "key": "U-unknown"
+  },
+  {
+   "id": 21,
+   "key": "M-open-shelter"
+  }
+ ],
+ "boundsEPSG3826": [
+  186600.0,
+  2472500.0,
+  186604.0,
+  2472504.0
+ ],
+ "resolutionM": 0.25
+}

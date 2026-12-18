@@ -1,0 +1,15 @@
+{
+ "case": "empty-class",
+ "note": "空類別：類別表照常宣告，但多數類別沒有像素。這是合格資料，不得視為缺檔。",
+ "gate": "pass",
+ "runtime": "load",
+ "reason": null,
+ "probes": [
+  {
+   "E": 186602.125,
+   "N": 2472501.875,
+   "class": "footway",
+   "source": "osm-centreline"
+  }
+ ]
+}

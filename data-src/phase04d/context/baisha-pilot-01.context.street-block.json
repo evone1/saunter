@@ -70,36 +70,6 @@
  },
  "buildings": [
   {
-   "featureId": "osm:way:685724530",
-   "role": "frontage",
-   "recipe": {
-    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
-    "id": "osm:way:685724530"
-   },
-   "frontEdge": {
-    "value": null,
-    "evidence": "unknown"
-   },
-   "frontageZones": [],
-   "modules": [],
-   "dataIssues": []
-  },
-  {
-   "featureId": "osm:way:685724531",
-   "role": "frontage",
-   "recipe": {
-    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
-    "id": "osm:way:685724531"
-   },
-   "frontEdge": {
-    "value": null,
-    "evidence": "unknown"
-   },
-   "frontageZones": [],
-   "modules": [],
-   "dataIssues": []
-  },
-  {
    "featureId": "osm:way:685724562",
    "role": "frontage",
    "recipe": {
@@ -125,88 +95,6 @@
     "balcony-rail-v1-post",
     "balcony-bracket-v1"
    ],
-   "dataIssues": []
-  },
-  {
-   "featureId": "osm:way:685724563",
-   "role": "frontage",
-   "recipe": {
-    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
-    "id": "osm:way:685724563"
-   },
-   "frontEdge": {
-    "value": null,
-    "evidence": "unknown"
-   },
-   "frontageZones": [],
-   "modules": [],
-   "dataIssues": []
-  },
-  {
-   "featureId": "osm:way:685724564",
-   "role": "frontage",
-   "recipe": {
-    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
-    "id": "osm:way:685724564"
-   },
-   "frontEdge": {
-    "value": null,
-    "evidence": "unknown"
-   },
-   "frontageZones": [
-    {
-     "kind": "forecourt",
-     "fromFacadeM": 4.28,
-     "toFacadeM": 4.96,
-     "evidence": "data-inferred",
-     "confidence": 0.65,
-     "surfaceFeatureIds": [
-      "pf-0065"
-     ]
-    }
-   ],
-   "modules": [],
-   "dataIssues": []
-  },
-  {
-   "featureId": "osm:way:685724565",
-   "role": "frontage",
-   "recipe": {
-    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
-    "id": "osm:way:685724565"
-   },
-   "frontEdge": {
-    "value": null,
-    "evidence": "unknown"
-   },
-   "frontageZones": [
-    {
-     "kind": "forecourt",
-     "fromFacadeM": 4.35,
-     "toFacadeM": 4.89,
-     "evidence": "data-inferred",
-     "confidence": 0.65,
-     "surfaceFeatureIds": [
-      "pf-0065"
-     ]
-    }
-   ],
-   "modules": [],
-   "dataIssues": []
-  },
-  {
-   "featureId": "osm:way:685724566",
-   "role": "frontage",
-   "recipe": {
-    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
-    "id": "osm:way:685724566"
-   },
-   "frontEdge": {
-    "value": null,
-    "evidence": "unknown"
-   },
-   "frontageZones": [],
-   "modules": [],
    "dataIssues": []
   },
   {
@@ -247,47 +135,6 @@
     "balcony-rail-v1-post",
     "balcony-bracket-v1"
    ],
-   "dataIssues": []
-  },
-  {
-   "featureId": "osm:way:727901156",
-   "role": "frontage",
-   "recipe": {
-    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
-    "id": "osm:way:727901156"
-   },
-   "frontEdge": {
-    "value": null,
-    "evidence": "unknown"
-   },
-   "frontageZones": [],
-   "modules": [],
-   "dataIssues": []
-  },
-  {
-   "featureId": "osm:way:727901162",
-   "role": "frontage",
-   "recipe": {
-    "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
-    "id": "osm:way:727901162"
-   },
-   "frontEdge": {
-    "value": null,
-    "evidence": "unknown"
-   },
-   "frontageZones": [
-    {
-     "kind": "forecourt",
-     "fromFacadeM": 0.01,
-     "toFacadeM": 4.5,
-     "evidence": "data-inferred",
-     "confidence": 0.65,
-     "surfaceFeatureIds": [
-      "pf-0065"
-     ]
-    }
-   ],
-   "modules": [],
    "dataIssues": []
   },
   {
@@ -607,7 +454,7 @@
   },
   {
    "featureId": "osm:way:1211555070",
-   "role": "frontage",
+   "role": "landmark-annex",
    "recipe": {
     "set": "data-src/phase04/building-appearances/3826-E186000-N2472000.json",
     "id": "osm:way:1211555070"
@@ -630,7 +477,11 @@
      ]
     }
    ],
-   "modules": [],
+   "modules": [
+    "temple-column-v1-base",
+    "temple-column-v1-capital",
+    "temple-bracket-v1"
+   ],
    "dataIssues": []
   }
  ],
@@ -1009,5 +860,55 @@
  ],
  "openQuestions": [
   "Codex: sample the core and context textures separately, or merge at run time with core priority (docs/phase-04d-2-contract-sync.md Q6)."
+ ],
+ "unrecipedBuildings": [
+  {
+   "featureId": "osm:way:685724530",
+   "dataIssues": [
+    "no Phase 04B recipe for this footprint: typology and modules cannot be chosen until a recipe exists (export-recipes.mjs)"
+   ]
+  },
+  {
+   "featureId": "osm:way:685724531",
+   "dataIssues": [
+    "no Phase 04B recipe for this footprint: typology and modules cannot be chosen until a recipe exists (export-recipes.mjs)"
+   ]
+  },
+  {
+   "featureId": "osm:way:685724563",
+   "dataIssues": [
+    "no Phase 04B recipe for this footprint: typology and modules cannot be chosen until a recipe exists (export-recipes.mjs)"
+   ]
+  },
+  {
+   "featureId": "osm:way:685724564",
+   "dataIssues": [
+    "no Phase 04B recipe for this footprint: typology and modules cannot be chosen until a recipe exists (export-recipes.mjs)"
+   ]
+  },
+  {
+   "featureId": "osm:way:685724565",
+   "dataIssues": [
+    "no Phase 04B recipe for this footprint: typology and modules cannot be chosen until a recipe exists (export-recipes.mjs)"
+   ]
+  },
+  {
+   "featureId": "osm:way:685724566",
+   "dataIssues": [
+    "no Phase 04B recipe for this footprint: typology and modules cannot be chosen until a recipe exists (export-recipes.mjs)"
+   ]
+  },
+  {
+   "featureId": "osm:way:727901156",
+   "dataIssues": [
+    "no Phase 04B recipe for this footprint: typology and modules cannot be chosen until a recipe exists (export-recipes.mjs)"
+   ]
+  },
+  {
+   "featureId": "osm:way:727901162",
+   "dataIssues": [
+    "no Phase 04B recipe for this footprint: typology and modules cannot be chosen until a recipe exists (export-recipes.mjs)"
+   ]
+  }
  ]
 }

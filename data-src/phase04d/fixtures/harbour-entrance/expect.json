@@ -1,0 +1,21 @@
+{
+ "case": "harbour-entrance",
+ "note": "港池旁入口：水域（class water）緊鄰建物周邊鋪面；水域不是 unknown，不放物件、不畫地表。",
+ "gate": "pass",
+ "runtime": "load",
+ "reason": null,
+ "probes": [
+  {
+   "E": 186600.625,
+   "N": 2472501.875,
+   "class": "water",
+   "source": "osm-mapped"
+  },
+  {
+   "E": 186601.875,
+   "N": 2472501.875,
+   "class": "apron",
+   "source": "rule-inferred"
+  }
+ ]
+}

@@ -67,7 +67,7 @@ def main():
     landmark = set(rules['landmarkTypologies'])
 
     feats = {f['id']: f for f in layer['features']}
-    buildings = []
+    buildings, unreciped = [], []
     for fr in layer['frontages']:
         fid = fr['buildingId']
         if fid in core_buildings:
@@ -113,6 +113,9 @@ def main():
             modules = ['temple-column-v1', 'temple-bracket-v1', 'temple-ridge-end-v1', 'temple-eave-v1']
         elif role == 'landmark':
             modules = ['temple-column-v1-base', 'temple-column-v1-capital', 'temple-bracket-v1', 'temple-beam-end-v1', 'temple-ridge-end-v1', 'temple-eave-tile-v1']
+        elif AREA != 'core' and val(r.get('roof')) == 'temple-canopy':
+            role = 'landmark-annex'
+            modules = ['temple-column-v1-base', 'temple-column-v1-capital', 'temple-bracket-v1']
         elif val(r.get('module')) == 'townhouse' and AREA == 'core':
             modules = ['window-frame-v1', 'eave-trim-v1', 'parapet-cap-v1'] + (['balcony-rail-v1'] if val(r.get('balconies')) else []) + \
                       (['arcade-column-v1'] if val(r.get('arcade')) else []) + (['storefront-v1'] if val(r.get('groundFloor')) == 'commercial' else [])
@@ -121,6 +124,9 @@ def main():
                        'rain-awning-v1-1200', 'parapet-cap-v1'] + \
                       (['balcony-rail-v1-mid', 'balcony-rail-v1-post', 'balcony-bracket-v1'] if val(r.get('balconies')) else []) + \
                       (['arcade-column-v1'] if val(r.get('arcade')) else []) + (['storefront-v1', 'rain-awning-v1-2000'] if val(r.get('groundFloor')) == 'commercial' else [])
+        if AREA != 'core' and not r:
+            unreciped.append({'featureId': fid, 'dataIssues': issues + ['no Phase 04B recipe for this footprint: typology and modules cannot be chosen until a recipe exists (export-recipes.mjs)']})
+            continue
         buildings.append({'featureId': fid, 'role': role, 'recipe': {'set': rel(recipes_p), 'id': fid},
                           'frontEdge': fe_claim, 'frontageZones': zones, 'modules': modules, 'dataIssues': issues})
 
@@ -209,6 +215,7 @@ def main():
     }
     if AREA != 'core':
         recipe = context_recipe(recipe, core)
+        recipe['unrecipedBuildings'] = unreciped
     out = PILOT / 'baisha-pilot-01.street-block.json' if AREA == 'core' else CONTEXT / 'baisha-pilot-01.context.street-block.json'
     out.write_text(json.dumps(recipe, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     print(out, len(buildings), 'buildings', len(streets), 'streets', len(props), 'prop slots', len(groups), 'vegetation groups')

@@ -1,0 +1,27 @@
+{
+ "case": "valid-minimal",
+ "note": "最小合格圖幅：北半車道、西南建物、東南未知（附 WorldCover 提示 50＝建成區）。",
+ "gate": "pass",
+ "runtime": "load",
+ "reason": null,
+ "probes": [
+  {
+   "E": 186600.625,
+   "N": 2472503.375,
+   "class": "carriageway",
+   "source": "osm-centreline"
+  },
+  {
+   "E": 186600.625,
+   "N": 2472500.875,
+   "class": "building",
+   "source": "osm-mapped"
+  },
+  {
+   "E": 186603.125,
+   "N": 2472500.875,
+   "class": "unknown",
+   "source": "none"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "case": "cross-tile",
+ "note": "跨圖幅：範圍跨過 E187000 圖幅線。柵格以自身範圍為原點，不依圖幅切開；建物序號兩側相同。",
+ "gate": "pass",
+ "runtime": "load",
+ "reason": null,
+ "probes": [
+  {
+   "E": 186998.625,
+   "N": 2472501.875,
+   "class": "building",
+   "source": "osm-mapped"
+  },
+  {
+   "E": 187001.375,
+   "N": 2472501.875,
+   "class": "building",
+   "source": "osm-mapped"
+  }
+ ]
+}

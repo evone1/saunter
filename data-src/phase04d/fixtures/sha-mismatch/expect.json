@@ -1,0 +1,8 @@
+{
+ "case": "sha-mismatch",
+ "note": "雜湊不符：檔案與描述不一致。退回現行規則，不得讀成 unknown。",
+ "gate": "B10.sha256",
+ "runtime": "fallback",
+ "reason": "sha256",
+ "probes": []
+}
