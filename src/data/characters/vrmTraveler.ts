@@ -86,7 +86,9 @@ function retarget(vrm: VRM, source: THREE.Group, clips: THREE.AnimationClip[], r
   const hips = vrm.humanoid.getNormalizedBoneNode('hips')!
   const hipsRest = hips.position.clone()
   const feet = ['leftFoot', 'rightFoot'].map(name => vrm.humanoid.getRawBoneNode(name as VRMHumanBoneName)!)
-  const shoes: { mesh: THREE.SkinnedMesh; indices: number[] }[] = []
+  // Cache bind-space vertices and shared bone products for the shoe samples.
+  // Animated morph targets still use Three's full vertex path.
+  const shoes: {mesh:THREE.SkinnedMesh; indices:number[]; update:()=>void; sample:(i:number,v:THREE.Vector3)=>void}[] = []
   vrm.scene.traverse(mesh => {
     if (!(mesh instanceof THREE.SkinnedMesh)) return
     const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
@@ -96,7 +98,37 @@ function retarget(vrm: VRM, source: THREE.Group, clips: THREE.AnimationClip[], r
       if (!materials[group.materialIndex ?? 0]?.name.includes('_Shoes_')) continue
       for (let i = group.start; i < group.start + group.count; i++) indices.add(mesh.geometry.index?.getX(i) ?? i)
     }
-    if (indices.size) shoes.push({ mesh, indices: [...indices] })
+    if(!indices.size)return
+    const attrs=mesh.geometry.attributes
+    const bones=new Map<number,THREE.Matrix4>()
+    const points=new Map<number,{base:THREE.Vector4; influences:{weight:number;matrix:THREE.Matrix4}[]}>()
+    for(const i of indices){
+      const base=new THREE.Vector4(attrs.position.getX(i),attrs.position.getY(i),attrs.position.getZ(i),1).applyMatrix4(mesh.bindMatrix)
+      const influences=[]
+      for(let j=0;j<4;j++){
+        const weight=attrs.skinWeight.getComponent(i,j)
+        if(!weight)continue
+        const id=attrs.skinIndex.getComponent(i,j)
+        if(!bones.has(id))bones.set(id,new THREE.Matrix4())
+        influences.push({weight,matrix:bones.get(id)!})
+      }
+      points.set(i,{base,influences})
+    }
+    const transformed=new THREE.Vector4()
+    let morph=false
+    shoes.push({mesh,indices:[...indices],update(){
+      morph=!!mesh.morphTargetInfluences?.some(v=>v!==0)
+      bones.forEach((m,id)=>m.multiplyMatrices(mesh.skeleton.bones[id].matrixWorld,mesh.skeleton.boneInverses[id]))
+    },sample(i,v){
+      if(morph){mesh.getVertexPosition(i,v);return}
+      const point=points.get(i)!
+      v.set(0,0,0)
+      for(const {matrix,weight} of point.influences){
+        transformed.copy(point.base).applyMatrix4(matrix)
+        v.x+=transformed.x*weight;v.y+=transformed.y*weight;v.z+=transformed.z*weight
+      }
+      v.applyMatrix4(mesh.bindMatrixInverse)
+    }})
   })
   if (!shoes.length) throw new Error('旅人模型缺少可用於步態校正的鞋底網格。')
 
@@ -201,9 +233,11 @@ function retarget(vrm: VRM, source: THREE.Group, clips: THREE.AnimationClip[], r
       vrm.scene.updateMatrixWorld(true)
       sole.fill(Infinity)
       feet.forEach((foot, i) => foot.getWorldPosition(footPositions[i]))
-      for (const { mesh, indices } of shoes) {
+      for (const { mesh, indices, update, sample } of shoes) {
+        update()
         for (const index of indices) {
-          mesh.getVertexPosition(index, vertex).applyMatrix4(mesh.matrixWorld)
+          sample(index,vertex)
+          vertex.applyMatrix4(mesh.matrixWorld)
           const side = vertex.distanceToSquared(footPositions[0]) < vertex.distanceToSquared(footPositions[1]) ? 0 : 1
           sole[side] = Math.min(sole[side], vertex.y)
         }
@@ -233,7 +267,13 @@ function retarget(vrm: VRM, source: THREE.Group, clips: THREE.AnimationClip[], r
 
 export async function loadTraveler(sourceLoader: GLTFLoader): Promise<Traveler> {
   const vrmLoader = new GLTFLoader().register(parser => new VRMLoaderPlugin(parser))
-  const gltf = await vrmLoader.loadAsync(travelerAsset.modelUrl)
+  const start=performance.now()
+  const [gltf,source,runSource,jumpSource]=await Promise.all([
+    vrmLoader.loadAsync(travelerAsset.modelUrl),sourceLoader.loadAsync(travelerAsset.animationSourceUrl),
+    sourceLoader.loadAsync(travelerAsset.runSourceUrl),sourceLoader.loadAsync(travelerAsset.jumpSourceUrl),
+  ])
+  performance.measure('saunter:vrm-models',{start})
+  const animationStart=performance.now()
   const vrm = gltf.userData.vrm as VRM | undefined
   if (!vrm || vrm.meta.metaVersion !== '1') {
     VRMUtils.deepDispose(gltf.scene)
@@ -241,11 +281,6 @@ export async function loadTraveler(sourceLoader: GLTFLoader): Promise<Traveler> 
   }
 
   try {
-    const [source, runSource, jumpSource] = await Promise.all([
-      sourceLoader.loadAsync(travelerAsset.animationSourceUrl),
-      sourceLoader.loadAsync(travelerAsset.runSourceUrl),
-      sourceLoader.loadAsync(travelerAsset.jumpSourceUrl),
-    ])
     const convertWalk = retarget(vrm, source.scene, source.animations)
     let idle: ReturnType<typeof convertWalk>
     let walk: ReturnType<typeof convertWalk>
@@ -273,6 +308,7 @@ export async function loadTraveler(sourceLoader: GLTFLoader): Promise<Traveler> 
         node.frustumCulled = false
       }
     })
+    performance.measure('saunter:vrm-animation',{start:animationStart})
     return { vrm, idle: idle.clip, walk: walk.clip, run: run.clip, jump, fall, land, strideSpeed: walk.speed * scale, runStrideSpeed: run.speed * scale }
   } catch (error) {
     VRMUtils.deepDispose(vrm.scene)

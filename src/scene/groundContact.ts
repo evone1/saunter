@@ -6,7 +6,7 @@ import {paintedCoast} from './artProfile'
 export type GroundContact={x:number;n:number;radius:number;depth?:number;heading?:number}
 
 /** Local, painted ambient occlusion under walls and objects, independent of the sun map. */
-export function buildGroundContact(root:THREE.Group,geo:Geography,structure:Structure,objects:GroundContact[],style=paintedCoast.contact){
+export function* buildGroundContactSteps(root:THREE.Group,geo:Geography,structure:Structure,objects:GroundContact[],style=paintedCoast.contact){
   const positions:number[]=[],colors:number[]=[]
   const onLand=(p:Point)=>inLand(p,geo.cell.land)
   const shade=new THREE.Color(style.color)
@@ -19,6 +19,7 @@ export function buildGroundContact(root:THREE.Group,geo:Geography,structure:Stru
     }
   }
   for(const {collision:ring} of structure.buildings){
+    yield
     const side=signedArea(ring)>0?1:-1
     for(let i=0;i<ring.length;i++){
       const a=ring[i],b=ring[(i+1)%ring.length]
@@ -35,6 +36,7 @@ export function buildGroundContact(root:THREE.Group,geo:Geography,structure:Stru
     }
   }
   for(const {x,n,radius,depth=radius,heading=0} of objects){
+    yield
     const edge=(angle:number)=>{
       const u=Math.cos(angle)*radius,v=Math.sin(angle)*depth
       return [x+u*Math.cos(heading)+v*Math.sin(heading),n+u*Math.sin(heading)-v*Math.cos(heading)]

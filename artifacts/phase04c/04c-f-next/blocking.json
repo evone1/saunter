@@ -1,0 +1,285 @@
+[
+  {
+    "t": 437.46,
+    "duration": 241.18,
+    "stages": [
+      "saunter:vrm-models",
+      "saunter:structure",
+      "saunter:road-collision",
+      "saunter:terrain-grid"
+    ],
+    "maxCmdWait": 0,
+    "gc": 6.16,
+    "decode": 0
+  },
+  {
+    "t": 717.88,
+    "duration": 91.51,
+    "stages": [
+      "saunter:vrm-models",
+      "saunter:appearances"
+    ],
+    "maxCmdWait": 0,
+    "gc": 1.63,
+    "decode": 0
+  },
+  {
+    "t": 1855.54,
+    "duration": 68.21,
+    "stages": [
+      "saunter:vrm-models",
+      "saunter:materials-models"
+    ],
+    "maxCmdWait": 0,
+    "gc": 3.43,
+    "decode": 0
+  },
+  {
+    "t": 2160.78,
+    "duration": 1069.69,
+    "stages": [
+      "saunter:vrm-models",
+      "saunter:materials-models",
+      "saunter:vrm-animation"
+    ],
+    "maxCmdWait": 0,
+    "gc": 2.89,
+    "decode": 0
+  },
+  {
+    "t": 3496.95,
+    "duration": 416.55,
+    "stages": [
+      "saunter:ocean-sky",
+      "saunter:terrain-ocean"
+    ],
+    "maxCmdWait": 0,
+    "gc": 9.39,
+    "decode": 0
+  },
+  {
+    "t": 3916.78,
+    "duration": 89.52,
+    "stages": [
+      "saunter:architecture",
+      "saunter:massing"
+    ],
+    "maxCmdWait": 0,
+    "gc": 1.49,
+    "decode": 0
+  },
+  {
+    "t": 4027.74,
+    "duration": 247.99,
+    "stages": [
+      "saunter:architecture"
+    ],
+    "maxCmdWait": 0,
+    "gc": 3.17,
+    "decode": 0
+  },
+  {
+    "t": 4281.76,
+    "duration": 772.97,
+    "stages": [
+      "saunter:living",
+      "saunter:living-ground-bvh"
+    ],
+    "maxCmdWait": 0,
+    "gc": 8.59,
+    "decode": 0
+  },
+  {
+    "t": 5126.47,
+    "duration": 352.91,
+    "stages": [
+      "saunter:living-ground-bvh",
+      "saunter:grove-planning",
+      "saunter:bvh"
+    ],
+    "maxCmdWait": 0,
+    "gc": 2.02,
+    "decode": 0
+  },
+  {
+    "t": 5484.01,
+    "duration": 115.11,
+    "stages": [
+      "saunter:prepare-compile:"
+    ],
+    "maxCmdWait": 0,
+    "gc": 2.53,
+    "decode": 0,
+    "maxGL": [
+      "linkProgram",
+      0.10000000894069672
+    ]
+  },
+  {
+    "t": 5599.14,
+    "duration": 52.63,
+    "stages": [
+      "saunter:prepare-compile:"
+    ],
+    "maxCmdWait": 0,
+    "gc": 0,
+    "decode": 0
+  },
+  {
+    "t": 5897.85,
+    "duration": 58.08,
+    "stages": [
+      "saunter:prepare-texture:efef516f"
+    ],
+    "maxCmdWait": 30.57,
+    "gc": 0,
+    "decode": 21.34
+  },
+  {
+    "t": 6019.51,
+    "duration": 1141.7,
+    "stages": [],
+    "maxCmdWait": 31.28,
+    "gc": 1.54,
+    "decode": 112.68,
+    "maxGL": [
+      "texSubImage2D",
+      150.5
+    ]
+  },
+  {
+    "t": 7162.95,
+    "duration": 69.09,
+    "stages": [],
+    "maxCmdWait": 0,
+    "gc": 0,
+    "decode": 0
+  },
+  {
+    "t": 14353.27,
+    "duration": 189.21,
+    "stages": [
+      "saunter:detail:nearby-planting"
+    ],
+    "maxCmdWait": 0,
+    "gc": 1.52,
+    "decode": 0,
+    "maxGL": [
+      "texSubImage2D",
+      0.10000000894069672
+    ]
+  },
+  {
+    "t": 14542.72,
+    "duration": 58.66,
+    "stages": [
+      "saunter:detail:nearby-planting"
+    ],
+    "maxCmdWait": 0,
+    "gc": 0,
+    "decode": 0
+  },
+  {
+    "t": 14602.09,
+    "duration": 449.39,
+    "stages": [
+      "saunter:detail:nearby-planting",
+      "saunter:prepare-compile:Phase 04A nearby-planting"
+    ],
+    "maxCmdWait": 0,
+    "gc": 2.91,
+    "decode": 0,
+    "maxGL": [
+      "compileShader",
+      0.10000000894069672
+    ]
+  },
+  {
+    "t": 15077.54,
+    "duration": 62.1,
+    "stages": [
+      "saunter:detail:nearby-planting",
+      "saunter:prepare-texture:0c79c7fd"
+    ],
+    "maxCmdWait": 0,
+    "gc": 0,
+    "decode": 46.97,
+    "maxGL": [
+      "texSubImage2D",
+      52.6000000089407
+    ]
+  },
+  {
+    "t": 15570.8,
+    "duration": 166.13,
+    "stages": [],
+    "maxCmdWait": 3.55,
+    "gc": 0,
+    "decode": 61.76,
+    "maxGL": [
+      "texSubImage2D",
+      66.3999999910593
+    ]
+  },
+  {
+    "t": 18777.85,
+    "duration": 54.51,
+    "stages": [
+      "saunter:detail:meadow"
+    ],
+    "maxCmdWait": 0,
+    "gc": 0,
+    "decode": 0
+  },
+  {
+    "t": 21831.08,
+    "duration": 59.89,
+    "stages": [
+      "saunter:detail:meadow"
+    ],
+    "maxCmdWait": 0,
+    "gc": 0,
+    "decode": 0
+  },
+  {
+    "t": 25571.73,
+    "duration": 77.99,
+    "stages": [
+      "saunter:detail:meadow",
+      "saunter:detail:blend-ground",
+      "saunter:prepare-compile:Phase 04A meadow"
+    ],
+    "maxCmdWait": 0,
+    "gc": 2.47,
+    "decode": 0,
+    "maxGL": [
+      "texSubImage2D",
+      0.10000000894069672
+    ]
+  },
+  {
+    "t": 25650.86,
+    "duration": 134.6,
+    "stages": [
+      "saunter:detail:road-details"
+    ],
+    "maxCmdWait": 11.62,
+    "gc": 0,
+    "decode": 41.36,
+    "maxGL": [
+      "texSubImage2D",
+      46.70000000298023
+    ]
+  },
+  {
+    "t": 26261.12,
+    "duration": 95.36,
+    "stages": [
+      "saunter:detail:neighbour-previews",
+      "saunter:prepare-compile:Phase 04A neighbour-previews"
+    ],
+    "maxCmdWait": 0,
+    "gc": 2.26,
+    "decode": 0
+  }
+]

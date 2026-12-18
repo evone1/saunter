@@ -1,3 +1,4 @@
+import doorContract from '../../../data-src/phase04/textures/temple-door-v3-contract.json'
 // Phase 04B procedural Minnan-style temple template (regional vocabulary, not a survey of any specific temple).
 // Front hall + higher main hall, concave curved roofs with swallowtail ridges, portico columns, painted beams,
 // and optional ornaments (ridge finial, ridge dragons, lanterns, incense burner, stone lions, blank plaque frame).
@@ -62,13 +63,18 @@ export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
   // keep the slab between front wall and portico edge
   if(!painted)kit.box('stone',F(fw+.05,0,floor+.4),AX_S,W,.8,.1,stone,'flat')
   for(const d of doors){
-    kit.quad('wood',F(fw-.15,d.c-d.w/2,floor),F(fw-.15,d.c+d.w/2,floor),F(fw-.15,d.c+d.w/2,floor+d.h),F(fw-.15,d.c-d.w/2,floor+d.h),wood,'flat')
+    const baked=paintings.get(kit.style)?.near.has('temple-door')
+    if(baked){
+      const cell=doorContract.doors[d.c===0?'main':'side']
+      panel(kit,'temple-door',[F(fw-.15,d.c-d.w/2,floor),F(fw-.15,d.c+d.w/2,floor),
+        F(fw-.15,d.c+d.w/2,floor+d.h),F(fw-.15,d.c-d.w/2,floor+d.h)],cell.uv)
+    }else kit.quad('wood',F(fw-.15,d.c-d.w/2,floor),F(fw-.15,d.c+d.w/2,floor),F(fw-.15,d.c+d.w/2,floor+d.h),F(fw-.15,d.c-d.w/2,floor+d.h),wood,'flat')
     // reveals
     for(const sd of [-1,1])kit.quad('stone',F(fw,d.c+sd*d.w/2,floor),F(fw-.15,d.c+sd*d.w/2,floor),F(fw-.15,d.c+sd*d.w/2,floor+d.h),F(fw,d.c+sd*d.w/2,floor+d.h),stone,'reveal')
     // stone door frame and gold studs (abstract)
     kit.box('stone',F(fw+.04,d.c,floor+d.h+.12),AX_S,d.w+.4,.24,.1,stone,'flat')
     for(const sd of [-1,1])kit.box('stone',F(fw+.04,d.c+sd*(d.w/2+.1),floor+d.h/2),AX_S,.2,d.h,.1,stone,'flat')
-    for(let k=0;k<3;k++)for(const sd of [-1,1])kit.box('ornament',F(fw-.12,d.c+sd*d.w*.22,floor+d.h*(.3+k*.22)),AX_S,.1,.1,.04,gold,'flat')
+    if(!baked)for(let k=0;k<3;k++)for(const sd of [-1,1])kit.box('ornament',F(fw-.12,d.c+sd*d.w*.22,floor+d.h*(.3+k*.22)),AX_S,.1,.1,.04,gold,'flat')
   }
   // blank plaque frame over the main door (no text generated)
   if(t.ornaments.plaqueFrame){

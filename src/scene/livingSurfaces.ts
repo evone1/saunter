@@ -1,7 +1,8 @@
 import * as THREE from 'three'
-import clip from 'polygon-clipping'
+import clip,{type MultiPolygon as ClipLand,type Polygon as ClipPolygon,type Ring as ClipRing} from 'polygon-clipping'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {inLand,inRing,segmentDistance,type Geography,type Point,type Polygon,type Ring,type ScenePlacement} from './geography'
+import {runSync} from './timeSlice'
+import {inLand,inRing,segmentIndex,segmentDistance,type Geography,type Point,type Polygon,type Ring,type ScenePlacement} from './geography'
 import {terrainGeometry,type Structure} from './structure'
 import type {BuildingAppearance} from './buildingAppearance'
 import type {createMaterials} from './materials'
@@ -15,7 +16,7 @@ type Patch={finish:Finish;land:Polygon[];source:string;anchor?:Point;frontage?:{
 const bins=(ring:Ring)=>ring.reduce(([x,y,X,Y],[e,n])=>[Math.min(x,e),Math.min(y,n),Math.max(X,e),Math.max(Y,n)],
   [Infinity,Infinity,-Infinity,-Infinity])
 const dist=(p:Point,q:Point)=>Math.hypot(p[0]-q[0],p[1]-q[1])
-const snap=(ring:Ring):Ring=>ring.map(p=>p.map(v=>Math.round(v*1000)/1000))
+const snap=(ring:Ring):ClipRing=>ring.map(([x,y])=>[Math.round(x*1000)/1000,Math.round(y*1000)/1000])
 const rect=(a:Point,b:Point,lo:number,hi:number):Ring=>{
   const d=dist(a,b),en=(b[1]-a[1])/d,nn=(a[0]-b[0])/d
   return [[a[0]+en*lo,a[1]+nn*lo],[b[0]+en*lo,b[1]+nn*lo],
@@ -36,8 +37,12 @@ const index=<T>(entries:T[],area:(item:T)=>Ring)=>{
 
 export async function buildLivingSurfaces(root:THREE.Group,geo:Geography,structure:Structure,materials:Materials,
   appearances:ReadonlyMap<number,BuildingAppearance>,placements:ScenePlacement[],slice?:StreetSlice,
-  residential:ReadonlyMap<number,ResidentialDetail>=new Map(), port?:{debug:string|null}){
-  const land=geo.cell.land
+  residential:ReadonlyMap<number,ResidentialDetail>=new Map(), port?:{debug:string|null},deferVisual=false){
+  const land=geo.cell.land as ClipLand
+  // Only skip intersection when a bounding disk lies entirely inside the
+  // land polygon. Include all hole boundaries and the closing segment.
+  const boundary=deferVisual?segmentIndex(land.flatMap(poly=>poly.flatMap(ring=>
+    ring.map((a,i)=>[a,ring[(i+1)%ring.length]] as const)))):null
   const buildings=structure.buildings.map(b=>b.collision)
   const nearBuildings=index(buildings,r=>r)
   const strips=structure.segments.map(segment=>({segment,ring:rect(segment.a,segment.b,-segment.width/2,segment.width/2)}))
@@ -45,10 +50,12 @@ export async function buildLivingSurfaces(root:THREE.Group,geo:Geography,structu
   const patches:Patch[]=[]
   const stepParts:THREE.BufferGeometry[]=[]
   function add(ring:Ring,finish:Finish,source:string,anchor?:Point){
-    const cut=clip.intersection(land,[snap(ring)])
+    const points=snap(ring),first=points[0]
+    const inside=boundary&&boundary(first)>Math.max(...points.map(p=>dist(p,first)))+.001&&inLand(first,land)
+    const cut=inside?[[points]]:clip.intersection(land,[points])
     if(!cut.length)return
     const obstacles=[...nearBuildings(ring),...nearRoads(ring).map(v=>v.ring)]
-    const paved=obstacles.length?clip.difference(cut,...obstacles.map(r=>[snap(r)])):cut
+    const paved=obstacles.length?clip.difference(cut,...obstacles.map(r=>[snap(r)] as ClipPolygon)):cut
     if(!paved.length)return
     const patch:Patch={finish,land:paved,source,anchor}
     patches.push(patch)
@@ -175,7 +182,7 @@ export async function buildLivingSurfaces(root:THREE.Group,geo:Geography,structu
     }
   }
   if(harborParts.length){
-    const band=clip.intersection(clip.union(...[harborParts[0],...harborParts.slice(1)].map(p=>p.map(snap)) as [Polygon,...Polygon[]]),land)
+    const band=clip.intersection(clip.union(...[harborParts[0],...harborParts.slice(1)].map(p=>p.map(snap)) as [ClipPolygon,...ClipPolygon[]]),land)
     if(band.length)patches.push({finish:'concrete',land:band,source:'inferred-quay-surface'})
   }
   if(quayPositions.length){
@@ -196,7 +203,7 @@ export async function buildLivingSurfaces(root:THREE.Group,geo:Geography,structu
   const relocated:ScenePlacement[]=[]
   const targets=new Set(['scooter','bicycle','planter','planter-concrete'])
   const busy=placements.filter(p=>!targets.has(p.assetId)&&p.assetId!=='fishing-boat')
-    .map(p=>p.coordinates==='projected'?[p.position[0]-oe,p.position[1]-on]:p.position)
+    .map(p=>p.coordinates==='projected'?[p.position[0]-oe,p.position[1]-on]:[p.position[0],p.position[1]])
   const contains=(patch:Patch,point:Point)=>patch.land.some(([outer,...holes])=>inRing(point,outer)&&!holes.some(h=>inRing(point,h)))
   const entries=patches.filter(p=>p.anchor)
   for(const prop of placements){
@@ -220,7 +227,7 @@ export async function buildLivingSurfaces(root:THREE.Group,geo:Geography,structu
     if(!targets.has(prop.assetId)||prop.provenance==='gis'||prop.provenance==='surveyed'){
       relocated.push(prop);continue
     }
-    const old=prop.coordinates==='projected'?[prop.position[0]-oe,prop.position[1]-on]:prop.position
+    const old=prop.coordinates==='projected'?[prop.position[0]-oe,prop.position[1]-on]:[prop.position[0],prop.position[1]]
     const planter=prop.assetId.startsWith('planter'),radius=planter?.43:1.02
     const candidates: {p:Point;heading:number;cost:number;bay?:Ring}[]=[]
     for(const entry of entries){
@@ -280,33 +287,37 @@ export async function buildLivingSurfaces(root:THREE.Group,geo:Geography,structu
   }
   const drain=new THREE.MeshStandardMaterial({color:'#69776f',roughness:.9})
   const surfaces={concrete:materials.roads.concrete,tile,gravel:materials.roads.gravel,drain}
-  for(const [finish,material] of Object.entries(surfaces)){
-    const items=patches.filter(p=>p.finish===finish)
-    const groups=new Map<string,Polygon[]>()
-    for(const patch of items)for(const polygon of patch.land){
-      const [x,y]=polygon[0][0],key=Math.floor(x/96)+'/'+Math.floor(y/96)
-      const group=groups.get(key)??[];group.push(polygon);groups.set(key,group)
+  function* visualSteps(target:THREE.Group){
+    for(const [finish,material] of Object.entries(surfaces)){
+      const items=patches.filter(p=>p.finish===finish)
+      const groups=new Map<string,Polygon[]>()
+      for(const patch of items)for(const polygon of patch.land){
+        const [x,y]=polygon[0][0],key=Math.floor(x/96)+'/'+Math.floor(y/96)
+        const group=groups.get(key)??[];group.push(polygon);groups.set(key,group)
+      }
+      const geometryParts:THREE.BufferGeometry[]=[]
+      for(const group of groups.values()){
+        yield
+        const cell={...geo.cell,land:group,terrain:{...geo.cell.terrain,sampleSpacingMeters:4}}
+        const lift=finish==='drain'?.031:finish==='tile'?.054:finish==='concrete'?.043:.026
+        const geometry=terrainGeometry(cell,(x,n)=>geo.height(x,n)+lift)
+        if(!geometry.index?.count){geometry.dispose();continue}
+        const uv=geometry.getAttribute('uv')
+        for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*(finish==='tile'?7:7/5),uv.getY(i)*(finish==='tile'?7:7/5))
+        geometryParts.push(geometry)
+      }
+      if(!geometryParts.length)continue
+      const joined=mergeGeometries(geometryParts)
+      geometryParts.forEach(g=>g.dispose())
+      if(!joined)continue
+      const mesh=new THREE.Mesh(joined,material)
+      mesh.name='Living surfaces / '+finish
+      mesh.receiveShadow=true
+      mesh.userData.provenance='regional-inference'
+      target.add(mesh)
     }
-    const geometryParts:THREE.BufferGeometry[]=[]
-    for(const group of groups.values()){
-      const cell={...geo.cell,land:group,terrain:{...geo.cell.terrain,sampleSpacingMeters:4}}
-      const lift=finish==='drain'?.031:finish==='tile'?.054:finish==='concrete'?.043:.026
-      const geometry=terrainGeometry(cell,(x,n)=>geo.height(x,n)+lift)
-      if(!geometry.index?.count){geometry.dispose();continue}
-      const uv=geometry.getAttribute('uv')
-      for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*(finish==='tile'?7:7/5),uv.getY(i)*(finish==='tile'?7:7/5))
-      geometryParts.push(geometry)
-    }
-    if(!geometryParts.length)continue
-    const joined=mergeGeometries(geometryParts)
-    geometryParts.forEach(g=>g.dispose())
-    if(!joined)continue
-    const mesh=new THREE.Mesh(joined,material)
-    mesh.name='Living surfaces / '+finish
-    mesh.receiveShadow=true
-    mesh.userData.provenance='regional-inference'
-    root.add(mesh)
   }
+  if(!deferVisual)runSync(visualSteps(root))
   const entrances=patches.filter(p=>p.anchor)
   const nearPaving=index(patches.flatMap(p=>p.land.map(polygon=>({polygon,patch:p}))),v=>v.polygon[0])
   return {
@@ -314,7 +325,7 @@ export async function buildLivingSurfaces(root:THREE.Group,geo:Geography,structu
     isPaved(point:Point){
       return nearPaving([point]).some(({polygon:[outer,...holes],patch})=>patch.finish!=='gravel'&&inRing(point,outer)&&!holes.some(h=>inRing(point,h)))
     },
-    entrances,placements:relocated,patchCount:patches.length,thresholds,quay,
+    visualSteps,entrances,placements:relocated,patchCount:patches.length,thresholds,quay,
     dispose(){drain.dispose()},
   }
 }

@@ -1,0 +1,323 @@
+{
+  "official": {
+    "cold": {
+      "times": {
+        "data": 346.43,
+        "structure": 276.57,
+        "appearances": 105.5,
+        "materials-models": 1162.07,
+        "terrain-ocean": 1448.2,
+        "architecture": 677.67,
+        "living-ground-bvh": 2901.53
+      },
+      "rest": 2054.33,
+      "coreWorldReady": 8972.3,
+      "playerReady": 9402.5,
+      "firstSceneFrame": 11817.4,
+      "timeToExplore": 11834.47,
+      "movement": 12105.17
+    },
+    "warm": {
+      "times": {
+        "data": 162.77,
+        "structure": 243.4,
+        "appearances": 87.27,
+        "materials-models": 774.3,
+        "terrain-ocean": 1552.7,
+        "architecture": 579.83,
+        "living-ground-bvh": 2878.7
+      },
+      "rest": 1031.7,
+      "coreWorldReady": 7310.67,
+      "playerReady": 9345.73,
+      "firstSceneFrame": 11715.97,
+      "timeToExplore": 11740.23,
+      "movement": 11953
+    },
+    "walk": {
+      "fps": 75.74,
+      "avg": 13.28,
+      "low": 21.79,
+      "p95": 24.97,
+      "p99": 36.1,
+      "calls": 116.09,
+      "triangles": 409291.07,
+      "geometries": 196,
+      "textures": 108,
+      "longWhileUnchanged": 0,
+      "steadySeconds": 0,
+      "max": 83.29999999999563,
+      "maxCalls": 174,
+      "long": 40,
+      "checks": 0,
+      "frames": 13635,
+      "crossings": [
+        12,
+        12,
+        12
+      ],
+      "distance": [
+        107.9,
+        107.9,
+        107.9
+      ],
+      "fpsRuns": [
+        68.06,
+        78.26,
+        80.89
+      ],
+      "maxDetail": 0,
+      "slice": 0,
+      "moving": 0
+    },
+    "background": 26326,
+    "gcHeapMB": 81.33,
+    "unload": [
+      {
+        "geometries": 32,
+        "textures": 59,
+        "attached": false
+      },
+      {
+        "geometries": 32,
+        "textures": 59,
+        "attached": false
+      },
+      {
+        "geometries": 32,
+        "textures": 59,
+        "attached": false
+      }
+    ]
+  },
+  "tile": {
+    "cold": {
+      "times": {
+        "data": 357.53,
+        "structure": 262.97,
+        "appearances": 97.7,
+        "materials-models": 1160.57,
+        "terrain-ocean": 1454.9,
+        "architecture": 5181.5,
+        "living-ground-bvh": 3227.83
+      },
+      "rest": 2236.17,
+      "coreWorldReady": 13979.17,
+      "playerReady": 14362.37,
+      "firstSceneFrame": 16963.63,
+      "timeToExplore": 16978.67,
+      "movement": 17187.5
+    },
+    "warm": {
+      "times": {
+        "data": 205.73,
+        "structure": 247.1,
+        "appearances": 100.5,
+        "materials-models": 772.6,
+        "terrain-ocean": 1485.37,
+        "architecture": 5017.83,
+        "living-ground-bvh": 2929.9
+      },
+      "rest": 1503.3,
+      "coreWorldReady": 12262.33,
+      "playerReady": 13324.77,
+      "firstSceneFrame": 15601.8,
+      "timeToExplore": 15616.83,
+      "movement": 15792.97
+    },
+    "walk": {
+      "fps": 89.61,
+      "avg": 11.19,
+      "low": 24.27,
+      "p95": 16.9,
+      "p99": 30.63,
+      "calls": 87.89,
+      "triangles": 2270071.63,
+      "geometries": 124,
+      "textures": 103,
+      "longWhileUnchanged": 0,
+      "steadySeconds": 0,
+      "max": 75.09999999999854,
+      "maxCalls": 132,
+      "long": 28,
+      "checks": 0,
+      "frames": 16133,
+      "crossings": [
+        12,
+        12,
+        12
+      ],
+      "distance": [
+        107.9,
+        107.9,
+        108
+      ],
+      "fpsRuns": [
+        83.11,
+        93.88,
+        91.83
+      ],
+      "maxDetail": 0,
+      "slice": 0,
+      "moving": 0
+    },
+    "background": 29396.83,
+    "gcHeapMB": 51.9,
+    "unload": [
+      {
+        "geometries": 27,
+        "textures": 59,
+        "attached": false
+      },
+      {
+        "geometries": 27,
+        "textures": 59,
+        "attached": false
+      },
+      {
+        "geometries": 27,
+        "textures": 59,
+        "attached": false
+      }
+    ]
+  },
+  "stream": {
+    "cold": {
+      "times": {
+        "data": 340.57,
+        "structure": 260.97,
+        "appearances": 117.33,
+        "materials-models": 1150.5,
+        "terrain-ocean": 1153.97,
+        "architecture": 611.37,
+        "living-ground-bvh": 2679.3
+      },
+      "rest": 1430.49,
+      "coreWorldReady": 7744.5,
+      "playerReady": 8052.97,
+      "firstSceneFrame": 9714.77,
+      "timeToExplore": 9737.67,
+      "movement": 9987.63
+    },
+    "warm": {
+      "times": {
+        "data": 154.8,
+        "structure": 228.77,
+        "appearances": 122.13,
+        "materials-models": 733.77,
+        "terrain-ocean": 1033.03,
+        "architecture": 605.9,
+        "living-ground-bvh": 2471.77
+      },
+      "rest": 1446.76,
+      "coreWorldReady": 6796.93,
+      "playerReady": 7111.77,
+      "firstSceneFrame": 8714,
+      "timeToExplore": 8732.7,
+      "movement": 8942.93
+    },
+    "walk": {
+      "fps": 77.28,
+      "avg": 12.96,
+      "low": 20.24,
+      "p95": 24.87,
+      "p99": 38.9,
+      "calls": 158.17,
+      "triangles": 534648.85,
+      "geometries": 292,
+      "textures": 108,
+      "longWhileUnchanged": 47,
+      "steadySeconds": 169.28,
+      "max": 125,
+      "maxCalls": 244,
+      "long": 53,
+      "checks": 1391200,
+      "frames": 13912,
+      "crossings": [
+        12,
+        12,
+        12
+      ],
+      "distance": [
+        107.9,
+        107.9,
+        107.9
+      ],
+      "fpsRuns": [
+        78.11,
+        80.22,
+        73.52
+      ],
+      "maxDetail": 397742,
+      "slice": 21.700000002980232,
+      "moving": 2.2000000029802322
+    },
+    "run": {
+      "fps": 76.96,
+      "avg": 13,
+      "low": 20.26,
+      "p95": 25,
+      "p99": 38.93,
+      "calls": 158.91,
+      "triangles": 535754.08,
+      "geometries": 292,
+      "textures": 108,
+      "longWhileUnchanged": 54,
+      "steadySeconds": 178.47,
+      "max": 75.09999999999127,
+      "maxCalls": 244,
+      "long": 54,
+      "checks": 1385500,
+      "frames": 13855,
+      "crossings": [
+        30,
+        30,
+        30
+      ],
+      "distance": [
+        269.3,
+        269.5,
+        269.5
+      ],
+      "fpsRuns": [
+        77.91,
+        78.6,
+        74.37
+      ],
+      "maxDetail": 397742,
+      "slice": 21.700000002980232,
+      "moving": 2.2000000029802322
+    },
+    "work": {
+      "buildings": 384,
+      "chunks": 27,
+      "unique": 9,
+      "maxTriangles": 100435,
+      "maxCalls": 18,
+      "maxMs": 1447.2000000029802,
+      "maxWorkerMs": 421.8999999985099,
+      "failures": 0,
+      "trianglesPerBuilding": 3107.4,
+      "workerMsPerBuilding": 11.32
+    },
+    "background": 28745.97,
+    "gcHeapMB": 50.83,
+    "unload": [
+      {
+        "geometries": 27,
+        "textures": 59,
+        "attached": false
+      },
+      {
+        "geometries": 27,
+        "textures": 59,
+        "attached": false
+      },
+      {
+        "geometries": 27,
+        "textures": 59,
+        "attached": false
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 // Phase 04B geometry kit: collects triangles per material with world-metre UVs and painted vertex shading.
 import * as THREE from 'three'
+import {frameEnds} from './levels'
 import { paintings } from './paint'
 import type { StyleProfile } from './types'
 
@@ -71,7 +72,9 @@ export class Kit{
     if(len<.005||height<.005||depth<.005)return
     const w=axisU.clone().cross(UP).normalize()
     const m=new THREE.Matrix4().makeBasis(axisU.clone().normalize(),UP,w).scale(new THREE.Vector3(len,height,depth)).setPosition(center)
-    this.add(key,BOX,m,tint,shade)
+    // Only tagged frames touch both opposing reveals. Do not remove exposed ends.
+    const box=frameEnds.has(this)?(len>height?NO_X_ENDS:NO_Y_ENDS):BOX
+    this.add(key,box,m,tint,shade)
   }
   /** Quad from four Three-space corners (counter-clockwise seen from the front). */
   quad(key:MatKey,p0:THREE.Vector3,p1:THREE.Vector3,p2:THREE.Vector3,p3:THREE.Vector3,tint:string|THREE.Color,shade:Shade='wall',unitUV=false){
@@ -120,3 +123,12 @@ export class Kit{
   }
 }
 const BOX=new THREE.BoxGeometry(1,1,1)
+
+function withoutEnds(axis:'x'|'y'){
+  const g=BOX.clone(),indices:number[]=[]
+  const n=g.getAttribute('normal')
+  for(const i of BOX.index!.array)if((axis==='x'?n.getX(i):n.getY(i))===0)indices.push(i)
+  g.setIndex(indices)
+  return g
+}
+const NO_X_ENDS=withoutEnds('x'),NO_Y_ENDS=withoutEnds('y')

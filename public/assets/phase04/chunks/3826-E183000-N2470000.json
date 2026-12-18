@@ -1,0 +1,837 @@
+{
+  "$type": "SceneChunkIndex",
+  "schemaVersion": 1,
+  "tileId": "3826-E183000-N2470000",
+  "crs": "EPSG:3826",
+  "tileOrigin": [
+    183000,
+    2470000
+  ],
+  "tileSizeM": [
+    1000,
+    1000
+  ],
+  "grid": {
+    "detailSizeM": 125,
+    "groupSizeM": 250,
+    "anchor": [
+      0,
+      0
+    ]
+  },
+  "ownership": "footprint-area-centroid, absolute EPSG:3826 rounded to 1 mm, half-open cells",
+  "source": {
+    "path": "public/assets/scenes/liu-qiu/3826-E183000-N2470000.json",
+    "buildingsSha256": "34bc6aea190c3e09363cc95f2ff7f13dc7888c073e749d3305b74af739a62827",
+    "buildings": 110,
+    "duplicateIds": [],
+    "wholeBuildingsPath": "public/assets/scenes/liu-qiu.catalog.json",
+    "fragmentsOwnedByWholeRing": 12
+  },
+  "generator": "scripts/phase04c/export-chunks.mjs@1",
+  "cost": {
+    "trianglesPerBuilding": 3010,
+    "buildMsPerBuilding": 6.5,
+    "drawCallsPerChunk": 15,
+    "source": "artifacts/phase04c/04c-b/load-stages.json (phase04b-tile, harbor)"
+  },
+  "radii": {
+    "nearLoadM": 150,
+    "nearUnloadM": 200,
+    "midLoadM": 400,
+    "midUnloadM": 480,
+    "lookaheadS": 2.5,
+    "minDwellS": 3
+  },
+  "budgets": {
+    "chunk": {
+      "triangles": 160000,
+      "drawCalls": 16,
+      "buildMs": 300
+    },
+    "frame": {
+      "buildMsMoving": 4,
+      "buildMsIdle": 8,
+      "attachPerFrame": 1,
+      "textureUploadsPerFrame": 2,
+      "textureUploadBytesPerFrame": 4194304
+    },
+    "scene": {
+      "nearTriangles": 900000,
+      "drawCalls": 300,
+      "gpuTextureMB": 256
+    }
+  },
+  "chunks": [
+    {
+      "chunkId": "3826-c125-E183375-N2470000",
+      "level": "detail",
+      "groupId": "3826-c250-E183250-N2470000",
+      "cell": [
+        183375,
+        2470000,
+        183500,
+        2470125
+      ],
+      "cellLocal": [
+        375,
+        0,
+        500,
+        125
+      ],
+      "visualBoundsLocal": [
+        419.59,
+        19.63,
+        433.05,
+        33.39
+      ],
+      "buildings": [
+        "osm:way:1187640133"
+      ],
+      "counts": {
+        "buildings": 1
+      },
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183375-N2470125",
+      "level": "detail",
+      "groupId": "3826-c250-E183250-N2470000",
+      "cell": [
+        183375,
+        2470125,
+        183500,
+        2470250
+      ],
+      "cellLocal": [
+        375,
+        125,
+        500,
+        250
+      ],
+      "visualBoundsLocal": [
+        471.18,
+        188.56,
+        505.12,
+        217.81
+      ],
+      "buildings": [
+        "osm:way:1268710201",
+        "osm:way:1268710202"
+      ],
+      "counts": {
+        "buildings": 2
+      },
+      "estimate": {
+        "triangles": 6020,
+        "buildMs": 13,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183500-N2470000",
+      "level": "detail",
+      "groupId": "3826-c250-E183500-N2470000",
+      "cell": [
+        183500,
+        2470000,
+        183625,
+        2470125
+      ],
+      "cellLocal": [
+        500,
+        0,
+        625,
+        125
+      ],
+      "visualBoundsLocal": [
+        525.85,
+        81.26,
+        554.99,
+        102.32
+      ],
+      "buildings": [
+        "osm:way:1223199323"
+      ],
+      "counts": {
+        "buildings": 1
+      },
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183500-N2470125",
+      "level": "detail",
+      "groupId": "3826-c250-E183500-N2470000",
+      "cell": [
+        183500,
+        2470125,
+        183625,
+        2470250
+      ],
+      "cellLocal": [
+        500,
+        125,
+        625,
+        250
+      ],
+      "visualBoundsLocal": [
+        501.07,
+        113.19,
+        632.07,
+        191.85
+      ],
+      "buildings": [
+        "osm:way:1223190711",
+        "osm:way:1223190712",
+        "osm:way:1223190713",
+        "osm:way:1268710199"
+      ],
+      "counts": {
+        "buildings": 4
+      },
+      "estimate": {
+        "triangles": 12040,
+        "buildMs": 26,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183625-N2470000",
+      "level": "detail",
+      "groupId": "3826-c250-E183500-N2470000",
+      "cell": [
+        183625,
+        2470000,
+        183750,
+        2470125
+      ],
+      "cellLocal": [
+        625,
+        0,
+        750,
+        125
+      ],
+      "visualBoundsLocal": [
+        674.98,
+        82.5,
+        721.65,
+        154.74
+      ],
+      "buildings": [
+        "osm:way:1223199341",
+        "osm:way:1223199342"
+      ],
+      "counts": {
+        "buildings": 2
+      },
+      "estimate": {
+        "triangles": 6020,
+        "buildMs": 13,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183625-N2470125",
+      "level": "detail",
+      "groupId": "3826-c250-E183500-N2470000",
+      "cell": [
+        183625,
+        2470125,
+        183750,
+        2470250
+      ],
+      "cellLocal": [
+        625,
+        125,
+        750,
+        250
+      ],
+      "visualBoundsLocal": [
+        630.37,
+        152.08,
+        761.24,
+        216.03
+      ],
+      "buildings": [
+        "osm:way:1223147484",
+        "osm:way:1223147486",
+        "osm:way:1223147487",
+        "osm:way:1223190715",
+        "osm:way:1223190716",
+        "osm:way:1223190717",
+        "osm:way:1223190718"
+      ],
+      "counts": {
+        "buildings": 7
+      },
+      "estimate": {
+        "triangles": 21070,
+        "buildMs": 46,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183625-N2470250",
+      "level": "detail",
+      "groupId": "3826-c250-E183500-N2470250",
+      "cell": [
+        183625,
+        2470250,
+        183750,
+        2470375
+      ],
+      "cellLocal": [
+        625,
+        250,
+        750,
+        375
+      ],
+      "visualBoundsLocal": [
+        618.34,
+        262.42,
+        757.14,
+        371.07
+      ],
+      "buildings": [
+        "osm:way:1223128587",
+        "osm:way:1223128588",
+        "osm:way:1223128589",
+        "osm:way:1223190714",
+        "osm:way:1223190719"
+      ],
+      "counts": {
+        "buildings": 5
+      },
+      "estimate": {
+        "triangles": 15050,
+        "buildMs": 33,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183750-N2469875",
+      "level": "detail",
+      "groupId": "3826-c250-E183750-N2469750",
+      "cell": [
+        183750,
+        2469875,
+        183875,
+        2470000
+      ],
+      "cellLocal": [
+        750,
+        -125,
+        875,
+        0
+      ],
+      "visualBoundsLocal": [
+        822.23,
+        -2,
+        839.12,
+        10.26
+      ],
+      "buildings": [
+        "osm:way:1223199325"
+      ],
+      "counts": {
+        "buildings": 1
+      },
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183750-N2470000",
+      "level": "detail",
+      "groupId": "3826-c250-E183750-N2470000",
+      "cell": [
+        183750,
+        2470000,
+        183875,
+        2470125
+      ],
+      "cellLocal": [
+        750,
+        0,
+        875,
+        125
+      ],
+      "visualBoundsLocal": [
+        774.31,
+        -2,
+        892.23,
+        141.49
+      ],
+      "buildings": [
+        "osm:way:1223147475",
+        "osm:way:1223199315",
+        "osm:way:1223199316",
+        "osm:way:1223199317",
+        "osm:way:1223199318",
+        "osm:way:1223199319",
+        "osm:way:1223199320",
+        "osm:way:1223199321",
+        "osm:way:1223199324",
+        "osm:way:1223199332",
+        "osm:way:1223199333",
+        "osm:way:1223199334",
+        "osm:way:1223199338"
+      ],
+      "counts": {
+        "buildings": 13
+      },
+      "estimate": {
+        "triangles": 39130,
+        "buildMs": 85,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183750-N2470125",
+      "level": "detail",
+      "groupId": "3826-c250-E183750-N2470000",
+      "cell": [
+        183750,
+        2470125,
+        183875,
+        2470250
+      ],
+      "cellLocal": [
+        750,
+        125,
+        875,
+        250
+      ],
+      "visualBoundsLocal": [
+        757.67,
+        125.05,
+        879.15,
+        251.44
+      ],
+      "buildings": [
+        "osm:way:1223147477",
+        "osm:way:1223147483",
+        "osm:way:1223147485",
+        "osm:way:1223147488",
+        "osm:way:1223147489",
+        "osm:way:1223147502",
+        "osm:way:1223147508"
+      ],
+      "counts": {
+        "buildings": 7
+      },
+      "estimate": {
+        "triangles": 21070,
+        "buildMs": 46,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183750-N2470250",
+      "level": "detail",
+      "groupId": "3826-c250-E183750-N2470250",
+      "cell": [
+        183750,
+        2470250,
+        183875,
+        2470375
+      ],
+      "cellLocal": [
+        750,
+        250,
+        875,
+        375
+      ],
+      "visualBoundsLocal": [
+        753.17,
+        246.34,
+        866.94,
+        339.85
+      ],
+      "buildings": [
+        "osm:way:1223128574",
+        "osm:way:1223128575",
+        "osm:way:1223128576",
+        "osm:way:1223128577",
+        "osm:way:1223128584",
+        "osm:way:1223128585",
+        "osm:way:1223128586",
+        "osm:way:1223128590",
+        "osm:way:1223128591",
+        "osm:way:1223128592"
+      ],
+      "counts": {
+        "buildings": 10
+      },
+      "estimate": {
+        "triangles": 30100,
+        "buildMs": 65,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183750-N2470375",
+      "level": "detail",
+      "groupId": "3826-c250-E183750-N2470250",
+      "cell": [
+        183750,
+        2470375,
+        183875,
+        2470500
+      ],
+      "cellLocal": [
+        750,
+        375,
+        875,
+        500
+      ],
+      "visualBoundsLocal": [
+        806.64,
+        464.6,
+        822.76,
+        474.27
+      ],
+      "buildings": [
+        "osm:way:1268710180"
+      ],
+      "counts": {
+        "buildings": 1
+      },
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183875-N2470000",
+      "level": "detail",
+      "groupId": "3826-c250-E183750-N2470000",
+      "cell": [
+        183875,
+        2470000,
+        184000,
+        2470125
+      ],
+      "cellLocal": [
+        875,
+        0,
+        1000,
+        125
+      ],
+      "visualBoundsLocal": [
+        875.18,
+        -2,
+        1002,
+        135.34
+      ],
+      "buildings": [
+        "osm:way:1223199299",
+        "osm:way:1223199300",
+        "osm:way:1223199301",
+        "osm:way:1223199302",
+        "osm:way:1223199303",
+        "osm:way:1223199304",
+        "osm:way:1223199305",
+        "osm:way:1223199306",
+        "osm:way:1223199307",
+        "osm:way:1223199312",
+        "osm:way:1223199313",
+        "osm:way:1223199314",
+        "osm:way:1223199322",
+        "osm:way:1223199328",
+        "osm:way:1223199329",
+        "osm:way:1223199330",
+        "osm:way:1223199331"
+      ],
+      "counts": {
+        "buildings": 17
+      },
+      "estimate": {
+        "triangles": 51170,
+        "buildMs": 111,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183875-N2470125",
+      "level": "detail",
+      "groupId": "3826-c250-E183750-N2470000",
+      "cell": [
+        183875,
+        2470125,
+        184000,
+        2470250
+      ],
+      "cellLocal": [
+        875,
+        125,
+        1000,
+        250
+      ],
+      "visualBoundsLocal": [
+        870.76,
+        125.86,
+        1002,
+        256.56
+      ],
+      "buildings": [
+        "osm:way:1223128561",
+        "osm:way:1223128569",
+        "osm:way:1223128570",
+        "osm:way:1223128571",
+        "osm:way:1223147476",
+        "osm:way:1223147478",
+        "osm:way:1223147482",
+        "osm:way:1223147490",
+        "osm:way:1223147493",
+        "osm:way:1223147494",
+        "osm:way:1223147498",
+        "osm:way:1223147499",
+        "osm:way:1223147500",
+        "osm:way:1223147501",
+        "osm:way:1223147503",
+        "osm:way:1223147504",
+        "osm:way:1223147505",
+        "osm:way:1223147506",
+        "osm:way:1223147507"
+      ],
+      "counts": {
+        "buildings": 19
+      },
+      "estimate": {
+        "triangles": 57190,
+        "buildMs": 124,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183875-N2470250",
+      "level": "detail",
+      "groupId": "3826-c250-E183750-N2470250",
+      "cell": [
+        183875,
+        2470250,
+        184000,
+        2470375
+      ],
+      "cellLocal": [
+        875,
+        250,
+        1000,
+        375
+      ],
+      "visualBoundsLocal": [
+        883.29,
+        243.92,
+        1002,
+        385.2
+      ],
+      "buildings": [
+        "osm:way:1223122149",
+        "osm:way:1223122150",
+        "osm:way:1223122152",
+        "osm:way:1223122154",
+        "osm:way:1223122155",
+        "osm:way:1223128563",
+        "osm:way:1223128572",
+        "osm:way:1223128573",
+        "osm:way:1223128578",
+        "osm:way:1223128579",
+        "osm:way:1223128580",
+        "osm:way:1223128581",
+        "osm:way:1223128582",
+        "osm:way:1223128583",
+        "osm:way:1223128593"
+      ],
+      "counts": {
+        "buildings": 15
+      },
+      "estimate": {
+        "triangles": 45150,
+        "buildMs": 98,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E183875-N2470375",
+      "level": "detail",
+      "groupId": "3826-c250-E183750-N2470250",
+      "cell": [
+        183875,
+        2470375,
+        184000,
+        2470500
+      ],
+      "cellLocal": [
+        875,
+        375,
+        1000,
+        500
+      ],
+      "visualBoundsLocal": [
+        955.82,
+        368.89,
+        994.87,
+        418.81
+      ],
+      "buildings": [
+        "osm:way:1223122156"
+      ],
+      "counts": {
+        "buildings": 1
+      },
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E184000-N2470000",
+      "level": "detail",
+      "groupId": "3826-c250-E184000-N2470000",
+      "cell": [
+        184000,
+        2470000,
+        184125,
+        2470125
+      ],
+      "cellLocal": [
+        1000,
+        0,
+        1125,
+        125
+      ],
+      "visualBoundsLocal": [
+        986.36,
+        86.44,
+        1002,
+        113.8
+      ],
+      "buildings": [
+        "osm:way:1223199631"
+      ],
+      "counts": {
+        "buildings": 1
+      },
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E184000-N2470125",
+      "level": "detail",
+      "groupId": "3826-c250-E184000-N2470000",
+      "cell": [
+        184000,
+        2470125,
+        184125,
+        2470250
+      ],
+      "cellLocal": [
+        1000,
+        125,
+        1125,
+        250
+      ],
+      "visualBoundsLocal": [
+        991.37,
+        179.45,
+        1002,
+        194.54
+      ],
+      "buildings": [
+        "osm:way:1223147492"
+      ],
+      "counts": {
+        "buildings": 1
+      },
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E184000-N2470250",
+      "level": "detail",
+      "groupId": "3826-c250-E184000-N2470250",
+      "cell": [
+        184000,
+        2470250,
+        184125,
+        2470375
+      ],
+      "cellLocal": [
+        1000,
+        250,
+        1125,
+        375
+      ],
+      "visualBoundsLocal": [
+        980.04,
+        256.11,
+        1002,
+        273.19
+      ],
+      "buildings": [
+        "osm:way:1223128564"
+      ],
+      "counts": {
+        "buildings": 1
+      },
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      }
+    },
+    {
+      "chunkId": "3826-c125-E184000-N2470375",
+      "level": "detail",
+      "groupId": "3826-c250-E184000-N2470250",
+      "cell": [
+        184000,
+        2470375,
+        184125,
+        2470500
+      ],
+      "cellLocal": [
+        1000,
+        375,
+        1125,
+        500
+      ],
+      "visualBoundsLocal": [
+        993.51,
+        382.58,
+        1002,
+        411.69
+      ],
+      "buildings": [
+        "osm:way:1223122158"
+      ],
+      "counts": {
+        "buildings": 1
+      },
+      "estimate": {
+        "triangles": 3010,
+        "buildMs": 7,
+        "drawCalls": 15
+      }
+    }
+  ]
+}
