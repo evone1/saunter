@@ -1,3 +1,4 @@
+import {facadeSockets} from './pilotSockets'
 import * as THREE from 'three'
 import {parts as levels,reduced} from '../phase04b/levels'
 import {Kit} from '../phase04b/kit'
@@ -7,7 +8,7 @@ import {paintings} from '../phase04b/paint'
 import type {StyleProfile} from '../phase04b/types'
 import type {FacadeAtlas} from '../environmentAssets'
 
-export type Job={door:boolean;current:boolean;finish:boolean;mask:boolean;trim:boolean;geometry:boolean;mergeMetal:boolean;inputs:BuildInput[];style:StyleProfile;keys:string[];windows:FacadeAtlas['cells']}
+export type Job={pilotModules?:Record<string,string[]>;door:boolean;current:boolean;finish:boolean;mask:boolean;trim:boolean;geometry:boolean;mergeMetal:boolean;inputs:BuildInput[];style:StyleProfile;keys:string[];windows:FacadeAtlas['cells']}
 export type Batch={ranges:[number,number,number][];key:string;sphere:number[];attributes:Record<string,Float32Array>}
 export type Reply={bounds:number[][];batches:Batch[];failed:number[];ms:number}
 self.onmessage=({data}:MessageEvent<Job>)=>{
@@ -25,6 +26,8 @@ self.onmessage=({data}:MessageEvent<Job>)=>{
   for(const [i,input] of inputs.entries()){
     const kit=new Kit(style),low=new Kit(style)
     const split=data.trim&&input.recipe.module!=='temple'?{close:new Kit(style),mid:new Kit(style)}:undefined
+    const sockets=data.pilotModules?.[input.recipe.geographicFeatureId]
+    if(sockets)facadeSockets.set(kit,new Set(sockets))
     if(split)levels.set(kit,split)
     if(data.geometry){reduced.add(kit);if(split)reduced.add(split.close)}
     try{

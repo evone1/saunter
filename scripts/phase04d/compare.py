@@ -27,7 +27,9 @@ for key in ('setup','overviewSettings'):
             raise ValueError(f'{key} {field} differs')
 keys = set(a) - {'setup','overviewSettings','placement'}
 required = {'C2','C3','C4','C5','C6','C6-layers','C7'} if pilot else set()
-if set(a)!=set(b) or (pilot and (not required<=keys or len(keys & {'C1','C1-reference'})!=1)) or (not pilot and len(keys)<10):
+diagnostics={'C6-classes','C6-evidence','C6-ids','C6-visible'}
+keys-=diagnostics
+if (set(a)-diagnostics)!=(set(b)-diagnostics) or (pilot and (not required<=keys or len(keys & {'C1','C1-reference'})!=1)) or (not pilot and len(keys)<10):
     raise ValueError('Missing views')
 for key in keys:
     fields = ('position','quaternion','fov','near','far','overview','phase')

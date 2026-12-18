@@ -1,19 +1,20 @@
 import {openTab,BASE,wait,writeJSON} from '../phase04a/cdp.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const focus=process.argv[2]
+const pilot=process.argv[2]==='d2'
+const focus=pilot?undefined:process.argv[2]
 if(focus)assert(['split','whole','reuse'].includes(focus))
-const dir=focus?'artifacts/phase04c/04c-f-final/close/'+focus+'/':(process.env.F_FINAL?(['close','release'].includes(process.env.F_FINAL)?'artifacts/phase04c/04c-f-final/'+process.env.F_FINAL+'/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'cost/':'artifacts/phase04c/04c-f-next/cost/')
+const dir=pilot?'artifacts/phase04d/d2-check/cost/':focus?'artifacts/phase04c/04c-f-final/close/'+focus+'/':(process.env.F_FINAL?(['close','release'].includes(process.env.F_FINAL)?'artifacts/phase04c/04c-f-final/'+process.env.F_FINAL+'/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'cost/':'artifacts/phase04c/04c-f-next/cost/')
 const tiles=fs.readdirSync('public/assets/phase04/chunks').filter(f=>f.endsWith('.json')).sort().reverse()
 for(const f of tiles){
-  if(focus&&!f.startsWith('3826-E186000-N2472000'))continue
+  if((pilot||focus)&&!f.startsWith('3826-E186000-N2472000'))continue
   const path=dir+f,tile=f.slice(0,-5)
   if(fs.existsSync(path)&&JSON.parse(fs.readFileSync(path)).complete)continue
   const t=await openTab({width:1440,height:900})
   const data={tile,painted:tile==='3826-E186000-N2472000',errors:t.errors,rows:[]}
   const save=()=>writeJSON(path,data)
   try{
-    await t.navigate(BASE+'?phase04b=tile&phase04c-stream=on&phase04e=on'+(focus==='split'?'&close-buffers=on':''))
+    await t.navigate(BASE+'?phase04b=tile&phase04c-stream=on&phase04e=on'+(pilot?'&phase04d=pilot':'')+(focus==='split'?'&close-buffers=on':''))
     await t.run("app.enterGridById('"+tile+"');true")
     await t.until('window.__saunterLoad?.status==="ready"&&!!document.querySelector(".grid-view-switch")',180000)
     await t.run('document.querySelector(".grid-view-switch button:last-child").click();true')

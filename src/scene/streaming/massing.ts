@@ -4,7 +4,7 @@ import type {SceneChunkIndex} from './types'
 
 // One permanent proxy per footprint, batched by owner. A failed building can
 // keep its own index range even while the rest of the cell shows detail.
-export function createMassing(index:SceneChunkIndex,structure:Structure){
+export function createMassing(index:SceneChunkIndex,structure:Structure,pilot?:ReadonlySet<string>){
   const group=new THREE.Group()
   group.name='SceneChunk massing'
   const mat=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.96})
@@ -18,16 +18,24 @@ export function createMassing(index:SceneChunkIndex,structure:Structure){
       const b=byId.get(id)!
       const start=pos.length/3,top=b.base+b.height
       const ring=b.ring.map(([x,n])=>new THREE.Vector2(x,n))
+      const styled=pilot?.has(id)
+      const roof=new THREE.Color(b.roof==='flat'?'#ada799':'#9e6653')
       const tint=new THREE.Color(['#e3d8c6','#d9d6ce','#e3ded3','#d4c6b7'][b.id%4])
-      function vertex(i:number,y:number,f:number){
+      function vertex(i:number,y:number,f:number,color=tint){
         pos.push(ring[i].x,y,-ring[i].y)
-        colors.push(tint.r*f,tint.g*f,tint.b*f)
+        colors.push(color.r*f,color.g*f,color.b*f)
       }
       for(let i=0;i<ring.length;i++){
         const j=(i+1)%ring.length
+        if(styled){
+          const heights=[b.foundation,top-.37,top-.13,top]
+          for(let s=0;s<3;s++)for(const [k,y] of [[i,0],[j,0],[j,1],[i,0],[j,1],[i,1]])
+            vertex(k,heights[s+y],s===1?.59:s===2?.9:.76+y*.12)
+          continue
+        }
         for(const [k,y] of [[i,0],[j,0],[j,1],[i,0],[j,1],[i,1]])vertex(k,y?top:b.foundation,y?1:.77)
       }
-      for(const face of THREE.ShapeUtils.triangulateShape(ring,[]))for(const k of face)vertex(k,top,.84)
+      for(const face of THREE.ShapeUtils.triangulateShape(ring,[]))for(const k of face)vertex(k,top,.84,styled?roof:tint)
       ranges.set(id,[start,pos.length/3])
     }
     const g=new THREE.BufferGeometry()

@@ -1,3 +1,4 @@
+import {bracket,facadeSockets} from '../streaming/pilotSockets'
 // Phase 04B modular building generator (townhouse / shophouse / guesthouse / bungalow / shed / open shelter).
 // Geometry follows the GIS footprint exactly; all appearance choices come from the BuildingRecipe.
 import * as THREE from 'three'
@@ -44,7 +45,7 @@ export function wallWithHoles(kit:Kit,key:MatKey,e:Edge,y0:number,y1:number,hole
 
 /** Fill one opening: reveals, frame, glass / door / shutter, sill, optional grille. */
 function fillHole(kit:Kit,e:Edge,h:Hole,r:Recipe,random:Random,offset=0){
-  const pal=r.palette.value, depth=h.kind==='open'?.0:.2
+  const pal=r.palette.value, depth=h.kind==='open'?0:facadeSockets.has(kit)?.29:.2
   const P=(u:number,y:number,o:number)=>{const p=along(e,u,offset+o);return v3(p[0],p[1],y)}
   // reveals (inward)
   const rev=pal.trim
@@ -55,6 +56,14 @@ function fillHole(kit:Kit,e:Edge,h:Hole,r:Recipe,random:Random,offset=0){
   const w=h.r-h.l,ht=h.t-h.b,mid=(h.l+h.r)/2,ax=axis3(e)
   const center=(u:number,y:number,o:number)=>P(u,y,o)
   const inner=-depth+.04
+  if(facadeSockets.get(kit)?.has('window-frame-v1')&&h.kind!=='open'){
+    const edge=pal.trim
+    const foot=h.kind==='window'?h.b-.04:h.b+.04
+    kit.box('metal',P(mid,h.t+.05,.066),ax,w+.23,.10,.22,edge,'flat')
+    for(const l of [h.l-.038,h.r+.038])
+      kit.box('metal',P(l,(foot+h.t)/2,.027),ax,.076,h.t-foot,.074,'#ae9c84','flat')
+    if(h.kind==='window')kit.box('metal',P(mid,h.t+.14,.20),ax,w+.33,.046,.48,'#62837c','flat')
+  }
   if(h.kind==='window'||h.kind==='glazing'||h.kind==='balcony-door'){
     const split=parts.get(kit)
     const current=paintings.get(kit.style)?.near.has('window-v2')
@@ -283,8 +292,22 @@ export function buildTownhouse(kit:Kit,low:Kit,input:BuildInput){
     for(const e of edges){
       const rl=role(e.index)
       const holes=planOpenings(e,rl,s,s===0?input.base:y0,y1,r,random,balconies.has(s),!!arcade)
+      const extra:Hole[]=[]
+      if(s===0&&rl==='front'&&!input.party[e.index]&&facadeSockets.get(kit)?.has('window-frame-v1')&&e.len>7){
+        for(let u=1.65;u<e.len-1.3;u+=3.0){
+          if(!holes.some(h=>h.l<u+1.03&&h.r>u-1.03)){
+            const h:Hole={l:u-.75,r:u+.75,b:input.base+.9,t:input.base+2.3,kind:'window',grille:true}
+            extra.push(h);holes.push(h)
+          }
+        }
+      }
+      if(rl==='front'&&facadeSockets.get(kit)?.has('eave-trim-v1')){
+        const p=along(e,e.len/2,.13)
+        kit.box('metal',v3(...p,y1-.15),axis3(e),e.len,.11,.31,pal.trim,'flat')
+        kit.box('metal',v3(...p,y1-.24),axis3(e),e.len,.055,.27,'#846f5e','flat')
+      }
       wallWithHoles(kit,key,e,y0,y1,holes,pal.wall)
-      for(const h of holes)fillHole(kit,e,h,r,random)
+      for(const h of holes)fillHole(kit,e,h,r,extra.includes(h)?rng(r.seed+Math.round(h.l*100)):random)
       // pipes and AC on side walls
       if(rl==='side'&&s===S-1&&r.pipes.value&&e.len>2&&random()<.5){
         const u=random()<.5?.25:e.len-.25,p=along(e,u,.12),g=new THREE.CylinderGeometry(.05,.05,top-input.base,6)
@@ -323,6 +346,10 @@ export function buildTownhouse(kit:Kit,low:Kit,input:BuildInput){
       if(s>=S)continue
       const y=input.base+gH+(s-1)*sH
       const L=e.len-.5, m=along(e,e.len/2,d/2),ax=axis3(e)
+      if(facadeSockets.get(kit)?.has('balcony-rail-v1')){
+        const p=along(e,e.len/2,d)
+        kit.box('metal',v3(...p,y-.14),ax,L+.04,.14,.12,'#bea98b','flat')
+      }
       kit.box('concrete',v3(m[0],m[1],y-.07),ax,L,.16,d,pal.trim,'flat')
       kit.quad('concrete',v3(...along(e,.25+L,d),y-.15),v3(...along(e,.25,d),y-.15),v3(...along(e,.25,0),y-.15),v3(...along(e,.25+L,0),y-.15),shade(pal.trim,.85),'soffit')
       const o=along(e,e.len/2,d-.05)
@@ -439,6 +466,10 @@ export function buildShelter(kit:Kit,low:Kit,input:BuildInput){
   for(let i=0;i<nu;i++)for(const s of [-1,1]){
     const p=C(-hl+2*hl*i/(nu-1),s*hw)
     kit.box(temple?(paintings.has(kit.style)?'ornament':'plaster'):'metal',v3(p[0],p[1],(input.foundation+h)/2),ax,.22,h-input.foundation,.22,post,'flat')
+    if(temple&&facadeSockets.get(kit)?.has('temple-bracket-v1')){
+      bracket(kit,v3(...p,h-.78),ax)
+      kit.box('metal',v3(...p,h-.85),ax,.29,.13,.30,'#bd8845','flat')
+    }
     const foot=paintings.has(kit.style)?Math.max(.2,input.base+.2-input.foundation):.2
     kit.box('stone',v3(p[0],p[1],input.base+.2-foot/2),ax,.36,foot,.36,'#a7a39a','flat')
   }

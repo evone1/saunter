@@ -67,7 +67,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const dev=import.meta.env.DEV?new URLSearchParams(location.search):new URLSearchParams()
   const demo=dev.get('phase04d')==='pilot'&&tileId==='3826-E186000-N2472000'
   const blockModule=demo?import('./streaming/pilotBlock'):undefined
-  const loadingBlock=blockModule?.then(m=>m.loadBlock(lifetime.signal)).catch(error=>{console.warn('04D fallback',error)})
+  const loadingBlock=blockModule?.then(m=>m.loadBlock(lifetime.signal)).catch(error=>{console.warn('04D fallback',error);return undefined})
   const streamRequested=demo||dev.get('phase04b')==='tile'&&dev.get('phase04c-stream')==='on'
   const pendingIndex=streamRequested?loadIndex(tileId,lifetime.signal):undefined
   const qualityName=dev.get('vegetation-quality')
@@ -223,13 +223,13 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const disposePaint=paintedPilot&&phase04b?
     await loadPaint(phase04b.style,materials.facadeAtlases.get('window-atlas')):undefined
   const massStart=performance.now()
-  const massing=index?createMassing(index,structure):undefined
+  const massing=index?createMassing(index,structure,block?.ids):undefined
   measure('massing',massStart)
   const detailRoot=new THREE.Group()
   detailRoot.name='SceneChunk detail'
   if(massing)root.add(massing.group,detailRoot)
   const built=massing?buildingBuilder(geography,structure,materials,streamPaint,massing.failed,lifetime.signal,
-    dev.get('chunk-failure')==='on',pilot):undefined
+    dev.get('chunk-failure')==='on',pilot,block):undefined
   const streaming=index&&massing&&built?createChunkStreamer({index,root:detailRoot,massing,builders:[built.builder],
     resources:createCache(30),signal:lifetime.signal,prepare:(o,signal)=>hooks.prepareChunk?.(o,signal)??Promise.resolve()}):undefined
   const architecture=buildArchitecture(root,structure,materials,assets,overrides,appearances,

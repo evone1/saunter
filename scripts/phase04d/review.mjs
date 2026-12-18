@@ -154,11 +154,11 @@ async function views(){
       const oldSize=[r.domElement.width,r.domElement.height],oldDpr=r.getPixelRatio()
       const hidden=[]
       const block=g.pilotBlock
-      const pass={classes:1,evidence:2,ids:3}[mode]
+      const pass={classes:1,evidence:2,ids:3,visible:4}[mode]
       if(pass){
         if(!block)throw Error('No active 04D surface')
         block.mode.value=pass
-        block.mesh.material.depthTest=false
+        block.mesh.material.depthTest=pass===4
         block.mesh.renderOrder=9999
       }
       sc.player.visible=actor
@@ -181,6 +181,18 @@ async function views(){
       if(!ortho)g.update(18,camera,overview)
       const swapped=[],counts={}
       try{
+        if(pass===4)g.root.traverseVisible(o=>{
+          if(!o.isMesh||o===block.mesh)return
+          const id=o.name.startsWith('DEM surface')?254:o.name.startsWith('Joined GIS road')?3:253
+          const m=new Standard({side:o.material.side})
+          m.customProgramCacheKey=()=>String(id)
+          m.onBeforeCompile=s=>{
+            s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',
+              'gl_FragColor=vec4('+id+'.0/255.,0.,0.,1.);return;')
+          }
+          swapped.push([o,o.material])
+          o.material=m
+        })
         if(mode&&!pass)g.root.traverseVisible(o=>{
           if(!o.isMesh||Array.isArray(o.material))return
           const color=debug(mode,o)
@@ -190,7 +202,7 @@ async function views(){
           o.material=new Standard({color:0,emissive:color,toneMapped:false,fog:false,side:o.material.side})
         })
         r.render(sc.scene,camera)
-        return {jpg:r.domElement.toDataURL(mode==='ids'?'image/png':'image/jpeg',.94),position:camera.position.toArray(),
+        return {jpg:r.domElement.toDataURL((mode==='ids'||mode==='visible')?'image/png':'image/jpeg',.94),position:camera.position.toArray(),
           resolution:[r.domElement.width,r.domElement.height],projection:camera.projectionMatrix.toArray(),
           actor:actor?sc.player.position.toArray():null,angle:actor?sc.cameraYaw:null,distance:actor?sc.cameraDistance:null,
           quaternion:camera.quaternion.toArray(),fov:camera.fov??null,near:camera.near,far:camera.far,calls:r.info.render.calls,
@@ -227,7 +239,7 @@ async function views(){
     overview:{cam:[900,100,1080],tgt:[500,500,0],fov:55,absolute:true,overview:true}
   }
   for(const [id,pose] of Object.entries(poses)){
-    const modes=id==='C6'?(variant==='pilot'?['','layers','classes','evidence','ids']:['','layers']):id==='distance'?['','layers','lod','batches']:id==='overview'?['','layers','lod']:['']
+    const modes=id==='C6'?(variant==='pilot'?['','layers','classes','evidence','ids','visible']:['','layers']):id==='distance'?['','layers','lod','batches']:id==='overview'?['','layers','lod']:['']
     for(const view of modes){
       if((id==='overview'||id==='C5')&&!view){
         await run("document.querySelector('.grid-view-switch button:first-child').click();true")
@@ -244,7 +256,7 @@ async function views(){
       }
       const name=id+(view?'-'+view:'')
       const {jpg,...info}=await run('captureReview('+JSON.stringify(pose)+','+JSON.stringify(view)+')')
-      fs.writeFileSync(dir+name+(view==='ids'?'.png':'.jpg'),Buffer.from(jpg.split(',')[1],'base64'))
+      fs.writeFileSync(dir+name+((view==='ids'||view==='visible')?'.png':'.jpg'),Buffer.from(jpg.split(',')[1],'base64'))
       save(name,{pose,...info})
     }
   }

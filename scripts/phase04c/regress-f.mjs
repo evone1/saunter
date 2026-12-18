@@ -1,7 +1,8 @@
 // Keep the existing acceptance scripts and their archived results unchanged.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const out=process.env.INTEGRATION_04C==='1'?'artifacts/phase04d/integration/':(process.env.F_NEXT?(process.env.F_FINAL?(['close','release'].includes(process.env.F_FINAL)?'artifacts/phase04c/04c-f-final/'+process.env.F_FINAL+'/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/'):'artifacts/phase04c/04c-f/')
+const d2=process.env.PILOT_04D==='1'
+const out=d2?'artifacts/phase04d/d2-check/':process.env.INTEGRATION_04C==='1'?'artifacts/phase04d/integration/':(process.env.F_NEXT?(process.env.F_FINAL?(['close','release'].includes(process.env.F_FINAL)?'artifacts/phase04c/04c-f-final/'+process.env.F_FINAL+'/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/'):'artifacts/phase04c/04c-f/')
 const port=process.env.SAUNTER_CDP_PORT??'9253'
 const base=process.env.SAUNTER_DEV_URL??'http://127.0.0.1:5183/'
 const read=f=>fs.readFileSync('scripts/phase04a/'+f,'utf8')
@@ -33,7 +34,7 @@ if(mode==='ui'||mode==='journal'){
       const {openTab,wait,writeJSON}=await import(data(cdp))
       const t=await openTab()
       try{
-        const url=base+'?phase04b=tile&phase04c-stream=on&phase04e=on'
+        const url=base+'?phase04b=tile&phase04c-stream=on&phase04e=on'+(d2?'&phase04d=pilot':'')
         await t.navigate(url)
         await t.run("app.enterGridById('3826-E186000-N2472000');true")
         await t.until('window.__saunterLoad?.status==="ready"&&!!document.querySelector(".grid-view-switch")',180000)
@@ -74,7 +75,7 @@ if(mode==='ui'||mode==='journal'){
 }else{
   assert(['official','stream'].includes(mode))
   const dir=out+'regression-'+mode
-  process.env.SAUNTER_DEV_URL=base+(mode==='stream'?'?phase04b=tile&phase04c-stream=on&phase04e=on':'')
+  process.env.SAUNTER_DEV_URL=base+(mode==='stream'?'?phase04b=tile&phase04c-stream=on&phase04e=on'+(d2?'&phase04d=pilot':''):'')
   const code=read('regress-phase03e4c.mjs').replace('i<120;i++','i<600;i++').replace("process.argv[2]??'9253'",JSON.stringify(port)).replaceAll('artifacts/phase04a/regress-03e4c',dir)
     .replace('return {tile:g.manifest.tileId,style:',"return {stream:!!g.streaming,owners:g.streaming?.index.chunks.length,tile:g.manifest.tileId,style:")
   await import(data(code))

@@ -18,13 +18,39 @@ async function checked(ref:{path:string;sha256:string},signal:AbortSignal){
   if(Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')!==ref.sha256)throw Error('Block hash mismatch')
   return b
 }
+// Canvas decoders truncate 16-bit greyscale. Decode the hash-pinned feature IDs
+// losslessly so adjacent plots of the same surface type cannot exchange props.
+async function featurePixels(buf:ArrayBuffer){
+  const view=new DataView(buf),parts:Uint8Array<ArrayBuffer>[]=[]
+  if(view.getUint32(16)!==400||view.getUint32(20)!==400||view.getUint16(24)!==4096||view.getUint8(28))throw Error('Feature format')
+  for(let i=8;i+12<=buf.byteLength;){
+    const n=view.getUint32(i)
+    if(view.getUint32(i+4)===0x49444154)parts.push(new Uint8Array(buf,i+8,n))
+    i+=n+12
+  }
+  const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('deflate'))
+  const bytes=new Uint8Array(await new Response(stream).arrayBuffer())
+  if(bytes.length!==400*801)throw Error('Feature scanlines')
+  const out=new Uint8Array(320000)
+  for(let row=0;row<400;row++){
+    const f=bytes[row*801]
+    if(f>4)throw Error('Feature filter')
+    for(let j=0;j<800;j++){
+      const k=row*800+j,a=j>=2?out[k-2]:0,b=row?out[k-800]:0,c=row&&j>=2?out[k-802]:0
+      const pa=Math.abs(b-c),pb=Math.abs(a-c),pc=Math.abs(a+b-2*c)
+      const paeth=pa<=pb&&pa<=pc?a:pb<=pc?b:c
+      out[k]=bytes[row*801+1+j]+(f===0?0:f===1?a:f===2?b:f===3?(a+b)>>1:paeth)
+    }
+  }
+  return new DataView(out.buffer)
+}
 export async function loadBlock(signal:AbortSignal){
   try{
     const json=(b:ArrayBuffer)=>JSON.parse(new TextDecoder().decode(b))
     const block:typeof recipe=json(await read(folder+'baisha-pilot-01.street-block.json',signal))
     if(block.schemaVersion!==1||block.blockId!=='liu-qiu/baisha-pilot-01'||block.crs!=='EPSG:3826')throw Error('Block version')
-    const [meta,png,profile]=await Promise.all([checked(block.surface.layer,signal),checked(block.surface.raster,signal),
-      read('/assets/phase04/region-profiles/taiwan-subtropical-island-v1.json',signal),checked(block.surface.features,signal)])
+    const [meta,png,profile,features]=await Promise.all([checked(block.surface.layer,signal),checked(block.surface.raster,signal),
+      read('/assets/phase04/region-profiles/taiwan-subtropical-island-v1.json',signal),checked(block.surface.features,signal).then(featurePixels)])
     const data:typeof layer=json(meta)
     const [w,s,e,n]=block.boundsEPSG3826
     if(data.schemaVersion!==1||data.blockId!==block.blockId||data.resolutionM!==.25||
@@ -45,7 +71,8 @@ export async function loadBlock(signal:AbortSignal){
     }
     const ids=new Set(block.buildings.filter(x=>!x.dataIssues.length).map(x=>x.featureId))
     const profileData:typeof region=json(profile)
-    return {block,data,pixels,x0,n1,sample,ids,profile:profileData}
+    const featureAt=(x:number,n:number)=>sample(x,n)?features.getUint16(2*(Math.floor((n1-n)*4)*400+Math.floor((x-x0)*4))):0
+    return {block,data,pixels,x0,n1,sample,ids,profile:profileData,featureAt}
   }catch(error){if(!signal.aborted)console.warn('04D pilot disabled',error)}
 }
 export type PilotBlock=NonNullable<Awaited<ReturnType<typeof loadBlock>>>
@@ -63,7 +90,7 @@ function overlay(source:T.BufferGeometry,x0:number,n1:number){
   g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.computeVertexNormals()
   return g
 }
-const palette=['ffffff','ffffff','ffffff','817e78','c3b8a5','bdb09d','655f52','928e84','d0b99e','c3b19a','aeaa9f',
+const palette=['ffffff','ffffff','b8ac99','817e78','c3b8a5','bdb09d','655f52','928e84','d0b99e','c3b19a','aeaa9f',
   '827965','aea391','919163','929365','908058','b7a27b','b59b79','bbb498','b8b0a0','b9ab91','c6b59e']
 export function mountBlock(root:T.Group,p:PilotBlock,structure:Structure,height:(x:number,n:number)=>number,
   debug:string|null,grain:T.Texture|null){
@@ -86,20 +113,21 @@ export function mountBlock(root:T.Group,p:PilotBlock,structure:Structure,height:
       if(blockMode==1){gl_FragColor=vec4(fract(float(k)*vec3(.618,.372,.827)),1.);return;}
       if(blockMode==2){gl_FragColor=vec4(k==20||evidence==0?vec3(.72,.68,.61):
         (evidence==4||evidence==5?vec3(.98,.64,.21):vec3(.12,.70,.76)),1.);return;}
-      if(k<=4 || k==13 || k==14)discard;
+      if(k<=1 || k==3 || k==4 || k==13 || k==14)discard;
+      if(blockMode==4){gl_FragColor=vec4(raw,1.);return;}
       vec2 grid=abs(fract(blockXZ*vec2(.66,.92)+.5)-.5);
       vec2 joint=1.-smoothstep(vec2(.003),vec2(.009)+fwidth(blockXZ),grid);
       float seam=max(joint.x,joint.y)*(1.-smoothstep(.02,.18,length(fwidth(blockXZ))));
       float grain=texture2D(blockGrain,blockXZ*.21).r;
       float patina=.97+.065*sin(blockXZ.x*.74+sin(blockXZ.y*.78))*cos(blockXZ.y*.66);
-      diffuseColor.rgb=blockPalette[k]*patina*(.84+.31*grain)*(1.-(k==8||k==9||k==21?.14:.0)*seam);
+      diffuseColor.rgb=blockPalette[k]*patina*(.84+.31*grain)*(1.-(k==2||k==8||k==9||k==21 ? .14:.0)*seam);
     `)
   }
   const mesh=new T.Mesh(overlay(structure.terrain,x0,n1),mat)
   mesh.name='04D surface';mesh.receiveShadow=true
   const track=buildStrips(p,height,debug==='walls')
   root.add(mesh,track)
-  return {mode,mesh,track,dispose:()=>tex.dispose()}
+  return {mode,mesh,track,texture:tex,dispose:()=>tex.dispose()}
 }
 
 function buildStrips(p:PilotBlock,height:(x:number,n:number)=>number,walls:boolean){
@@ -116,7 +144,7 @@ function buildStrips(p:PilotBlock,height:(x:number,n:number)=>number,walls:boole
         return [X,height(X,N)+h,-N]
       }
       const width=(line.widthM??.14)/2,top=line.heightM??.066
-      const ends=[v(0,-width,0),v(len,width,0)]
+      const ends=[v(0,-width,0),v(len,width,0),v(0,width,0),v(len,-width,0)]
       if(ends.some(([X,,Z])=>p.sample(X,-Z)<3))continue
       function face(a:number[],b:number[],c:number[],d:number[],color:string){
         const tint=new T.Color(color)
@@ -183,7 +211,7 @@ export function decorations(p:PilotBlock,doors:number[][],existing:ScenePlacemen
       const key=seed+'/'+f.id+'/'+i
       const rand=(s:string)=>randomFor(key+s)
       const x=a-186000+(c-a)*rand('x'),n=b-2472000+(d-b)*rand('n')
-      if(p.sample(x,n)!==cls||[1,2,6,11].includes(cls))continue
+      if(p.featureAt(x,n)!==Number(f.id.slice(3))||p.sample(x,n)!==cls||[1,2,6,11].includes(cls))continue
       const scooter=cls===12
       const radius=prop?prop.placement.clearanceM:cls===13?1.9:cls===14?.55:.24
       if(scooter&&[0,1,2,3].some(k=>p.sample(x+Math.cos(k*1.57)*radius,n+Math.sin(k*1.57)*radius)===6))continue
