@@ -731,7 +731,7 @@ def main():
         if e['type'] == 'relation':   # the single untagged multipolygon: keep members as evidence only
             pass
     inv = inventory(osm, tiles, catalog)
-    (OUT / 'osm-inventory.json').write_text(json.dumps(inv, ensure_ascii=False, indent=1), encoding='utf-8')
+    (OUT / 'osm-inventory.json').write_text(json.dumps(inv, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
     rows, results = {}, {}
     for tid, tile in tiles.items():
         g, sem, rt, land, bmask, roadm, labels, bids, hd = analyse_tile(tid, tile, catalog, ways, osm_tags, rows)
@@ -746,8 +746,8 @@ def main():
                 'phase04bPilotCentreLocal': recipes['center'], 'phase04bRecipeRadiusM': recipes['radiusM'],
                 'templeCentred': base, 'recommended': best,
                 'windowsSearched': len(cands), 'windowsMeetingAll': sum(1 for c in cands if c['meetsAll'])},
-                ensure_ascii=False, indent=1), encoding='utf-8')
-            (OUT / 'harbour-candidate.json').write_text(json.dumps(harbour, ensure_ascii=False, indent=1), encoding='utf-8')
+                ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
+            (OUT / 'harbour-candidate.json').write_text(json.dumps(harbour, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
         print(tid, 'grass-fallback %', rows[tid]['runtimeGrassFallbackPct'], 'evidence', rows[tid]['evidencePct'], file=sys.stderr)
     island_mosaic(results, catalog)
     tot = defaultdict(float)
@@ -766,7 +766,7 @@ def main():
              'urban shoulders and drains); terrain* figures are the terrain classification alone. The true runtime value lies between them.'),
            'classes': {CLASSES[k][0]: CLASSES[k][2] for k in CLASSES if k}, 'requiredClasses': {k: [CLASSES[i][0] for i in v] for k, v in REQUIRED.items()},
            'island': summary, 'tiles': rows}
-    (OUT / 'coverage.json').write_text(json.dumps(cov, ensure_ascii=False, indent=1), encoding='utf-8')
+    (OUT / 'coverage.json').write_text(json.dumps(cov, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 

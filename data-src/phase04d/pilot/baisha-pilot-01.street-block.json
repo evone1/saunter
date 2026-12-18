@@ -58,7 +58,7 @@
  "surface": {
   "layer": {
    "path": "data-src/phase04d/pilot/pilot-semantics.json",
-   "sha256": "ea7e6d32a8e172acafe05334cfbdf18adac7b5049f45036493cb0d95c5ed4262"
+   "sha256": "4caac2952464cb11a67ba322af2f4ece409892d63243580d3669ee671aecf03f"
   },
   "raster": {
    "path": "data-src/phase04d/pilot/pilot-semantics.png",

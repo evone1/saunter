@@ -545,8 +545,8 @@
    "candidate-wall": 1
   },
   "lineLengthM": {
-   "candidate-wall": 4.8,
    "drain": 285.3,
+   "candidate-wall": 4.8,
    "curb": 285.3
   },
   "features": 153

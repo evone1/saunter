@@ -175,7 +175,7 @@ def main():
         ],
     }
     out = PILOT / 'baisha-pilot-01.street-block.json'
-    out.write_text(json.dumps(recipe, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    out.write_text(json.dumps(recipe, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     print(out, len(buildings), 'buildings', len(streets), 'streets', len(props), 'prop slots', len(groups), 'vegetation groups')
 
 

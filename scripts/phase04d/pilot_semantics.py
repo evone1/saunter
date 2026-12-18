@@ -572,7 +572,7 @@ def main():
         },
         'stats': stats, 'frontages': frontages, 'features': features, 'lines': lines,
     }
-    (OUT / 'pilot-semantics.json').write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding='utf-8')
+    (OUT / 'pilot-semantics.json').write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
     Image.fromarray(np.dstack([cls, src, rule]).astype(np.uint8), 'RGB').save(OUT / 'pilot-semantics.png', optimize=True)
     Image.fromarray(feat.astype(np.uint16)).save(OUT / 'pilot-features.png')
     maps(P, cls, src, lui_str, lines, land, X, Y)

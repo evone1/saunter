@@ -137,5 +137,5 @@ ps = [box('dou', (0, 0, 0.08), (0.34, 0.34, 0.16), 'temple-wood', 0.015),
 o = join(ps, 'temple-bracket-v1')
 report['temple-bracket-v1'] = export('temple-bracket-v1', [o], [empty('anchor:column-top', (0, 0, 0)), empty('socket:beam-seat', (0, 0, 0.54))])
 
-(OUT / 'probe.json').write_text(json.dumps({'blender': bpy.app.version_string, 'modules': report}, indent=1), encoding='utf-8')
+(OUT / 'probe.json').write_text(json.dumps({'blender': bpy.app.version_string, 'modules': report}, indent=1), encoding='utf-8', newline='\n')
 print('PROBE', json.dumps({k: v['triangles'] for k, v in report.items()}))

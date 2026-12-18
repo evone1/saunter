@@ -62,7 +62,7 @@ def run(kind: str):
     pts = [p for p in grid(kind) if (round(p[0], 1), round(p[1], 1)) not in done]
     print(f'{kind}: {len(done)} cached, {len(pts)} to query', flush=True)
     errors = 0
-    with cache.open('a', encoding='utf-8') as fh:
+    with cache.open('a', encoding='utf-8', newline='\n') as fh:
         for k, (x, y) in enumerate(pts):
             try:
                 req = urllib.request.Request(API.format(x=x, y=y), headers={'User-Agent': 'saunter-phase04d-sampler'})

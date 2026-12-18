@@ -200,7 +200,7 @@ def main():
         'luiLandSamples': {k: {'n': sum(v.values()), 'byLevel2': dict(v.most_common())} for k, v in lui_land.items()},
         'luiNote': '100 m grid of the national land-use survey (2023), land points only; shows what the survey would say about ground that has no OSM evidence.',
     }
-    (OUT / 'landuse-compare.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
+    (OUT / 'landuse-compare.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
     island_map(mosaic, catalog)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
