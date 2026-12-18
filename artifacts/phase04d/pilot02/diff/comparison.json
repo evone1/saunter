@@ -1,0 +1,74 @@
+{
+  "C1-reference": {
+    "meanAbsRGB": [
+      0.1705787037037037,
+      0.16233719135802469,
+      0.16489969135802468
+    ],
+    "fractionAbove24": 0.0017878086419753087,
+    "sameLOD": true
+  },
+  "C2": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "C3": {
+    "meanAbsRGB": [
+      0.00010185185185185185,
+      0.00010185185185185185,
+      0.00010185185185185185
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "C4": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "C5": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "C6": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "C6-layers": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "C7": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  }
+}
