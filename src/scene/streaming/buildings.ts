@@ -173,7 +173,7 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
         yield
         ctx.signal.throwIfAborted()
         running=true
-        worker.onmessage=(e:MessageEvent<Reply>)=>{reply=e.data}
+        worker.onmessage=(e:MessageEvent<Reply>)=>{reply=e.data;if(block&&reply.used)block.usage[chunk.chunkId]=reply.used}
         worker.onerror=e=>{error=e.message||'Worker failed'}
         worker.onmessageerror=()=>{error='Invalid geometry reply'}
         const roof=mats.get('metal-roof') as THREE.MeshStandardMaterial
@@ -183,14 +183,8 @@ export function buildingBuilder(geo:Geography,structure:Structure,materials:Mate
             'alphaTest','depthWrite','vertexColors','onBeforeCompile'] as const).every(k=>roof[k]===wall[k])
         const pilotModules=block?Object.fromEntries(block.block.buildings.filter(x=>block.ids.has(x.featureId))
           .map(x=>[x.featureId,x.modules])):undefined
-        if(pilotModules)for(const item of inputs){
-          // Only canopy footprints inside the contracted context margin.
-          const [x,n]=centroid(item.ring)
-          const m=block!.block.contextMarginM
-          if(item.recipe.roof.value==='temple-canopy'&&x>=block!.x0-m&&x<=block!.x0+100+m&&
-            n>=block!.n1-100-m&&n<=block!.n1+m)pilotModules[item.recipe.geographicFeatureId]=['temple-bracket-v1']
-        }
-        const job:Job={pilotModules,door:!!mats.get('metal')?.userData.door,finish:!!mats.get('metal')?.userData.finish,current:(mats.get('window-framed') as THREE.MeshStandardMaterial)?.map?.name==='p04-trim-window-framed-v2',mask:!!(mats.get('ironwork') as THREE.MeshStandardMaterial)?.map?.name?.startsWith('p04-atlas-lod-mask-'),trim:mats.has('ironwork')&&mats.has('window-framed'),geometry:feature('f6-geo'),
+        const active=inputs.some(x=>pilotModules?.[x.recipe.geographicFeatureId])
+        const job:Job={pilotModules,library:active?block?.library:undefined,props:active?block?.props:undefined,door:!!mats.get('metal')?.userData.door,finish:!!mats.get('metal')?.userData.finish,current:(mats.get('window-framed') as THREE.MeshStandardMaterial)?.map?.name==='p04-trim-window-framed-v2',mask:!!(mats.get('ironwork') as THREE.MeshStandardMaterial)?.map?.name?.startsWith('p04-atlas-lod-mask-'),trim:mats.has('ironwork')&&mats.has('window-framed'),geometry:feature('f6-geo'),
           mergeMetal:feature('f6-metal')&&compatible,style,inputs,keys:[...palette?.near.keys()??[]],windows:palette?.windows??{}}
         worker.postMessage(job)
         const deadline=performance.now()+20000

@@ -1,4 +1,4 @@
-import {bracket,facadeSockets} from '../streaming/pilotSockets'
+import {attach,libraries,bracket,facadeSockets} from '../streaming/pilotSockets'
 // Phase 04B modular building generator (townhouse / shophouse / guesthouse / bungalow / shed / open shelter).
 // Geometry follows the GIS footprint exactly; all appearance choices come from the BuildingRecipe.
 import * as THREE from 'three'
@@ -62,7 +62,8 @@ function fillHole(kit:Kit,e:Edge,h:Hole,r:Recipe,random:Random,offset=0){
     kit.box('metal',P(mid,h.t+.05,.066),ax,w+.23,.10,.22,edge,'flat')
     for(const l of [h.l-.038,h.r+.038])
       kit.box('metal',P(l,(foot+h.t)/2,.027),ax,.076,h.t-foot,.074,'#ae9c84','flat')
-    if(h.kind==='window')kit.box('metal',P(mid,h.t+.14,.20),ax,w+.33,.046,.48,'#62837c','flat')
+    const awning=w<=.901?'rain-awning-v2-1200':'rain-awning-v2-2000'
+    if(h.kind==='window'&&!(w<=1.7&&h.l>.32&&e.len-h.r>.32&&attach(parts.get(kit)?.close??kit,awning,P(mid,h.t+.20,0),ax)))kit.box('metal',P(mid,h.t+.14,.20),ax,w+.33,.046,.48,'#62837c','flat')
   }
   if(h.kind==='window'||h.kind==='glazing'||h.kind==='balcony-door'){
     const split=parts.get(kit)
@@ -96,6 +97,10 @@ function fillHole(kit:Kit,e:Edge,h:Hole,r:Recipe,random:Random,offset=0){
         kit=split.close
       }
     }
+    const frameId=Math.abs(w-.9)<.01?'0912':Math.abs(w-1.5)<.01?'1514':Math.abs(w-1.8)<.01?'1814':''
+    const modular=h.kind==='window'&&frameId&&Math.abs(ht-(frameId==='0912'?1.2:1.4))<.055&&
+      attach(kit,'window-frame-v1-'+frameId,P(mid,h.b+(ht-(frameId==='0912'?1.2:1.4))/2,inner+.06),ax)
+    if(!modular){
     const windows=paintings.get(kit.style)?.windows
     const cells=windows?Object.values(windows).filter(c=>c.mode==='glazing'):[]
     if(h.kind==='window'&&cells.length){
@@ -120,6 +125,10 @@ function fillHole(kit:Kit,e:Edge,h:Hole,r:Recipe,random:Random,offset=0){
     if(h.kind==='window'){
       kit.box('trim',center(mid,h.b-.04,.04),ax,w+.16,.08,.16,pal.trim,'flat') // sill
       if(ht>1.1&&random()<.5)kit.box('metal',center(mid,h.b+ht*.55,inner+.03),ax,w,.04,.05,frame,'flat') // transom
+    }
+    }else{
+      if(pal.trim==='#faf7ef')random()
+      if(ht>1.1)random()
     }
     if(h.grille){
       const g='#4d5759',bars=Math.max(3,Math.round(w/.13))
@@ -303,7 +312,15 @@ export function buildTownhouse(kit:Kit,low:Kit,input:BuildInput){
       }
       if(rl==='front'&&facadeSockets.get(kit)?.has('eave-trim-v1')){
         const p=along(e,e.len/2,.13)
-        kit.box('metal',v3(...p,y1-.15),axis3(e),e.len,.11,.31,pal.trim,'flat')
+        const lib=libraries.get(kit),count=Math.floor(e.len-.6)
+        if(count>0&&['head','mid','tail'].every(t=>lib?.['eave-trim-v1-'+t])){
+          let at=(e.len-count-.6)/2
+          for(let j=-1;j<=count;j++){
+            const part=j<0?'head':j===count?'tail':'mid'
+            attach(kit,'eave-trim-v1-'+part,v3(...along(e,at,0),y1-.22),axis3(e))
+            at+=part==='mid'?1:.3
+          }
+        }else kit.box('metal',v3(...p,y1-.15),axis3(e),e.len,.11,.31,pal.trim,'flat')
         kit.box('metal',v3(...p,y1-.24),axis3(e),e.len,.055,.27,'#846f5e','flat')
       }
       wallWithHoles(kit,key,e,y0,y1,holes,pal.wall)
@@ -347,6 +364,7 @@ export function buildTownhouse(kit:Kit,low:Kit,input:BuildInput){
       const y=input.base+gH+(s-1)*sH
       const L=e.len-.5, m=along(e,e.len/2,d/2),ax=axis3(e)
       if(facadeSockets.get(kit)?.has('balcony-rail-v1')){
+        for(const u of [.55,e.len-.55])attach(split?.close??kit,'balcony-bracket-v1',v3(...along(e,u,0),y-.15),ax)
         const p=along(e,e.len/2,d)
         kit.box('metal',v3(...p,y-.14),ax,L+.04,.14,.12,'#bea98b','flat')
       }
@@ -369,8 +387,19 @@ export function buildTownhouse(kit:Kit,low:Kit,input:BuildInput){
             panel(split.mid,'ironwork',[v3(...a,y+.1),v3(...b,y+.1),v3(...b,y+.98),v3(...a,y+.98)],uv)
           }
         }
+        const lib=libraries.get(barsKit)
+        if(L>=1&&lib?.['balcony-rail-v1-mid']&&lib['balcony-rail-v1-post']){
+          const count=Math.floor(L),margin=(L-count)/2
+          const point=(u:number)=>v3(...along(e,.25+u,d-.05),y+.01)
+          for(let j=0;j<=count;j++){
+            attach(barsKit,'balcony-rail-v1-post',point(margin+j),ax)
+            if(j<count)attach(barsKit,'balcony-rail-v1-mid',point(margin+j),ax)
+          }
+          if(margin>.02)for(const u of [margin/2,L-margin/2])barsKit.box('metal',point(u).add(new THREE.Vector3(0,.5,0)),ax,margin,1,.04,rail,'flat')
+        }else{
         barsKit.box('metal',v3(o[0],o[1],y+.12),ax,L,.04,.04,rail,'flat')
         for(let i=0;i<=posts;i++){const p=along(e,.25+L*i/posts,d-.05);barsKit.box('metal',v3(p[0],p[1],y+.56),ax,.022,.9,.022,rail,'flat')}
+        }
         for(const u of [.27,e.len-.27]){const p=along(e,u,d/2);kit.box('metal',v3(p[0],p[1],y+1.0),new THREE.Vector3(e.out[0],0,-e.out[1]),d,.05,.05,rail,'flat')}
       }else{
         kit.box(key,v3(o[0],o[1],y+.45),ax,L,.9,.1,pal.wall)
@@ -465,6 +494,17 @@ export function buildShelter(kit:Kit,low:Kit,input:BuildInput){
   const post=temple?'#b84a3c':'#7f8a8a'
   for(let i=0;i<nu;i++)for(const s of [-1,1]){
     const p=C(-hl+2*hl*i/(nu-1),s*hw)
+    const lib=libraries.get(kit)
+    if(temple&&lib?.['temple-column-v1-base']&&lib['temple-column-v2-capital']&&lib['temple-bracket-v2']){
+      const bottom=input.base+.43,top=h-.24-.54-.24
+      attach(kit,'temple-column-v1-base',v3(...p,input.base),ax)
+      kit.box('stone',v3(...p,(input.foundation+input.base)/2),ax,.6,Math.max(.01,input.base-input.foundation),.6,'#ada698','flat')
+      kit.box('ornament',v3(...p,(bottom+top)/2),ax,.22,top-bottom,.22,post,'flat')
+      attach(kit,'temple-column-v2-capital',v3(...p,top),ax)
+      bracket(kit,v3(...p,top+.24),ax)
+      if(i===0||i===nu-1)attach(kit,'temple-beam-end-v2',v3(...p,h-.26),new THREE.Vector3(-ax.z,0,ax.x).multiplyScalar(i===0?1:-1))
+      continue
+    }
     kit.box(temple?(paintings.has(kit.style)?'ornament':'plaster'):'metal',v3(p[0],p[1],(input.foundation+h)/2),ax,.22,h-input.foundation,.22,post,'flat')
     if(temple&&facadeSockets.get(kit)?.has('temple-bracket-v1')){
       bracket(kit,v3(...p,h-.78),ax)

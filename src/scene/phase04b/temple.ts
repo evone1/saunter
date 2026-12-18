@@ -1,3 +1,4 @@
+import {attach,facadeSockets} from '../streaming/pilotSockets'
 import doorContract from '../../../data-src/phase04/textures/temple-door-v3-contract.json'
 // Phase 04B procedural Minnan-style temple template (regional vocabulary, not a survey of any specific temple).
 // Front hall + higher main hall, concave curved roofs with swallowtail ridges, portico columns, painted beams,
@@ -236,7 +237,22 @@ export function buildTemple(kit:Kit,low:Kit,input:BuildInput){
     }
   }
   // --- incense burner (天公爐) in front of the steps
-  if(t.ornaments.incenseBurner){
+  if(facadeSockets.has(kit)){
+    // Place on the solid portico slab, behind the column line, outside all door corridors.
+    const u=fw+D*.46
+    const side=[-1,1].map(sign=>sign*(hw-.78)).filter(v=>D>=1.65&&
+      doors.every(d=>Math.abs(d.c-v)>d.w/2+.65)&&colVs.every(c=>Math.hypot(colU-u,c-v)>1.05))
+    if(side.length&&t.ornaments.incenseBurner){
+      const v=side[0]
+      if(!attach(kit,'incense-burner-v2',F(u,v,floor+.47),AX_S)){
+        const bowl=new THREE.CylinderGeometry(.29,.19,.32,12)
+        kit.add('metal',bowl,new THREE.Matrix4().makeTranslation(F(u,v,floor+.63)),'#60483b','flat')
+        bowl.dispose()
+      }
+      kit.box('stone',F(u,v,floor+.235),AX_S,.83,.47,.72,stone,'flat')
+    }
+    if(side.length===2)attach(kit,'offering-table-v2',F(u,side[1],floor),AX_S)
+  }else if(t.ornaments.incenseBurner){
     const prof=[[0,0],[.42,0],[.46,.12],[.3,.2],[.38,.32],[.55,.5],[.6,.78],[.5,.9],[.56,.96],[.4,1.0],[0,1.0]].map(([x,y])=>new THREE.Vector2(x,y))
     const lathe=new THREE.LatheGeometry(prof,16)
     const pos=F(hl+2.6,0,base)

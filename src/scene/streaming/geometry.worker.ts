@@ -1,4 +1,4 @@
-import {facadeSockets} from './pilotSockets'
+import {facadeSockets,libraries,counts,attach,type Library,type Prop} from './pilotSockets'
 import * as THREE from 'three'
 import {parts as levels,reduced} from '../phase04b/levels'
 import {Kit} from '../phase04b/kit'
@@ -8,9 +8,9 @@ import {paintings} from '../phase04b/paint'
 import type {StyleProfile} from '../phase04b/types'
 import type {FacadeAtlas} from '../environmentAssets'
 
-export type Job={pilotModules?:Record<string,string[]>;door:boolean;current:boolean;finish:boolean;mask:boolean;trim:boolean;geometry:boolean;mergeMetal:boolean;inputs:BuildInput[];style:StyleProfile;keys:string[];windows:FacadeAtlas['cells']}
+export type Job={library?:Library;props?:Prop[];pilotModules?:Record<string,string[]>;door:boolean;current:boolean;finish:boolean;mask:boolean;trim:boolean;geometry:boolean;mergeMetal:boolean;inputs:BuildInput[];style:StyleProfile;keys:string[];windows:FacadeAtlas['cells']}
 export type Batch={ranges:[number,number,number][];key:string;sphere:number[];attributes:Record<string,Float32Array>}
-export type Reply={bounds:number[][];batches:Batch[];failed:number[];ms:number}
+export type Reply={used?:Record<string,number>;bounds:number[][];batches:Batch[];failed:number[];ms:number}
 self.onmessage=({data}:MessageEvent<Job>)=>{
   const {style,inputs,keys,windows}=data
   const start=performance.now(),failed:number[]=[]
@@ -20,6 +20,8 @@ self.onmessage=({data}:MessageEvent<Job>)=>{
   if(data.current)near.set('window-v2',dummy)
   if(data.mask)near.set('mask-v2',dummy)
   if(keys.length)paintings.set(style,{near,far:new Map(),windows})
+  const used:Record<string,number>={}
+  if(data.library)counts.set(data.library,used)
   const owners=new WeakMap<THREE.BufferGeometry,number>()
   const bounds=inputs.map(()=>[Infinity,Infinity,-Infinity,-Infinity])
   const groups=new Map<string,THREE.BufferGeometry[]>()
@@ -27,13 +29,30 @@ self.onmessage=({data}:MessageEvent<Job>)=>{
     const kit=new Kit(style),low=new Kit(style)
     const split=data.trim&&input.recipe.module!=='temple'?{close:new Kit(style),mid:new Kit(style)}:undefined
     const sockets=data.pilotModules?.[input.recipe.geographicFeatureId]
-    if(sockets)facadeSockets.set(kit,new Set(sockets))
+    if(sockets){
+      const slots=new Set(sockets)
+      for(const id of sockets)for(const group of ['window-frame','balcony-rail','eave-trim'])
+        if(id.startsWith(group+'-'))slots.add(group+'-v1')
+      facadeSockets.set(kit,slots)
+      if(data.library&&input.recipe.styleProfileId==='painted-coast-v1'){
+        libraries.set(kit,data.library)
+        if(split)libraries.set(split.close,data.library)
+      }
+    }
     if(split)levels.set(kit,split)
     if(data.geometry){reduced.add(kit);if(split)reduced.add(split.close)}
     try{
       if(input.recipe.module==='temple'&&input.recipe.temple)buildTemple(kit,low,input)
       else if(input.recipe.module==='shelter')buildShelter(kit,low,input)
       else buildTownhouse(kit,low,input)
+      for(const p of data.props??[])if(p.owner===input.recipe.geographicFeatureId){
+        const axis=new THREE.Vector3(Math.cos(p.angle),0,Math.sin(p.angle))
+        const base=new THREE.Vector3(p.x,p.y,-p.n)
+        const stand=p.id==='incense-burner-v2'
+        const dest=split?.close??kit
+        if(attach(dest,p.id,base.clone().setY(p.y+(stand?.47:0)),axis)&&stand)
+          dest.box('stone',base.clone().setY(p.y+.19),axis,.83,.56,.72,'#988979','flat')
+      }
       const kits=split?[kit,split.close,split.mid]:[kit]
       const prepared=kits.map(k=>k.build(new Map(),'detail'))
       for(const [level,group] of prepared.entries())for(const child of group.children){
@@ -88,5 +107,5 @@ self.onmessage=({data}:MessageEvent<Job>)=>{
     batches.push({ranges,key,attributes,sphere:[...sphere.center.toArray(),sphere.radius]})
   }
   dummy.dispose()
-  postMessage({bounds,batches,failed,ms:performance.now()-start},{transfer})
+  postMessage({used,bounds,batches,failed,ms:performance.now()-start},{transfer})
 }

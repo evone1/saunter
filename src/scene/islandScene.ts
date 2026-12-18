@@ -246,7 +246,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     dev.get('phase03e4b')==='off'?undefined:{debug:dev.get('port-debug')},deferred)
   measure('living',clock)
   const visual=block&&blockApi?blockApi.mountBlock(root,block,structure,height,dev.get('phase04d-debug'),materials.roads.concrete.map):undefined
-  const extras=block&&blockApi?blockApi.decorations(block,living.entrances.flatMap(x=>x.anchor?[x.anchor]:[]),living.placements,structure):[]
+  if(!deferred)visual?.clipLegacy(root)
+  const extras=block&&blockApi?blockApi.decorations(block,living.entrances.flatMap(x=>x.anchor?[x.anchor]:[]),living.placements,structure,height):[]
   const ground=createSurfaceClassification(geography,structure)
   const excludesGrass=(point:number[])=>{
     const id=block?.sample(point[0],point[1])
@@ -340,7 +341,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
         ['neighbour-previews',async g=>{await runSliced(neighbourSteps(g),budget,stop)}],
       ]
       if(deferred){
-        parts.unshift(['paving',async g=>{await runSliced(living.visualSteps(g),budget,stop)}])
+        parts.unshift(['paving',async g=>{await runSliced(living.visualSteps(g),budget,stop);visual?.clipLegacy(g)}])
         if(materials.groundArt.enabled)parts.unshift(['terrain-detail',async ()=>{
           surfaceAudit.terrain=await runSliced(terrainDetailSteps(structure.terrain,geography,structure),budget,stop)??null
         }])
