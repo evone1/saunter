@@ -1,0 +1,290 @@
+{
+  "note": "10 m 柵格以格心取樣，國土利用調查為點查詢。比對只在陸地上進行，海面樣本略過。道路類（0301–0303）比單一像素窄，不列入一致率。這份比對用來判斷 WorldCover 適合補哪一種空白，不用來修正其他來源。",
+  "surveyAgreement": {
+    "tested": 519,
+    "agree": 419,
+    "rate": 0.8073,
+    "byClass": {
+      "0101 農業使用": {
+        "tested": 30,
+        "agree": 0,
+        "rate": 0.0
+      },
+      "0103 畜牧": {
+        "tested": 3,
+        "agree": 1,
+        "rate": 0.333
+      },
+      "0202 闊葉林": {
+        "tested": 311,
+        "agree": 298,
+        "rate": 0.958
+      },
+      "0203 竹林": {
+        "tested": 26,
+        "agree": 25,
+        "rate": 0.962
+      },
+      "0401 河道及溝渠": {
+        "tested": 1,
+        "agree": 0,
+        "rate": 0.0
+      },
+      "0404 水利構造物": {
+        "tested": 2,
+        "agree": 1,
+        "rate": 0.5
+      },
+      "0501 商業": {
+        "tested": 36,
+        "agree": 21,
+        "rate": 0.583
+      },
+      "0502 純住宅": {
+        "tested": 39,
+        "agree": 36,
+        "rate": 0.923
+      },
+      "0503 混合使用住宅": {
+        "tested": 1,
+        "agree": 1,
+        "rate": 1.0
+      },
+      "0505 倉儲": {
+        "tested": 4,
+        "agree": 4,
+        "rate": 1.0
+      },
+      "0601 政府機關": {
+        "tested": 7,
+        "agree": 2,
+        "rate": 0.286
+      },
+      "0602 學校": {
+        "tested": 11,
+        "agree": 6,
+        "rate": 0.545
+      },
+      "0603 醫療保健": {
+        "tested": 1,
+        "agree": 1,
+        "rate": 1.0
+      },
+      "0604 社會福利設施": {
+        "tested": 1,
+        "agree": 1,
+        "rate": 1.0
+      },
+      "0605 公用設備": {
+        "tested": 2,
+        "agree": 2,
+        "rate": 1.0
+      },
+      "0606 環保設施": {
+        "tested": 3,
+        "agree": 2,
+        "rate": 0.667
+      },
+      "0701 文化設施": {
+        "tested": 1,
+        "agree": 1,
+        "rate": 1.0
+      },
+      "0702 公園綠地廣場": {
+        "tested": 7,
+        "agree": 7,
+        "rate": 1.0
+      },
+      "0703 休閒設施": {
+        "tested": 3,
+        "agree": 3,
+        "rate": 1.0
+      },
+      "0903 裸露地": {
+        "tested": 30,
+        "agree": 7,
+        "rate": 0.233
+      }
+    }
+  },
+  "crossTab": {
+    "0101 農業使用": {
+      "tree-cover": 22,
+      "built-up": 8
+    },
+    "0103 畜牧": {
+      "tree-cover": 2,
+      "built-up": 1
+    },
+    "0202 闊葉林": {
+      "tree-cover": 298,
+      "built-up": 10,
+      "grassland": 3
+    },
+    "0203 竹林": {
+      "tree-cover": 25,
+      "built-up": 1
+    },
+    "0204 混淆林": {
+      "tree-cover": 6
+    },
+    "0206 待成林地": {
+      "tree-cover": 1
+    },
+    "0301 機場": {
+      "built-up": 1,
+      "grassland": 1
+    },
+    "0305 道路及相關設施": {
+      "built-up": 19,
+      "tree-cover": 12,
+      "permanent-water": 1
+    },
+    "0306 港口": {
+      "built-up": 2,
+      "permanent-water": 1
+    },
+    "0401 河道及溝渠": {
+      "tree-cover": 1
+    },
+    "0404 水利構造物": {
+      "permanent-water": 1,
+      "bare-sparse": 1
+    },
+    "0501 商業": {
+      "built-up": 21,
+      "tree-cover": 10,
+      "bare-sparse": 2,
+      "grassland": 2,
+      "cropland": 1
+    },
+    "0502 純住宅": {
+      "built-up": 36,
+      "tree-cover": 3
+    },
+    "0503 混合使用住宅": {
+      "built-up": 1
+    },
+    "0505 倉儲": {
+      "built-up": 4
+    },
+    "0506 宗教": {
+      "built-up": 9,
+      "tree-cover": 1
+    },
+    "0507 殯葬設施": {
+      "tree-cover": 14,
+      "cropland": 1,
+      "grassland": 1
+    },
+    "0508 其他建築用地": {
+      "built-up": 5,
+      "tree-cover": 5,
+      "cropland": 1
+    },
+    "0601 政府機關": {
+      "tree-cover": 5,
+      "built-up": 2
+    },
+    "0602 學校": {
+      "built-up": 6,
+      "tree-cover": 4,
+      "grassland": 1
+    },
+    "0603 醫療保健": {
+      "built-up": 1
+    },
+    "0604 社會福利設施": {
+      "built-up": 1
+    },
+    "0605 公用設備": {
+      "built-up": 2
+    },
+    "0606 環保設施": {
+      "built-up": 2,
+      "tree-cover": 1
+    },
+    "0701 文化設施": {
+      "built-up": 1
+    },
+    "0702 公園綠地廣場": {
+      "tree-cover": 4,
+      "built-up": 3
+    },
+    "0703 休閒設施": {
+      "built-up": 2,
+      "tree-cover": 1
+    },
+    "0903 裸露地": {
+      "tree-cover": 10,
+      "permanent-water": 9,
+      "grassland": 6,
+      "built-up": 4,
+      "bare-sparse": 1
+    },
+    "0905 空置地": {
+      "tree-cover": 40,
+      "built-up": 18,
+      "grassland": 4,
+      "cropland": 2,
+      "bare-sparse": 1
+    }
+  },
+  "uncoveredLand": {
+    "baselineCells": 52056,
+    "candidateCells": 42842,
+    "baseline": {
+      "tree-cover": {
+        "cells": 36403,
+        "share": 0.6993
+      },
+      "built-up": {
+        "cells": 10812,
+        "share": 0.2077
+      },
+      "permanent-water": {
+        "cells": 2126,
+        "share": 0.0408
+      },
+      "grassland": {
+        "cells": 1632,
+        "share": 0.0314
+      },
+      "cropland": {
+        "cells": 697,
+        "share": 0.0134
+      },
+      "bare-sparse": {
+        "cells": 386,
+        "share": 0.0074
+      }
+    },
+    "candidate": {
+      "tree-cover": {
+        "cells": 28897,
+        "share": 0.6745
+      },
+      "built-up": {
+        "cells": 9940,
+        "share": 0.232
+      },
+      "permanent-water": {
+        "cells": 2076,
+        "share": 0.0485
+      },
+      "grassland": {
+        "cells": 1163,
+        "share": 0.0271
+      },
+      "cropland": {
+        "cells": 402,
+        "share": 0.0094
+      },
+      "bare-sparse": {
+        "cells": 364,
+        "share": 0.0085
+      }
+    }
+  },
+  "source": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium"
+}

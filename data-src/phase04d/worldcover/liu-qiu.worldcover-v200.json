@@ -1,0 +1,150 @@
+{
+  "$type": "AuxiliaryLandCover",
+  "schemaVersion": 1,
+  "id": "liu-qiu/esa-worldcover-v200-2021",
+  "status": "candidate",
+  "evidence": "remote-sensing-classification",
+  "use": "只作大範圍土地覆蓋的輔助證據：在 OSM、國土利用調查與街區規則都沒有答案的地方，提供 10 m 等級的覆蓋傾向。不得覆寫其他來源，不得當成地表實測，也不得用來決定 10 m 以下的細節。",
+  "source": {
+    "name": "ESA WorldCover 10m 2021 v200",
+    "producer": "ESA WorldCover consortium",
+    "version": "v200",
+    "referenceYear": 2021,
+    "doi": "10.5281/zenodo.7254221",
+    "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E120_Map.tif",
+    "tile": "N21E120",
+    "tileSha256": "b23a186262569b69c05b7638e6fa0645a7376ebbb2644a8eac8c58fa8a767bd2",
+    "tileBytes": 22768220,
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+    "nativeResolution": "1/12000° (≈ 10 m at the equator; ≈ 9.3 × 10.3 m here)",
+    "nativeCrs": "EPSG:4326",
+    "accuracyNote": "ESA 公布的全球整體準確度約 76.7%（v200 產品驗證報告）。單一像素的類別不可靠，只適合看區域傾向。"
+  },
+  "classes": [
+    {
+      "value": 0,
+      "id": "no-data",
+      "label": "無資料"
+    },
+    {
+      "value": 10,
+      "id": "tree-cover",
+      "label": "樹木覆蓋"
+    },
+    {
+      "value": 20,
+      "id": "shrubland",
+      "label": "灌叢"
+    },
+    {
+      "value": 30,
+      "id": "grassland",
+      "label": "草地"
+    },
+    {
+      "value": 40,
+      "id": "cropland",
+      "label": "農地"
+    },
+    {
+      "value": 50,
+      "id": "built-up",
+      "label": "建成區"
+    },
+    {
+      "value": 60,
+      "id": "bare-sparse",
+      "label": "裸露或稀疏植被"
+    },
+    {
+      "value": 70,
+      "id": "snow-ice",
+      "label": "冰雪"
+    },
+    {
+      "value": 80,
+      "id": "permanent-water",
+      "label": "永久水體"
+    },
+    {
+      "value": 90,
+      "id": "herbaceous-wetland",
+      "label": "草本濕地"
+    },
+    {
+      "value": 95,
+      "id": "mangroves",
+      "label": "紅樹林"
+    },
+    {
+      "value": 100,
+      "id": "moss-lichen",
+      "label": "苔蘚地衣"
+    }
+  ],
+  "files": {
+    "crop4326": {
+      "path": "data-src/phase04d/worldcover/liu-qiu.worldcover-v200-4326.png",
+      "sha256": "fb76ee61d93c13501f4c2830966040b780d09ff8347dc352d70bcb1a21476fab",
+      "encoding": "PNG 8-bit grey; value = WorldCover class",
+      "width": 590,
+      "height": 549,
+      "boundsLonLat": [
+        120.34925,
+        22.318583333,
+        120.398416667,
+        22.364333333
+      ],
+      "pixelDeg": [
+        8.333333333333333e-05,
+        8.333333333333333e-05
+      ],
+      "window": {
+        "col0": 4191,
+        "row0": 19628,
+        "col1": 4781,
+        "row1": 20177
+      }
+    },
+    "grid3826": {
+      "path": "data-src/phase04d/worldcover/liu-qiu.worldcover-v200-3826-10m.png",
+      "sha256": "e33949808dcb70b8da80c03ad3482732bbf4a0529916a97b9fb3135771b38b3f",
+      "encoding": "PNG 8-bit grey; value = WorldCover class; 0 = outside the source",
+      "width": 500,
+      "height": 500,
+      "boundsEPSG3826": [
+        183000.0,
+        2469000.0,
+        188000.0,
+        2474000.0
+      ],
+      "resolutionM": 10.0,
+      "rowOrder": "north-to-south",
+      "sample": "nearest neighbour at the cell centre",
+      "inverseProjectionMaxErrorM": 0.0
+    }
+  },
+  "stats": {
+    "cells": 250000,
+    "landCells": 70304,
+    "histogramAll": {
+      "tree-cover": 46603,
+      "grassland": 2140,
+      "cropland": 831,
+      "built-up": 17680,
+      "bare-sparse": 534,
+      "permanent-water": 182212
+    },
+    "histogramLand": {
+      "tree-cover": 46577,
+      "grassland": 2084,
+      "cropland": 785,
+      "built-up": 17500,
+      "bare-sparse": 494,
+      "permanent-water": 2864
+    }
+  },
+  "generator": "scripts/phase04d/worldcover.py"
+}
