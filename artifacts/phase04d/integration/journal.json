@@ -1,0 +1,24 @@
+{
+  "before": {
+    "stream": true,
+    "journal": true,
+    "tripVisible": true,
+    "roads": {
+      "3826-E186000-N2472000": {
+        "39762313:0": 13.123214140364345
+      }
+    }
+  },
+  "after": {
+    "favorite": true,
+    "visit": true,
+    "note": true,
+    "trip": true,
+    "roads": {
+      "3826-E186000-N2472000": {
+        "39762313:0": 13.123214140364345
+      }
+    }
+  },
+  "errors": []
+}

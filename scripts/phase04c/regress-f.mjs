@@ -1,7 +1,7 @@
 // Keep the existing acceptance scripts and their archived results unchanged.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const out=(process.env.F_NEXT?(process.env.F_FINAL?(['close','release'].includes(process.env.F_FINAL)?'artifacts/phase04c/04c-f-final/'+process.env.F_FINAL+'/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/'):'artifacts/phase04c/04c-f/')
+const out=process.env.INTEGRATION_04C==='1'?'artifacts/phase04d/integration/':(process.env.F_NEXT?(process.env.F_FINAL?(['close','release'].includes(process.env.F_FINAL)?'artifacts/phase04c/04c-f-final/'+process.env.F_FINAL+'/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'':'artifacts/phase04c/04c-f-next/'):'artifacts/phase04c/04c-f/')
 const port=process.env.SAUNTER_CDP_PORT??'9253'
 const base=process.env.SAUNTER_DEV_URL??'http://127.0.0.1:5183/'
 const read=f=>fs.readFileSync('scripts/phase04a/'+f,'utf8')

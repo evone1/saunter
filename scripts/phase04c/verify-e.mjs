@@ -131,8 +131,9 @@ for(const label of ['before','painted']){
   }
   summary[label]={explorableMs:mean(group.map(r=>r.explorableMs)),views}
 }
-fs.mkdirSync('artifacts/phase04c/04c-f-final/release',{recursive:true})
-fs.writeFileSync('artifacts/phase04c/04c-f-final/release/verified-e.json',JSON.stringify({provenance,poi:poi.length,paired,summary},null,2)+'\n')
+const output=process.env.INTEGRATION_04C==='1'?'artifacts/phase04d/integration':'artifacts/phase04c/04c-f-final/release'
+fs.mkdirSync(output,{recursive:true})
+fs.writeFileSync(output+'/verified-e.json',JSON.stringify({provenance,poi:poi.length,paired,summary},null,2)+'\n')
 console.log(summary.before.explorableMs,summary.painted.explorableMs)
 console.table(summary.before.views)
 console.table(summary.painted.views)
