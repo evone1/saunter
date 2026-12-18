@@ -1,0 +1,487 @@
+{
+ "generatedBy": "scripts/phase04d/landuse_compare.py",
+ "rasterM": 0.5,
+ "counts": {
+  "baseline": 68,
+  "added": 89,
+  "skipped": 12
+ },
+ "island": {
+  "landM2": 6976175.3,
+  "baselineLandUsePct": 14.12,
+  "candidateLandUsePct": 26.68,
+  "uncoveredBaselinePct": 76.17,
+  "uncoveredCandidatePct": 64.16,
+  "addedOnUncoveredM2": 837646.6,
+  "addedUnderBuildingsOrRoadsM2": 38660.7,
+  "addedOverlappingBaselineM2": 24196.0,
+  "addedOutsideLandM2": 0.0,
+  "addedOverHarbourWaterM2": 0.0,
+  "addedByKindM2": {
+   "cemetery": 712116.1,
+   "military": 51411.8,
+   "park": 6550.5,
+   "parking": 2914.5,
+   "pedestrian-area": 10245.2,
+   "pitch": 2594.3,
+   "pond": 3591.6,
+   "school-grounds": 113099.4,
+   "swimming-pool": 263.8,
+   "wetland": 886.8
+  }
+ },
+ "tiles": {
+  "3826-E183000-N2469000": {
+   "landM2": 363466.8,
+   "baselineLandUseM2": 0.0,
+   "candidateLandUseM2": 63171.8,
+   "addedOnUncoveredM2": 58615.0,
+   "addedUnderBuildingsOrRoadsM2": 4556.8,
+   "addedOverlappingBaselineM2": 0.0,
+   "addedOutsideLandM2": 0.0,
+   "addedOverHarbourWaterM2": 0.0,
+   "uncoveredBaselinePct": 92.12,
+   "uncoveredCandidatePct": 76.0,
+   "addedByKind": {
+    "cemetery": 11760.0,
+    "military": 51411.8,
+    "pitch": 527.5
+   }
+  },
+  "3826-E183000-N2470000": {
+   "landM2": 262272.0,
+   "baselineLandUseM2": 0.0,
+   "candidateLandUseM2": 4492.0,
+   "addedOnUncoveredM2": 4419.0,
+   "addedUnderBuildingsOrRoadsM2": 73.0,
+   "addedOverlappingBaselineM2": 0.0,
+   "addedOutsideLandM2": 0.0,
+   "addedOverHarbourWaterM2": 0.0,
+   "uncoveredBaselinePct": 84.34,
+   "uncoveredCandidatePct": 82.65,
+   "addedByKind": {
+    "cemetery": 4224.2,
+    "parking": 143.0,
+    "pedestrian-area": 124.8
+   }
+  },
+  "3826-E184000-N2469000": {
+   "landM2": 441684.2,
+   "baselineLandUseM2": 56281.0,
+   "candidateLandUseM2": 87751.2,
+   "addedOnUncoveredM2": 30830.8,
+   "addedUnderBuildingsOrRoadsM2": 639.5,
+   "addedOverlappingBaselineM2": 0.0,
+   "addedOutsideLandM2": 0.0,
+   "addedOverHarbourWaterM2": 0.0,
+   "uncoveredBaselinePct": 80.61,
+   "uncoveredCandidatePct": 73.63,
+   "addedByKind": {
+    "cemetery": 31470.2
+   }
+  },
+  "3826-E184000-N2470000": {
+   "landM2": 976108.2,
+   "baselineLandUseM2": 126341.5,
+   "candidateLandUseM2": 252368.0,
+   "addedOnUncoveredM2": 117804.5,
+   "addedUnderBuildingsOrRoadsM2": 8222.0,
+   "addedOverlappingBaselineM2": 12485.8,
+   "addedOutsideLandM2": 0.0,
+   "addedOverHarbourWaterM2": 0.0,
+   "uncoveredBaselinePct": 76.57,
+   "uncoveredCandidatePct": 64.5,
+   "addedByKind": {
+    "cemetery": 75784.0,
+    "pedestrian-area": 246.0,
+    "school-grounds": 62482.2
+   }
+  },
+  "3826-E184000-N2471000": {
+   "landM2": 753721.5,
+   "baselineLandUseM2": 13926.5,
+   "candidateLandUseM2": 182677.0,
+   "addedOnUncoveredM2": 162566.5,
+   "addedUnderBuildingsOrRoadsM2": 6184.0,
+   "addedOverlappingBaselineM2": 2471.2,
+   "addedOutsideLandM2": 0.0,
+   "addedOverHarbourWaterM2": 0.0,
+   "uncoveredBaselinePct": 87.9,
+   "uncoveredCandidatePct": 66.33,
+   "addedByKind": {
+    "cemetery": 155983.0,
+    "parking": 594.0,
+    "pedestrian-area": 1772.8,
+    "pond": 627.8,
+    "school-grounds": 12165.2,
+    "swimming-pool": 79.0
+   }
+  },
+  "3826-E184000-N2472000": {
+   "landM2": 352652.2,
+   "baselineLandUseM2": 40103.2,
+   "candidateLandUseM2": 100270.8,
+   "addedOnUncoveredM2": 57323.2,
+   "addedUnderBuildingsOrRoadsM2": 2844.2,
+   "addedOverlappingBaselineM2": 252.5,
+   "addedOutsideLandM2": 0.0,
+   "addedOverHarbourWaterM2": 0.0,
+   "uncoveredBaselinePct": 82.2,
+   "uncoveredCandidatePct": 65.95,
+   "addedByKind": {
+    "cemetery": 57919.0,
+    "school-grounds": 2501.0
+   }
+  },
+  "3826-E185000-N2470000": {
+   "landM2": 413298.2,
+   "baselineLandUseM2": 0.0,
+   "candidateLandUseM2": 51584.2,
+   "addedOnUncoveredM2": 51004.0,
+   "addedUnderBuildingsOrRoadsM2": 580.2,
+   "addedOverlappingBaselineM2": 0.0,
+   "addedOutsideLandM2": 0.0,
+   "addedOverHarbourWaterM2": 0.0,
+   "uncoveredBaselinePct": 84.1,
+   "uncoveredCandidatePct": 71.76,
+   "addedByKind": {
+    "cemetery": 49241.0,
+    "parking": 17.2,
+    "pedestrian-area": 577.8,
+    "pond": 1657.2,
+    "school-grounds": 91.0
+   }
+  },
+  "3826-E185000-N2471000": {
+   "landM2": 997812.2,
+   "baselineLandUseM2": 144436.2,
+   "candidateLandUseM2": 210680.0,
+   "addedOnUncoveredM2": 62890.8,
+   "addedUnderBuildingsOrRoadsM2": 3353.0,
+   "addedOverlappingBaselineM2": 723.5,
+   "addedOutsideLandM2": 0.0,
+   "addedOverHarbourWaterM2": 0.0,
+   "uncoveredBaselinePct": 77.7,
+   "uncoveredCandidatePct": 71.4,
+   "addedByKind": {
+    "cemetery": 57317.2,
+    "pedestrian-area": 2718.2,
+    "school-grounds": 6045.0,
+    "wetland": 886.8
+   }
+  },
+  "3826-E185000-N2472000": {
+   "landM2": 903475.5,
+   "baselineLandUseM2": 38542.2,
+   "candidateLandUseM2": 177044.2,
+   "addedOnUncoveredM2": 132864.0,
+   "addedUnderBuildingsOrRoadsM2": 5638.0,
+   "addedOverlappingBaselineM2": 1583.0,
+   "addedOutsideLandM2": 0.0,
+   "addedOverHarbourWaterM2": 0.0,
+   "uncoveredBaselinePct": 87.79,
+   "uncoveredCandidatePct": 73.08,
+   "addedByKind": {
+    "cemetery": 118750.2,
+    "parking": 217.5,
+    "pedestrian-area": 3078.8,
+    "pitch": 1321.0,
+    "school-grounds": 17853.8,
+    "swimming-pool": 184.8
+   }
+  },
+  "3826-E186000-N2471000": {
+   "landM2": 656686.0,
+   "baselineLandUseM2": 417732.0,
+   "candidateLandUseM2": 448229.5,
+   "addedOnUncoveredM2": 30262.0,
+   "addedUnderBuildingsOrRoadsM2": 235.5,
+   "addedOverlappingBaselineM2": 1107.0,
+   "addedOutsideLandM2": 0.0,
+   "addedOverHarbourWaterM2": 0.0,
+   "uncoveredBaselinePct": 33.07,
+   "uncoveredCandidatePct": 28.46,
+   "addedByKind": {
+    "cemetery": 31164.8,
+    "pond": 439.8
+   }
+  },
+  "3826-E186000-N2472000": {
+   "landM2": 854998.5,
+   "baselineLandUseM2": 147923.5,
+   "candidateLandUseM2": 283305.2,
+   "addedOnUncoveredM2": 129066.8,
+   "addedUnderBuildingsOrRoadsM2": 6334.5,
+   "addedOverlappingBaselineM2": 5573.0,
+   "addedOutsideLandM2": 0.0,
+   "addedOverHarbourWaterM2": 0.0,
+   "uncoveredBaselinePct": 66.49,
+   "uncoveredCandidatePct": 51.4,
+   "addedByKind": {
+    "cemetery": 118502.5,
+    "park": 6550.5,
+    "parking": 1942.8,
+    "pedestrian-area": 1726.8,
+    "pitch": 745.8,
+    "pond": 866.8,
+    "school-grounds": 11961.2
+   }
+  }
+ },
+ "idCheck": {
+  "manifestsUnchanged": true,
+  "roadIds": 762,
+  "buildingIds": 1921,
+  "placesPerTile": {
+   "3826-E183000-N2469000": 13,
+   "3826-E183000-N2470000": 21,
+   "3826-E184000-N2469000": 13,
+   "3826-E184000-N2470000": 33,
+   "3826-E184000-N2471000": 48,
+   "3826-E184000-N2472000": 21,
+   "3826-E185000-N2470000": 23,
+   "3826-E185000-N2471000": 50,
+   "3826-E185000-N2472000": 68,
+   "3826-E186000-N2471000": 18,
+   "3826-E186000-N2472000": 130
+  },
+  "baselineIdsKeptInOrder": true,
+  "duplicateIds": [],
+  "collidesWithRoadOrBuildingId": [
+   "osm:way:1187517203",
+   "osm:way:1187625596",
+   "osm:way:1187625611",
+   "osm:way:1187639587",
+   "osm:way:1211216861",
+   "osm:way:1211216878",
+   "osm:way:1211295541",
+   "osm:way:1211295553",
+   "osm:way:1268710184",
+   "osm:way:1268710193",
+   "osm:way:1268712094",
+   "osm:way:1355850198",
+   "osm:way:1355895864",
+   "osm:way:1355895865"
+  ]
+ },
+ "crossingTileBorders": {
+  "osm:way:690060963": [
+   "3826-E183000-N2469000",
+   "3826-E184000-N2469000"
+  ],
+  "osm:relation:18214564#outer0": [
+   "3826-E184000-N2469000",
+   "3826-E184000-N2470000"
+  ],
+  "osm:relation:18214564#outer1": [
+   "3826-E184000-N2469000",
+   "3826-E184000-N2470000"
+  ],
+  "osm:way:224314913": [
+   "3826-E184000-N2470000",
+   "3826-E184000-N2471000"
+  ],
+  "osm:way:224315187": [
+   "3826-E184000-N2470000",
+   "3826-E185000-N2470000"
+  ],
+  "osm:way:232300640": [
+   "3826-E184000-N2470000",
+   "3826-E185000-N2470000"
+  ],
+  "osm:way:232303321": [
+   "3826-E184000-N2470000",
+   "3826-E184000-N2471000",
+   "3826-E185000-N2470000",
+   "3826-E185000-N2471000"
+  ],
+  "osm:way:224315184": [
+   "3826-E184000-N2471000",
+   "3826-E185000-N2471000"
+  ],
+  "osm:way:227522098": [
+   "3826-E184000-N2471000",
+   "3826-E184000-N2472000"
+  ],
+  "osm:way:232300642": [
+   "3826-E184000-N2471000",
+   "3826-E184000-N2472000",
+   "3826-E185000-N2471000",
+   "3826-E185000-N2472000"
+  ],
+  "osm:way:224314924": [
+   "3826-E185000-N2470000",
+   "3826-E185000-N2471000"
+  ],
+  "osm:way:1187625596": [
+   "3826-E185000-N2470000",
+   "3826-E185000-N2471000"
+  ],
+  "osm:way:232292159": [
+   "3826-E185000-N2471000",
+   "3826-E186000-N2471000"
+  ],
+  "osm:way:224314908": [
+   "3826-E185000-N2472000",
+   "3826-E186000-N2472000"
+  ],
+  "osm:way:224315188": [
+   "3826-E186000-N2471000",
+   "3826-E186000-N2472000"
+  ]
+ },
+ "seamNote": "Catalog land use is one global ring per feature; each tile tests points against the same ring, so a border-crossing polygon cannot open a seam. Tile land polygons are not changed.",
+ "runtimeImpact": {
+  "kindTestsThatChange": {
+   "cemetery": [],
+   "military": [],
+   "park": [],
+   "parking": [],
+   "pedestrian-area": [],
+   "pitch": [],
+   "pond": [],
+   "school-grounds": [],
+   "swimming-pool": [],
+   "wetland": []
+  },
+  "surfaceTagChanges": [
+   "osm:way:690060949 surface=asphalt"
+  ]
+ },
+ "luiSamplesInsideAdditions": {
+  "cemetery": {
+   "020200 闊葉林": 41,
+   "050700 殯葬設施": 10,
+   "090501 未使用地": 7,
+   "020300 竹林": 3,
+   "020402 竹闊葉混淆林": 2,
+   "030504 一般道路": 2,
+   "010103 果園": 1,
+   "020600 待成林地": 1,
+   "040104 溝渠": 1,
+   "050500 倉儲": 1
+  },
+  "school-grounds": {
+   "060202 小學": 7,
+   "060203 中學": 3,
+   "020200 闊葉林": 1
+  },
+  "military": {
+   "060100 政府機關": 4
+  },
+  "pitch": {
+   "060202 小學": 1
+  },
+  "park": {
+   "070200 公園綠地廣場": 1
+  },
+  "pedestrian-area": {
+   "050600 宗教": 1
+  }
+ },
+ "luiLandSamples": {
+  "all": {
+   "n": 693,
+   "byLevel2": {
+    "0202 闊葉林": 311,
+    "0905 空置地": 66,
+    "0502 純住宅": 39,
+    "0501 商業": 36,
+    "0903 裸露地": 35,
+    "0305 道路及相關設施": 32,
+    "0101 農業使用": 30,
+    "0203 竹林": 26,
+    "---- 無回傳": 18,
+    "0507 殯葬設施": 16,
+    "0508 其他建築用地": 11,
+    "0602 學校": 11,
+    "0506 宗教": 10,
+    "0601 政府機關": 7,
+    "0702 公園綠地廣場": 7,
+    "0204 混淆林": 6,
+    "0505 倉儲": 4,
+    "0703 休閒設施": 3,
+    "0406 海面": 3,
+    "0404 水利構造物": 3,
+    "0103 畜牧": 3,
+    "0606 環保設施": 3,
+    "0306 港口": 3,
+    "0605 公用設備": 2,
+    "0301 機場": 2,
+    "0206 待成林地": 1,
+    "0604 社會福利設施": 1,
+    "0401 河道及溝渠": 1,
+    "0701 文化設施": 1,
+    "0503 混合使用住宅": 1,
+    "0603 醫療保健": 1
+   }
+  },
+  "uncoveredBaseline": {
+   "n": 525,
+   "byLevel2": {
+    "0202 闊葉林": 237,
+    "0905 空置地": 61,
+    "0903 裸露地": 29,
+    "0101 農業使用": 27,
+    "0502 純住宅": 27,
+    "0501 商業": 25,
+    "0203 竹林": 16,
+    "0507 殯葬設施": 15,
+    "---- 無回傳": 14,
+    "0305 道路及相關設施": 11,
+    "0601 政府機關": 7,
+    "0602 學校": 7,
+    "0508 其他建築用地": 7,
+    "0506 宗教": 7,
+    "0204 混淆林": 6,
+    "0702 公園綠地廣場": 5,
+    "0406 海面": 3,
+    "0404 水利構造物": 3,
+    "0505 倉儲": 3,
+    "0103 畜牧": 3,
+    "0703 休閒設施": 2,
+    "0606 環保設施": 2,
+    "0306 港口": 2,
+    "0206 待成林地": 1,
+    "0604 社會福利設施": 1,
+    "0605 公用設備": 1,
+    "0401 河道及溝渠": 1,
+    "0503 混合使用住宅": 1,
+    "0603 醫療保健": 1
+   }
+  },
+  "uncoveredCandidate": {
+   "n": 444,
+   "byLevel2": {
+    "0202 闊葉林": 195,
+    "0905 空置地": 54,
+    "0903 裸露地": 29,
+    "0502 純住宅": 27,
+    "0101 農業使用": 26,
+    "0501 商業": 25,
+    "---- 無回傳": 13,
+    "0203 竹林": 13,
+    "0305 道路及相關設施": 10,
+    "0508 其他建築用地": 7,
+    "0506 宗教": 7,
+    "0507 殯葬設施": 5,
+    "0204 混淆林": 4,
+    "0702 公園綠地廣場": 4,
+    "0601 政府機關": 3,
+    "0406 海面": 3,
+    "0404 水利構造物": 3,
+    "0103 畜牧": 3,
+    "0703 休閒設施": 2,
+    "0505 倉儲": 2,
+    "0606 環保設施": 2,
+    "0306 港口": 2,
+    "0602 學校": 1,
+    "0604 社會福利設施": 1,
+    "0605 公用設備": 1,
+    "0503 混合使用住宅": 1,
+    "0603 醫療保健": 1
+   }
+  }
+ },
+ "luiNote": "100 m grid of the national land-use survey (2023), land points only; shows what the survey would say about ground that has no OSM evidence."
+}
