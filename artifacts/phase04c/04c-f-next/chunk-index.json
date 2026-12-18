@@ -1,0 +1,2803 @@
+{
+  "runtime": "96a3309",
+  "key": [
+    "tile",
+    "id"
+  ],
+  "index": [
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183500-N2469500",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 0,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183625-N2469375",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 1,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183625-N2469500",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 2,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183625-N2469625",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 4,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183625-N2469875",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 5,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183750-N2469375",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 6,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183750-N2469500",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 3,
+      "status": "measured",
+      "runtimeBuildings": 42,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183750-N2469625",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 8,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183750-N2469875",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 10,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183750-N2470000",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 11,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183875-N2469375",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 7,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183875-N2469500",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 9,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183875-N2469875",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 12,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E183875-N2470000",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 13,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2469000",
+      "id": "3826-c125-E184000-N2469500",
+      "file": "cost/3826-E183000-N2469000.json",
+      "row": 14,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183375-N2470000",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 0,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183375-N2470125",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 2,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183500-N2470000",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 1,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183500-N2470125",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 3,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183625-N2470000",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 4,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183625-N2470125",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 5,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183625-N2470250",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 7,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183750-N2469875",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 8,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183750-N2470000",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 9,
+      "status": "measured",
+      "runtimeBuildings": 13,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183750-N2470125",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 6,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183750-N2470250",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 11,
+      "status": "measured",
+      "runtimeBuildings": 10,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183750-N2470375",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 12,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183875-N2470000",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 10,
+      "status": "measured",
+      "runtimeBuildings": 17,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183875-N2470125",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 14,
+      "status": "measured",
+      "runtimeBuildings": 19,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183875-N2470250",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 13,
+      "status": "measured",
+      "runtimeBuildings": 15,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E183875-N2470375",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 16,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E184000-N2470000",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 18,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E184000-N2470125",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 15,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E184000-N2470250",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 19,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E183000-N2470000",
+      "id": "3826-c125-E184000-N2470375",
+      "file": "cost/3826-E183000-N2470000.json",
+      "row": 17,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184000-N2469375",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 0,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184000-N2469500",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 1,
+      "status": "measured",
+      "runtimeBuildings": 14,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184000-N2469625",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 3,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184125-N2469375",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 5,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184125-N2469500",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 2,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184125-N2469625",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 4,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184250-N2469875",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 6,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184375-N2469500",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 7,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184375-N2469625",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 8,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184375-N2469875",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 9,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184375-N2470000",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": null,
+      "status": "empty-after-footprint-filter",
+      "runtimeBuildings": 0,
+      "excluded": [
+        "osm:way:1223121331"
+      ]
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184500-N2469625",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 10,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184500-N2469875",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 12,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2469000",
+      "id": "3826-c125-E184625-N2469750",
+      "file": "cost/3826-E184000-N2469000.json",
+      "row": 11,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E183875-N2470000",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 0,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E183875-N2470125",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 2,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E183875-N2470250",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 4,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184000-N2470000",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 1,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184000-N2470125",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 3,
+      "status": "measured",
+      "runtimeBuildings": 14,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184000-N2470250",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 5,
+      "status": "measured",
+      "runtimeBuildings": 10,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184000-N2470375",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 6,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184000-N2470625",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 8,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184125-N2470000",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 9,
+      "status": "measured",
+      "runtimeBuildings": 10,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184125-N2470125",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 10,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184125-N2470250",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 12,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184125-N2470375",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 7,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184250-N2470000",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 13,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184250-N2470125",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 11,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184250-N2470250",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 15,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184250-N2470375",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 16,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184250-N2470500",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 17,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184250-N2470625",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 18,
+      "status": "measured",
+      "runtimeBuildings": 13,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184375-N2470000",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 19,
+      "status": "measured",
+      "runtimeBuildings": 8,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184375-N2470125",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 14,
+      "status": "measured",
+      "runtimeBuildings": 8,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184375-N2470250",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 21,
+      "status": "measured",
+      "runtimeBuildings": 11,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184375-N2470375",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 22,
+      "status": "measured",
+      "runtimeBuildings": 8,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184375-N2470500",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 24,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184375-N2470625",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 26,
+      "status": "measured",
+      "runtimeBuildings": 22,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184500-N2470125",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 20,
+      "status": "measured",
+      "runtimeBuildings": 10,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184500-N2470250",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 27,
+      "status": "measured",
+      "runtimeBuildings": 12,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184500-N2470375",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 23,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184500-N2470500",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 25,
+      "status": "measured",
+      "runtimeBuildings": 12,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184500-N2470625",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 28,
+      "status": "measured",
+      "runtimeBuildings": 12,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184500-N2470750",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 29,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184625-N2470500",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 31,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184625-N2470625",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 32,
+      "status": "measured",
+      "runtimeBuildings": 13,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184625-N2470750",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 30,
+      "status": "measured",
+      "runtimeBuildings": 8,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184750-N2470625",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 33,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184750-N2470750",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 34,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184750-N2470875",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 35,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184875-N2470250",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 36,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184875-N2470750",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 37,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184875-N2470875",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 38,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E184875-N2471000",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 40,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2470000",
+      "id": "3826-c125-E185000-N2470875",
+      "file": "cost/3826-E184000-N2470000.json",
+      "row": 39,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184250-N2471125",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 0,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184250-N2471750",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 1,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184375-N2471250",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 3,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184375-N2471375",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 5,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184375-N2471500",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 7,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184375-N2471625",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 8,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184375-N2471750",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 2,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184500-N2471250",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 4,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184500-N2471500",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 6,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184500-N2471625",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 9,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184500-N2471750",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 11,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184500-N2471875",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 13,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184500-N2472000",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 15,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184625-N2471000",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 16,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184625-N2471125",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 17,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184625-N2471250",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 18,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184625-N2471375",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 20,
+      "status": "measured",
+      "runtimeBuildings": 8,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184625-N2471500",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 21,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184625-N2471625",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 10,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184625-N2471750",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 12,
+      "status": "measured",
+      "runtimeBuildings": 8,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184625-N2471875",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 14,
+      "status": "measured",
+      "runtimeBuildings": 8,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184625-N2472000",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 22,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184750-N2471000",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 23,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184750-N2471250",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 19,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184750-N2471375",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 24,
+      "status": "measured",
+      "runtimeBuildings": 30,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184750-N2471500",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 26,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184750-N2471625",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 27,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184750-N2471750",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 28,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184750-N2471875",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 30,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184875-N2471000",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 31,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184875-N2471125",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 32,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184875-N2471250",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 33,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184875-N2471375",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 25,
+      "status": "measured",
+      "runtimeBuildings": 21,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184875-N2471625",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 34,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184875-N2471750",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 29,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184875-N2471875",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 35,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E184875-N2472000",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 37,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2471000",
+      "id": "3826-c125-E185000-N2472000",
+      "file": "cost/3826-E184000-N2471000.json",
+      "row": 36,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184500-N2471875",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 0,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184500-N2472000",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 1,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184500-N2472125",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 2,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184625-N2472000",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 3,
+      "status": "measured",
+      "runtimeBuildings": 17,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184625-N2472125",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 5,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184625-N2472375",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 7,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184750-N2472000",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 4,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184750-N2472125",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 6,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184875-N2472000",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 8,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184875-N2472250",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 9,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184875-N2472500",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 10,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E184875-N2472625",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 11,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E185000-N2472000",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 12,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E185000-N2472125",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 13,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E184000-N2472000",
+      "id": "3826-c125-E185000-N2472625",
+      "file": "cost/3826-E184000-N2472000.json",
+      "row": 14,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185000-N2470250",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 0,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185000-N2470375",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 1,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185000-N2470875",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 2,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185000-N2471000",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 3,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185125-N2470250",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 4,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185125-N2470375",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 5,
+      "status": "measured",
+      "runtimeBuildings": 10,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185125-N2470500",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 6,
+      "status": "measured",
+      "runtimeBuildings": 13,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185125-N2470625",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 7,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185125-N2470750",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 8,
+      "status": "measured",
+      "runtimeBuildings": 14,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185125-N2470875",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 10,
+      "status": "measured",
+      "runtimeBuildings": 12,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185250-N2470375",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 11,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185250-N2470500",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 12,
+      "status": "measured",
+      "runtimeBuildings": 13,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185250-N2470625",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 13,
+      "status": "measured",
+      "runtimeBuildings": 17,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185250-N2470750",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 9,
+      "status": "measured",
+      "runtimeBuildings": 10,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185250-N2470875",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 16,
+      "status": "measured",
+      "runtimeBuildings": 8,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185375-N2470625",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 14,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185375-N2470750",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 15,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185375-N2470875",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 17,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185375-N2471000",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 18,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185500-N2470625",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 20,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185500-N2470750",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 21,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185500-N2470875",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 19,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2470000",
+      "id": "3826-c125-E185500-N2471000",
+      "file": "cost/3826-E185000-N2470000.json",
+      "row": 22,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E184875-N2471000",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 0,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": [
+        "osm:way:1444317867"
+      ]
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E184875-N2471125",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 2,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185000-N2471000",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 1,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185000-N2471125",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 3,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185000-N2471250",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 5,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185000-N2471375",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 6,
+      "status": "measured",
+      "runtimeBuildings": 13,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185000-N2471750",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 8,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185000-N2471875",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 9,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185000-N2472000",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 11,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185125-N2471000",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 12,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185125-N2471125",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 4,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185125-N2471250",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 7,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185125-N2471375",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 13,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185125-N2471750",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 14,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185125-N2471875",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 10,
+      "status": "measured",
+      "runtimeBuildings": 18,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185125-N2472000",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 15,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185250-N2471000",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 16,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185250-N2471125",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 17,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185250-N2471375",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 18,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185250-N2471500",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 19,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185250-N2471750",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 20,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185250-N2471875",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 21,
+      "status": "measured",
+      "runtimeBuildings": 11,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185375-N2470875",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 22,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185375-N2471000",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 23,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185375-N2471125",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 25,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185375-N2471500",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 26,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185375-N2471625",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 28,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185375-N2471875",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 29,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185500-N2470875",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 30,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185500-N2471000",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 24,
+      "status": "measured",
+      "runtimeBuildings": 16,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185500-N2471125",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 32,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185500-N2471250",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 33,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185500-N2471500",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 27,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185500-N2471625",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 34,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185500-N2471750",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 35,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185625-N2471000",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 31,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185625-N2471125",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 36,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185625-N2471750",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 38,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185625-N2471875",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 39,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185750-N2471125",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 37,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185750-N2471750",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 41,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2471000",
+      "id": "3826-c125-E185750-N2472000",
+      "file": "cost/3826-E185000-N2471000.json",
+      "row": 40,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185000-N2472000",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 0,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185000-N2472125",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 1,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185000-N2472625",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 2,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185125-N2472000",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 3,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185125-N2472125",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 4,
+      "status": "measured",
+      "runtimeBuildings": 8,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185125-N2472500",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 5,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185125-N2472625",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 6,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185250-N2472000",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 7,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185250-N2472125",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 8,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185250-N2472250",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 9,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185375-N2472000",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 10,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185375-N2472125",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 11,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185375-N2472375",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 12,
+      "status": "measured",
+      "runtimeBuildings": 13,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185375-N2472500",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 13,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185375-N2472625",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 14,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185375-N2472750",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 16,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185500-N2472250",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 17,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185500-N2472375",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 18,
+      "status": "measured",
+      "runtimeBuildings": 26,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185500-N2472500",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 19,
+      "status": "measured",
+      "runtimeBuildings": 15,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185500-N2472625",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 15,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185500-N2472750",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 20,
+      "status": "measured",
+      "runtimeBuildings": 11,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185625-N2471875",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 21,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185625-N2472000",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 22,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185625-N2472250",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 23,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185625-N2472375",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 24,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185625-N2472500",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 25,
+      "status": "measured",
+      "runtimeBuildings": 13,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185750-N2472000",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 27,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185750-N2472125",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 28,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185750-N2472375",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 29,
+      "status": "measured",
+      "runtimeBuildings": 4,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185750-N2472500",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 26,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185875-N2472125",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 30,
+      "status": "measured",
+      "runtimeBuildings": 14,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185875-N2472250",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 31,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185875-N2472375",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 32,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185875-N2472625",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 33,
+      "status": "measured",
+      "runtimeBuildings": 10,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E185875-N2472750",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 34,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E186000-N2472250",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 35,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E185000-N2472000",
+      "id": "3826-c125-E186000-N2472625",
+      "file": "cost/3826-E185000-N2472000.json",
+      "row": 36,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186250-N2471250",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 0,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186375-N2471875",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 1,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186500-N2471500",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 2,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186500-N2471875",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 3,
+      "status": "measured",
+      "runtimeBuildings": 19,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186500-N2472000",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 4,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186625-N2471500",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 5,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186625-N2471875",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 6,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186750-N2471750",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 8,
+      "status": "measured",
+      "runtimeBuildings": 24,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186750-N2471875",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 7,
+      "status": "measured",
+      "runtimeBuildings": 35,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186750-N2472000",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 10,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186875-N2471750",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 9,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186875-N2471875",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 11,
+      "status": "measured",
+      "runtimeBuildings": 24,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2471000",
+      "id": "3826-c125-E186875-N2472000",
+      "file": "cost/3826-E186000-N2471000.json",
+      "row": 12,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E185875-N2472625",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 0,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186000-N2472125",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 1,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186000-N2472250",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 2,
+      "status": "measured",
+      "runtimeBuildings": 10,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186000-N2472375",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 3,
+      "status": "measured",
+      "runtimeBuildings": 8,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186000-N2472500",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 4,
+      "status": "measured",
+      "runtimeBuildings": 13,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186000-N2472625",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 6,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186000-N2472750",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 7,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186125-N2472000",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 8,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186125-N2472375",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 9,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186125-N2472500",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 10,
+      "status": "measured",
+      "runtimeBuildings": 15,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186125-N2472625",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 5,
+      "status": "measured",
+      "runtimeBuildings": 22,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186125-N2472750",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 11,
+      "status": "measured",
+      "runtimeBuildings": 34,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186125-N2472875",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 12,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186125-N2473000",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 14,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186250-N2472125",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 15,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186250-N2472375",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 17,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186250-N2472500",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 18,
+      "status": "measured",
+      "runtimeBuildings": 8,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186250-N2472625",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 19,
+      "status": "measured",
+      "runtimeBuildings": 10,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186250-N2472750",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 20,
+      "status": "measured",
+      "runtimeBuildings": 14,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186250-N2472875",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 13,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186375-N2472000",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 21,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186375-N2472250",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 16,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186375-N2472375",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 22,
+      "status": "measured",
+      "runtimeBuildings": 29,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186375-N2472500",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 23,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186375-N2472625",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 24,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186375-N2472750",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 26,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186500-N2471875",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 27,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186500-N2472000",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 28,
+      "status": "measured",
+      "runtimeBuildings": 11,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186500-N2472125",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 30,
+      "status": "measured",
+      "runtimeBuildings": 7,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186500-N2472250",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 32,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186500-N2472375",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 33,
+      "status": "measured",
+      "runtimeBuildings": 17,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186500-N2472500",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 35,
+      "status": "measured",
+      "runtimeBuildings": 11,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186500-N2472625",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 25,
+      "status": "measured",
+      "runtimeBuildings": 9,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186625-N2472000",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 29,
+      "status": "measured",
+      "runtimeBuildings": 6,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186625-N2472125",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 31,
+      "status": "measured",
+      "runtimeBuildings": 10,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186625-N2472250",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 36,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186625-N2472375",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 37,
+      "status": "measured",
+      "runtimeBuildings": 38,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186625-N2472500",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 34,
+      "status": "measured",
+      "runtimeBuildings": 19,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186750-N2471875",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 38,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186750-N2472000",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 39,
+      "status": "measured",
+      "runtimeBuildings": 12,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186750-N2472125",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 40,
+      "status": "measured",
+      "runtimeBuildings": 5,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186750-N2472250",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 41,
+      "status": "measured",
+      "runtimeBuildings": 37,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186750-N2472375",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 42,
+      "status": "measured",
+      "runtimeBuildings": 21,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186750-N2472500",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 43,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186875-N2471875",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 44,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186875-N2472000",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 45,
+      "status": "measured",
+      "runtimeBuildings": 34,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186875-N2472125",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 46,
+      "status": "measured",
+      "runtimeBuildings": 27,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186875-N2472250",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 47,
+      "status": "measured",
+      "runtimeBuildings": 32,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186875-N2472375",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 48,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E186875-N2472500",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 49,
+      "status": "measured",
+      "runtimeBuildings": 1,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E187000-N2472000",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 50,
+      "status": "measured",
+      "runtimeBuildings": 2,
+      "excluded": []
+    },
+    {
+      "tile": "3826-E186000-N2472000",
+      "id": "3826-c125-E187000-N2472125",
+      "file": "cost/3826-E186000-N2472000.json",
+      "row": 51,
+      "status": "measured",
+      "runtimeBuildings": 3,
+      "excluded": []
+    }
+  ]
+}

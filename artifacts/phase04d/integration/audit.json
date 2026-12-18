@@ -1,0 +1,25 @@
+{
+  "tsBaselineMatched": [
+    "src/App.vue(23,15): error TS2352",
+    "src/components/SceneCanvas.vue(10,1): error TS2578",
+    "src/components/SceneCanvas.vue(79,30): error TS2345",
+    "src/components/SceneCanvas.vue(142,395): error TS2724",
+    "src/data/poiCatalog.ts(7,30): error TS7016",
+    "src/scene/landscape.ts(57,94): error TS2339",
+    "src/scene/landscape.ts(444,36): error TS7006",
+    "src/scene/portQuay.ts(97,9): error TS7034",
+    "src/scene/portQuay.ts(187,68): error TS7005"
+  ],
+  "official": {
+    "tiles": 11,
+    "seams": 42,
+    "transitions": 13,
+    "existingVueWarningOnly": true
+  },
+  "stream": {
+    "tiles": 11,
+    "seams": 42,
+    "transitions": 13,
+    "existingVueWarningOnly": true
+  }
+}

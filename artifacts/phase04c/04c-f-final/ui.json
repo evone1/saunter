@@ -1,0 +1,513 @@
+{
+  "date": "2026-12-17T04:57:01.790Z",
+  "base": "http://127.0.0.1:5183/",
+  "browser": "Chrome headless (new), --use-angle=d3d11 --enable-gpu",
+  "passed": 27,
+  "failed": [],
+  "results": [
+    {
+      "name": "search-enter-exact-opens-card",
+      "pass": true,
+      "detail": {
+        "card": true,
+        "name": "小琉球",
+        "list": false,
+        "mode": "world",
+        "pass": true
+      },
+      "ms": 2142
+    },
+    {
+      "name": "search-card-hover-feedback",
+      "pass": true,
+      "detail": {
+        "transform": "matrix(1, 0, 0, 1, 0, -3)",
+        "shadow": "rgba(58, 74, 60, 0.15) 0px 12px 26px 0px",
+        "cursor": "pointer",
+        "pass": true
+      },
+      "ms": 624
+    },
+    {
+      "name": "search-maps-link-does-not-navigate",
+      "pass": true,
+      "detail": {
+        "mode": "world",
+        "card": true,
+        "href": "https://www.google.com/maps/search/?api=1&query=22.34%2C120.37",
+        "target": "_blank",
+        "popups": [
+          ""
+        ],
+        "pass": true
+      },
+      "ms": 1340
+    },
+    {
+      "name": "search-close-does-not-navigate",
+      "pass": true,
+      "detail": {
+        "mode": "world",
+        "card": false,
+        "pass": true
+      },
+      "ms": 481
+    },
+    {
+      "name": "search-paper-plane-same-as-enter",
+      "pass": true,
+      "detail": {
+        "card": true,
+        "name": "小琉球",
+        "list": false,
+        "pass": true
+      },
+      "ms": 1984
+    },
+    {
+      "name": "search-card-click-enters-puzzle",
+      "pass": true,
+      "detail": {
+        "mode": "island"
+      },
+      "ms": 398
+    },
+    {
+      "name": "search-multiple-results-list",
+      "pass": true,
+      "detail": {
+        "heading": "找到 2 個可能的地點，選一個看看",
+        "items": [
+          "⌖濟州島韓國 · 尚未開放↗",
+          "⌖峇里島印尼 · 尚未開放↗"
+        ],
+        "card": false,
+        "after": {
+          "card": true,
+          "name": "濟州島"
+        },
+        "pass": true
+      },
+      "ms": 2912
+    },
+    {
+      "name": "search-unavailable-destination",
+      "pass": true,
+      "detail": {
+        "chip": "尚未開放探索",
+        "hit": false,
+        "enterable": false,
+        "modeAfterClick": "world",
+        "pass": true
+      },
+      "ms": 2492
+    },
+    {
+      "name": "search-empty-state",
+      "pass": true,
+      "detail": {
+        "empty": "沒有找到這個地方",
+        "fallback": true,
+        "card": false,
+        "pass": true
+      },
+      "ms": 1941
+    },
+    {
+      "name": "search-keyboard-card-focus",
+      "pass": true,
+      "detail": {
+        "focused": "destination-hit",
+        "label": "進入小琉球地理拼圖",
+        "outline": "solid",
+        "pass": true
+      },
+      "ms": 1837
+    },
+    {
+      "name": "home-last-visit-layout",
+      "pass": true,
+      "detail": {
+        "inHero": true,
+        "top": 561.34375,
+        "bottom": 684.890625,
+        "searchBottom": 516.34375,
+        "viewport": 900,
+        "placeSize": "23px",
+        "pass": true
+      },
+      "ms": 1039
+    },
+    {
+      "name": "island-sources-closed-by-default",
+      "pass": true,
+      "detail": {
+        "panel": false,
+        "compact": [
+          "© OpenMapTiles",
+          "© OpenStreetMap"
+        ],
+        "openAfter9s": false,
+        "pass": true
+      },
+      "ms": 10350
+    },
+    {
+      "name": "sources-toggle-outside-escape",
+      "pass": true,
+      "detail": {
+        "opened": true,
+        "links": 6,
+        "mapBefore": "1440x900",
+        "mapDuring": "1440x900",
+        "toggledClosed": true,
+        "outsideClosed": true,
+        "escClosed": true,
+        "single": {
+          "help": true,
+          "sources": false
+        },
+        "pass": true
+      },
+      "ms": 3661
+    },
+    {
+      "name": "grid-list-badge-and-status-alignment",
+      "pass": true,
+      "detail": {
+        "cards": 11,
+        "rightGaps": [
+          14
+        ],
+        "statusTops": [
+          16.5
+        ],
+        "pass": true
+      },
+      "ms": 3
+    },
+    {
+      "name": "grid-list-hover-keeps-selection",
+      "pass": true,
+      "detail": {
+        "before": "3826-E186000-N2472000",
+        "after": "3826-E186000-N2472000",
+        "picked": "3826-E184000-N2470000",
+        "pressed": "true",
+        "pass": true
+      },
+      "ms": 1089
+    },
+    {
+      "name": "postcard-accordion",
+      "pass": true,
+      "detail": {
+        "closed": {
+          "expanded": "false",
+          "panelInCard": true,
+          "open": false,
+          "text": "圖幅編號 3826-E186000-N2472000 OSM 道路 179 條 建築物 537 棟 陸地面積 0.90 km²",
+          "card": 377,
+          "bottom": 677,
+          "duplicate": "探索進度"
+        },
+        "opened": {
+          "expanded": "true",
+          "panelInCard": true,
+          "open": true,
+          "text": "圖幅編號 3826-E186000-N2472000 OSM 道路 179 條 建築物 537 棟 陸地面積 0.90 km²",
+          "card": 495,
+          "bottom": 795,
+          "duplicate": "探索進度"
+        },
+        "switched": {
+          "expanded": "false",
+          "panelInCard": true,
+          "open": false,
+          "text": "圖幅編號 3826-E184000-N2469000 OSM 道路 30 條 建築物 51 棟 陸地面積 0.44 km²",
+          "card": 377,
+          "bottom": 677,
+          "duplicate": "探索進度"
+        },
+        "reefOpen": {
+          "expanded": "true",
+          "panelInCard": true,
+          "open": true,
+          "text": "圖幅編號 3826-E184000-N2469000 OSM 道路 30 條 建築物 51 棟 陸地面積 0.44 km²",
+          "card": 495,
+          "bottom": 795,
+          "duplicate": "探索進度"
+        },
+        "pass": true
+      },
+      "ms": 3089
+    },
+    {
+      "name": "loading-layer-stages-and-reveal",
+      "pass": true,
+      "detail": {
+        "stages": [
+          {
+            "status": "loading",
+            "stage": 1,
+            "label": "正在準備旅程…",
+            "progress": 0,
+            "background": false,
+            "tileId": "3826-E186000-N2472000",
+            "title": "正在前往白沙港埠",
+            "next": "下一站，新的風景。",
+            "controlsHidden": false,
+            "cardHidden": true,
+            "at": 60
+          },
+          {
+            "status": "loading",
+            "stage": 3,
+            "label": "正在鋪設旅途中的道路…",
+            "progress": 0.2,
+            "background": false,
+            "tileId": "3826-E186000-N2472000",
+            "title": "正在前往白沙港埠",
+            "next": "下一站，新的風景。",
+            "controlsHidden": true,
+            "cardHidden": true,
+            "at": 1134
+          },
+          {
+            "status": "loading",
+            "stage": 5,
+            "label": "正在喚醒沿途的風景…",
+            "progress": 0.78,
+            "background": false,
+            "tileId": "3826-E186000-N2472000",
+            "title": "正在前往白沙港埠",
+            "next": "下一站，新的風景。",
+            "controlsHidden": true,
+            "cardHidden": true,
+            "at": 8731
+          },
+          {
+            "status": "ready",
+            "stage": 6,
+            "label": "已抵達，祝旅途愉快。",
+            "progress": 1,
+            "background": true,
+            "tileId": "3826-E186000-N2472000",
+            "title": "正在前往白沙港埠",
+            "next": "下一站，新的風景。",
+            "controlsHidden": false,
+            "cardHidden": false,
+            "at": 11197
+          }
+        ],
+        "after": {
+          "card": true,
+          "pill": "正在補齊沿途風景",
+          "controls": "1",
+          "status": "ready"
+        },
+        "pillGone": true,
+        "pass": true
+      },
+      "ms": 24859
+    },
+    {
+      "name": "crumb-hover-in-grid",
+      "pass": true,
+      "detail": {
+        "text": "小琉球",
+        "after": "matrix(1, 0, 0, 1, 0, 0)",
+        "cursor": "pointer",
+        "height": 86,
+        "current": "白沙港埠",
+        "currentCursor": "default",
+        "pass": true
+      },
+      "ms": 771
+    },
+    {
+      "name": "accordion-in-3d-card",
+      "pass": true,
+      "detail": {
+        "expanded": "true",
+        "text": "圖幅編號 3826-E186000-N2472000 OSM 道路 179 條 建築物 537 棟 陸地面積 0.90 km²",
+        "pass": true
+      },
+      "ms": 1048
+    },
+    {
+      "name": "back-during-loading",
+      "pass": true,
+      "detail": {
+        "mid": {
+          "status": "loading",
+          "stage": 4,
+          "label": "正在準備旅人的行囊…",
+          "progress": 0.58,
+          "background": false,
+          "tileId": "3826-E184000-N2469000"
+        },
+        "r": {
+          "mode": "island",
+          "layer": true,
+          "returnTicket": true,
+          "status": "idle"
+        },
+        "later": {
+          "mode": "island",
+          "status": "idle",
+          "canvasVisible": "block"
+        },
+        "pass": true
+      },
+      "ms": 6021
+    },
+    {
+      "name": "switch-tile-during-loading",
+      "pass": true,
+      "detail": {
+        "tile": "3826-E183000-N2469000",
+        "selected": "3826-E183000-N2469000",
+        "title": "落日海岬",
+        "diag": "3826-E183000-N2469000",
+        "pass": true
+      },
+      "ms": 9328
+    },
+    {
+      "name": "load-error-and-retry",
+      "pass": true,
+      "detail": {
+        "tile": "3826-E184000-N2471000",
+        "failedRequests": 2,
+        "err": {
+          "text": "Saunter 拾境 BOARDING PASS NO. 05 杉福生態廊道・山豬溝 這段航程遇到了亂流 FROM 小琉球 TO 杉福綠徑 TRAVELER 旅人 DATE 2026.12.17 MODE 微縮俯瞰 TILE 3826-E184000-N2471000 這段航程暫時中斷了，資料沒有順利抵達。可以重新載入，或先回到上一站。 Failed to fetch 重新載入 返回地理拼圖 TRAVEL PASS NO. 05 DESTINATION 杉福綠徑 拾境 26.12.17",
+          "buttons": [
+            "重新載入",
+            "返回地理拼圖"
+          ]
+        },
+        "ok": {
+          "status": "ready",
+          "diag": "3826-E184000-N2471000"
+        },
+        "pass": true
+      },
+      "ms": 13338
+    },
+    {
+      "name": "repeated-entry-exit",
+      "pass": true,
+      "detail": {
+        "entries": [
+          {
+            "tile": "3826-E186000-N2472000",
+            "geometries": 44,
+            "textures": 93,
+            "programs": 35,
+            "heapMB": 189
+          },
+          {
+            "tile": "3826-E184000-N2469000",
+            "geometries": 37,
+            "textures": 92,
+            "programs": 33,
+            "heapMB": 200
+          },
+          {
+            "tile": "3826-E183000-N2469000",
+            "geometries": 37,
+            "textures": 90,
+            "programs": 32,
+            "heapMB": 217
+          },
+          {
+            "tile": "3826-E186000-N2472000",
+            "geometries": 44,
+            "textures": 93,
+            "programs": 36,
+            "heapMB": 295
+          }
+        ],
+        "pass": true
+      },
+      "ms": 35796
+    },
+    {
+      "name": "walk-mode-and-keyboard-help",
+      "pass": true,
+      "detail": {
+        "rows": [
+          "W A S D W A S D 角色移動",
+          "方向鍵 角色移動",
+          "×2 連按兩下方向 跑步",
+          "Space Space 跳躍",
+          "滑鼠拖曳 轉向與調整俯仰",
+          "滑鼠滾輪 縮放",
+          "E E 查看附近景點"
+        ],
+        "glyphs": 7,
+        "restored": "scene-help-panel",
+        "pass": true
+      },
+      "ms": 2681
+    },
+    {
+      "name": "no-horizontal-scroll",
+      "pass": true,
+      "detail": {
+        "out": {
+          "1920x1080": true,
+          "1440x900": true,
+          "1366x768": true,
+          "1280x720": true,
+          "1024x768": true
+        },
+        "pass": true
+      },
+      "ms": 3468
+    },
+    {
+      "name": "reduced-motion",
+      "pass": true,
+      "detail": {
+        "layer": true,
+        "label": "正在鋪設旅途中的道路…",
+        "cloudAnim": "none",
+        "dur": "210ms",
+        "pass": true
+      },
+      "ms": 11265
+    },
+    {
+      "name": "touch-tablet",
+      "pass": true,
+      "detail": {
+        "selected": "3826-E184000-N2469000",
+        "sourcesOpen": true,
+        "pass": true
+      },
+      "ms": 7763
+    }
+  ],
+  "loadingSeries": [
+    "artifacts/phase04c/04c-f-final/ui/loading-stage-1.png",
+    "artifacts/phase04c/04c-f-final/ui/loading-stage-3.png",
+    "artifacts/phase04c/04c-f-final/ui/loading-stage-5.png",
+    "artifacts/phase04c/04c-f-final/ui/loading-stage-6.png"
+  ],
+  "consoleErrors": [
+    {
+      "type": "network",
+      "text": "net::ERR_CONNECTION_FAILED Fetch"
+    },
+    {
+      "type": "console.error",
+      "text": "GIS 3D scene failed 3826-E184000-N2471000 TypeError: Failed to fetch\n    at cachedJson (http://127.0.0.1:5183/src/scene/geography.ts?t=1797435614040:26:15)\n    at http://127.0.0.1:5183/src/scene/geography.ts?t=1797435614040:51:96\n    at Array.map (<anonymous>)\n    at loadGeography (http://127.0.0.1:5183/src/scene/geography.ts?t=1797435614040:51:82)\n    at async Promise.all (index 0)\n    at async loadIslandScene (http://127.0.0.1:5183/src/scene/islandScene.ts?t=1797480425530:65:34)\n    at async buildGridSceneData (http://127.0.0.1:5183/src/components/SceneCanvas.vue?t=1797480425523:975:25)\n    at async buildGeographicGridScene (http://127.0.0.1:5183/src/components/SceneCanvas.vue?t=1797480425523:862:9)"
+    },
+    {
+      "type": "network",
+      "text": "net::ERR_CONNECTION_FAILED Fetch"
+    }
+  ]
+}

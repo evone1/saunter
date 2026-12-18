@@ -6,9 +6,9 @@
 - 「鎖定」欄列出正在修改的共用檔案；其他人等該任務合併後再動。
 - 完成的項目移到 §3，保留歷史。
 
-## Phase 04D-0｜準備完成，待決策
+## Phase 04D-0｜已整合，04D-1 技術準備完成
 
-- Codex（codex/phase04d-0，codex-04d-0）完成 6256dc7 渲染診斷、所有權探針、固定相機工具與混合模組方案。無共用鎖，未改正式執行期。候選版未通過全部驗收。等待使用者決定合併策略、示範街區及美術方向。
+- Codex（codex/phase04d-0，codex-04d-0）完成 6256dc7 渲染診斷、所有權探針、固定相機工具與混合模組方案。無共用鎖，未改正式執行期。候選版未通過全部驗收。PR #1 已整合開發基礎，U-07 範圍已確認。等待街區契約、目標概念圖及正式指示。
 
 ## 1. Phase 04C
 
@@ -23,7 +23,7 @@
 | 04C-G2 | P0 素材驗收與處理、共用 LOD 圖集（A/B/C 比較）、遠景鐵件評估、真實素材畫面比較、給 Codex 的交付契約。**不接正式執行期，不進 04D** | Claude | 完成（[最終報告](phase-04c-g2-final-report.md)；鐵件與窗戶 trim 通過並發佈，門板 v2 不通過；runtime manifest 與建造器接入待 Codex） | 04C-G、U-04 | `scripts/phase04c/g2_process.py`、schema／validate／fixtures（只增加）、`data-src/phase04/{texture-assets,provenance,textures}/`、`public/assets/phase04/textures/p04-trim-*`、`experiments/phase04c-g2/`、`artifacts/phase04c/04c-g2/` | —（不碰 SceneCanvas.vue、islandScene.ts、建造器、paint.ts、manifest.json） | `claude/phase04c` |
 | 04C-G3 | 第二版遮罩圖集（鐵件、欄杆、窗花、水泥花格、燕尾脊、彩繪樑）與交付契約 v2；以 F4 實測校正分區成本（原始／近景精簡／中距離圖集／遮罩 v2）；美術與幾何驗收拆分（新規格待雙方確認）；剩餘素材生成規格；視覺差距盤點。**不接正式執行期，不進 04D，不改契約** | Claude | 完成（[最終報告](phase-04c-g3-final-report.md)；遮罩 v2 通過 Gate 並發佈，未接執行期；C3M 使 309 區 ≤ 16 批；LOD1 驗收新規格待雙方確認，G2 1.5% 結果仍不合格；三張素材未收到） | 04C-G2、04C-F（F4 成本 d537209） | `scripts/phase04c/g3_*`、schema／validate／fixtures（只增加）、`data-src/phase04/{texture-assets,provenance,textures}/`、`public/assets/phase04/textures/p04-atlas-lod-mask-v2/`、`experiments/phase04c-g3/`、`experiments/phase04c-g/bench-build.mjs`、`artifacts/phase04c/04c-g3/`、`docs/phase-04c-g3-*.md` | —（不碰 SceneCanvas.vue、islandScene.ts、建造器、paint.ts、streaming、manifest.json、SceneChunk 契約） | `claude/phase04c` |
 | 04C-G4 | 04C 最終美術資產收尾：三張新圖驗收（door v3、古銅窗、玻璃店面）；窗戶圖集 v2（近中景一致的玻璃變體、v1 UV 遷移表）；遮罩 v3（alphaTest 0.3 倍率＋不累乘 mip 鏈）；最終 LOD 驗收規格提案 A／B；給 Codex 的交接。完成後停止新增美術研究，等待整合驗收。**不接正式執行期，不進 04D，不覆蓋 v1／遮罩 v2** | Claude | 完成（[報告](phase-04c-final-assets.md)；古銅窗、店面模組、窗戶 v2、遮罩 v3 通過 Gate 並發佈，未接執行期；door v3 經使用者決定改以像素密度驗收（§1.2）：原尺寸 fail 保留，烘焙羽化雙門 1792×2048 以 ready 發佈，條件是共用既有 ornament 材質（不增批次），未接執行期；遮罩 v3 勘誤（beam 消失→倍率 0.998）；Asset Gate 新增 texel density 檢查 92／92；同機位 GPU 對照維持未驗證，交 Codex 整合；LOD1 正式判定仍不合格） | 04C-G3、U-03、U-04、04C-F（68bc0c6） | `scripts/phase04c/final_assets.py`、`data-src/phase04/{texture-assets,provenance,textures,images/incoming}/`、`public/assets/phase04/textures/{p04-trim-window-framed-v2,p04-atlas-lod-mask-v3,p04-trim-window-bronze-v1,p04-trim-storefront-glass-v1}/`、`artifacts/phase04c/04c-final/`、`docs/phase-04c-final-assets.md` | —（不碰 SceneCanvas.vue、islandScene.ts、建造器、streaming、manifest.json） | `claude/phase04c` |
-| 04C-F | SceneChunk 執行期實作：依 04C-B 契約實作分區載入、預載、延遲卸載、LOD、資源釋放；優化首次可探索時間；驗證整張圖塊的效能（平均 FPS ≥ 60，並檢查 P99、1% low、長幀、記憶體） | Codex | 最終驗收 3d40a47，證據 bff0670。309 區批次及 Worker 通過。載入、長幀、切片、退出基準及 LOD 未全過，保留功能分支待決策 | 04C-B | src/scene/streaming、islandScene.ts、SceneCanvas.vue、地表及驗收腳本 | 已解鎖（2026-12-18） | `codex/phase04c` |
+| 04C-F | SceneChunk 執行期實作：依 04C-B 契約實作分區載入、預載、延遲卸載、LOD、資源釋放；優化首次可探索時間；驗證整張圖塊的效能（平均 FPS ≥ 60，並檢查 P99、1% low、長幀、記憶體） | Codex | PR #1 ec2680b 已整合為有技術債的開發基礎。證據 bff0670。載入、長幀、切片、退出基準、LOD、TS 保留，未切換正式預設 | 04C-B | src/scene/streaming、islandScene.ts、SceneCanvas.vue、地表及驗收腳本 | 已解鎖（2026-12-18） | `codex/phase04c` |
 
 **交付順序**
 - 04C-A：合併到 develop，並在 HANDOFF 寫明素材交付規格後 → Codex 開始 04C-E。
@@ -37,7 +37,8 @@
 |---|---|---|---|---|---|---|---|
 | 04D-0 | 地理資料診斷與示範街區設計：11 圖幅 Layer01–03 稽核、問題成因 A–F 判定、地表語意分類提案、示範區與港口候選、美術驗收規格、資產規劃。**只做離線診斷，不改執行期與正式預設** | Claude | 完成（[計畫](phase-04d-plan.md)、[GIS 稽核](phase-04d-gis-audit.md)、[語意](phase-04d-surface-semantics.md)、[示範區](phase-04d-pilot-area.md)、[美術](phase-04d-art-direction.md)、[資產](phase-04d-asset-plan.md)；全島 70.1–71.2% 陸地執行期為草 fallback；與 Codex `codex/phase04d-0` 渲染診斷互補，路徑不重疊；驗收規格 D1–D8 待 Codex 確認） | develop 5e43d8d | `scripts/phase04d/`、`artifacts/phase04d/`、`docs/phase-04d-*.md` | — | `claude/phase04d` |
 | 04D-1a | 地表語意資料層：`SurfaceSemanticsTile` schema、匯出、Gate；`PilotArea` 與相機組；catalog 白名單擴充提案 | Claude | 待辦（等 U-05～U-08） | 04D-0 | `data-src/phase04/**`、`scripts/phase04/**`、`scripts/phase04d/` | — | `claude/phase04d` |
-| 04D-1b | 執行期：語意遮罩取代逐頂點分類、未知地表中性底色、建物道路交界；限 `?phase04d=pilot` | Codex | 待辦（等 04D-1a 與 Codex 確認 D1–D8） | 04D-1a | `surfaces.ts`、`materials.ts`、`groundArt.ts`、`forecourt.ts`；`islandScene.ts` 需先登記 | 待登記 | `codex/*` |
+| 04D-1 準備 | 執行期設計、C1–C7 機位、D1–D8 回覆 | Codex | 完成 14e7c8b，C1 站位碰撞、C2 取景需校正。未開始場景改造 | 04D-0 | scripts/phase04d/review.mjs、compare.py、docs、artifacts | 無 | codex/phase04d-1-prep |
+| 04D-1b | 執行期：語意遮罩取代逐頂點分類、未知地表中性底色、建物道路交界；限 `?phase04d=pilot` | Codex | 待辦（Codex 已確認 D1–D8，等 04D-1a、概念圖及正式指示） | 04D-1a | `surfaces.ts`、`materials.ts`、`groundArt.ts`、`forecourt.ts`；`islandScene.ts` 需先登記 | 待登記 | `codex/*` |
 | 04C-G5 | 04C 遺留：遮罩直條 L5 實測 0.375 vs checkVector 0.3646（差 0.0104），對照編碼前後 alpha | Claude | 待辦 | 04C-G4 | `scripts/phase04c/final_assets.py`、遮罩 v3 紀錄 | — | `claude/phase04d` |
 
 ## 2. 使用者待辦
@@ -49,7 +50,7 @@
 | U-04 | 04C-G 的 P0 素材：鐵件與窗戶 trim v1 已通過（2026-12-17）；使用者已接受明亮天空反射，原 1.5% 判定仍保留為不合格。**古銅窗 `p04-trim-window-bronze-v1`、玻璃店面 `p04-trim-storefront-glass-v1` 已收到並通過（pass-with-notes，2026-12-17）**：古銅窗裁掉白底與窗台、玻璃為壓花；店面「3 開間等寬」不合格，只用固定窗與門兩個模組、只用在 LOD1（[報告](phase-04c-final-assets.md) §1.3–1.4） | 完成 |
 | U-05 | 04D：是否採用新的土地利用資料來源（例如國土利用調查；授權與覆蓋未查證、未下載）。不採用時未知地表約全島 56%，只能以中性底色呈現（[GIS 稽核](phase-04d-gis-audit.md) §6） | 待使用者決定 |
 | U-06 | 04D：示範區是否允許人工標註（依正射或照片判讀，標 `manual-annotation`，不得標為實測） | 待使用者決定 |
-| U-07 | 04D：確認示範區範圍。建議 [186591.0, 2472502.8, 186691.0, 2472602.8]（EPSG:3826），或改以廟為中心（[示範區](phase-04d-pilot-area.md) §2） | 待使用者決定 |
+| U-07 | 04D：確認示範區範圍。建議 [186591.0, 2472502.8, 186691.0, 2472602.8]（EPSG:3826），或改以廟為中心（[示範區](phase-04d-pilot-area.md) §2） | 已確認採用建議 100 × 100 m |
 | U-08 | 04D：同意擴充 catalog 地表白名單（墓地、停車、公園、運動場、池塘、grave_yard relation）並重產 `liu-qiu.catalog.json`；道路與建物 ID 不變 | 待使用者決定 |
 
 ## 3. 已完成

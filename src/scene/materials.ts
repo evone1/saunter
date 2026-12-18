@@ -6,11 +6,33 @@ import type { Structure } from './structure'
 import { paintedCoast } from './artProfile'
 import { isApprovedAsset, type EnvironmentManifest } from './environmentAssets'
 
-const textureLoader = new THREE.TextureLoader()
-const imageCache = new Map<string,{promise:Promise<THREE.Texture>;users:number}>()
+import {prepareImage,disposeImage,feature} from './streaming/prepare'
+type PoolImage={key:string;promise:Promise<THREE.Texture>;users:number;bytes:number}
+const imageCache=new Map<string,PoolImage>()
+const idleImages=new Map<string,PoolImage>()
+const maxBytes=96*1024*1024,maxEntries=64
+let idleBytes=0,hits=0,evictions=0,epoch=0
+function unpark(key:string,entry:PoolImage){
+  if(idleImages.delete(key))idleBytes-=entry.bytes
+}
+function releaseImage(key:string,entry:PoolImage){
+  if(entry.users||imageCache.get(key)!==entry)return
+  unpark(key,entry)
+  imageCache.delete(key)
+  void entry.promise.then(disposeImage,()=>{})
+}
+export function clearIdleImages(){
+  epoch++
+  for(const [key,entry] of idleImages)releaseImage(key,entry)
+}
+export function imageResidency(){
+  return {idleBytes,maxBytes,maxEntries,idle:idleImages.size,active:imageCache.size-idleImages.size,hits,evictions}
+}
 
 function createTexturePool(){
   const images=new Set<string>()
+  let disposed=false
+  const caching=feature('close-cache'),created=epoch
   const variants=new Map<string,Promise<THREE.Texture>>()
   function acquire(path:string,repeat:number,color:boolean,panorama:boolean){
     const key=JSON.stringify([path,!!repeat,color,panorama])
@@ -19,7 +41,7 @@ function createTexturePool(){
     if(existing)return existing
     let entry=imageCache.get(key)
     if(!entry){
-      const promise=textureLoader.loadAsync(path).then(texture=>{
+      const promise=prepareImage(path).then(texture=>{
         texture.colorSpace=color?THREE.SRGBColorSpace:THREE.NoColorSpace
         texture.wrapS=repeat||panorama?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping
         texture.wrapT=repeat?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping
@@ -28,10 +50,21 @@ function createTexturePool(){
         texture.anisotropy=4
         return texture
       })
-      entry={promise,users:0}
+      const pending:PoolImage={key,promise,users:0,bytes:0}
+      entry=pending
+      void promise.then(t=>{
+        const image=t.image as {width:number;height:number}
+        // Estimate decoded RGBA plus full GPU mip chain. Duplicate UV
+        // variants share the source in Three's texture cache.
+        pending.bytes=Math.ceil(image.width*image.height*4*(1+4/3))
+      },()=>{})
       imageCache.set(key,entry)
     }
-    if(!images.has(key)){images.add(key);entry.users++}
+    if(!images.has(key)){
+      if(idleImages.has(key))hits++
+      unpark(key,entry)
+      images.add(key);entry.users++
+    }
     const request=entry.promise.then(source=>{
       const texture=source.clone()
       texture.repeat.setScalar(repeat||1)
@@ -44,12 +77,23 @@ function createTexturePool(){
     optional:(path:string|undefined,repeat:number,color=true,panorama=false)=>
       path?acquire(path,repeat,color,panorama).catch(()=>null):Promise.resolve(null),
     dispose(){
+      if(disposed)return
+      disposed=true
+      const keep=caching&&created===epoch
+      // Every scene sampler must fire its disposal event exactly once.
+      // Only the decoded source may survive in the bounded idle pool.
       for(const variant of variants.values())void variant.then(value=>value.dispose(),()=>{})
       for(const key of images){
         const entry=imageCache.get(key)
         if(entry&&--entry.users===0){
-          imageCache.delete(key)
-          void entry.promise.then(value=>value.dispose(),()=>{})
+          if(!keep||!entry.bytes||entry.bytes>16*1024*1024)releaseImage(key,entry)
+          else{
+            idleImages.set(key,entry);idleBytes+=entry.bytes
+            while(idleImages.size>maxEntries||idleBytes>maxBytes){
+              const [oldest,value]=idleImages.entries().next().value!
+              releaseImage(oldest,value);evictions++
+            }
+          }
         }
       }
     },
@@ -111,24 +155,20 @@ export async function createMaterials(manifest?:EnvironmentManifest, profile=pai
     pending.set(key,request)
     return request
   }
-  const skyEntry=manifest?.sky
-  const panorama=isApprovedAsset(skyEntry)?await optionalTexture(skyEntry!.path,0,true,true):null
-  const sky=panorama??await optionalTexture(skyEntry?.fallback??profile.sky,0)
-  const skyProjection=panorama?(skyEntry?.projection??'equirectangular'):'legacy' as const
   const cards=new Map<string,THREE.Texture>()
-  await Promise.all(Object.entries(manifest?.cards??{}).map(async ([id,item])=>{
+  const cardLoad=Promise.all(Object.entries(manifest?.cards??{}).map(async ([id,item])=>{
     if(!isApprovedAsset(item))return
     const map=await optionalTexture(item.path,0)
     if(map)cards.set(id,map)
   }))
   const vegetationTextures=new Map<string,THREE.Texture>()
-  await Promise.all(Object.entries(manifest?.vegetationAtlases??{}).map(async ([id,item])=>{
+  const plantsLoad=Promise.all(Object.entries(manifest?.vegetationAtlases??{}).map(async ([id,item])=>{
     if(!extraPlants&&['grass-blade-atlas','roadside-weed-atlas','wildflower-atlas','broadleaf-side-cluster','palm-single-frond','creeping-vine-atlas'].includes(id))return
     if(!isApprovedAsset(item))return
     const map=await optionalTexture(item.runtimePath,0)??await optionalTexture(item.path,0)
     if(map)vegetationTextures.set(id,map)
   }))
-  const [grass,rock,soil,sand,asphalt,concrete,gravel,wood,shutter,walls,roofs,tile]=await Promise.all([
+  const baseLoad= Promise.all([
     getMaterial(profile.terrain.grass,7),getMaterial(profile.terrain.rock,7),getMaterial(profile.terrain.soil,7),getMaterial(profile.terrain.sand,7),
     getMaterial('asphalt',5),getMaterial('concrete',5),getMaterial('rock',5),getMaterial('wood'),getMaterial('metal'),
     Promise.all(profile.walls.map(id=>getMaterial(id))),Promise.all(profile.roofs.map(id=>getMaterial(id,2))),getMaterial('tile',7),
@@ -140,11 +180,33 @@ export async function createMaterials(manifest?:EnvironmentManifest, profile=pai
     const material=await getMaterial(id,metres)
     return material.userData.formalAsset?material:null
   }
-  const [meadow,stoneGravel,quay,reefCliff]=await Promise.all([
+  const groundLoad= Promise.all([
     groundMaterial('grass-meadow-blend',1),groundMaterial('ground-gravel',5),
     groundArt?.shore?groundMaterial('port-quay-wall',1):null,
     groundArt?.shore?groundMaterial('reef-cliff',1):null,
   ])
+  // Start independent requests through the existing scene pool. The original
+  // consumers below still choose approved fallbacks and own the resources.
+  if(feature('g3-parallel')){
+    if(useSetts)void getMaterial('paved-setts',5).catch(()=>{})
+    if(useAtlases)for(const id of ['window-atlas','door-storefront-atlas'] as const){
+      const atlas=manifest?.atlases?.[id]
+      if(atlas&&isApprovedAsset(atlas))void optionalTexture(atlas.runtimePath??atlas.path,0)
+    }
+    if(useFinishes)for(const id of ['roof-red-tile','roof-corrugated-metal','awning-fabric']){
+      if(isApprovedAsset(manifest?.materials[id]))void getMaterial(id).catch(()=>{})
+    }
+    for(const item of [useFinishes?manifest?.wallWeathering:null,groundArt?.roads?manifest?.roadDetail:null]){
+      if(item&&isApprovedAsset(item))void optionalTexture(item.runtimePath,0)
+    }
+  }
+  const skyEntry=manifest?.sky
+  const panorama=isApprovedAsset(skyEntry)?await optionalTexture(skyEntry!.path,0,true,true):null
+  const sky=panorama??await optionalTexture(skyEntry?.fallback??profile.sky,0)
+  const skyProjection=panorama?(skyEntry?.projection??'equirectangular'):'legacy' as const
+  const [grass,rock,soil,sand,asphalt,concrete,gravel,wood,shutter,walls,roofs,tile]=await baseLoad
+  const [meadow,stoneGravel,quay,reefCliff]=await groundLoad
+  await Promise.all([cardLoad,plantsLoad])
   for(const wall of [quay,reefCliff])if(wall?.map){
     wall.map.wrapT=THREE.ClampToEdgeWrapping
     wall.map.needsUpdate=true

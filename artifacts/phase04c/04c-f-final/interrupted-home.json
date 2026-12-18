@@ -1,0 +1,27 @@
+{
+  "samples": [
+    {
+      "label": "home",
+      "usage": {
+        "usedSize": 9692560,
+        "totalSize": 10752000,
+        "embedderHeapUsedSize": 7412016,
+        "backingStorageSize": 8936555
+      },
+      "dom": {
+        "documents": 2,
+        "nodes": 163,
+        "jsEventListeners": 45
+      },
+      "geometries": 11,
+      "textures": 6,
+      "workers": 0,
+      "measures": 0,
+      "retained": [],
+      "programs": 3,
+      "attached": false,
+      "heap": 9711284
+    }
+  ],
+  "errors": []
+}

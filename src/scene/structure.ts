@@ -277,6 +277,7 @@ function makeRoads(geo: Geography,detail?:RoadDetail,groundArt=false) {
 }
 
 export function buildStructure(geo: Geography,detail?:RoadDetail,groundArt=false): Structure {
+  const started=performance.now()
   const {segments,roads}=makeRoads(geo,detail,groundArt)
   // Phase 04A: grid-indexed exact queries (same results as the former linear scans).
   const roadDistance=segmentIndex(segments.map(s=>[s.a,s.b] as const))
@@ -334,7 +335,10 @@ export function buildStructure(geo: Geography,detail?:RoadDetail,groundArt=false
       provenance:tags?.directHeight?'tagged-height':tags?.levels?'levels-estimate':'regional-estimate',front}]
   })
   const buildingClearance=ringClearanceIndex(buildings.map(b=>b.collision))
-  return {terrain:terrainGeometry(geo.cell,geo.height),roads,segments,buildings,coast,roadDistance,coastDistance,harborDistance,buildingClearance}
+  performance.measure('saunter:road-collision',{start:started})
+  const meshStart=performance.now(),terrain=terrainGeometry(geo.cell,geo.height)
+  performance.measure('saunter:terrain-grid',{start:meshStart})
+  return {terrain,roads,segments,buildings,coast,roadDistance,coastDistance,harborDistance,buildingClearance}
 }
 
 export function spawnFor(geo:Geography,structure:Structure){
