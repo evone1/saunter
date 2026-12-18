@@ -67,7 +67,7 @@
 | U-10 | 04D：正式 catalog 是否改用候選土地利用。使用者 04D-2 決定**暫不替換**，等執行期整合與驗收完成後再決定 | 擱置至 04D 驗收 |
 | U-11 | 04D：ESA WorldCover。使用者 04D-2 同意下載整合，只作大範圍輔助證據，不視為高精度實測 | 已決定 |
 | U-12 | 04D：審查正式街區模組。第一次審查（2026-12-18）：未正式核准，要求修正。第二次審查（2026-12-18）：使用中 20 個模組（含 9 個 v2）**幾何審查通過**，陽台托架與柱礎維持 v1，不需第三輪。核准範圍只限基礎幾何；因 `ready` 代表執行期完整核准，紀錄維持 `status: review`，被取代的 9 個 v1 不核准（[紀錄](phase-04d-2-u12-review-and-site-gap.md) §A、`artifacts/phase04d/04d-2/u12/review-round2.json`） | 幾何已通過；`ready` 待 Codex 整合、效能與材質驗證後由使用者決定 |
-| U-13 | F-PHOTO：選擇後端基礎設施（A 自架 Node＋SQLite＋sharp／B Supabase／C 只做前端契約）、是否同意新增 `sharp`、帳號形式、照片限制（[文件](feature-poi-photo-memories.md) §10） | 待決定 |
+| U-13 | F-PHOTO：後端基礎設施（[文件](feature-poi-photo-memories.md) §10） | **已決策（2026-12-19）**：方案 A（Node.js＋Node 24 內建 SQLite＋本機圖片儲存）；同意新增 `sharp`；帳號名稱＋密碼、不收 Email、暫無密碼找回；JPEG／PNG／WebP、單檔 15 MB、4000 萬像素、儲存長邊 2048 px、每人每小時 30 張、總量 500 MB。另要求具備正式部署條件（Docker、環境變數、持久化磁碟），本次不實際部署 |
 
 ## 3. 已完成
 
