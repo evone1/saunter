@@ -38,12 +38,19 @@ import gis_audit as ga  # noqa: E402
 
 ROOT = ga.ROOT
 TILE = '3826-E186000-N2472000'
-BOUNDS = (186591.0, 2472502.8, 186691.0, 2472602.8)
 RES = 0.25
+# SAUNTER_BLOCK_AREA = core (default) | context: which area of data-src/phase04d/pilot/areas.json to build.
+# core writes the 04D-1 layer (pilot-*) and must stay byte-identical; context writes context-* (Phase 04D-2, U-09).
+AREA = os.environ.get('SAUNTER_BLOCK_AREA', 'core')
+AREAS = json.loads((ROOT / 'data-src/phase04d/pilot/areas.json').read_text(encoding='utf-8'))
+_AREA = next(a for a in AREAS['areas'] if a['role'] == AREA)
+BOUNDS = tuple(_AREA['boundsEPSG3826'])
+PREFIX = 'pilot' if AREA == 'core' else AREA
 # SAUNTER_BLOCK_RULES / SAUNTER_BLOCK_OUT: run the same rules with another region file into another folder
 # (used only to show the rules are data; the committed layer uses the default region file).
-OUT = Path(os.environ.get('SAUNTER_BLOCK_OUT', ROOT / 'data-src/phase04d/pilot'))
-ART = Path(os.environ['SAUNTER_BLOCK_OUT']) if 'SAUNTER_BLOCK_OUT' in os.environ else ROOT / 'artifacts/phase04d/04d-1'
+OUT = Path(os.environ.get('SAUNTER_BLOCK_OUT', ROOT / ('data-src/phase04d/pilot' if AREA == 'core' else f'data-src/phase04d/{AREA}')))
+ART = Path(os.environ['SAUNTER_BLOCK_OUT']) if 'SAUNTER_BLOCK_OUT' in os.environ else ROOT / ('artifacts/phase04d/04d-1' if AREA == 'core' else 'artifacts/phase04d/04d-2')
+LUI_FILES = ['pilot-raw.jsonl'] + ([] if AREA == 'core' else [f'{AREA}-raw.jsonl'])
 REGION_RULES = Path(os.environ.get('SAUNTER_BLOCK_RULES', ROOT / 'data-src/phase04d/region-rules/taiwan-subtropical-island-v1.street-block.json'))
 RR = json.loads(REGION_RULES.read_text(encoding='utf-8'))
 SR = RR['surfaceRules']
@@ -128,14 +135,18 @@ SUPPORT = {
 }
 CAR_EXCLUDE = ('footway', 'path', 'steps', 'pedestrian')
 LANDMARK = tuple(RR['landmarkTypologies'])
+# Key order of stats.lineLengthM. 04D-1 iterated a Python set here (order varied between runs); the order is now
+# fixed to the one in the committed 04D-1 core layer so that file and its sha256 in the recipe stay unchanged.
+LINE_ORDER = ('drain', 'curb', 'candidate-wall')
 
 
 class Pilot:
     def __init__(self):
         x0, y0, x1, y1 = BOUNDS
         self.x0, self.y0 = x0, y0
-        self.n = int(round((x1 - x0) / RES))
-        self.shape = (self.n, self.n)
+        self.nc = int(round((x1 - x0) / RES))
+        self.nr = int(round((y1 - y0) / RES))
+        self.shape = (self.nr, self.nc)
 
     def px(self, pts, origin):
         ox, oy = origin
@@ -166,7 +177,7 @@ class Pilot:
         return np.array(img, dtype=bool)
 
     def coords(self):
-        j, i = np.meshgrid(np.arange(self.n), np.arange(self.n))
+        j, i = np.meshgrid(np.arange(self.nc), np.arange(self.nr))
         return self.x0 + (j + .5) * RES, BOUNDS[3] - (i + .5) * RES
 
 
@@ -246,7 +257,7 @@ def main():
     tile = tiles[TILE]
     osm_tags = {e['id']: e.get('tags', {}) for e in osm['elements']}
     cand = json.loads((ROOT / 'data-src/phase04d/candidates/liu-qiu.landuse-candidate.json').read_text(encoding='utf-8'))
-    lui = [json.loads(l) for l in (ROOT / 'data-src/phase04d/candidates/lui/pilot-raw.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
+    lui = [json.loads(l) for fn in LUI_FILES for l in (ROOT / 'data-src/phase04d/candidates/lui' / fn).read_text(encoding='utf-8').splitlines() if l.strip()]
     rec = recipes['recipes']
     origin = (tile['properties']['gridEasting'], tile['properties']['gridNorthing'])
     P = Pilot()
@@ -390,7 +401,7 @@ def main():
     for p in shops:
         x, y = p['center'][0] + origin[0], p['center'][1] + origin[1]
         i, j = int((BOUNDS[3] - y) / RES), int((x - BOUNDS[0]) / RES)
-        if 0 <= i < P.n and 0 <= j < P.n and d_b[i, j] <= SR['T-scooter']['shopPoiWithinM']:
+        if 0 <= i < P.nr and 0 <= j < P.nc and d_b[i, j] <= SR['T-scooter']['shopPoiWithinM']:
             shop_b.add(int(nearest_b[i, j]))
     for k, (f, r) in fronts.items():
         if not f:
@@ -503,7 +514,7 @@ def main():
     def keep_factory(require_free_ground):
         def keep(x, y):
             j, i = int((x - BOUNDS[0]) / RES), int((BOUNDS[3] - y) / RES)
-            if not (0 <= i < P.n and 0 <= j < P.n):
+            if not (0 <= i < P.nr and 0 <= j < P.nc):
                 return False
             if carm[i, j] or bmask[i, j] or not land[i, j] or d_b[i, j] >= SR['R-shoulder']['nearBuildingM']:
                 return False
@@ -521,8 +532,8 @@ def main():
     walls = defaultdict(list)
     fore = (cls == CID['forecourt']) | (cls == CID['planter'])
     for di, dj in ((0, 1), (1, 0)):
-        a = fore[:P.n - di, :P.n - dj] & fore[di:, dj:]
-        la, lb = nearest_b[:P.n - di, :P.n - dj], nearest_b[di:, dj:]
+        a = fore[:P.nr - di, :P.nc - dj] & fore[di:, dj:]
+        la, lb = nearest_b[:P.nr - di, :P.nc - dj], nearest_b[di:, dj:]
         m = a & (la != lb)
         for i, j in zip(*np.nonzero(m)):
             ka, kb = sorted((int(la[i, j]), int(lb[i, j])))
@@ -542,7 +553,7 @@ def main():
                       'polylineEPSG3826': [[round(float(p0[0]), 2), round(float(p0[1]), 2)], [round(float(p1[0]), 2), round(float(p1[1]), 2)]]})
 
     # stats
-    total = float(P.n * P.n * px2)
+    total = float(P.nr * P.nc * px2)
     by_class = {CLASSES[c][0]: round(float((cls == c).sum() * px2), 1) for c in CLASSES if (cls == c).any()}
     by_source = {SOURCES[s][0]: round(float(((src == s) & land).sum() * px2), 1) for s in SOURCES}
     land_m2 = float(land.sum() * px2)
@@ -556,7 +567,7 @@ def main():
         'surveyOverridesPx': dict(overrides), 'surveySamples': len(lui), 'surveyHistogram': dict(lui_hist.most_common()),
         'lines': dict(Counter(l['class'] for l in lines)),
         'lineLengthM': {k: round(sum(sum(math.dist(a, b) for a, b in zip(l['polylineEPSG3826'], l['polylineEPSG3826'][1:])) for l in lines if l['class'] == k), 1)
-                        for k in {l['class'] for l in lines}},
+                        for k in LINE_ORDER if any(l['class'] == k for l in lines)},
         'features': len(features),
     }
     doc = {
@@ -564,8 +575,8 @@ def main():
         'blockId': 'liu-qiu/baisha-pilot-01', 'regionProfileId': recipes['regionProfileId'], 'tileId': TILE,
         'regionRules': REGION_RULES.resolve().relative_to(ROOT).as_posix() if REGION_RULES.resolve().is_relative_to(ROOT) else REGION_RULES.name,
         'crs': 'EPSG:3826', 'boundsEPSG3826': list(BOUNDS), 'resolutionM': RES,
-        'raster': {'classes': 'pilot-semantics.png (R=class, G=source, B=rule)', 'features': 'pilot-features.png (uint16 feature index, 0 = none)',
-                   'origin': 'top-left = (minE, maxN)', 'rows': P.n, 'cols': P.n},
+        'raster': {'classes': f'{PREFIX}-semantics.png (R=class, G=source, B=rule)', 'features': f'{PREFIX}-features.png (uint16 feature index, 0 = none)',
+                   'origin': 'top-left = (minE, maxN)', 'rows': P.nr, 'cols': P.nc},
         'classes': [{'id': k, 'key': v[0], 'label': v[1], 'semantic': v[3], 'surfaceHint': v[4]} for k, v in CLASSES.items()],
         'sources': [{'id': k, 'key': v[0], 'label': v[1], 'phase04Evidence': EVIDENCE[v[0]]} for k, v in SOURCES.items()],
         'rules': [{'id': k, 'key': v[0], 'class': v[1], 'source': SOURCES[v[2]][0], 'baseConfidence': v[3], 'parameters': v[4], 'description': v[5]}
@@ -581,16 +592,18 @@ def main():
         },
         'stats': stats, 'frontages': frontages, 'features': features, 'lines': lines,
     }
-    (OUT / 'pilot-semantics.json').write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
-    Image.fromarray(np.dstack([cls, src, rule]).astype(np.uint8), 'RGB').save(OUT / 'pilot-semantics.png', optimize=True)
-    Image.fromarray(feat.astype(np.uint16)).save(OUT / 'pilot-features.png')
+    if AREA != 'core':
+        doc = {**doc, 'areaRole': AREA, 'areaId': _AREA['id'], 'areaSet': 'data-src/phase04d/pilot/areas.json'}
+    (OUT / f'{PREFIX}-semantics.json').write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
+    Image.fromarray(np.dstack([cls, src, rule]).astype(np.uint8), 'RGB').save(OUT / f'{PREFIX}-semantics.png', optimize=True)
+    Image.fromarray(feat.astype(np.uint16)).save(OUT / f'{PREFIX}-features.png')
     maps(P, cls, src, lui_str, lines, land, X, Y)
     print(json.dumps(stats, ensure_ascii=False, indent=1))
 
 
 def maps(P, cls, src, lui_str, lines, land, X, Y, scale=3):
     def up(rgb):
-        return Image.fromarray(rgb).resize((P.n * scale // 2, P.n * scale // 2), Image.NEAREST)
+        return Image.fromarray(rgb).resize((P.nc * scale // 2, P.nr * scale // 2), Image.NEAREST)
 
     def draw_lines(im, wall_only=False):
         d = ImageDraw.Draw(im); s = scale / 2 / RES
@@ -611,20 +624,21 @@ def maps(P, cls, src, lui_str, lines, land, X, Y, scale=3):
             y = 44 + k * 28
             d.rectangle([im.width + 16, y, im.width + 38, y + 20], fill=c, outline=(60, 60, 60))
             d.text((im.width + 48, y), t, fill=(0, 0, 0), font=f)
-        d.text((10, im.height - 26), '100 × 100 m｜EPSG:3826 [186591.0, 2472502.8, 186691.0, 2472602.8]', fill=(0, 0, 0), font=ga.font(16))
+        w_m, h_m = BOUNDS[2] - BOUNDS[0], BOUNDS[3] - BOUNDS[1]
+        d.text((10, im.height - 26), f'{w_m:.0f} × {h_m:.0f} m｜EPSG:3826 [{BOUNDS[0]}, {BOUNDS[1]}, {BOUNDS[2]}, {BOUNDS[3]}]', fill=(0, 0, 0), font=ga.font(16))
         return out
 
     pal = np.array([CLASSES[k][2] if k in CLASSES else (0, 0, 0) for k in range(256)], np.uint8)
     im = up(pal[cls]); draw_lines(im)
     present = sorted(set(cls.flatten().tolist()) - {0})
     items = [(CLASSES[k][2], CLASSES[k][1]) for k in present] + [((255, 255, 255), '線：路緣（推估）'), ((40, 90, 200), '線：排水溝（推估）'), ((20, 20, 20), '線：候選圍牆（樣板）')]
-    legend(im, items, '示範街區語意圖（候選）').save(ART / 'pilot-semantics.jpg', quality=92, subsampling=0)
+    legend(im, items, '示範街區語意圖（候選）' if AREA == 'core' else 'Context Area 語意圖（候選）').save(ART / f'{PREFIX}-semantics.jpg', quality=92, subsampling=0)
 
     spal = {0: (230, 70, 160), 1: (40, 120, 60), 2: (90, 150, 110), 3: (60, 110, 210), 4: (245, 170, 60), 5: (200, 90, 200), 6: (0, 0, 0)}
     sp = np.array([spal.get(k, (0, 0, 0)) for k in range(256)], np.uint8)
     rgb = sp[src]; rgb[~land] = (205, 223, 230)
     im = up(rgb); draw_lines(im, wall_only=True)
-    legend(im, [(spal[k], SOURCES[k][1]) for k in range(6)] + [((205, 223, 230), '水域')], '證據來源分布').save(ART / 'pilot-evidence.jpg', quality=92, subsampling=0)
+    legend(im, [(spal[k], SOURCES[k][1]) for k in range(6)] + [((205, 223, 230), '水域')], '證據來源分布').save(ART / f'{PREFIX}-evidence.jpg', quality=92, subsampling=0)
 
     groups = [('0305', (110, 110, 120), '0305 道路及相關設施'), ('0501', (230, 140, 80), '0501 商業'), ('0502', (240, 200, 120), '0502 純住宅'),
               ('0503', (240, 170, 110), '0503 混合使用住宅'), ('0505', (170, 140, 120), '0505 倉儲'), ('0506', (210, 90, 80), '0506 宗教'),
@@ -637,7 +651,7 @@ def maps(P, cls, src, lui_str, lines, land, X, Y, scale=3):
     edge = bm & ~ndimage.binary_erosion(bm)
     rgb[edge] = (0, 0, 0)
     legend(up(rgb), [(c, t) for _, c, t in groups] + [((205, 223, 230), '無回傳（圖斑間隙或查無資料）'), ((0, 0, 0), '建物外框（OSM）')],
-           '國土利用現況調查 2023（4 m 取樣）').save(ART / 'pilot-lui.jpg', quality=92, subsampling=0)
+           '國土利用現況調查 2023（4 m 取樣）').save(ART / f'{PREFIX}-lui.jpg', quality=92, subsampling=0)
 
 
 if __name__ == '__main__':

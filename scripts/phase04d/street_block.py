@@ -1,4 +1,4 @@
-"""Phase 04D-1: build the StreetBlockRecipe for the pilot block from data already on disk.
+"""Phase 04D-1/2: build the StreetBlockRecipe for the pilot block from data already on disk.
 
 Reads data-src/phase04d/pilot/pilot-semantics.json (+ its two PNGs), the Phase 04B recipe set,
 the published tile, the RegionProfile and the region street-block rules. Writes
@@ -6,17 +6,26 @@ data-src/phase04d/pilot/baisha-pilot-01.street-block.json.
 
 The recipe holds references and claims only. It copies no source geometry: buildings and roads
 are referenced by OSM ID, surfaces by file + sha256. Usage: python scripts/phase04d/street_block.py
+
+SAUNTER_BLOCK_AREA=context (Phase 04D-2, U-09) writes data-src/phase04d/context/baisha-pilot-01.context.street-block.json:
+a recipe that `extends` the core recipe (file + sha256) and lists only the buildings and streets the core one does
+not. Its module IDs are concrete catalog IDs (data-src/phase04d/modules/street-modules.catalog.json); the core
+recipe keeps its 04D-1 names, which the catalog resolves through `aliases`. The core output is unchanged.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PILOT = ROOT / 'data-src/phase04d/pilot'
 TILE = '3826-E186000-N2472000'
 BLOCK = 'liu-qiu/baisha-pilot-01'
+AREA = os.environ.get('SAUNTER_BLOCK_AREA', 'core')
+CONTEXT = ROOT / 'data-src/phase04d/context'
+CORE_RECIPE = PILOT / 'baisha-pilot-01.street-block.json'
 
 
 def sha(p: Path) -> str:
@@ -40,7 +49,11 @@ def val(x):
 
 
 def main():
-    layer_p = PILOT / 'pilot-semantics.json'
+    layer_dir, prefix = (PILOT, 'pilot') if AREA == 'core' else (CONTEXT, AREA)
+    layer_p = layer_dir / f'{prefix}-semantics.json'
+    core = json.loads(CORE_RECIPE.read_text(encoding='utf-8')) if AREA != 'core' else None
+    core_buildings = {b['featureId'] for b in core['buildings']} if core else set()
+    core_streets = {s['osmWayId'] for s in core['streets']} if core else set()
     layer = json.loads(layer_p.read_text(encoding='utf-8'))
     recipes_p = ROOT / f'data-src/phase04/building-appearances/{TILE}.json'
     recipes = json.loads(recipes_p.read_text(encoding='utf-8'))
@@ -57,6 +70,8 @@ def main():
     buildings = []
     for fr in layer['frontages']:
         fid = fr['buildingId']
+        if fid in core_buildings:
+            continue
         r = recipes['recipes'].get(fid, {})
         osm_id = int(fid.split(':')[-1])
         b = next(b for b in tile['buildings'] if b['osmId'] == osm_id)
@@ -94,17 +109,26 @@ def main():
                              'evidence': r['arcade'].get('evidence', {}).get('kind', 'regional-template') if isinstance(r['arcade'].get('evidence'), dict) else 'regional-template',
                              'confidence': 0.3, 'surfaceFeatureIds': []})
         modules = []
-        if role == 'landmark':
+        if role == 'landmark' and AREA == 'core':
             modules = ['temple-column-v1', 'temple-bracket-v1', 'temple-ridge-end-v1', 'temple-eave-v1']
-        elif val(r.get('module')) == 'townhouse':
+        elif role == 'landmark':
+            modules = ['temple-column-v1-base', 'temple-column-v1-capital', 'temple-bracket-v1', 'temple-beam-end-v1', 'temple-ridge-end-v1', 'temple-eave-tile-v1']
+        elif val(r.get('module')) == 'townhouse' and AREA == 'core':
             modules = ['window-frame-v1', 'eave-trim-v1', 'parapet-cap-v1'] + (['balcony-rail-v1'] if val(r.get('balconies')) else []) + \
                       (['arcade-column-v1'] if val(r.get('arcade')) else []) + (['storefront-v1'] if val(r.get('groundFloor')) == 'commercial' else [])
+        elif val(r.get('module')) == 'townhouse':
+            modules = ['window-frame-v1-0912', 'window-frame-v1-1514', 'window-frame-v1-1814', 'eave-trim-v1-head', 'eave-trim-v1-mid', 'eave-trim-v1-tail',
+                       'rain-awning-v1-1200', 'parapet-cap-v1'] + \
+                      (['balcony-rail-v1-mid', 'balcony-rail-v1-post', 'balcony-bracket-v1'] if val(r.get('balconies')) else []) + \
+                      (['arcade-column-v1'] if val(r.get('arcade')) else []) + (['storefront-v1', 'rain-awning-v1-2000'] if val(r.get('groundFloor')) == 'commercial' else [])
         buildings.append({'featureId': fid, 'role': role, 'recipe': {'set': rel(recipes_p), 'id': fid},
                           'frontEdge': fe_claim, 'frontageZones': zones, 'modules': modules, 'dataIssues': issues})
 
     streets = []
     for rd in tile['roads']:
         if not any(x0 <= p[0] + e0 < x1 and y0 <= p[1] + n0 < y1 for s in rd['geometry'] for p in s):
+            continue
+        if rd['osmId'] in core_streets:
             continue
         t = tags.get(rd['osmId'], {})
         car = rd['highway'] not in ('footway', 'path', 'steps', 'pedestrian')
@@ -130,6 +154,15 @@ def main():
     if 'doorway' in furn:
         props.append({'slot': 'door-planter', 'anchor': 'surface-class', 'anchorKey': 'planter', 'assetSlot': 'doorway',
                       'placement': {'mode': 'density', 'density': furn['doorway'].get('density', 0.25), 'clearanceM': 0.3, 'avoid': ['door']},
+                      'evidence': 'regional-template'})
+
+    if AREA != 'core' and rules.get('modulePools', {}).get('frontage-life'):
+        props.append({'slot': 'frontage-life', 'anchor': 'surface-class', 'anchorKey': 'forecourt', 'assetSlot': 'module-pool:frontage-life',
+                      'placement': {'mode': 'density', 'density': 0.12, 'clearanceM': 0.5, 'avoid': ['door', 'drain', 'scooter-parking']},
+                      'evidence': 'regional-template'})
+    if AREA != 'core' and rules.get('modulePools', {}).get('temple-forecourt'):
+        props.append({'slot': 'temple-forecourt', 'anchor': 'surface-class', 'anchorKey': 'covered-ground', 'assetSlot': 'module-pool:temple-forecourt',
+                      'placement': {'mode': 'density', 'density': 0.02, 'clearanceM': 1.2, 'avoid': ['door']},
                       'evidence': 'regional-template'})
 
     veg = region.get('vegetation', {})
@@ -161,8 +194,8 @@ def main():
              'note': layer['regionRules']},
         ],
         'surface': {'layer': {'path': rel(layer_p), 'sha256': sha(layer_p)},
-                    'raster': {'path': rel(PILOT / 'pilot-semantics.png'), 'sha256': sha(PILOT / 'pilot-semantics.png')},
-                    'features': {'path': rel(PILOT / 'pilot-features.png'), 'sha256': sha(PILOT / 'pilot-features.png')}},
+                    'raster': {'path': rel(layer_dir / f'{prefix}-semantics.png'), 'sha256': sha(layer_dir / f'{prefix}-semantics.png')},
+                    'features': {'path': rel(layer_dir / f'{prefix}-features.png'), 'sha256': sha(layer_dir / f'{prefix}-features.png')}},
         'buildings': buildings, 'streets': streets, 'props': props, 'vegetation': groups,
         'landmarks': [{'featureId': b['featureId'], 'forecourtClass': 'temple-plaza', 'moduleSet': 'temple-v1',
                        'note': 'front edge faces ~25 deg (NNE). The forecourt in front is roofed by osm:way:1211555070 (amenity=shelter, recipe open-shelter / temple-canopy): its ground is class covered-ground (85 m2 inside the block, the rest north of it). Rule plaza outside the canopy is small (7 m2 inside). The survey marks 公園綠地廣場 to the east; kept as its own class, not promoted to plaza.'} for b in temple],
@@ -174,9 +207,30 @@ def main():
             'User: whether a licensed orthophoto becomes available for manual annotation (currently none verified).',
         ],
     }
-    out = PILOT / 'baisha-pilot-01.street-block.json'
+    if AREA != 'core':
+        recipe = context_recipe(recipe, core)
+    out = PILOT / 'baisha-pilot-01.street-block.json' if AREA == 'core' else CONTEXT / 'baisha-pilot-01.context.street-block.json'
     out.write_text(json.dumps(recipe, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     print(out, len(buildings), 'buildings', len(streets), 'streets', len(props), 'prop slots', len(groups), 'vegetation groups')
+
+
+def context_recipe(recipe, core):
+    """Context Area recipe (U-09): extends the core recipe; only what the core recipe does not already hold."""
+    areas_p = PILOT / 'areas.json'
+    out = {k: v for k, v in recipe.items() if k not in ('contextMarginM', 'openQuestions', 'landmarks')}
+    out['blockId'] = BLOCK + '/context'
+    out['label'] = '白沙港城隍廟周邊示範街區 Context Area（04D-2 候選，只作脈絡）'
+    out['areaRole'] = 'context'
+    out['extends'] = {'path': rel(CORE_RECIPE), 'sha256': sha(CORE_RECIPE)}
+    out['areaSet'] = {'path': rel(areas_p), 'sha256': sha(areas_p)}
+    out['moduleCatalog'] = {'path': rel(ROOT / 'data-src/phase04d/modules/street-modules.catalog.json'),
+                            'sha256': sha(ROOT / 'data-src/phase04d/modules/street-modules.catalog.json')}
+    out['seed'] = core['seed']
+    out['landmarks'] = [{'featureId': lm['featureId'], 'forecourtClass': lm['forecourtClass'], 'moduleSet': 'temple-v1',
+                         'note': 'Landmark held by the core recipe. In the context layer the whole canopy osm:way:1211555070 and its covered ground lie inside the area.'}
+                        for lm in core.get('landmarks', [])]
+    out['openQuestions'] = ['Codex: sample the core and context textures separately, or merge at run time with core priority (docs/phase-04d-2-contract-sync.md Q6).']
+    return out
 
 
 if __name__ == '__main__':
