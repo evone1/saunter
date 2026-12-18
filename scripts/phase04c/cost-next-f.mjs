@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 const pilot=process.argv[2]==='d2'
 const focus=pilot?undefined:process.argv[2]
 if(focus)assert(['split','whole','reuse'].includes(focus))
-const dir=pilot?'artifacts/phase04d/d2-check/cost/':focus?'artifacts/phase04c/04c-f-final/close/'+focus+'/':(process.env.F_FINAL?(['close','release'].includes(process.env.F_FINAL)?'artifacts/phase04c/04c-f-final/'+process.env.F_FINAL+'/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'cost/':'artifacts/phase04c/04c-f-next/cost/')
+const dir=pilot?'artifacts/phase04d/d2-u12/final-cost/':focus?'artifacts/phase04c/04c-f-final/close/'+focus+'/':(process.env.F_FINAL?(['close','release'].includes(process.env.F_FINAL)?'artifacts/phase04c/04c-f-final/'+process.env.F_FINAL+'/':process.env.F_FINAL==='g3'?'artifacts/phase04c/04c-f-final/g3/':'artifacts/phase04c/04c-f-final/')+'cost/':'artifacts/phase04c/04c-f-next/cost/')
 const tiles=fs.readdirSync('public/assets/phase04/chunks').filter(f=>f.endsWith('.json')).sort().reverse()
 for(const f of tiles){
   if((pilot||focus)&&!f.startsWith('3826-E186000-N2472000'))continue
@@ -103,6 +103,7 @@ for(const f of tiles){
       data.rows=await t.run('Object.values(costs)')
       save()
     }
+    if(pilot)data.modules=await t.run('sc.islandGeneration.pilotBlock.usage')
     data.textures=await t.run('textureTotals()')
     data.events=await t.run('sc.islandGeneration.streaming.events')
     data.complete=(focus?targets.length===1&&targets.every(ch=>data.rows.some(r=>r.id===ch.chunkId)):data.rows.length===chunks.length)&&!data.errors.length&&data.rows.every(x=>x.failed===0)

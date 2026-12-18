@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {openTab,wait,writeJSON} from './phase04a/cdp.mjs'
 import {enter,route} from './phase04c/benchmark-f.mjs'
-const dir='artifacts/phase04d/d2-check/'
+const dir='artifacts/phase04d/d2-u12/'
 const base='?phase04b=tile&phase04c-stream=on&phase04e=on'
 const path=[[629.2,520.7],[651.2,542.7]]
 assert.equal(process.env.SAUNTER_CDP_PORT,'9253')

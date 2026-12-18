@@ -219,7 +219,7 @@ async function views(){
     const block=g.pilotBlock
     const props=[]
     g.root.traverse(o=>{if(o.userData.placementProvenance?.some(x=>x.sourceId?.startsWith('04d/')))props.push([o.name,o.count])})
-    return {pilot:block&&{context:block.context,extras:block.extras,props,
+    return {pilot:block&&{modules:block.modules,usage:block.usage,life:block.life,context:block.context,extras:block.extras,props,
       overlay:block.mesh.geometry.attributes.position.count/3,strips:block.track.geometry.attributes.position.count/3},
       gpu:gpu&&gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL),dpr:devicePixelRatio,
       rendererDpr:r.getPixelRatio(),timeSeconds:18,lights,quality:g.oceanStats().quality,exposure:r.toneMappingExposure,tone:r.toneMapping,
@@ -237,6 +237,21 @@ async function views(){
     port:{cam:[592,809,11.24],tgt:[570,820,0],fov:52,absolute:true},
     coast:{cam:[778,812,24],tgt:[595,837,0],fov:48,absolute:true},
     overview:{cam:[900,100,1080],tgt:[500,500,0],fov:55,absolute:true,overview:true}
+  }
+  if(pilot&&variant==='pilot'){
+    const {life}=setup.pilot
+    const close=life.find(p=>p.id==='plastic-stool-v2')??life[0]
+    const extra={entrance:{cam:[638,605,2.4],tgt:[632,596,2],fov:62},
+      residence:{cam:[662,545,2],tgt:[665,552,2.4],fov:62}}
+    if(close){
+      const {x,n,y}=close
+      extra.object={cam:[x+1.3,n-1,y+1.1],tgt:[x,n,y+.28],absolute:true,fov:52}
+    }
+    for(const [name,pose] of Object.entries(extra)){
+      const {jpg,...info}=await run('captureReview('+JSON.stringify(pose)+',"")')
+      fs.writeFileSync(dir+name+'.jpg',Buffer.from(jpg.split(',').pop(),'base64'))
+      writeJSON(dir+name+'.json',{pose,...info})
+    }
   }
   for(const [id,pose] of Object.entries(poses)){
     const modes=id==='C6'?(variant==='pilot'?['','layers','classes','evidence','ids','visible']:['','layers']):id==='distance'?['','layers','lod','batches']:id==='overview'?['','layers','lod']:['']
