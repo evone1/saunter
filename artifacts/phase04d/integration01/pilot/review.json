@@ -1,0 +1,12 @@
+{
+  "label": "integration01",
+  "url": "http://127.0.0.1:5183/?phase04b=tile&phase04c-stream=on&phase04e=on",
+  "mode": "pilot",
+  "commit": "ec2680b53a7c00070244e56decd979a64237dd9c",
+  "runtimeTree": "87cedadcfab7cb7dc26d2c89aa875a371794b887",
+  "runtimeChanges": "",
+  "errors": [],
+  "records": {
+    "placement": "BUILDING_COLLISION"
+  }
+}

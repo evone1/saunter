@@ -1,0 +1,16 @@
+[
+  {
+    "label": "pilot01",
+    "mode": "pilot",
+    "commit": "ec2680b53a7c00070244e56decd979a64237dd9c",
+    "runtimeTree": "87cedadcfab7cb7dc26d2c89aa875a371794b887",
+    "url": "http://127.0.0.1:5183/?phase04b=tile&phase04c-stream=on&phase04e=on"
+  },
+  {
+    "label": "pilot02",
+    "mode": "pilot",
+    "commit": "59f761bc4d6fd9a819457656279fb2fcb3e33eae",
+    "runtimeTree": "87cedadcfab7cb7dc26d2c89aa875a371794b887",
+    "url": "http://127.0.0.1:5183/?phase04b=tile&phase04c-stream=on&phase04e=on"
+  }
+]

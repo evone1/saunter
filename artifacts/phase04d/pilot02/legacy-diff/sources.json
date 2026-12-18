@@ -1,0 +1,16 @@
+[
+  {
+    "label": "rc6256dc7",
+    "mode": "views",
+    "commit": null,
+    "runtimeTree": null,
+    "url": "http://127.0.0.1:5183/?phase04b=tile&phase04c-stream=on&phase04e=on"
+  },
+  {
+    "label": "pilot02",
+    "mode": "views",
+    "commit": "59f761bc4d6fd9a819457656279fb2fcb3e33eae",
+    "runtimeTree": "87cedadcfab7cb7dc26d2c89aa875a371794b887",
+    "url": "http://127.0.0.1:5183/?phase04b=tile&phase04c-stream=on&phase04e=on"
+  }
+]
