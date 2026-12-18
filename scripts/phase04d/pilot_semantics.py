@@ -82,6 +82,7 @@ CLASSES = {
     18: ('park-plaza-survey', '公園綠地廣場（調查，地表未定）', (150, 196, 170), 'S10/S06', 'unknown-green-or-paved'),
     19: ('hard-survey', '道路用地內未繪部分（調查）', (140, 140, 150), 'S07', 'concrete'),
     20: ('unknown', '未知地表', (230, 70, 160), 'S30', None),
+    21: ('covered-ground', '覆頂地面（開放棚架下）', (200, 150, 120), 'S06', 'paving-stones'),
 }
 CID = {v[0]: k for k, v in CLASSES.items()}
 
@@ -113,6 +114,8 @@ RULES = {
     18: ('S-park', 'park-plaza-survey', 3, 0.45, {'codes': '070200'}, 'survey class park/green/plaza; surface not implied'),
     19: ('S-road-land', 'hard-survey', 3, 0.5, {'codes': '0305xx'}, 'survey class road land not covered by a mapped road ribbon'),
     20: ('U-unknown', 'unknown', 0, 0.0, {}, 'no evidence'),
+    21: ('M-open-shelter', 'covered-ground', 1, 0.8, {'typology': 'open-shelter'},
+         'ground under an OSM footprint whose recipe typology is open-shelter (roof on posts, open ground floor); collision is unchanged'),
 }
 RID = {v[0]: k for k, v in RULES.items()}
 # survey categories that support each class (agreement raises, conflict lowers confidence)
@@ -121,6 +124,7 @@ SUPPORT = {
     'parking': ('0305', '0702', '0905'), 'temple-plaza': ('0506', '0702', '0305'),
     'forecourt': ('05', '0305'), 'apron': ('05', '0305'), 'building-gap': ('05',), 'scooter-parking': ('05', '0305'),
     'planter': ('05',), 'vegetation-osm': ('01', '02', '0702', '0905'), 'building': ('05', '06'),
+    'covered-ground': ('05', '0702', '0305'),
 }
 CAR_EXCLUDE = ('footway', 'path', 'steps', 'pedestrian')
 LANDMARK = tuple(RR['landmarkTypologies'])
@@ -270,6 +274,11 @@ def main():
             near.append(b)
     blab = P.label([(b['geometry'][0], k + 1) for k, b in enumerate(near)], origin).astype(np.int32)
     bmask = blab > 0
+    def typ_of(b):
+        t = rec.get(f"osm:way:{b['osmId']}", {}).get('typology')
+        return t.get('value') if isinstance(t, dict) else t
+    shelter = np.isin(blab, [k + 1 for k, b in enumerate(near) if typ_of(b) == 'open-shelter'])
+    put(shelter & land, 'covered-ground', 'M-open-shelter')
     put(bmask, 'building', 'M-building')
 
     car, foot, car_q = [], [], []

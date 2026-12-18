@@ -58,15 +58,15 @@
  "surface": {
   "layer": {
    "path": "data-src/phase04d/pilot/pilot-semantics.json",
-   "sha256": "4caac2952464cb11a67ba322af2f4ece409892d63243580d3669ee671aecf03f"
+   "sha256": "fd27bdf299c61f528bc1766e4b7fdeb98a9744fd17f74f6d96216ba789637dad"
   },
   "raster": {
    "path": "data-src/phase04d/pilot/pilot-semantics.png",
-   "sha256": "c13fd6e51ab491b6f24679941e63f533c74f6e7ed303591aabb6450e33dcc8cd"
+   "sha256": "5e9a4c91fea822e540971740cca11f03a7feec0419c235ca55c43c1a38debb2a"
   },
   "features": {
    "path": "data-src/phase04d/pilot/pilot-features.png",
-   "sha256": "4375ec15b3976ba54fc3cdf46b9c72994c0af45ce4d3b2f174715a5492ddf4aa"
+   "sha256": "de716fa439efba81a1b723b18a6d1dcb2c3f469af6440468775a9282d67a3765"
   }
  },
  "buildings": [
@@ -983,7 +983,7 @@
    "featureId": "osm:way:727901180",
    "forecourtClass": "temple-plaza",
    "moduleSet": "temple-v1",
-   "note": "front edge faces ~25 deg (NNE), straight onto the street; rule forecourt is small (about 8 m2 inside the block, about 44 m2 with a 30-40 m context margin). The survey marks 公園綠地廣場 beside it; it is kept as its own class, not promoted to plaza."
+   "note": "front edge faces ~25 deg (NNE). The forecourt in front is roofed by osm:way:1211555070 (amenity=shelter, recipe open-shelter / temple-canopy): its ground is class covered-ground (85 m2 inside the block, the rest north of it). Rule plaza outside the canopy is small (7 m2 inside). The survey marks 公園綠地廣場 to the east; kept as its own class, not promoted to plaza."
   }
  ],
  "policy": {

@@ -1,0 +1,520 @@
+{
+ "$type": "PilotCameraSet",
+ "schemaVersion": 1,
+ "status": "candidate",
+ "blockId": "liu-qiu/baisha-pilot-01",
+ "tileId": "3826-E186000-N2472000",
+ "conventions": {
+  "crs": "EPSG:3826",
+  "local": "E - 186000, N - 2472000; Three.js (x, h, -n)",
+  "bearing": "degrees clockwise from grid north (EPSG:3826 +N)",
+  "eye": "terrain height at the eye + eyeM",
+  "fov": "vertical degrees",
+  "viewport": "1440x900"
+ },
+ "poses": {
+  "C1": {
+   "use": "第三人稱正常遊玩",
+   "kind": "player",
+   "positionEPSG3826": [
+    186639.01,
+    2472608.92
+   ],
+   "positionLocal": [
+    639.01,
+    608.92
+   ],
+   "facingBearingDeg": 205.2,
+   "cameraDistanceM": 6.5,
+   "fovDeg": 36,
+   "checks": {
+    "clearanceM": 0.75,
+    "distanceFromFrontM": 11.0,
+    "insideFootprint": [],
+    "templeFrontEdge": 2,
+    "templeFrontBearingDeg": 25.2
+   },
+   "note": "temple front faces 25 deg. The forecourt in front is roofed by osm:way:1211555070 (amenity=shelter, recipe open-shelter / temple-canopy), which is a collision footprint, so the player stands just beyond it and looks back through the canopy at the temple. Outside the pilot north edge by design."
+  },
+  "C2": {
+   "use": "近景建築細節",
+   "kind": "free",
+   "featureId": "osm:way:685724528",
+   "edge": 4,
+   "eyeEPSG3826": [
+    186653.54,
+    2472542.52
+   ],
+   "eyeLocal": [
+    653.54,
+    542.52
+   ],
+   "targetEPSG3826": [
+    186656.81,
+    2472539.58
+   ],
+   "targetLocal": [
+    656.81,
+    539.58
+   ],
+   "eyeM": 1.6,
+   "targetHeightM": 1.6,
+   "bearingDeg": 132.0,
+   "fovDeg": 36,
+   "distanceM": 4.4,
+   "checks": {
+    "partyWall": false,
+    "eyeInsideFootprint": [],
+    "sightBlockedBy": [],
+    "edgeLengthM": 14.91,
+    "detailScore": 4.0
+   }
+  },
+  "C3": {
+   "use": "街道中景",
+   "kind": "free",
+   "eyeEPSG3826": [
+    186561.5,
+    2472580.1
+   ],
+   "targetEPSG3826": [
+    186629.2,
+    2472520.7
+   ],
+   "eyeM": 1.6,
+   "fovDeg": 36,
+   "checks": {
+    "clearanceM": 29.54,
+    "insideFootprint": []
+   },
+   "bearingDeg": 131.3
+  },
+  "C4": {
+   "use": "街道中遠景",
+   "kind": "free",
+   "eyeEPSG3826": [
+    186629.2,
+    2472520.7
+   ],
+   "targetEPSG3826": [
+    186729.2,
+    2472620.7
+   ],
+   "eyeM": 1.6,
+   "fovDeg": 36,
+   "checks": {
+    "clearanceM": 7.16,
+    "insideFootprint": []
+   },
+   "bearingDeg": 45.0
+  },
+  "C5": {
+   "use": "微縮俯瞰",
+   "kind": "overview",
+   "note": "runtime fitCameraToScene (yaw 0.72, pitch 0.55), unchanged"
+  },
+  "C6": {
+   "use": "地表分類正射",
+   "kind": "ortho",
+   "boundsEPSG3826": [
+    186591.0,
+    2472502.8,
+    186691.0,
+    2472602.8
+   ],
+   "pixelM": 0.1,
+   "compareWith": "data-src/phase04d/pilot/pilot-semantics.png (0.25 m cell centres, see contract C2)"
+  },
+  "C7": {
+   "use": "港口參考（不驗收）",
+   "kind": "free",
+   "eyeEPSG3826": [
+    186564.3,
+    2472699.1
+   ],
+   "targetEPSG3826": [
+    186570.0,
+    2472820.0
+   ],
+   "eyeM": 1.6,
+   "fovDeg": 36,
+   "referenceOnly": true,
+   "checks": {
+    "clearanceM": 33.52,
+    "insideFootprint": []
+   },
+   "bearingDeg": 2.7
+  }
+ },
+ "replaced": {
+  "C1": {
+   "positionEPSG3826": [
+    186624.0,
+    2472580.0
+   ],
+   "reason": "inside footprint osm:way:727901151 (Codex 14e7c8b: collision rejected); set from the wrong temple orientation (209 deg)"
+  },
+  "C2": {
+   "featureId": "osm:way:727901181",
+   "edge": 6,
+   "reason": "not a party wall and the sight line is clear by footprint geometry, so the blank wall comes from the facade generator (openings planned for that edge), not from the camera; Codex to check planOpenings for this recipe. C2 moves to the highest-detail usable frontage instead",
+   "check": {
+    "partyWall": false,
+    "eyeInsideFootprint": [],
+    "sightBlockedBy": [],
+    "edgeLengthM": 14.76
+   }
+  }
+ },
+ "c2Candidates": [
+  {
+   "featureId": "osm:way:685724528",
+   "edge": 4,
+   "edgeLengthM": 14.91,
+   "partyWall": false,
+   "eyeInsideFootprint": [],
+   "sightBlockedBy": [],
+   "detailScore": 4.0,
+   "usable": true,
+   "eyeLocal": [
+    653.54,
+    542.52
+   ],
+   "targetLocal": [
+    656.81,
+    539.58
+   ],
+   "bearingDeg": 132.0
+  },
+  {
+   "featureId": "osm:way:685724527",
+   "edge": 3,
+   "edgeLengthM": 9.84,
+   "partyWall": false,
+   "eyeInsideFootprint": [],
+   "sightBlockedBy": [],
+   "detailScore": 3.82,
+   "usable": true,
+   "eyeLocal": [
+    645.39,
+    532.52
+   ],
+   "targetLocal": [
+    649.0,
+    530.0
+   ],
+   "bearingDeg": 124.9
+  },
+  {
+   "featureId": "osm:way:685724529",
+   "edge": 0,
+   "edgeLengthM": 12.49,
+   "partyWall": false,
+   "eyeInsideFootprint": [],
+   "sightBlockedBy": [],
+   "detailScore": 2.0,
+   "usable": true,
+   "eyeLocal": [
+    655.38,
+    503.54
+   ],
+   "targetLocal": [
+    658.23,
+    506.89
+   ],
+   "bearingDeg": 40.4
+  },
+  {
+   "featureId": "osm:way:727901152",
+   "edge": 3,
+   "edgeLengthM": 35.77,
+   "partyWall": false,
+   "eyeInsideFootprint": [],
+   "sightBlockedBy": [],
+   "detailScore": 2.0,
+   "usable": true,
+   "eyeLocal": [
+    603.81,
+    559.65
+   ],
+   "targetLocal": [
+    606.51,
+    563.12
+   ],
+   "bearingDeg": 37.8
+  },
+  {
+   "featureId": "osm:way:727901181",
+   "edge": 6,
+   "edgeLengthM": 14.76,
+   "partyWall": false,
+   "eyeInsideFootprint": [],
+   "sightBlockedBy": [],
+   "detailScore": 2.0,
+   "usable": true,
+   "eyeLocal": [
+    644.68,
+    584.97
+   ],
+   "targetLocal": [
+    640.77,
+    586.98
+   ],
+   "bearingDeg": 297.2
+  },
+  {
+   "featureId": "osm:way:727901178",
+   "edge": 2,
+   "edgeLengthM": 7.22,
+   "partyWall": false,
+   "eyeInsideFootprint": [],
+   "sightBlockedBy": [],
+   "detailScore": 1.6,
+   "usable": true,
+   "eyeLocal": [
+    623.73,
+    611.93
+   ],
+   "targetLocal": [
+    621.67,
+    608.04
+   ],
+   "bearingDeg": 207.8
+  },
+  {
+   "featureId": "osm:way:727901160",
+   "edge": 0,
+   "edgeLengthM": 6.63,
+   "partyWall": false,
+   "eyeInsideFootprint": [],
+   "sightBlockedBy": [],
+   "detailScore": 1.55,
+   "usable": true,
+   "eyeLocal": [
+    665.53,
+    554.41
+   ],
+   "targetLocal": [
+    668.76,
+    551.41
+   ],
+   "bearingDeg": 132.8
+  },
+  {
+   "featureId": "osm:way:727901151",
+   "edge": 4,
+   "edgeLengthM": 5.16,
+   "partyWall": false,
+   "eyeInsideFootprint": [],
+   "sightBlockedBy": [],
+   "detailScore": 0.43,
+   "usable": true,
+   "eyeLocal": [
+    654.16,
+    557.89
+   ],
+   "targetLocal": [
+    650.84,
+    560.78
+   ],
+   "bearingDeg": 311.0
+  },
+  {
+   "featureId": "osm:way:685724526",
+   "edge": 2,
+   "edgeLengthM": 5.05,
+   "partyWall": false,
+   "eyeInsideFootprint": [],
+   "sightBlockedBy": [],
+   "detailScore": 0.42,
+   "usable": true,
+   "eyeLocal": [
+    641.63,
+    528.18
+   ],
+   "targetLocal": [
+    644.1,
+    524.55
+   ],
+   "bearingDeg": 145.8
+  },
+  {
+   "featureId": "osm:way:1211216868",
+   "edge": 0,
+   "edgeLengthM": 17.27,
+   "partyWall": false,
+   "eyeInsideFootprint": [
+    685724561
+   ],
+   "sightBlockedBy": [
+    685724561
+   ],
+   "detailScore": 2.0,
+   "usable": false,
+   "eyeLocal": [
+    639.96,
+    509.44
+   ],
+   "targetLocal": [
+    642.85,
+    512.75
+   ],
+   "bearingDeg": 41.2
+  },
+  {
+   "featureId": "osm:way:727901159",
+   "edge": 6,
+   "edgeLengthM": 8.32,
+   "partyWall": true,
+   "eyeInsideFootprint": [
+    685724528
+   ],
+   "sightBlockedBy": [
+    685724528
+   ],
+   "detailScore": 1.69,
+   "usable": false,
+   "eyeLocal": [
+    661.22,
+    540.1
+   ],
+   "targetLocal": [
+    664.49,
+    537.15
+   ],
+   "bearingDeg": 132.0
+  },
+  {
+   "featureId": "osm:way:685724560",
+   "edge": 1,
+   "edgeLengthM": 5.18,
+   "partyWall": false,
+   "eyeInsideFootprint": [
+    1211216868
+   ],
+   "sightBlockedBy": [
+    1211216868
+   ],
+   "detailScore": 1.43,
+   "usable": false,
+   "eyeLocal": [
+    638.56,
+    516.82
+   ],
+   "targetLocal": [
+    635.7,
+    513.47
+   ],
+   "bearingDeg": 220.4
+  },
+  {
+   "featureId": "osm:way:1211216869",
+   "edge": 0,
+   "edgeLengthM": 4.06,
+   "partyWall": false,
+   "eyeInsideFootprint": [
+    685724563
+   ],
+   "sightBlockedBy": [],
+   "detailScore": 1.34,
+   "usable": false,
+   "eyeLocal": [
+    648.34,
+    502.25
+   ],
+   "targetLocal": [
+    651.15,
+    505.63
+   ],
+   "bearingDeg": 39.7
+  },
+  {
+   "featureId": "osm:way:727901153",
+   "edge": 2,
+   "edgeLengthM": 2.53,
+   "partyWall": false,
+   "eyeInsideFootprint": [],
+   "sightBlockedBy": [],
+   "detailScore": 1.21,
+   "usable": false,
+   "eyeLocal": [
+    623.94,
+    528.75
+   ],
+   "targetLocal": [
+    626.09,
+    532.59
+   ],
+   "bearingDeg": 29.3
+  },
+  {
+   "featureId": "osm:way:727901150",
+   "edge": 3,
+   "edgeLengthM": 14.67,
+   "partyWall": false,
+   "eyeInsideFootprint": [
+    727901151
+   ],
+   "sightBlockedBy": [
+    727901151
+   ],
+   "detailScore": 1.0,
+   "usable": false,
+   "eyeLocal": [
+    623.29,
+    579.04
+   ],
+   "targetLocal": [
+    619.82,
+    581.74
+   ],
+   "bearingDeg": 307.9
+  },
+  {
+   "featureId": "osm:way:727901179",
+   "edge": 2,
+   "edgeLengthM": 5.43,
+   "partyWall": true,
+   "eyeInsideFootprint": [
+    1211555070
+   ],
+   "sightBlockedBy": [
+    1211555070
+   ],
+   "detailScore": 0.45,
+   "usable": false,
+   "eyeLocal": [
+    628.99,
+    607.25
+   ],
+   "targetLocal": [
+    626.9,
+    603.37
+   ],
+   "bearingDeg": 208.3
+  },
+  {
+   "featureId": "osm:way:685724561",
+   "edge": 2,
+   "edgeLengthM": 4.22,
+   "partyWall": false,
+   "eyeInsideFootprint": [
+    1211216868
+   ],
+   "sightBlockedBy": [
+    1211216868
+   ],
+   "detailScore": 0.35,
+   "usable": false,
+   "eyeLocal": [
+    642.18,
+    513.67
+   ],
+   "targetLocal": [
+    639.25,
+    510.39
+   ],
+   "bearingDeg": 221.8
+  }
+ ]
+}

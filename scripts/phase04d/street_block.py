@@ -165,7 +165,7 @@ def main():
                     'features': {'path': rel(PILOT / 'pilot-features.png'), 'sha256': sha(PILOT / 'pilot-features.png')}},
         'buildings': buildings, 'streets': streets, 'props': props, 'vegetation': groups,
         'landmarks': [{'featureId': b['featureId'], 'forecourtClass': 'temple-plaza', 'moduleSet': 'temple-v1',
-                       'note': 'front edge faces ~25 deg (NNE), straight onto the street; rule forecourt is small (about 8 m2 inside the block, about 44 m2 with a 30-40 m context margin). The survey marks 公園綠地廣場 beside it; it is kept as its own class, not promoted to plaza.'} for b in temple],
+                       'note': 'front edge faces ~25 deg (NNE). The forecourt in front is roofed by osm:way:1211555070 (amenity=shelter, recipe open-shelter / temple-canopy): its ground is class covered-ground (85 m2 inside the block, the rest north of it). Rule plaza outside the canopy is small (7 m2 inside). The survey marks 公園綠地廣場 to the east; kept as its own class, not promoted to plaza.'} for b in temple],
         'policy': {'mappedIsImmutable': True, 'templatesReplaceable': True, 'noNewGeography': True,
                    'realityLabel': 'Only osm-mapped / official-survey records describe what exists. rule-inferred and regional-template records are scene inference and must be shown as such in debug views and docs.'},
         'openQuestions': [

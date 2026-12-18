@@ -11,7 +11,7 @@
 
 | 檔案 | 內容 |
 |---|---|
-| `data-src/phase04d/pilot/pilot-semantics.json` | 圖層描述，`$type: StreetBlockSurfaceLayer`：類別、來源、規則、153 個面要素、53 條線、每棟建物的臨街分區、統計 |
+| `data-src/phase04d/pilot/pilot-semantics.json` | 圖層描述，`$type: StreetBlockSurfaceLayer`：類別、來源、規則、154 個面要素、53 條線、每棟建物的臨街分區、統計 |
 | `data-src/phase04d/pilot/pilot-semantics.png` | 400 × 400 無損 RGB，每像素 0.25 m：R 為類別 ID，G 為來源 ID，B 為規則 ID |
 | `data-src/phase04d/pilot/pilot-features.png` | 16 位元灰階，每像素存要素編號 |
 | `artifacts/phase04d/04d-1/pilot-semantics.jpg` | 語意圖（含路緣、排水溝、候選圍牆） |
@@ -22,7 +22,8 @@
 
 | 類別 | key | 語意 | 面積 m² | 來源 | 平均信心 |
 |---|---|---|---:|---|---:|
-| 建物足跡 | `building` | S02 | 3,403.6 | OSM 繪製 | 0.99 |
+| 建物足跡 | `building` | S02 | 3,318.9 | OSM 繪製 | 0.99 |
+| 覆頂地面（開放棚架下） | `covered-ground` | S06 | 84.6 | OSM 繪製（足跡）＋recipe 型態 | 0.80 |
 | 車道 | `carriageway` | S03 | 1,233.9 | OSM 中心線＋推估寬度 | 0.85 |
 | 人行通道／步道 | `footway` | S04 | 119.5 | OSM 中心線＋推估寬度 | 0.85 |
 | 路肩 | `shoulder` | S03 | 168.2 | 規則 | 0.65 |
@@ -66,7 +67,7 @@
 
 | 要求 | 本圖層的類別或線 | 證據 |
 |---|---|---|
-| 廟埕與廣場 | `temple-plaza`；另有 `park-plaza-survey` | 規則；調查 |
+| 廟埕與廣場 | `covered-ground`（廟前頂棚下）、`temple-plaza`；另有 `park-plaza-survey` | OSM；規則；調查 |
 | 建築前庭 | `forecourt` | 規則（調查同意時信心 +0.15） |
 | 硬鋪面 | `apron`、`hard-survey`、`parking` | 規則；調查；OSM |
 | 道路與路肩 | `carriageway`、`shoulder` | OSM 中心線；規則 |
@@ -83,7 +84,7 @@
 先命中者勝，順序如下：
 
 1. 水域：圖幅陸地外。
-2. 建物足跡。
+2. 建物足跡。recipe 型態為 `open-shelter` 的足跡，例如廟前頂棚，地面另標為 `covered-ground`；碰撞不變。
 3. 車道、步道：OSM 中心線，加上 `structure.ts` 的寬度規則。
 4. OSM 面：停車、植被，**面積較小者勝**。
 5. 路肩、排水溝：寬度 ≥ 3.1 m 的車道外側，且 13 m 內有建物。
@@ -111,8 +112,11 @@
 1. **04D-0 文件寫錯廟的朝向**：原本寫「廟門朝 209°（南南西）」，實際是 **25°（北北東）**。
    - Phase 04B 生成器的 `frontEdge` 是逆時針環上的索引（`structure.ts` 會先把環轉成逆時針），04D-0 的腳本沒有先轉向，因此取到相反的那條短邊。
    - 國土利用調查的「宗教」與「公園綠地廣場」用地也在廟的東北側，和 25° 一致。
-   - 結果是廟幾乎直接面向北側道路：依規則推得的廟埕在示範區內只有 7 m²；加上北側 40 m 的範圍後約 44 m²。廟東側調查為「公園綠地廣場」的 308 m²（含 OSM 停車場周邊），可能是實際使用的廟前空地。但沒有影像證據，所以保留為獨立類別，沒有改標成廟埕。
-   - U-07 的範圍由使用者決定，本輪不變更。若要包含整個廟前空間，可以把 StreetBlockRecipe 的 `contextMarginM` 設為 20 m（只作背景，不屬示範區），或改用 04D-0 的「以廟為中心」範圍。這列為 **U-09**，交使用者決定。
+   - **廟前的廟埕其實已經在 OSM 裡**：廟門前 1–10 m 被 `osm:way:1211555070` 覆蓋，標籤 `amenity=shelter`，recipe 推為 open-shelter、`temple-canopy`，也就是頂棚。
+     - 它的地面在本圖層標為 `covered-ground`，示範區內 85 m²，其餘在北緣外；
+     - 它仍是碰撞足跡，所以 C1 改站在頂棚北側之外，見 `data-src/phase04d/pilot/cameras.json`。
+   - 頂棚外，依規則推得的廟埕很小：區內 7 m²，加上北側背景約 44 m²。廟東側調查為「公園綠地廣場」的 308 m²（含 OSM 停車場周邊）保留為獨立類別，沒有改標成廟埕。
+   - U-07 的範圍由使用者決定，本輪不變更。若要包含整個廟前空間，可以把 StreetBlockRecipe 的 `contextMarginM` 設為 20 m（只作背景），或改用 04D-0 的「以廟為中心」範圍。這列為 **U-09**，交使用者決定。
 2. `osm:way:727901160` 的足跡內有公廁 POI，但 Phase 04B 推估成 detached-house。
 3. `osm:way:1211216869` 只有 6.2 m²，不適合套建築模組。
 4. `osm:way:727901151`（507 m²）與 `osm:way:727901152`（560 m²）可能是 OSM 把多棟合併成一個足跡。立面模組必須依分戶牆切分，不能當成一整面。

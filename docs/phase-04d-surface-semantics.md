@@ -121,6 +121,7 @@
 | S27 | 花圃、盆栽帶 | template `T-planter` | 住宅前庭貼牆 0.8 m（前庭深度 ≥ 4 m） |
 | S28 | 空置地 | survey | 國土利用調查 0905xx |
 | S29 | 興建中 | survey | 國土利用調查 050801 |
+| S06（子類） | 覆頂地面（開放棚架下） | mapped | recipe 型態為 `open-shelter` 的 OSM 足跡，例如廟前頂棚 `amenity=shelter`；地面可通行與否由碰撞決定，語意只描述地面 |
 
 新的 evidence 等級是 `official-survey`（國土利用現況調查），對應 phase04 `Evidence` 的 `gis`。它與 OSM 分開存放，可以覆蓋推估，但不覆蓋 OSM。
 

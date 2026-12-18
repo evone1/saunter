@@ -168,6 +168,13 @@
    "label": "未知地表",
    "semantic": "S30",
    "surfaceHint": null
+  },
+  {
+   "id": 21,
+   "key": "covered-ground",
+   "label": "覆頂地面（開放棚架下）",
+   "semantic": "S06",
+   "surfaceHint": "paving-stones"
   }
  ],
  "sources": [
@@ -447,6 +454,17 @@
    "baseConfidence": 0.0,
    "parameters": {},
    "description": "no evidence"
+  },
+  {
+   "id": 21,
+   "key": "M-open-shelter",
+   "class": "covered-ground",
+   "source": "osm-mapped",
+   "baseConfidence": 0.8,
+   "parameters": {
+    "typology": "open-shelter"
+   },
+   "description": "ground under an OSM footprint whose recipe typology is open-shelter (roof on posts, open ground floor); collision is unchanged"
   }
  ],
  "confidence": "rule base value; +0.15 when >= 60% of survey samples in the feature support the class, -0.15 when < 20%",
@@ -474,7 +492,7 @@
   "areaM2": 10000.0,
   "landM2": 10000.0,
   "byClassM2": {
-   "building": 3403.6,
+   "building": 3318.9,
    "carriageway": 1233.9,
    "footway": 119.5,
    "shoulder": 168.2,
@@ -492,7 +510,8 @@
    "construction": 233.0,
    "park-plaza-survey": 308.3,
    "hard-survey": 573.1,
-   "unknown": 1670.0
+   "unknown": 1670.0,
+   "covered-ground": 84.6
   },
   "bySourceLandPct": {
    "none": 16.7,
@@ -546,10 +565,10 @@
   },
   "lineLengthM": {
    "drain": 285.3,
-   "candidate-wall": 4.8,
-   "curb": 285.3
+   "curb": 285.3,
+   "candidate-wall": 4.8
   },
-  "features": 153
+  "features": 154
  },
  "frontages": [
   {
@@ -896,23 +915,23 @@
    "source": "osm-mapped",
    "confidence": 1.0,
    "replaceable": false,
-   "areaM2": 158.31,
+   "areaM2": 73.69,
    "centroidEPSG3826": [
-    186632.71,
-    2472598.46
+    186623.84,
+    2472596.95
    ],
    "bboxEPSG3826": [
     186618.25,
     2472589.8,
-    186647.0,
+    186629.5,
     2472602.8
    ],
    "surveyCodes": {
-    "0506": 2460,
+    "0506": 1117,
     "0501": 62
    },
    "surveyAgreement": 1.0,
-   "derivedFrom": "osm:way:1211555070"
+   "derivedFrom": "osm:way:727901179"
   },
   {
    "id": "pf-0003",
@@ -4453,6 +4472,29 @@
     "0505": 66
    },
    "surveyAgreement": null
+  },
+  {
+   "id": "pf-0154",
+   "class": "covered-ground",
+   "rule": "M-open-shelter",
+   "source": "osm-mapped",
+   "confidence": 0.95,
+   "replaceable": false,
+   "areaM2": 84.62,
+   "centroidEPSG3826": [
+    186640.43,
+    2472599.78
+   ],
+   "bboxEPSG3826": [
+    186629.0,
+    2472594.05,
+    186647.0,
+    2472602.8
+   ],
+   "surveyCodes": {
+    "0506": 1343
+   },
+   "surveyAgreement": 1.0
   }
  ],
  "lines": [

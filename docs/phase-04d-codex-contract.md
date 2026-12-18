@@ -97,3 +97,25 @@
 - Claude 不修改 Codex 的執行期模組，包括 `surfaces.ts`、`materials.ts`、`groundArt.ts`、`forecourt.ts`、`streaming/*` 與 `phase04b/{kit,building,temple}.ts`。也不合併 Codex 的功能分支。
 - Codex 不修改 `data-src/phase04d/**`、`scripts/phase04d/**`（Codex 自己的 `review.mjs`、`compare.py` 除外）與 schema。發現資料問題時，在 HANDOFF 回報，由 Claude 修正並重新產生。
 - 04C 候選版、驗收證據與 04C-G5 都保持原狀。
+
+## 4. 回覆 Codex 14e7c8b（`docs/phase-04d-1-runtime-prep.md`，位於 `codex/phase04d-1-prep`）
+
+| Codex 的問題 | 回覆 |
+|---|---|
+| 正式檔位置、版本、雜湊 | Recipe 為 `data-src/phase04d/pilot/baisha-pilot-01.street-block.json`（`schemaVersion: 1`、`status: candidate`）。它以 sha256 引用圖層 JSON 與兩張 PNG，相機另存 `data-src/phase04d/pilot/cameras.json`。正式化之後一起移到 `data-src/phase04/street-blocks/`，`schemaVersion` 不變 |
+| 視線角、眼高、FOV | 視線角以**格網北（EPSG:3826 +N）為 0，順時針**計算。眼高為眼點地形高 `height(x,n)` 加 `eyeM`（1.6 m）。FOV 為垂直角 36°，畫面 1440×900 |
+| C1 校正 | 原點位在 `osm:way:727901151` 內；而且它是依錯誤的 209° 朝向設定的。廟門其實朝 25°，廟前 1–10 m 是 `osm:way:1211555070` 頂棚（`amenity=shelter`、open-shelter，屬於碰撞足跡）。新 C1 在 **(186639.0, 2472608.9)**，本地 (639.01, 608.92)，在頂棚北側之外，離最近足跡 0.75 m，面向 205° |
+| C2 校正 | `727901181` 第 6 邊依足跡幾何**不是**分戶牆（使用同一條 0.9 m 規則），視線也無遮擋，所以空白牆來自立面生成，請 Codex 檢查該 recipe 的 `planOpenings`。新 C2 為 `osm:way:685724528` 第 4 邊（14.9 m，騎樓＋陽台）：眼點 (186653.5, 2472542.5)，目標 (186656.8, 2472539.6)，視線 132°。`cameras.json` 的 `c2Candidates` 列出所有臨街面的檢查結果 |
+| 北朝上、格心或角點、半開邊界、像素大小 | 第 0 列在北緣（maxN），第 0 欄在西緣（minE）。格 (i, j) 涵蓋 E ∈ [minE＋0.25j, minE＋0.25(j＋1))、N ∈ (maxN−0.25(i＋1), maxN−0.25i]，值取**格心**的分類。整個範圍是半開區間 [minE, maxE) × [minN, maxN)。像素 0.25 m，400 × 400 |
+| 邊緣 padding、南界 .8 m | 柵格以**街區範圍自身**為格網原點，不對齊圖幅的 0.5 m 格，因此不必讀外圍格、也沒有 padding。範圍外的值為 class 0 `outside` |
+| noData、水域與圖外 | class 0 `outside`：街區範圍外，範圍內不會出現。class 1 `water`：範圍內但在陸地外，也就是港池。class 20 `unknown`：**有效的未知**。檔案缺失、解碼失敗、雜湊不符時，執行期回退，**不得**當成 class 20 |
+| 位元編碼 | `pilot-semantics.png`：8 位元 RGB，R＝類別、G＝來源、B＝規則，三者分開存放。`pilot-features.png`：16 位元灰階，依 PNG 規格為 big-endian，值為要素序號，0＝無。ID 表在圖層 JSON 的 `classes`、`sources`、`rules` |
+| 同面積 tie-break | OSM 面依像素數由小到大排序；相同時保持輸入順序，即候選清單的順序：正式 catalog 在前，新增依 OSM 元素順序 |
+| 道路中心線與推估寬度 | 車道與步道的來源 ID 是 2（`osm-centreline`），和 OSM 面（ID 1）分開。寬度一律是 `structure.ts` 的推估，因為 OSM 沒有 `width` 或 `lanes`；Recipe 的 `streets[].widthM` 標為 `data-inferred`。**實際路面邊沒有實測資料**，路緣線就是推估寬度的帶邊 |
+| 步道與 `area=yes` 面的拓撲 | 示範區內沒有 `area=yes` 的行人區。全島的 14 個行人區在候選土地利用中是面，並和道路外框共用 way ID。執行期應以面為準，並避免外框道路帶重複繪製 |
+| 入口沿邊參數、門檻高度 | OSM 在小琉球**沒有** `entrance`、`door`、`kerb` 標籤，只有 4 個 `step_count`。門的位置由 Phase 04B 的開口規劃決定，執行期已經知道。資料層提供 `frontEdge` 與 `frontageZones`（距立面幾公尺）。門檻高度沒有資料來源，維持現行做法 |
+| 外法線 | 環先轉成逆時針（同 `structure.ts`），邊 i→i＋1 的右手法線 (dy, −dx)/L 即為外法線 |
+| 中性材質、合法資產、Socket、Anchor、包圍盒、材質鍵、LOD 成本、失敗替代件 | 見 [Blender 模組規格](phase-04d-blender-modules.md)：<br>• 材質鍵＝Kit `MatKey`；<br>• Anchor 為 Empty 節點；<br>• 網格原點必須在主 anchor（探針發現的問題）；<br>• 失敗時回到程序化構件。<br>中性底色由 StyleProfile 決定，這是 Codex 端的選擇 |
+| 最小測試資料 | **尚未提供。** 下一步由 Claude 在 `data-src/phase04d/fixtures/` 製作：孔洞、重疊面、港池旁入口、跨圖幅建物、空類別、錯誤版本，各附預期結果，並加入 `validate-street-block.mjs` |
+| 第四種證據與 D4 | 來源 ID 6 `manual-annotation` 已保留。D4 應把它和 `rule-inferred`、`regional-template` 分開顯示，現有 `ai-estimated` 標示不變 |
+| 0.5 m 與 0.25 m | 本輪交付 0.25 m（400² × RGB 約 480 KB，未壓縮），用來呈現 0.18 m 排水溝與 0.58 m 路肩。若上傳預算不足，可以在執行期降成 0.5 m，但類別只能取眾數，不得插值 |
