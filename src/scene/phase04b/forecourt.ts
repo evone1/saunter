@@ -23,6 +23,10 @@ export function paintForecourt(geo:Geography,structure:Structure,recipes:Map<num
     if(front===null&&!pavilion)continue
     const depth=temple?18:pavilion?6:8
     const xs=ring.map(p=>p[0]),ns=ring.map(p=>p[1])
+    // Only segments within 5.5 m of a candidate can influence the mask.
+    const center=[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ns)+Math.max(...ns))/2]
+    const radius=Math.hypot(Math.max(...xs)-center[0]+depth,Math.max(...ns)-center[1]+depth)
+    const localRoads=roads.filter(s=>segmentDistance(center,s.a,s.b)<=radius+s.width*.5+5.5)
     const start=(min:number,origin:number)=>Math.max(0,Math.floor((min-depth-origin)/step))
     const end=(max:number,origin:number)=>Math.min(size,Math.ceil((max+depth-origin)/step))
     const i1=end(Math.max(...xs),x0),j1=end(Math.max(...ns),n0)
@@ -43,7 +47,7 @@ export function paintForecourt(geo:Geography,structure:Structure,recipes:Map<num
       // An open pavilion has columns, not an enclosed ground floor.
       if(structure.buildingClearance(p)<=0&&!(pavilion&&inRing(p,ring)))continue
       let gap=Infinity
-      for(const s of roads)gap=Math.min(gap,segmentDistance(p,s.a,s.b)-s.width*.5)
+      for(const s of localRoads)gap=Math.min(gap,segmentDistance(p,s.a,s.b)-s.width*.5)
       if(gap<.12||(!temple&&!pavilion&&gap>5.5&&v>1.4))continue
       const ground=classify(p,false)
       if(ground.source==='mapped'||ground.surface!=='grass'||water.some(w=>inRing(p,w)))continue

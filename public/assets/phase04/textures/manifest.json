@@ -216,6 +216,78 @@
       ],
       "provenanceId": "prov-p04c-p04-card-swallowtail-ridge-v1",
       "sha256": "b0aafd666c2bfddc5ad6ecd5517300a047e2b0b994d49484d44dcd93ca98fcb0"
+    },
+    "p04-trim-ironwork-v1": {
+      "near": "/assets/phase04/textures/p04-trim-ironwork-v1/base-color.webp",
+      "far": "/assets/phase04/textures/p04-trim-ironwork-v1/base-color-far.webp",
+      "sha256": "f803072b0ee4058d7659cec1488e206551e4612dc5d6547e2f8896fb0a76b83c",
+      "provenanceId": "prov-p04c-p04-trim-ironwork-v1",
+      "wrapS": "clamp",
+      "wrapT": "clamp",
+      "alphaMode": "alpha-test",
+      "alphaTest": 0.3,
+      "contract": "lod-trim-contract-v1",
+      "colorMultiplier": "#ffffff"
+    },
+    "p04-trim-window-framed-v1": {
+      "near": "/assets/phase04/textures/p04-trim-window-framed-v1/base-color.webp",
+      "far": "/assets/phase04/textures/p04-trim-window-framed-v1/base-color-far.webp",
+      "sha256": "6ce7d581d7e266a16d9284cbd6e7163ee18813123452af44ad015a96587c67e7",
+      "provenanceId": "prov-p04c-p04-trim-window-framed-v1",
+      "wrapS": "clamp",
+      "wrapT": "clamp",
+      "alphaMode": "opaque",
+      "alphaTest": 0,
+      "contract": "lod-trim-contract-v1",
+      "colorMultiplier": "#ffffff"
+    },
+    "p04-atlas-lod-mask-v2": {
+      "near": "/assets/phase04/textures/p04-atlas-lod-mask-v2/base-color.webp",
+      "far": "/assets/phase04/textures/p04-atlas-lod-mask-v2/base-color-far.webp",
+      "sha256": "92f6c264fdf196afe858c92698d1f2cd1e0960be4906350498bd0aa0e3edd570",
+      "provenanceId": "prov-p04c-p04-atlas-lod-mask-v2",
+      "wrapS": "clamp",
+      "wrapT": "clamp",
+      "alphaMode": "alpha-test",
+      "alphaTest": 0.3,
+      "contract": "lod-trim-contract-v2",
+      "colorMultiplier": "#ffffff"
+    },
+    "p04-atlas-lod-mask-v3": {
+      "near": "/assets/phase04/textures/p04-atlas-lod-mask-v3/base-color.webp",
+      "far": "/assets/phase04/textures/p04-atlas-lod-mask-v3/base-color-far.webp",
+      "sha256": "92f6c264fdf196afe858c92698d1f2cd1e0960be4906350498bd0aa0e3edd570",
+      "provenanceId": "prov-p04c-p04-atlas-lod-mask-v3",
+      "wrapS": "clamp",
+      "wrapT": "clamp",
+      "alphaMode": "alpha-test",
+      "alphaTest": 0.3,
+      "contract": "lod-trim-contract-v3",
+      "colorMultiplier": "#ffffff"
+    },
+    "p04-trim-window-framed-v2": {
+      "near": "/assets/phase04/textures/p04-trim-window-framed-v2/base-color.webp",
+      "far": "/assets/phase04/textures/p04-trim-window-framed-v2/base-color-far.webp",
+      "sha256": "7b17d9c5cf960e16b06d1150d7771005e08250c5114934b0e0f4ff943703550a",
+      "provenanceId": "prov-p04c-p04-trim-window-framed-v2",
+      "wrapS": "clamp",
+      "wrapT": "clamp",
+      "alphaMode": "opaque",
+      "alphaTest": 0,
+      "contract": "lod-trim-contract-v3",
+      "colorMultiplier": "#ffffff"
+    },
+    "p04-card-temple-door-v3": {
+      "near": "/assets/phase04/textures/p04-card-temple-door-v3/base-color.webp",
+      "far": "/assets/phase04/textures/p04-card-temple-door-v3/base-color-far.webp",
+      "sha256": "14a4fbdfb43fffa7979a377add2ad6d9b378ae8a1c0ff4f92c7176a27960262c",
+      "provenanceId": "prov-p04c-p04-card-temple-door-v3",
+      "wrapS": "clamp",
+      "wrapT": "clamp",
+      "alphaMode": "opaque",
+      "alphaTest": 0,
+      "contract": "temple-door-v3-contract",
+      "colorMultiplier": "#ffffff"
     }
   }
 }

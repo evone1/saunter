@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import clip from 'polygon-clipping'
+import clip,{type MultiPolygon} from 'polygon-clipping'
 import {inLand, stableNoise, type Geography,type Point} from './geography'
 import type {Structure} from './structure'
 import {buildReefRelief,type ReefOptions} from './reefRelief'
@@ -27,7 +27,7 @@ export async function addReefShelf(root:THREE.Group,geo:Geography,structure:Stru
         const along=(t:number)=>from+(to-from)*t
         const strip=[offset(from,0),offset(to,0),offset(to,width*.23),offset(along(.84),width*.57),
           offset(along(.67),width),offset(along(.48),width*.81),offset(along(.20),width*.64),offset(from,width*.31)]
-        const water=clip.difference([strip],geo.cell.land)
+        const water=clip.difference([strip],geo.cell.land as MultiPolygon)
         for(const polygon of water){
           const ribs=polygon.map(r=>r.slice(0,-1).map(([x,n])=>new THREE.Vector2(x,n)))
           const top=THREE.ShapeUtils.triangulateShape(ribs[0],ribs.slice(1))
@@ -79,7 +79,7 @@ function continuousShelf(root:THREE.Group,geo:Geography,structure:Structure,rock
   }
   if(!strips.length)return {patches:0}
   const [first,...rest]=strips as Parameters<typeof clip.union>
-  const union=clip.difference(clip.union(first,...rest),geo.cell.land)
+  const union=clip.difference(clip.union(first,...rest),geo.cell.land as MultiPolygon)
   if(options)return buildReefRelief(root,geo,structure,union,rock,cliff,focus,options)
   const tops={p:[] as number[],uv:[] as number[]},walls={p:[] as number[],uv:[] as number[]}
   const height=(p:Point)=>.04+.13*Math.sin(p[0]*.52+p[1]*.36)+.055*Math.sin(p[0]*1.23-p[1]*1.17)

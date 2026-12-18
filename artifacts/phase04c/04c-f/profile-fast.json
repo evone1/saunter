@@ -1,0 +1,266 @@
+{
+  "marks": {
+    "start": 2426.0999999940395,
+    "coreWorldReady": 8657.29999999702,
+    "playerReady": 8889.79999999702,
+    "firstSceneFrame": 10461.29999999702,
+    "timeToExplore": 10478.59999999404
+  },
+  "stages": [
+    [
+      "saunter:data",
+      361.69999999552965
+    ],
+    [
+      "saunter:structure",
+      255.40000000596046
+    ],
+    [
+      "saunter:appearances",
+      144.10000000149012
+    ],
+    [
+      "saunter:materials-models",
+      750.1000000014901
+    ],
+    [
+      "saunter:terrain-ocean",
+      965.1000000014901
+    ],
+    [
+      "saunter:architecture",
+      114.69999999552965
+    ],
+    [
+      "saunter:living-ground-bvh",
+      1656.3000000044703
+    ],
+    [
+      "saunter:scenery-inline",
+      0.3999999985098839
+    ],
+    [
+      "saunter:prepare-compile:",
+      134.89999999850988
+    ],
+    [
+      "saunter:prepare-texture:2e31a3db",
+      46.100000001490116
+    ],
+    [
+      "saunter:prepare-texture:8174688a",
+      42
+    ],
+    [
+      "saunter:prepare-texture:a2d84cd3",
+      47.399999998509884
+    ],
+    [
+      "saunter:prepare-texture:bfef7400",
+      42.600000001490116
+    ]
+  ],
+  "stream": true,
+  "hot": [
+    [
+      "segmentDistance geography.ts",
+      525
+    ],
+    [
+      "texSubImage2D ",
+      417
+    ],
+    [
+      "(program) ",
+      411
+    ],
+    [
+      "applyBoneTransform chunk-HB4NZVOE.js",
+      382
+    ],
+    [
+      "boxDistance geography.ts",
+      231
+    ],
+    [
+      "inRing geography.ts",
+      222
+    ],
+    [
+      "multiplyMatrices chunk-HB4NZVOE.js",
+      166
+    ],
+    [
+      "applyMatrix4 chunk-HB4NZVOE.js",
+      116
+    ],
+    [
+      "(garbage collector) ",
+      114
+    ],
+    [
+      " geography.ts",
+      100
+    ],
+    [
+      "getPointAtLength ",
+      99
+    ],
+    [
+      "compare polygon-clipping.js",
+      82
+    ],
+    [
+      "updateMatrixWorld chunk-HB4NZVOE.js",
+      68
+    ],
+    [
+      "updateWorldMatrix chunk-HB4NZVOE.js",
+      64
+    ],
+    [
+      "getX chunk-HB4NZVOE.js",
+      53
+    ],
+    [
+      "animate SceneCanvas.vue",
+      49
+    ],
+    [
+      "getTotalLength ",
+      48
+    ],
+    [
+      "update chunk-HB4NZVOE.js",
+      46
+    ],
+    [
+      "n polygon-clipping.js",
+      46
+    ],
+    [
+      "getProgramInfoLog ",
+      40
+    ],
+    [
+      "createObjectURL ",
+      40
+    ],
+    [
+      " streetSlice.ts",
+      32
+    ],
+    [
+      "t polygon-clipping.js",
+      31
+    ],
+    [
+      " livingSurfaces.ts",
+      30
+    ],
+    [
+      "_Vector3 chunk-HB4NZVOE.js",
+      29
+    ],
+    [
+      "setFromRotationMatrix chunk-HB4NZVOE.js",
+      28
+    ],
+    [
+      "getVertexPosition chunk-HB4NZVOE.js",
+      25
+    ],
+    [
+      " chunk-HB4NZVOE.js",
+      25
+    ],
+    [
+      "vertex structure.ts",
+      25
+    ],
+    [
+      "fromBufferAttribute chunk-HB4NZVOE.js",
+      24
+    ],
+    [
+      "sampleCellHeight geography.ts",
+      23
+    ],
+    [
+      "sampleOceanShore oceanDetail.ts",
+      23
+    ],
+    [
+      "getY chunk-HB4NZVOE.js",
+      22
+    ],
+    [
+      " three_addons_loaders_GLTFLoader__js.js",
+      20
+    ],
+    [
+      "getShaderInfoLog ",
+      19
+    ],
+    [
+      "loadTraveler vrmTraveler.ts",
+      19
+    ],
+    [
+      "fetch ",
+      19
+    ],
+    [
+      "copy chunk-HB4NZVOE.js",
+      19
+    ],
+    [
+      "getZ chunk-HB4NZVOE.js",
+      18
+    ],
+    [
+      "(idle) ",
+      18
+    ],
+    [
+      "convert vrmTraveler.ts",
+      18
+    ],
+    [
+      "getW chunk-HB4NZVOE.js",
+      16
+    ],
+    [
+      " portQuay.ts",
+      16
+    ],
+    [
+      "loadIslandScene islandScene.ts",
+      15
+    ],
+    [
+      " structure.ts",
+      15
+    ],
+    [
+      "run polygon-clipping.js",
+      14
+    ],
+    [
+      "comparePoints polygon-clipping.js",
+      14
+    ],
+    [
+      "splitNode three-mesh-bvh.js",
+      14
+    ],
+    [
+      " @pixiv_three-vrm.js",
+      13
+    ],
+    [
+      "buildLivingSurfaces livingSurfaces.ts",
+      13
+    ]
+  ]
+}

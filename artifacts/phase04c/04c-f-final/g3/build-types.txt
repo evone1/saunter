@@ -1,0 +1,12 @@
+Runtime f90b33d plus type-only narrowing of __webglTexture
+Build exit 0
+vue-tsc exit 2. Before narrowing, additional TS2571 mipUpload.ts(15,18). After narrowing, same nine diagnostics by file and code as F8.
+src/App.vue(23,15) TS2352
+src/components/SceneCanvas.vue(9,1) TS2578
+src/components/SceneCanvas.vue(78,30) TS2345
+src/components/SceneCanvas.vue(124,395) TS2724
+src/data/poiCatalog.ts(7,30) TS7016
+src/scene/landscape.ts(56,94) TS2339
+src/scene/landscape.ts(443,36) TS7006
+src/scene/portQuay.ts(97,9) TS7034
+src/scene/portQuay.ts(187,68) TS7005

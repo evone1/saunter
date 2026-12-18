@@ -1,0 +1,137 @@
+{
+  "coast": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "distance": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "distance-batches": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "distance-layers": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "distance-lod": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "front": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "overview": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "overview-layers": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "overview-lod": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "pavilion": {
+    "meanAbsRGB": [
+      1.1574074074074073e-05,
+      1.1574074074074073e-05,
+      1.1574074074074073e-05
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "port": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "residential": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "row": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "side": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  },
+  "street": {
+    "meanAbsRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fractionAbove24": 0.0,
+    "sameLOD": true
+  }
+}

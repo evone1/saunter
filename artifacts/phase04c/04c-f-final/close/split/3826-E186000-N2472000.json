@@ -1,0 +1,165 @@
+{
+  "tile": "3826-E186000-N2472000",
+  "painted": true,
+  "errors": [],
+  "rows": [
+    {
+      "id": "3826-c125-E186125-N2472750",
+      "local": {
+        "near": 15,
+        "mid": 19,
+        "switches": 0,
+        "visibleTriangles": 58510,
+        "commonTriangles": 12092
+      },
+      "distant": {
+        "near": 0,
+        "mid": 34,
+        "switches": 15,
+        "visibleTriangles": 33558,
+        "commonTriangles": 12092
+      },
+      "buildings": 34,
+      "estimate": {
+        "triangles": 102340,
+        "buildMs": 221,
+        "drawCalls": 15
+      },
+      "near": {
+        "triangles": 97706,
+        "drawCalls": 16,
+        "geometries": 16,
+        "materials": 16,
+        "textures": 16,
+        "geometryBytes": 13817640,
+        "textureBytesEstimate": 96359765,
+        "isolatedRenderCpuMs": 9,
+        "rendererCalls": 29,
+        "bufferUploadCpuMs": 0,
+        "bufferUploadBytes": 0
+      },
+      "massing": {
+        "triangles": 364,
+        "drawCalls": 1,
+        "geometries": 1,
+        "materials": 1,
+        "textures": 0,
+        "geometryBytes": 39312,
+        "textureBytesEstimate": 0
+      },
+      "workerMs": 212.3999999910593,
+      "failed": 0,
+      "mainMs": 19.099999994039536,
+      "readyMs": 386.6000000089407,
+      "prep": {
+        "compileCpu": 0,
+        "compileElapsed": 0,
+        "textureCpu": 0,
+        "bufferCpu": 11,
+        "bufferBytes": 13817640,
+        "maxCall": 5.899999991059303,
+        "slowestBuffer": {
+          "ms": 5.899999991059303,
+          "key": "plaster",
+          "pass": "all",
+          "size": 590568
+        }
+      },
+      "over": {
+        "triangles": false,
+        "drawCalls": false,
+        "workerBuild": false,
+        "wall": true
+      }
+    }
+  ],
+  "budget": {
+    "chunk": {
+      "triangles": 160000,
+      "drawCalls": 16,
+      "buildMs": 300
+    },
+    "frame": {
+      "buildMsMoving": 4,
+      "buildMsIdle": 8,
+      "attachPerFrame": 1,
+      "textureUploadsPerFrame": 2,
+      "textureUploadBytesPerFrame": 4194304
+    },
+    "scene": {
+      "nearTriangles": 900000,
+      "drawCalls": 300,
+      "gpuTextureMB": 256
+    }
+  },
+  "textures": {
+    "count": 16,
+    "estimatedBytes": 96359762
+  },
+  "events": [
+    {
+      "id": "3826-c125-E186500-N2472625",
+      "event": "ready",
+      "at": 9.353,
+      "ms": 2237.2000000029802,
+      "cpu": 106.7000000178814,
+      "triangles": 38877,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186500-N2472500",
+      "event": "ready",
+      "at": 9.594700000000001,
+      "ms": 224.79999999701977,
+      "cpu": 11,
+      "triangles": 29352,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186625-N2472500",
+      "event": "ready",
+      "at": 9.969700000000001,
+      "ms": 342.8999999910593,
+      "cpu": 16.69999998807907,
+      "triangles": 63922,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186500-N2472625",
+      "event": "dispose",
+      "at": 24.5697,
+      "ms": 1.7000000029802322,
+      "cpu": 107.40000002086163,
+      "triangles": 38877,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186500-N2472500",
+      "event": "dispose",
+      "at": 24.5697,
+      "ms": 0.29999999701976776,
+      "cpu": 11.200000002980232,
+      "triangles": 29352,
+      "calls": 15
+    },
+    {
+      "id": "3826-c125-E186625-N2472500",
+      "event": "dispose",
+      "at": 24.5697,
+      "ms": 0.10000000894069672,
+      "cpu": 16.799999982118607,
+      "triangles": 63922,
+      "calls": 16
+    },
+    {
+      "id": "3826-c125-E186125-N2472750",
+      "event": "ready",
+      "at": 25.045,
+      "ms": 386.6000000089407,
+      "cpu": 19.099999994039536,
+      "triangles": 97706,
+      "calls": 16
+    }
+  ],
+  "complete": true
+}

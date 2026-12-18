@@ -1,6 +1,11 @@
 // Phase 04B modular building generator (townhouse / shophouse / guesthouse / bungalow / shed / open shelter).
 // Geometry follows the GIS footprint exactly; all appearance choices come from the BuildingRecipe.
 import * as THREE from 'three'
+import { parts, reduced, frameEnds } from './levels'
+import { pickWindow, moduleQuads, type LodTrimContract } from '../streaming/trimContract'
+import finalContract from '../../../data-src/phase04/textures/lod-trim-contract-v3.json'
+import v2 from '../../../data-src/phase04/textures/lod-trim-contract-v2.json'
+import schema from '../../../data-src/phase04/textures/lod-trim-contract-v1.json'
 import { paintings, panel } from './paint'
 import { Kit, v3, type MatKey } from './kit'
 import { rng, type Random } from './seed'
@@ -10,6 +15,9 @@ import type { BuildingRecipe } from './types'
 export type Hole={l:number;r:number;b:number;t:number;kind:'window'|'door'|'shutter'|'glazing'|'open'|'balcony-door';grille?:boolean;open?:number}
 type Edge={a:Pt;b:Pt;len:number;dir:Pt;out:Pt;index:number}
 
+const trims=schema as unknown as LodTrimContract
+const currentWindow=new Map(finalContract.atlases.window.cells.map(c=>[c.id,c]))
+const glassOrder=finalContract.atlases.window.glazingRule.order
 const FINISH:Record<string,MatKey>={plaster:'plaster',tile:'tile',brick:'brick',concrete:'concrete',metal:'metal-wall'}
 const edgesOf=(ring:Pt[]):Edge[]=>ring.map((a,i)=>{
   const b=ring[(i+1)%ring.length],len=Math.hypot(b[0]-a[0],b[1]-a[1])||1e-6
@@ -48,25 +56,58 @@ function fillHole(kit:Kit,e:Edge,h:Hole,r:Recipe,random:Random,offset=0){
   const center=(u:number,y:number,o:number)=>P(u,y,o)
   const inner=-depth+.04
   if(h.kind==='window'||h.kind==='glazing'||h.kind==='balcony-door'){
+    const split=parts.get(kit)
+    const current=paintings.get(kit.style)?.near.has('window-v2')
+    const glassIndex=(i:number)=>Math.abs(Math.round(e.a[0]*7+e.a[1]*13+mid*5+h.b*3)+i)
+    const pane=(l:number,r:number,uv:number[])=>{
+      panel(split!.mid,'window-framed',[P(l,h.b,inner),P(r,h.b,inner),P(r,h.t,inner),P(l,h.t,inner)],uv)
+    }
+    if(split&&current&&h.kind==='glazing'&&w>=2.3){
+      // Only the two approved modules. Fit the original opening without
+      // changing the footprint, near glazing or door collision.
+      const bay=currentWindow.get('sf-bay')!,door=currentWindow.get('sf-door')!
+      const n=Math.max(1,Math.round((w-door.moduleM[0])/bay.moduleM[0]))
+      const step=w*bay.moduleM[0]/(n*bay.moduleM[0]+door.moduleM[0])
+      for(let i=0;i<n;i++)pane(h.l+i*step,h.l+(i+1)*step,bay.uv)
+      pane(h.l+n*step,h.r,door.uv)
+      kit=split.close
+    }else if(split&&h.kind==='window'){
+      const choice=pickWindow(trims,r.typology.value,w,ht,h.grille?'vbar':'none',(r.seed>>>0)/4294967296)
+      if(choice&&(!h.grille||choice.cell.id.endsWith('-vbar'))){
+        // Keep v1's typology selection. IDs migrate, UV rectangles do not.
+        // Bronze is a regional style inference, never a surveyed attribute.
+        const bronze=current&&w/ht>.87&&w/ht<1.3&&(r.seed>>>0)%7===0
+        const type=bronze?'bronze-4pane'+(h.grille?'-vbar':''):choice.cell.id
+        const n=current?Math.max(1,Math.round(w/ht)):choice.modules
+        for(let j=0;j<n;j++){
+          const glass=glassOrder[glassIndex(j)%glassOrder.length]
+          const cell=current?(currentWindow.get(type+'--'+glass)??currentWindow.get(type)!):choice.cell
+          pane(h.l+j*w/n,h.l+(j+1)*w/n,cell.uv)
+        }
+        kit=split.close
+      }
+    }
     const windows=paintings.get(kit.style)?.windows
     const cells=windows?Object.values(windows).filter(c=>c.mode==='glazing'):[]
     if(h.kind==='window'&&cells.length){
       const count=Math.max(1,Math.round(w/ht))
       for(let i=0;i<count;i++){
         const l=h.l+w*i/count,r=h.l+w*(i+1)/count
-        const cell=cells[Math.abs(Math.round(e.a[0]*7+e.a[1]*13+mid*5+h.b*3)+i)%cells.length]
+        const cell=cells[glassIndex(i)%cells.length]
         panel(kit,'window',[P(l,h.b,inner),P(r,h.b,inner),P(r,h.t,inner),P(l,h.t,inner)],cell.uv)
       }
       kit.box('trim',center(mid,h.b-.035,.045),ax,w+.14,.07,.18,pal.trim,'flat')
     }else kit.quad('glass',P(h.l,h.b,inner),P(h.r,h.b,inner),P(h.r,h.t,inner),P(h.l,h.t,inner),'#ffffff','flat',true)
     const frame=h.kind==='glazing'?'#5e6b70':pal.trim==='#faf7ef'&&random()<.5?'#8d979a':'#dcd8cc'
     const t=paintings.has(kit.style)?.045:.06
+    if(reduced.has(kit))frameEnds.add(kit)
     kit.box('metal',center(mid,h.t-t/2,inner+.03),ax,w,t,.06,frame,'flat')
     kit.box('metal',center(mid,h.b+t/2,inner+.03),ax,w,t,.06,frame,'flat')
     kit.box('metal',center(h.l+t/2,(h.b+h.t)/2,inner+.03),ax,t,ht,.06,frame,'flat')
     kit.box('metal',center(h.r-t/2,(h.b+h.t)/2,inner+.03),ax,t,ht,.06,frame,'flat')
     const panes=Math.max(1,Math.round(w/(h.kind==='glazing'?1.2:.75)))
     for(let i=1;i<panes;i++)kit.box('metal',center(h.l+w*i/panes,(h.b+h.t)/2,inner+.03),ax,.045,ht,.05,frame,'flat')
+    frameEnds.delete(kit)
     if(h.kind==='window'){
       kit.box('trim',center(mid,h.b-.04,.04),ax,w+.16,.08,.16,pal.trim,'flat') // sill
       if(ht>1.1&&random()<.5)kit.box('metal',center(mid,h.b+ht*.55,inner+.03),ax,w,.04,.05,frame,'flat') // transom
@@ -223,6 +264,8 @@ export function buildTownhouse(kit:Kit,low:Kit,input:BuildInput){
   const top=input.base+(shed?Math.max(3.4,gH):gH+(S-1)*sH)
   const jitter=1+(random()-.5)*2*kit.style.shading.perBuildingJitter
   kit.setFrame(input.base,top,jitter);low.setFrame(input.base,top,jitter)
+  const split=parts.get(kit)
+  split?.close.setFrame(input.base,top,jitter);split?.mid.setFrame(input.base,top,jitter)
   const key=FINISH[r.wallFinish.value]??'plaster'
   const front=r.frontEdge.value
   const arcade=r.arcade.value&&front!==null?r.arcade.value.depthM:0
@@ -290,8 +333,17 @@ export function buildTownhouse(kit:Kit,low:Kit,input:BuildInput){
       }else if(railing==='metal'){
         const rail='#56615f',posts=Math.max(4,Math.round(L/.14))
         kit.box('metal',v3(o[0],o[1],y+1.0),ax,L,.05,.05,rail,'flat')
-        kit.box('metal',v3(o[0],o[1],y+.12),ax,L,.04,.04,rail,'flat')
-        for(let i=0;i<=posts;i++){const p=along(e,.25+L*i/posts,d-.05);kit.box('metal',v3(p[0],p[1],y+.56),ax,.022,.9,.022,rail,'flat')}
+        const barsKit=split?.close??kit
+        if(split){
+          const atlas=paintings.get(kit.style)?.near.has('mask-v2')?v2.atlases.mask as unknown as typeof trims.atlases.ironwork:trims.atlases.ironwork
+          const cell=atlas.cells.find(c=>c.id===trims.selection.railing.metal)!
+          for(const {s0,s1,uv} of moduleQuads(cell,L)){
+            const a=along(e,.25+s0,d-.05),b=along(e,.25+s1,d-.05)
+            panel(split.mid,'ironwork',[v3(...a,y+.1),v3(...b,y+.1),v3(...b,y+.98),v3(...a,y+.98)],uv)
+          }
+        }
+        barsKit.box('metal',v3(o[0],o[1],y+.12),ax,L,.04,.04,rail,'flat')
+        for(let i=0;i<=posts;i++){const p=along(e,.25+L*i/posts,d-.05);barsKit.box('metal',v3(p[0],p[1],y+.56),ax,.022,.9,.022,rail,'flat')}
         for(const u of [.27,e.len-.27]){const p=along(e,u,d/2);kit.box('metal',v3(p[0],p[1],y+1.0),new THREE.Vector3(e.out[0],0,-e.out[1]),d,.05,.05,rail,'flat')}
       }else{
         kit.box(key,v3(o[0],o[1],y+.45),ax,L,.9,.1,pal.wall)
@@ -351,9 +403,13 @@ export function buildTownhouse(kit:Kit,low:Kit,input:BuildInput){
         const q=[p[0]+du,p[1]+dv];kit.box('metal',v3(q[0],q[1],top+.3),ax,.06,.6,.06,'#7d8584','flat')
       }
       kit.box('metal',v3(p[0],p[1],top+.62),ax,1.1,.06,1.1,'#7d8584','flat')
-      const tank=new THREE.CylinderGeometry(.55,.55,1.15,14)
+      const segments=reduced.has(kit)?12:14
+      const tank=new THREE.CylinderGeometry(.55,.55,1.15,segments)
       stand.makeTranslation(p[0],top+1.24,-p[1]);kit.add('metal',tank,stand,pal.tank,'flat');tank.dispose()
-      const lid=new THREE.CylinderGeometry(.2,.5,.18,14);stand.makeTranslation(p[0],top+1.9,-p[1]);kit.add('metal',lid,stand,pal.tank,'flat');lid.dispose()
+      const lid=new THREE.CylinderGeometry(.2,.5,.18,segments)
+      // Bottom cap is inside the tank (lid bottom 1.810, body top 1.815).
+      if(reduced.has(kit))lid.setIndex(Array.from(lid.index!.array).slice(0,segments*9))
+      stand.makeTranslation(p[0],top+1.9,-p[1]);kit.add('metal',lid,stand,pal.tank,'flat');lid.dispose()
     }
   }else if(r.module!=='shelter'){
     const roofKey:MatKey=rk.includes('tile')?'tile-roof':'metal-roof'

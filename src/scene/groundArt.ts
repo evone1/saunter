@@ -5,6 +5,9 @@ import {createSurfaceClassification} from './surfaces'
 import type {RoadSegment,Structure} from './structure'
 
 export function paintTerrainDetail(mesh:THREE.BufferGeometry,geo:Geography,structure:Structure){
+  return runSync(terrainDetailSteps(mesh,geo,structure))
+}
+export function* terrainDetailSteps(mesh:THREE.BufferGeometry,geo:Geography,structure:Structure){
   const xyz=mesh.attributes.position,main=mesh.attributes.surfaceMix,paved=mesh.attributes.pavedMix
   const weights=new Float32Array(xyz.count*3)
   const cells=new Map<string,RoadSegment[]>()
@@ -17,6 +20,7 @@ export function paintTerrainDetail(mesh:THREE.BufferGeometry,geo:Geography,struc
   }
   const classify=createSurfaceClassification(geo,structure), stats={mappedGravel:0,vergeVertices:0,meadowVertices:0}
   for(let i=0;i<xyz.count;i++){
+    if(i%256===0)yield
     const p=[xyz.getX(i),-xyz.getZ(i)], ground=classify(p,false)
     if(ground.surface==='water'||paved.getX(i)>.5||main.getW(i)>.3)continue
     const natural=ground.surface==='grass'||ground.surface==='soil'
@@ -35,7 +39,9 @@ export function paintTerrainDetail(mesh:THREE.BufferGeometry,geo:Geography,struc
       stats.meadowVertices++
     }
   }
-  mesh.setAttribute('terrainDetail',new THREE.Float32BufferAttribute(weights,3))
+  const existing=mesh.getAttribute('terrainDetail')
+  if(existing){existing.array.set(weights);existing.needsUpdate=true;main.needsUpdate=true}
+  else mesh.setAttribute('terrainDetail',new THREE.Float32BufferAttribute(weights,3))
   return stats
 }
 

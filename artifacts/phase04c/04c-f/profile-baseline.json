@@ -1,0 +1,282 @@
+{
+  "marks": {
+    "start": 2556.89999999851,
+    "coreWorldReady": 10839.19999999553,
+    "playerReady": 11249.39999999851,
+    "firstSceneFrame": 13816.09999999404,
+    "timeToExplore": 13838.79999999702
+  },
+  "stages": [
+    [
+      "saunter:data",
+      355.3999999985099
+    ],
+    [
+      "saunter:structure",
+      245.80000000447035
+    ],
+    [
+      "saunter:appearances",
+      111.5
+    ],
+    [
+      "saunter:materials-models",
+      897.1999999955297
+    ],
+    [
+      "saunter:terrain-ocean",
+      1292.1000000014901
+    ],
+    [
+      "saunter:architecture",
+      674.7999999970198
+    ],
+    [
+      "saunter:living-ground-bvh",
+      2769.5
+    ],
+    [
+      "saunter:scenery-inline",
+      2.100000001490116
+    ],
+    [
+      "saunter:prepare-compile:",
+      233
+    ],
+    [
+      "saunter:prepare-texture:a3036ce7",
+      46.5
+    ],
+    [
+      "saunter:prepare-texture:d00e4794",
+      43.599999994039536
+    ],
+    [
+      "saunter:prepare-texture:be011168",
+      51.29999999701977
+    ],
+    [
+      "saunter:prepare-texture:474da116",
+      52.79999999701977
+    ],
+    [
+      "saunter:prepare-texture:be96ca5d",
+      44.600000001490116
+    ],
+    [
+      "saunter:prepare-texture:d0c3b1f5",
+      41.399999998509884
+    ],
+    [
+      "saunter:prepare-texture:65b23a51",
+      120.39999999850988
+    ],
+    [
+      "saunter:prepare-texture:d3257e8c",
+      61.400000005960464
+    ]
+  ],
+  "stream": false,
+  "hot": [
+    [
+      "texSubImage2D ",
+      706
+    ],
+    [
+      "(program) ",
+      434
+    ],
+    [
+      "segmentDistance geography.ts",
+      358
+    ],
+    [
+      "applyBoneTransform chunk-HB4NZVOE.js",
+      357
+    ],
+    [
+      "coastDistance structure.ts",
+      258
+    ],
+    [
+      "compare polygon-clipping.js",
+      207
+    ],
+    [
+      "applyMatrix4 chunk-HB4NZVOE.js",
+      205
+    ],
+    [
+      "inRing geography.ts",
+      193
+    ],
+    [
+      "multiplyMatrices chunk-HB4NZVOE.js",
+      187
+    ],
+    [
+      "(garbage collector) ",
+      153
+    ],
+    [
+      "boxDistance geography.ts",
+      145
+    ],
+    [
+      "getProgramInfoLog ",
+      111
+    ],
+    [
+      "getPointAtLength ",
+      111
+    ],
+    [
+      "sampleCellHeight geography.ts",
+      88
+    ],
+    [
+      "n polygon-clipping.js",
+      82
+    ],
+    [
+      "vertex structure.ts",
+      79
+    ],
+    [
+      " geography.ts",
+      77
+    ],
+    [
+      "updateWorldMatrix chunk-HB4NZVOE.js",
+      76
+    ],
+    [
+      "getX chunk-HB4NZVOE.js",
+      70
+    ],
+    [
+      "getTotalLength ",
+      60
+    ],
+    [
+      "updateMatrixWorld chunk-HB4NZVOE.js",
+      54
+    ],
+    [
+      "update chunk-HB4NZVOE.js",
+      43
+    ],
+    [
+      "animate SceneCanvas.vue",
+      40
+    ],
+    [
+      " livingSurfaces.ts",
+      40
+    ],
+    [
+      " structure.ts",
+      38
+    ],
+    [
+      "createObjectURL ",
+      36
+    ],
+    [
+      "_Vector3 chunk-HB4NZVOE.js",
+      35
+    ],
+    [
+      "t polygon-clipping.js",
+      34
+    ],
+    [
+      "fromBufferAttribute chunk-HB4NZVOE.js",
+      33
+    ],
+    [
+      "comparePoints polygon-clipping.js",
+      32
+    ],
+    [
+      "run polygon-clipping.js",
+      31
+    ],
+    [
+      " chunk-HB4NZVOE.js",
+      30
+    ],
+    [
+      "BufferAttribute chunk-HB4NZVOE.js",
+      30
+    ],
+    [
+      "getY chunk-HB4NZVOE.js",
+      29
+    ],
+    [
+      "getZ chunk-HB4NZVOE.js",
+      29
+    ],
+    [
+      " three_addons_loaders_GLTFLoader__js.js",
+      27
+    ],
+    [
+      "getW chunk-HB4NZVOE.js",
+      26
+    ],
+    [
+      "bbox polygon-clipping.js",
+      26
+    ],
+    [
+      " streetSlice.ts",
+      26
+    ],
+    [
+      "setFromRotationMatrix chunk-HB4NZVOE.js",
+      25
+    ],
+    [
+      "(idle) ",
+      25
+    ],
+    [
+      "sampleOceanShore oceanDetail.ts",
+      24
+    ],
+    [
+      "convertBufferAttribute chunk-HB4NZVOE.js",
+      24
+    ],
+    [
+      "round polygon-clipping.js",
+      24
+    ],
+    [
+      "Float32BufferAttribute chunk-HB4NZVOE.js",
+      23
+    ],
+    [
+      "getVertexPosition chunk-HB4NZVOE.js",
+      22
+    ],
+    [
+      "append structure.ts",
+      22
+    ],
+    [
+      "_BufferGeometry chunk-HB4NZVOE.js",
+      21
+    ],
+    [
+      "process polygon-clipping.js",
+      20
+    ],
+    [
+      "computeVertexNormals chunk-HB4NZVOE.js",
+      19
+    ]
+  ]
+}

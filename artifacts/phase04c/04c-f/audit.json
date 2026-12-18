@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "ui": true,
+    "cold": false,
+    "warm": true,
+    "average": true,
+    "tails": false,
+    "slices": false,
+    "heap": true,
+    "exit": false,
+    "warmCycles": true,
+    "sampledNear": true
+  },
+  "failed": [
+    "cold",
+    "tails",
+    "slices",
+    "exit"
+  ]
+}
