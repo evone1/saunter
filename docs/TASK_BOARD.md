@@ -42,6 +42,7 @@
 | 04D-1b | 執行期：語意遮罩取代逐頂點分類、未知地表中性底色、建物道路交界；限 `?phase04d=pilot` | Codex | 待辦（Codex 已確認 D1–D8；04D-1a 已交付，等 Codex 確認契約 C1–C6、概念圖及正式指示） | 04D-1a | `surfaces.ts`、`materials.ts`、`groundArt.ts`、`forecourt.ts`；`islandScene.ts` 需先登記 | 待登記 | `codex/*` |
 | 04D-2a | 契約同步：C1–C6 確認狀態、Core／Context（U-09）、`SurfaceSemanticsTile`、C7 輔助土地覆蓋（WorldCover）、C8 模組目錄與模組 Gate、固定機位確認（[同步文件](phase-04d-2-contract-sync.md)） | Claude／Codex | C1–C6 與固定機位**已由 Codex 確認**（896e633）；Context 讀取規則、C7、C8 格式與 Q6、Q7、Q9、Q10 **待 Codex 回覆** | 04D-1a | `docs/phase-04d-2-contract-sync.md` | — | `claude/phase04d-2` |
 | 04D-2b | Claude 資料端：Core／Context 範圍與 Context 語意圖、WorldCover 整合、`SurfaceSemanticsTile`、Context Recipe 與 `modulePools`、模組目錄、**正式模組 GLB 20 個**（依 Codex 896e633 要求）、模組 Gate、11 個 loader fixture。不改執行期、正式 catalog、Codex 模組 | Claude | 完成（[計畫 §8](phase-04d-plan.md)、[同步 §4](phase-04d-2-contract-sync.md)、[WorldCover](phase-04d-worldcover.md)、[模組 §5](phase-04d-blender-modules.md)、[語意圖 §6](phase-04d-pilot-semantics.md)、[Recipe §6](phase-04d-street-block-recipe.md)）。Core 逐位元組不變；Context 重疊 99.74% 相同；WorldCover 一致率 80.7%，只作 unknown 提示；模組 976 面、85 KB，示範區淨增估計 +0.3k 至 +5.2k、0 新增批次；模組 `status: review` 待使用者審查 | 04D-2a（格式若經 Codex 修改則重產） | `data-src/phase04d/**`、`scripts/phase04d/**`（不含 Codex 的 review.mjs、compare.py）、`public/assets/modules/phase04d/`、`data-src/phase04/{reconstruction-assets,provenance}/*p04d*`、`experiments/phase04d-2/`、`artifacts/phase04d/04d-2/`、`docs/phase-04d-*.md`、`docs/AI_COLLABORATION.md`（模組例外一列） | — | `claude/phase04d-2` |
+| 04D-2c | U-12 第一輪審查後的修正：9 個 v2 模組（雨遮兩型、柱頭、梁頭、供桌、香爐、瓦斯桶、塑膠凳、斗拱），v1 保留為證據並標 `supersededBy`；離線組裝預覽 A–D（背面剔除）；參考資料與成本重估；通知 Codex 接點與尺寸變更（[模組 §6](phase-04d-blender-modules.md)、[同步 §5](phase-04d-2-contract-sync.md)）。不改執行期、場景預設、原始 GIS | Claude | 完成，**等 U-12 第二次審查**。使用中 20 個模組 2,710 面、182 KB；示範區淨增估計約 +16k 至 +27.5k、0 新增 MatKey；全部 `status: review` | 04D-2b | `data-src/phase04d/{modules,region-rules,context,schemas}/`、`scripts/phase04d/{build_street_modules.py,validate-modules.mjs,street_block.py}`、`public/assets/modules/phase04d/*-v2*.glb`、`data-src/phase04/{reconstruction-assets,provenance}/*p04d*`、`experiments/phase04d-2/`、`artifacts/phase04d/04d-2/`、`docs/phase-04d-*.md` | — | `claude/phase04d-2-u12` |
 | 04C-G5 | 04C 遺留：遮罩直條 L5 實測 0.375 vs checkVector 0.3646（差 0.0104），對照編碼前後 alpha | Claude | 待辦 | 04C-G4 | `scripts/phase04c/final_assets.py`、遮罩 v3 紀錄 | — | `claude/phase04d` |
 
 ## 2. 使用者待辦
@@ -58,7 +59,7 @@
 | U-09 | 04D：示範區是否擴充到廟前空間。廟門實際朝 25°（北北東），前方頂棚 `osm:way:1211555070` 大部分在北緣外。選項：維持 U-07 範圍並以 `contextMarginM` 20 m 作背景，或改用以廟為中心的範圍（[語意圖](phase-04d-pilot-semantics.md) §4） | 已決定（04D-2）：保留 100 × 100 m 為 Core，另設 Context Area 涵蓋完整廟宇、頂棚、相鄰道路及街屋；固定機位與比較基準不變 |
 | U-10 | 04D：正式 catalog 是否改用候選土地利用。使用者 04D-2 決定**暫不替換**，等執行期整合與驗收完成後再決定 | 擱置至 04D 驗收 |
 | U-11 | 04D：ESA WorldCover。使用者 04D-2 同意下載整合，只作大範圍輔助證據，不視為高精度實測 | 已決定 |
-| U-12 | 04D：審查 20 個正式街區模組（總覽圖 `artifacts/phase04d/04d-2/modules-sheet.jpg`）。通過後由使用者在 provenance 填 `reviewedBy`，紀錄才能由 `review` 改為 `ready` | 待使用者 |
+| U-12 | 04D：審查正式街區模組。第一次審查（2026-12-18）：9 項初步通過、5 項條件通過、6 項必須修改，未正式核准。修正輪已交付 v2（`artifacts/phase04d/04d-2/u12/` 的組裝圖 A–D 與 v1／v2 近照、更新後的 `modules-sheet.jpg`；說明見[模組 §6](phase-04d-blender-modules.md)）。通過後由使用者在 provenance 填 `reviewedBy`，紀錄才能由 `review` 改為 `ready` | 等使用者第二次審查 |
 
 ## 3. 已完成
 

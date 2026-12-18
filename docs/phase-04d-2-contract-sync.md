@@ -128,5 +128,33 @@
 **給 Codex 的接入提示**：
 - 每個 fixture 的 `expect.json` 寫明 loader 應該 `load` 還是 `fallback`，以及 fallback 的原因，並附取樣點與預期類別，可以直接當 loader 的單元測試。
 - RGBA 遮罩的 A 通道可以直接放 `*-hint.png` 的值。0 代表沒有提示。
-- 依 Codex 的接入順序，先接窗框（`window-frame-v1-*`），再接柱頭（`temple-column-v1-*`、`temple-bracket-v1`）。
+- 依 Codex 的接入順序，先接窗框（`window-frame-v1-*`），再接柱頭。柱頭在 U-12 之後改為 `temple-column-v1-base`、`temple-column-v2-capital`、`temple-bracket-v2`（見 §5）。
 
+
+## 5. U-12 修正輪：v2 模組（通知 Codex，接點與尺寸有變更）
+
+使用者第一次審查 U-12 後，要求修正部分模組的幾何。Claude 依「不得靜默替換」的要求，以**新 assetId** 交付 v2，v1 原檔保留為證據。
+
+細節見 [模組文件 §6](phase-04d-blender-modules.md)，包含前後差異、參考資料、組裝預覽與成本重估。所有模組仍是 `status: review`，等使用者第二次審查。
+
+| v1（保留，標 `supersededBy`） | v2（地區池與 Context Recipe 已改用） | 對 Codex 的影響 |
+|---|---|---|
+| `rain-awning-v1-1200`／`-2000` | `rain-awning-v2-1200`／`-2000` | Anchor 不變；高 0.35 → 0.38 m；托架底板在 Anchor 下 0.35 m、x = ±(寬/2 − 0.1)；**雨遮寬 ≥ 開口寬 + 0.3 m，或 Anchor 高於開口上緣 ≥ 0.36 m** |
+| `temple-column-v1-capital` | `temple-column-v2-capital` | **`socket:beam-seat` 0.18 → 0.24 m**；寬 0.50 → 0.48 m |
+| `temple-bracket-v1` | `temple-bracket-v2` | 尺寸、Anchor 不變；補回可見面（+36 面） |
+| `temple-beam-end-v1` | `temple-beam-end-v2` | 尺寸、Anchor 不變 |
+| `offering-table-v1` | `offering-table-v2` | 尺寸、Anchor 不變；材質角色加 ornament、awning |
+| `incense-burner-v1` | `incense-burner-v2` | 0.55 × 0.75 × 0.43 → 0.59 × 0.74 × 0.47 m；材質角色加 stone |
+| `gas-cylinder-v1` | `gas-cylinder-v2` | 0.32 × 0.68 → 0.33 × 0.70 m |
+| `plastic-stool-v1` | `plastic-stool-v2` | 佔地 0.30 → 0.34 m |
+
+- **沒有新增 MatKey**。v2 用到的角色都已出現在 v1 模組組中。
+- **目錄格式的增補**：
+  - `StreetModule` 新增選填的 `supersedes` 與 `supersededBy`；
+  - 解析規則：Core Recipe 凍結在 04D-1 名稱，其中被取代的名稱（目前只有 `temple-bracket-v1`）沿 `supersededBy` 往後解析；
+  - 其他地方（地區池、別名、Context Recipe）不得引用被取代的模組，由 Gate 檢查。
+- **成本（估計）**：示範區淨增由 +0.3k–5.2k 重估為約 +16k–27.5k 面，仍在單區 160k 內。新增 draw call 為 0 的前提是：右區既有 16 批已包含 ornament、awning、stone、metal-roof。
+- **請 Codex 回覆**（寫在 Codex 文件並在 HANDOFF 留言）：
+  - Q11：右區 16 批是否涵蓋上述 MatKey？固定機位實測的模組淨增是多少？
+  - Q12：柱頭加高 0.06 m，執行期要讓整柱加高，還是縮短柱身？
+  - Q13：生活物件上限 40 件與每件約 250–460 面，是否接受？若不接受，Claude 可以把瓦斯桶和香爐降為 10 邊，或由 Codex 降低件數。效能契約不由 Claude 單方面修改。

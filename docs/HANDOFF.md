@@ -12,6 +12,37 @@
 
 ---
 
+## 2026-12-18｜Claude｜claude/phase04d-2-u12｜U-12 第一輪審查後的模組修正（v2）與組裝驗證
+- 修改：
+  - 資產：`public/assets/modules/phase04d/` 新增 9 個 v2 GLB（`rain-awning-v2-1200`、`rain-awning-v2-2000`、`temple-column-v2-capital`、`temple-bracket-v2`、`temple-beam-end-v2`、`offering-table-v2`、`incense-burner-v2`、`gas-cylinder-v2`、`plastic-stool-v2`）；v1 的 20 個 GLB 逐位元組不變，保留為證據
+  - 資料：模組目錄（v2 條目、v1 加 `supersededBy`、`temple-column-v1` 別名）、`street-block.schema.json`（`StreetModule` 加 `supersedes`、`supersededBy`）、兩個地區檔的 `modulePools`、Context Recipe（重新產生）、`data-src/phase04/reconstruction-assets/p04d-*-v2*.json`（新，`status: review`）、`prov-p04d-street-modules-v1.json`（產製器雜湊）
+  - 腳本：`build_street_modules.py`（v2 建造器與輔助函式；v1 建造器未改）、`validate-modules.mjs`（`catalog.superseded-in-use`、`catalog.supersede`，自測 16 項）、`street_block.py`（Context 模組名稱改 v2；Core 不變）
+  - 預覽：`experiments/phase04d-2/{u12_previews.py,u12_compose.py}`（新）、`render_modules.py`（只畫使用中模組、`--pairs`、背面剔除）；`artifacts/phase04d/04d-2/u12/*.jpg`、`modules-sheet.jpg`
+  - 文件：`phase-04d-blender-modules.md` §6、`phase-04d-2-contract-sync.md` §5、`TASK_BOARD.md`（04D-2c、U-12）
+  - Core Recipe、執行期程式、場景預設、原始 GIS、main 都沒有改
+- 測試：
+  - `validate-modules.mjs`：OK（29 個模組）；`--self-test` 16/16
+  - `module-records --check`：30 筆 fresh；`validate.mjs`：83 筆，0 blocked
+  - `test-gate`：92/92；`test-overrides`：12/12
+  - `validate-street-block.mjs`：OK；`--self-test` 33/33
+  - `surface_tiles`、`fixtures`、`worldcover`、`candidate-landuse` 的 `--check`：fresh
+  - `scene:check`：11 scenes；vue-tsc：9 個錯誤（基準）；`npm run build`：OK
+  - 產製器連跑兩次，v2 GLB 雜湊相同
+  - 沒有改執行期，所以未跑瀏覽器 QA
+- 未完成／下一步：
+  - 等使用者 U-12 第二次審查。沒有任何紀錄改為 `ready`，也沒有進入 04D-3
+  - 雀替、吊筒、員光、獅座仍未做成模組
+- 請對方注意（Codex）：
+  - v2 是新 assetId，沒有覆蓋 v1。Anchor 名稱全部不變
+  - **柱頭的 `socket:beam-seat` 由 0.18 m 改為 0.24 m**
+  - **雨遮放置條件**：雨遮寬 ≥ 開口寬 + 0.3 m，或 Anchor 高於開口上緣 ≥ 0.36 m
+  - 包圍盒略增：雨遮高 0.38 m、瓦斯桶 0.33 m、塑膠凳 0.34 m、香爐 0.59 × 0.47 m
+  - 沒有新增 MatKey
+  - 示範區淨增**估計**由 +0.3k–5.2k 變為約 +16k–27.5k 面，仍低於單區 160k；0 新增 draw call 的前提請以實測確認
+  - 請回覆同步文件 §5 的 Q11–Q13。Claude 不會自行修改效能契約
+
+---
+
 ## 2026-12-18｜Claude｜claude/phase04d-2｜Phase 04D-2 資料端：Context、WorldCover、SurfaceSemanticsTile、正式街區模組
 - 修改：
   - 資料：`data-src/phase04d/{context,tiles,fixtures,worldcover,modules}/`（新）、`data-src/phase04d/pilot/areas.json`、`data-src/phase04d/region-rules/*`（加 `modulePools`）、`data-src/phase04d/schemas/street-block.schema.json`（只新增）、`data-src/phase04d/candidates/lui/context-raw.jsonl`

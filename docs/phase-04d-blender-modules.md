@@ -214,3 +214,143 @@ blender --background --factory-startup --python experiments/phase04d-2/render_mo
   - 生活物件若上限 40 件、每件平均 85 面，約 +3.4k；
   - 合計約 **+0.3k 至 +5.2k**，遠低於 04D-1 估計的 +25k。
 - **Codex 回報的分區現況**：29,264 面／15 批、63,548 面／16 批，單區上限 160k 面、16 批。三角形有充足空間；但右區已滿 16 批，所以模組幾何**必須併入既有 Kit 批次**，新增 draw call 為 0。生活物件若改用 InstancedMesh，只能放在左區。
+
+## 6. U-12 第一輪審查後的修正（v2）
+
+使用者在 U-12 第一次人工審查中，未全數核准 20 個模組，要求做一輪限定範圍的幾何修正與組裝驗證：
+
+- 目標是寫實街道尺度、豐富的在地生活細節，以及日系手繪風格。不是極簡 low-poly 遊戲風格。
+- 物件在沒有正式材質時，也要能從幾何辨認用途。
+
+本輪的處理範圍：
+
+- 「必須修改」的 6 項、「條件通過」的 5 項，依組裝結果處理。
+- 「初步通過」的 9 項不動。
+- 沒有任何紀錄改為 `ready`，也沒有進入 04D-3。
+
+### 6.1 版本策略：v2 是新的 assetId，v1 保留為證據
+
+- 有幾何變更的模組，一律產生**新的 assetId**（`*-v2*`），不覆蓋 v1。
+- v1 的 GLB、ReconstructionAsset 紀錄與產製報告保留原樣。重跑產製器後，v1 的 GLB 逐位元組不變。
+- 目錄以成對欄位標示取代關係：
+  - v1 加 `supersededBy`，v2 加 `supersedes`；
+  - schema 的 `StreetModule` 已加入這兩個欄位。
+- 模組 Gate（`validate-modules.mjs`）新增 `catalog.superseded-in-use`：
+  - 地區模組池、`aliases`、`tiling.ends` 與 Context Recipe 不得再引用被取代的模組；
+  - 例外是 Core Recipe。它凍結在 04D-1 的名稱，輸出必須逐位元組不變，所以其中被取代的名稱（目前只有 `temple-bracket-v1`）沿 `supersededBy` 往後解析，就像通用名稱經由 `aliases` 解析；
+  - 取代關係必須雙向一致（`catalog.supersede`）；
+  - 自測由 12 項增為 16 項。
+- 地區模組池、`aliases.temple-column-v1` 與 Context Recipe 已改指向 v2。Context Recipe 由 `street_block.py` 重新產生；Core Recipe 逐位元組不變。
+
+### 6.2 前後差異（實測，產製報告 `artifacts/phase04d/04d-2/modules-build.json`）
+
+| v1 → v2 | 審查結果 | 尺寸 m（x × y × z） | 三角形（v2 上限） | bytes | 材質角色 | 幾何變更 |
+|---|---|---|---:|---:|---|---|
+| `rain-awning-v1-1200` → `rain-awning-v2-1200` | 必須修改 | 1.2 × 0.35 × 0.6 → 1.2 × **0.38** × 0.6 | 36 → 246（320） | 3,992 → 15,252 | metal-roof、metal | 12° 坡度梯形浪板（上下兩面皆有浪形，前緣可見斷面）、牆側泛水條、牆側與前緣兩支 30 mm 檁條、2 組 L 形托架加斜撐與牆面底板 |
+| `rain-awning-v1-2000` → `rain-awning-v2-2000` | 必須修改 | 2.0 × 0.35 × 0.6 → 2.0 × **0.38** × 0.6 | 36 → 372（480） | 3,924 → 21,992 | metal-roof、metal | 同上，托架 3 組 |
+| `temple-column-v1-capital` → `temple-column-v2-capital` | 必須修改 | 0.5 × 0.18 × 0.5 → **0.48 × 0.24 × 0.48** | 28 → 118（160） | 3,424 → 8,264 | wood、ornament | 彩繪束帶、柱頸、八角斗座外擴、方形大斗（兩段內收的斗欹、內縮彩繪斗腰、斗耳、斗口邊） |
+| `temple-beam-end-v1` → `temple-beam-end-v2` | 必須修改 | 0.4 × 0.3 × 0.6（不變） | 22 → 114（160） | 3,116 → 7,764 | wood、ornament | 梁身、出挑上層（前下緣倒角）、內縮彩繪中層、下方八角卷頭、兩側彩繪板、上緣彩帶 |
+| `offering-table-v1` → `offering-table-v2` | 必須修改 | 0.9 × 0.8 × 0.6（不變） | 52 → 170（240） | 3,924 → 11,848 | wood → wood、**ornament、awning** | 束腰桌面、四面牙板、內收馬蹄足、兩側與後方低拉檔、前方兩段式桌裙（上段彩帶 ornament、下段布面借用 awning） |
+| `incense-burner-v1` → `incense-burner-v2` | 必須修改 | 0.55 × 0.75 × 0.43 → **0.59 × 0.74 × 0.47** | 114 → 464（500） | 7,844 → 27,832 | metal、ornament → 加 **stone** | 12 邊鼓腹爐身與肩部彩帶、外翻爐口、向內的爐口內壁與香灰面（stone）、兩側立耳（外傾）、三足（膝部轉折、足墊） |
+| `gas-cylinder-v1` → `gas-cylinder-v2` | 條件通過 | 0.32 × 0.68 × 0.32 → **0.33 × 0.70 × 0.33** | 118 → 448（520） | 7,340 → 25,784 | metal | 12 邊；鋼裙底座、下封頭、筒身環焊縫、上封頭、閥座、閥體、朝前的出口、手輪、薄殼護圈（兩側提手孔） |
+| `plastic-stool-v1` → `plastic-stool-v2` | 條件通過 | 0.3 × 0.45 × 0.3 → **0.34 × 0.45 × 0.34** | 76 → 248（320） | 4,932 → 14,508 | awning | 座面握孔、短裙邊（內外兩面）、四支外張 U 形槽腳（開口朝內，上窄下寬，可堆疊） |
+| `temple-bracket-v1` → `temple-bracket-v2` | 條件通過 | 1.2 × 0.54 × 0.86（不變） | 94 → 130（300） | 7,036 → 8,980 | wood、ornament | 佈局與 Anchor 不變；補回拱與散斗的上下面（見 §6.4） |
+
+條件通過、組裝後判定**不修改**：
+
+- `balcony-bracket-v1`（8 面）：組裝 A 中，Anchor 在樓板底面貼牆處，斜面朝牆下方收，支撐方向正確。0.3 m 深、0.4 m 高，在 0.9 m 懸挑板下看起來是小型托座（牛腿），比例可以接受。若之後要表現「托架承重」的意象，再另做較深的版本。
+- `temple-column-v1-base`（64 面）：組裝 B 中，柱礎、柱身與 v2 柱頭的比例協調，不改。
+
+整組比較：
+
+- 目前使用中的 20 個模組共 **2,710 面、181,676 bytes**；v1 是 976 面、84,872 bytes。
+- 加上保留的 9 個 v1，目錄共 29 個模組、3,286 面。
+- 單件最大 464 面，遠低於 Asset Gate 的道具預算（lod0 5,000）。Gate 沒有放寬。
+- 本輪沒有新增任何 MatKey，所有角色都在 v1 模組組已使用的集合內。香爐的香灰面原本試用 `dark`，因為它是整組模組未曾用過的角色，改用 `stone`。
+
+### 6.3 參考資料（只取形制，不取尺寸表、影像或場址配置）
+
+以下來源只用來確認**一般形制**，不代表示範區的實際配置。模組尺寸是設計值或一般近似值，`evidence` 維持 `regional-template`，沒有任何一項標為實測。
+
+| 模組 | 參考 | 採用的內容 | 沒有採用或無法確認 |
+|---|---|---|---|
+| 瓦斯桶 | 臺北市法規資料庫附表「護圈、鋼裙尺寸」（[附表](https://www.laws.taipei.gov.tw/lawatt/Law/A040040130005400-20210707-3000-003.pdf)）；經濟部標準檢驗局 CNS 1337 鋼瓶標示說明（[BSMI](https://www.bsmi.gov.tw/wSite/public/Attachment/f1628473345389.pdf)） | 家用鋼瓶有護圈與鋼裙兩個標準構件；閥在護圈內 | 附表原檔已無法開啟（轉址後 404），搜尋摘要的欄位對應有錯位，所以**沒有採用任何尺寸數字**。直徑約 0.33 m、高約 0.70 m 是一般近似值 |
+| 香爐 | Wikipedia「Tiangong censer」（[條目](https://en.wikipedia.org/wiki/Tiangong_censer)）；臺中市文化資產處古物公告（萬和宮、樂成宮木香爐，[公告一](https://www.tchac.taichung.gov.tw/uploads/tchac/files/202205/834c4dd4-8030-49b4-8aca-68fa7861a657.pdf)、[公告二](https://www.tchac.taichung.gov.tw/uploads/tchac/files/202205/fd69a8a7-d6af-4461-8b69-e7106fe53634.pdf)） | 常見為圓形三足鼎式，兩側有爐耳 | 爐耳的龍紋、獅首、螭虎足等雕飾；也有方形與四足的形制。本模組是簡化的三足圓爐，不代表任何特定廟宇 |
+| 柱頭、斗、梁頭 | 國家文化記憶庫「雀替」（[典藏](https://catalog.digitalarchives.tw/item/00/32/a1/36.html)）；臺大相關論文（斗的平面有四角、八角等，[PDF](https://bp.ntu.edu.tw/001/Upload/1352/ckfile/3dd1dc69-ece6-4466-9d84-5ca9c6bc2ce3.pdf)）；《不只中國木建築》試讀頁（大木作分類，[PDF](https://www.jointpublishing.com/wp-content/uploads/2024/09/不只中國木建築（修訂版）_試讀頁1.pdf)） | 柱頭上的方形大斗分層（斗欹、斗腰、斗耳），八角與方形並存；梁頭出挑並有雕刻輪廓 | 吊筒、員光、獅座、雀替都**沒有做成模組**（雀替屬柱與枋交接處的構件，屬 `planned` 之外的未來項目）；梁頭卷頭只是簡化輪廓，不是特定匠派的做法 |
+| 供桌 | 國家文化記憶庫「桌裙」（[典藏](https://catalog.digitalarchives.tw/item/00/32/a2/69.html)）；開放式供桌上桌與下桌的說明（[LINE TODAY](https://today.line.me/tw/v2/article/8o8qDx)）；八仙桌由腿、邊、牙板構成（[大紀元](https://www.epochtimes.com/b5/11/4/5/n3219297.htm)） | 桌裙掛在桌前，常分上下兩段；牙板與束腰；與一般餐桌區別 | 文公尺吉數尺寸與上桌／下桌組合；本模組是單張門前供桌 |
+| 塑膠凳 | 一般商品頁（例如 [momo 商品頁](https://www.momoshop.com.tw/product/8487259)，只確認可堆疊） | 可堆疊、一體成型 | 商品頁沒有列尺寸；座高 0.45 m、座面直徑約 0.30 m 為設計值 |
+| 雨遮 | 一般住宅雨遮的施作說明（[vocus](https://vocus.cc/article/69edda09fd897800012f6a8e)） | 金屬或 PC 浪板、托架水平向外伸出 | 沒有找到可靠的坡度、托架間距或浪距規範。12° 坡度、約 0.2 m 浪距（為中距離辨識而放大）、0.6 m 出挑都是設計值 |
+
+### 6.4 組裝驗證（離線 Blender，未改任何執行期程式或場景）
+
+- 腳本：
+  - `experiments/phase04d-2/u12_previews.py`：Blender 端，輸出 PNG 到 `artifacts/phase04d/04d-2/u12/frames/`，此目錄被 gitignore。
+  - `experiments/phase04d-2/u12_compose.py`：系統 Python 加 Pillow，把 PNG 排成 JPEG。
+- 放置方式與執行期組裝器相同：把模組的具名 Anchor 對到目標點，只繞垂直軸旋轉。
+- 灰白牆體、樓板、柱身、梁、地面和 1.70 m 人形都是**預覽情境**，不是 Kit 零件，也不是任何場址的量測。
+- 所有預覽都開啟**背面剔除**，與執行期的 FrontSide 一致。方向錯的面會直接消失。
+
+| 圖 | 內容 | 結果 |
+|---|---|---|
+| `artifacts/phase04d/04d-2/u12/assembly-A.jpg` | 住宅立面：三層、窗框三型、簷口 head＋mid＋tail、三樓懸挑陽台（托架 3、欄杆柱 4、欄杆 3 段）、雨遮 2000／1200 | Anchor 全部落在牆面；雨遮托架底板落在牆上的條件見 §6.5 |
+| `artifacts/phase04d/04d-2/u12/assembly-B.jpg` | 廟口：柱礎、柱身（示意）、v2 柱頭、v2 斗拱、額枋與通樑（示意）、v2 梁頭 | `socket:shaft-start`、`socket:beam-seat` 串接正確；柱頭加高 0.06 m 後整柱比例仍正常 |
+| `artifacts/phase04d/04d-2/u12/assembly-C.jpg` | 生活角落：瓦斯桶兩支靠牆、曬衣架、塑膠凳三張堆疊（0.06 m 間距，示意）與一張單放、窗與 1200 雨遮 | 尺度與 1.70 m 人形相符 |
+| `artifacts/phase04d/04d-2/u12/assembly-D.jpg` | 廟埕：B 的廟口、供桌、香爐（放在 0.55 m 示意台座上） | 供桌桌裙朝向廟埕；香爐爐口、雙耳、三足都可辨認 |
+| `artifacts/phase04d/04d-2/u12/closeups-v1-v2.jpg` | 9 組 v1／v2 近照，加上組裝後不改的兩件；標示面數與 bytes | — |
+| `artifacts/phase04d/04d-2/u12/modules-v1-v2.jpg` | 9 組 v1／v2 並排的小總覽 | — |
+| `artifacts/phase04d/04d-2/modules-sheet.jpg` | 更新後的 20 個使用中模組（v2 取代 v1） | — |
+
+背面剔除檢查找到兩個問題，都已處理：
+
+1. **v2 新程式的錯誤**：旋轉體輔助函式在環繞處那一面用錯平均角度，法線朝內，瓦斯桶出現一條透空縱帶。已修正。這個函式只有 v2 使用，v1 不受影響。
+2. **v1 斗拱的省面假設不成立**：
+   - v1 省略了拱與散斗的上下面，假設它們會被梁或其他構件蓋住；
+   - 但從斗拱上方任何角度看，都會看到中空；
+   - 改為 `temple-bracket-v2`，只省略坐在柱頭上的坐斗底面，多 36 面。
+
+### 6.5 接點與契約相容性（對照 Codex `pilotSockets.ts` 的 `assemble()` 需求）
+
+| 需求 | v2 狀態 |
+|---|---|
+| `anchor:*`／`socket:*` 是頂層空節點，世界矩陣行列式 ≈ 1 | 與 v1 相同產製路徑，全部是無旋轉、無縮放的頂層空節點 |
+| Anchor 名稱 | **全部不變**（wall-mount、shaft-top／beam-seat、beam-end、column-top／beam-seat、ground） |
+| Anchor 位置 | 除 `temple-column-v2-capital` 的 `socket:beam-seat` 由 y 0.18 改為 **0.24** 外，其餘相同 |
+| 材質名稱＝MatKey，經 `part.roles` 對應 | 全部屬於 MatKey；供桌新增 ornament、awning，香爐新增 stone，三者都已出現在 v1 模組組中 |
+| 有法線、網格行列式 > 0、網格節點為單位矩陣 | Gate 檢查通過 |
+| 材質底色當作 tint | 仍為灰色；顏色由 Kit tint 與 StyleProfile 決定 |
+| 原點為包圍盒底部中心（Asset Gate pivot） | 通過；香爐 z 中心偏 −0.0065 m，在 0.25 m 容差內 |
+
+需要 Codex 注意的尺寸與放置變更：
+
+1. **柱頭加高 0.06 m**：`temple-column-v2-capital` 的 `socket:beam-seat` 從 0.18 m 變為 0.24 m，寬度從 0.50 m 變為 0.48 m。若執行期以固定柱高放斗拱，整柱會高 0.06 m；若要維持總高，柱身要縮短 0.06 m。
+2. **雨遮的放置條件**：
+   - v2 的托架從 `anchor:wall-mount` 往下延伸 0.35 m，底板在 x = ±(寬/2 − 0.1)；
+   - 所以必須滿足以下其中一項，否則底板會落在開口內：
+     - 雨遮寬 ≥ 開口寬 + 0.3 m；
+     - Anchor 高於開口上緣至少 0.36 m；
+   - 組裝 A 的配對（1200 配 0.9 m 窗、2000 配 1.5 m 窗或 1.6 m 店面）都符合。
+3. **包圍盒略增**：雨遮高 0.35 → 0.38 m（泛水條高出 Anchor 0.03 m）、瓦斯桶 0.32 → 0.33 m、塑膠凳 0.30 → 0.34 m、香爐 0.55 × 0.43 → 0.59 × 0.47 m。靠牆或避讓門口的間距如有寫死，需要加大。
+4. **名稱**：v2 是新 assetId。Codex `building.ts` 使用的通用名稱（例如 `window-frame-v1`）不受影響。目前只有 `temple-column-v1` 的別名改指向 `temple-column-v2-capital`。
+
+### 6.6 示範區淨成本重估（**估計**，不是執行期量測）
+
+- 模組欄位是實測三角形；Kit 欄位與件數沿用 §5.4 的估計。
+- 這些數字都必須由 Codex 在固定機位量測取代。
+
+| 項目 | v1 估計 | v2 估計 | 依據 |
+|---|---:|---:|---|
+| 17 棟街屋的窗框＋屋簷 | −5.0k 至 −0.1k | 不變 | 本輪未改 |
+| 34 個雨遮（每棟 2 個） | +0.8k | **+8.0k 至 +12.2k**（依小琉球型權重約 +9.0k） | 每個 246／372 面減 Kit 約 12 面 |
+| 城隍廟（4 柱、8 座斗拱、8 個梁頭） | 約 +1.1k | **約 +2.4k 至 +2.5k** | 柱礎＋柱頭 182、斗拱 130、梁頭 114 |
+| 生活物件（上限 40 件） | +3.4k | **+10.6k 至 +12.8k** | 模組池加權平均每件 265（生活）至 320（廟埕） |
+| **合計** | +0.3k 至 +5.2k | **約 +16k 至 +27.5k** | — |
+
+- 與 Codex 回報的分區現況相比：
+  - 即使全部落在同一區，右區約 63.5k + 27.5k ≈ 91k，左區約 29.3k + 27.5k ≈ 57k；
+  - 兩者都低於單區上限 160k 面。
+- **新增 draw call：0（前提）**。v2 沒有引入新的 MatKey，模組幾何依既有策略併入 Kit 批次。
+  - 但右區 16 批是否已包含 ornament、awning、stone、metal-roof 各一批，Claude 無法從資料端確認；
+  - 這是 v1 起就存在的前提，請 Codex 量測時一併確認。
+- 這個增幅大致回到 04D-1 的估計（+25k）。若 Codex 認為生活物件的面數偏高，可行的作法有兩個，都**等 Codex 確認**，Claude 不自行改效能契約：
+  - 把瓦斯桶與香爐降為 10 邊，約各省 70 面；
+  - 把生活物件上限由 40 件降低。
