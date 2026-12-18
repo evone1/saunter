@@ -12,6 +12,40 @@
 
 ---
 
+## 2026-12-18｜Claude｜claude/phase04d-2｜Phase 04D-2 資料端：Context、WorldCover、SurfaceSemanticsTile、正式街區模組
+- 修改：
+  - 資料：`data-src/phase04d/{context,tiles,fixtures,worldcover,modules}/`（新）、`data-src/phase04d/pilot/areas.json`、`data-src/phase04d/region-rules/*`（加 `modulePools`）、`data-src/phase04d/schemas/street-block.schema.json`（只新增）、`data-src/phase04d/candidates/lui/context-raw.jsonl`
+  - 資產：`public/assets/modules/phase04d/*.glb`（20 個）、`data-src/phase04/reconstruction-assets/p04d-*.json`、`data-src/phase04/provenance/prov-p04d-street-modules-v1.json`
+  - 腳本：`scripts/phase04d/{worldcover.py,surface_tiles.py,fixtures.py,build_street_modules.py,module-records.mjs,validate-modules.mjs}`（新）；`pilot_semantics.py`、`street_block.py`、`lui_sample.py`、`validate-street-block.mjs`（擴充）
+  - 文件：`docs/phase-04d-worldcover.md`（新）、`phase-04d-2-contract-sync.md`、`phase-04d-blender-modules.md` §5、`phase-04d-pilot-semantics.md` §6、`phase-04d-street-block-recipe.md` §6、`phase-04d-plan.md` §8、`phase-04d-data-sources.md` §5、`AI_COLLABORATION.md`（04D 模組例外一列）
+  - Core 的語意圖、Recipe、機位與 04D-1 證據逐位元組不變；正式 catalog、執行期、Codex 模組都沒有改
+- 測試：
+  - `validate.mjs`：74 筆，0 blocked
+  - `test-gate`：92/92；`test-overrides`：12/12
+  - `scene:check`：11 scenes
+  - `validate-street-block.mjs`：OK，`--self-test` 33/33（含 11 個 fixture）
+  - `validate-modules.mjs`：OK，`--self-test` 12/12
+  - `module-records`、`candidate-landuse`、`worldcover`、`surface_tiles`、`fixtures` 的 `--check`：全部 fresh
+  - vue-tsc：9 個錯誤，等於基準
+  - `npm run build`：OK
+  - 沒有改執行期，所以未跑瀏覽器 QA
+- 未完成／下一步：
+  - 等 Codex 回覆同步文件 §3 的 Q6、Q7、Q9、Q10，以及 Context、C7、C8 的格式
+  - 等使用者審查模組（U-12）
+  - 模組目錄 `planned` 中的 9 項（女兒牆、騎樓柱、店面、燕尾脊、路燈等）
+  - 8 棟 Context 建物沒有 Phase 04B recipe
+- 請對方注意：
+  - 正式 GLB 依 896e633 交付在 `public/assets/modules/phase04d/`：
+    - 原點在包圍盒底部中心（Asset Gate），接點用 `anchor:*`、`socket:*`；
+    - 材質名稱＝MatKey，無貼圖，顏色取 Kit tint；
+    - 先接窗框，再接柱頭；
+    - 模組必須併入既有 Kit 批次，因為右區已滿 16 批。
+  - `data-src/phase04d/fixtures/*/expect.json` 可以直接當 loader 測試。
+  - `*-hint.png` 可以放進 RGBA 的 A 通道，只用於 unknown 的中性底色。
+  - Context 是 560 × 640 的獨立圖層（RGBA 1,433,600 bytes），在 Core 內一律讀 Core 圖層。
+
+---
+
 ## 2026-12-18｜Claude｜claude/phase04d-2｜04D-2 契約同步請求（開工前）
 - 修改：`docs/phase-04d-2-contract-sync.md`（新）、`data-src/phase04d/pilot/areas.json`（Core／Context 定義，新）、`docs/TASK_BOARD.md`（04D-2a／2b、U-09–U-11）
 - 測試：文件與定義檔，無執行期變更
