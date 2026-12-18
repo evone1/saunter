@@ -50,11 +50,11 @@
     ],
     "awning": [
       {
-        "assetId": "rain-awning-v1-1200",
+        "assetId": "rain-awning-v2-1200",
         "weight": 3
       },
       {
-        "assetId": "rain-awning-v1-2000",
+        "assetId": "rain-awning-v2-2000",
         "weight": 1
       }
     ],
@@ -70,21 +70,21 @@
         "weight": 1
       },
       {
-        "assetId": "temple-column-v1-capital",
+        "assetId": "temple-column-v2-capital",
         "weight": 1
       },
       {
-        "assetId": "temple-bracket-v1",
+        "assetId": "temple-bracket-v2",
         "weight": 1
       },
       {
-        "assetId": "temple-beam-end-v1",
+        "assetId": "temple-beam-end-v2",
         "weight": 1
       }
     ],
     "frontage-life": [
       {
-        "assetId": "gas-cylinder-v1",
+        "assetId": "gas-cylinder-v2",
         "weight": 4
       },
       {
@@ -92,21 +92,21 @@
         "weight": 3
       },
       {
-        "assetId": "plastic-stool-v1",
+        "assetId": "plastic-stool-v2",
         "weight": 3
       },
       {
-        "assetId": "offering-table-v1",
+        "assetId": "offering-table-v2",
         "weight": 1
       }
     ],
     "temple-forecourt": [
       {
-        "assetId": "incense-burner-v1",
+        "assetId": "incense-burner-v2",
         "weight": 1
       },
       {
-        "assetId": "plastic-stool-v1",
+        "assetId": "plastic-stool-v2",
         "weight": 2
       }
     ],

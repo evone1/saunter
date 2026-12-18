@@ -112,18 +112,18 @@ def main():
         if role == 'landmark' and AREA == 'core':
             modules = ['temple-column-v1', 'temple-bracket-v1', 'temple-ridge-end-v1', 'temple-eave-v1']
         elif role == 'landmark':
-            modules = ['temple-column-v1-base', 'temple-column-v1-capital', 'temple-bracket-v1', 'temple-beam-end-v1', 'temple-ridge-end-v1', 'temple-eave-tile-v1']
+            modules = ['temple-column-v1-base', 'temple-column-v2-capital', 'temple-bracket-v2', 'temple-beam-end-v2', 'temple-ridge-end-v1', 'temple-eave-tile-v1']
         elif AREA != 'core' and val(r.get('roof')) == 'temple-canopy':
             role = 'landmark-annex'
-            modules = ['temple-column-v1-base', 'temple-column-v1-capital', 'temple-bracket-v1']
+            modules = ['temple-column-v1-base', 'temple-column-v2-capital', 'temple-bracket-v2']
         elif val(r.get('module')) == 'townhouse' and AREA == 'core':
             modules = ['window-frame-v1', 'eave-trim-v1', 'parapet-cap-v1'] + (['balcony-rail-v1'] if val(r.get('balconies')) else []) + \
                       (['arcade-column-v1'] if val(r.get('arcade')) else []) + (['storefront-v1'] if val(r.get('groundFloor')) == 'commercial' else [])
         elif val(r.get('module')) == 'townhouse':
             modules = ['window-frame-v1-0912', 'window-frame-v1-1514', 'window-frame-v1-1814', 'eave-trim-v1-head', 'eave-trim-v1-mid', 'eave-trim-v1-tail',
-                       'rain-awning-v1-1200', 'parapet-cap-v1'] + \
+                       'rain-awning-v2-1200', 'parapet-cap-v1'] + \
                       (['balcony-rail-v1-mid', 'balcony-rail-v1-post', 'balcony-bracket-v1'] if val(r.get('balconies')) else []) + \
-                      (['arcade-column-v1'] if val(r.get('arcade')) else []) + (['storefront-v1', 'rain-awning-v1-2000'] if val(r.get('groundFloor')) == 'commercial' else [])
+                      (['arcade-column-v1'] if val(r.get('arcade')) else []) + (['storefront-v1', 'rain-awning-v2-2000'] if val(r.get('groundFloor')) == 'commercial' else [])
         if AREA != 'core' and not r:
             unreciped.append({'featureId': fid, 'dataIssues': issues + ['no Phase 04B recipe for this footprint: typology and modules cannot be chosen until a recipe exists (export-recipes.mjs)']})
             continue

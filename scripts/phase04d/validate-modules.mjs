@@ -78,6 +78,15 @@ export function checkCatalog(cat, rulesList, recipes, matKeys) {
   }
   if (JSON.stringify(cat.matKeys) !== JSON.stringify(matKeys)) err('catalog.matkeys-drift', `catalog matKeys differ from kit.ts MatKey (${matKeys.join(',')})`)
   for (const m of cat.modules) for (const e of m.tiling?.ends ?? []) if (!ids.has(e)) err('catalog.tiling', `${m.assetId}: tiling end ${e} not in catalog`)
+  // U-12: superseded modules stay on disk as evidence, but nothing may point at them any more
+  const byId = new Map(cat.modules.map(m => [m.assetId, m]))
+  const retired = new Set(cat.modules.filter(m => m.supersededBy).map(m => m.assetId))
+  for (const m of cat.modules) {
+    if (m.supersededBy && byId.get(m.supersededBy)?.supersedes !== m.assetId) err('catalog.supersede', `${m.assetId}: supersededBy ${m.supersededBy} does not point back`)
+    if (m.supersedes && byId.get(m.supersedes)?.supersededBy !== m.assetId) err('catalog.supersede', `${m.assetId}: supersedes ${m.supersedes} which does not point forward`)
+    for (const e of m.tiling?.ends ?? []) if (retired.has(e)) err('catalog.superseded-in-use', `${m.assetId}: tiling end ${e} is superseded`)
+  }
+  for (const [a, list] of Object.entries(cat.aliases ?? {})) for (const b of [].concat(list)) if (retired.has(b)) err('catalog.superseded-in-use', `alias ${a} → ${b} is superseded by ${byId.get(b).supersededBy}`)
   const known = id => ids.has(id) || planned.has(id)
   for (const [a, list] of Object.entries(cat.aliases ?? {})) for (const b of [].concat(list)) if (!known(b)) err('catalog.alias', `alias ${a} → ${b} resolves to nothing`)
   const resolve = id => known(id) || [].concat(cat.aliases?.[id] ?? []).some(known)
@@ -89,12 +98,16 @@ export function checkCatalog(cat, rulesList, recipes, matKeys) {
       if (name === 'allowTags' || !Array.isArray(list)) continue
       for (const e of list) {
         if (!ids.has(e.assetId)) err('pools.unknown-module', `${file} ${name}: ${e.assetId} is not a built module`)
+        if (retired.has(e.assetId)) err('catalog.superseded-in-use', `${file} ${name}: ${e.assetId} is superseded by ${byId.get(e.assetId).supersededBy}`)
         if (!(e.weight > 0)) err('pools.weight', `${file} ${name}: ${e.assetId} weight ${e.weight}`)
         for (const t of tagOf(e.assetId)) if (!(pools.allowTags ?? []).includes(t)) err('pools.tag-not-allowed', `${file} ${name}: ${e.assetId} needs ${t}, not in allowTags`)
       }
     }
   }
-  for (const { file, recipe } of recipes) for (const b of recipe.buildings ?? []) for (const id of b.modules ?? []) if (!resolve(id)) err('recipe.module-unknown', `${file} ${b.featureId}: module ${id} not in catalog, planned or aliases`)
+  for (const { file, recipe, frozen } of recipes) for (const b of recipe.buildings ?? []) for (const id of b.modules ?? []) {
+    if (!resolve(id)) err('recipe.module-unknown', `${file} ${b.featureId}: module ${id} not in catalog, planned or aliases`)
+    if (retired.has(id) && !frozen) err('catalog.superseded-in-use', `${file} ${b.featureId}: module ${id} is superseded by ${byId.get(id).supersededBy}`)
+  }
   return out
 }
 
@@ -102,7 +115,9 @@ function runAll() {
   const cat = read(CATALOG), keys = kitMatKeys()
   const problems = []
   const rulesList = fs.readdirSync(path.join(ROOT, RULES_DIR)).filter(f => f.endsWith('.street-block.json')).sort().map(f => ({ file: f, rules: read(`${RULES_DIR}/${f}`) }))
-  const recipes = RECIPES.filter(p => fs.existsSync(path.join(ROOT, p))).map(p => ({ file: path.basename(p), recipe: read(p) }))
+  // the core recipe is frozen with its 04D-1 names (its output must stay byte-identical); a superseded name in it
+  // resolves forward through supersededBy, the way a generic name resolves through aliases
+  const recipes = RECIPES.filter(p => fs.existsSync(path.join(ROOT, p))).map(p => ({ file: path.basename(p), recipe: read(p), frozen: !p.includes('/context/') }))
   problems.push(...checkCatalog(cat, rulesList, recipes, keys))
   let tris = 0
   for (const m of cat.modules) {
@@ -147,8 +162,12 @@ function selfTest() {
     ['triangle cap exceeded', () => checkModule({ ...mod, triangleCap: 10 }, good, keys), 'module.triangle-cap'],
     ['catalog size disagrees', () => checkModule({ ...mod, sizeM: [3, 1.57, 0.13] }, good, keys), 'module.size'],
     ['pool names an unbuilt module', () => checkCatalog(cat, [{ file: 'x', rules: { modulePools: { window: [{ assetId: 'window-frame-v9', weight: 1 }] } } }], [], keys), 'pools.unknown-module'],
-    ['custom-tag module without allowTags', () => checkCatalog(cat, [{ file: 'x', rules: { modulePools: { life: [{ assetId: 'offering-table-v1', weight: 1 }] } } }], [], keys), 'pools.tag-not-allowed'],
+    ['custom-tag module without allowTags', () => checkCatalog(cat, [{ file: 'x', rules: { modulePools: { life: [{ assetId: 'offering-table-v2', weight: 1 }] } } }], [], keys), 'pools.tag-not-allowed'],
     ['recipe module unknown', () => checkCatalog(cat, [], [{ file: 'r', recipe: { buildings: [{ featureId: 'f', modules: ['spaceship-v1'] }] } }], keys), 'recipe.module-unknown'],
+    ['pool uses a superseded module', () => checkCatalog(cat, [{ file: 'x', rules: { modulePools: { awning: [{ assetId: 'rain-awning-v1-1200', weight: 1 }] } } }], [], keys), 'catalog.superseded-in-use'],
+    ['recipe uses a superseded module', () => checkCatalog(cat, [], [{ file: 'r', recipe: { buildings: [{ featureId: 'f', modules: ['offering-table-v1'] }] } }], keys), 'catalog.superseded-in-use'],
+    ['frozen core recipe may keep a superseded 04D-1 name', () => checkCatalog(cat, [], [{ file: 'r', frozen: true, recipe: { buildings: [{ featureId: 'f', modules: ['temple-bracket-v1'] }] } }], keys), null],
+    ['supersede link one-way', () => checkCatalog({ ...cat, modules: cat.modules.map(m => m.assetId === 'gas-cylinder-v2' ? { ...m, supersedes: undefined } : m) }, [], [], keys), 'catalog.supersede'],
     ['place name inside a module', () => checkCatalog({ ...cat, modules: [...cat.modules, { ...mod, assetId: 'x-v1', note: '小琉球專用' }] }, [], [], keys), 'catalog.place-name'],
   ]
   let fail = 0

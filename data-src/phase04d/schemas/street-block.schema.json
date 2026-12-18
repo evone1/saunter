@@ -325,7 +325,9 @@
         "lod": {"type": "object", "required": ["lod0", "lod1", "lod2"]},
         "evidence": {"enum": ["regional-template", "project-design"]},
         "note": {"type": "string"},
-        "tiling": {"type": "object", "required": ["mode", "unitM"], "properties": {"mode": {"const": "repeat"}, "unitM": {"type": "number"}, "ends": {"type": "array", "items": {"type": "string"}}}}
+        "tiling": {"type": "object", "required": ["mode", "unitM"], "properties": {"mode": {"const": "repeat"}, "unitM": {"type": "number"}, "ends": {"type": "array", "items": {"type": "string"}}}},
+        "supersedes": {"type": "string", "pattern": "^[a-z0-9-]+-v[0-9]+(-[a-z0-9]+)?$", "description": "U-12: the module this one replaces. The old GLB and its records stay as evidence."},
+        "supersededBy": {"type": "string", "pattern": "^[a-z0-9-]+-v[0-9]+(-[a-z0-9]+)?$", "description": "U-12: the module that replaces this one. Region pools, aliases and recipes may not use a superseded module."}
       },
       "additionalProperties": false
     },

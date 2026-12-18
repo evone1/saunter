@@ -304,6 +304,33 @@
    ],
    "bytes": 3992
   },
+  "rain-awning-v2-1200": {
+   "path": "public/assets/modules/phase04d/rain-awning-v2-1200.glb",
+   "triangles": 246,
+   "triangleCap": 320,
+   "roles": [
+    "metal-roof",
+    "metal"
+   ],
+   "anchors": {
+    "anchor:wall-mount": [
+     0,
+     0.35,
+     0.3
+    ]
+   },
+   "boundsMin": [
+    -0.6,
+    0.0,
+    -0.3
+   ],
+   "boundsMax": [
+    0.6,
+    0.38,
+    0.3
+   ],
+   "bytes": 15252
+  },
   "rain-awning-v1-2000": {
    "path": "public/assets/modules/phase04d/rain-awning-v1-2000.glb",
    "triangles": 36,
@@ -330,6 +357,33 @@
     0.3
    ],
    "bytes": 3924
+  },
+  "rain-awning-v2-2000": {
+   "path": "public/assets/modules/phase04d/rain-awning-v2-2000.glb",
+   "triangles": 372,
+   "triangleCap": 480,
+   "roles": [
+    "metal-roof",
+    "metal"
+   ],
+   "anchors": {
+    "anchor:wall-mount": [
+     0,
+     0.35,
+     0.3
+    ]
+   },
+   "boundsMin": [
+    -1.0,
+    0.0,
+    -0.3
+   ],
+   "boundsMax": [
+    1.0,
+    0.38,
+    0.3
+   ],
+   "bytes": 21992
   },
   "temple-column-v1-base": {
    "path": "public/assets/modules/phase04d/temple-column-v1-base.glb",
@@ -394,6 +448,38 @@
    ],
    "bytes": 3424
   },
+  "temple-column-v2-capital": {
+   "path": "public/assets/modules/phase04d/temple-column-v2-capital.glb",
+   "triangles": 118,
+   "triangleCap": 160,
+   "roles": [
+    "wood",
+    "ornament"
+   ],
+   "anchors": {
+    "anchor:shaft-top": [
+     0,
+     0,
+     0
+    ],
+    "socket:beam-seat": [
+     0,
+     0.24,
+     0
+    ]
+   },
+   "boundsMin": [
+    -0.24,
+    0.0,
+    -0.24
+   ],
+   "boundsMax": [
+    0.24,
+    0.24,
+    0.24
+   ],
+   "bytes": 8264
+  },
   "temple-bracket-v1": {
    "path": "public/assets/modules/phase04d/temple-bracket-v1.glb",
    "triangles": 94,
@@ -426,6 +512,38 @@
    ],
    "bytes": 7036
   },
+  "temple-bracket-v2": {
+   "path": "public/assets/modules/phase04d/temple-bracket-v2.glb",
+   "triangles": 130,
+   "triangleCap": 300,
+   "roles": [
+    "wood",
+    "ornament"
+   ],
+   "anchors": {
+    "anchor:column-top": [
+     0,
+     0,
+     0
+    ],
+    "socket:beam-seat": [
+     0,
+     0.54,
+     0
+    ]
+   },
+   "boundsMin": [
+    -0.6,
+    0,
+    -0.44
+   ],
+   "boundsMax": [
+    0.6,
+    0.54,
+    0.44
+   ],
+   "bytes": 8980
+  },
   "temple-beam-end-v1": {
    "path": "public/assets/modules/phase04d/temple-beam-end-v1.glb",
    "triangles": 22,
@@ -452,6 +570,33 @@
     0.3
    ],
    "bytes": 3116
+  },
+  "temple-beam-end-v2": {
+   "path": "public/assets/modules/phase04d/temple-beam-end-v2.glb",
+   "triangles": 114,
+   "triangleCap": 160,
+   "roles": [
+    "wood",
+    "ornament"
+   ],
+   "anchors": {
+    "anchor:beam-end": [
+     0,
+     0,
+     0.3
+    ]
+   },
+   "boundsMin": [
+    -0.2,
+    0.0,
+    -0.3
+   ],
+   "boundsMax": [
+    0.2,
+    0.3,
+    0.3
+   ],
+   "bytes": 7764
   },
   "laundry-rack-v1": {
    "path": "public/assets/modules/phase04d/laundry-rack-v1.glb",
@@ -505,6 +650,32 @@
    ],
    "bytes": 7340
   },
+  "gas-cylinder-v2": {
+   "path": "public/assets/modules/phase04d/gas-cylinder-v2.glb",
+   "triangles": 448,
+   "triangleCap": 520,
+   "roles": [
+    "metal"
+   ],
+   "anchors": {
+    "anchor:ground": [
+     0,
+     0,
+     0
+    ]
+   },
+   "boundsMin": [
+    -0.164,
+    0.0,
+    -0.164
+   ],
+   "boundsMax": [
+    0.164,
+    0.7,
+    0.164
+   ],
+   "bytes": 25784
+  },
   "plastic-stool-v1": {
    "path": "public/assets/modules/phase04d/plastic-stool-v1.glb",
    "triangles": 76,
@@ -530,6 +701,32 @@
     0.1427
    ],
    "bytes": 4932
+  },
+  "plastic-stool-v2": {
+   "path": "public/assets/modules/phase04d/plastic-stool-v2.glb",
+   "triangles": 248,
+   "triangleCap": 320,
+   "roles": [
+    "awning"
+   ],
+   "anchors": {
+    "anchor:ground": [
+     0,
+     0,
+     0
+    ]
+   },
+   "boundsMin": [
+    -0.1678,
+    0.0,
+    -0.1678
+   ],
+   "boundsMax": [
+    0.1678,
+    0.45,
+    0.1678
+   ],
+   "bytes": 14508
   },
   "offering-table-v1": {
    "path": "public/assets/modules/phase04d/offering-table-v1.glb",
@@ -557,6 +754,34 @@
    ],
    "bytes": 3924
   },
+  "offering-table-v2": {
+   "path": "public/assets/modules/phase04d/offering-table-v2.glb",
+   "triangles": 170,
+   "triangleCap": 240,
+   "roles": [
+    "wood",
+    "ornament",
+    "awning"
+   ],
+   "anchors": {
+    "anchor:ground": [
+     0,
+     0,
+     0
+    ]
+   },
+   "boundsMin": [
+    -0.45,
+    0.0,
+    -0.3
+   ],
+   "boundsMax": [
+    0.45,
+    0.8,
+    0.3
+   ],
+   "bytes": 11848
+  },
   "incense-burner-v1": {
    "path": "public/assets/modules/phase04d/incense-burner-v1.glb",
    "triangles": 114,
@@ -583,6 +808,34 @@
     0.223
    ],
    "bytes": 7844
+  },
+  "incense-burner-v2": {
+   "path": "public/assets/modules/phase04d/incense-burner-v2.glb",
+   "triangles": 464,
+   "triangleCap": 500,
+   "roles": [
+    "metal",
+    "ornament",
+    "stone"
+   ],
+   "anchors": {
+    "anchor:ground": [
+     0,
+     0,
+     0
+    ]
+   },
+   "boundsMin": [
+    -0.295,
+    0.0,
+    -0.24
+   ],
+   "boundsMax": [
+    0.295,
+    0.74,
+    0.227
+   ],
+   "bytes": 27832
   }
  }
 }

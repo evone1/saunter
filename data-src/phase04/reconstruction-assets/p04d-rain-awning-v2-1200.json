@@ -1,0 +1,21 @@
+{
+  "$type": "ReconstructionAsset",
+  "assetId": "p04d-rain-awning-v2-1200",
+  "method": "procedural",
+  "lodClass": "prop",
+  "files": {
+    "glb": "public/assets/modules/phase04d/rain-awning-v2-1200.glb"
+  },
+  "boundsM": [
+    1.2,
+    0.38,
+    0.6
+  ],
+  "pivot": "bottom-center",
+  "forward": "-Z",
+  "triangles": 246,
+  "bytes": 15252,
+  "styleProfileId": "painted-coast-v1",
+  "provenanceId": "prov-p04d-street-modules-v1",
+  "status": "review"
+}

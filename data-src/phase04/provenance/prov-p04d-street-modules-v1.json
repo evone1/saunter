@@ -29,7 +29,7 @@
     },
     {
       "name": "saunter-phase04d-build-street-modules",
-      "version": "scripts/phase04d/build_street_modules.py sha256 772d845deb70d2dd1970aa04c63419e035654c405d4820e5cb7b2c23245c6471",
+      "version": "scripts/phase04d/build_street_modules.py sha256 2dcaf604af951ddd1a1c1e246bf714b973a3cdb17b5e5ba0a831eb13da133618",
       "license": "project-owned",
       "kind": "deterministic"
     }
