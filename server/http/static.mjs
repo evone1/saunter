@@ -14,7 +14,9 @@ const TYPES = {
   '.ktx2': 'image/ktx2', '.vrm': 'model/gltf-binary', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8',
 }
 const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.gltf', '.txt', '.md', '.bin', '.wasm'])
-const HASHED = /-[A-Za-z0-9_-]{8,}\.(?:js|css|mjs|woff2|png|jpg|webp|svg)$/
+// Only Vite's own output (dist/assets/<name>-<8-char hash>.<ext>) is content-hashed; files copied
+// from public/ keep their names and may change, so they get a short cache.
+const HASHED = /^assets\/[^/]+-[A-Za-z0-9_-]{8}\.[a-z0-9]+$/
 
 export function createStaticHandler(dir) {
   const base = path.resolve(dir)
@@ -49,7 +51,7 @@ export function createStaticHandler(dir) {
     const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`
     const headers = {
       'Content-Type': TYPES[ext] || 'application/octet-stream',
-      'Cache-Control': ext === '.html' ? 'no-cache' : HASHED.test(file) ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
+      'Cache-Control': ext === '.html' ? 'no-cache' : HASHED.test(path.relative(base, file).split(path.sep).join('/')) ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
       ETag: etag,
     }
     if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); res.end(); return true }
