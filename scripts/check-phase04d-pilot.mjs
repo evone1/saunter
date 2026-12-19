@@ -32,10 +32,31 @@ for(const id of tasks){
     assert.match(data.load.gpu,/880M.*D3D11/)
     assert.equal(data.load.quality,'balanced')
     assert.deepEqual(data.load.resolution,[1440,900])
-    if(sample==='perf'){
+    if(sample==='perf'||sample==='diagnostic'){
       data.result=await route(tab,false,path)
       data.stream=await run('sc.islandGeneration.streaming.stats()')
       console.log(id,data.result.fps,data.result.low,data.result.distance)
+    }else if(id==='zones'||id==='south'){
+      data.views=[]
+      for(const [x,n,bearing] of id==='south'?[[632,498,25],[650,495,0]]:[[601,545,48],[639.01,608.92,205.2],[611,631,139],[645,490,0],[607,495,35],[639,631,205]]){
+        const placed=await run('sc.resetMovement();sc.cameraYaw=sc.followYaw='+(-bearing*Math.PI/180)+';sc.debugPlaceGridPlayer('+x+','+n+')')
+        if(placed!=='PLACED'){data.views.push({x,n,placed});continue}
+        await wait(1500)
+        await until('sc.islandGeneration.streaming.progress().settled',45000)
+        data.views.push(await run('('+async function(){
+          const player=sc.player.position.toArray(),frames=[]
+          const start=await new Promise(requestAnimationFrame)
+          let t=start
+          while(t-start<6000){
+            const next=await new Promise(requestAnimationFrame)
+            const {calls,triangles}=sc.renderer.info.render
+            frames.push([next-t,calls,triangles]);t=next
+          }
+          return {player,frames,fps:frames.length*1000/(t-start),
+            calls:frames.reduce((s,r)=>s+r[1],0)/frames.length,triangles:frames.reduce((s,r)=>s+r[2],0)/frames.length}
+        }.toString()+')()'))
+        writeJSON(file,data)
+      }
     }else if(id==='sanmin'){
       await run('sc.resetMovement();sc.debugPlaceGridPlayer(561.5,580.1);sc.cameraYaw=-131.3*Math.PI/180;true')
       await wait(1200)
