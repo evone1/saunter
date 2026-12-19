@@ -45,7 +45,7 @@ export function* dressMeadowSteps(root:THREE.Group,geo:Geography,structure:Struc
   const totals=[0,0,0]
   function add(x:number,n:number,seed:number,edge:boolean,index:number){
     if(x<.15||n<.15||x>width-.15||n>height-.15)return
-    if(geo.cell.id===capeId&&onLookout(x,n))return
+    if(geo.cell.id===capeId&&(onLookout(x,n)||Math.hypot(x-805,n-502)<22||Math.hypot(x-904,n-448)<18))return
     const p=[x,n],cell=key(x,n),list=buckets.get(cell)??[]
     if(list.length>=settings!.cap)return
     const position=Math.floor(x*3)+':'+Math.floor(n*3)

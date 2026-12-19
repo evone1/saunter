@@ -99,7 +99,7 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
 
   const skyMaterial=new THREE.ShaderMaterial({
     depthWrite:false,depthTest:false,side:THREE.BackSide,
-    uniforms:{capeSun:{value:new THREE.Vector4(0,0,0,-1)},paint:{value:texture},horizon:{value:horizon},zenith:{value:new THREE.Color(profile.zenith)},
+    uniforms:{templeAfternoon:{value:0},templeClouds:{value:null},capeSun:{value:new THREE.Vector4(0,0,0,-1)},paint:{value:texture},horizon:{value:horizon},zenith:{value:new THREE.Color(profile.zenith)},
       hasPaint:{value:!!texture},projectionMode:{value:projection==='equirectangular'?1:projection==='cloud-band'?2:0}},
     vertexShader:`
       varying vec3 direction;
@@ -110,7 +110,8 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
     `,
     fragmentShader:`
       varying vec3 direction;
-      uniform sampler2D paint;
+      uniform sampler2D paint,templeClouds;
+      uniform float templeAfternoon;
       uniform vec3 horizon,zenith; uniform vec4 capeSun;
       uniform bool hasPaint;
       uniform int projectionMode;
@@ -139,9 +140,18 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
           color=mix(air,texture2D(paint,vec2(u,clamp(.13+v*1.95,.07,.90))).rgb,band*seam);
         }
         if(capeSun.w>=0.){
+          if(templeAfternoon>.0){
+            vec3 blue=mix(horizon,zenith,smoothstep(-.025,.45,ray.y));
+            vec2 cloudUV=vec2(.51+atan(ray.z,-ray.x)/1.77,(ray.y-.024)/.33);
+            if(ray.x<0.&&all(greaterThan(cloudUV,vec2(0.)))&&all(lessThan(cloudUV,vec2(1.)))){
+              vec4 cloud=texture2D(templeClouds,cloudUV);
+              blue=mix(blue,cloud.rgb,cloud.a);
+            }
+            color=mix(color,blue,templeAfternoon);
+          }
           float alignment=max(0.,dot(ray,capeSun.xyz));
           float warmth=1.-smoothstep(.05,.43,capeSun.y);
-          color=mix(air,color*mix(vec3(.25,.24,.42),vec3(1.),capeSun.w),.73);
+          color=mix(air,color*mix(vec3(.25,.24,.42),vec3(1.),capeSun.w),mix(.73,1.,templeAfternoon));
           color+=vec3(1.,.39,.12)*pow(alignment,9.)*warmth*.72*smoothstep(-.18,.04,capeSun.y);
           color+=vec3(1.,.76,.37)*(smoothstep(.99991,.99995,alignment)+.36*pow(alignment,390.))*smoothstep(-.014,.01,capeSun.y);
         }

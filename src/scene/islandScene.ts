@@ -1,3 +1,4 @@
+import {bendVerge} from './capeJunction'
 import {capeId} from './capeSun'
 import {capeBuildings,capeLookouts,pigment} from './capeArt'
 import {capeLighting} from './capeLighting'
@@ -193,8 +194,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const cape=cell.id===capeId
   if(cape){
     capeLookouts(root,height)
-    pigment(materials.land,true)
-    pigment(materials.roads.asphalt,false)
+    pigment(materials.land,true,structure.segments)
+    pigment(materials.roads.asphalt,false,structure.segments)
     materials.roads.asphalt.color.setRGB(1.48,1.37,1.24)
     materials.roads.concrete.color.set('#c6bdab')
     materials.roads.marking.color.set('#d5cbb1')
@@ -311,6 +312,12 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   measure('scenery-inline',clock)
 
   onCancel.delete(releaseMaterials)
+  const verge=cape?bendVerge(root,geography,structure):undefined
+  // Keep the original building priority order. Only move the player's start.
+  if(cape){
+    spawn.point=[811,510.8]
+    spawn.yaw=2.515-Math.PI
+  }
   const scene={
     root,cell,manifest,height,structure,spawn,profile,appearances,living,slice,groves,streaming,chunkTimings:built?.timings,
     capeLight:cape?capeLighting(environment.sky.material,environment.ocean.material):undefined,
@@ -376,6 +383,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
         for(const chunk of detailRoot.children)if(chunk.visible)
           chunk.userData.setLod?.(camera.position.x,-camera.position.z)
       }
+      verge?.(seconds,camera)
       environment.update(seconds)
       architecture.update(camera,overview)
       phase04bScene?.update(camera,overview)

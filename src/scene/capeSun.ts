@@ -20,5 +20,10 @@ export function capeDay(now=Date.now()){
     const up=a+b*cos(h)
     return {east,north,up,altitude:asin(up)/rad,azimuth:(atan2(east,north)/rad+360)%360}
   }
-  return {at,sunset,minute:local.getUTCHours()*60+local.getUTCMinutes(),date:local.toISOString().slice(0,10)}
+  const sunrise=2*noon-sunset
+  const first=Math.ceil(sunrise),last=Math.floor(sunset)
+  const minute=local.getUTCHours()*60+local.getUTCMinutes()
+  const daylight=minute>=first&&minute<=last
+  const display=(selection:number|null)=>Math.max(first,Math.min(last,selection??(daylight?minute:900)))
+  return {at,sunrise,sunset,first,last,minute,daylight,display,date:local.toISOString().slice(0,10)}
 }

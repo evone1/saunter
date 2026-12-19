@@ -1,6 +1,7 @@
-﻿import * as THREE from 'three'
+﻿import {bendPaint} from './capeJunction'
+import * as THREE from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import type {Building,Structure} from './structure'
+import type {Structure} from './structure'
 import type {HeightSampler} from './geography'
 
 export function onLookout(x:number,n:number){
@@ -97,6 +98,20 @@ export function capeLookouts(root:THREE.Group,height:HeightSampler){
     for(const side of [-1,1])for(const z of [-2.6,-.65,1])
       boat(new THREE.TorusGeometry(.235,.087,6,12).rotateY(Math.PI/2).translate(side*1.09,0,0),'#38424a',.3,z)
   }
+  // Low riprap at the mapped basin edge. ai-estimated, retain the basin opening.
+  for(const [a,b] of [[[799.39,469.92],[760.87,396.16]],[[760.87,396.16],[783.98,383.22]]]){
+    const length=Math.hypot(b[0]-a[0],b[1]-a[1])
+    for(let i=0;i<length;i+=1.14+.63*Math.sin(i*2.8)){
+      const x=a[0]+(b[0]-a[0])*i/length,n=a[1]+(b[1]-a[1])*i/length
+      const rock=new THREE.DodecahedronGeometry(1.22).scale(1+.32*Math.cos(i),.43+.24*Math.sin(i),.92+.47*Math.sin(i*4.1)).rotateY(i)
+      const color=['#8b8373','#a99b81','#797976'][Math.floor(i)%3]
+      const g=rock.index?rock.toNonIndexed():rock
+      const c=new THREE.Color(color),rgb=[]
+      for(let j=0;j<g.attributes.position.count;j++)rgb.push(c.r,c.g,c.b)
+      g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3))
+      parts.push(g.translate(x+.47*Math.sin(i*2.1),height(x,n)-.12,-n+.73*Math.cos(i*1.7)))
+    }
+  }
   // Breakwater tips, outside the navigable gap.
   for(const [x,n,dx,dn] of [[789,378,-.93,-.48],[813,350,.89,-.58]]){
     for(let i=0;i<19;i++){
@@ -117,13 +132,14 @@ export function capeLookouts(root:THREE.Group,height:HeightSampler){
 }
 
 // Fixed world coordinates keep the pigment on the surface during camera motion.
-export function pigment(m:THREE.MeshStandardMaterial,grass:boolean){
+export function pigment(m:THREE.MeshStandardMaterial,grass:boolean,roads:Structure['segments']){
+  const bend=bendPaint(roads,grass)
   const compile=m.onBeforeCompile,key=m.customProgramCacheKey()
   m.customProgramCacheKey=()=>key+'cape'+grass
   m.onBeforeCompile=function(shader,renderer){
     compile.call(this,shader,renderer)
     shader.vertexShader='varying vec2 capeP;\n'+shader.vertexShader.replace('void main() {','void main() { capeP=position.xz;')
-    shader.fragmentShader='varying vec2 capeP;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+    shader.fragmentShader=bend.header+'varying vec2 capeP;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       vec2 patchUV=capeP+2.3*sin(capeP.yx*.32+sin(capeP*.57))+5.*cos(capeP*.091);
       float wash=.68*sin(patchUV.x*.34+sin(patchUV.y*.6))*sin(patchUV.y*.31+sin(patchUV.x*.19))
@@ -134,70 +150,10 @@ export function pigment(m:THREE.MeshStandardMaterial,grass:boolean){
       ${grass?`diffuseColor.rgb*=mix(vec3(.55,.78,.79),vec3(1.16,1.05,.78),.5+.5*wash);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.39,.28,.15),smoothstep(.54,.88,wash+grit*.1)*.48);`:
       `diffuseColor.rgb*=1.+.053*wash;`}
+      ${bend.body}
     `)
   }
 }
 
 
 export const capeBuildings=new WeakSet<Structure>()
-
-// ai-estimated. GIS shell, axis along the long western wall, entry on the road edge.
-export function fuAn(root:THREE.Group,item:Building){
-  const hall=new THREE.Group()
-  hall.name='福安宮 · osm:way:690060954 · ai-estimated'
-  const parts:THREE.BufferGeometry[]=[]
-  function add(g:THREE.BufferGeometry,c:string){
-    const data=g.index?g.toNonIndexed():g
-    if(g!==data)g.dispose()
-    const color=new THREE.Color(c),rgb=[]
-    for(let i=0;i<data.attributes.position.count;i++)rgb.push(color.r,color.g,color.b)
-    data.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3))
-    data.computeVertexNormals()
-    parts.push(data)
-  }
-  const base=item.base
-  const shell=new THREE.ExtrudeGeometry(new THREE.Shape(item.ring.map(([x,n])=>new THREE.Vector2(x,n))),
-    {depth:base+5.7-item.foundation,bevelEnabled:false})
-  add(shell.rotateX(-Math.PI/2).translate(0,item.foundation,0),'#d7bfa1')
-  const red='#a73f2b',gold='#e4ac52',tile='#bd542f'
-  for(const [y,w,d,rise] of [[5.6,14,25,2.85],[8,11,18,2.76]]){
-    const yaw=Math.atan2(-.49,.87)
-    const roof=new THREE.BoxGeometry(w,.24,d,32,1,24)
-    const p=roof.attributes.position
-    for(let i=0;i<p.count;i++){
-      const u=Math.abs(p.getX(i)*2/w),v=Math.abs(p.getZ(i)*2/d)
-      const h=rise*(1-v)**1.6+.83*u**6+.32*v**6
-      p.setY(i,p.getY(i)+h)
-    }
-    add(roof.rotateY(yaw).translate(898,base+y,-431),tile)
-    for(const z of [-d/2,0,d/2]){
-      const beam=new THREE.BoxGeometry(w+.35,.23,.26,32,1,1)
-      const b=beam.attributes.position
-      for(let i=0;i<b.count;i++)b.setY(i,b.getY(i)+.83*(b.getX(i)*2/w)**6)
-      add(beam.translate(0,z===0?rise+.16:.29,z).rotateY(yaw).translate(898,base+y,-431),z===0?gold:red)
-    }
-    if(y===8)add(new THREE.BoxGeometry(10,2.4,17).rotateY(yaw).translate(898,base+6.85,-431),'#923e29')
-  }
-  const [x,n]=item.ring[3],[ex,en]=item.ring[4]
-  const angle=Math.atan2(en-n,ex-x),width=Math.hypot(ex-x,en-n)
-  function front(g:THREE.BufferGeometry,u:number,y:number,d:number,c:string){
-    add(g.translate(u,y,d).rotateY(angle).translate(x,base,-n),c)
-  }
-  for(let i=0;i<4;i++){
-    const u=.45+(width-.9)*i/3
-    front(new THREE.CylinderGeometry(.19,.22,5.65,16),u,2.8,.63,red)
-    for(const h of [.38,4.9])front(new THREE.CylinderGeometry(.26,.26,.18,16),u,h,.63,gold)
-    if(i<3){
-      const center=u+(width-.9)/6
-      front(new THREE.BoxGeometry(2.12,3.66,.12),center,1.83,.06,'#482c2a')
-      for(let j=-3;j<=3;j++)front(new THREE.BoxGeometry(.052,2.06,.09),center+j*.27,2.42,.16,red)
-    }
-  }
-  front(new THREE.BoxGeometry(width+.25,.53,1.55),width/2,5.02,.71,red)
-  front(new THREE.BoxGeometry(width+.38,.09,1.64),width/2,4.8,.72,gold)
-  const mesh=new THREE.Mesh(mergeGeometries(parts),new THREE.MeshStandardMaterial({vertexColors:true}))
-  mesh.castShadow=mesh.receiveShadow=true
-  hall.add(mesh)
-  root.add(hall)
-  parts.forEach(g=>g.dispose())
-}

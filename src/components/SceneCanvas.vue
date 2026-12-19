@@ -877,7 +877,7 @@ function animate(timestamp=performance.now()){
  if(!walking&&activeTraveler)updateTraveler(dt,0)
  if(walking&&activeTraveler)sun.target.position.copy(player.position)
  else sun.target.position.set(0,0,0)
- if(props.mode==='grid')islandGeneration?.capeLight?.(sun,hemisphere,sunOffset,scene.fog)
+ if(props.mode==='grid')islandGeneration?.capeLight?.(sun,hemisphere,sunOffset,scene.fog,player?.position??camera.position)
  sun.position.copy(sun.target.position).add(sunOffset)
  if(props.mode==='grid'&&gridPlayerCollider&&player)gridPlayerCollider.position.copy(player.position).add(new THREE.Vector3(0,.35,0))
  if(props.mode==='grid'&&props.gridView==='overview'&&activeGridScene){const horizontal=cameraDistance*Math.cos(cameraPitch),offset=new THREE.Vector3(Math.sin(cameraYaw)*horizontal,cameraDistance*Math.sin(cameraPitch),Math.cos(cameraYaw)*horizontal);camera.position.lerp(gridOverviewTarget.clone().add(offset),.12);camera.lookAt(gridOverviewTarget)}
@@ -953,7 +953,7 @@ function keydown(event:KeyboardEvent){
   if(isEditing(event.target)||event.isComposing||event.ctrlKey||event.altKey||event.metaKey)return
   if(props.mode==='grid'&&islandGeneration?.capeLight&&!props.poiPaused){
     const day=capeDay()
-    const times:Record<string,number|null>={'0':null,'1':900,'2':Math.round(day.sunset)-24,'3':Math.round(day.sunset)+19}
+    const times:Record<string,number|null>={'0':null,'1':900,'2':Math.round(day.sunset)-24,'3':day.last}
     if(Object.hasOwn(times,event.key)){
       preview.minute=times[event.key]
       event.preventDefault()

@@ -56,7 +56,7 @@ export function* dressVegetationCardsSteps(root:THREE.Group,geo:Geography,struct
   function place(e:number,n:number,seed:number,edge:boolean){
     if(e<0||n<0||e>tileWidth||n>tileHeight)return
     const cape=geo.cell.id===capeId
-    if(cape&&(onLookout(e,n)||Math.sin(e*.51+Math.cos(n*.38))*Math.cos(n*.43)<-.04))return
+    if(cape&&(onLookout(e,n)||Math.hypot(e-805,n-502)<22||Math.hypot(e-904,n-448)<18||Math.sin(e*.51+Math.cos(n*.38))*Math.cos(n*.43)<-.04))return
     const point=[e,n], ground=geo.height(e,n)
     if(ground<.18||!inLand(point,geo.cell.land)||structure.harborDistance(point)<7||isPaved(point))return
     section.set(e,n)

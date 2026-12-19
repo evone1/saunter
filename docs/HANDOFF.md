@@ -1,5 +1,11 @@
 # 跨 AI 交接紀錄
 
+## 2026-12-20｜Codex｜01 面海路口校準
+
+- 01 保留前一輪原版資訊卡與日出至日落範圍。面海路口校準與本輪福安宮底稿原留在工作樹。
+- 本輪 fuAnTemple.ts、fuAnPaint.ts 及既有場景渲染接線更新廟宇屋面、斜接鋪面、透光樹冠、午後日光及積雲。幾何尺度依照片推估，地理足印與角色碰撞未改。廟前樹冠以 alphaTest 深度材質投影。光照與雲只在白天靠近廟前時混入。
+- 正常入口以 15:00 預覽與第三人稱擷取兩張本機驗收圖。實走廟埕、確認原碰撞及 shader，build 與場景目錄通過，型別保留 9 個既有錯誤。未做全島巡檢。共用鎖釋放。
+
 ## 2026-12-20｜Codex｜codex/cape01
 
 - 共用鎖已釋放。使用者本次授權 01 面板、標記與落日圖。由 origin/develop 7567e4d 分支。App.vue、CapeMap.vue、PoiMarkers.vue、SceneCanvas.vue 接入原視角與 POI，Open-Meteo 按需讀取。capeSun、capeLighting、environment、oceanDetail 與 islandScene 統一日照，capeArt、architecture、buildingFacades、landscape、vegetationCards、meadowVegetation 調整 01 地表、立面、樹影及地標。未改資料或碰撞。

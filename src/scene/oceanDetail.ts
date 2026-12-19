@@ -215,7 +215,19 @@ export function oceanFragment(options:OceanOptions){
         float path=pow(max(0.,dot(reflect(-direction,vec3(0,1,0)),capeSun.xyz)),64.);
         float ripple=smoothstep(.37,.91,surface+.12*wave+.54*(field-.5)+.13*sin(axes.y*3.1+time));
         color*=mix(vec3(.24,.28,.43),vec3(1.),capeSun.w);
-        color+=vec3(1.,.56,.19)*lift*path*(.21+1.35*ripple)*(1.-smoothstep(140.,480.,cameraPosition.y));
+        float bend=1.-smoothstep(32.,62.,length(cameraPosition.xz-vec2(805.,-502.)));
+        float daylight=smoothstep(.05,.24,capeSun.y);
+        vec2 swell=vec2(dot(p,vec2(.81,-.59)),dot(p,vec2(.59,.81)));
+        float fleck=sin(swell.y*3.5+sin(swell.x*.94+time*.55)+time*1.6)+riffle*.57+wave*.48;
+        float crest=smoothstep(1.26,1.97,fleck)*(1.-smoothstep(100.,390.,worldDistance));
+        float shoal=1.-smoothstep(1.,30.,coast+4.*(field-.5));
+        vec3 blue=mix(vec3(.024,.173,.339),vec3(.052,.515,.494),shoal);
+        blue=mix(blue,vec3(.43,.71,.59),.57*(1.-smoothstep(.0,7.,coast)));
+        blue+=vec3(.028,.068,.084)*(field-.42+surface*.38);
+        blue=mix(blue,horizon,smoothstep(180.,1250.,worldDistance)*.94);
+        color=mix(color,blue,bend*daylight*.78);
+        color+=vec3(.60,.86,.94)*bend*daylight*crest*(.11+sunward*.39);
+        color+=vec3(1.,.56,.19)*lift*path*(1.-daylight*bend)*(.21+1.35*ripple)*(1.-smoothstep(140.,480.,cameraPosition.y));
         color+=vec3(.07,.13,.13)*port*(.26+.74*capeSun.w)*(.5+surface*.45);
         color=mix(color,horizon,smoothstep(350.,1150.,hazeDistance)*.86);
       }

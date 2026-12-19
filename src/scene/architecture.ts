@@ -1,4 +1,5 @@
-import {capeBuildings,fuAn} from './capeArt'
+import {capeBuildings} from './capeArt'
+import {fuAn,fuAnHallId} from './fuAnTemple'
 ﻿import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Ring } from './geography'
@@ -131,8 +132,8 @@ export function buildArchitecture(root:THREE.Group, structure:Structure, materia
       bucket.parts.push({material,kind,matrix:new THREE.Matrix4().compose(position.set(x,y,z),rotation.setFromAxisAngle(axis,yaw),scale.set(w,h,d))})
     }
     const cape=capeBuildings.has(structure)
-    if(cape&&item.id===690060954&&appearances.get(item.id)?.type.value==='temple'&&!override){
-      fuAn(root,item)
+    if(cape&&item.id===fuAnHallId&&appearances.get(item.id)?.type.value==='temple'&&!override){
+      fuAn(root,item,heightAt)
       continue
     }
     buildFacades(item,appearances.get(item.id)!,middle,materials,wallMaterials,photoMaterials,assets,part,addSurface,

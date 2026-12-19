@@ -24,6 +24,7 @@ watch(()=>props.tileId,()=>{open.value=false})
           <div><dt>建築物</dt><dd>{{buildings}} 棟</dd></div>
           <div v-if="typeof areaKm2==='number'"><dt>陸地面積</dt><dd>{{areaKm2.toFixed(2)}} km²</dd></div>
         </dl>
+        <slot v-if="open"/>
       </div>
     </div>
   </div>
