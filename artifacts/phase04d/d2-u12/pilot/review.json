@@ -1,0 +1,2428 @@
+{
+  "label": "d2-u12",
+  "url": "http://127.0.0.1:5183/?phase04b=tile&phase04c-stream=on&phase04e=on&phase04d=pilot",
+  "mode": "pilot",
+  "commit": "5446cc515615bf7b3f3cd608fbc314215b47744d",
+  "runtimeTree": "fafb2229c756d7a4ce97592f182ab549c447d426",
+  "runtimeChanges": "",
+  "records": {
+    "placement": {
+      "original": "PLACED",
+      "actual": [
+        639.01,
+        608.92
+      ]
+    },
+    "setup": {
+      "pilot": {
+        "modules": [
+          "window-frame-v1-0912",
+          "window-frame-v1-1514",
+          "window-frame-v1-1814",
+          "eave-trim-v1-head",
+          "eave-trim-v1-mid",
+          "eave-trim-v1-tail",
+          "balcony-rail-v1-mid",
+          "balcony-rail-v1-post",
+          "balcony-bracket-v1",
+          "rain-awning-v2-1200",
+          "rain-awning-v2-2000",
+          "temple-column-v1-base",
+          "temple-column-v2-capital",
+          "temple-bracket-v2",
+          "temple-beam-end-v2",
+          "laundry-rack-v1",
+          "gas-cylinder-v2",
+          "plastic-stool-v2",
+          "offering-table-v2",
+          "incense-burner-v2"
+        ],
+        "usage": {
+          "3826-c125-E186500-N2472625": {
+            "eave-trim-v1-head": 17,
+            "eave-trim-v1-mid": 61,
+            "eave-trim-v1-tail": 17,
+            "rain-awning-v2-2000": 18,
+            "window-frame-v1-1514": 9,
+            "rain-awning-v2-1200": 7,
+            "window-frame-v1-0912": 7,
+            "balcony-bracket-v1": 8,
+            "window-frame-v1-1814": 7
+          },
+          "3826-c125-E186500-N2472500": {
+            "rain-awning-v2-1200": 20,
+            "window-frame-v1-0912": 20,
+            "rain-awning-v2-2000": 30,
+            "eave-trim-v1-head": 20,
+            "eave-trim-v1-mid": 123,
+            "eave-trim-v1-tail": 20,
+            "window-frame-v1-1514": 11,
+            "window-frame-v1-1814": 17,
+            "gas-cylinder-v2": 1,
+            "balcony-bracket-v1": 6,
+            "balcony-rail-v1-post": 7,
+            "balcony-rail-v1-mid": 6
+          },
+          "3826-c125-E186625-N2472500": {
+            "eave-trim-v1-head": 33,
+            "eave-trim-v1-mid": 278,
+            "eave-trim-v1-tail": 33,
+            "rain-awning-v2-2000": 101,
+            "window-frame-v1-1514": 40,
+            "rain-awning-v2-1200": 53,
+            "window-frame-v1-0912": 53,
+            "window-frame-v1-1814": 23,
+            "balcony-bracket-v1": 32,
+            "balcony-rail-v1-post": 130,
+            "balcony-rail-v1-mid": 120,
+            "temple-column-v1-base": 14,
+            "temple-column-v2-capital": 14,
+            "temple-bracket-v2": 14,
+            "temple-beam-end-v2": 4,
+            "plastic-stool-v2": 4,
+            "gas-cylinder-v2": 3
+          },
+          "3826-c125-E186625-N2472375": {},
+          "3826-c125-E186500-N2472375": {},
+          "3826-c125-E186750-N2472500": {},
+          "3826-c125-E186750-N2472375": {}
+        },
+        "life": [
+          {
+            "provenance": "decoration",
+            "id": "gas-cylinder-v2",
+            "owner": "osm:way:685724528",
+            "x": 665.7924665989703,
+            "n": 549.9708421090618,
+            "y": 8.72172864531353,
+            "angle": 2.3044077657550326
+          },
+          {
+            "provenance": "decoration",
+            "id": "plastic-stool-v2",
+            "owner": "osm:way:685724527",
+            "x": 648.7190680772765,
+            "n": 531.9133252324536,
+            "y": 10.287616753890566,
+            "angle": 2.179520437034574
+          },
+          {
+            "provenance": "decoration",
+            "id": "plastic-stool-v2",
+            "owner": "osm:way:1211555070",
+            "x": 648.0050475560129,
+            "n": 601.8711642179405,
+            "y": 8.244424079019797,
+            "angle": -0.959515985719105
+          },
+          {
+            "provenance": "decoration",
+            "id": "gas-cylinder-v2",
+            "owner": "osm:way:727901150",
+            "x": 591.6419461816549,
+            "n": 584.1245885301614,
+            "y": 10.014244553403922,
+            "angle": -0.9096090972985904
+          },
+          {
+            "provenance": "decoration",
+            "id": "gas-cylinder-v2",
+            "owner": "osm:way:727901153",
+            "x": 633.488804190536,
+            "n": 560.1899610764813,
+            "y": 10.882124248420313,
+            "angle": 0.5107706270128469
+          },
+          {
+            "provenance": "decoration",
+            "id": "plastic-stool-v2",
+            "owner": "osm:way:727901159",
+            "x": 674.8665645299479,
+            "n": 551.7134526660666,
+            "y": 8.124020230323545,
+            "angle": 2.304179269275827
+          },
+          {
+            "provenance": "decoration",
+            "id": "plastic-stool-v2",
+            "owner": "osm:way:685724560",
+            "x": 628.044512665947,
+            "n": 509.53338763769716,
+            "y": 10.057658972533817,
+            "angle": -2.4356527300035764
+          },
+          {
+            "provenance": "decoration",
+            "id": "gas-cylinder-v2",
+            "owner": "osm:way:685724529",
+            "x": 666.5598450327525,
+            "n": 510.254373749136,
+            "y": 9.301247388609791,
+            "angle": 0.704552376736061
+          }
+        ],
+        "context": 20,
+        "extras": [
+          {
+            "assetId": "street-lamp",
+            "position": [
+              619.2945398169476,
+              532.6689289440893
+            ],
+            "sourceId": "04d/lamp/0/14",
+            "provenance": "decoration",
+            "heading": 2.315121711415971,
+            "height": 3.65,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "street-lamp",
+            "position": [
+              622.1241178114392,
+              521.5969469930127
+            ],
+            "sourceId": "04d/lamp/3/9",
+            "provenance": "decoration",
+            "heading": 2.2259023307305292,
+            "height": 3.65,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "street-lamp",
+            "position": [
+              679.9390293227633,
+              574.7929447924938
+            ],
+            "sourceId": "04d/lamp/10/8",
+            "provenance": "decoration",
+            "heading": -2.3697071812184265,
+            "height": 3.65,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "street-lamp",
+            "position": [
+              669.932719900488,
+              569.1180256782969
+            ],
+            "sourceId": "04d/lamp/21/1",
+            "provenance": "decoration",
+            "heading": 2.230106395222078,
+            "height": 3.65,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "street-lamp",
+            "position": [
+              620.3732197071265,
+              505.5001903947668
+            ],
+            "sourceId": "04d/lamp/32/15",
+            "provenance": "decoration",
+            "heading": -2.412473026493193,
+            "height": 3.65,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "street-lamp",
+            "position": [
+              672.0529030184797,
+              559.069053679398
+            ],
+            "sourceId": "04d/lamp/36/9",
+            "provenance": "decoration",
+            "heading": -2.376325998168645,
+            "height": 3.65,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "street-lamp",
+            "position": [
+              663.9589194003714,
+              558.2328318160463
+            ],
+            "sourceId": "04d/lamp/39/3",
+            "provenance": "decoration",
+            "heading": -2.370082486095808,
+            "height": 3.65,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "street-lamp",
+            "position": [
+              646.130600252543,
+              533.3867649537837
+            ],
+            "sourceId": "04d/lamp/40/22",
+            "provenance": "decoration",
+            "heading": -2.3349211041270204,
+            "height": 3.65,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "street-lamp",
+            "position": [
+              648.2593095654059,
+              542.7331485961438
+            ],
+            "sourceId": "04d/lamp/41/11",
+            "provenance": "decoration",
+            "heading": -2.335218546303998,
+            "height": 3.65,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "street-lamp",
+            "position": [
+              653.7637116576395,
+              551.353669868779
+            ],
+            "sourceId": "04d/lamp/48/3",
+            "provenance": "decoration",
+            "heading": -0.852863187964588,
+            "height": 3.65,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "island-tree",
+            "position": [
+              666.5958525968599,
+              513.8728140087915
+            ],
+            "sourceId": "04d/2123619429/pf-0020/0",
+            "provenance": "decoration",
+            "heading": 0.6006268350213952,
+            "height": 3.5148846519635994,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "island-tree",
+            "position": [
+              667.0664481828571,
+              519.4011659053504
+            ],
+            "sourceId": "04d/2123619429/pf-0020/2",
+            "provenance": "decoration",
+            "heading": 1.8764991315837782,
+            "height": 3.793193217254244,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "island-tree",
+            "position": [
+              670.2856616160134,
+              517.1960346610285
+            ],
+            "sourceId": "04d/2123619429/pf-0020/29",
+            "provenance": "decoration",
+            "heading": 1.4161204841537678,
+            "height": 3.7563994241263723,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "island-tree",
+            "position": [
+              686.2961593037471,
+              542.6906180345686
+            ],
+            "sourceId": "04d/2123619429/pf-0020/30",
+            "provenance": "decoration",
+            "heading": 5.134347141961534,
+            "height": 4.804359272778035,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "island-tree",
+            "position": [
+              687.0061967177899,
+              548.5692278118222
+            ],
+            "sourceId": "04d/2123619429/pf-0020/31",
+            "provenance": "decoration",
+            "heading": 6.018156487734027,
+            "height": 5.098340394086205,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "island-tree",
+            "position": [
+              674.0540782498429,
+              522.7085118857212
+            ],
+            "sourceId": "04d/2123619429/pf-0020/58",
+            "provenance": "decoration",
+            "heading": 2.198853046963966,
+            "height": 4.003059421977029,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "scooter",
+            "position": [
+              624.9259488743264,
+              529.9268649156438
+            ],
+            "sourceId": "04d/2123619429/pf-0079/1",
+            "provenance": "decoration",
+            "heading": 0.7954317420162261,
+            "height": 1.14,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "planter",
+            "position": [
+              644.8261592439376,
+              525.9654444037005
+            ],
+            "sourceId": "04d/2123619429/pf-0080/12",
+            "provenance": "decoration",
+            "heading": 2.1564867404315304,
+            "height": 0.6,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              613.1037036022171,
+              556.3934609014541
+            ],
+            "sourceId": "04d/2123619429/pf-0081/10",
+            "provenance": "decoration",
+            "heading": 2.953273561618003,
+            "height": 0.9110314258044352,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              621.7436269130558,
+              550.8899464150891
+            ],
+            "sourceId": "04d/2123619429/pf-0081/20",
+            "provenance": "decoration",
+            "heading": 6.109382600627802,
+            "height": 1.1541615626913961,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              610.3835502238944,
+              556.0739004015923
+            ],
+            "sourceId": "04d/2123619429/pf-0081/30",
+            "provenance": "decoration",
+            "heading": 2.88412920380939,
+            "height": 0.9062278889504494,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              609.9141039997339,
+              554.4797011399642
+            ],
+            "sourceId": "04d/2123619429/pf-0081/31",
+            "provenance": "decoration",
+            "heading": 2.000319858036897,
+            "height": 0.8414184144802391,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              611.0113050946966,
+              554.5755082853138
+            ],
+            "sourceId": "04d/2123619429/pf-0081/34",
+            "provenance": "decoration",
+            "heading": 1.9032186690626212,
+            "height": 0.865364828377799,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              607.760200153105,
+              552.8123498242348
+            ],
+            "sourceId": "04d/2123619429/pf-0081/50",
+            "provenance": "decoration",
+            "heading": 1.2745624436017495,
+            "height": 0.794409463027562,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              607.2907539289445,
+              554.2182226246223
+            ],
+            "sourceId": "04d/2123619429/pf-0081/51",
+            "provenance": "decoration",
+            "heading": 1.9615871562072533,
+            "height": 0.8387276098131667,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              612.819520143792,
+              557.5354823535308
+            ],
+            "sourceId": "04d/2123619429/pf-0081/86",
+            "provenance": "decoration",
+            "heading": 3.698500288605309,
+            "height": 0.9593929324522148,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              609.3241512700915,
+              555.6257655331865
+            ],
+            "sourceId": "04d/2123619429/pf-0081/123",
+            "provenance": "decoration",
+            "heading": 2.207689256490418,
+            "height": 0.8831065067837014,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              612.0717391809449,
+              555.7742822486907
+            ],
+            "sourceId": "04d/2123619429/pf-0081/151",
+            "provenance": "decoration",
+            "heading": 2.6290723771545,
+            "height": 0.8885088023101677,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              604.1394368810579,
+              562.6398918610066
+            ],
+            "sourceId": "04d/2123619429/pf-0081/160",
+            "provenance": "decoration",
+            "heading": 0.1370661140166764,
+            "height": 1.1518863046151353,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              608.6567964330316,
+              553.7253165999427
+            ],
+            "sourceId": "04d/2123619429/pf-0081/202",
+            "provenance": "decoration",
+            "heading": 1.2126165219568965,
+            "height": 0.81397767683696,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              622.9360817344859,
+              551.6054193079472
+            ],
+            "sourceId": "04d/2123619429/pf-0081/311",
+            "provenance": "decoration",
+            "heading": 0.5444379743926705,
+            "height": 0.743686889169109,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              608.4648479493335,
+              554.9226790368557
+            ],
+            "sourceId": "04d/2123619429/pf-0081/328",
+            "provenance": "decoration",
+            "heading": 2.281351106790726,
+            "height": 0.8643522118081571,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              603.1158647844568,
+              561.83824409917
+            ],
+            "sourceId": "04d/2123619429/pf-0081/360",
+            "provenance": "decoration",
+            "heading": 5.705978248691602,
+            "height": 1.1295468436068157,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              680.7400503823301,
+              529.0528150142636
+            ],
+            "sourceId": "04d/2123619429/pf-0082/1",
+            "provenance": "decoration",
+            "heading": 1.402850863352227,
+            "height": 0.8271934720044489,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              684.0531059987261,
+              531.9497150272946
+            ],
+            "sourceId": "04d/2123619429/pf-0082/11",
+            "provenance": "decoration",
+            "heading": 3.9969078266827642,
+            "height": 0.9835338802808664,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              685.6834453747142,
+              533.0734817275079
+            ],
+            "sourceId": "04d/2123619429/pf-0082/30",
+            "provenance": "decoration",
+            "heading": 4.760717542674724,
+            "height": 1.0604682735369542,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              681.8598281923914,
+              529.7488139159977
+            ],
+            "sourceId": "04d/2123619429/pf-0082/43",
+            "provenance": "decoration",
+            "heading": 2.5561833221070733,
+            "height": 0.8800348789332899,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              687.1138636611286,
+              534.271940291801
+            ],
+            "sourceId": "04d/2123619429/pf-0082/51",
+            "provenance": "decoration",
+            "heading": 5.683259590276861,
+            "height": 1.1279685526742367,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              687.6622511575697,
+              513.7332294064108
+            ],
+            "sourceId": "04d/2123619429/pf-0083/0",
+            "provenance": "decoration",
+            "heading": 2.90218388774516,
+            "height": 0.9040719301290344,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              690.1597282989533,
+              515.8895586110302
+            ],
+            "sourceId": "04d/2123619429/pf-0083/10",
+            "provenance": "decoration",
+            "heading": 4.6639434329246106,
+            "height": 1.0571555046847323,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              688.7036074572825,
+              514.8611735106097
+            ],
+            "sourceId": "04d/2123619429/pf-0083/21",
+            "provenance": "decoration",
+            "heading": 4.09938762854357,
+            "height": 0.9906532681908691,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              690.8483576925355,
+              510.97418081079377
+            ],
+            "sourceId": "04d/2123619429/pf-0083/30",
+            "provenance": "decoration",
+            "heading": 6.2735101931322514,
+            "height": 0.7324739306076197,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              690.9300313066342,
+              516.8799481923343
+            ],
+            "sourceId": "04d/2123619429/pf-0083/32",
+            "provenance": "decoration",
+            "heading": 5.9785484313166375,
+            "height": 1.1212006976090605,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "coastal-shrub",
+            "position": [
+              687.0889590976876,
+              512.152369347692
+            ],
+            "sourceId": "04d/2123619429/pf-0083/72",
+            "provenance": "decoration",
+            "heading": 1.3815639613987456,
+            "height": 0.801842979665217,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              674.630519955419,
+              525.924528239877
+            ],
+            "sourceId": "04d/2123619429/pf-0085/1",
+            "provenance": "decoration",
+            "heading": 5.868827468769566,
+            "height": 0.3673660232789815,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              674.0671844864264,
+              525.924014516524
+            ],
+            "sourceId": "04d/2123619429/pf-0085/7",
+            "provenance": "decoration",
+            "heading": 5.573865706953952,
+            "height": 0.3606059976510704,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              663.9109225552529,
+              520.162302384153
+            ],
+            "sourceId": "04d/2123619429/pf-0085/20",
+            "provenance": "decoration",
+            "heading": 0.6978564740547031,
+            "height": 0.25673128684908153,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              669.3810655435082,
+              506.44392089825124
+            ],
+            "sourceId": "04d/2123619429/pf-0086/21",
+            "provenance": "decoration",
+            "heading": 1.799128623031539,
+            "height": 0.272970369155705,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              668.6416877404554,
+              508.56842397060245
+            ],
+            "sourceId": "04d/2123619429/pf-0086/22",
+            "provenance": "decoration",
+            "heading": 2.387976206988418,
+            "height": 0.28759078871384264,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              669.3716783400159,
+              508.4392008362338
+            ],
+            "sourceId": "04d/2123619429/pf-0086/29",
+            "provenance": "decoration",
+            "heading": 2.1899647078146782,
+            "height": 0.29092788859754803,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              669.8380416940199,
+              508.9260898148641
+            ],
+            "sourceId": "04d/2123619429/pf-0086/91",
+            "provenance": "decoration",
+            "heading": 2.233899869639091,
+            "height": 0.2930598353587091,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              670.3280833786121,
+              506.9249458303675
+            ],
+            "sourceId": "04d/2123619429/pf-0086/93",
+            "provenance": "decoration",
+            "heading": 1.938938107823477,
+            "height": 0.2772995935447514,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              668.8485711213434,
+              506.9234655564651
+            ],
+            "sourceId": "04d/2123619429/pf-0086/95",
+            "provenance": "decoration",
+            "heading": 1.6438254196754611,
+            "height": 0.2705361089400947,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              669.3386128059356,
+              506.9223696133122
+            ],
+            "sourceId": "04d/2123619429/pf-0086/97",
+            "provenance": "decoration",
+            "heading": 1.3488636578598472,
+            "height": 0.27277629949823023,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              669.8474288975121,
+              506.93080987688154
+            ],
+            "sourceId": "04d/2123619429/pf-0086/99",
+            "provenance": "decoration",
+            "heading": 1.8430637848559521,
+            "height": 0.27510231591686607,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              667.417997600045,
+              505.69681302737445
+            ],
+            "sourceId": "04d/2123619429/pf-0086/111",
+            "provenance": "decoration",
+            "heading": 1.014854404965211,
+            "height": 0.26399634427130225,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              672.0398156461306,
+              508.04440314602107
+            ],
+            "sourceId": "04d/2123619429/pf-0086/133",
+            "provenance": "decoration",
+            "heading": 2.3294594033572373,
+            "height": 0.2851246553391218,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              671.0503450734541,
+              508.04182692896575
+            ],
+            "sourceId": "04d/2123619429/pf-0086/137",
+            "provenance": "decoration",
+            "heading": 1.7393849533936074,
+            "height": 0.2806013612926006,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              671.5591611650307,
+              508.0502671925351
+            ],
+            "sourceId": "04d/2123619429/pf-0086/139",
+            "provenance": "decoration",
+            "heading": 2.2335850803897124,
+            "height": 0.2829273777112365,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              667.8749737505568,
+              506.1789339026436
+            ],
+            "sourceId": "04d/2123619429/pf-0086/161",
+            "provenance": "decoration",
+            "heading": 1.449625651572763,
+            "height": 0.26608537810221317,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              668.6143515536096,
+              508.0545269129798
+            ],
+            "sourceId": "04d/2123619429/pf-0086/162",
+            "provenance": "decoration",
+            "heading": 2.431612125993881,
+            "height": 0.2874658232882619,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              595.9859022330493,
+              510.769751640968
+            ],
+            "sourceId": "04d/2123619429/pf-0087/0",
+            "provenance": "decoration",
+            "heading": 6.2348840195342214,
+            "height": 0.2396306106105447,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              595.4225667640567,
+              510.7692036693916
+            ],
+            "sourceId": "04d/2123619429/pf-0087/2",
+            "provenance": "decoration",
+            "heading": 5.9399222577186075,
+            "height": 0.37687058498263365,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              601.0697717443109,
+              507.53403101023287
+            ],
+            "sourceId": "04d/2123619429/pf-0087/20",
+            "provenance": "decoration",
+            "heading": 3.3990235929417207,
+            "height": 0.3186374771177769,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              601.3514394788072,
+              506.59678247664124
+            ],
+            "sourceId": "04d/2123619429/pf-0087/21",
+            "provenance": "decoration",
+            "heading": 2.7119988803362167,
+            "height": 0.3040170575596392,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              601.6331072133034,
+              507.5345789818093
+            ],
+            "sourceId": "04d/2123619429/pf-0087/22",
+            "provenance": "decoration",
+            "heading": 3.6939853547573347,
+            "height": 0.32539750274568796,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              606.253725730814,
+              502.9900003345683
+            ],
+            "sourceId": "04d/2123619429/pf-0087/30",
+            "provenance": "decoration",
+            "heading": 0.17377019612330857,
+            "height": 0.2368449249558151,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              606.8170611998066,
+              502.9905483061448
+            ],
+            "sourceId": "04d/2123619429/pf-0087/36",
+            "provenance": "decoration",
+            "heading": 0.46873195793892264,
+            "height": 0.24360495058372617,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              600.8959738397971,
+              506.41814171988517
+            ],
+            "sourceId": "04d/2123619429/pf-0087/56",
+            "provenance": "decoration",
+            "heading": 2.8662261440179457,
+            "height": 0.2985514698915183,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              602.7659559268504,
+              507.53979344200343
+            ],
+            "sourceId": "04d/2123619429/pf-0087/71",
+            "provenance": "decoration",
+            "heading": 3.894435039514148,
+            "height": 0.32099125493615865,
+            "coordinates": "tile"
+          },
+          {
+            "assetId": "sorrel",
+            "position": [
+              602.6709707388654,
+              508.6014970066026
+            ],
+            "sourceId": "04d/2123619429/pf-0087/74",
+            "provenance": "decoration",
+            "heading": 4.188320861655413,
+            "height": 0.3378518650524318,
+            "coordinates": "tile"
+          }
+        ],
+        "props": [
+          [
+            "island-tree / Rob Tuytel; Rico Cilliers",
+            4
+          ],
+          [
+            "island-tree / Rob Tuytel; Rico Cilliers",
+            4
+          ],
+          [
+            "island-tree / Rob Tuytel; Rico Cilliers",
+            4
+          ],
+          [
+            "island-tree / Rob Tuytel; Rico Cilliers",
+            4
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            12
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            7
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            1
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            12
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            7
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            1
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            12
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            7
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            1
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            12
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            7
+          ],
+          [
+            "coastal-shrub / Rico Cilliers",
+            1
+          ],
+          [
+            "sorrel / Rico Cilliers",
+            1
+          ],
+          [
+            "sorrel / Rico Cilliers",
+            7
+          ],
+          [
+            "sorrel / Rico Cilliers",
+            10
+          ],
+          [
+            "scooter / Saunter Blender 5.3.1 procedural Python generation",
+            1
+          ],
+          [
+            "scooter / Saunter Blender 5.3.1 procedural Python generation",
+            1
+          ],
+          [
+            "scooter / Saunter Blender 5.3.1 procedural Python generation",
+            1
+          ],
+          [
+            "scooter / Saunter Blender 5.3.1 procedural Python generation",
+            1
+          ],
+          [
+            "scooter / Saunter Blender 5.3.1 procedural Python generation",
+            1
+          ],
+          [
+            "scooter / Saunter Blender 5.3.1 procedural Python generation",
+            1
+          ],
+          [
+            "planter / Saunter Blender 5.3.1 procedural Python generation",
+            1
+          ],
+          [
+            "planter / Saunter Blender 5.3.1 procedural Python generation",
+            1
+          ],
+          [
+            "planter / Saunter Blender 5.3.1 procedural Python generation",
+            1
+          ],
+          [
+            "planter / Saunter Blender 5.3.1 procedural Python generation",
+            1
+          ],
+          [
+            "island-tree-distance / Saunter meshoptimizer derivative of Poly Haven Island Tree 01 (Rob Tuytel; Rico Cilliers)",
+            4
+          ],
+          [
+            "island-tree-distance / Saunter meshoptimizer derivative of Poly Haven Island Tree 01 (Rob Tuytel; Rico Cilliers)",
+            4
+          ],
+          [
+            "island-tree-distance / Saunter meshoptimizer derivative of Poly Haven Island Tree 01 (Rob Tuytel; Rico Cilliers)",
+            4
+          ],
+          [
+            "island-tree-distance / Saunter meshoptimizer derivative of Poly Haven Island Tree 01 (Rob Tuytel; Rico Cilliers)",
+            4
+          ]
+        ],
+        "overlay": 765,
+        "strips": 8282
+      },
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "dpr": 1,
+      "rendererDpr": 1,
+      "timeSeconds": 18,
+      "lights": [
+        {
+          "name": "HemisphereLight",
+          "rgb": "edf5ff",
+          "power": 1.17,
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "ground": "8296b6",
+          "shadow": false
+        },
+        {
+          "name": "DirectionalLight",
+          "rgb": "fff8ec",
+          "power": 2.06,
+          "pos": [
+            599.01,
+            50.763391774463784,
+            -582.92
+          ],
+          "target": [
+            639.01,
+            8.763391774463788,
+            -608.92
+          ],
+          "shadow": true,
+          "size": [
+            1536,
+            1536
+          ],
+          "bias": -0.00017
+        }
+      ],
+      "quality": "balanced",
+      "exposure": 0.95,
+      "tone": 4,
+      "space": "srgb",
+      "shadows": true,
+      "resolution": [
+        1440,
+        900
+      ],
+      "fog": {
+        "type": "Fog",
+        "name": "",
+        "color": 12704230,
+        "near": 160,
+        "far": 890
+      },
+      "terrain": {
+        "mappedGravel": 0,
+        "vergeVertices": 1364,
+        "meadowVertices": 12817
+      }
+    },
+    "C1": {
+      "pose": {
+        "live": true,
+        "actor": true
+      },
+      "position": [
+        650.0190680772764,
+        11.387616753890565,
+        -530.9133252324536
+      ],
+      "resolution": [
+        1440,
+        900
+      ],
+      "projection": [
+        1.28143990098706,
+        0,
+        0,
+        0,
+        0,
+        2.050303841579296,
+        0,
+        0,
+        0,
+        0,
+        -1.0001111172842934,
+        -1,
+        0,
+        0,
+        -0.20001111172842934,
+        0
+      ],
+      "actor": [
+        639.01,
+        8.763391774463788,
+        -608.92
+      ],
+      "angle": -3.581415625092364,
+      "distance": 6.5,
+      "quaternion": [
+        -0.20610693645379113,
+        0.4299359655740507,
+        0.10148736414478321,
+        0.8731410602935161
+      ],
+      "fov": 52,
+      "near": 0.1,
+      "far": 1800,
+      "calls": 115,
+      "triangles": 483397,
+      "counts": {},
+      "materials": {},
+      "overview": false,
+      "phase": 18,
+      "lod": [
+        [
+          "Detail 3826-c125-E186500-N2472625",
+          0,
+          9
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472500",
+          1,
+          10
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472500",
+          15,
+          3
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472375",
+          5,
+          32
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472375",
+          0,
+          17
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472500",
+          0,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472375",
+          0,
+          21
+        ]
+      ]
+    },
+    "C2": {
+      "pose": {
+        "cam": [
+          653.5400000000081,
+          542.5200000000186,
+          11.508274212144526
+        ],
+        "tgt": [
+          656.8099999999977,
+          539.5800000000745,
+          11.508274212144526
+        ],
+        "absolute": true,
+        "fov": 36,
+        "featureId": "osm:way:685724528",
+        "edge": 4
+      },
+      "position": [
+        653.5400000000081,
+        11.508274212144526,
+        -542.5200000000186
+      ],
+      "resolution": [
+        1440,
+        900
+      ],
+      "projection": [
+        1.9235522107345338,
+        0,
+        0,
+        0,
+        0,
+        3.077683537175254,
+        0,
+        0,
+        0,
+        0,
+        -1.0001111172842934,
+        -1,
+        0,
+        0,
+        -0.20001111172842934,
+        0
+      ],
+      "actor": null,
+      "angle": null,
+      "distance": null,
+      "quaternion": [
+        0,
+        0.9133968802343707,
+        0,
+        -0.4070701894982225
+      ],
+      "fov": 36,
+      "near": 0.1,
+      "far": 1800,
+      "calls": 187,
+      "triangles": 517654,
+      "counts": {},
+      "materials": {},
+      "overview": false,
+      "phase": 18,
+      "lod": [
+        [
+          "Detail 3826-c125-E186500-N2472625",
+          0,
+          9
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472500",
+          1,
+          10
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472500",
+          16,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472375",
+          4,
+          33
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472375",
+          0,
+          17
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472500",
+          0,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472375",
+          0,
+          21
+        ]
+      ]
+    },
+    "C3": {
+      "pose": {
+        "cam": [
+          561.5,
+          580.1000000000931,
+          11.55328431293157
+        ],
+        "tgt": [
+          629.2000000000116,
+          520.7000000001863,
+          11.55328431293157
+        ],
+        "absolute": true,
+        "fov": 36
+      },
+      "position": [
+        561.5,
+        11.55328431293157,
+        -580.1000000000931
+      ],
+      "resolution": [
+        1440,
+        900
+      ],
+      "projection": [
+        1.9235522107345338,
+        0,
+        0,
+        0,
+        0,
+        3.077683537175254,
+        0,
+        0,
+        0,
+        0,
+        -1.0001111172842934,
+        -1,
+        0,
+        0,
+        -0.20001111172842934,
+        0
+      ],
+      "actor": null,
+      "angle": null,
+      "distance": null,
+      "quaternion": [
+        0,
+        0.9109132455238502,
+        0,
+        -0.41259793883295853
+      ],
+      "fov": 36,
+      "near": 0.1,
+      "far": 1800,
+      "calls": 163,
+      "triangles": 476190,
+      "counts": {},
+      "materials": {},
+      "overview": false,
+      "phase": 18,
+      "lod": [
+        [
+          "Detail 3826-c125-E186500-N2472625",
+          0,
+          9
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472500",
+          4,
+          7
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472500",
+          0,
+          18
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472375",
+          0,
+          37
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472375",
+          0,
+          17
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472500",
+          0,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472375",
+          0,
+          21
+        ]
+      ]
+    },
+    "C4": {
+      "pose": {
+        "cam": [
+          629.2000000000116,
+          520.7000000001863,
+          12.087880719291167
+        ],
+        "tgt": [
+          729.2000000000116,
+          620.7000000001863,
+          12.087880719291167
+        ],
+        "absolute": true,
+        "fov": 36
+      },
+      "position": [
+        629.2000000000116,
+        12.087880719291167,
+        -520.7000000001863
+      ],
+      "resolution": [
+        1440,
+        900
+      ],
+      "projection": [
+        1.9235522107345338,
+        0,
+        0,
+        0,
+        0,
+        3.077683537175254,
+        0,
+        0,
+        0,
+        0,
+        -1.0001111172842934,
+        -1,
+        0,
+        0,
+        -0.20001111172842934,
+        0
+      ],
+      "actor": null,
+      "angle": null,
+      "distance": null,
+      "quaternion": [
+        0,
+        -0.3826834323650897,
+        0,
+        0.9238795325112868
+      ],
+      "fov": 36,
+      "near": 0.1,
+      "far": 1800,
+      "calls": 75,
+      "triangles": 344358,
+      "counts": {},
+      "materials": {},
+      "overview": false,
+      "phase": 18,
+      "lod": [
+        [
+          "Detail 3826-c125-E186500-N2472625",
+          0,
+          9
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472500",
+          1,
+          10
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472500",
+          12,
+          6
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472375",
+          5,
+          32
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472375",
+          0,
+          17
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472500",
+          0,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472375",
+          0,
+          21
+        ]
+      ]
+    },
+    "C7": {
+      "pose": {
+        "cam": [
+          564.2999999999884,
+          699.1000000000931,
+          3.932883841441251
+        ],
+        "tgt": [
+          570,
+          820,
+          3.932883841441251
+        ],
+        "absolute": true,
+        "fov": 36,
+        "referenceOnly": true
+      },
+      "position": [
+        564.2999999999884,
+        3.932883841441251,
+        -699.1000000000931
+      ],
+      "resolution": [
+        1440,
+        900
+      ],
+      "projection": [
+        1.9235522107345338,
+        0,
+        0,
+        0,
+        0,
+        3.077683537175254,
+        0,
+        0,
+        0,
+        0,
+        -1.0001111172842934,
+        -1,
+        0,
+        0,
+        -0.20001111172842934,
+        0
+      ],
+      "actor": null,
+      "angle": null,
+      "distance": null,
+      "quaternion": [
+        0,
+        -0.023553579859569615,
+        0,
+        0.9997225759558493
+      ],
+      "fov": 36,
+      "near": 0.1,
+      "far": 1800,
+      "calls": 33,
+      "triangles": 216611,
+      "counts": {},
+      "materials": {},
+      "overview": false,
+      "phase": 18,
+      "lod": [
+        [
+          "Detail 3826-c125-E186500-N2472625",
+          2,
+          7
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472500",
+          0,
+          11
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472500",
+          0,
+          18
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472375",
+          0,
+          37
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472375",
+          0,
+          17
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472500",
+          0,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472375",
+          0,
+          21
+        ]
+      ]
+    },
+    "C6": {
+      "pose": {
+        "cam": [
+          641,
+          552.7999999998137,
+          200
+        ],
+        "tgt": [
+          641,
+          552.7999999998137,
+          0
+        ],
+        "bounds": [
+          186591,
+          2472502.8,
+          186691,
+          2472602.8
+        ],
+        "ortho": true,
+        "absolute": true
+      },
+      "position": [
+        641,
+        200,
+        -552.7999999998137
+      ],
+      "resolution": [
+        1000,
+        1000
+      ],
+      "projection": [
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        -0.004000800160032006,
+        0,
+        0,
+        0,
+        -1.0004000800160033,
+        1
+      ],
+      "actor": null,
+      "angle": null,
+      "distance": null,
+      "quaternion": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "fov": null,
+      "near": 0.1,
+      "far": 500,
+      "calls": 10,
+      "triangles": 150818,
+      "counts": {},
+      "materials": {},
+      "overview": false,
+      "phase": 18,
+      "lod": [
+        [
+          "Detail 3826-c125-E186500-N2472625",
+          2,
+          7
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472500",
+          0,
+          11
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472500",
+          0,
+          18
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472375",
+          0,
+          37
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472375",
+          0,
+          17
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472500",
+          0,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472375",
+          0,
+          21
+        ]
+      ]
+    },
+    "C6-layers": {
+      "pose": {
+        "cam": [
+          641,
+          552.7999999998137,
+          200
+        ],
+        "tgt": [
+          641,
+          552.7999999998137,
+          0
+        ],
+        "bounds": [
+          186591,
+          2472502.8,
+          186691,
+          2472602.8
+        ],
+        "ortho": true,
+        "absolute": true
+      },
+      "position": [
+        641,
+        200,
+        -552.7999999998137
+      ],
+      "resolution": [
+        1000,
+        1000
+      ],
+      "projection": [
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        -0.004000800160032006,
+        0,
+        0,
+        0,
+        -1.0004000800160033,
+        1
+      ],
+      "actor": null,
+      "angle": null,
+      "distance": null,
+      "quaternion": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "fov": null,
+      "near": 0.1,
+      "far": 500,
+      "calls": 10,
+      "triangles": 150818,
+      "counts": {
+        "#a7c578": 1,
+        "#e2813d": 5,
+        "#ffda47": 1,
+        "#b39aea": 3
+      },
+      "materials": {},
+      "overview": false,
+      "phase": 18,
+      "lod": [
+        [
+          "Detail 3826-c125-E186500-N2472625",
+          2,
+          7
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472500",
+          0,
+          11
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472500",
+          0,
+          18
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472375",
+          0,
+          37
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472375",
+          0,
+          17
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472500",
+          0,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472375",
+          0,
+          21
+        ]
+      ]
+    },
+    "C6-classes": {
+      "pose": {
+        "cam": [
+          641,
+          552.7999999998137,
+          200
+        ],
+        "tgt": [
+          641,
+          552.7999999998137,
+          0
+        ],
+        "bounds": [
+          186591,
+          2472502.8,
+          186691,
+          2472602.8
+        ],
+        "ortho": true,
+        "absolute": true
+      },
+      "position": [
+        641,
+        200,
+        -552.7999999998137
+      ],
+      "resolution": [
+        1000,
+        1000
+      ],
+      "projection": [
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        -0.004000800160032006,
+        0,
+        0,
+        0,
+        -1.0004000800160033,
+        1
+      ],
+      "actor": null,
+      "angle": null,
+      "distance": null,
+      "quaternion": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "fov": null,
+      "near": 0.1,
+      "far": 500,
+      "calls": 10,
+      "triangles": 150818,
+      "counts": {},
+      "materials": {},
+      "overview": false,
+      "phase": 18,
+      "lod": [
+        [
+          "Detail 3826-c125-E186500-N2472625",
+          2,
+          7
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472500",
+          0,
+          11
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472500",
+          0,
+          18
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472375",
+          0,
+          37
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472375",
+          0,
+          17
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472500",
+          0,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472375",
+          0,
+          21
+        ]
+      ]
+    },
+    "C6-evidence": {
+      "pose": {
+        "cam": [
+          641,
+          552.7999999998137,
+          200
+        ],
+        "tgt": [
+          641,
+          552.7999999998137,
+          0
+        ],
+        "bounds": [
+          186591,
+          2472502.8,
+          186691,
+          2472602.8
+        ],
+        "ortho": true,
+        "absolute": true
+      },
+      "position": [
+        641,
+        200,
+        -552.7999999998137
+      ],
+      "resolution": [
+        1000,
+        1000
+      ],
+      "projection": [
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        -0.004000800160032006,
+        0,
+        0,
+        0,
+        -1.0004000800160033,
+        1
+      ],
+      "actor": null,
+      "angle": null,
+      "distance": null,
+      "quaternion": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "fov": null,
+      "near": 0.1,
+      "far": 500,
+      "calls": 10,
+      "triangles": 150818,
+      "counts": {},
+      "materials": {},
+      "overview": false,
+      "phase": 18,
+      "lod": [
+        [
+          "Detail 3826-c125-E186500-N2472625",
+          2,
+          7
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472500",
+          0,
+          11
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472500",
+          0,
+          18
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472375",
+          0,
+          37
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472375",
+          0,
+          17
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472500",
+          0,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472375",
+          0,
+          21
+        ]
+      ]
+    },
+    "C6-ids": {
+      "pose": {
+        "cam": [
+          641,
+          552.7999999998137,
+          200
+        ],
+        "tgt": [
+          641,
+          552.7999999998137,
+          0
+        ],
+        "bounds": [
+          186591,
+          2472502.8,
+          186691,
+          2472602.8
+        ],
+        "ortho": true,
+        "absolute": true
+      },
+      "position": [
+        641,
+        200,
+        -552.7999999998137
+      ],
+      "resolution": [
+        1000,
+        1000
+      ],
+      "projection": [
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        -0.004000800160032006,
+        0,
+        0,
+        0,
+        -1.0004000800160033,
+        1
+      ],
+      "actor": null,
+      "angle": null,
+      "distance": null,
+      "quaternion": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "fov": null,
+      "near": 0.1,
+      "far": 500,
+      "calls": 10,
+      "triangles": 150818,
+      "counts": {},
+      "materials": {},
+      "overview": false,
+      "phase": 18,
+      "lod": [
+        [
+          "Detail 3826-c125-E186500-N2472625",
+          2,
+          7
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472500",
+          0,
+          11
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472500",
+          0,
+          18
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472375",
+          0,
+          37
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472375",
+          0,
+          17
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472500",
+          0,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472375",
+          0,
+          21
+        ]
+      ]
+    },
+    "C6-visible": {
+      "pose": {
+        "cam": [
+          641,
+          552.7999999998137,
+          200
+        ],
+        "tgt": [
+          641,
+          552.7999999998137,
+          0
+        ],
+        "bounds": [
+          186591,
+          2472502.8,
+          186691,
+          2472602.8
+        ],
+        "ortho": true,
+        "absolute": true
+      },
+      "position": [
+        641,
+        200,
+        -552.7999999998137
+      ],
+      "resolution": [
+        1000,
+        1000
+      ],
+      "projection": [
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        0.02,
+        0,
+        0,
+        0,
+        0,
+        -0.004000800160032006,
+        0,
+        0,
+        0,
+        -1.0004000800160033,
+        1
+      ],
+      "actor": null,
+      "angle": null,
+      "distance": null,
+      "quaternion": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "fov": null,
+      "near": 0.1,
+      "far": 500,
+      "calls": 10,
+      "triangles": 150818,
+      "counts": {},
+      "materials": {},
+      "overview": false,
+      "phase": 18,
+      "lod": [
+        [
+          "Detail 3826-c125-E186500-N2472625",
+          2,
+          7
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472500",
+          0,
+          11
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472500",
+          0,
+          18
+        ],
+        [
+          "Detail 3826-c125-E186625-N2472375",
+          0,
+          37
+        ],
+        [
+          "Detail 3826-c125-E186500-N2472375",
+          0,
+          17
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472500",
+          0,
+          2
+        ],
+        [
+          "Detail 3826-c125-E186750-N2472375",
+          0,
+          21
+        ]
+      ]
+    },
+    "overviewSettings": {
+      "fog": {
+        "type": "Fog",
+        "name": "",
+        "color": 12704230,
+        "near": 3500,
+        "far": 6500
+      },
+      "lights": [
+        [
+          "HemisphereLight",
+          [
+            0,
+            1,
+            0
+          ],
+          1.17,
+          null
+        ],
+        [
+          "DirectionalLight",
+          [
+            -40,
+            42,
+            26
+          ],
+          2.06,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "autoPosition": [
+        2224.202770293226,
+        1565.7899306689242,
+        1337.8088789433473
+      ],
+      "exposure": 0.95
+    },
+    "C5": {
+      "pose": {
+        "live": true,
+        "overview": true
+      },
+      "position": [
+        2224.202770293226,
+        1565.7899306689242,
+        1337.8088789433473
+      ],
+      "resolution": [
+        1440,
+        900
+      ],
+      "projection": [
+        1.9235522107345335,
+        0,
+        0,
+        0,
+        0,
+        3.077683537175254,
+        0,
+        0,
+        0,
+        0,
+        -1.0003333888981496,
+        -1,
+        0,
+        0,
+        -2.0003333888981496,
+        0
+      ],
+      "actor": null,
+      "angle": null,
+      "distance": null,
+      "quaternion": [
+        -0.25413991577669853,
+        0.33903759857911425,
+        0.09565898901441382,
+        0.9007306854878768
+      ],
+      "fov": 36,
+      "near": 1,
+      "far": 6000,
+      "calls": 72,
+      "triangles": 174898,
+      "counts": {},
+      "materials": {},
+      "overview": true,
+      "phase": 18,
+      "lod": []
+    }
+  },
+  "errors": []
+}

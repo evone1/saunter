@@ -1,0 +1,16 @@
+[
+  {
+    "label": "d2before",
+    "mode": "pilot",
+    "commit": "846b63fcd383a14489ddc2b475edf97551cae4e2",
+    "runtimeTree": "87cedadcfab7cb7dc26d2c89aa875a371794b887",
+    "url": "http://127.0.0.1:5183/?phase04b=tile&phase04c-stream=on&phase04e=on"
+  },
+  {
+    "label": "d2kit",
+    "mode": "pilot",
+    "commit": "1c1476348575c1f6c320742520a703303349807c",
+    "runtimeTree": "5735de20c5602660db65e771c646a7beee0a61f3",
+    "url": "http://127.0.0.1:5183/?phase04b=tile&phase04c-stream=on&phase04e=on&phase04d=pilot"
+  }
+]

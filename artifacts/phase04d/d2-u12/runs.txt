@@ -1,0 +1,7 @@
+release 0
+fallback 0
+sanmin 0
+stream 0
+official 0
+journal 0
+ui 0
