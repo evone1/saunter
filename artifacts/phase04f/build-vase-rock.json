@@ -4,40 +4,50 @@
  "files": {
   "lod0": {
    "path": "data-src/phase04f/models/p04f-vase-rock-lod0.glb",
-   "bytes": 2097896,
-   "sha256": "b369e9986e107e88be66e0a8d1180a5aa0017927634a8fb670be1d18271ee75a",
-   "triangles": 14994
+   "bytes": 4047532,
+   "sha256": "1384f08aae38802a2236e3a5ce48b631a5bc02894daf0c9ab2f46861225db9c0",
+   "triangles": 14046
   },
   "lod1": {
    "path": "data-src/phase04f/models/p04f-vase-rock-lod1.glb",
-   "bytes": 331620,
-   "sha256": "d725b3e08f3049e102f13d9d1117d63766f6b82bfbac4afde7b18b08f6598461",
-   "triangles": 2867
+   "bytes": 482480,
+   "sha256": "42d1ed4b74512ac42084a3464c95fdac25a0750fbb07f89639a55ad68a08faff",
+   "triangles": 2010
   }
  },
  "boundsM": [
-  17.994,
-  11.56,
-  18.776
+  19.409,
+  11.645,
+  18.554
  ],
  "boundsCentre": [
-  0.01,
-  0.007
+  0.007,
+  -0.014
  ],
  "neckInModel": [
-  -0.314,
-  1.38
+  -0.9,
+  1.377
  ],
  "footHeightInModel": 0.7,
  "draws": {
-  "lod0": 2,
-  "lod1": 2
+  "lod0": 3,
+  "lod1": 3
  },
  "texture": {
   "lod0": [
-   1536,
-   1536,
+   2048,
+   2048,
    2
+  ],
+  "leaves": [
+   1024,
+   1024,
+   1
+  ],
+  "canopy": [
+   512,
+   512,
+   1
   ],
   "lod1": [
    512,

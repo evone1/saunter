@@ -52,7 +52,7 @@
 | 04E-R1 | 不依賴影像的基礎：契約 v1.0（回覆 E01–E06）；Schema 與 Gate；足印登記表；匯入、撤回與公開包工具；Mapillary 覆蓋率查詢與驗證地區評估（[覆蓋率](phase-04e-1-imagery-coverage.md)）。**不改執行期與正式資料** | Claude | 成果已由使用者確認（2026-12-19）；**契約待 Codex 回簽 S1–S7，未定版** | 04E-0 | `docs/phase-04e-*.md`、`data-src/phase04e/`、`scripts/phase04e/`、`scripts/phase04/validate.mjs`（只匯出 `checkSchema`）、`artifacts/phase04e/` | — | `claude/phase04e-r1` |
 | 04E-R2 | 技術驗證案例的資料端：同側街面候選比較、人工瀏覽頁、離線標註頁、姿態解算與觀測轉換、建築特徵資料、Mapillary 詢問信、驗收規劃（[文件](phase-04e-2-validation-case.md)）。**不改執行期與正式圖幅** | Claude | **暫停（使用者決定，2026-12-19）**：改以小琉球代表性景點為驗證目標，見 04F-0。工具與資料保留；首選民生西路 4 棟第一次瀏覽未通過 | U-17、U-18 | `docs/phase-04e-2-*.md`、`data-src/phase04e/validation/`、`scripts/phase04e/`、`artifacts/phase04e/candidate-comparison.json` | — | `claude/phase04e-r1` |
 | 04F-0 | 重點景點精準重建＋一般街區程序化的混合策略規劃：221 個 POI 分類（[表](phase-04f-0-poi-table.md)）、首批景點、照片角度、沿用評估與專屬模型方案（[規劃](phase-04f-0-landmark-plan.md)）。**只做規劃，不改執行期** | Claude | **完成（使用者確認，2026-12-20）**；執行期缺口 K1–K6 待 Codex 回覆 | 04E-R1 | `docs/phase-04f-0-*.md`、`data-src/phase04f/`、`scripts/phase04f/`、`artifacts/phase04f/` | — | `claude/phase04f-landmarks` |
-| 04F-1/2 | 花瓶岩＋靈山寺資料準備與離線模型試作：GIS 定位、Commons 照片與授權紀錄、LOD0／LOD1、實景對照、場景預覽與效能（[報告](phase-04f-1-landmark-trial.md)）。**不改執行期** | Claude | 審查中：Asset Gate 通過，等使用者驗收（U-23）與補拍照片（U-22） | 04F-0 | `docs/phase-04f-1-*.md`、`data-src/phase04f/`、`scripts/phase04f/`、`artifacts/phase04f/` | — | `claude/phase04f-landmarks` |
+| 04F-1/2 | 花瓶岩＋靈山寺資料準備與離線模型試作：GIS 定位、Commons 照片與授權紀錄、LOD0／LOD1、實景對照、場景預覽與效能（[V1](phase-04f-1-landmark-trial.md)、[V2 美術精修](phase-04f-2-landmark-v2.md)）。**不改執行期** | Claude | 審查中：V1 輪廓與配置初步通過；V2 已通過 Asset Gate，等使用者驗收（U-23）與補拍照片（U-22） | 04F-0 | `docs/phase-04f-1-*.md`、`docs/phase-04f-2-*.md`、`data-src/phase04f/`、`scripts/phase04f/`、`artifacts/phase04f/` | — | `claude/phase04f-landmarks` |
 | 04F-3 | 地標執行期功能：K1 遠景 LOD1、K2 無建物足印擺放、K3 串流排除已覆寫建物、K6 平台整地與鋪面（[說明](phase-04f-1-landmark-trial.md) §7） | Codex | 待開始：等 Codex 確認 | 04F-1/2 驗收 | `src/scene/` 相關模組 | — | — |
 
 ## 1c. 獨立功能
@@ -86,7 +86,7 @@
 | U-20 | 04E：是否寄出 Mapillary 詢問信（[草稿](phase-04e-2-mapillary-inquiry.md)） | 擱置：隨大稻埕驗證暫停 |
 | U-21 | 04F：POI 分類與混合式方案已確認；首批試作改為花瓶岩＋靈山寺，碧雲寺暫緩；照片採授權相容的 Commons 來源 | **已決定（2026-12-20）**；白燈塔補登仍待決定 |
 | U-22 | 04F：補拍花瓶岩、靈山寺缺少的角度並附授權說明（[清單](phase-04f-1-landmark-trial.md) §8） | 待提供 |
-| U-23 | 04F：驗收花瓶岩、靈山寺模型，並決定階梯顏色以哪個時期為準（[項目](phase-04f-1-landmark-trial.md) §9） | 待決定 |
+| U-23 | 04F：V1 輪廓與主要配置初步通過，階梯採 2022 年淺藍白（**已決定，2026-12-20**）；V2 美術品質驗收（[項目](phase-04f-2-landmark-v2.md) §9） | V2 待驗收 |
 
 ## 3. 已完成
 

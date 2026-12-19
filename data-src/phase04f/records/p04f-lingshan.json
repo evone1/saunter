@@ -68,17 +68,52 @@
         },
         {
           "kind": "manual",
-          "id": "p04-tex-temple-roof-tile-v1",
+          "id": "p04f-v2-wall",
           "license": "project-owned"
         },
         {
           "kind": "manual",
-          "id": "p04-card-painted-beam-v1",
+          "id": "p04f-v2-block",
           "license": "project-owned"
         },
         {
           "kind": "manual",
-          "id": "p04-tex-plaster-warm-v1",
+          "id": "p04f-v2-pave",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-brush",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-tile",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-tile-normal",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-atlas",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-trim",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-parts-color",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-parts-normal",
           "license": "project-owned"
         }
       ],
@@ -98,7 +133,7 @@
         },
         {
           "name": "saunter-phase04f-builders",
-          "version": "1",
+          "version": "2",
           "license": "MIT",
           "outputTerms": "project-owned"
         },
@@ -120,7 +155,11 @@
         "rear five facets",
         "side towers: six sides assumed",
         "base height: 23 m above the plaza from one photo",
-        "platform and court outline"
+        "platform and court outline",
+        "stair heights, steps and landings (only the plan lines are mapped)",
+        "retaining walls, buttresses, coping and rails",
+        "court and yard outline and level",
+        "everything here is unseen in photos except the front rail line"
       ],
       "createdAt": "2026-12-20",
       "createdBy": "claude-code"
@@ -135,19 +174,19 @@
           {
             "path": "data-src/phase04f/models/p04f-lingshan-main-lod1.glb",
             "maxDistanceM": 1500,
-            "triangles": 2622
+            "triangles": 3462
           }
         ]
       },
       "boundsM": [
         43.7,
-        22.43,
-        56.911
+        26.55,
+        57.034
       ],
       "pivot": "bottom-center",
       "forward": "-Z",
-      "triangles": 13048,
-      "bytes": 1411592,
+      "triangles": 20967,
+      "bytes": 4168132,
       "aiEstimatedRegions": [
         "rear and side walls",
         "link building osm:way:701953141 except its roof line",
@@ -171,24 +210,58 @@
           {
             "path": "data-src/phase04f/models/p04f-lingshan-lingxiao-lod1.glb",
             "maxDistanceM": 1500,
-            "triangles": 3574
+            "triangles": 3234
           }
         ]
       },
       "boundsM": [
-        42.317,
-        24.3,
-        20.056
+        42.918,
+        19.65,
+        20.283
       ],
       "pivot": "bottom-center",
       "forward": "-Z",
-      "triangles": 18570,
-      "bytes": 1828612,
+      "triangles": 16502,
+      "bytes": 3270796,
       "aiEstimatedRegions": [
         "rear five facets",
         "side towers: six sides assumed",
         "base height: 23 m above the plaza from one photo",
         "platform and court outline"
+      ],
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-p04f-lingshan",
+      "status": "review",
+      "lodClass": "landmark"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "p04f-lingshan-grounds",
+      "method": "photo-calibrated",
+      "files": {
+        "glb": "data-src/phase04f/models/p04f-lingshan-grounds-lod0.glb",
+        "lod": [
+          {
+            "path": "data-src/phase04f/models/p04f-lingshan-grounds-lod1.glb",
+            "maxDistanceM": 1500,
+            "triangles": 404
+          }
+        ]
+      },
+      "boundsM": [
+        48.715,
+        25.425,
+        73.408
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 2400,
+      "bytes": 1337732,
+      "aiEstimatedRegions": [
+        "stair heights, steps and landings (only the plan lines are mapped)",
+        "retaining walls, buttresses, coping and rails",
+        "court and yard outline and level",
+        "everything here is unseen in photos except the front rail line"
       ],
       "styleProfileId": "painted-coast-v1",
       "provenanceId": "prov-p04f-lingshan",

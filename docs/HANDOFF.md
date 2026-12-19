@@ -12,6 +12,18 @@
 
 ---
 
+## 2026-12-20 Claude：Phase 04F-2 花瓶岩與靈山寺 V2 美術精修
+
+- 分支：`claude/phase04f-landmarks`（未合併）。使用者已初步通過 V1 輪廓與配置，並決定正面階梯採 2022 年淺藍白。
+- 完成：兩處模型重做材質與細節；新增 `p04f-lingshan-grounds`（前後建築間的階梯與擋土牆，高度與材質為推估）。報告：`docs/phase-04f-2-landmark-v2.md`。
+- **未修改 `src/`、GIS、DEM 或正式 Manifest**。
+- 測試：`validate.mjs data-src/phase04f/records` 6 筆、0 阻擋；`validate.mjs` 83 筆、0 阻擋；`test-gate` 92/92；`test-overrides` 12/12；`classify-pois --check`、`scene:check` 通過。未執行：正式建置、vue-tsc、UI QA、手機與串流模式效能。
+- 已知限制：靈山寺 LOD1 合計 7,100 面，超出 6k 規劃目標；寺埕正面 15.9 ms，比 V1 多約 3 ms；花瓶岩 c17 輪廓重疊率由 .908 降為 .874。
+- **給 Codex**：`placement.proposal.v1.json` 升為 revision 2，新增線形整地（`cutOnly` 只降不升）與鋪面貼圖；植栽清除範圍須在每次串流載入後套用。細節見報告 §8。
+- 下一步：使用者驗收 V2（U-23）並補拍照片（U-22）。
+
+---
+
 ## 2026-12-20 Claude：Phase 04F-1／2 花瓶岩與靈山寺模型試作
 
 - 分支：`claude/phase04f-landmarks`（未合併）。使用者已確認 04F-0；首批試作改為花瓶岩＋靈山寺，碧雲寺暫緩。

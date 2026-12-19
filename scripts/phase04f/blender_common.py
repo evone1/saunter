@@ -33,10 +33,10 @@ def triangles(ob):
     ob.data.calc_loop_triangles(); return len(ob.data.loop_triangles)
 
 
-def export(path, obs):
+def export(path, obs, images='JPEG'):
     path.parent.mkdir(parents=True, exist_ok=True); only(*obs)
     bpy.ops.export_scene.gltf(filepath=str(path), export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_texcoords=True, export_normals=True, export_tangents=False,
-                              export_image_format='JPEG', export_image_quality=88, export_animations=False, export_vertex_color='ACTIVE', export_extras=False)
+                              export_image_format=images, export_image_quality=88, export_animations=False, export_vertex_color='ACTIVE', export_extras=False)
     return {'path': path.relative_to(ROOT).as_posix(), 'bytes': path.stat().st_size, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'triangles': sum(triangles(o) for o in obs)}
 
 

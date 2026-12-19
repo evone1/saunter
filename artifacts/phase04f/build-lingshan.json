@@ -5,57 +5,93 @@
    "files": {
     "lod0": {
      "path": "data-src/phase04f/models/p04f-lingshan-main-lod0.glb",
-     "bytes": 1411592,
-     "sha256": "4222ff2913dbac69dfc262af002fcc02dfe6494382e92995f49081ca97bd92a8",
-     "triangles": 13048,
-     "draws": 4
+     "bytes": 4168132,
+     "sha256": "4ed824f7dea9faab1ccef81e1c16f8cdf54d60879e98cb2b7e167596e5738b50",
+     "triangles": 20967,
+     "draws": 7
     },
     "lod1": {
      "path": "data-src/phase04f/models/p04f-lingshan-main-lod1.glb",
-     "bytes": 462760,
-     "sha256": "2a20264b1771b9f86229502e20c05ea8502f9c9482e57f1444607ded2ae6629e",
-     "triangles": 2622,
+     "bytes": 555820,
+     "sha256": "484425c31c75c057b5f4e370b6e8ebeffd90093d253bf20cb48c21c0656f429a",
+     "triangles": 3462,
      "draws": 4
     }
    },
    "originInFrame": [
     -4.85,
-    -3.744,
+    -3.683,
     -1.0
    ],
    "boundsM": [
     43.7,
-    22.43,
-    56.911
+    26.55,
+    57.034
    ]
   },
   "p04f-lingshan-lingxiao": {
    "files": {
     "lod0": {
      "path": "data-src/phase04f/models/p04f-lingshan-lingxiao-lod0.glb",
-     "bytes": 1828612,
-     "sha256": "96fbba613ccf64cedd91f9dc79175bdc2b39ffe88c2f3450736527eeedae21ef",
-     "triangles": 18570,
-     "draws": 4
+     "bytes": 3270796,
+     "sha256": "2aed1798bb6aa90516b656bdfff0bd7d5cd376a913cf7bd29888b01b352162ac",
+     "triangles": 16502,
+     "draws": 6
     },
     "lod1": {
      "path": "data-src/phase04f/models/p04f-lingshan-lingxiao-lod1.glb",
-     "bytes": 538920,
-     "sha256": "9bc2c0c14b48ab51a0999a320e373869180551a0ccd9aaae2670952c78af31b2",
-     "triangles": 3574,
+     "bytes": 581436,
+     "sha256": "b39a117bc6346fb837d693fa93413235d86941090332c5deb2a207959125f9f0",
+     "triangles": 3234,
      "draws": 4
     }
    },
    "originInFrame": [
     -0.6,
-    -46.044,
-    17.0
+    -46.019,
+    21.8
    ],
    "boundsM": [
-    42.317,
-    24.3,
-    20.056
+    42.918,
+    19.65,
+    20.283
    ]
+  },
+  "p04f-lingshan-grounds": {
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/models/p04f-lingshan-grounds-lod0.glb",
+     "bytes": 1337732,
+     "sha256": "e511043b2d8e89748a0ff4d1ff6b9b8a4780e19a229a9ba857fe0310fcb5b268",
+     "triangles": 2400,
+     "draws": 5
+    },
+    "lod1": {
+     "path": "data-src/phase04f/models/p04f-lingshan-grounds-lod1.glb",
+     "bytes": 43436,
+     "sha256": "fbbaa64c832b73d400c6b4d1aca29744eae98a7a1fa33c7d72cf59bb2099c2bb",
+     "triangles": 404,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    1.957,
+    -22.346,
+    3.5
+   ],
+   "boundsM": [
+    48.715,
+    25.425,
+    73.408
+   ],
+   "stairHeightsAbovePlazaM": [
+    5.1,
+    15.6,
+    17.4,
+    23.0
+   ],
+   "courtM": 23.0,
+   "yardM": 9.6
   }
  }
 }

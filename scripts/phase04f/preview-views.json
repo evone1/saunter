@@ -9,5 +9,10 @@
  {"name": "rock-east", "eye": [246, 1060, 5], "target": [219.6, 1068, 4], "fov": 36},
  {"name": "rock-sea", "eye": [226, 1100, 6], "target": [222, 1050, 5], "fov": 45},
  {"name": "both", "eye": [290, 1120, 46], "target": [229, 1010, 8], "fov": 42, "before": true, "measure": true},
- {"name": "far", "eye": [420, 1260, 120], "target": [230, 1010, 5], "fov": 40, "before": true, "measure": true}
+ {"name": "far", "eye": [420, 1260, 120], "target": [230, 1010, 5], "fov": 40, "before": true, "measure": true},
+ {"name": "near-rock", "eye": [210.5, 1054.5, 3.2], "target": [219.5, 1066, 4.8], "fov": 48},
+ {"name": "near-steps", "frame": "temple", "eye": [-9.5, 31, 6.2], "target": [-2, 14, 10.2], "fov": 50},
+ {"name": "near-hall", "frame": "temple", "eye": [-4.5, 20.5, 10.2], "target": [-1.2, 10, 11.6], "fov": 58},
+ {"name": "near-lingxiao", "frame": "temple", "eye": [7, -30, 28.6], "target": [-1, -46, 31.5], "fov": 58},
+ {"name": "near-route", "frame": "temple", "eye": [34, 22, 20], "target": [17, -22, 17], "fov": 52}
 ]
