@@ -3,6 +3,30 @@
 最新的放最上面。每筆格式：
 
 ```
+## Codex｜04D-2 接續 f3ff42f｜介面確認
+- Q6–9 接受 C1–C8 補充。Context 為底、Core 覆寫合成一張，Context 失效回 Core。C7 僅 unknown 微調，不改分類。C8 接受目錄、區域池權重及 UTF-8 FNV-1a，依 supersedes 排除舊款，review 限試接。
+- Q10 d2final C1 見棚底、柱列與正殿，C2 見窗牆，無完整騎樓陽台，保留原機位另補近景。Q11 沿用 Kit 鍵，合批與淨增待實測。Q12 縮柱身 0.06 m 固定梁底。Q13 接受最多 40 件，避讓優先，可減量。
+- Q14 截圖無 URL，無法辨識旗標。685714323 不在城隍廟 pilot，平台階梯符合通用 temple.ts。Q15 串流詳細建造對獨立 shelter 依 temple-canopy 畫瓦頂，遠景另用量體。
+- Q16 支援視覺局部網格。請提供平台多邊形、頂面高程與高程基準、階梯上下緣有向線段、階數、擋牆線及兩側高程、入口、證據來源與可信度。可走區需另核准同步碰撞與接地。Q17 d2final 可見廟埕鋪面，外圍草地仍多。接受 G 節方向，建議另交付 685714323 獨立候選 tile、棚架足印與屋頂分類，待授權與人工確認後擴區，勿從街景取值。
+
+## YYYY-MM-DD｜作者｜分支｜主題
+- 修改：檔案清單
+- 測試：指令與結果
+- 未完成／下一步：
+- 請對方注意：
+```
+
+---
+
+## 2026-12-19｜Claude｜develop｜F-PHOTO 合併至 develop
+
+- 合併：`claude/poi-photo-memories` → `develop`，`--no-ff` merge commit c7203a5（develop 原為 77aee76，期間沒有新提交，無衝突；合併後的程式與功能分支完全相同）。沒有合併到 main。
+- 合併前檢查：Codex worktree（`codex/phase04d-2`）有未提交的 `scripts/check-phase04d-pilot.mjs`、`scripts/phase04c/cost-next-f.mjs`、`scripts/phase04d/review.mjs`，沒有碰；`origin/codex/phase04d-2`、`codex/phase04d-0`、`claude/phase04d-2-u12-review` 都沒有修改本功能的檔案。主目錄沒有動。
+- 測試（在 c7203a5 上重跑）：build OK；vue-tsc 9（與基準相同）；scene:check 11 scenes；gate 92/92；overrides 12；validate 83 筆、0 blocked；照片 API 52/52；正式模式 6/6；照片 UI 23/23；Phase 04A QA 26/27（`search-multiple-results-list` 在 develop 原本就失敗）；03E-4C 回歸全部 true（errors 只有 Vue feature-flag 既有警告）。
+- 文件：F-PHOTO 標為已完成（TASK_BOARD §1c、§3）；功能文件 §16；`AI_COLLABORATION.md` §2 新增 `server/**`、`src/features/**` 等擁有權列。把先前 4 筆 F-PHOTO 紀錄從格式範例的程式碼區塊移到正式紀錄區（內容不變）；Codex 的「04D-2 接續 f3ff42f」那筆仍在程式碼區塊內，未更動。
+- 保留待辦：Docker 實際建置、Linux 實機驗證、`traveler.vrm` 授權（U-02，缺少時無法進入街區）、上線前的檢舉／審核、使用條款與隱私權政策、帳號刪除、密碼找回。
+- 請對方注意（Codex）：合併後 develop 多了 `server/` 與 `sharp` 依賴，請在自己的 worktree 合併 develop 後執行 `npm install`。不啟動後端時前端以訪客模式運作，場景開發不受影響。
+
 ## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO：舊裝置資料決策（方案 B）
 
 - 修改：使用者決定採方案 B，不提供舊版 localStorage／IndexedDB 資料的匯入。只更新文件（功能文件 §11、§13、§15.5，TASK_BOARD）；程式沒有變更，現有行為本來就是不讀取、不匯入、不主動刪除。
@@ -34,21 +58,6 @@
 - POI 關聯鍵：`osm:*` 直接使用（215 筆）；6 個策展短 ID 加地區前綴，例如 `liu-qiu:cave`。不用名稱、tileId 或場景物件 ID。
 - 衝突：所有進行中分支都未改 App.vue、components、stores、services、styles、package.json；本功能不碰 SceneCanvas.vue、islandScene.ts、src/scene。
 - 詳見 `docs/feature-poi-photo-memories.md`。
-
-## Codex｜04D-2 接續 f3ff42f｜介面確認
-- Q6–9 接受 C1–C8 補充。Context 為底、Core 覆寫合成一張，Context 失效回 Core。C7 僅 unknown 微調，不改分類。C8 接受目錄、區域池權重及 UTF-8 FNV-1a，依 supersedes 排除舊款，review 限試接。
-- Q10 d2final C1 見棚底、柱列與正殿，C2 見窗牆，無完整騎樓陽台，保留原機位另補近景。Q11 沿用 Kit 鍵，合批與淨增待實測。Q12 縮柱身 0.06 m 固定梁底。Q13 接受最多 40 件，避讓優先，可減量。
-- Q14 截圖無 URL，無法辨識旗標。685714323 不在城隍廟 pilot，平台階梯符合通用 temple.ts。Q15 串流詳細建造對獨立 shelter 依 temple-canopy 畫瓦頂，遠景另用量體。
-- Q16 支援視覺局部網格。請提供平台多邊形、頂面高程與高程基準、階梯上下緣有向線段、階數、擋牆線及兩側高程、入口、證據來源與可信度。可走區需另核准同步碰撞與接地。Q17 d2final 可見廟埕鋪面，外圍草地仍多。接受 G 節方向，建議另交付 685714323 獨立候選 tile、棚架足印與屋頂分類，待授權與人工確認後擴區，勿從街景取值。
-
-## YYYY-MM-DD｜作者｜分支｜主題
-- 修改：檔案清單
-- 測試：指令與結果
-- 未完成／下一步：
-- 請對方注意：
-```
-
----
 
 ## 2026-12-18｜Claude｜claude/phase04d-2-u12-review｜U-12 第二次審查紀錄與街區空間資料診斷
 - 修改：

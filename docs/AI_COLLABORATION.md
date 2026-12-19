@@ -30,6 +30,7 @@
 | GIS 原始資料 | `src/data/geography/*.json`、`public/assets/scenes/**`、DEM | 雙方唯讀 | 只能用 `npm run data:liuqiu` 或 `scene:generate` 重產，且需事先在 TASK_BOARD 取得同意 |
 | Blender、資產打包 | `scripts/build-*-props.py`、`scripts/pack-scene-asset.mjs`、`scripts/prepare-*.py`、`public/assets/models/**` | Codex | 新資產都要過 Asset Gate |
 | 04D 街區模組（例外） | `data-src/phase04d/modules/**`、`scripts/phase04d/build_street_modules.py`、`public/assets/modules/phase04d/**` | Claude | 依 Codex 896e633（2026-12-18）要求「Claude 保有資料、Gate、產線和模組規格，請提供 Gate 合格且含 Anchor 的正式 GLB」。只限這些路徑；其他 Blender 產製與 `public/assets/models/**` 仍屬 Codex。Codex 負責接入建造器，不改模組檔 |
+| 後端與帳號、照片功能 | `server/**`、`src/features/**`、`scripts/poi-photos/**`、`Dockerfile`、`.dockerignore`、`.env.example` | Claude | F-PHOTO（2026-12-19 合併）。資料存取與儲存經 repository／storage 層，其他功能要共用帳號或後端時先在 TASK_BOARD 登記 |
 | 擷圖、效能、回歸腳本 | `scripts/capture-*`、`benchmark-*`、`check-*`、`scripts/phase04a/*`、`scripts/phase04b/{capture,benchmark,poses}.mjs` | 擁有該階段者；共用 | |
 | 文件 | `docs/**`、`README.md`、`CLAUDE.md` | Claude | Codex 寫自己的 Phase 文件，並更新 TASK_BOARD／HANDOFF |
 | Codex 規範 | `AGENTS.md` | Codex 可修改自身工作細節；分工條款改動需雙方同意 | |

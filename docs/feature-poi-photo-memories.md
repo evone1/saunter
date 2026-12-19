@@ -3,7 +3,7 @@
 - 任務 ID：F-PHOTO（TASK_BOARD §1c）；使用者決策：U-13（2026-12-19）
 - 擁有者：Claude Code
 - 分支／Worktree：`claude/poi-photo-memories`（從 `origin/develop` 77aee76 建立）／`c:\dev\saunter-worktrees\claude-poi-photos`
-- 狀態：**Phase 0–4 完成；人工驗收後第 2 輪修正完成（§15）；舊資料處理已決策為方案 B；等待最後一次人工驗收**；未合併到 develop 或 main
+- 狀態：**已完成**。人工驗收通過，2026-12-19 合併至 `develop`（merge commit c7203a5，§16）；未合併 main。部署與上線前待辦見 §11、[deployment.md](deployment.md)
 - 部署：見 [deployment.md](deployment.md)
 
 這份文件記錄本功能的設計、實作、API、資料模型與實際測試結果。這是 Saunter 第一個後端與帳號系統，§5 說明之後其他功能（足跡、筆記、旅程）可以怎麼共用。
@@ -267,9 +267,9 @@ config.mjs：唯一讀取環境變數的地方
 
 ## 13. 合併與整合建議
 
-1. 使用者先在本機用 §14 的步驟試用，確認介面與文案。
-2. 開 PR `claude/poi-photo-memories` → `develop`，請 Codex 審查 `App.vue` 的 3 處插入點，以及 `poi-paused` 的改動對角色控制的影響。
-3. 合併後在 `AI_COLLABORATION.md` 的模組所有權表加入 `server/**`（Claude）與 `src/features/**`（Claude）。
+1. ~~使用者先在本機試用~~：人工驗收已通過。
+2. ~~合併至 develop~~：已完成（§16，直接 `--no-ff` 合併，未經 PR）。仍建議 Codex 審查 `App.vue` 的 3 處插入點，以及 `poi-paused` 的改動對角色控制的影響。
+3. ~~合併後在 `AI_COLLABORATION.md` 的模組所有權表加入~~（已加入） `server/**`（Claude）與 `src/features/**`（Claude）。
 4. 部署前先處理 §11 第 1–3 項，再依 [deployment.md](deployment.md) 選擇平台。
 5. 第 2 輪已讓足跡、拼圖、收藏、筆記、旅程與頭貼跟著帳號（§15）。舊的裝置資料依使用者決定（方案 B）不遷移。
 
@@ -344,3 +344,29 @@ npx vite --host 127.0.0.1 --port 5190 --strictPort   # 另開終端；/api 會 p
 
 沒有驗證：Docker 建置、Linux 實機、真實手機（與第 1 輪相同）；Phase 04A 測試腳本的 localStorage seed 對訪客不再生效，該腳本本輪仍為 26/27，未修改。
 
+## 16. 合併至 develop（2026-12-19）
+
+- 使用者完成最後一次人工驗收後，`claude/poi-photo-memories` 以 `--no-ff` 合併到 `develop`：**merge commit c7203a5**（parent：develop 77aee76 與功能分支 dbeceb4）。develop 這段期間沒有新提交，沒有衝突，合併結果的程式與功能分支完全相同。**沒有合併到 main。**
+- 合併前檢查：Codex worktree（`codex/phase04d-2`）有 3 個未提交的腳本修改，沒有碰；其他分支（`origin/codex/phase04d-2`、`codex/phase04d-0`、`claude/phase04d-2-u12-review`）都沒有修改本功能的檔案。主目錄的本機 develop 沒有動。
+
+### 16.1 合併後測試（在 c7203a5 上實際執行）
+
+| 項目 | 結果 |
+|---|---|
+| `npm run build` | 成功 |
+| vue-tsc（`scripts/phase04a/tsconfig.json`） | 9 個錯誤，與基準相同 |
+| `npm run scene:check` | 11 scenes |
+| Asset Gate／overrides／validate | 92/92、12、83 筆 0 blocked |
+| `scripts/poi-photos/test-api.mjs` | 52/52 |
+| `scripts/poi-photos/test-production.mjs` | 6/6 |
+| `scripts/poi-photos/qa-ui.mjs`（Vite 5196、API 5197、CDP 9312） | 23/23 |
+| `scripts/phase04a/qa-ui.mjs` | 26/27，失敗的 `search-multiple-results-list` 在 develop 原本就失敗 |
+| `scripts/phase04a/regress-phase03e4c.mjs` | globe、11 tiles、13 transitions、VRM、overviewAndWalk、reefAndPort、resourcePass 全部 true；errors 只有 Vue feature-flag 既有警告 |
+
+未驗證（與前幾輪相同）：Docker 實際建置、Linux 實機、真實手機與相機照片（含 HEIC）。
+
+### 16.2 保留的待辦
+
+1. Docker 實際建置與 Linux 實機驗證（[deployment.md](deployment.md)）。
+2. `traveler.vrm` 授權：不可散布，公開部署時缺少它就無法進入街區（U-02，§11 第 1 項）。
+3. 正式上線前：公開照片的檢舉與審核、使用條款與隱私權政策、帳號刪除（連同照片）、密碼找回（§11 第 2、3 項）。
