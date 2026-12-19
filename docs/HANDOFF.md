@@ -12,6 +12,14 @@
 
 ---
 
+## 2026-12-19｜Claude｜claude/street-evidence-reconstruction-plan｜04E-0 場景重建方向調查
+
+- 起因：使用者指示暫停 Phase 04D 後續擴展，重新確認目標是「依真實街景重建，再轉為日系手繪風格」，而不是 GIS 位置加通用規則配置素材。
+- 修改：只新增 `docs/phase-04e-0-street-evidence-reconstruction-plan.md`，並更新 TASK_BOARD（04E-0、U-14、04D 擴展暫停註記）。沒有改程式、資料、契約或圖幅，沒有合併。
+- 結論：(1) 外觀除足跡、類型、面狀植被外，全是規則加 `stableNoise`／`rng(hashKey)` 的固定亂數；OSM 1,868 棟中只有 1 棟有樓層、2 棟有屋頂形狀，`barrier` 與單棵樹 0 筆。(2) `StreetImageRecord`／`CameraPose`／`SemanticObservation`／`SceneObject` schema 與執行期 `appearancePath` 早已存在，但資料 0 筆；04A 的「精度 B」從未執行。(3) 建議以結構化重建為主幹：拍攝 → 定位 → 立面對應 → 人工標註（之後才是 AI）→ 逐棟外觀 → 模組組裝 → 同視角比對。
+- 請對方注意（Codex）：04D 圖幅擴展與模組池擴充暫停；04D-2 執行期整合是否繼續待 U-14 第 6 項。若繼續，語意地表與觀測重建不衝突，但「依模組池自動配置」不宜再作為最終驗收標準。R5 以後需要 Codex 處理依圖塊打包逐棟外觀與同視角渲染比對。
+- 下一步：等使用者回覆 U-14。R1（證據等級統一、匯入工具、全島證據覆蓋率報表）不需要影像，可在決策後先做。
+
 ## 2026-12-19｜Codex｜codex/phase04d-2｜示範區待人工確認
 - [試接報告](https://github.com/evone1/saunter/blob/b8dac96/docs/phase-04d-2-runtime-report.md)與證據 b8dac96，程式 d7ebf41，已合入 25dd470 並 npm install，未改 F-PHOTO。只交接文件，解除 islandScene.ts 鎖。正式預設不變。
 - 修改 streaming、phase04b、islandScene、review 與測試。Core 覆蓋 Context，C7 中性色提示，C8 雜湊固定 20 款，實際命中 17 款。Q11 右區 131,146 面（相對 d2-check +54,178）、16 批、Worker 248.3 ms。尚未命中供桌、香爐、曬衣架，故未證明所有組合都可守住 16 批。城隍廟 recipe 未開香爐。
