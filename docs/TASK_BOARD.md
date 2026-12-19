@@ -1,5 +1,7 @@
 # Saunter 任務看板
 
+- 審查中｜Codex codex/cape01｜01 落日海岬場景、日照、預報與面板已接入。共用鎖釋放，待補實拍核對及完整路線回歸。
+
 - 狀態：`待辦`／`可開始`／`進行中`／`審查中`／`完成`／`擱置`。
 - 擁有者：Claude（Claude Code）、Codex、使用者。
 - **協調狀態以 `origin/develop` 上的本檔為準**（`docs/AI_COLLABORATION.md` §8）。
