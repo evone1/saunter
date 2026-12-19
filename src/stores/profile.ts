@@ -1,35 +1,28 @@
-// Local traveller profile: one shared source for the top-bar avatar, the user
-// menu, the boarding-pass loader and the journal. There is no account system:
-// the name lives in localStorage, the avatar (already resized to 256×256) in
-// IndexedDB. Nothing here pretends to sync anywhere.
+// Traveller profile (旅人名稱 + 頭貼): one shared source for the top-bar avatar,
+// the user menu, the boarding-pass loader and the journal. Scoped like the
+// exploration record (stores/travelState.ts):
+//   guest     – this tab's sessionStorage only (the avatar as a small data URL)
+//   signed in – the account profile on the server (GET/PATCH /api/me/profile,
+//               PUT/DELETE /api/me/avatar); the avatar is fetched into an
+//               object URL that is revoked when the account changes.
+// The pre-account profile in localStorage "saunter.profile.v1" and IndexedDB
+// "saunter-profile" is neither read nor deleted.
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { api, apiUrl, uploadForm } from '../services/api'
+import { useAuthStore } from './auth'
 
-const NAME_KEY='saunter.profile.v1'
-const DB='saunter-profile',STORE='files',AVATAR_KEY='avatar'
+const GUEST_KEY='saunter.guest.profile.v1'
 export const AVATAR_TYPES=['image/png','image/jpeg','image/webp']
 export const AVATAR_MAX_BYTES=8*1024*1024
 const AVATAR_SIZE=256
 export const DEFAULT_TRAVELER='旅人'
+type RemoteProfile={travelerName:string;avatarUrl:string|null}
 
-function openDb():Promise<IDBDatabase>{
-  return new Promise((resolve,reject)=>{
-    if(typeof indexedDB==='undefined'){reject(new Error('此瀏覽器不支援 IndexedDB'));return}
-    const request=indexedDB.open(DB,1)
-    request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(STORE))request.result.createObjectStore(STORE)}
-    request.onsuccess=()=>resolve(request.result)
-    request.onerror=()=>reject(request.error)
-  })
-}
-async function idb<T>(mode:IDBTransactionMode,run:(store:IDBObjectStore)=>IDBRequest):Promise<T>{
-  const db=await openDb()
-  try{
-    return await new Promise<T>((resolve,reject)=>{
-      const tx=db.transaction(STORE,mode),request=run(tx.objectStore(STORE))
-      tx.oncomplete=()=>resolve(request.result as T)
-      tx.onerror=tx.onabort=()=>reject(tx.error??request.error)
-    })
-  }finally{db.close()}
+const blobToDataUrl=(blob:Blob)=>new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})
+function readGuest():{name:string;avatar:string}{
+  try{const saved=JSON.parse(sessionStorage.getItem(GUEST_KEY)||'{}');return{name:typeof saved.name==='string'?saved.name.slice(0,24):'',avatar:typeof saved.avatar==='string'&&saved.avatar.startsWith('data:image/')?saved.avatar:''}}
+  catch{return{name:'',avatar:''}}
 }
 
 /** Checks type and size, then center-crops and scales the image to 256×256. */
@@ -55,36 +48,60 @@ export async function prepareAvatar(file:File):Promise<Blob>{
 }
 
 export const useProfileStore=defineStore('profile',()=>{
+  const auth=useAuthStore()
   const name=ref('')
   const avatarUrl=ref('')
   const ready=ref(false)
+  let objectUrl='',token=0
 
-  try{const saved=JSON.parse(localStorage.getItem(NAME_KEY)||'{}');if(typeof saved.name==='string')name.value=saved.name.slice(0,24)}catch{/* keep default */}
+  const fallbackName=computed(()=>auth.user?.displayName||DEFAULT_TRAVELER)
+  const displayName=computed(()=>name.value.trim()||fallbackName.value)
+  /** Initial shown without an avatar: the name's first character, else the brand "S". */
+  const initial=computed(()=>{const text=name.value.trim()||auth.user?.displayName||'';return text?Array.from(text)[0].toUpperCase():'S'})
 
-  const displayName=computed(()=>name.value.trim()||DEFAULT_TRAVELER)
-  /** Initial shown without an avatar: the custom name's first character, else the brand "S". */
-  const initial=computed(()=>name.value.trim()?Array.from(name.value.trim())[0].toUpperCase():'S')
-
-  function setAvatarBlob(blob:Blob|null){
-    if(avatarUrl.value)URL.revokeObjectURL(avatarUrl.value)
-    avatarUrl.value=blob?URL.createObjectURL(blob):''
+  function setAvatar(url:string,isObjectUrl=false){
+    if(objectUrl)URL.revokeObjectURL(objectUrl)
+    objectUrl=isObjectUrl?url:''
+    avatarUrl.value=url
   }
-  async function load(){
-    try{const blob=await idb<Blob|undefined>('readonly',store=>store.get(AVATAR_KEY));if(blob instanceof Blob)setAvatarBlob(blob)}
-    catch(error){console.warn('[Saunter] profile avatar unavailable',error)}
-    finally{ready.value=true}
+  async function fetchAvatar(url:string|null,current:number){
+    if(!url){setAvatar('');return}
+    const res=await fetch(apiUrl(url),{credentials:'include',cache:'no-store'})
+    if(!res.ok)throw new Error(`avatar ${res.status}`)
+    const blob=await res.blob()
+    if(current===token)setAvatar(URL.createObjectURL(blob),true)
+  }
+  async function load(scope:string){
+    const current=++token
+    name.value='';setAvatar('');ready.value=false
+    if(scope==='pending')return
+    if(scope==='guest'){const guest=readGuest();name.value=guest.name;setAvatar(guest.avatar);ready.value=true;return}
+    try{
+      const remote=await api<RemoteProfile>('/api/me/profile')
+      if(current!==token)return
+      name.value=remote.travelerName
+      await fetchAvatar(remote.avatarUrl,current)
+    }catch(error){console.warn('[Saunter] account profile unavailable',error)}
+    finally{if(current===token)ready.value=true}
   }
   /** Saves both fields; `avatar` undefined keeps the current one, null removes it. */
   async function save(next:{name:string;avatar?:Blob|null}){
     const clean=next.name.trim().slice(0,24)
-    if(next.avatar!==undefined){
-      if(next.avatar)await idb('readwrite',store=>store.put(next.avatar,AVATAR_KEY))
-      else await idb('readwrite',store=>store.delete(AVATAR_KEY))
-      setAvatarBlob(next.avatar)
+    if(!auth.user){
+      const guest=readGuest()
+      const avatar=next.avatar===undefined?guest.avatar:next.avatar?await blobToDataUrl(next.avatar):''
+      sessionStorage.setItem(GUEST_KEY,JSON.stringify({name:clean,avatar}))
+      name.value=clean;setAvatar(avatar)
+      return
     }
-    name.value=clean
-    localStorage.setItem(NAME_KEY,JSON.stringify({name:clean}))
+    const current=token
+    let remote=await api<RemoteProfile>('/api/me/profile',{method:'PATCH',json:{travelerName:clean}})
+    if(next.avatar){const form=new FormData();form.append('file',next.avatar,'avatar.webp');remote=await uploadForm<RemoteProfile>('/api/me/avatar',form,{method:'PUT'})}
+    else if(next.avatar===null)remote=await api<RemoteProfile>('/api/me/avatar',{method:'DELETE'})
+    if(current!==token)return
+    name.value=remote.travelerName
+    if(next.avatar!==undefined)await fetchAvatar(remote.avatarUrl,current)
   }
-  void load()
-  return {name,avatarUrl,ready,displayName,initial,save,hasAvatar:computed(()=>!!avatarUrl.value)}
+  watch(()=>auth.ready?(auth.user?.id??'guest'):'pending',scope=>{void load(scope)},{immediate:true})
+  return {name,avatarUrl,ready,displayName,initial,save,signedIn:computed(()=>!!auth.user),hasAvatar:computed(()=>!!avatarUrl.value)}
 })

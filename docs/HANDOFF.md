@@ -18,6 +18,47 @@
 
 ---
 
+## 2026-12-19｜Claude｜develop｜F-PHOTO 合併至 develop
+
+- 合併：`claude/poi-photo-memories` → `develop`，`--no-ff` merge commit c7203a5（develop 原為 77aee76，期間沒有新提交，無衝突；合併後的程式與功能分支完全相同）。沒有合併到 main。
+- 合併前檢查：Codex worktree（`codex/phase04d-2`）有未提交的 `scripts/check-phase04d-pilot.mjs`、`scripts/phase04c/cost-next-f.mjs`、`scripts/phase04d/review.mjs`，沒有碰；`origin/codex/phase04d-2`、`codex/phase04d-0`、`claude/phase04d-2-u12-review` 都沒有修改本功能的檔案。主目錄沒有動。
+- 測試（在 c7203a5 上重跑）：build OK；vue-tsc 9（與基準相同）；scene:check 11 scenes；gate 92/92；overrides 12；validate 83 筆、0 blocked；照片 API 52/52；正式模式 6/6；照片 UI 23/23；Phase 04A QA 26/27（`search-multiple-results-list` 在 develop 原本就失敗）；03E-4C 回歸全部 true（errors 只有 Vue feature-flag 既有警告）。
+- 文件：F-PHOTO 標為已完成（TASK_BOARD §1c、§3）；功能文件 §16；`AI_COLLABORATION.md` §2 新增 `server/**`、`src/features/**` 等擁有權列。把先前 4 筆 F-PHOTO 紀錄從格式範例的程式碼區塊移到正式紀錄區（內容不變）；Codex 的「04D-2 接續 f3ff42f」那筆仍在程式碼區塊內，未更動。
+- 保留待辦：Docker 實際建置、Linux 實機驗證、`traveler.vrm` 授權（U-02，缺少時無法進入街區）、上線前的檢舉／審核、使用條款與隱私權政策、帳號刪除、密碼找回。
+- 請對方注意（Codex）：合併後 develop 多了 `server/` 與 `sharp` 依賴，請在自己的 worktree 合併 develop 後執行 `npm install`。不啟動後端時前端以訪客模式運作，場景開發不受影響。
+
+## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO：舊裝置資料決策（方案 B）
+
+- 修改：使用者決定採方案 B，不提供舊版 localStorage／IndexedDB 資料的匯入。只更新文件（功能文件 §11、§13、§15.5，TASK_BOARD）；程式沒有變更，現有行為本來就是不讀取、不匯入、不主動刪除。
+- 狀態：分支與 origin 一致；develop 沒有新提交，無需同步。未合併，等待最後一次人工驗收。
+
+## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO 第 2 輪：帳號資料隔離、景點卡片與旅行冊整理
+
+- 修改：探索紀錄（足跡、拼圖、上次造訪、收藏、筆記、旅程）與旅人名稱、頭貼改為依帳號切換。訪客存在分頁 sessionStorage（`saunter.guest.*`，關閉分頁即消失），登入者存在伺服器（migration 002：`user_travel_state`、`user_profiles`；`/api/me/travel-state`、`/api/me/profile`、`/api/me/avatar`）。新的 `src/stores/travelState.ts` 取代 App.vue 直接讀寫 localStorage；`profile.ts` 改為依帳號切換。舊的 localStorage `saunter.v1`／`saunter.profile.v1` 與 IndexedDB 不讀、不改、不刪（是否匯入見功能文件 §15.5，需使用者決定）。
+- 多分頁：PUT 帶 revision，409 時三方合併；過期分頁防護：請求帶 `X-Saunter-Account`，與 session 不符回 409 `account_changed`。
+- 介面：景點卡片改為單排縮圖＋＋圖示＋完整相簿、加入旅程一行、筆記預設收合；1440×900 卡片 489 px（原 685 px）、1280×720 不超出視窗。旅行冊照片頁籤沿用 `.place-group-toggle`／`.saved-item`；移除頭像列與 footer；只顯示照片數量，達 `SAUNTER_PHOTO_QUOTA_WARN_PERCENT`（預設 90%）才提示容量。選單「登出」。新樣式在 `src/styles/poi-photo-memories.css`，未改 `ui-refinement.css`。
+- 測試：API 52/52、正式模式 6/6、UI 23/23、vue-tsc 9（與基準相同）、build 成功、Phase 04A QA 26/27（唯一失敗在 develop 也失敗）、03E-4C 全部通過、scene:check／gate／overrides／validate 通過。
+- 請對方注意：`TripPicker.vue` 新增可選的 `placeholder`／`status` prop（不傳時行為不變）。Phase 04A 測試腳本以 localStorage seed 設定「上次造訪」，訪客已不讀這個值；本輪結果仍為 26/27，腳本未修改。
+- 未完成：Docker 建置、Linux 實機（同第 1 輪）。未合併；等使用者確認。
+
+## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO Phase 1–4：景點照片與第一個後端
+
+- 後端 `server/`：Node 24 http＋`node:sqlite`＋本機儲存＋`sharp`（新依賴，U-13 同意）。分層為 config／db（migration）／repositories／storage／services／http。帳號只有帳號名稱與密碼（scrypt），使用 HttpOnly session Cookie（DB 只存 HMAC），寫入請求必須帶 `X-Saunter-Request: 1` 並通過 Origin 檢查。
+- 照片：重新編碼為 WebP（大圖 2048、縮圖 480），移除所有 metadata；私人照片與縮圖每次請求都檢查權限並設 `no-store`；公開照片設 `no-cache`＋ETag，改私人後立即 404。照片以 `poi_key` 關聯：`osm:*` 直接使用，策展 ID 加 `regionId:` 前綴；`poi-alias.mjs` 處理 OSM ID 變動。
+- 前端：`src/features/poiPhotos/`、`src/features/account/`、`src/stores/auth.ts`、`src/services/api.ts`。`App.vue` 只有 3 處插入（景點卡片區塊、旅行冊第 5 個頁籤、帳號對話框），`poi-paused` 加上 `!!auth.dialog`。`ProfileMenu.vue` 加入登入／登出選項。localStorage／IndexedDB 完全沒有更動。
+- 開發：`npm run server`（5191）；Vite 的 `/api` proxy 到 `SAUNTER_API_PROXY`（預設 5191）。沒有後端時前端照常運作（照片區塊顯示錯誤與重試）。
+- 測試：`scripts/poi-photos/test-api.mjs` 41/41、`test-production.mjs` 6/6、`qa-ui.mjs` 17/17（CDP 9312、Vite 5192）。既有 Phase 04A QA 本功能 21/27 兩輪，develop baseline 20/27 兩輪，失敗項目都在 baseline 的失敗集合內；03E-4C 結果相同。vue-tsc 9 個錯誤，與 baseline 相同。
+- **給 Codex**：請審查 `App.vue` 的 `poi-paused` 改動（帳號對話框開啟時暫停場景）。實測發現：缺少 `traveler.vrm` 時進入任何街區都會在第 4 階段失敗（`docs/deployment.md` §9），公開部署前需要處理。
+- 未驗證：docker build（本機無 Docker）、Linux 實機。未合併；等使用者確認。
+
+## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO Phase 0：景點照片功能現況調查
+
+- 新 worktree `c:\dev\saunter-worktrees\claude-poi-photos`，從 origin/develop 77aee76 建立。
+- 結論：專案沒有後端、帳號、資料庫、伺服器檔案儲存與部署設定，無法在現況下做跨使用者照片與後端權限；Phase 1 起暫停，等 U-13。
+- POI 關聯鍵：`osm:*` 直接使用（215 筆）；6 個策展短 ID 加地區前綴，例如 `liu-qiu:cave`。不用名稱、tileId 或場景物件 ID。
+- 衝突：所有進行中分支都未改 App.vue、components、stores、services、styles、package.json；本功能不碰 SceneCanvas.vue、islandScene.ts、src/scene。
+- 詳見 `docs/feature-poi-photo-memories.md`。
+
 ## 2026-12-18｜Claude｜claude/phase04d-2-u12-review｜U-12 第二次審查紀錄與街區空間資料診斷
 - 修改：
   - `docs/phase-04d-2-u12-review-and-site-gap.md`（新）

@@ -1,0 +1,25 @@
+{
+  "globe": true,
+  "tiles": [
+    "3826-E183000-N2469000",
+    "3826-E183000-N2470000",
+    "3826-E184000-N2469000",
+    "3826-E184000-N2470000",
+    "3826-E184000-N2471000",
+    "3826-E184000-N2472000",
+    "3826-E185000-N2470000",
+    "3826-E185000-N2471000",
+    "3826-E185000-N2472000",
+    "3826-E186000-N2471000",
+    "3826-E186000-N2472000"
+  ],
+  "transitions": 13,
+  "VRM": true,
+  "overviewAndWalk": true,
+  "reefAndPort": true,
+  "resourcePass": true,
+  "errors": [
+    "Feature flag __VUE_PROD_HYDRATION_MISMATCH_DETAILS__ is not explicitly defined. You are running the esm-bundler build of Vue, which expects these compile-time feature flags to be globally injected via the bundler config in order to get better tree-shaking in the production bundle.\n\nFor more details, see https://link.vuejs.org/feature-flags.",
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ]
+}

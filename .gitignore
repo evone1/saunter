@@ -28,6 +28,12 @@ desktop.ini
 .claude/worktrees/
 .vscode/*
 !.vscode/extensions.json
+# Backend runtime data: SQLite database, user photos, backups (docs/feature-poi-photo-memories.md)
+.data/
+*.db
+*.db-wal
+*.db-shm
+saunter-backup-*/
 
 # C. Python environments, AI model weights, browser profiles -----------------
 .venv/

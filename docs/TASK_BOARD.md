@@ -46,6 +46,12 @@
 | 04D-2d | U-12 第二次審查紀錄（幾何通過、狀態維持 `review`）；面數估算口徑更正；使用者截圖的資料端位置診斷（推估為 `osm:way:685714323` 一帶，不是示範區城隍廟）；資料與 recipe 能力矩陣；候選資料來源與授權；通用街區語意方案；真實程度分級（[文件](phase-04d-2-u12-review-and-site-gap.md)）。不改執行期、GIS、Core、契約、生成器 | Claude | 完成，等人工確認截圖位置與 Codex 回覆 Q11–Q17 | 04D-2c | `docs/phase-04d-*.md`、`artifacts/phase04d/04d-2/u12/review-round2.json` | — | `claude/phase04d-2-u12-review` |
 | 04C-G5 | 04C 遺留：遮罩直條 L5 實測 0.375 vs checkVector 0.3646（差 0.0104），對照編碼前後 alpha | Claude | 待辦 | 04C-G4 | `scripts/phase04c/final_assets.py`、遮罩 v3 紀錄 | — | `claude/phase04d` |
 
+## 1c. 獨立功能
+
+| ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
+|---|---|---|---|---|---|---|---|
+| F-PHOTO | 景點照片上傳與旅遊記憶分享：Saunter 第一個後端與帳號系統（Node 24＋內建 SQLite＋本機儲存＋sharp）、旅人的視角／我的旅行記憶、上傳、放大瀏覽、編輯、公開／私人、刪除、旅行冊「旅行照片」頁籤、訪客模式、Docker 與部署文件（[文件](feature-poi-photo-memories.md)、[部署](deployment.md)）。不改場景、GIS、探索進度 | Claude | **已完成：人工驗收通過，2026-12-19 合併至 develop（merge commit c7203a5），未合併 main**。合併後重跑：build、vue-tsc 9、照片 API 52/52、正式模式 6/6、照片 UI 23/23、Phase 04A 26/27（失敗項在 develop 也失敗）、03E-4C 全部通過。**保留待辦**：Docker 建置、Linux 實機、`traveler.vrm` 授權（U-02）、檢舉／審核、使用條款與隱私權政策、帳號刪除、密碼找回。以下為歷程：第 2 輪：API 52/52、正式模式 6/6、UI 23/23、Phase 04A 26/27（失敗項在 develop 也失敗）；舊裝置資料：使用者決定方案 B，不匯入、不讀取、不主動刪除（功能文件 §15.5）。第 1 輪：API 41/41、正式模式 6/6、UI 17/17；vue-tsc 9（與 baseline 相同）；Phase 04A QA 與 03E-4C 和 develop A/B 比對，沒有新增失敗。未驗證：docker build（本機無 Docker）、Linux 實機。**部署阻礙**：缺少 `traveler.vrm` 時無法進入街區（U-02）；上線前需要檢舉／審核與帳號刪除 | U-13 | `server/**`、`src/features/**`、`src/services/api.ts`、`src/stores/{auth,travelState,profile}.ts`、`src/services/storage.ts`、`src/styles/poi-photo-memories.css`、`scripts/poi-photos/**`、`src/App.vue`（景點卡片、旅行冊）、`src/components/{ProfileMenu,ProfileSettings,TripPicker}.vue`、`src/main.ts`、`package.json`、`vite.config.ts`、`.gitignore`、`Dockerfile`、`.dockerignore`、`.env.example`、`docs/{feature-poi-photo-memories,deployment}.md`、`artifacts/poi-photos/` | —（不碰 SceneCanvas.vue、islandScene.ts、src/scene） | `claude/poi-photo-memories`／`claude-poi-photos` |
+
 ## 2. 使用者待辦
 
 | ID | 任務 | 狀態 |
@@ -61,6 +67,7 @@
 | U-10 | 04D：正式 catalog 是否改用候選土地利用。使用者 04D-2 決定**暫不替換**，等執行期整合與驗收完成後再決定 | 擱置至 04D 驗收 |
 | U-11 | 04D：ESA WorldCover。使用者 04D-2 同意下載整合，只作大範圍輔助證據，不視為高精度實測 | 已決定 |
 | U-12 | 04D：審查正式街區模組。第一次審查（2026-12-18）：未正式核准，要求修正。第二次審查（2026-12-18）：使用中 20 個模組（含 9 個 v2）**幾何審查通過**，陽台托架與柱礎維持 v1，不需第三輪。核准範圍只限基礎幾何；因 `ready` 代表執行期完整核准，紀錄維持 `status: review`，被取代的 9 個 v1 不核准（[紀錄](phase-04d-2-u12-review-and-site-gap.md) §A、`artifacts/phase04d/04d-2/u12/review-round2.json`） | 幾何已通過；`ready` 待 Codex 整合、效能與材質驗證後由使用者決定 |
+| U-13 | F-PHOTO：後端基礎設施（[文件](feature-poi-photo-memories.md) §10） | **已決策（2026-12-19）**：方案 A（Node.js＋Node 24 內建 SQLite＋本機圖片儲存）；同意新增 `sharp`；帳號名稱＋密碼、不收 Email、暫無密碼找回；JPEG／PNG／WebP、單檔 15 MB、4000 萬像素、儲存長邊 2048 px、每人每小時 30 張、總量 500 MB。另要求具備正式部署條件（Docker、環境變數、持久化磁碟），本次不實際部署 |
 
 ## 3. 已完成
 
@@ -70,6 +77,7 @@
 | GIT-01 | GitHub 版本控制與雙 AI 協作環境 | Claude | 2026-12-16 | `docs/HANDOFF.md` |
 | U-01 | 確認 04C 範圍與分工、公開 repo、不用 LFS、不搬移主目錄、接受舊 PNG 連結失效 | 使用者 | 2026-12-16 | 本檔 §1 |
 | GIT-02 | 建立 Claude／Codex 兩個 worktree 並初始化開發環境 | Claude | 2026-12-16 | `docs/HANDOFF.md` |
+| F-PHOTO | 景點照片上傳與旅遊記憶分享＋第一個後端與帳號系統（合併 commit c7203a5；部署與上線前待辦見 §1c） | Claude | 2026-12-19 | [功能文件](feature-poi-photo-memories.md) §16 |
 | 04C-D | 海洋渲染驗收收尾，保留三民路長幀紀錄 | Codex | 2026-12-16 | [最終報告](phase-03e4c-ocean-rendering.md) |
 | 04C-A | 手繪素材處理：7 張通過閘門並發佈到 `public/assets/phase04/textures/`；門神門板待重新生成 | Claude | 2026-12-16 | [稽核](phase-04c-asset-audit.md)、[交付規格](phase-04c-asset-handoff.md) |
 | 04C-E | 城隍廟 35 棟開發原型，7 張素材、窗戶圖集、廟埕與前地坪，門神待 U-03，未變更正式預設 | Codex | 2026-12-16 | [驗收與限制](phase-04c-e-progress.md) |
