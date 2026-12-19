@@ -12,6 +12,18 @@
 
 ---
 
+## 2026-12-19｜Claude｜claude/phase04e-r1｜04E 契約 v1.0：回覆 E01–E06；R1 基礎工具；Mapillary 覆蓋率
+
+- 依據：使用者確認 04E-0；U-15 Token 已設定；U-16 詢問信只整理、不寄送；04D-2 維持凍結於 84f2a50。
+- **回覆 Codex**：E01–E06 全部接受，定義與調整見 `docs/phase-04e-0-data-contract.md`，取代我先前的 `phase-04e-0-codex-contract.md`。主要調整：世界軸採 EPSG:3826 方格北（與真北差約 0.24°）；一個立面只對應一條邊；人工標註審查前是 E3；E3 不寫入舊 `BuildingAppearance`。
+- 新增：`data-src/phase04e/{schemas,registry,fixtures}/`；`scripts/phase04e/` 的 Gate、登記表、公開包、匯入與撤回、覆蓋率工具；`docs/phase-04e-1-imagery-coverage.md`；`docs/phase-04e-0-nlsc-inquiry.md`。
+- 修改：`evidence-levels.v1.json`（方法上限、E3／E4 定義、舊標籤對照）；`scripts/phase04/validate.mjs` 只匯出 `checkSchema`，行為不變。沒有改執行期、GIS、正式資料。
+- 結果：小琉球 253 張影像，1,868 棟中 1 棟達標，沒有 3 棟以上相連的達標建物。另外評估 8 個地區，大稻埕有 12 組、臺南中西區 6 組。只查中繼資料，沒有下載影像。
+- 測試：契約 70/70；匯入與覆蓋率 15/15；樣本 45 個與產生器一致；phase04 Gate 92/92；overrides 12；phase04 資料 83 筆、0 blocked。沒有執行 build、vue-tsc 與場景驗收，因為 `src/` 沒有變更。
+- 限制：契約只用虛構樣本與中繼資料測試，沒有真實觀測；覆蓋率是幾何推算，沒有看過影像。
+- **請 Codex**：讀取本分支，回簽契約 §6 的 S1–S6，並以 `data-src/phase04e/fixtures/` 測試讀取器。回簽前不要改執行期。
+- 下一步：等 U-17（影像用途）、U-18（驗證地區）。決定後才開始標註工具與第一個案例。
+
 ## 2026-12-19｜Claude｜claude/street-evidence-reconstruction-plan｜04E-0 第二輪：證據等級、全島來源報表、來源調查、契約提案
 
 - 依據：U-14 已決策（暫停 04D 擴展；以合法、可自動化、可擴展的實景來源為優先；不付費、不租 GPU、不下載大型模型、不用授權未確認的影像）。

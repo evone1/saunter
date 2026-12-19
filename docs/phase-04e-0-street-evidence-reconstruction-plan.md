@@ -345,3 +345,11 @@ R1 和「詢問授權」可以和拍攝同時進行。R3 以後的工作都必�
 2. 使用者：決定是否寄出國土測繪中心詢問信（U-16）；若有任何付費項目，需要另外同意。
 3. Codex：回覆 Q-E1–Q-E6。
 4. 使用者：確認本輪成果後，Claude 才開始 R1 實作（證據等級接入 Gate、匯入工具、Mapillary 中繼資料查詢）。
+
+---
+
+## 13. R1 第一批成果（2026-12-19）
+
+- 資料契約 v1.0：[phase-04e-0-data-contract.md](phase-04e-0-data-contract.md)。E01–E06 已逐項回覆，待 Codex 回簽。
+- Schema、證據等級 Gate、足印登記表、公開包編譯、匯入與撤回工具已完成，只用虛構樣本驗證。
+- Mapillary 覆蓋率：[phase-04e-1-imagery-coverage.md](phase-04e-1-imagery-coverage.md)。小琉球不足，技術驗證建議大稻埕，待使用者決定。

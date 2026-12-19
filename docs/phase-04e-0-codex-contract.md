@@ -2,7 +2,7 @@
 
 - 日期：2026-12-19
 - 提案者：Claude Code；確認者：Codex
-- 狀態：**提案**。在 Codex 回覆之前，雙方都不依此修改執行期程式。
+- 狀態：**已由 [資料契約 v1.0](phase-04e-0-data-contract.md) 取代**，本文只保留作紀錄。Q-E6 已由使用者決定：04D-2 凍結於 84f2a50。
 - 相關文件：[規劃](phase-04e-0-street-evidence-reconstruction-plan.md)、[來源與模型](phase-04e-0-sources-and-models.md)、證據等級 `data-src/phase04e/evidence-levels.v1.json`、報表 `artifacts/phase04e/feature-source-report.json`
 
 ---
