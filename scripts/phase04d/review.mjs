@@ -185,8 +185,10 @@ async function views(){
           if(!o.isMesh||o===block.mesh)return
           const id=o.name.startsWith('DEM surface')?254:o.name.startsWith('Joined GIS road')?3:253
           const m=new Standard({side:o.material.side})
-          m.customProgramCacheKey=()=>String(id)
-          m.onBeforeCompile=s=>{
+          const original=o.material
+          m.customProgramCacheKey=()=>String(id)+original.customProgramCacheKey()
+          m.onBeforeCompile=(s,renderer)=>{
+            if(o.name.startsWith('Living surfaces / '))original.onBeforeCompile(s,renderer)
             s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',
               'gl_FragColor=vec4('+id+'.0/255.,0.,0.,1.);return;')
           }
@@ -238,14 +240,17 @@ async function views(){
     coast:{cam:[778,812,24],tgt:[595,837,0],fov:48,absolute:true},
     overview:{cam:[900,100,1080],tgt:[500,500,0],fov:55,absolute:true,overview:true}
   }
-  if(pilot&&variant==='pilot'){
+  async function supplements(){
     const {life}=setup.pilot
     const close=life.find(p=>p.id==='plastic-stool-v2')??life[0]
     const extra={entrance:{cam:[638,605,2.4],tgt:[632,596,2],fov:62},
-      residence:{cam:[662,545,2],tgt:[665,552,2.4],fov:62}}
+      residence:{cam:[652,544,1.75],tgt:[657,539.5,4.2],fov:66}}
     if(close){
       const {x,n,y}=close
-      extra.object={cam:[x+1.3,n-1,y+1.1],tgt:[x,n,y+.28],absolute:true,fov:52}
+      for(let i=0;i<4;i++){
+        const a=i*Math.PI/2
+        extra['object'+i]={cam:[x+.85*Math.sin(a),n+.85*Math.cos(a),y+.87],tgt:[x,n,y+.25],absolute:true,fov:53}
+      }
     }
     for(const [name,pose] of Object.entries(extra)){
       const {jpg,...info}=await run('captureReview('+JSON.stringify(pose)+',"")')
@@ -273,6 +278,7 @@ async function views(){
       const {jpg,...info}=await run('captureReview('+JSON.stringify(pose)+','+JSON.stringify(view)+')')
       fs.writeFileSync(dir+name+((view==='ids'||view==='visible')?'.png':'.jpg'),Buffer.from(jpg.split(',')[1],'base64'))
       save(name,{pose,...info})
+      if(id==='C1'&&variant==='pilot')await supplements()
     }
   }
 }

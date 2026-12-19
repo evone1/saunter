@@ -92,7 +92,10 @@ async function tile(role:'core'|'context',w:number,h:number,signal:AbortSignal){
   if(t.$type!=='SurfaceSemanticsTile'||t.schemaVersion!==1||t.areaRole!==role||t.cols!==w||t.rows!==h||
     t.crs!=='EPSG:3826'||t.resolutionM!==.25||t.blockId!=='liu-qiu/baisha-pilot-01'||
     t.boundsEPSG3826.join()!==(role==='core'?'186591,2472502.8,186691,2472602.8':'186571,2472482.8,186711,2472642.8'))throw Error('Tile mismatch')
-  const hint=await checked(t.auxiliary?.[0]?.hintRaster,signal).then(b=>raster(b,w,h)).catch(()=>undefined)
+  await checked(t.areaSet,signal)
+  const aux=t.auxiliary?.[0]
+  const hint=aux?.use==='neutral-tint-hint-only'?await Promise.all([checked(aux.meta,signal),checked(aux.hintRaster,signal)])
+    .then(([,b])=>raster(b,w,h)).catch(()=>undefined):undefined
   return {t,hint}
 }
 export async function loadBlock(signal:AbortSignal){
@@ -109,7 +112,7 @@ export async function loadBlock(signal:AbortSignal){
        e-w!==100||n-s!==100)throw Error('Invalid block extent')
     const core=await raster(png,400,400)
     const descriptor=await tile('core',400,400,signal)
-    if(descriptor.t.layers.classes.sha256!==block.surface.raster.sha256||descriptor.t.layers.features.sha256!==block.surface.features.sha256)throw Error('Core mismatch')
+    if(descriptor.t.layers.semantics.sha256!==block.surface.layer.sha256||descriptor.t.layers.classes.sha256!==block.surface.raster.sha256||descriptor.t.layers.features.sha256!==block.surface.features.sha256)throw Error('Core mismatch')
     let pixels=core,width=400,rows=400,x0=w-186000,n1=n-2472000
     let hint=descriptor.hint
     try{
@@ -117,7 +120,10 @@ export async function loadBlock(signal:AbortSignal){
       const ctx:typeof recipe=json(await read('/data-src/phase04d/context/baisha-pilot-01.context.street-block.json',signal))
       if(ctx.schemaVersion!==1||ctx.blockId!==block.blockId+'/context'||ctx.boundsEPSG3826.join()!==t.boundsEPSG3826.join()||
          ctx.surface.raster.sha256!==t.layers.classes.sha256)throw Error('Context mismatch')
-      const merged=await raster(await checked(t.layers.classes,signal),560,640)
+      if(ctx.surface.layer.sha256!==t.layers.semantics.sha256||ctx.surface.features.sha256!==t.layers.features.sha256)throw Error('Context references')
+      const [merged,metadata]=await Promise.all([checked(t.layers.classes,signal).then(b=>raster(b,560,640)),checked(t.layers.semantics,signal),checked(t.layers.features,signal)])
+      const layer=json(metadata)
+      if(layer.schemaVersion!==1||layer.boundsEPSG3826.join()!==t.boundsEPSG3826.join()||layer.resolutionM!==.25)throw Error('Context metadata')
       for(let j=0;j<400;j++){
         const start=4*((160+j)*560+80)
         merged.set(core.subarray(j*1600,j*1600+1600),start)
@@ -138,7 +144,10 @@ export async function loadBlock(signal:AbortSignal){
     }
     const ids=new Set(block.buildings.filter(x=>!x.dataIssues.length).map(x=>x.featureId))
     const profileData:typeof region=json(profile)
-    const featureAt=(x:number,n:number)=>x>=591&&x<691&&n>502.8&&n<=602.8?features.getUint16(2*(Math.floor((602.8-n)*4)*400+Math.floor((x-591)*4))):0
+    const featureAt=(x:number,n:number)=>{
+      const i=Math.floor((x-(w-186000))*4),j=Math.floor(((block.boundsEPSG3826[3]-2472000)-n)*4)
+      return i>=0&&i<400&&j>=0&&j<400?features.getUint16(2*(400*j+i)):0
+    }
     return {props:[] as Prop[],usage:{} as Record<string,Record<string,number>>,library:await library(signal),width,rows,tint,block,data,pixels,x0,n1,sample,ids,profile:profileData,featureAt}
   }catch(error){if(!signal.aborted)console.warn('04D pilot disabled',error)}
 }

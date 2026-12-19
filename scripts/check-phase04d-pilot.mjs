@@ -15,15 +15,20 @@ for(const id of tasks){
   const tab=await openTab(),pilot=!id.endsWith('base')
   const data={id,path,errors:tab.errors}
   try{
-    if(id==='fallback'){
+    if(['fallback','context-off','asset-off'].includes(id)){
       await tab.send('Network.enable')
-      await tab.send('Network.setBlockedURLs',{urls:['*pilot-semantics.png*']})
+      await tab.send('Network.setBlockedURLs',{urls:[id==='asset-off'?'*temple-bracket-v2.glb*':id==='context-off'?'*context-features.png*':'*pilot-semantics.png*']})
     }
     data.load=await enter(tab,true,base+(pilot?'&phase04d=pilot':''))
     const {run,until}=tab
     await until('window.__saunterLoad.marks.backgroundComplete&&sc.islandGeneration.streaming.progress().settled',180000)
     data.block=await run('!!sc.islandGeneration.pilotBlock')
     assert.equal(data.block,pilot&&id!=='fallback')
+    if(data.block){
+      data.pilot=await run('(()=>{const p=sc.islandGeneration.pilotBlock;return {width:p.texture.image.width,modules:p.modules,usage:p.usage}})()')
+      assert.equal(data.pilot.width,id==='context-off'?400:560)
+      assert.equal(data.pilot.modules.length,id==='asset-off'?19:20)
+    }
     assert.match(data.load.gpu,/880M.*D3D11/)
     assert.equal(data.load.quality,'balanced')
     assert.deepEqual(data.load.resolution,[1440,900])
