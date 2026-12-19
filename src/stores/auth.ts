@@ -2,12 +2,13 @@
 // globe, 3D scenes, POIs and public photos never wait on this store. Login
 // is only requested when an action needs it (requireLogin).
 //
-// This is separate from the local traveller profile (stores/profile.ts) and
-// from the localStorage exploration state: logging in or out never reads,
-// migrates or clears either of them.
+// The account decides whose traveller data is shown (stores/travelState.ts,
+// stores/profile.ts): guests use this tab's sessionStorage, signed-in users
+// their server record. Logging in or out never reads, migrates or clears the
+// pre-account localStorage / IndexedDB data.
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
-import { api, ApiError } from '../services/api'
+import { computed, ref, watch } from 'vue'
+import { api, ApiError, onAccountChanged, setAccountHint } from '../services/api'
 
 export type AccountUser = { id: string; username: string; displayName: string }
 type DialogState = { mode: 'login' | 'register'; reason: string }
@@ -19,6 +20,9 @@ export const useAuthStore = defineStore('auth', () => {
   const online = ref(true)
   const dialog = ref<DialogState | null>(null)
   let waiters: ((ok: boolean) => void)[] = []
+  /** Run before the session is dropped, e.g. to save unsynced edits while the cookie is still valid. */
+  const beforeLogout: (() => Promise<void>)[] = []
+  function onBeforeLogout(fn: () => Promise<void>) { beforeLogout.push(fn) }
 
   async function refresh() {
     try {
@@ -27,7 +31,8 @@ export const useAuthStore = defineStore('auth', () => {
       online.value = true
     } catch (error) {
       if (!(error instanceof ApiError) || error.status === 0 || error.status >= 500) online.value = false
-      user.value = null
+      // A later re-check that cannot reach the server keeps the current account instead of logging the tab out.
+      if (!ready.value) user.value = null
     } finally { ready.value = true }
   }
 
@@ -44,8 +49,11 @@ export const useAuthStore = defineStore('auth', () => {
     dialog.value = null; settle(true)
   }
   async function logout() {
+    await Promise.allSettled(beforeLogout.map(fn => fn()))
     try { await api('/api/auth/logout', { method: 'POST' }) } finally { user.value = null }
   }
+  /** The server said the session is gone (expired or revoked): fall back to guest mode. */
+  function sessionLost() { if (user.value) user.value = null }
 
   /** Resolves true once signed in (opening the dialog if needed), false if the dialog is dismissed. */
   function requireLogin(reason = '登入後就能留下自己的旅行記憶。'): Promise<boolean> {
@@ -56,6 +64,14 @@ export const useAuthStore = defineStore('auth', () => {
   function openDialog(mode: 'login' | 'register' = 'login') { dialog.value = { mode, reason: '' } }
   function closeDialog() { dialog.value = null; settle(Boolean(user.value)) }
 
+  watch(user, value => setAccountHint(value?.id ?? ''), { immediate: true, flush: 'sync' })
+  // Another tab logged in or out (same cookie): follow the session the server actually has.
+  onAccountChanged(() => { void refresh() })
+  let lastCheck = Date.now()
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !ready.value || Date.now() - lastCheck < 5000) return
+    lastCheck = Date.now(); void refresh()
+  })
   void refresh()
-  return { user, ready, online, dialog, signedIn: computed(() => Boolean(user.value)), refresh, login, register, logout, requireLogin, openDialog, closeDialog }
+  return { user, ready, online, dialog, signedIn: computed(() => Boolean(user.value)), refresh, login, register, logout, sessionLost, onBeforeLogout, requireLogin, openDialog, closeDialog }
 })

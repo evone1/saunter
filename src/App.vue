@@ -20,16 +20,16 @@ import gridDisplaySource from './data/geography/liuqiu-grid-display.json'
 import gridGeoJSON from './data/geography/liuqiu-grid.json'
 import { transformTwd97Geometry } from './data/geography/liuqiu-projection'
 import { destinations, searchDestinations, type Destination } from './data/destinations'
-import { loadState,saveState } from './services/storage'
+import { useTravelStore } from './stores/travelState'
+import { storeToRefs } from 'pinia'
 import type { Itinerary,SceneMode } from './types'
 
-const state=ref(loadState()),expandedJournalGroups=reactive<Record<string,string>>({}),mode=ref<SceneMode>('world'),gridViewMode=ref<'overview'|'walk'>('overview'),selected=ref('harbor'),poiOpen=ref(false),journal=ref(false),search=ref(''),suggestions=ref(false),routeOn=ref(false),noteDraft=ref(''),toast=ref(''),selectedDestination=ref<Destination|null>(null),searchMessage=ref(''),nearbyId=ref(''),chapterDone=ref(false),expandedTripId=ref(''),editingTripId=ref(''),creatingTrip=ref(false),sceneCanvas=ref<InstanceType<typeof SceneCanvas>|null>(null)
+const travel=useTravelStore(),{state}=storeToRefs(travel),expandedJournalGroups=reactive<Record<string,string>>({}),mode=ref<SceneMode>('world'),gridViewMode=ref<'overview'|'walk'>('overview'),selected=ref('harbor'),poiOpen=ref(false),journal=ref(false),search=ref(''),suggestions=ref(false),routeOn=ref(false),noteDraft=ref(''),toast=ref(''),selectedDestination=ref<Destination|null>(null),searchMessage=ref(''),nearbyId=ref(''),chapterDone=ref(false),expandedTripId=ref(''),editingTripId=ref(''),creatingTrip=ref(false),sceneCanvas=ref<InstanceType<typeof SceneCanvas>|null>(null)
 const geoGrid=gridIndex as {metadata:{boundaryAreaM2:number;gridSizeMeters:number;osmSnapshot:string;mergeThresholdM2:number;mergedFragments:{fragment:string;into:string;areaM2:number;sharedBoundaryM:number}[]};cells:{id:string;properties:{landAreaM2:number;landAreaKm2:number;center:[number,number];bounds4326:number[];gridEasting:number;gridNorthing:number;widthMeters:number;heightMeters:number;sourceGridIds:string[];mergedGridIds:string[]};roads:number;buildings:number;places:number;landcover:number;roadLengthM:number;sceneAvailable:boolean}[]},gridDisplay=gridDisplaySource.cells as {id:string;displayOrder:number;displayNumber:string;displayName:string;subtitle:string;description:string;illustration:string;image:string}[],gridDisplayById=new Map(gridDisplay.map(item=>[item.id,item])),gridOrder=new Map(gridDisplay.map(item=>[item.id,item.displayOrder])),gridCells=[...geoGrid.cells].sort((a,b)=>(gridOrder.get(a.id)||999)-(gridOrder.get(b.id)||999)),gridFeatures=gridGeoJSON.features.map(feature=>({...feature,geometry:transformTwd97Geometry(feature.geometry)})) as {id:string;geometry:{type:string;coordinates:any};properties:{gridId:string}}[],selectedGridId=ref('3826-E186000-N2472000'),hoveredGridId=ref('')
 const tripDraft=reactive<Itinerary>({id:'',name:'',poiIds:[],mode:'walking',destinationId:'xiaoliuqiu'}),realPois= computed(()=>pois.filter(p=>!p.isDemo))
 const globeRevision=ref(0)
 const profile=useProfileStore(),profileOpen=ref(false),auth=useAuthStore()
 const place=computed(()=>getPoi(selected.value)!),activePiece=computed(()=>pieces.find(p=>p.id===selected.value)||pieces[0]),selectedGrid=computed(()=>gridCells.find(g=>g.id===selectedGridId.value)||gridCells[0]),completedCount=computed(()=>gridCells.filter(cell=>state.value.completedGridIds.some(id=>id===cell.id||cell.properties.mergedGridIds.includes(id))).length),gridNo=(id:string)=>gridDisplayById.get(id)?.displayNumber||String(gridCells.findIndex(g=>g.id===id)+1).padStart(2,'0'),gridName=(id:string)=>gridDisplayById.get(id)?.displayName||'島嶼拼圖',gridProgress=(grid:{id:string;roadLengthM:number})=>Math.min(100,Math.round(Object.values(state.value.gridRoadVisits[grid.id]||{}).reduce((sum,length)=>sum+length,0)/Math.max(1,grid.roadLengthM)*100))
-watch(state,v=>saveState(v),{deep:true})
 const poiDistance=ref<number>(),poiCloseButton=ref<HTMLButtonElement>()
 const scenePoiVisited=computed(()=>state.value.poiVisits.map(visit=>visit.poiId))
 const scenePoiRoute=computed(()=>{
@@ -57,12 +57,16 @@ const poiTripOptions=computed(()=>poiTrips.value.map(trip=>({id:trip.id,name:tri
 function pickPoiTrip(id:string){const trip=state.value.itineraries.find(item=>item.id===id);if(trip)addPoiToTrip(trip)}
 // Unsaved note drafts are kept per POI while the panel switches between places
 // (or closes), so moving to another marker never carries or loses text.
-const noteDrafts=reactive<Record<string,string>>({}),noteSaved=ref(false)
+const noteDrafts=reactive<Record<string,string>>({}),noteSaved=ref(false),noteEditing=ref(false)
 let noteSavedTimer=0
 const savedNote=(id:string)=>state.value.notes.find(note=>note.poiId===id)?.content||''
 const noteDirty=computed(()=>noteDraft.value!==savedNote(selected.value))
+function openNoteEditor(){noteEditing.value=true;noteSaved.value=false;void nextTick(()=>(document.getElementById(`poi-note-${selected.value}`) as HTMLTextAreaElement|null)?.focus({preventScroll:true}))}
+function cancelNoteEdit(){noteDraft.value=savedNote(selected.value);delete noteDrafts[selected.value];noteEditing.value=false}
 function stashNote(){if(!selected.value)return;if(noteDirty.value)noteDrafts[selected.value]=noteDraft.value;else delete noteDrafts[selected.value]}
-watch(poiOpen,open=>{if(!open)stashNote()})
+watch(poiOpen,open=>{if(!open){stashNote();noteEditing.value=false}})
+// A different traveller's record (login, logout, account switch): drop this tab's drafts and open editors.
+watch(state,(next,previous)=>{if(next===previous)return;for(const key of Object.keys(noteDrafts))delete noteDrafts[key];noteDraft.value=savedNote(selected.value);noteSaved.value=false;noteEditing.value=false;tripFeedback.value='';cancelTripEdit();expandedTripId.value=''})
 function startPoiTrip(){
   const destinationId=destinationIdForPoi(selected.value)||'xiaoliuqiu'
   beginCreateTripFor(destinationId)
@@ -152,7 +156,7 @@ function completeGrid(gridId:string){if(state.value.completedGridIds.includes(gr
 function openPoi(id:string,distance?:number){
   if(!getPoi(id))return
   if(poiOpen.value&&selected.value!==id)stashNote()
-  if(selected.value!==id){tripFeedback.value='';noteSaved.value=false}
+  if(selected.value!==id){tripFeedback.value='';noteSaved.value=false;noteEditing.value=false}
   selected.value=id
   poiDistance.value=typeof distance==='number'?distance:undefined
   discoverPoi(id)
@@ -166,10 +170,10 @@ function setNearby(id:string){nearbyId.value=id;if(id)recordPoiVisit(id)}
 function recordPoiVisit(id:string){if(!state.value.poiVisits.some(v=>v.poiId===id))state.value.poiVisits.push({poiId:id,visitedAt:new Date().toISOString(),destinationId:destinationIdForPoi(id)||state.value.lastDestinationId})}
 function visitSegment(id:string){if(!state.value.visitedSegments.includes(id))state.value.visitedSegments.push(id)}
 function completeHarbor(){if(state.value.completed.includes('harbor'))return;state.value.completed.push('harbor');chapterDone.value=true;notify('港口初遇章節完成！')}
-function editNote(id:string){journal.value=false;openPoi(id)}
+function editNote(id:string){journal.value=false;openPoi(id);openNoteEditor()}
 function toggleFavorite(id=selected.value){state.value.favorites=state.value.favorites.includes(id)?state.value.favorites.filter(x=>x!==id):[...state.value.favorites,id];if(state.value.favorites.includes(id)){justSaved.value='';void nextTick(()=>{justSaved.value=id;setTimeout(()=>{if(justSaved.value===id)justSaved.value=''},460)})}notify(state.value.favorites.includes(id)?'已放進旅行冊':'已從收藏移除')}
 function visit(id:string){if(!state.value.visited.includes(id))state.value.visited.push(id)}
-function saveNote(){const old=state.value.notes.find(n=>n.poiId===selected.value);if(old){old.content=noteDraft.value;old.updatedAt=new Date().toISOString();old.destinationId=old.destinationId||destinationIdForPoi(selected.value)||state.value.lastDestinationId}else state.value.notes.push({poiId:selected.value,content:noteDraft.value,updatedAt:new Date().toISOString(),destinationId:destinationIdForPoi(selected.value)||state.value.lastDestinationId});delete noteDrafts[selected.value];noteSaved.value=true;clearTimeout(noteSavedTimer);noteSavedTimer=window.setTimeout(()=>noteSaved.value=false,1800)}
+function saveNote(){const old=state.value.notes.find(n=>n.poiId===selected.value);if(old){old.content=noteDraft.value;old.updatedAt=new Date().toISOString();old.destinationId=old.destinationId||destinationIdForPoi(selected.value)||state.value.lastDestinationId}else state.value.notes.push({poiId:selected.value,content:noteDraft.value,updatedAt:new Date().toISOString(),destinationId:destinationIdForPoi(selected.value)||state.value.lastDestinationId});delete noteDrafts[selected.value];noteSaved.value=true;noteEditing.value=false;clearTimeout(noteSavedTimer);noteSavedTimer=window.setTimeout(()=>noteSaved.value=false,1800)}
 function notify(s:string){toast.value=s;setTimeout(()=>toast.value='',2300)}
 function resetTripDraft(){Object.assign(tripDraft,{id:'',name:'',poiIds:[],mode:'walking',destinationId:state.value.lastDestinationId||'xiaoliuqiu'})}
 function beginCreateTrip(){resetTripDraft();creatingTrip.value=true;editingTripId.value=''}
@@ -275,19 +279,28 @@ function openMaps(ids:string[],travel='walking'){const list=ids.map(getPoi).filt
           </div>
           <p v-if="place.description" class="poi-description">{{place.description}}</p>
           <div class="poi-actions"><button type="button" class="solid-button poi-fav" :class="{'is-saved':state.favorites.includes(place.id),'just-saved':justSaved===place.id}" :aria-pressed="state.favorites.includes(place.id)" @click="toggleFavorite()"><span class="poi-fav-icon" aria-hidden="true">{{state.favorites.includes(place.id)?'♥':'♡'}}</span>{{state.favorites.includes(place.id)?'已收藏':'收進旅行冊'}}</button><a v-if="!place.isDemo" class="outline-button scene-poi-map" :href="poiMapUrl(place)" target="_blank" rel="noopener noreferrer">Google Maps <span aria-hidden="true">↗</span></a></div>
-          <section v-if="!place.isDemo" class="poi-section poi-trip">
-            <h3 class="poi-section-label">加入旅程<small class="poi-trip-feedback" role="status">{{tripFeedback}}</small></h3>
-            <TripPicker :trips="poiTripOptions" @pick="pickPoiTrip" @create="startPoiTrip"/>
+          <section v-if="!place.isDemo" class="poi-section poi-trip poi-inline-row">
+            <h3 class="poi-section-label">加入旅程</h3>
+            <TripPicker :trips="poiTripOptions" :placeholder="tripFeedback||'選擇旅程'" :status="!!tripFeedback" @pick="pickPoiTrip" @create="startPoiTrip"/>
           </section>
           <PoiPhotoMemories v-if="!place.isDemo" :poi="place"/>
-          <section class="poi-section poi-note">
-            <label class="poi-section-label" :for="`poi-note-${place.id}`">留一段旅行筆記<small v-if="noteDirty" class="poi-note-dirty">尚未保存</small></label>
-            <textarea :id="`poi-note-${place.id}`" v-model="noteDraft" rows="3" placeholder="也許有一天，我會真的來到這裡……"></textarea>
-            <button type="button" class="poi-save" :class="{'is-saved':noteSaved}" @click="saveNote"><span v-if="noteSaved" class="poi-save-check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="m2.4 6.3 2.4 2.4 4.8-5.2"/></svg></span>{{noteSaved?'已保存':'保存筆記'}}</button>
+          <section class="poi-section poi-note" :class="{'is-editing':noteEditing}">
+            <div v-if="!noteEditing" class="poi-inline-row">
+              <h3 class="poi-section-label">旅行筆記<small v-if="noteDirty" class="poi-note-dirty">尚未保存</small><small v-else-if="noteSaved" class="poi-note-saved" role="status">已保存</small></h3>
+              <button type="button" class="poi-note-preview" :class="{'is-empty':!noteDraft.trim()}" :aria-label="noteDraft.trim()?`編輯旅行筆記：${noteDraft}`:'寫一段旅行筆記'" @click="openNoteEditor">
+                <span>{{noteDraft.trim()||'也許有一天，我會真的來到這裡……'}}</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 2.9l2.5 2.5-7.4 7.4-3 .5.5-3z"/></svg>
+              </button>
+            </div>
+            <template v-else>
+              <label class="poi-section-label" :for="`poi-note-${place.id}`">留一段旅行筆記<small v-if="noteDirty" class="poi-note-dirty">尚未保存</small></label>
+              <textarea :id="`poi-note-${place.id}`" v-model="noteDraft" rows="2" placeholder="也許有一天，我會真的來到這裡……" @keydown.esc.stop="cancelNoteEdit"></textarea>
+              <div class="poi-note-actions"><button type="button" class="poi-note-cancel" @click="cancelNoteEdit">取消</button><button type="button" class="poi-save" @click="saveNote">保存筆記</button></div>
+            </template>
           </section>
         </div></article></div></Transition>
 
-    <Transition><div class="drawer-backdrop" v-if="journal" @click.self="journal=false"><aside class="journal-drawer"><header><div><span class="eyebrow">YOUR LITTLE ATLAS</span><h2>旅行冊</h2><p class="journal-owner"><span class="journal-owner-avatar"><img v-if="profile.hasAvatar" :src="profile.avatarUrl" alt=""><b v-else>{{profile.initial}}</b></span>{{profile.displayName}}</p></div><button class="close" @click="journal=false">×</button></header><nav class="journal-tabs"><button :class="{selected:state.activeTab==='收藏'}" @click="state.activeTab='收藏'">拾起的風景 <i>{{state.favorites.length}}</i></button><button :class="{selected:state.activeTab==='足跡'}" @click="state.activeTab='足跡'">探索足跡</button><button :class="{selected:state.activeTab==='筆記'}" @click="state.activeTab='筆記'">小小筆記</button><button :class="{selected:state.activeTab==='旅程'}" @click="state.activeTab='旅程'">我的旅程</button><button :class="{selected:state.activeTab==='照片'}" @click="state.activeTab='照片'">旅行照片</button></nav>
+    <Transition><div class="drawer-backdrop" v-if="journal" @click.self="journal=false"><aside class="journal-drawer"><header><div><span class="eyebrow">YOUR LITTLE ATLAS</span><h2>旅行冊</h2></div><button class="close" @click="journal=false">×</button></header><nav class="journal-tabs"><button :class="{selected:state.activeTab==='收藏'}" @click="state.activeTab='收藏'">拾起的風景 <i>{{state.favorites.length}}</i></button><button :class="{selected:state.activeTab==='足跡'}" @click="state.activeTab='足跡'">探索足跡</button><button :class="{selected:state.activeTab==='筆記'}" @click="state.activeTab='筆記'">小小筆記</button><button :class="{selected:state.activeTab==='旅程'}" @click="state.activeTab='旅程'">我的旅程</button><button :class="{selected:state.activeTab==='照片'}" @click="state.activeTab='照片'">旅行照片</button></nav>
       <section v-if="state.activeTab!=='照片'" class="journal-content"><div class="section-heading"><span>{{journalTabTitle}}</span><i>{{journalPlaceGroups.length}} PLACES</i></div>
         <div v-if="journalPlaceGroups.length" class="journal-place-groups"><section v-for="group in journalPlaceGroups" :key="group.id" class="favorite-place-group"><button class="place-group-toggle" :aria-expanded="expandedJournalGroups[state.activeTab]===group.id" @click="toggleJournalPlace(group.id)"><span>{{placeTitle(group.id)}}</span><small>{{group.count}} 項內容</small><b>{{expandedJournalGroups[state.activeTab]===group.id?'-':'+'}}</b></button><div v-show="expandedJournalGroups[state.activeTab]===group.id" class="journal-place-body">
           <template v-if="state.activeTab==='收藏'"><div v-if="group.favorites.length" class="saved-list"><article v-for="id in group.favorites" :key="id" class="saved-item"><span class="saved-symbol">&#8961;</span><div><b>{{getPoi(id)?.name}}</b><small>{{getPoi(id)?.category}} · {{gridForPoiId(id)?.displayName||'小琉球'}}</small></div><button @click="openPoi(id);journal=false">&#8599;</button></article></div><div v-else class="empty-state"><p>遇見喜歡的風景時，把它收進旅行冊吧。</p></div></template>
@@ -301,7 +314,6 @@ function openMaps(ids:string[],travel='walking'){const list=ids.map(getPoi).filt
           </template>
         </div></section></div><div v-else class="empty-state"><p>{{state.activeTab==='筆記'?'在景點詳情裡寫下的文字會收在這裡。':'目前還沒有內容，探索後會依地點收錄在這裡。'}}</p></div></section>
       <JournalPhotoAlbum v-else @open-poi="id=>{journal=false;openPoi(id)}"/>
-      <footer><span>拾起一片風景，拼出自己的世界。</span><button @click="journal=false">繼續探索 →</button></footer>
       </aside></div></Transition>
     <Transition name="profile-dialog"><AccountDialog v-if="auth.dialog"/></Transition>
     <Transition name="profile-dialog"><ProfileSettings v-if="profileOpen" @close="profileOpen=false" @saved="notify('個人設定已保存')"/></Transition>

@@ -14,6 +14,14 @@ export class ApiError extends Error {
 
 export const apiUrl = (path: string) => BASE + path
 
+// The account this tab shows (set by the auth store). Sent with every request so the server can refuse
+// a stale tab after another tab switched account; the handler lets the auth store re-check the session.
+const ACCOUNT_HEADER = 'X-Saunter-Account'
+let accountHint = ''
+let accountChanged: (() => void) | null = null
+export function setAccountHint(id: string) { accountHint = id }
+export function onAccountChanged(fn: () => void) { accountChanged = fn }
+
 const networkError = () => new ApiError(0, 'network', '連不上 Saunter 伺服器，請確認網路，或稍後再試。')
 
 async function toError(res: Response): Promise<ApiError> {
@@ -22,19 +30,21 @@ async function toError(res: Response): Promise<ApiError> {
     const body = await res.json()
     if (body?.error?.message) { code = body.error.code; message = body.error.message }
   } catch { if (res.status >= 500) message = '伺服器暫時無法使用，請稍後再試。' }
+  if (code === 'account_changed') accountChanged?.()
   const retry = Number(res.headers.get('Retry-After'))
   return new ApiError(res.status, code, message, Number.isFinite(retry) && retry > 0 ? retry : undefined)
 }
 
-export async function api<T>(path: string, options: { method?: string; json?: unknown; signal?: AbortSignal } = {}): Promise<T> {
+export async function api<T>(path: string, options: { method?: string; json?: unknown; signal?: AbortSignal; keepalive?: boolean } = {}): Promise<T> {
   const method = options.method ?? 'GET'
   const headers: Record<string, string> = { Accept: 'application/json' }
   if (method !== 'GET') headers[CSRF_HEADER] = '1'
+  if (accountHint) headers[ACCOUNT_HEADER] = accountHint
   if (options.json !== undefined) headers['Content-Type'] = 'application/json'
   let res: Response
   try {
     res = await fetch(apiUrl(path), {
-      method, headers, credentials: CREDENTIALS, signal: options.signal,
+      method, headers, credentials: CREDENTIALS, signal: options.signal, keepalive: options.keepalive,
       body: options.json === undefined ? undefined : JSON.stringify(options.json),
     })
   } catch (error) {
@@ -47,12 +57,13 @@ export async function api<T>(path: string, options: { method?: string; json?: un
 }
 
 /** multipart upload with progress (fetch cannot report upload progress). */
-export function uploadForm<T>(path: string, form: FormData, { onProgress, signal }: { onProgress?: (ratio: number) => void; signal?: AbortSignal } = {}): Promise<T> {
+export function uploadForm<T>(path: string, form: FormData, { onProgress, signal, method = 'POST' }: { onProgress?: (ratio: number) => void; signal?: AbortSignal; method?: 'POST' | 'PUT' } = {}): Promise<T> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
-    xhr.open('POST', apiUrl(path))
+    xhr.open(method, apiUrl(path))
     xhr.withCredentials = CREDENTIALS === 'include'
     xhr.setRequestHeader(CSRF_HEADER, '1')
+    if (accountHint) xhr.setRequestHeader(ACCOUNT_HEADER, accountHint)
     xhr.setRequestHeader('Accept', 'application/json')
     xhr.responseType = 'text'
     xhr.upload.onprogress = event => { if (event.lengthComputable) onProgress?.(event.loaded / event.total) }

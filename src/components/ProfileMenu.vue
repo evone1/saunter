@@ -14,7 +14,7 @@ function show(){open.value=true;document.addEventListener('pointerdown',outside,
 function hide(returnFocus=true){if(!open.value)return;open.value=false;document.removeEventListener('pointerdown',outside,true);if(returnFocus)trigger.value?.focus({preventScroll:true})}
 function outside(event:PointerEvent){if(!root.value?.contains(event.target as Node))hide(false)}
 function pick(action:'settings'|'journal'){hide(false);if(action==='settings')emit('settings');else emit('journal')}
-// Server account (photos only). Logging out never touches the local profile or exploration data.
+// Logging out switches the screen to this tab's guest record; it never deletes the account's server data.
 function account(){hide(false);if(auth.user)void auth.logout();else auth.openDialog('login')}
 function onKey(event:KeyboardEvent){
   if(event.key==='Escape'){event.preventDefault();hide();return}
@@ -44,7 +44,7 @@ onBeforeUnmount(()=>document.removeEventListener('pointerdown',outside,true))
         <button type="button" role="menuitem" class="profile-menu-item" @click="pick('journal')">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.6c2.6-1.1 4.9-.7 7 1v11.5c-2.1-1.6-4.4-2-7-1zM17 4.6c-2.6-1.1-4.9-.7-7 1v11.5c2.1-1.6 4.4-2 7-1z"/></svg>我的旅行冊</button>
         <button type="button" role="menuitem" class="profile-menu-item" @click="account">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4.5v12H8M12.5 6.5 16 10l-3.5 3.5M16 10H8"/></svg>{{auth.user?`登出 ${auth.user.username}`:'登入／註冊'}}</button>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4.5v12H8M12.5 6.5 16 10l-3.5 3.5M16 10H8"/></svg>{{auth.user?'登出':'登入／註冊'}}</button>
       </div>
     </Transition>
   </div>

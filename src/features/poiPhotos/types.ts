@@ -22,7 +22,7 @@ export type PoiPhoto = {
 export type PhotoPage = { items: PoiPhoto[]; nextCursor: string | null }
 
 export type PhotoUsage = {
-  photos: number; bytes: number; quotaBytes: number
+  photos: number; bytes: number; quotaBytes: number; warnAtBytes: number
   uploadsLastHour: number; uploadsPerHour: number
   maxUploadBytes: number; maxInputPixels: number; acceptedTypes: string[]
 }

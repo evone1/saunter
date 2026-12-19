@@ -21,7 +21,7 @@ export const usePoiPhotoStore = defineStore('poiPhotos', () => {
   const auth = useAuthStore()
   const publicLists = reactive(new Map<string, ListState>())
   const mineLists = reactive(new Map<string, ListState>())
-  const album = reactive<ListState & { usage: { photos: number; bytes: number; quotaBytes: number } | null }>({ ...blank(), usage: null })
+  const album = reactive<ListState & { usage: { photos: number; bytes: number; quotaBytes: number; warnAtBytes: number } | null }>({ ...blank(), usage: null })
   const controllers = new Map<string, AbortController>()
 
   const listOf = (map: Map<string, ListState>, key: string) => {
