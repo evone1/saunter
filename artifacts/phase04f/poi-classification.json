@@ -14,8 +14,8 @@
    "X": 15
   },
   "photos": {
-   "full": 4,
-   "set": 17,
+   "full": 5,
+   "set": 16,
    "few": 38,
    "none": 162
   },
@@ -53,22 +53,6 @@
    "note": "全島最大的廟宇足印；足印可能含廟埕或附屬空間，需照片確認"
   },
   {
-   "id": "osm:way:675806791",
-   "name": "碧雲寺",
-   "kind": "heritage",
-   "tileId": "3826-E185000-N2471000",
-   "group": "S",
-   "importance": 3,
-   "recognition": 2,
-   "difficulty": 2,
-   "photos": "set",
-   "official": true,
-   "batch": "1",
-   "footprint": "osm:way:675806791",
-   "footprintM2": 423,
-   "note": "單一足印，首個 BuildingOverride 實測對象"
-  },
-  {
    "id": "rock",
    "name": "花瓶岩",
    "kind": "nature",
@@ -82,7 +66,7 @@
    "batch": "1",
    "footprint": null,
    "footprintM2": null,
-   "note": "沒有足印；座標落在陸地範圍外，場景目前只有標記"
+   "note": "首批試作；沒有建物足印，岩體輪廓為 osm:way/1211295554"
   },
   {
    "id": "osm:node:2406736044",
@@ -92,13 +76,29 @@
    "group": "S",
    "importance": 2,
    "recognition": 2,
-   "difficulty": 2,
-   "photos": "set",
+   "difficulty": 3,
+   "photos": "full",
    "official": false,
    "batch": "1",
    "footprint": "osm:way:701953140",
    "footprintM2": 604,
-   "note": "與花瓶岩相距約 83 m，同一畫面處理"
+   "note": "首批試作；與花瓶岩相距約 83 m，含三個建物足印與寺埕"
+  },
+  {
+   "id": "osm:way:675806791",
+   "name": "碧雲寺",
+   "kind": "heritage",
+   "tileId": "3826-E185000-N2471000",
+   "group": "S",
+   "importance": 3,
+   "recognition": 2,
+   "difficulty": 2,
+   "photos": "set",
+   "official": true,
+   "batch": "2",
+   "footprint": "osm:way:675806791",
+   "footprintM2": 423,
+   "note": "單一足印；使用者決定暫緩（2026-12-20）"
   },
   {
    "id": "cave",

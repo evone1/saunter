@@ -1,0 +1,279 @@
+{
+ "measuredAt": "2026-12-19",
+ "viewport": [
+  1440,
+  900
+ ],
+ "method": "60 frames per view after 10 warm-up frames, render plus a 1 pixel read-back; headless Chrome on the development laptop GPU (AMD Radeon 880M)",
+ "stats": {
+  "before": {
+   "temple-plaza": {
+    "calls": 56,
+    "triangles": 322825,
+    "medianMs": 7.4,
+    "p95Ms": 16,
+    "medianMsRuns": [
+     7.2,
+     7.4,
+     16.5
+    ],
+    "p95MsRuns": [
+     16,
+     13.4,
+     35.2
+    ]
+   },
+   "temple-air": {
+    "calls": 50,
+    "triangles": 299085,
+    "medianMs": 6.6,
+    "p95Ms": 14,
+    "medianMsRuns": [
+     6.6,
+     6.2,
+     14.1
+    ],
+    "p95MsRuns": [
+     14,
+     7.9,
+     29.9
+    ]
+   },
+   "rock-shore": {
+    "calls": 21,
+    "triangles": 268129,
+    "medianMs": 5.6,
+    "p95Ms": 11.9,
+    "medianMsRuns": [
+     5.6,
+     4.9,
+     13.1
+    ],
+    "p95MsRuns": [
+     11.9,
+     7.1,
+     19.7
+    ]
+   },
+   "both": {
+    "calls": 43,
+    "triangles": 295147,
+    "medianMs": 6.5,
+    "p95Ms": 13.1,
+    "medianMsRuns": [
+     6.5,
+     5.8,
+     12.4
+    ],
+    "p95MsRuns": [
+     13.1,
+     7.9,
+     20.9
+    ]
+   },
+   "far": {
+    "calls": 32,
+    "triangles": 275999,
+    "medianMs": 8,
+    "p95Ms": 14.1,
+    "medianMsRuns": [
+     8,
+     7.1,
+     14.7
+    ],
+    "p95MsRuns": [
+     14.1,
+     10.1,
+     21.9
+    ]
+   }
+  },
+  "groundOnly": {
+   "temple-plaza": {
+    "calls": 70,
+    "triangles": 378206,
+    "medianMs": 10.5,
+    "p95Ms": 15.8,
+    "medianMsRuns": [
+     10.5,
+     9.8,
+     18.5
+    ],
+    "p95MsRuns": [
+     15.8,
+     14.1,
+     32.7
+    ]
+   },
+   "temple-air": {
+    "calls": 59,
+    "triangles": 353422,
+    "medianMs": 9.6,
+    "p95Ms": 15.9,
+    "medianMsRuns": [
+     9.6,
+     9.4,
+     18.2
+    ],
+    "p95MsRuns": [
+     11.8,
+     15.9,
+     31.4
+    ]
+   },
+   "rock-shore": {
+    "calls": 23,
+    "triangles": 322448,
+    "medianMs": 9,
+    "p95Ms": 11.5,
+    "medianMsRuns": [
+     9,
+     6.7,
+     15.6
+    ],
+    "p95MsRuns": [
+     11.5,
+     9.3,
+     25.1
+    ]
+   },
+   "both": {
+    "calls": 49,
+    "triangles": 349188,
+    "medianMs": 9.4,
+    "p95Ms": 14.6,
+    "medianMsRuns": [
+     9.4,
+     8.4,
+     16.8
+    ],
+    "p95MsRuns": [
+     10.9,
+     14.6,
+     29.8
+    ]
+   },
+   "far": {
+    "calls": 35,
+    "triangles": 329988,
+    "medianMs": 8.3,
+    "p95Ms": 14.4,
+    "medianMsRuns": [
+     8.3,
+     8.1,
+     16
+    ],
+    "p95MsRuns": [
+     14.4,
+     13.2,
+     29.2
+    ]
+   }
+  },
+  "after": {
+   "temple-plaza": {
+    "calls": 86,
+    "triangles": 441442,
+    "medianMs": 11,
+    "p95Ms": 17,
+    "medianMsRuns": [
+     11,
+     10.2,
+     19.1
+    ],
+    "p95MsRuns": [
+     17,
+     14.3,
+     33.7
+    ]
+   },
+   "temple-air": {
+    "calls": 75,
+    "triangles": 386666,
+    "medianMs": 10.7,
+    "p95Ms": 16.7,
+    "medianMsRuns": [
+     10.7,
+     9.4,
+     18.4
+    ],
+    "p95MsRuns": [
+     16.7,
+     14.5,
+     31.7
+    ]
+   },
+   "rock-shore": {
+    "calls": 33,
+    "triangles": 369060,
+    "medianMs": 8.3,
+    "p95Ms": 10,
+    "medianMsRuns": [
+     8.3,
+     7.6,
+     16.3
+    ],
+    "p95MsRuns": [
+     10,
+     9.2,
+     25.9
+    ]
+   },
+   "both": {
+    "calls": 67,
+    "triangles": 364447,
+    "medianMs": 10.2,
+    "p95Ms": 15.6,
+    "medianMsRuns": [
+     10.2,
+     9.3,
+     17.8
+    ],
+    "p95MsRuns": [
+     15.6,
+     14.5,
+     30.2
+    ]
+   },
+   "far": {
+    "calls": 53,
+    "triangles": 345247,
+    "medianMs": 8.7,
+    "p95Ms": 17.6,
+    "medianMsRuns": [
+     8.7,
+     8.3,
+     16.4
+    ],
+    "p95MsRuns": [
+     17.6,
+     14.1,
+     29.4
+    ]
+   }
+  }
+ },
+ "cut": {
+  "triangles": 702,
+  "instances": 914
+ },
+ "paved": [
+  "plaza: 10 points",
+  "lingxiao-court: 4 points"
+ ],
+ "padTriangles": 33342,
+ "loadMs": 821,
+ "memory": {
+  "before": {
+   "geometries": 65,
+   "textures": 39
+  },
+  "after": {
+   "geometries": 120,
+   "textures": 82
+  }
+ },
+ "errors": [],
+ "runs": 3,
+ "note": "medianMs and p95Ms are the middle value of three page loads"
+}

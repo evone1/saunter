@@ -1,0 +1,61 @@
+{
+ "blender": "5.3.1",
+ "assets": {
+  "p04f-lingshan-main": {
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/models/p04f-lingshan-main-lod0.glb",
+     "bytes": 1411592,
+     "sha256": "4222ff2913dbac69dfc262af002fcc02dfe6494382e92995f49081ca97bd92a8",
+     "triangles": 13048,
+     "draws": 4
+    },
+    "lod1": {
+     "path": "data-src/phase04f/models/p04f-lingshan-main-lod1.glb",
+     "bytes": 462760,
+     "sha256": "2a20264b1771b9f86229502e20c05ea8502f9c9482e57f1444607ded2ae6629e",
+     "triangles": 2622,
+     "draws": 4
+    }
+   },
+   "originInFrame": [
+    -4.85,
+    -3.744,
+    -1.0
+   ],
+   "boundsM": [
+    43.7,
+    22.43,
+    56.911
+   ]
+  },
+  "p04f-lingshan-lingxiao": {
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/models/p04f-lingshan-lingxiao-lod0.glb",
+     "bytes": 1828612,
+     "sha256": "96fbba613ccf64cedd91f9dc79175bdc2b39ffe88c2f3450736527eeedae21ef",
+     "triangles": 18570,
+     "draws": 4
+    },
+    "lod1": {
+     "path": "data-src/phase04f/models/p04f-lingshan-lingxiao-lod1.glb",
+     "bytes": 538920,
+     "sha256": "9bc2c0c14b48ab51a0999a320e373869180551a0ccd9aaae2670952c78af31b2",
+     "triangles": 3574,
+     "draws": 4
+    }
+   },
+   "originInFrame": [
+    -0.6,
+    -46.044,
+    17.0
+   ],
+   "boundsM": [
+    42.317,
+    24.3,
+    20.056
+   ]
+  }
+ }
+}

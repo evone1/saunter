@@ -1,0 +1,19 @@
+{
+ "schemaVersion": 1,
+ "note": "Metres in the temple frame: x along the facade (bearing 130 deg, to the left when looking at the temple from the plaza), f outward along the axis (bearing 40.04 deg), h above the plaza paving. Origin: centre of osm:way:701953140.",
+ "frame": {"originLocal": [241.43, 984.35], "tileId": "3826-E186000-N2472000", "frontBearingDeg": 40.04, "plazaHeightM": 3.6, "plazaHeightSource": "mean of the scene terrain under osm:way:1211295553 is about 3.7 m; the real plaza is flat"},
+ "gis": {
+  "mainHall": {"id": "osm:way:701953140", "x": [-16.7, 16.7], "f": [-9.05, 9.05]},
+  "stairNotch": {"id": "osm:way:1211295553", "x": [-6.12, 2.57], "f": [17.5, 22.8]},
+  "terraceFront": {"id": "osm:way:1211295553", "f": 17.5},
+  "link": {"id": "osm:way:701953141", "x": [-26.5, 15.3], "f": [-32.0, -19.3], "bump": {"x": [-8.8, 5.4], "f": [-19.3, -15.8]}},
+  "lingxiao": {"id": "osm:way:701953139", "centre": [-0.64, -46.6], "radiusM": 9.1}
+ },
+ "photo": {
+  "camera": {"id": "c28", "x": -1.6, "f": 51.3, "eyeM": 1.6, "horizonY": 835, "focalPx": 1127, "shiftX": -0.025, "note": "focal length assumes a 26 mm equivalent lens; position from the 8.7 m stair notch and the 23 m between notch and tower"},
+  "terraceH": 4.5, "hallFloorH": 5.4, "hallFrontF": 13.0, "hallWidth": 12.8, "columnSpacing": 5.2, "beamBottomH": 8.9, "eaveH": [10.0, 11.2, 12.4], "eaveWidth": [15.3, 12.4, 7.6], "ridgeH": 13.3,
+  "hallRoofH": 10.5, "domeDiameter": 9.8, "domeDrumH": 2.8, "domeH": 4.0,
+  "lingxiaoBaseH": 23.0, "lingxiaoEavesAboveBase": [5.3, 9.5, 13.7], "lingxiaoApexAboveBase": 18.0, "sideTowerX": [-17.4, 16.2], "sideTowerF": -44.0, "sideTowerApexAboveBase": 11.5
+ },
+ "unseen": ["rear and sides of the main hall", "rear of the Lingxiao hall", "most of the link building osm:way:701953141", "sheds or canopies: none is visible in any photo", "true ground heights behind the main hall"]
+}

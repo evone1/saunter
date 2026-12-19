@@ -1,0 +1,199 @@
+{
+  "$type": "Bundle",
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-p04f-lingshan",
+      "inputs": [
+        {
+          "kind": "image",
+          "id": "commons:c28",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "commons:c14",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "commons:c21",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "commons:c26",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "commons:c09",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "commons:c10",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "commons:c11",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "commons:c27",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        },
+        {
+          "kind": "manual",
+          "id": "p04-tex-temple-roof-tile-v1",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04-card-painted-beam-v1",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04-tex-plaster-warm-v1",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "CC-BY-SA-4.0",
+        "ODbL-1.0",
+        "project-owned"
+      ],
+      "outputLicense": "CC-BY-SA-4.0",
+      "attribution": "Model by the Saunter project, CC BY-SA 4.0. Based on \"靈山寺正立面.jpg\" by Koala0090 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:%E9%9D%88%E5%B1%B1%E5%AF%BA%E6%AD%A3%E7%AB%8B%E9%9D%A2.jpg; \"小琉球靈山寺.jpg\" by Outlookxp (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E7%90%89%E7%90%83%E9%9D%88%E5%B1%B1%E5%AF%BA.jpg; \"靈山寺凌霄寶殿.jpg\" by Koala0090 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:%E9%9D%88%E5%B1%B1%E5%AF%BA%E5%87%8C%E9%9C%84%E5%AF%B6%E6%AE%BF.jpg; \"靈山寺大雄寶殿穹頂.jpg\" by Koala0090 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:%E9%9D%88%E5%B1%B1%E5%AF%BA%E5%A4%A7%E9%9B%84%E5%AF%B6%E6%AE%BF%E7%A9%B9%E9%A0%82.jpg; \"小南海靈山寺正門右側.jpg\" by Koala0090 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E5%8D%97%E6%B5%B7%E9%9D%88%E5%B1%B1%E5%AF%BA%E6%AD%A3%E9%96%80%E5%8F%B3%E5%81%B4.jpg; \"小南海靈山寺正門左側.jpg\" by Koala0090 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E5%8D%97%E6%B5%B7%E9%9D%88%E5%B1%B1%E5%AF%BA%E6%AD%A3%E9%96%80%E5%B7%A6%E5%81%B4.jpg; \"小南海靈山寺正門照.jpg\" by Koala0090 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E5%8D%97%E6%B5%B7%E9%9D%88%E5%B1%B1%E5%AF%BA%E6%AD%A3%E9%96%80%E7%85%A7.jpg; \"靈山寺柱頭.jpg\" by Koala0090 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:%E9%9D%88%E5%B1%B1%E5%AF%BA%E6%9F%B1%E9%A0%AD.jpg. Outlines and positions © OpenStreetMap contributors (ODbL). Textures: Saunter project.",
+      "tools": [
+        {
+          "name": "Blender",
+          "version": "5.3.1",
+          "license": "GPL-3.0-or-later",
+          "outputTerms": "output files belong to the author"
+        },
+        {
+          "name": "saunter-phase04f-builders",
+          "version": "1",
+          "license": "MIT",
+          "outputTerms": "project-owned"
+        },
+        {
+          "name": "Claude Code (AI assistant: read the photos, placed outline points, wrote the parametric model code)",
+          "version": "claude-opus-5-5",
+          "license": "commercial service terms",
+          "outputTerms": "rights in outputs assigned to the user"
+        }
+      ],
+      "aiUsed": true,
+      "aiFields": [
+        "rear and side walls",
+        "link building osm:way:701953141 except its roof line",
+        "plaza monument details",
+        "ridge figures (simplified, not copied)",
+        "door leaves and interior",
+        "ground levels behind the hall",
+        "rear five facets",
+        "side towers: six sides assumed",
+        "base height: 23 m above the plaza from one photo",
+        "platform and court outline"
+      ],
+      "createdAt": "2026-12-20",
+      "createdBy": "claude-code"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "p04f-lingshan-main",
+      "method": "photo-calibrated",
+      "files": {
+        "glb": "data-src/phase04f/models/p04f-lingshan-main-lod0.glb",
+        "lod": [
+          {
+            "path": "data-src/phase04f/models/p04f-lingshan-main-lod1.glb",
+            "maxDistanceM": 1500,
+            "triangles": 2622
+          }
+        ]
+      },
+      "boundsM": [
+        43.7,
+        22.43,
+        56.911
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 13048,
+      "bytes": 1411592,
+      "aiEstimatedRegions": [
+        "rear and side walls",
+        "link building osm:way:701953141 except its roof line",
+        "plaza monument details",
+        "ridge figures (simplified, not copied)",
+        "door leaves and interior",
+        "ground levels behind the hall"
+      ],
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-p04f-lingshan",
+      "status": "review",
+      "lodClass": "landmark"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "p04f-lingshan-lingxiao",
+      "method": "photo-calibrated",
+      "files": {
+        "glb": "data-src/phase04f/models/p04f-lingshan-lingxiao-lod0.glb",
+        "lod": [
+          {
+            "path": "data-src/phase04f/models/p04f-lingshan-lingxiao-lod1.glb",
+            "maxDistanceM": 1500,
+            "triangles": 3574
+          }
+        ]
+      },
+      "boundsM": [
+        42.317,
+        24.3,
+        20.056
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 18570,
+      "bytes": 1828612,
+      "aiEstimatedRegions": [
+        "rear five facets",
+        "side towers: six sides assumed",
+        "base height: 23 m above the plaza from one photo",
+        "platform and court outline"
+      ],
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-p04f-lingshan",
+      "status": "review",
+      "lodClass": "landmark"
+    }
+  ]
+}

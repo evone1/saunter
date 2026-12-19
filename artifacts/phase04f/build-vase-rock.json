@@ -1,0 +1,48 @@
+{
+ "asset": "p04f-vase-rock",
+ "blender": "5.3.1",
+ "files": {
+  "lod0": {
+   "path": "data-src/phase04f/models/p04f-vase-rock-lod0.glb",
+   "bytes": 2097896,
+   "sha256": "b369e9986e107e88be66e0a8d1180a5aa0017927634a8fb670be1d18271ee75a",
+   "triangles": 14994
+  },
+  "lod1": {
+   "path": "data-src/phase04f/models/p04f-vase-rock-lod1.glb",
+   "bytes": 331620,
+   "sha256": "d725b3e08f3049e102f13d9d1117d63766f6b82bfbac4afde7b18b08f6598461",
+   "triangles": 2867
+  }
+ },
+ "boundsM": [
+  17.994,
+  11.56,
+  18.776
+ ],
+ "boundsCentre": [
+  0.01,
+  0.007
+ ],
+ "neckInModel": [
+  -0.314,
+  1.38
+ ],
+ "footHeightInModel": 0.7,
+ "draws": {
+  "lod0": 2,
+  "lod1": 2
+ },
+ "texture": {
+  "lod0": [
+   1536,
+   1536,
+   2
+  ],
+  "lod1": [
+   512,
+   512,
+   1
+  ]
+ }
+}

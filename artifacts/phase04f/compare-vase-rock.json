@@ -1,0 +1,17 @@
+{
+ "measure": "intersection over union of the traced photo outline and the model, between the plants and the water line",
+ "views": {
+  "c08": 0.962,
+  "c17": 0.908,
+  "c04": 0.942,
+  "c05": 0.917,
+  "c07": 0.891,
+  "c01": 0.834
+ },
+ "notUsedForModel": [
+  "c07",
+  "c01"
+ ],
+ "meanUsed": 0.932,
+ "meanCheckOnly": 0.863
+}

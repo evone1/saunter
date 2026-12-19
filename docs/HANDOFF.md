@@ -12,6 +12,22 @@
 
 ---
 
+## 2026-12-20 Claude：Phase 04F-1／2 花瓶岩與靈山寺模型試作
+
+- 分支：`claude/phase04f-landmarks`（未合併）。使用者已確認 04F-0；首批試作改為花瓶岩＋靈山寺，碧雲寺暫緩。
+- 完成：兩處 GIS 定位、照片授權紀錄、3 組 GLB（各有 LOD0、LOD1）、實景對照、場景預覽與效能量測。報告：`docs/phase-04f-1-landmark-trial.md`。
+- **未修改 `src/`、GIS、DEM 或正式 Manifest**。場景預覽只在瀏覽器記憶體內加入模型。
+- 測試：`validate.mjs data-src/phase04f/records` 5 筆、0 阻擋；`test-gate` 92/92；`test-overrides` 12/12；`validate.mjs` 83 筆、0 阻擋；`classify-pois --check` 通過。未執行：正式建置、vue-tsc、UI QA（沒有 `src/` 變更）、手機與串流模式效能。
+- 已知限制：花瓶岩高度誤差約 15%，海側為推估；靈山寺側面、背面與中段建物為推估；穹頂與前殿的相對位置未確認；沒有棚架照片，未製作。
+- **給 Codex**：
+  1. 新增 K6：依 `data-src/phase04f/landmarks/placement.proposal.v1.json` 調整顯示用地形與鋪面，並清除範圍內植栽。不改 DEM。
+  2. `osm:way:1211295553` 是步行廣場（`area=yes`），目前只畫外框。
+  3. K1 遠景 LOD1、K2 無建物足印的擺放仍為上線必要；K3 在啟用串流前必要。
+  4. 靈山寺主體模型同時取代 `701953140` 與 `701953141`，請以 `groupIds` 處理。
+- 下一步：使用者驗收（U-23）並補拍照片（U-22），Claude 再修正模型。
+
+---
+
 ## 2026-12-19｜Claude｜claude/phase04f-landmarks｜04F-0：重點景點精準重建規劃
 
 - 依據：使用者改採「重點景點精準重建＋一般街區程序化」，暫停大稻埕驗證，保留 04E 契約與工具。本輪只規劃。

@@ -1,0 +1,115 @@
+{
+  "$type": "Bundle",
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-p04f-vase-rock",
+      "inputs": [
+        {
+          "kind": "image",
+          "id": "commons:c08",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "commons:c17",
+          "license": "CC0-1.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "commons:c04",
+          "license": "CC-BY-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "commons:c05",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "cropped",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        }
+      ],
+      "licenseChain": [
+        "CC-BY-SA-4.0",
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "ODbL-1.0"
+      ],
+      "outputLicense": "CC-BY-SA-4.0",
+      "attribution": "Model by the Saunter project, CC BY-SA 4.0. Based on \"Vase Rock.jpg\" by Koala0090 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Vase_Rock.jpg; \"花瓶岩.jpg\" by 吉爾 (CC0), https://commons.wikimedia.org/wiki/File:%E8%8A%B1%E7%93%B6%E5%B2%A9.jpg; \"Vase Rock on Lambai Island (Xiaoliuqiu).jpg\" by Jun Jie Yam (CC BY 4.0), https://commons.wikimedia.org/wiki/File:Vase_Rock_on_Lambai_Island_(Xiaoliuqiu).jpg; \"Vase Rock, Lamay Island 2015-10-09 (cropped).jpg\" by Taiwania Justo (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Vase_Rock,_Lamay_Island_2015-10-09_(cropped).jpg. Outlines and positions © OpenStreetMap contributors (ODbL).",
+      "tools": [
+        {
+          "name": "Blender",
+          "version": "5.3.1",
+          "license": "GPL-3.0-or-later",
+          "outputTerms": "output files belong to the author"
+        },
+        {
+          "name": "saunter-phase04f-builders",
+          "version": "1",
+          "license": "MIT",
+          "outputTerms": "project-owned"
+        },
+        {
+          "name": "Claude Code (AI assistant: read the photos, placed outline points, wrote the parametric model code)",
+          "version": "claude-opus-5-5",
+          "license": "commercial service terms",
+          "outputTerms": "rights in outputs assigned to the user"
+        }
+      ],
+      "aiUsed": true,
+      "aiFields": [
+        "rear (north) side",
+        "surface relief below 0.5 m",
+        "reef layout"
+      ],
+      "createdAt": "2026-12-20",
+      "createdBy": "claude-code"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "p04f-vase-rock",
+      "method": "photo-calibrated",
+      "files": {
+        "glb": "data-src/phase04f/models/p04f-vase-rock-lod0.glb",
+        "lod": [
+          {
+            "path": "data-src/phase04f/models/p04f-vase-rock-lod1.glb",
+            "maxDistanceM": 1500,
+            "triangles": 2867
+          }
+        ]
+      },
+      "boundsM": [
+        17.994,
+        11.56,
+        18.776
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 14994,
+      "bytes": 2097896,
+      "aiEstimatedRegions": [
+        "north and north-east faces: no photo",
+        "relief below about 0.5 m",
+        "reef layout away from the foot",
+        "plant species and density",
+        "absolute size: about 15 % error"
+      ],
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-p04f-vase-rock",
+      "status": "review",
+      "lodClass": "landmark"
+    }
+  ]
+}

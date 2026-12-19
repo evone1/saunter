@@ -1,0 +1,75 @@
+{
+ "measure": "camera solved per photo from picked points; residual at the distance of each point",
+ "views": {
+  "c14": {
+   "eye": [
+    -11.55,
+    35.77,
+    0.39
+   ],
+   "focalPx": 1699,
+   "medianErrorPx": 17.4,
+   "maxErrorPx": 129.4,
+   "medianErrorM": 0.24,
+   "maxErrorM": 1.41,
+   "pointsErrorM": {
+    "right rail foot": 0.05,
+    "left rail foot": 1.41,
+    "right rail head": 0.27,
+    "left rail head": 0.82,
+    "terrace corner right": 0.21,
+    "terrace corner left": 0.9,
+    "eave tip left": 0.16,
+    "eave tip right": 0.92,
+    "ridge figures": 0.17,
+    "left column foot": 0.63,
+    "left column head": 0.12,
+    "right column head": 0.24,
+    "top roof tip left": 0.24,
+    "top roof tip right": 0.2
+   }
+  },
+  "c26": {
+   "eye": [
+    -16.85,
+    -7.82,
+    15.87
+   ],
+   "focalPx": 825,
+   "medianErrorPx": 11.4,
+   "maxErrorPx": 34.3,
+   "medianErrorM": 0.19,
+   "maxErrorM": 0.73,
+   "pointsErrorM": {
+    "finial foot": 0.73,
+    "cornice near corner": 0.05,
+    "cornice left corner": 0.19,
+    "cornice right corner": 0.38,
+    "cornice near corner top": 0.09
+   }
+  },
+  "c21": {
+   "eye": [
+    15.38,
+    -32.21,
+    24.65
+   ],
+   "focalPx": 1069,
+   "medianErrorPx": 15.8,
+   "maxErrorPx": 88.1,
+   "medianErrorM": 0.27,
+   "maxErrorM": 2.99,
+   "pointsErrorM": {
+    "eave 1 at 67.5": 0.32,
+    "eave 1 at 112.5": 0.17,
+    "eave 2 at 67.5": 0.04,
+    "eave 2 at 112.5": 0.27,
+    "eave 3 at 67.5": 0.22,
+    "eave 3 at 112.5": 0.64,
+    "eave 2 at 22.5": 0.4,
+    "eave 1 at 22.5": 0.2,
+    "far tower finial": 2.99
+   }
+  }
+ }
+}

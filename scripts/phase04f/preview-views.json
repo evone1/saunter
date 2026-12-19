@@ -1,0 +1,13 @@
+[
+ {"name": "temple-plaza", "frame": "temple", "eye": [-3, 50, 5.4], "target": [-1.5, 0, 13], "fov": 52, "before": true, "measure": true},
+ {"name": "temple-left", "frame": "temple", "eye": [38, 46, 18], "target": [-2, -4, 13], "fov": 48, "before": true},
+ {"name": "temple-right", "frame": "temple", "eye": [-42, 40, 20], "target": [0, -8, 14], "fov": 48},
+ {"name": "temple-air", "frame": "temple", "eye": [-58, 62, 66], "target": [-1, -12, 12], "fov": 42, "before": true, "measure": true},
+ {"name": "temple-lingxiao", "frame": "temple", "eye": [14, -20, 33], "target": [-0.6, -46, 33], "fov": 55},
+ {"name": "temple-rear", "frame": "temple", "eye": [30, -86, 48], "target": [-2, -20, 20], "fov": 45},
+ {"name": "rock-shore", "eye": [205, 1046, 4.2], "target": [219.6, 1068, 4.2], "fov": 42, "before": true, "measure": true},
+ {"name": "rock-east", "eye": [246, 1060, 5], "target": [219.6, 1068, 4], "fov": 36},
+ {"name": "rock-sea", "eye": [226, 1100, 6], "target": [222, 1050, 5], "fov": 45},
+ {"name": "both", "eye": [290, 1120, 46], "target": [229, 1010, 8], "fov": 42, "before": true, "measure": true},
+ {"name": "far", "eye": [420, 1260, 120], "target": [230, 1010, 5], "fov": 40, "before": true, "measure": true}
+]

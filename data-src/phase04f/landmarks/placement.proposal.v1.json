@@ -1,0 +1,23 @@
+{
+ "schemaVersion": 1,
+ "status": "proposal, not read by the runtime",
+ "tileId": "3826-E186000-N2472000",
+ "note": "Local metres: east, north from the tile origin, height above the scene datum. Pads are in the temple frame (x along the facade, f outward) and only change rendered terrain; DEM files are untouched.",
+ "models": [
+  {"id": "p04f-vase-rock", "position": [219.94, 1067.55], "heightM": -0.95, "bearingDeg": 0, "anchor": "osm:way/1211295554", "replacesBuildings": [], "note": "body centre on the OSM outline; foot 0.25 m under the scene sea so the reef shelf shows (low to mid tide)"},
+  {"id": "p04f-lingshan-main", "frame": "temple", "bearingDeg": 40.04, "anchor": "osm:way/701953140", "replacesBuildings": [701953140, 701953141]},
+  {"id": "p04f-lingshan-lingxiao", "frame": "temple", "bearingDeg": 40.04, "anchor": "osm:way/701953139", "replacesBuildings": [701953139]}
+ ],
+ "templeFrame": {"origin": [241.43, 984.35], "xAxis": [0.7656, -0.6434], "fAxis": [0.6434, 0.7656], "plazaHeightM": 3.6},
+ "terrainPads": [
+  {"id": "plaza", "x": [-20, 18], "f": [15, 47], "heightM": 3.6, "blendM": 7, "source": "estimated: mean DEM of osm:way:1211295553"},
+  {"id": "main-hall", "x": [-16.5, 16.5], "f": [-9, 16], "heightM": 3.2, "blendM": 1.2, "source": "cut below the podium so the hillside does not show through"},
+  {"id": "link-yard", "x": [-26, 16], "f": [-32, -10], "heightM": 13.2, "blendM": 2.5, "source": "AI estimate, needs a side photo"},
+  {"id": "lingxiao-court", "x": [-23, 22], "f": [-58, -34], "heightM": 26.6, "blendM": 5, "source": "AI estimate: 23 m above the plaza from photo c28; the DEM says 28 to 31 m"}
+ ],
+ "paving": [
+  {"id": "plaza", "osmWay": 1211295553, "heightM": 3.6, "colour": "#b9b0a2", "note": "mapped area; the runtime currently draws only its outline as a path"},
+  {"id": "lingxiao-court", "x": [-22, 20], "f": [-57, -33.2], "heightM": 26.6, "colour": "#a9a7a1", "note": "AI estimate from photo c21"}
+ ],
+ "clearance": [{"x": [-27, 17], "f": [-33, 23]}, {"x": [-22, 21], "f": [-58, -33]}, {"x": [-20, 18], "f": [22, 42]}]
+}
