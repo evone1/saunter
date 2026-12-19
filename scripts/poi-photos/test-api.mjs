@@ -22,6 +22,12 @@ const storageFiles = dir => {
   walk(path.join(dir, 'storage', 'photos'))
   return out
 }
+const avatarFiles = dir => fs.existsSync(path.join(dir, 'storage', 'avatars')) ? fs.readdirSync(path.join(dir, 'storage', 'avatars')) : []
+const avatarForm = file => { const form = new FormData(); form.set('file', new Blob([file.data], { type: file.type }), file.name); return form }
+const STATE_A = { schemaVersion: 3, visited: ['harbor'], visitedSegments: [], poiVisits: [{ poiId: 'port', visitedAt: '2026-12-01T00:00:00.000Z' }],
+  completed: [], completedGridIds: ['3826-E186000-N2472000'], gridCompletedAt: {}, gridRoadVisits: {}, favorites: ['rock'],
+  notes: [{ poiId: 'port', content: 'A 的筆記 <img src=x onerror=alert(1)>', updatedAt: '2026-12-02T00:00:00.000Z' }],
+  itineraries: [{ id: 't1', name: 'A 的旅程', poiIds: ['port'], mode: 'walking' }], activeTab: '足跡', lastDestinationId: 'xiaoliuqiu' }
 const servers = []
 async function server(opts) { const s = await startServer(opts); servers.push(s); return s }
 
@@ -298,9 +304,106 @@ try {
     return `${mine.length} 張，${disk} bytes`
   })
 
+  // ── account-bound traveller data (exploration record, 旅人名稱, avatar)
+  let stateRevA = 0
+  await test('D01', '訪客讀寫帳號探索紀錄／個人資料／頭貼：401', async () => {
+    expectStatus(await guest.get('/api/me/travel-state'), 401, 'GET state')
+    expectStatus(await guest.put('/api/me/travel-state', { json: { state: STATE_A, revision: 0 } }), 401, 'PUT state')
+    expectStatus(await guest.get('/api/me/profile'), 401, 'GET profile')
+    expectStatus(await guest.get('/api/me/avatar', { raw: true }), 401, 'GET avatar')
+  })
+  await test('D02', 'A 保存探索紀錄後可讀回；新帳號 B 是空白紀錄（帳號隔離）', async () => {
+    const empty = await A.get('/api/me/travel-state'); expectStatus(empty, 200)
+    expect(empty.data.state === null && empty.data.revision === 0, JSON.stringify(empty.data))
+    const put = await A.put('/api/me/travel-state', { json: { state: STATE_A, revision: 0 } }); expectStatus(put, 200)
+    stateRevA = put.data.revision
+    const back = await A.get('/api/me/travel-state')
+    expect(JSON.stringify(back.data.state) === JSON.stringify(STATE_A) && back.data.revision === stateRevA, 'A read-back differs')
+    const b = await B.get('/api/me/travel-state')
+    expect(b.data.state === null && b.data.revision === 0, `B sees ${JSON.stringify(b.data).slice(0, 120)}`)
+  })
+  await test('D03', 'B 寫入自己的紀錄不影響 A；請求內容無法指定其他帳號', async () => {
+    const stateB = { ...STATE_A, favorites: ['cave'], notes: [], itineraries: [], userId: userA.id }
+    expectStatus(await B.put('/api/me/travel-state', { json: { state: stateB, revision: 0, userId: userA.id } }), 200, 'B put')
+    const a = await A.get('/api/me/travel-state')
+    expect(JSON.stringify(a.data.state.favorites) === '["rock"]' && a.data.revision === stateRevA, 'A changed by B')
+    const b = await B.get('/api/me/travel-state')
+    expect(JSON.stringify(b.data.state.favorites) === '["cave"]', 'B not saved')
+  })
+  await test('D04', '過期版本寫入：409（多分頁衝突），正確版本：200', async () => {
+    expectStatus(await A.put('/api/me/travel-state', { json: { state: { ...STATE_A, favorites: [] }, revision: stateRevA - 1 } }), 409, 'stale')
+    expectStatus(await A.put('/api/me/travel-state', { json: { state: STATE_A, revision: 0 } }), 409, 'insert over existing')
+    const ok = await A.put('/api/me/travel-state', { json: { state: { ...STATE_A, favorites: ['rock', 'port'] }, revision: stateRevA } })
+    expectStatus(ok, 200, 'current'); stateRevA = ok.data.revision
+  })
+  await test('D05', '探索紀錄格式與大小驗證、CSRF：400／413／403', async () => {
+    expectStatus(await A.put('/api/me/travel-state', { json: { state: [1, 2], revision: stateRevA } }), 400, 'array')
+    expectStatus(await A.put('/api/me/travel-state', { json: { state: STATE_A, revision: -1 } }), 400, 'revision')
+    expectStatus(await A.put('/api/me/travel-state', { json: { state: { blob: 'x'.repeat(600 * 1024) }, revision: stateRevA } }), 413, 'too large')
+    expectStatus(await A.put('/api/me/travel-state', { json: { state: STATE_A, revision: stateRevA }, csrf: false }), 403, 'no csrf header')
+    const after = await A.get('/api/me/travel-state')
+    expect(after.data.revision === stateRevA, 'rejected writes changed the record')
+  })
+  await test('D06', '旅人名稱：A 修改只影響 A；控制字元移除、長度限制', async () => {
+    // 28 visible characters with a control character inside: trimmed, cleaned, cut to 24.
+    const r = await A.patch('/api/me/profile', { json: { travelerName: '  海風\u0007旅人甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥天地  ' } }); expectStatus(r, 200)
+    expect(r.data.travelerName === '海風旅人甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉', JSON.stringify(r.data))
+    expect((await B.get('/api/me/profile')).data.travelerName === '', 'B sees A name')
+    expectStatus(await A.patch('/api/me/profile', { json: { travelerName: 42 } }), 400, 'non-string')
+  })
+  await test('D07', '頭貼：重新編碼為 256×256 WebP、移除 EXIF／GPS、只有本人能取得、no-store', async () => {
+    const gps = await jpeg({ width: 900, height: 600, exif: { IFD3: { GPSLatitudeRef: 'N', GPSLatitude: '22/1 20/1 24/1', GPSLongitudeRef: 'E', GPSLongitude: '120/1 22/1 12/1' } } })
+    const put = await A.request('PUT', '/api/me/avatar', { form: avatarForm(gps) }); expectStatus(put, 200)
+    expect(/^\/api\/me\/avatar\?v=\d+$/.test(put.data.avatarUrl), JSON.stringify(put.data))
+    const img = await A.get('/api/me/avatar', { raw: true }); expectStatus(img, 200)
+    const meta = await sharp(img.data).metadata()
+    expect(meta.format === 'webp' && meta.width === 256 && meta.height === 256 && !meta.exif, JSON.stringify({ f: meta.format, w: meta.width, h: meta.height, exif: !!meta.exif }))
+    expect(img.headers.get('cache-control') === 'private, no-store', img.headers.get('cache-control'))
+    expectStatus(await B.get('/api/me/avatar', { raw: true }), 404, 'B gets own (none), never A')
+    expectStatus(await B.get(`/api/me/avatar?user=${userA.id}`, { raw: true }), 404, 'query cannot pick A')
+    expectStatus(await A.request('PUT', '/api/me/avatar', { form: avatarForm({ data: Buffer.from('not an image'), type: 'image/png', name: 'x.png' }) }), 415, 'fake png')
+    return `${img.data.length} bytes`
+  })
+  await test('D08', '更換頭貼刪除舊檔；移除頭貼刪除檔案並回傳 404', async () => {
+    const before = avatarFiles(dataDir)
+    expectStatus(await A.request('PUT', '/api/me/avatar', { form: avatarForm(await png()) }), 200, 'replace')
+    const after = avatarFiles(dataDir)
+    expect(before.length === 1 && after.length === 1 && before[0] !== after[0], `${before} -> ${after}`)
+    expectStatus(await A.del('/api/me/avatar'), 200, 'remove')
+    expect(avatarFiles(dataDir).length === 0, 'file left behind')
+    expectStatus(await A.get('/api/me/avatar', { raw: true }), 404, 'after remove')
+    expectStatus(await A.request('PUT', '/api/me/avatar', { form: avatarForm(await png()) }), 200, 'set again for restart test')
+  })
+  await test('D09', '登出後同一個 Cookie 不能再讀寫探索紀錄', async () => {
+    const c = client(main.base)
+    await c.post('/api/auth/login', { json: { username: 'traveler_b', password: 'correct horse B' } })
+    expectStatus(await c.get('/api/me/travel-state'), 200, 'logged in')
+    const stolen = new Map(c.jar)
+    await c.post('/api/auth/logout')
+    const replay = client(main.base); for (const [k, v] of stolen) replay.jar.set(k, v)
+    expectStatus(await replay.get('/api/me/travel-state'), 401, 'GET after logout')
+    expectStatus(await replay.put('/api/me/travel-state', { json: { state: STATE_A, revision: 1 } }), 401, 'PUT after logout')
+  })
+  await test('D10', '過期分頁防護：分頁宣告的帳號與 session 不符時 409，不寫入', async () => {
+    const before = (await A.get('/api/me/travel-state')).data.revision
+    const stale = await A.put('/api/me/travel-state', { json: { state: STATE_A, revision: before }, headers: { 'x-saunter-account': userB.id } })
+    expectStatus(stale, 409, 'mismatch'); expect(stale.data.error.code === 'account_changed', JSON.stringify(stale.data))
+    expect((await A.get('/api/me/travel-state')).data.revision === before, 'stale tab wrote')
+    expectStatus(await A.get(`/api/pois/${enc(KEY_A)}/photos/mine`, { headers: { 'x-saunter-account': userB.id } }), 409, 'read mine with B hint')
+    expectStatus(await guest.get(`/api/pois/${enc(KEY_A)}/photos`, { headers: { 'x-saunter-account': userA.id } }), 409, 'logged out elsewhere')
+    expectStatus(await A.get('/api/me/travel-state', { headers: { 'x-saunter-account': userA.id } }), 200, 'matching hint')
+    expectStatus(await A.get('/api/auth/me', { headers: { 'x-saunter-account': userB.id } }), 200, 'auth routes exempt')
+  })
+  await test('Q04', '容量提示門檻：usage 回傳 warnAtBytes（預設上限 90%）', async () => {
+    const u = (await A.get('/api/me/photo-usage')).data
+    expect(u.warnAtBytes === Math.floor(u.quotaBytes * 0.9), JSON.stringify(u))
+    const album = (await A.get('/api/me/photos?limit=1')).data.usage
+    expect(album.warnAtBytes === u.warnAtBytes && album.photos >= 1, JSON.stringify(album))
+  })
+
   // ── persistence across restart
   const keep = { pub: pubA.id, cookieA: new Map(A.jar) }
-  await test('T12', '重新啟動後端：照片、帳號與 session 仍然存在', async () => {
+  await test('T12', '重新啟動後端：照片、帳號、session、探索紀錄與頭貼仍然存在', async () => {
     await main.stop()
     main = await server({ dataDir, port: main.port })
     A = client(main.base); for (const [k, v] of keep.cookieA) A.jar.set(k, v)
@@ -308,6 +411,10 @@ try {
     expect((await A.get('/api/auth/me')).data.user?.id === userA.id, 'session lost after restart')
     expect(ids(await mineAt(A, KEY_A)).includes(keep.pub), 'photo row lost')
     expectStatus(await A.get(`/api/photos/${keep.pub}/image?size=full`, { raw: true }), 200, 'image file lost')
+    const state = await A.get('/api/me/travel-state')
+    expect(state.data.revision === stateRevA && JSON.stringify(state.data.state.favorites) === '["rock","port"]', 'travel state lost')
+    expect((await A.get('/api/me/profile')).data.travelerName.startsWith('海風旅人'), 'profile lost')
+    expectStatus(await A.get('/api/me/avatar', { raw: true }), 200, 'avatar lost')
     const relog = await B.post('/api/auth/login', { json: { username: 'traveler_b', password: 'correct horse B' } })
     expectStatus(relog, 200, 'B re-login')
   })

@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-18T17:44:25.143Z",
+  "ranAt": "2026-12-19T03:31:09.312Z",
   "results": [
     {
       "id": "P01",
@@ -11,7 +11,7 @@
       "id": "P02",
       "title": "雜湊資產 gzip 壓縮＋長效快取；未雜湊資產 1 小時",
       "status": "PASS",
-      "note": "/assets/index-6ba818fa.js 2893903 bytes"
+      "note": "/assets/index-a4e77138.js 2905143 bytes"
     },
     {
       "id": "P03",
@@ -35,7 +35,7 @@
       "id": "P06",
       "title": "受限角色模型不在部署產物中時回 404（.dockerignore 排除）",
       "status": "PASS",
-      "note": "dist 不含 VRM"
+      "note": "本機 dist 含 VRM（本機 public 有副本）；容器建置會排除"
     }
   ]
 }

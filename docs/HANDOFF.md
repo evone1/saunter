@@ -3,6 +3,15 @@
 最新的放最上面。每筆格式：
 
 ```
+## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO 第 2 輪：帳號資料隔離、景點卡片與旅行冊整理
+
+- 修改：探索紀錄（足跡、拼圖、上次造訪、收藏、筆記、旅程）與旅人名稱、頭貼改為依帳號切換。訪客存在分頁 sessionStorage（`saunter.guest.*`，關閉分頁即消失），登入者存在伺服器（migration 002：`user_travel_state`、`user_profiles`；`/api/me/travel-state`、`/api/me/profile`、`/api/me/avatar`）。新的 `src/stores/travelState.ts` 取代 App.vue 直接讀寫 localStorage；`profile.ts` 改為依帳號切換。舊的 localStorage `saunter.v1`／`saunter.profile.v1` 與 IndexedDB 不讀、不改、不刪（是否匯入見功能文件 §15.5，需使用者決定）。
+- 多分頁：PUT 帶 revision，409 時三方合併；過期分頁防護：請求帶 `X-Saunter-Account`，與 session 不符回 409 `account_changed`。
+- 介面：景點卡片改為單排縮圖＋＋圖示＋完整相簿、加入旅程一行、筆記預設收合；1440×900 卡片 489 px（原 685 px）、1280×720 不超出視窗。旅行冊照片頁籤沿用 `.place-group-toggle`／`.saved-item`；移除頭像列與 footer；只顯示照片數量，達 `SAUNTER_PHOTO_QUOTA_WARN_PERCENT`（預設 90%）才提示容量。選單「登出」。新樣式在 `src/styles/poi-photo-memories.css`，未改 `ui-refinement.css`。
+- 測試：API 52/52、正式模式 6/6、UI 23/23、vue-tsc 9（與基準相同）、build 成功、Phase 04A QA 26/27（唯一失敗在 develop 也失敗）、03E-4C 全部通過、scene:check／gate／overrides／validate 通過。
+- 請對方注意：`TripPicker.vue` 新增可選的 `placeholder`／`status` prop（不傳時行為不變）。Phase 04A 測試腳本以 localStorage seed 設定「上次造訪」，訪客已不讀這個值；本輪結果仍為 26/27，腳本未修改。
+- 未完成：Docker 建置、Linux 實機（同第 1 輪）。未合併；等使用者確認。
+
 ## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO Phase 1–4：景點照片與第一個後端
 
 - 後端 `server/`：Node 24 http＋`node:sqlite`＋本機儲存＋`sharp`（新依賴，U-13 同意）。分層為 config／db（migration）／repositories／storage／services／http。帳號只有帳號名稱與密碼（scrypt），使用 HttpOnly session Cookie（DB 只存 HMAC），寫入請求必須帶 `X-Saunter-Request: 1` 並通過 Origin 檢查。

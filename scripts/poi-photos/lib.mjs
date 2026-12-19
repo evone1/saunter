@@ -68,6 +68,7 @@ export function client(base, { origin = base } = {}) {
     get: (url, opts) => request('GET', url, opts),
     post: (url, opts) => request('POST', url, opts),
     patch: (url, opts) => request('PATCH', url, opts),
+    put: (url, opts) => request('PUT', url, opts),
     del: (url, opts) => request('DELETE', url, opts),
     upload(poiKey, file, fields = {}, opts) {
       const form = new FormData()

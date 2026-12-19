@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-18T18:06:41.769Z",
+  "ranAt": "2026-12-19T03:25:14.433Z",
   "node": "v24.14.1",
   "results": [
     {
@@ -183,8 +183,74 @@
       "note": "3 張，599248 bytes"
     },
     {
+      "id": "D01",
+      "title": "訪客讀寫帳號探索紀錄／個人資料／頭貼：401",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "D02",
+      "title": "A 保存探索紀錄後可讀回；新帳號 B 是空白紀錄（帳號隔離）",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "D03",
+      "title": "B 寫入自己的紀錄不影響 A；請求內容無法指定其他帳號",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "D04",
+      "title": "過期版本寫入：409（多分頁衝突），正確版本：200",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "D05",
+      "title": "探索紀錄格式與大小驗證、CSRF：400／413／403",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "D06",
+      "title": "旅人名稱：A 修改只影響 A；控制字元移除、長度限制",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "D07",
+      "title": "頭貼：重新編碼為 256×256 WebP、移除 EXIF／GPS、只有本人能取得、no-store",
+      "status": "PASS",
+      "note": "20044 bytes"
+    },
+    {
+      "id": "D08",
+      "title": "更換頭貼刪除舊檔；移除頭貼刪除檔案並回傳 404",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "D09",
+      "title": "登出後同一個 Cookie 不能再讀寫探索紀錄",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "D10",
+      "title": "過期分頁防護：分頁宣告的帳號與 session 不符時 409，不寫入",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "Q04",
+      "title": "容量提示門檻：usage 回傳 warnAtBytes（預設上限 90%）",
+      "status": "PASS",
+      "note": ""
+    },
+    {
       "id": "T12",
-      "title": "重新啟動後端：照片、帳號與 session 仍然存在",
+      "title": "重新啟動後端：照片、帳號、session、探索紀錄與頭貼仍然存在",
       "status": "PASS",
       "note": ""
     },
@@ -204,7 +270,7 @@
       "id": "B01",
       "title": "備份與還原：還原後資料與圖片可用",
       "status": "PASS",
-      "note": "8 個檔案"
+      "note": "9 個檔案"
     },
     {
       "id": "A09",
@@ -228,7 +294,7 @@
       "id": "Q03",
       "title": "容量上限：超過後 413，拒絕的上傳不留下檔案",
       "status": "PASS",
-      "note": "接受 1 張（87354 bytes）後拒絕"
+      "note": "接受 1 張（87324 bytes）後拒絕"
     },
     {
       "id": "S05",

@@ -3,7 +3,7 @@
 - 任務 ID：F-PHOTO（TASK_BOARD §1c）；使用者決策：U-13（2026-12-19）
 - 擁有者：Claude Code
 - 分支／Worktree：`claude/poi-photo-memories`（從 `origin/develop` 77aee76 建立）／`c:\dev\saunter-worktrees\claude-poi-photos`
-- 狀態：**Phase 0–4 完成，等待使用者確認**；未合併到 develop 或 main
+- 狀態：**Phase 0–4 完成；人工驗收後第 2 輪修正完成（§15），等待使用者確認**；未合併到 develop 或 main
 - 部署：見 [deployment.md](deployment.md)
 
 這份文件記錄本功能的設計、實作、API、資料模型與實際測試結果。這是 Saunter 第一個後端與帳號系統，§5 說明之後其他功能（足跡、筆記、旅程）可以怎麼共用。
@@ -17,7 +17,8 @@
 | 完成 | 帳號（註冊、登入、登出、session）、照片上傳、旅人的視角、我的旅行記憶、放大瀏覽、編輯日期與描述、公開／私人切換、刪除確認、旅行冊「旅行照片」頁籤、訪客模式、備份還原、POI 鍵 alias、Docker 與部署文件 |
 | 後端 | Node 24 `node:http`、內建 `node:sqlite`、本機檔案儲存、`sharp`。沒有加入任何框架 |
 | 權限 | 由後端在每次請求時檢查（SQL 條件含擁有者），圖片也一樣；前端不負責隱藏任何東西 |
-| 測試 | API 41/41、正式模式 6/6、瀏覽器 UI 17/17；既有測試與 baseline 相同，沒有新增失敗（§9） |
+| 第 2 輪 | 訪客紀錄改存分頁（sessionStorage）、登入者紀錄存帳號；景點卡片重新排版；旅行冊整理；選單「登出」（§15） |
+| 測試 | 第 2 輪：API 52/52、正式模式 6/6、瀏覽器 UI 23/23；既有測試沒有新增失敗（§9、§15.6） |
 | 未完成 | 容器實際建置（本機沒有 Docker）、Linux 實機執行、檢舉與審核（列為上線前待辦，§11） |
 
 ## 2. 現況調查（Phase 0）
@@ -80,7 +81,9 @@ poiKey(poi) = poi.id 是 osm:(node|way|relation):<n> → 直接使用           
 | `package.json`、`package-lock.json` | 新增 `sharp`；`engines.node >=24`；`server`、`start`、`server:backup`、`server:restore`、`test:photos` 指令 | 合併時若對方也改了依賴，重新 `npm install` 產生 lock |
 | `.gitignore` | B 段追加 `.data/`、`*.db*`、`saunter-backup-*/` | 只是追加 |
 
-沒有修改：`SceneCanvas.vue`、`islandScene.ts`、`src/scene/**`、GIS 資料、`storage.ts`、`profile.ts`、樣式表、首頁架構。
+沒有修改：`SceneCanvas.vue`、`islandScene.ts`、`src/scene/**`、GIS 資料、首頁架構。
+
+第 2 輪（§15）新增：`server/db/migrations/002_user_data.sql`、`server/repositories/userData.mjs`、`server/services/userData.mjs`、`src/stores/travelState.ts`、`src/features/poiPhotos/PhotoAlbumDialog.vue`、`src/styles/poi-photo-memories.css`。第 2 輪修改：`src/services/storage.ts`（改為訪客分頁紀錄＋合併函式）、`src/stores/profile.ts`（依帳號切換）、`src/stores/auth.ts`、`src/services/api.ts`、`src/App.vue`（景點卡片、旅行冊）、`ProfileMenu.vue`、`ProfileSettings.vue`、`TripPicker.vue`（可選的 placeholder）、`src/main.ts`（匯入新樣式表）、`server/{app,config}.mjs`、`server/http/core.mjs`（PUT 路由）、`server/services/{images,photos}.mjs`。
 
 ## 4. 資料庫（SQLite，migration 001）
 
@@ -97,6 +100,13 @@ Migration 由 `server/db/database.mjs` 的 `migrate()` 在啟動時執行：依�
 
 索引：`(poi_key, visibility, created_at DESC, id DESC)` 給公開列表用，`(user_id, created_at DESC, id DESC)` 給個人列表用。
 
+Migration 002（第 2 輪，§15）：
+
+| 資料表 | 主要欄位 | 說明 |
+|---|---|---|
+| `user_travel_state` | `user_id`（PK）、`state_json`、`revision`、`updated_at` | 登入者的探索紀錄（足跡、拼圖、收藏、筆記、旅程），以一份 JSON 文件保存；伺服器不解讀內容。`revision` 用於多分頁的樂觀鎖 |
+| `user_profiles` | `user_id`（PK）、`traveler_name`、`avatar_storage_key`、`avatar_version`、`updated_at` | 旅人名稱與頭貼（256×256 WebP，只有本人能讀取） |
+
 ## 5. 後端分層與擴充性
 
 ```
@@ -111,7 +121,7 @@ config.mjs：唯一讀取環境變數的地方
 
 ## 6. API 規格
 
-共通規則：JSON 回應；錯誤格式為 `{"error":{"code","message"}}`（message 是繁體中文，可直接顯示）；`POST`、`PATCH`、`DELETE` 必須帶 `X-Saunter-Request: 1`，且 `Origin` 必須同源或在允許清單中，否則回 403；`user_id` 一律取自 session，請求裡帶的 `userId`／`user_id` 都會被忽略。
+共通規則：JSON 回應；錯誤格式為 `{"error":{"code","message"}}`（message 是繁體中文，可直接顯示）；登入中的分頁每個請求都帶 `X-Saunter-Account: <userId>`，與 session 不符時回 409 `account_changed`（防止過期分頁寫進另一個帳號，§15.3；這不是授權依據）；`POST`、`PUT`、`PATCH`、`DELETE` 必須帶 `X-Saunter-Request: 1`，且 `Origin` 必須同源或在允許清單中，否則回 403；`user_id` 一律取自 session，請求裡帶的 `userId`／`user_id` 都會被忽略。
 
 | 方法 | 路徑 | 權限 | 請求 | 回應 |
 |---|---|---|---|---|
@@ -128,6 +138,15 @@ config.mjs：唯一讀取環境變數的地方
 | PATCH | `/api/photos/:id` | 本人 | `{description?,capturedOn?,visibility?}` | 200 `{photo}`；不是本人或不存在都回 **404**（不透露照片是否存在） |
 | DELETE | `/api/photos/:id` | 本人 | — | 204；不是本人回 404 |
 | GET | `/api/photos/:id/image?size=thumb\|full&v=` | 公開照片任何人；私人照片僅本人 | — | `image/webp`；其他情況一律 404 |
+| GET | `/api/me/travel-state` | 登入 | — | `{state,revision,updatedAt}`；尚未保存過時 `state:null, revision:0` |
+| PUT | `/api/me/travel-state` | 登入 | `{state:object, revision}`（revision 是上次讀到的版本） | 200 `{revision,updatedAt}`；409 `state_conflict`（其他分頁先存了）；413 超過 512 KB；400 |
+| GET | `/api/me/profile` | 登入 | — | `{travelerName,avatarUrl,updatedAt}` |
+| PATCH | `/api/me/profile` | 登入 | `{travelerName}` | 同上；移除控制字元、最多 24 字 |
+| PUT | `/api/me/avatar` | 登入 | multipart：`file` | 同上；重新編碼為 256×256 WebP、移除 EXIF；舊檔刪除；每小時 20 次 |
+| DELETE | `/api/me/avatar` | 登入 | — | 同上，刪除檔案 |
+| GET | `/api/me/avatar?v=` | 本人 | — | `image/webp`，`private, no-store`；沒有頭貼回 404。不能讀取其他帳號的頭貼 |
+
+`/api/me/photos` 與 `/api/me/photo-usage` 的 usage 多了 `warnAtBytes`（上限 × `SAUNTER_PHOTO_QUOTA_WARN_PERCENT`，預設 90%），旅行冊只有用量達到這個值時才提示容量。
 
 照片物件：`id, poiKey, regionId, ownerName, description, capturedOn, createdAt, width, height, thumbUrl, fullUrl, mine`。只有 `mine` 為 true 時才會有 `visibility, updatedAt, bytes`。回應中不包含 `user_id`。
 
@@ -162,9 +181,9 @@ config.mjs：唯一讀取環境變數的地方
 
 | 測試 | 指令 | 結果 |
 |---|---|---|
-| 後端 API（兩個帳號加訪客，實際 HTTP 請求） | `node scripts/poi-photos/test-api.mjs` | **41/41 通過**（`artifacts/poi-photos/test-api.json`） |
+| 後端 API（兩個帳號加訪客，實際 HTTP 請求） | `node scripts/poi-photos/test-api.mjs` | 第 1 輪 41/41；**第 2 輪 52/52 通過**（`artifacts/poi-photos/test-api.json`） |
 | 正式模式（dist 加 API 同源、反向代理標頭） | `node scripts/poi-photos/test-production.mjs` | **6/6 通過** |
-| 瀏覽器 UI（CDP 實際點擊、輸入、選檔） | `node scripts/poi-photos/qa-ui.mjs` | **17/17 通過**；截圖在 `artifacts/poi-photos/qa/` |
+| 瀏覽器 UI（CDP 實際點擊、輸入、選檔） | `node scripts/poi-photos/qa-ui.mjs` | 第 1 輪 17/17；**第 2 輪 23/23 通過**；截圖在 `artifacts/poi-photos/qa/` |
 | 型別檢查 | `npx vue-tsc --noEmit -p scripts/phase04a/tsconfig.json` | 9 個錯誤，與未含本功能的 worktree **完全相同**（只差路徑字串），**沒有新增** |
 | `npm run build` | | 成功（既有的 chunk 超過 500 KB 警告） |
 | `npm run scene:check` | | 11 scenes |
@@ -217,12 +236,12 @@ config.mjs：唯一讀取環境變數的地方
 
 ## 10. UI 與操作流程
 
-- **景點卡片**：在「加入旅程」與「旅行筆記」之間加入「旅行照片」區塊。右側是兩個小頁籤「旅人的視角」「我的旅行記憶」；照片以拍立得風格的縮圖三欄排列，每張稍微傾斜。我的照片右下角用鎖頭或地球圖示標示公開權限。下方是「留下一張旅行記憶」按鈕。
+- **景點卡片**（第 2 輪重新排版，§15.4）：「加入旅程」是一行（標題＋選單）；「旅行照片」標題列右側是兩個小頁籤「旅人的視角」「我的旅行記憶」和圓形「＋」；照片是固定高度的單排拍立得縮圖，可用 ‹ › 或橫向滑動切換，最後一格「全部 N 張」開啟完整相簿。我的照片右下角用鎖頭或地球圖示標示公開權限。「旅行筆記」預設是一行預覽，點一下才展開編輯（取消／保存筆記）。
 - **空狀態**：「這裡還沒有旅人留下的照片／成為第一位留下這片風景的人吧。」訪客切到「我的旅行記憶」時顯示登入引導。
 - **上傳**：拖放或選擇檔案 → 拍立得風格預覽 → 拍攝日期與描述（選填，500 字計數）→「私人：只留給自己的回憶」（預設）或「公開：與其他旅人分享這片風景」→ 上傳進度 → 成功畫面「已經把這片風景留在〇〇了」。表單會提醒「上傳時會移除照片中的拍攝地點等資訊」；選擇公開時也會顯示將出現的旅人名稱。
 - **放大瀏覽**：這時才載入大圖；可用 ←／→ 切換、Esc 關閉、Tab 只在對話框內循環。本人的照片可以編輯、切換公開／私人，刪除時要再確認一次（「保留／刪除照片」）。
-- **帳號**：從個人選單的「登入／註冊」，或在需要登入的動作時跳出。重用個人設定對話框的樣式，並說明「目前不支援找回密碼」，以及「收藏、足跡、筆記與旅程仍保存在這台裝置上」。
-- **旅行冊**：新增「旅行照片」頁籤，依地區分組再依景點分組，顯示已用容量；按 ↗ 回到該景點的卡片。
+- **帳號**：從個人選單的「登入／註冊」，或在需要登入的動作時跳出。重用個人設定對話框的樣式，並說明「目前不支援找回密碼」。選單登出項目只寫「登出」。
+- **旅行冊**：新增「旅行照片」頁籤，用與「拾起的風景」「我的旅程」相同的地區摺疊列（＋／－），展開後每個景點是一列，可再展開縮圖；只顯示照片數量，接近容量上限才提示；按 ↗ 回到該景點的卡片。所有頁籤都移除了標題下的頭像列與底部 footer。
 - **效能**：只有打開景點卡片時才請求照片（U02 實測：開卡前沒有任何照片 API 請求）；列表只載縮圖（`loading="lazy"`）；大圖要點開才載入（U06、U07 實測）；60 秒內重開同一景點使用快取；關閉卡片時用 AbortController 取消請求；預覽用的 ObjectURL 在關閉時釋放；最多快取 24 個景點的列表。
 
 ## 11. 已知限制與上線前待辦
@@ -236,6 +255,9 @@ config.mjs：唯一讀取環境變數的地方
 7. **地區名稱**：`regions.ts` 只是顯示名稱對照表（目前只有 `liu-qiu` → 小琉球），找不到時顯示 regionId。之後 RegionProfile 有顯示名稱時應改為讀取那裡。旅行冊目前只依地區與景點分組，還沒有「國家」層級，因為 POI 資料沒有國家欄位。
 8. **HEIC**：不支援，前端會提示先轉成 JPEG。
 9. **時區**：拍攝日期是使用者輸入的日期，伺服器允許比 UTC 多 36 小時，以容納 UTC+14 的地區。
+10. **舊的裝置資料不再顯示**（第 2 輪）：依要求，訪客改用分頁紀錄，所以第 1 輪以前存在 localStorage `saunter.v1`、`saunter.profile.v1` 與 IndexedDB `saunter-profile` 的資料**不會被讀取，也沒有刪除**。是否提供匯入，見 §15.5。
+11. **帳號紀錄載入期間的操作**：登入後到帳號紀錄載入完成前（通常不到 1 秒），畫面是空白紀錄，這段期間的變更不會保存；載入失敗時不會寫回伺服器（避免空白紀錄覆蓋），每 8 秒重試。
+12. **多分頁合併**：同一帳號兩個分頁同時修改時，以三方合併處理（進度取聯集，收藏、筆記、旅程保留雙方的新增、修改與刪除）；兩邊同時改**同一則**筆記時以後存的分頁為準。
 
 ## 12. 與其他開發的衝突
 
@@ -249,7 +271,7 @@ config.mjs：唯一讀取環境變數的地方
 2. 開 PR `claude/poi-photo-memories` → `develop`，請 Codex 審查 `App.vue` 的 3 處插入點，以及 `poi-paused` 的改動對角色控制的影響。
 3. 合併後在 `AI_COLLABORATION.md` 的模組所有權表加入 `server/**`（Claude）與 `src/features/**`（Claude）。
 4. 部署前先處理 §11 第 1–3 項，再依 [deployment.md](deployment.md) 選擇平台。
-5. 之後足跡、筆記、旅程上雲時，另開任務設計 localStorage → 帳號的遷移與衝突處理。
+5. 第 2 輪已讓足跡、拼圖、收藏、筆記、旅程與頭貼跟著帳號（§15）。舊的裝置資料（localStorage／IndexedDB）是否要匯入帳號，見 §15.5 的方案，需要使用者決定。
 
 ## 14. 本機啟動與測試
 
@@ -264,3 +286,59 @@ npx vite --host 127.0.0.1 --port 5190 --strictPort   # 另開終端；/api 會 p
 - 測試：`npm run test:photos`（API）；`npm run build && node scripts/poi-photos/test-production.mjs`（正式模式）；UI 測試需要 Vite（預設 5192）與 Chrome CDP（預設 9312），參數見 `scripts/poi-photos/qa-ui.mjs` 開頭。
 - 想用兩個帳號測試：用一般視窗和無痕視窗各登入一個帳號。
 - 清除本機測試資料：停止後端，再刪除 `.data/`。
+
+## 15. 第 2 輪：人工驗收後修正（2026-12-19）
+
+### 15.1 帳號與訪客資料隔離
+
+| 資料 | 訪客 | 登入者 | 登出後 |
+|---|---|---|---|
+| 探索足跡、拼圖進度、上次造訪、收藏、筆記、旅程 | 這個分頁的 `sessionStorage`（`saunter.guest.state.v1`）：重新整理保留，關閉分頁就消失，不送到任何地方 | 伺服器 `user_travel_state`，換裝置或重新登入都能恢復 | 畫面改回這個分頁的訪客紀錄（登入前的訪客內容），不會顯示帳號的紀錄 |
+| 旅人名稱、頭貼 | `sessionStorage`（`saunter.guest.profile.v1`，頭貼是 256 px 的 data URL） | 伺服器 `user_profiles`＋儲存層 `avatars/` | 同上；帳號頭貼的 ObjectURL 會被釋放 |
+| 旅行照片 | （照片只屬於帳號） | 伺服器（第 1 輪） | 清除畫面與記憶體中的私人照片（第 1 輪） |
+
+- 實作：`src/stores/travelState.ts` 依 `auth` 狀態切換範圍（pending／guest／userId），整份紀錄直接替換，**不會把一個範圍的資料寫進另一個範圍**。登入時不會自動把訪客紀錄併入帳號；登出前會先把尚未保存的變更送出（`auth.onBeforeLogout`）。帳號紀錄在變更後 0.7 秒保存，分頁隱藏或關閉時也會送出。
+- 帳號尚未確認時（pending）顯示空白紀錄且不保存，所以重新整理時不會先閃過訪客資料。
+- 舊的裝置資料沒有讀取、沒有修改、也沒有刪除（UI 測試 G02、U16 實際比對）。
+
+### 15.2 多分頁
+
+同一帳號在兩個分頁修改時，`PUT` 帶上次讀到的 `revision`；版本不符回 409 `state_conflict`，分頁重新讀取後做三方合併（§11 第 12 項）再保存。
+
+### 15.3 過期分頁防護
+
+同一個瀏覽器的分頁共用 Cookie。分頁 1 顯示 B 時，若分頁 2 改登入 A，分頁 1 之後的保存原本會寫進 **A 的紀錄**。現在每個請求都帶 `X-Saunter-Account`，與 session 不符時伺服器回 409 `account_changed` 且不寫入，分頁隨即重新確認登入狀態並切換成目前的帳號；分頁回到前景時也會重新確認（至少間隔 5 秒）。這個標頭只用來擋過期分頁，擁有者一律以 session 為準（API D10、UI L03）。
+
+### 15.4 介面
+
+- 景點卡片（3D 街區浮動卡片）：上緣固定在頂欄下方 104 px 以內，不會再貼住視窗頂端。1440×900 時，有 7 張照片的卡片高 **489 px**（修正前沒有照片也要 685 px）；1280×720 時 466 px，展開筆記編輯是 557 px，都在視窗內且沒有捲軸。只有更矮的視窗才會出現捲軸。
+- 側邊卡片（地球、島嶼）：頁首圖片由 230 px 改為 180 px，在 1440×900 與 1280×720 都不需要捲動。
+- 截圖：`artifacts/poi-photos/round2/`（`before-grid-1440x900.jpg` 是修正前）與 `artifacts/poi-photos/qa/13`–`17`。
+- 新樣式都放在 `src/styles/poi-photo-memories.css`，沒有改 `ui-refinement.css`，降低與其他分支的衝突。
+
+### 15.5 舊裝置資料的處理方案（需要使用者決定，尚未實作）
+
+要求是「不得擅自清除或綁定既有本機資料，若涉及大規模遷移，先提出方案」。所以本輪只讓舊資料原封不動。可選方案：
+
+| 方案 | 做法 | 優點 | 代價 |
+|---|---|---|---|
+| A（建議） | 登入後，若這台裝置有舊的 `saunter.v1` 資料，在旅行冊顯示一次性提示「把這台裝置上的舊紀錄加入帳號？」，使用者按下才以 `mergeStates` 合併到帳號（進度取聯集、收藏與筆記保留雙方）；舊資料仍不刪除，另提供「不再提示」 | 使用者主動選擇、不會遺失、可重複使用現有合併邏輯 | 需要多一個提示元件與測試；同一台電腦有多個帳號時，要避免把別人的舊紀錄併入（提示會寫明來源與內容數量） |
+| B | 不提供匯入，舊資料留在瀏覽器直到使用者清除 | 最單純 | 早期使用者會看到紀錄「不見了」 |
+| C | 提供匯出成檔案，再由使用者匯入 | 可跨裝置 | 操作步驟多 |
+
+### 15.6 第 2 輪測試結果（實際執行）
+
+| 測試 | 結果 |
+|---|---|
+| API（`test-api.mjs`） | **52/52**。新增 D01–D10（訪客 401、帳號隔離、偽造 userId 無效、409 版本衝突、大小與格式驗證、CSRF、旅人名稱、頭貼重新編碼與 EXIF 移除與僅本人可讀、更換與移除會刪檔、登出後 Cookie 失效、過期分頁防護）、Q04（容量提示門檻）；T12 擴充為重啟後探索紀錄、名稱、頭貼仍在 |
+| 瀏覽器 UI（`qa-ui.mjs`） | **23/23**。新增 G01（訪客不讀舊資料；上次造訪存在分頁、重新整理保留）、G02（新分頁不保留；舊 localStorage 未改動）、L01（登入後紀錄存帳號、不帶入訪客紀錄、重新整理恢復）、L02（新分頁重新登入恢復收藏、上次造訪、名稱）、L03（過期分頁）、C01（卡片不超出視窗且無捲軸、＋圖示、單排縮圖可橫向切換、完整相簿、筆記收合與保存）；U12 改為驗證旅行冊無頭像列與頁尾、只顯示照片數量、摺疊列與「拾起的風景」字體、大小、間距、分隔線相同；U13 驗證登出後不顯示帳號紀錄與名稱；U14 驗證 B 看不到 A 的紀錄、名稱與頭貼；選單登出文字驗證為「登出」 |
+| 正式模式（`test-production.mjs`） | **6/6** |
+| 型別檢查 | 9 個錯誤，與基準相同，沒有新增 |
+| `npm run build` | 成功（既有 chunk 大小警告） |
+| Phase 04A UI QA（27 項） | **26/27**；唯一失敗 `search-multiple-results-list` 在 develop baseline 也失敗（§9.3）。3 個 console 錯誤來自該測試自己的「斷線載入失敗」情境 |
+| 03E-4C 回歸 | 所有檢查為 true |
+| scene:check／Asset Gate／Override／validate | 11 scenes／92/92／12／83 筆 0 blocked |
+| L03 的觸發路徑 | 最後一輪是「分頁回到前景時重新確認」先生效；前一輪是 409 路徑先生效（兩者都通過）。409 路徑另由 API D10 固定驗證 |
+
+沒有驗證：Docker 建置、Linux 實機、真實手機（與第 1 輪相同）；Phase 04A 測試腳本的 localStorage seed 對訪客不再生效，該腳本本輪仍為 26/27，未修改。
+
