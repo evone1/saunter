@@ -17,8 +17,9 @@ export const POLICY = JSON.parse(fs.readFileSync(path.join(ROOT, 'data-src/phase
 
 // ---------------------------------------------------------------- JSON Schema subset
 const typeOf = v => v === null ? 'null' : Array.isArray(v) ? 'array' : Number.isInteger(v) ? 'integer' : typeof v
-function checkSchema(value, schema, at, out) {
-  if (schema.$ref) return checkSchema(value, SCHEMA.$defs[schema.$ref.split('/').pop()], at, out)
+// `defs` lets other phases (scripts/phase04e) reuse the checker with their own schema file.
+export function checkSchema(value, schema, at, out, defs = SCHEMA.$defs) {
+  if (schema.$ref) return checkSchema(value, defs[schema.$ref.split('/').pop()], at, out, defs)
   if (schema.const !== undefined && value !== schema.const) return out.push(`${at}: expected ${JSON.stringify(schema.const)}`)
   if (schema.enum && !schema.enum.some(e => e === value)) return out.push(`${at}: ${JSON.stringify(value)} not in [${schema.enum.join(', ')}]`)
   if (schema.type) {
@@ -36,14 +37,14 @@ function checkSchema(value, schema, at, out) {
     if (schema.minItems !== undefined && value.length < schema.minItems) out.push(`${at}: fewer than ${schema.minItems} items`)
     if (schema.maxItems !== undefined && value.length > schema.maxItems) out.push(`${at}: more than ${schema.maxItems} items`)
     if (schema.uniqueItems && new Set(value.map(v => JSON.stringify(v))).size !== value.length) out.push(`${at}: duplicate items`)
-    if (schema.items) value.forEach((v, i) => checkSchema(v, schema.items, `${at}[${i}]`, out))
+    if (schema.items) value.forEach((v, i) => checkSchema(v, schema.items, `${at}[${i}]`, out, defs))
   }
   if (value && typeof value === 'object' && !Array.isArray(value)) {
     for (const k of schema.required ?? []) if (!(k in value)) out.push(`${at}: missing required "${k}"`)
     for (const [k, v] of Object.entries(value)) {
-      if (schema.properties?.[k]) checkSchema(v, schema.properties[k], `${at}.${k}`, out)
+      if (schema.properties?.[k]) checkSchema(v, schema.properties[k], `${at}.${k}`, out, defs)
       else if (schema.additionalProperties === false) out.push(`${at}: unknown property "${k}"`)
-      else if (typeof schema.additionalProperties === 'object') checkSchema(v, schema.additionalProperties, `${at}.${k}`, out)
+      else if (typeof schema.additionalProperties === 'object') checkSchema(v, schema.additionalProperties, `${at}.${k}`, out, defs)
     }
   }
 }

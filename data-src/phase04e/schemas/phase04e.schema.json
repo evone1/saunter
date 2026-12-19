@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "saunter-phase04e-v1",
+  "title": "Phase 04E evidence-based reconstruction records, contract v1.0",
+  "description": "See docs/phase-04e-0-data-contract.md. Checked by scripts/phase04e/validate.mjs. Lengths in metres, EPSG:3826 grid axes.",
+  "$defs": {
+    "Sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "FeatureId": { "type": "string", "pattern": "^(osm:(way|relation)|synthetic:way):[0-9]+$" },
+    "FacadeId": { "type": "string", "pattern": "^(osm:(way|relation)|synthetic:way):[0-9]+#f-[0-9a-f]{10}$" },
+    "Handle": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$", "description": "Role handle such as reviewer-1. Never a name or e-mail address." },
+    "Level": { "enum": ["none", "E0", "E1", "E2", "E3", "E4", "E5"] },
+    "Method": { "enum": ["seeded-random", "rule", "regional-template", "gis-tag", "gis-geometry", "official-survey", "human-annotation", "ai-detection", "multi-view-triangulation", "field-measurement", "none"] },
+    "Permission": { "enum": ["yes", "no", "unclear"] },
+    "Point2": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "Point3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "Polygon": { "type": "array", "items": { "$ref": "#/$defs/Point2" }, "minItems": 3 },
+    "Review": {
+      "type": "object", "additionalProperties": false, "required": ["status"],
+      "properties": { "status": { "enum": ["pending", "accepted", "rejected"] }, "by": { "$ref": "#/$defs/Handle" }, "at": { "type": "string" },
+        "selfReviewed": { "type": "boolean", "description": "true when the reviewer also made the annotation (second pass)." } }
+    },
+    "Evidence": {
+      "type": "object", "additionalProperties": false, "required": ["level", "method"],
+      "properties": {
+        "level": { "$ref": "#/$defs/Level" }, "method": { "$ref": "#/$defs/Method" },
+        "observationIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "sourceRevision": { "type": "string", "description": "Dataset revision for E2, e.g. osm-2026-12-09." },
+        "derivedFrom": { "type": "array", "items": { "$ref": "#/$defs/Level" }, "description": "Levels of the inputs; the result may not be stronger than the weakest." },
+        "uncertainty": { "type": "number", "minimum": 0, "description": "One standard deviation, in the unit of the value." },
+        "reference": { "type": "string" }, "note": { "type": "string" },
+        "review": { "$ref": "#/$defs/Review" }
+      }
+    },
+    "Claim": {
+      "type": "object", "additionalProperties": false, "required": ["value", "evidence"],
+      "properties": { "value": {}, "evidence": { "$ref": "#/$defs/Evidence" } }
+    },
+    "FeatureRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["$type", "schemaVersion", "id", "footprintRevision", "footprintSha256", "ownerChunkId", "ring"],
+      "properties": { "$type": { "const": "FeatureRecord" }, "schemaVersion": { "const": 1 }, "id": { "$ref": "#/$defs/FeatureId" },
+        "footprintRevision": { "type": "string" }, "footprintSha256": { "$ref": "#/$defs/Sha" }, "ownerChunkId": { "type": "string" },
+        "tileIds": { "type": "array", "items": { "type": "string" } }, "ring": { "$ref": "#/$defs/Polygon" } }
+    },
+    "FeatureLineage": {
+      "type": "object", "additionalProperties": false, "required": ["$type", "schemaVersion", "id", "fromRevision", "toRevision", "changes"],
+      "properties": { "$type": { "const": "FeatureLineage" }, "schemaVersion": { "const": 1 }, "id": { "type": "string" },
+        "fromRevision": { "type": "string" }, "toRevision": { "type": "string" },
+        "changes": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["kind", "from", "to", "review"],
+          "properties": { "kind": { "enum": ["geometry", "split", "merge", "replaced", "added", "removed"] },
+            "from": { "type": "array", "items": { "$ref": "#/$defs/FeatureId" } }, "to": { "type": "array", "items": { "$ref": "#/$defs/FeatureId" } },
+            "facades": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["from", "to", "uScale", "uOffset"],
+              "properties": { "from": { "$ref": "#/$defs/FacadeId" }, "to": { "$ref": "#/$defs/FacadeId" }, "uScale": { "type": "number" }, "uOffset": { "type": "number" } } } },
+            "review": { "$ref": "#/$defs/Review" } } } } }
+    },
+    "RightsRecord": {
+      "type": "object", "additionalProperties": false, "required": ["$type", "schemaVersion", "id", "source", "license", "licenseUrl", "purposes", "status", "decidedBy", "decidedAt"],
+      "properties": { "$type": { "const": "RightsRecord" }, "schemaVersion": { "const": 1 }, "id": { "type": "string" }, "source": { "type": "string" },
+        "license": { "type": "string" }, "licenseUrl": { "type": "string" }, "termsUrl": { "type": "string" }, "attribution": { "type": "string" },
+        "purposes": { "type": "object", "additionalProperties": false, "required": ["view", "deriveAttributes", "aiProcess", "publishDerived", "publishImage"],
+          "properties": { "view": { "$ref": "#/$defs/Permission" }, "deriveAttributes": { "$ref": "#/$defs/Permission" }, "aiProcess": { "$ref": "#/$defs/Permission" },
+            "publishDerived": { "$ref": "#/$defs/Permission" }, "publishImage": { "$ref": "#/$defs/Permission" } } },
+        "status": { "enum": ["active", "withdrawn"] }, "withdrawnAt": { "type": "string" }, "decidedBy": { "$ref": "#/$defs/Handle" }, "decidedAt": { "type": "string" }, "note": { "type": "string" } }
+    },
+    "EvidenceImage": {
+      "type": "object", "required": ["$type", "schemaVersion", "id", "rightsId", "spaces"],
+      "description": "A phase04 StreetImageRecord (validated against that schema too) plus rights and the pixel spaces made from it.",
+      "properties": { "$type": { "const": "EvidenceImage" }, "schemaVersion": { "const": 1 }, "id": { "type": "string" }, "rightsId": { "type": "string" },
+        "status": { "enum": ["active", "withdrawn"] },
+        "spaces": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "kind", "width", "height", "sha256"],
+          "properties": { "id": { "type": "string" }, "kind": { "enum": ["original", "oriented", "undistorted", "perspective-crop"] }, "parentId": { "type": "string" },
+            "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 }, "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+            "crop": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }, "scale": { "type": "number", "exclusiveMinimum": 0 } } } } }
+    },
+    "CameraPoseRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["$type", "schemaVersion", "id", "imageId", "spaceId", "spaceSha256", "crs", "verticalDatum", "projection", "center", "quaternion", "intrinsics", "method", "quality"],
+      "properties": { "$type": { "const": "CameraPoseRecord" }, "schemaVersion": { "const": 1 }, "id": { "type": "string" }, "imageId": { "type": "string" },
+        "spaceId": { "type": "string" }, "spaceSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "crs": { "const": "EPSG:3826" }, "verticalDatum": { "enum": ["saunter-scene-dem", "twvd2001", "egm96", "wgs84-ellipsoid", "unknown"] },
+        "projection": { "const": "pinhole" }, "center": { "$ref": "#/$defs/Point3" },
+        "quaternion": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "[x,y,z,w], active, OpenCV camera axes -> EPSG:3826 grid axes E,N,H." },
+        "intrinsics": { "type": "object", "additionalProperties": false, "required": ["fx", "fy", "cx", "cy", "width", "height"],
+          "properties": { "fx": { "type": "number", "exclusiveMinimum": 0 }, "fy": { "type": "number", "exclusiveMinimum": 0 }, "cx": { "type": "number" }, "cy": { "type": "number" },
+            "k1": { "type": "number" }, "k2": { "type": "number" }, "width": { "type": "integer" }, "height": { "type": "integer" } } },
+        "method": { "enum": ["gps-prior", "platform-sfm", "sfm-colmap", "manual-align"] },
+        "quality": { "type": "object", "additionalProperties": false, "required": ["positionSigmaM", "scaleKnown"],
+          "properties": { "positionSigmaM": { "type": ["number", "null"] }, "rotationSigmaDeg": { "type": "number" }, "reprojectionRmsPx": { "type": "number" }, "scaleKnown": { "type": "boolean" },
+            "controlPoints": { "type": "integer" }, "heldOutPoints": { "type": "integer" }, "heldOutRmsM": { "type": "number" } } } }
+    },
+    "FacadeObservation": {
+      "type": "object", "additionalProperties": false, "required": ["$type", "schemaVersion", "id", "imageId", "poseId", "facadeId", "class", "state", "method", "by", "at", "review"],
+      "properties": { "$type": { "const": "FacadeObservation" }, "schemaVersion": { "const": 1 }, "id": { "type": "string" }, "imageId": { "type": "string" }, "poseId": { "type": "string" },
+        "facadeId": { "$ref": "#/$defs/FacadeId" }, "facadeCandidates": { "type": "array", "items": { "$ref": "#/$defs/FacadeId" } }, "componentId": { "type": "string" },
+        "class": { "type": "string" }, "state": { "enum": ["present", "confirmed-absent", "occluded"] },
+        "pixelPolygon": { "$ref": "#/$defs/Polygon" }, "facadePolygon": { "$ref": "#/$defs/Polygon" },
+        "method": { "enum": ["human-annotation", "ai-detection"] }, "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "model": { "type": "object", "additionalProperties": false, "required": ["name", "version", "weightsLicense"], "properties": { "name": { "type": "string" }, "version": { "type": "string" }, "weightsLicense": { "type": "string" } } },
+        "by": { "$ref": "#/$defs/Handle" }, "at": { "type": "string" }, "review": { "$ref": "#/$defs/Review" } }
+    },
+    "Component": {
+      "type": "object", "additionalProperties": false, "required": ["componentId", "class", "u", "v", "w", "h", "depth", "exists"],
+      "properties": { "componentId": { "type": "string" }, "parentId": { "type": "string" },
+        "class": { "enum": ["window", "door", "shutter", "arcade", "awning", "canopy", "balcony", "railing", "air-conditioner", "sign", "pipe", "water-tank", "roof-vent", "trim", "other"] },
+        "exists": { "$ref": "#/$defs/Claim" }, "u": { "$ref": "#/$defs/Claim" }, "v": { "$ref": "#/$defs/Claim" }, "d": { "$ref": "#/$defs/Claim" }, "w": { "$ref": "#/$defs/Claim" }, "h": { "$ref": "#/$defs/Claim" },
+        "depth": { "$ref": "#/$defs/Claim" }, "yawDeg": { "$ref": "#/$defs/Claim" }, "style": { "$ref": "#/$defs/Claim" }, "colour": { "$ref": "#/$defs/Claim" },
+        "continuesOn": { "type": "array", "items": { "$ref": "#/$defs/FacadeId" } }, "validFrom": { "type": "string" }, "validTo": { "type": "string" } }
+    },
+    "Region": { "type": "object", "additionalProperties": false, "required": ["polygon", "evidence"],
+      "properties": { "polygon": { "$ref": "#/$defs/Polygon" }, "classes": { "type": "array", "items": { "type": "string" }, "minItems": 1 }, "evidence": { "$ref": "#/$defs/Evidence" } } },
+    "Facade": {
+      "type": "object", "additionalProperties": false, "required": ["facadeId", "a", "b", "baseH", "visible", "occluded", "absent", "components"],
+      "properties": { "facadeId": { "$ref": "#/$defs/FacadeId" }, "a": { "$ref": "#/$defs/Point2" }, "b": { "$ref": "#/$defs/Point2" }, "baseH": { "$ref": "#/$defs/Claim" },
+        "groundProfile": { "type": "array", "items": { "$ref": "#/$defs/Point2" } },
+        "visible": { "type": "array", "items": { "$ref": "#/$defs/Region" } }, "occluded": { "type": "array", "items": { "$ref": "#/$defs/Region" } }, "absent": { "type": "array", "items": { "$ref": "#/$defs/Region" } },
+        "wallMaterial": { "$ref": "#/$defs/Claim" }, "wallColour": { "$ref": "#/$defs/Claim" }, "components": { "type": "array", "items": { "$ref": "#/$defs/Component" } } }
+    },
+    "BuildingStructure": {
+      "type": "object", "additionalProperties": false, "required": ["$type", "schemaVersion", "id", "footprintSha256", "ownerChunkId", "observedFrom", "observedTo", "facades", "conflicts"],
+      "properties": { "$type": { "const": "BuildingStructure" }, "schemaVersion": { "const": 1 }, "id": { "$ref": "#/$defs/FeatureId" }, "footprintSha256": { "$ref": "#/$defs/Sha" },
+        "ownerChunkId": { "type": "string" }, "observedFrom": { "type": ["string", "null"] }, "observedTo": { "type": ["string", "null"] },
+        "heightM": { "$ref": "#/$defs/Claim" }, "storeyHeightsM": { "$ref": "#/$defs/Claim" }, "roofForm": { "$ref": "#/$defs/Claim" }, "roofColour": { "$ref": "#/$defs/Claim" },
+        "objectIds": { "type": "array", "items": { "type": "string" } }, "facades": { "type": "array", "items": { "$ref": "#/$defs/Facade" } },
+        "conflicts": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["field", "observationIds", "status"],
+          "properties": { "field": { "type": "string", "pattern": "^(building|facade|component):" }, "observationIds": { "type": "array", "items": { "type": "string" } }, "status": { "enum": ["open", "resolved"] },
+            "resolution": { "type": "string" }, "by": { "$ref": "#/$defs/Handle" } } } } }
+    },
+    "PublicClaim": { "type": "object", "additionalProperties": false, "required": ["value", "level"], "properties": { "value": {}, "level": { "$ref": "#/$defs/Level" }, "sigma": { "type": "number" } } },
+    "PublicComponent": { "type": "object", "additionalProperties": false, "required": ["id", "class", "u", "v", "w", "h", "level"],
+      "properties": { "id": { "type": "string" }, "parentId": { "type": "string" }, "class": { "type": "string" }, "u": { "type": "number" }, "v": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" },
+        "outward": { "$ref": "#/$defs/PublicClaim" }, "depth": { "$ref": "#/$defs/PublicClaim" }, "yawDeg": { "$ref": "#/$defs/PublicClaim" }, "style": { "$ref": "#/$defs/PublicClaim" }, "colour": { "$ref": "#/$defs/PublicClaim" },
+        "continuesOn": { "type": "array", "items": { "$ref": "#/$defs/FacadeId" } }, "level": { "$ref": "#/$defs/Level" } } },
+    "PublicRegion": { "type": "object", "additionalProperties": false, "required": ["polygon"], "properties": { "polygon": { "$ref": "#/$defs/Polygon" }, "classes": { "type": "array", "items": { "type": "string" } } } },
+    "PublicFacade": { "type": "object", "additionalProperties": false, "required": ["facadeId", "edge", "lengthM", "baseH", "visible", "occluded", "absent", "components"],
+      "properties": { "facadeId": { "$ref": "#/$defs/FacadeId" }, "edge": { "type": "integer", "minimum": 0 }, "lengthM": { "type": "number" }, "baseH": { "$ref": "#/$defs/PublicClaim" },
+        "visible": { "type": "array", "items": { "$ref": "#/$defs/PublicRegion" } }, "occluded": { "type": "array", "items": { "$ref": "#/$defs/PublicRegion" } }, "absent": { "type": "array", "items": { "$ref": "#/$defs/PublicRegion" } },
+        "wallMaterial": { "$ref": "#/$defs/PublicClaim" }, "wallColour": { "$ref": "#/$defs/PublicClaim" }, "components": { "type": "array", "items": { "$ref": "#/$defs/PublicComponent" } } } },
+    "PublicBuilding": { "type": "object", "additionalProperties": false, "required": ["id", "footprintSha256", "facades", "withheld"],
+      "properties": { "id": { "$ref": "#/$defs/FeatureId" }, "footprintSha256": { "$ref": "#/$defs/Sha" }, "heightM": { "$ref": "#/$defs/PublicClaim" }, "storeyHeightsM": { "$ref": "#/$defs/PublicClaim" },
+        "roofForm": { "$ref": "#/$defs/PublicClaim" }, "roofColour": { "$ref": "#/$defs/PublicClaim" }, "facades": { "type": "array", "items": { "$ref": "#/$defs/PublicFacade" } },
+        "withheld": { "type": "integer", "minimum": 0, "description": "Fields and components left out because they are unreviewed, disputed or unknown." } } },
+    "ReconstructionBundle": {
+      "type": "object", "additionalProperties": false, "required": ["$type", "schemaVersion", "contract", "channel", "ownerChunkId", "footprintRevision", "buildings", "attributions", "outputLicense", "contentSha256"],
+      "properties": { "$type": { "const": "ReconstructionBundle" }, "schemaVersion": { "const": 1 }, "contract": { "const": "saunter-04e-1.0" }, "channel": { "enum": ["review", "release"] },
+        "ownerChunkId": { "type": "string" }, "footprintRevision": { "type": "string" }, "buildings": { "type": "array", "items": { "$ref": "#/$defs/PublicBuilding" } },
+        "attributions": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["text", "license", "licenseUrl"], "properties": { "text": { "type": "string" }, "license": { "type": "string" }, "licenseUrl": { "type": "string" }, "url": { "type": "string" } } } },
+        "outputLicense": { "type": "string" }, "contentSha256": { "$ref": "#/$defs/Sha" } }
+    },
+    "ReconstructionIndex": {
+      "type": "object", "additionalProperties": false, "required": ["$type", "schemaVersion", "contract", "regionId", "footprintRevision", "chunks"],
+      "properties": { "$type": { "const": "ReconstructionIndex" }, "schemaVersion": { "const": 1 }, "contract": { "const": "saunter-04e-1.0" }, "regionId": { "type": "string" }, "footprintRevision": { "type": "string" }, "assetCatalogSha256": { "$ref": "#/$defs/Sha" },
+        "chunks": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["ownerChunkId", "path", "contentSha256", "buildingIds"],
+          "properties": { "ownerChunkId": { "type": "string" }, "path": { "type": "string" }, "contentSha256": { "$ref": "#/$defs/Sha" }, "buildingIds": { "type": "array", "items": { "$ref": "#/$defs/FeatureId" } } } } } }
+    }
+  }
+}

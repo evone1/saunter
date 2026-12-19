@@ -2,8 +2,8 @@
   "$type": "EvidenceLevelSet",
   "schemaVersion": 1,
   "id": "saunter-evidence-levels-v1",
-  "status": "proposal",
-  "note": "Phase 04E-0 proposal. Unifies the three existing vocabularies (src/scene/buildingAppearance.ts EvidenceKind, src/scene/phase04b/types.ts EvidenceKind, data-src/phase04d 'source' values). Not wired into runtime code yet; runtime adoption needs Codex confirmation (docs/phase-04e-0-street-evidence-reconstruction-plan.md §12).",
+  "status": "contract-1.0",
+  "note": "Phase 04E contract v1.0 (docs/phase-04e-0-data-contract.md). The gate (scripts/phase04e/lib/gate.mjs) reads methodCeiling from this file. The runtime readers (buildingAppearance.ts, phase04b/types.ts) are unchanged.",
   "levels": [
     {
       "level": "none",
@@ -32,23 +32,31 @@
       "meaning": "Recorded in an open dataset with a licence the project has verified (OSM tag, government open data).",
       "claim": "依開放資料",
       "presentation": "normal",
-      "requires": ["reference"]
+      "requires": [
+        "reference"
+      ]
     },
     {
       "level": "E3",
-      "label": "照片自動辨識（未確認）",
-      "meaning": "Detected by an AI model on a real, licence-cleared image. Not reviewed by a person.",
-      "claim": "依照片自動辨識，尚未確認",
+      "label": "照片判讀（未確認）",
+      "meaning": "Read from a real, licence-cleared image by a person or an AI model, not yet accepted in a separate review step. Annotation is a way of producing a value, not a confirmation.",
+      "claim": "依照片判讀，尚未確認",
       "presentation": "normal, flagged as unreviewed in evidence views",
-      "requires": ["imageId", "model", "modelVersion", "confidence"]
+      "requires": [
+        "observationIds; for AI also model, version, confidence"
+      ]
     },
     {
       "level": "E4",
       "label": "照片人工確認",
-      "meaning": "A person compared the value with a licence-cleared image and accepted or corrected it.",
+      "meaning": "A reading that passed a review step against a licence-cleared image. selfReviewed marks a second pass by the annotator.",
       "claim": "與照片一致",
       "presentation": "normal",
-      "requires": ["imageId", "reviewer", "reviewedAt"]
+      "requires": [
+        "observationIds (all accepted)",
+        "review.by",
+        "review.at"
+      ]
     },
     {
       "level": "E5",
@@ -56,7 +64,12 @@
       "meaning": "Metric measurement with a stated method and error (survey, LiDAR, SfM with known scale).",
       "claim": "實測",
       "presentation": "normal",
-      "requires": ["method", "errorM", "reference"]
+      "requires": [
+        "uncertainty",
+        "reference",
+        "review",
+        "two or more images with known scale when triangulated"
+      ]
     }
   ],
   "rules": [
@@ -79,10 +92,10 @@
       "gis-traced": "E2",
       "measured": "E5",
       "photo-checked": "E4",
-      "ai-estimated": "E3 when tied to a real image; otherwise E0",
+      "ai-estimated": "E3 only when tied to a real image observation; otherwise E1 at most",
       "regional-template": "E0 (weighted pick) or E1 (fixed template value)",
       "data-inferred": "E1",
-      "manual": "E1 (regional rule written by hand; not a per-building observation)",
+      "manual": "E1 (hand-written regional rule; not a per-building observation, never the same as human-annotation)",
       "synthetic": "E0",
       "unknown": "none"
     },
@@ -92,8 +105,61 @@
       "official-survey": "E2",
       "rule-inferred": "E1",
       "regional-template": "E0 or E1",
-      "manual-annotation": "E4 when made against a licence-cleared image; otherwise E1",
+      "manual-annotation": "method human-annotation: E3, or E4 after review",
       "none": "none"
     }
+  },
+  "methodCeiling": {
+    "$comment": "method: [strongest level without an accepted review, with one]",
+    "none": [
+      "none",
+      "none"
+    ],
+    "seeded-random": [
+      "E0",
+      "E0"
+    ],
+    "regional-template": [
+      "E1",
+      "E1"
+    ],
+    "rule": [
+      "E1",
+      "E1"
+    ],
+    "gis-tag": [
+      "E2",
+      "E2"
+    ],
+    "gis-geometry": [
+      "E2",
+      "E2"
+    ],
+    "official-survey": [
+      "E2",
+      "E2"
+    ],
+    "human-annotation": [
+      "E3",
+      "E4"
+    ],
+    "ai-detection": [
+      "E3",
+      "E4"
+    ],
+    "multi-view-triangulation": [
+      "E3",
+      "E5"
+    ],
+    "field-measurement": [
+      "E3",
+      "E5"
+    ]
+  },
+  "toAppearanceKind": {
+    "$comment": "Only these may be written to the existing BuildingAppearance files. E0, E1 and E3 have no equivalent there and must stay in the evidence files.",
+    "E2": "gis",
+    "E4": "photo-checked",
+    "E5": "measured"
   }
 }
