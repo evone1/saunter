@@ -3,6 +3,11 @@
 最新的放最上面。每筆格式：
 
 ```
+## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO：舊裝置資料決策（方案 B）
+
+- 修改：使用者決定採方案 B，不提供舊版 localStorage／IndexedDB 資料的匯入。只更新文件（功能文件 §11、§13、§15.5，TASK_BOARD）；程式沒有變更，現有行為本來就是不讀取、不匯入、不主動刪除。
+- 狀態：分支與 origin 一致；develop 沒有新提交，無需同步。未合併，等待最後一次人工驗收。
+
 ## 2026-12-19｜Claude｜claude/poi-photo-memories｜F-PHOTO 第 2 輪：帳號資料隔離、景點卡片與旅行冊整理
 
 - 修改：探索紀錄（足跡、拼圖、上次造訪、收藏、筆記、旅程）與旅人名稱、頭貼改為依帳號切換。訪客存在分頁 sessionStorage（`saunter.guest.*`，關閉分頁即消失），登入者存在伺服器（migration 002：`user_travel_state`、`user_profiles`；`/api/me/travel-state`、`/api/me/profile`、`/api/me/avatar`）。新的 `src/stores/travelState.ts` 取代 App.vue 直接讀寫 localStorage；`profile.ts` 改為依帳號切換。舊的 localStorage `saunter.v1`／`saunter.profile.v1` 與 IndexedDB 不讀、不改、不刪（是否匯入見功能文件 §15.5，需使用者決定）。

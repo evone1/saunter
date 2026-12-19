@@ -3,7 +3,7 @@
 - 任務 ID：F-PHOTO（TASK_BOARD §1c）；使用者決策：U-13（2026-12-19）
 - 擁有者：Claude Code
 - 分支／Worktree：`claude/poi-photo-memories`（從 `origin/develop` 77aee76 建立）／`c:\dev\saunter-worktrees\claude-poi-photos`
-- 狀態：**Phase 0–4 完成；人工驗收後第 2 輪修正完成（§15），等待使用者確認**；未合併到 develop 或 main
+- 狀態：**Phase 0–4 完成；人工驗收後第 2 輪修正完成（§15）；舊資料處理已決策為方案 B；等待最後一次人工驗收**；未合併到 develop 或 main
 - 部署：見 [deployment.md](deployment.md)
 
 這份文件記錄本功能的設計、實作、API、資料模型與實際測試結果。這是 Saunter 第一個後端與帳號系統，§5 說明之後其他功能（足跡、筆記、旅程）可以怎麼共用。
@@ -255,7 +255,7 @@ config.mjs：唯一讀取環境變數的地方
 7. **地區名稱**：`regions.ts` 只是顯示名稱對照表（目前只有 `liu-qiu` → 小琉球），找不到時顯示 regionId。之後 RegionProfile 有顯示名稱時應改為讀取那裡。旅行冊目前只依地區與景點分組，還沒有「國家」層級，因為 POI 資料沒有國家欄位。
 8. **HEIC**：不支援，前端會提示先轉成 JPEG。
 9. **時區**：拍攝日期是使用者輸入的日期，伺服器允許比 UTC 多 36 小時，以容納 UTC+14 的地區。
-10. **舊的裝置資料不再顯示**（第 2 輪）：依要求，訪客改用分頁紀錄，所以第 1 輪以前存在 localStorage `saunter.v1`、`saunter.profile.v1` 與 IndexedDB `saunter-profile` 的資料**不會被讀取，也沒有刪除**。是否提供匯入，見 §15.5。
+10. **舊的裝置資料不再顯示**（第 2 輪）：訪客改用分頁紀錄，第 1 輪以前存在 localStorage `saunter.v1`、`saunter.profile.v1` 與 IndexedDB `saunter-profile` 的資料**不讀取、不匯入、不主動刪除**。使用者已決定採方案 B（§15.5），不提供匯入。
 11. **帳號紀錄載入期間的操作**：登入後到帳號紀錄載入完成前（通常不到 1 秒），畫面是空白紀錄，這段期間的變更不會保存；載入失敗時不會寫回伺服器（避免空白紀錄覆蓋），每 8 秒重試。
 12. **多分頁合併**：同一帳號兩個分頁同時修改時，以三方合併處理（進度取聯集，收藏、筆記、旅程保留雙方的新增、修改與刪除）；兩邊同時改**同一則**筆記時以後存的分頁為準。
 
@@ -271,7 +271,7 @@ config.mjs：唯一讀取環境變數的地方
 2. 開 PR `claude/poi-photo-memories` → `develop`，請 Codex 審查 `App.vue` 的 3 處插入點，以及 `poi-paused` 的改動對角色控制的影響。
 3. 合併後在 `AI_COLLABORATION.md` 的模組所有權表加入 `server/**`（Claude）與 `src/features/**`（Claude）。
 4. 部署前先處理 §11 第 1–3 項，再依 [deployment.md](deployment.md) 選擇平台。
-5. 第 2 輪已讓足跡、拼圖、收藏、筆記、旅程與頭貼跟著帳號（§15）。舊的裝置資料（localStorage／IndexedDB）是否要匯入帳號，見 §15.5 的方案，需要使用者決定。
+5. 第 2 輪已讓足跡、拼圖、收藏、筆記、旅程與頭貼跟著帳號（§15）。舊的裝置資料依使用者決定（方案 B）不遷移。
 
 ## 14. 本機啟動與測試
 
@@ -316,7 +316,9 @@ npx vite --host 127.0.0.1 --port 5190 --strictPort   # 另開終端；/api 會 p
 - 截圖：`artifacts/poi-photos/round2/`（`before-grid-1440x900.jpg` 是修正前）與 `artifacts/poi-photos/qa/13`–`17`。
 - 新樣式都放在 `src/styles/poi-photo-memories.css`，沒有改 `ui-refinement.css`，降低與其他分支的衝突。
 
-### 15.5 舊裝置資料的處理方案（需要使用者決定，尚未實作）
+### 15.5 舊裝置資料的處理方案（已決策：方案 B，2026-12-19）
+
+**決策**：使用者選擇**方案 B**。Saunter 尚未正式上線，既有瀏覽器資料主要是開發測試紀錄，不需要遷移機制。維持現有的訪客／帳號資料隔離；舊資料不讀取、不匯入、不主動刪除。以下保留當時的方案比較作為紀錄。
 
 要求是「不得擅自清除或綁定既有本機資料，若涉及大規模遷移，先提出方案」。所以本輪只讓舊資料原封不動。可選方案：
 
