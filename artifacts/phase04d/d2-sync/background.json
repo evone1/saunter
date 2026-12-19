@@ -1,0 +1,291 @@
+﻿{
+    "cores":  20,
+    "processes":  [
+                      {
+                          "id":  324,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  2212,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.004
+                      },
+                      {
+                          "id":  3240,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  3760,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  11460,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.629
+                      },
+                      {
+                          "id":  11464,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  12336,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  12652,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.004
+                      },
+                      {
+                          "id":  17060,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  17776,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.004
+                      },
+                      {
+                          "id":  18164,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.004
+                      },
+                      {
+                          "id":  19104,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  25592,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  28620,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  29084,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.008
+                      },
+                      {
+                          "id":  29100,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.147
+                      },
+                      {
+                          "id":  29132,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  29176,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.027
+                      },
+                      {
+                          "id":  29260,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  29352,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  29780,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  29860,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.278
+                      },
+                      {
+                          "id":  30104,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  30156,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  30260,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  30728,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  30840,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  30856,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  31196,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  32276,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  32316,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  32384,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  33004,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  34752,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  35424,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  36396,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.594
+                      },
+                      {
+                          "id":  37456,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.008
+                      },
+                      {
+                          "id":  38256,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  40152,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  40376,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  40400,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.494
+                      },
+                      {
+                          "id":  45364,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  46404,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  47012,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  47464,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  49268,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  51620,
+                          "name":  "chrome",
+                          "coreSecondsPerSecond":  0.108
+                      },
+                      {
+                          "id":  3936,
+                          "name":  "node",
+                          "coreSecondsPerSecond":  1.662
+                      },
+                      {
+                          "id":  16104,
+                          "name":  "node",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  16228,
+                          "name":  "node",
+                          "coreSecondsPerSecond":  1.697
+                      },
+                      {
+                          "id":  24320,
+                          "name":  "node",
+                          "coreSecondsPerSecond":  1.689
+                      },
+                      {
+                          "id":  38732,
+                          "name":  "node",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  40964,
+                          "name":  "node",
+                          "coreSecondsPerSecond":  1.195
+                      },
+                      {
+                          "id":  44412,
+                          "name":  "node",
+                          "coreSecondsPerSecond":  1.801
+                      },
+                      {
+                          "id":  48096,
+                          "name":  "node",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  51004,
+                          "name":  "node",
+                          "coreSecondsPerSecond":  0
+                      },
+                      {
+                          "id":  51656,
+                          "name":  "node",
+                          "coreSecondsPerSecond":  0
+                      }
+                  ],
+    "span":  4.0520436
+}

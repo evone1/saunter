@@ -1,0 +1,166 @@
+{
+  "all": {
+    "proxy": 509,
+    "mid": 593,
+    "intersection": 324,
+    "deltaL": -0.0012423119101283246
+  },
+  "owners": {
+    "osm:way:727901169": {
+      "proxy": 4,
+      "mid": 2,
+      "intersection": 0,
+      "deltaL": null
+    },
+    "osm:way:727901170": {
+      "proxy": 26,
+      "mid": 33,
+      "intersection": 4,
+      "deltaL": 2.7697836853747084
+    },
+    "osm:way:727901171": {
+      "proxy": 14,
+      "mid": 7,
+      "intersection": 0,
+      "deltaL": null
+    },
+    "osm:way:727901172": {
+      "proxy": 9,
+      "mid": 6,
+      "intersection": 0,
+      "deltaL": null
+    },
+    "osm:way:727901173": {
+      "proxy": 13,
+      "mid": 29,
+      "intersection": 2,
+      "deltaL": -8.612423045137781
+    },
+    "osm:way:727901150": {
+      "proxy": 32,
+      "mid": 40,
+      "intersection": 30,
+      "deltaL": 23.43480410446986
+    },
+    "osm:way:727901174": {
+      "proxy": 5,
+      "mid": 7,
+      "intersection": 0,
+      "deltaL": null
+    },
+    "osm:way:727901175": {
+      "proxy": 24,
+      "mid": 33,
+      "intersection": 14,
+      "deltaL": 9.748350011111194
+    },
+    "osm:way:727901176": {
+      "proxy": 20,
+      "mid": 17,
+      "intersection": 6,
+      "deltaL": 4.602127586434758
+    },
+    "osm:way:727901177": {
+      "proxy": 9,
+      "mid": 22,
+      "intersection": 4,
+      "deltaL": -10.625598645815762
+    },
+    "osm:way:727901178": {
+      "proxy": 16,
+      "mid": 20,
+      "intersection": 14,
+      "deltaL": -12.702699137786428
+    },
+    "osm:way:727901179": {
+      "proxy": 9,
+      "mid": 6,
+      "intersection": 5,
+      "deltaL": 0.5595820784818812
+    },
+    "osm:way:1211216868": {
+      "proxy": 12,
+      "mid": 23,
+      "intersection": 10,
+      "deltaL": 6.038348722959634
+    },
+    "osm:way:1211555070": {
+      "proxy": 25,
+      "mid": 14,
+      "intersection": 12,
+      "deltaL": 5.902404815247561
+    },
+    "osm:way:685724526": {
+      "proxy": 11,
+      "mid": 11,
+      "intersection": 5,
+      "deltaL": 38.12913716032257
+    },
+    "osm:way:685724527": {
+      "proxy": 24,
+      "mid": 26,
+      "intersection": 19,
+      "deltaL": -17.437514965406116
+    },
+    "osm:way:685724528": {
+      "proxy": 28,
+      "mid": 26,
+      "intersection": 18,
+      "deltaL": 0.009533570613044952
+    },
+    "osm:way:685724529": {
+      "proxy": 13,
+      "mid": 18,
+      "intersection": 11,
+      "deltaL": -0.7007610194820114
+    },
+    "osm:way:685724560": {
+      "proxy": 1,
+      "mid": 7,
+      "intersection": 0,
+      "deltaL": null
+    },
+    "osm:way:685724561": {
+      "proxy": 4,
+      "mid": 20,
+      "intersection": 0,
+      "deltaL": null
+    },
+    "osm:way:685724562": {
+      "proxy": 17,
+      "mid": 18,
+      "intersection": 17,
+      "deltaL": 13.31330726692244
+    },
+    "osm:way:727901153": {
+      "proxy": 54,
+      "mid": 51,
+      "intersection": 48,
+      "deltaL": -16.89227213884956
+    },
+    "osm:way:727901154": {
+      "proxy": 69,
+      "mid": 53,
+      "intersection": 51,
+      "deltaL": -1.0809514511726366
+    },
+    "osm:way:727901159": {
+      "proxy": 37,
+      "mid": 65,
+      "intersection": 36,
+      "deltaL": 0.15413026813575334
+    },
+    "osm:way:727901180": {
+      "proxy": 15,
+      "mid": 0,
+      "intersection": 0,
+      "deltaL": null
+    },
+    "osm:way:727901181": {
+      "proxy": 18,
+      "mid": 39,
+      "intersection": 18,
+      "deltaL": 0.40143775318421976
+    }
+  }
+}
