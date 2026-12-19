@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {capeId,capeDay,preview} from '../scene/capeSun'
 import {clearIdleImages,imageResidency} from '../scene/materials'
 import {uploadMips} from '../scene/streaming/mipUpload'
 import { nextTick,onMounted,onBeforeUnmount,reactive,ref,shallowRef,watch } from 'vue'
@@ -674,6 +675,7 @@ async function buildGridSceneData(load:number){
 
  islandGeneration=assembled
  const {cell,structure,spawn}=assembled
+ if(assembled.capeLight)preview.minute=null
  activeGridScene=cell
  gridRoadSegments=structure.segments
  if(assembled.streaming)indexVisitRoads()
@@ -875,6 +877,7 @@ function animate(timestamp=performance.now()){
  if(!walking&&activeTraveler)updateTraveler(dt,0)
  if(walking&&activeTraveler)sun.target.position.copy(player.position)
  else sun.target.position.set(0,0,0)
+ if(props.mode==='grid')islandGeneration?.capeLight?.(sun,hemisphere,sunOffset,scene.fog)
  sun.position.copy(sun.target.position).add(sunOffset)
  if(props.mode==='grid'&&gridPlayerCollider&&player)gridPlayerCollider.position.copy(player.position).add(new THREE.Vector3(0,.35,0))
  if(props.mode==='grid'&&props.gridView==='overview'&&activeGridScene){const horizontal=cameraDistance*Math.cos(cameraPitch),offset=new THREE.Vector3(Math.sin(cameraYaw)*horizontal,cameraDistance*Math.sin(cameraPitch),Math.cos(cameraYaw)*horizontal);camera.position.lerp(gridOverviewTarget.clone().add(offset),.12);camera.lookAt(gridOverviewTarget)}
@@ -948,6 +951,15 @@ function resetOnEditorFocus(event:FocusEvent){
 
 function keydown(event:KeyboardEvent){
   if(isEditing(event.target)||event.isComposing||event.ctrlKey||event.altKey||event.metaKey)return
+  if(props.mode==='grid'&&islandGeneration?.capeLight&&!props.poiPaused){
+    const day=capeDay()
+    const times:Record<string,number|null>={'0':null,'1':900,'2':Math.round(day.sunset)-24,'3':Math.round(day.sunset)+19}
+    if(Object.hasOwn(times,event.key)){
+      preview.minute=times[event.key]
+      event.preventDefault()
+      return
+    }
+  }
   if(event.key==='F3'&&import.meta.env.DEV&&props.mode==='grid'){
     event.preventDefault()
     if(!event.repeat){debugGIS.value=!debugGIS.value;setMode()}
@@ -1003,7 +1015,7 @@ function gridMovementSnapshot(){return{gridId:activeGridScene?.id||'',position:p
 const debugGridTools=import.meta.env.DEV?{findWalkablePoints:findGridWalkablePoints,placePlayer:debugPlaceGridPlayer,walk:debugWalkGrid,findMergedBoundaryCrossing,findBuildingApproachCase,findCoastApproachCase,probe:(east:number,north:number)=>gridBlockReason([east,north])}:undefined
 defineExpose({loadView,islandLoad,retryIsland,retryGridScene,resetMovement,focusIslandAt,gridError,gridDiagnostics,debugGIS,movementDiagnostic,gridMovementSnapshot,debugGridTools,gridAvatarStatus})
 </script>
-<template>   <div ref="host" class="scene-canvas">     <div ref="mapHost" class="geographic-map" v-show="mode === 'island'"></div>     <Teleport to="body">       <div v-if="mode === 'grid' && debugGIS && gridDiagnostics" class="gis-debug-panel"><small v-if="streamStatus">{{ streamStatus }}</small>         <b>GIS 移動診斷 · {{ gridDiagnostics.gridId }}（F3 切換）</b>         <small>地形：{{ gridDiagnostics.terrainVertices }} 頂點 / {{ gridDiagnostics.terrainTriangles }} 三角形；高程樣本 {{ gridDiagnostics.terrainSamples }}，缺值 {{ gridDiagnostics.terrainNull }}，回退高度 {{ gridDiagnostics.terrainFallback === null ? '無' : gridDiagnostics.terrainFallback.toFixed(2) + 'm' }}</small>         <small>道路：{{ gridDiagnostics.roadWays }} 條 / {{ gridDiagnostics.roadMeshes }} 個網格；建物：{{ gridDiagnostics.buildingInput }} 棟 / {{ gridDiagnostics.buildingMeshes }} 個網格；失敗 {{ gridDiagnostics.buildingFailures }} 棟</small>         <small>陸地範圍 {{ gridDiagnostics.landRange }} · 場景範圍 {{ gridDiagnostics.sceneBounds }}</small>         <small>出生位置 {{ gridDiagnostics.spawn }} · {{ gridDiagnostics.camera }}</small>         <small>移動判定：<strong>{{ movementDiagnostic.reason }}</strong> · 預計位置 {{ movementDiagnostic.candidate }} · 坡度 {{ movementDiagnostic.grade }} · 道路距離 {{ movementDiagnostic.roadDistance }}</small>         <small>WASD / 方向鍵移動；F3 顯示診斷；可行走陸地不受道路資料限制</small>         <small>Render {{ gridDiagnostics.drawCalls }} calls · {{ gridDiagnostics.geometries }} geometries · {{ gridDiagnostics.triangles }} triangles</small>         <small v-if="gridError" class="grid-scene-error">{{ gridError }}</small>       </div>     </Teleport>     <PoiMarkers v-if="mode==='grid' && showPois" :markers="poiMarkers" :favorites="favorites" :visited="poiVisited" :route="poiRoute" :selected="poiPaused?selectedPoi:''" @open="openScenePoi" />
+<template>   <div ref="host" class="scene-canvas">     <div ref="mapHost" class="geographic-map" v-show="mode === 'island'"></div>     <Teleport to="body">       <div v-if="mode === 'grid' && debugGIS && gridDiagnostics" class="gis-debug-panel"><small v-if="streamStatus">{{ streamStatus }}</small>         <b>GIS 移動診斷 · {{ gridDiagnostics.gridId }}（F3 切換）</b>         <small>地形：{{ gridDiagnostics.terrainVertices }} 頂點 / {{ gridDiagnostics.terrainTriangles }} 三角形；高程樣本 {{ gridDiagnostics.terrainSamples }}，缺值 {{ gridDiagnostics.terrainNull }}，回退高度 {{ gridDiagnostics.terrainFallback === null ? '無' : gridDiagnostics.terrainFallback.toFixed(2) + 'm' }}</small>         <small>道路：{{ gridDiagnostics.roadWays }} 條 / {{ gridDiagnostics.roadMeshes }} 個網格；建物：{{ gridDiagnostics.buildingInput }} 棟 / {{ gridDiagnostics.buildingMeshes }} 個網格；失敗 {{ gridDiagnostics.buildingFailures }} 棟</small>         <small>陸地範圍 {{ gridDiagnostics.landRange }} · 場景範圍 {{ gridDiagnostics.sceneBounds }}</small>         <small>出生位置 {{ gridDiagnostics.spawn }} · {{ gridDiagnostics.camera }}</small>         <small>移動判定：<strong>{{ movementDiagnostic.reason }}</strong> · 預計位置 {{ movementDiagnostic.candidate }} · 坡度 {{ movementDiagnostic.grade }} · 道路距離 {{ movementDiagnostic.roadDistance }}</small>         <small>WASD / 方向鍵移動；F3 顯示診斷；可行走陸地不受道路資料限制</small>         <small>Render {{ gridDiagnostics.drawCalls }} calls · {{ gridDiagnostics.geometries }} geometries · {{ gridDiagnostics.triangles }} triangles</small>         <small v-if="gridError" class="grid-scene-error">{{ gridError }}</small>       </div>     </Teleport>     <PoiMarkers :class="{'cape-pins':selectedGridId===capeId}" v-if="mode==='grid' && showPois" :markers="poiMarkers" :favorites="favorites" :visited="poiVisited" :route="poiRoute" :selected="poiPaused?selectedPoi:''" @open="openScenePoi" />
     <div class="view-controls" :class="{'is-waiting':mode==='grid'&&loadView.status!=='ready'}" :aria-hidden="mode==='grid'&&loadView.status!=='ready'" @pointerdown.stop @click.stop>
       <button v-if="mode==='grid'" class="poi-toggle" type="button" :aria-pressed="showPois"
         :title="showPois?'隱藏景點':'顯示景點'" :aria-label="showPois?'隱藏景點':'顯示景點'" @click="emit('toggle-pois')"><PoiIcon/></button>       <button title="放大" @click="adjustView('in')">＋</button>       <button title="縮小" @click="adjustView('out')">−</button>       <i></i>       <button title="向左旋轉" @click="adjustView('left')">↶</button>       <button title="向右旋轉" @click="adjustView('right')">↷</button>       <button title="重設視角" @click="adjustView('reset')"><svg class="view-reset-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1.25"/></svg></button>     </div>   </div> </template>

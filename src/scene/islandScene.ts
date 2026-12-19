@@ -1,3 +1,6 @@
+import {capeId} from './capeSun'
+import {capeBuildings,capeLookouts,pigment} from './capeArt'
+import {capeLighting} from './capeLighting'
 import {segmentIndex} from './geography'
 import {createChunkStreamer} from './streaming/streamer'
 import {buildingBuilder,loadIndex,runtimeIndex} from './streaming/buildings'
@@ -187,6 +190,16 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     root.add(mesh)
     return mesh
   })
+  const cape=cell.id===capeId
+  if(cape){
+    capeLookouts(root,height)
+    pigment(materials.land,true)
+    pigment(materials.roads.asphalt,false)
+    materials.roads.asphalt.color.setRGB(1.48,1.37,1.24)
+    materials.roads.concrete.color.set('#c6bdab')
+    materials.roads.marking.color.set('#d5cbb1')
+    materials.glass.roughness=.31
+  }
   const materialOverrides=new Map<string,THREE.Material>()
   await Promise.all([...assets.keys()].map(async id=>{
     const material=artAssets?.models[id]?.material
@@ -227,6 +240,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     dev.get('chunk-failure')==='on',pilot):undefined
   const streaming=index&&massing&&built?createChunkStreamer({index,root:detailRoot,massing,builders:[built.builder],
     resources:createCache(30),signal:lifetime.signal,prepare:(o,signal)=>hooks.prepareChunk?.(o,signal)??Promise.resolve()}):undefined
+  if(cape)capeBuildings.add(structure)
   const architecture=buildArchitecture(root,structure,materials,assets,overrides,appearances,
     wallMaterials,photoMaterials,artAssets?.models??{},materialOverrides,profile,finishScope,height,residential,streaming?{handles:()=>true,add:()=>{}}:phase04b)
   const phase04bScene=phase04b?.finish(root)
@@ -299,6 +313,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   onCancel.delete(releaseMaterials)
   const scene={
     root,cell,manifest,height,structure,spawn,profile,appearances,living,slice,groves,streaming,chunkTimings:built?.timings,
+    capeLight:cape?capeLighting(environment.sky.material,environment.ocean.material):undefined,
     get vegetationStats(){return landscape?.vegetationStats},
     phase04b:phase04bScene?{stats:phase04bScene.stats,recipes:phase04bScene.recipes}:undefined,
     facadeFinishes:architecture.facadeFinishes,residential,buildingLod:architecture.stats,

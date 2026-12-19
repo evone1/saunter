@@ -15,7 +15,7 @@ type Part=(material:THREE.Material,x:number,y:number,z:number,w:number,h:number,
 export function buildFacades(item:Building, appearance:BuildingAppearance, center:number[], materials:Materials,
   wallMaterials:ReadonlyMap<string,THREE.Material>, photoMaterials:ReadonlyMap<string,THREE.Material>,
   assets:ReturnType<typeof createAttachmentBatch>,part:Part,addSurface:(m:THREE.Material,g:THREE.BufferGeometry)=>void,
-  finishScope:FinishScope|undefined,samples:FinishSample[],heightAt:(east:number,north:number)=>number,residential?:ResidentialDetail){
+  finishScope:FinishScope|undefined,samples:FinishSample[],heightAt:(east:number,north:number)=>number,residential?:ResidentialDetail,cape=false){
   const top=item.base+appearance.height.value
   const finishId=finishScope?roofFinish(item,appearance,finishScope):undefined
   const roofMaterial=finishId?materials.finishes.get(finishId):undefined
@@ -40,7 +40,10 @@ export function buildFacades(item:Building, appearance:BuildingAppearance, cente
       const [x,z]=locate(u,depth)
       part(mat,x,y,z,w,h,d,yaw,'box',near)
     }
-    const holes=face.openings.value.flatMap(o=>{
+    // ai-estimated: keep narrow, non-street returns quiet. Preserve observed openings.
+    const blank=cape&&face.edge!==item.front?.index&&face.openings.evidence.kind==='regional-template'&&
+      !face.texture&&length<4.6
+    const holes=blank?[]:face.openings.value.flatMap(o=>{
       const left=Math.max(.09,o.along-o.width/2),right=Math.min(length-.09,o.along+o.width/2)
       const bottom=Math.max(item.foundation+.04,item.base+o.bottom),upper=Math.min(top-.10,bottom+o.height)
       return right-left>.2&&upper-bottom>.2?[{...o,left,right,bottom,height:upper-bottom}]:[]
@@ -84,6 +87,18 @@ export function buildFacades(item:Building, appearance:BuildingAppearance, cente
     }else addSurface(wall,facadeWall(a[0],a[1],dx,dn,length,item.foundation,top,recessed?holes:[],!!photo))
     const regional=face.openings.evidence.kind==='regional-template'
     const front=face.edge===item.front?.index
+    if(cape&&!photo&&face.openings.evidence.kind==='regional-template'&&length>2){
+      detail(materials.trim,length/2,top-.12,.07,length,.12,.16)
+      if(front&&length>4.8){
+        const end=stableNoise(item.id,82)>.5?.19:length-.19
+        detail(materials.metal,end,(top+item.base)/2,.105,.085,top-item.base,.09)
+        for(let h=item.base+.4;h<top-.15;h+=2.3)detail(materials.dark,end,h,.105,.11,.032,.12,true)
+      }
+      for(const h of holes)if(h.kind==='window'&&h.right-h.left>1.15){
+        const width=h.right-h.left
+        detail(materials.trim,(h.left+h.right)/2,h.bottom+h.height+.09,.115,width+.18,.077,.31,true)
+      }
+    }
     const nearStreet=finishScope==='street'&&!!face.trim
     const nearby=finishScope&&item.front&&item.front.distance<19&&stableNoise(item.id,331)<.34
     const hasAwning=face.attachments.value.some(f=>f.kind==='awning')

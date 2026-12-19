@@ -132,7 +132,7 @@ export function oceanFragment(options:OceanOptions){
     uniform float time;
     uniform bool hasReefContact;
     uniform int debugOcean;
-    uniform vec3 horizon,deep,shallow;
+    uniform vec3 horizon,deep,shallow; uniform vec4 capeSun;
     float mineral(vec2 p){
       vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
       vec4 q=fract((i.x+vec4(0,1,0,1))*.1031+(i.y+vec4(0,0,1,1))*.1079);
@@ -144,6 +144,10 @@ export function oceanFragment(options:OceanOptions){
       vec2 uv=(local-margin)/extent;
       vec4 attrs=vec4(1.,0.,.28,1.);
       if(all(greaterThanEqual(uv,vec2(0)))&&all(lessThanEqual(uv,vec2(1)))) attrs=texture2D(shore,uv);
+      if(capeSun.w>=0.){
+        vec2 border=min(uv,1.-uv)*extent;
+        attrs=mix(vec4(1.,0.,.28,1.),attrs,smoothstep(0.,115.,min(border.x,border.y)));
+      }
       float coast=attrs.r*135.,port=attrs.g;
       float worldDistance=length(cameraPosition-worldPosition);
       vec3 direction=(cameraPosition-worldPosition)/max(worldDistance,.001);
@@ -202,7 +206,19 @@ export function oceanFragment(options:OceanOptions){
       color*=1.+surface*mix(.063,.019,port)*(1.-smoothstep(95.,470.,worldDistance));
       color+=vec3(.90,.82,.69)*sparkle*(.031+.12*sunward*sunward);
       color=mix(color,horizon,Fresnel*(.14+.17*smoothstep(35.,490.,worldDistance))*(1.-.55*port));
-      color=mix(color,horizon,smoothstep(waterHaze.x,waterHaze.y,worldDistance));
+      // At altitude, distance to the camera is not a measure of horizon haze.
+      float hazeDistance=worldDistance;
+      if(capeSun.w>=0.)hazeDistance*=1.-smoothstep(40.,500.,cameraPosition.y)*smoothstep(.0,.36,overhead);
+      color=mix(color,horizon,smoothstep(waterHaze.x,waterHaze.y,hazeDistance));
+      if(capeSun.w>=0.){
+        float lift=smoothstep(-.014,.035,capeSun.y);
+        float path=pow(max(0.,dot(reflect(-direction,vec3(0,1,0)),capeSun.xyz)),64.);
+        float ripple=smoothstep(.37,.91,surface+.12*wave+.54*(field-.5)+.13*sin(axes.y*3.1+time));
+        color*=mix(vec3(.24,.28,.43),vec3(1.),capeSun.w);
+        color+=vec3(1.,.56,.19)*lift*path*(.21+1.35*ripple)*(1.-smoothstep(140.,480.,cameraPosition.y));
+        color+=vec3(.07,.13,.13)*port*(.26+.74*capeSun.w)*(.5+surface*.45);
+        color=mix(color,horizon,smoothstep(350.,1150.,hazeDistance)*.86);
+      }
       if(debugOcean==1)color=vec3(coast/135.);
       if(debugOcean==2)color=mix(mix(vec3(.25,.46,.64),vec3(.86,.68,.24),attrs.b),vec3(.16,.45,.30),port);
       if(debugOcean==3)color=mix(vec3(.86,.69,.28),vec3(.06,.19,.52),smoothstep(0.,8.,inferred));

@@ -1,3 +1,5 @@
+import {onLookout} from './capeArt'
+import {capeId} from './capeSun'
 import * as THREE from 'three'
 import { inLand, inRing, segmentDistance, stableNoise, type Geography } from './geography'
 import type { Structure } from './structure'
@@ -41,6 +43,7 @@ export function* dressVegetationCardsSteps(root:THREE.Group,geo:Geography,struct
   for(const plant of clustered){
     if(plant.kind!=='shrub'&&plant.kind!=='groundcover')continue
     const {x:e,n,height:h,yaw}=plant
+    if(geo.cell.id===capeId&&onLookout(e,n))continue
     const key=sectionKey(e,n),group=groups.get(key)??[]
     const spacing=`${Math.floor(e/1.65)}/${Math.floor(n/1.65)}`
     if(plantCells.has(spacing)||group.length>=settings.maxPerCell)continue
@@ -52,6 +55,8 @@ export function* dressVegetationCardsSteps(root:THREE.Group,geo:Geography,struct
   }
   function place(e:number,n:number,seed:number,edge:boolean){
     if(e<0||n<0||e>tileWidth||n>tileHeight)return
+    const cape=geo.cell.id===capeId
+    if(cape&&(onLookout(e,n)||Math.sin(e*.51+Math.cos(n*.38))*Math.cos(n*.43)<-.04))return
     const point=[e,n], ground=geo.height(e,n)
     if(ground<.18||!inLand(point,geo.cell.land)||structure.harborDistance(point)<7||isPaved(point))return
     section.set(e,n)
@@ -72,7 +77,7 @@ export function* dressVegetationCardsSteps(root:THREE.Group,geo:Geography,struct
       kindRoll>.76&&textures[1]?1:textures[0]?0:undefined
     if(kind===undefined)return
     const [minimum,maximum]=settings.heights[kind]
-    const h=minimum+stableNoise(seed,16)*(maximum-minimum)
+    const h=(minimum+stableNoise(seed,16)*(maximum-minimum))*(cape?.66:1)
     const w=h*(.83+stableNoise(seed,20)*.40)
     if(clearance<w*.56+.65||structure.buildingClearance(point)<w*.60+.52)return
     const spacing=`${Math.floor(e/1.65)}/${Math.floor(n/1.65)}`

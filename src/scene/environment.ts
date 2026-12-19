@@ -28,7 +28,7 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
   const detail=options?oceanDetailUniforms(options,geo):undefined
   const seaMaterial=new THREE.ShaderMaterial({
     name:'Painted coastal water',
-    uniforms:{shore:{value:shore},margin:{value:margin},extent:{value:extent},time,
+    uniforms:{capeSun:{value:new THREE.Vector4(0,0,0,-1)},shore:{value:shore},margin:{value:margin},extent:{value:extent},time,
       origin:{value:new THREE.Vector2(originE-Math.floor(phaseE/1000)*1000,originN-Math.floor(phaseN/1000)*1000)},horizon:{value:horizon},
       deep:{value:new THREE.Color(profile.deepWater)},shallow:{value:new THREE.Color(profile.shallowWater)},
       drift:{value:new THREE.Vector2(...profile.waveSpeed)},foamWidth:{value:profile.foamWidth},
@@ -99,7 +99,7 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
 
   const skyMaterial=new THREE.ShaderMaterial({
     depthWrite:false,depthTest:false,side:THREE.BackSide,
-    uniforms:{paint:{value:texture},horizon:{value:horizon},zenith:{value:new THREE.Color(profile.zenith)},
+    uniforms:{capeSun:{value:new THREE.Vector4(0,0,0,-1)},paint:{value:texture},horizon:{value:horizon},zenith:{value:new THREE.Color(profile.zenith)},
       hasPaint:{value:!!texture},projectionMode:{value:projection==='equirectangular'?1:projection==='cloud-band'?2:0}},
     vertexShader:`
       varying vec3 direction;
@@ -111,7 +111,7 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
     fragmentShader:`
       varying vec3 direction;
       uniform sampler2D paint;
-      uniform vec3 horizon,zenith;
+      uniform vec3 horizon,zenith; uniform vec4 capeSun;
       uniform bool hasPaint;
       uniform int projectionMode;
       void main(){
@@ -137,6 +137,13 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
           float band=smoothstep(.0,.052,v)*(1.-smoothstep(.29,.50,v));
           float seam=smoothstep(.008,.06,min(u,1.-u));
           color=mix(air,texture2D(paint,vec2(u,clamp(.13+v*1.95,.07,.90))).rgb,band*seam);
+        }
+        if(capeSun.w>=0.){
+          float alignment=max(0.,dot(ray,capeSun.xyz));
+          float warmth=1.-smoothstep(.05,.43,capeSun.y);
+          color=mix(air,color*mix(vec3(.25,.24,.42),vec3(1.),capeSun.w),.73);
+          color+=vec3(1.,.39,.12)*pow(alignment,9.)*warmth*.72*smoothstep(-.18,.04,capeSun.y);
+          color+=vec3(1.,.76,.37)*(smoothstep(.99991,.99995,alignment)+.36*pow(alignment,390.))*smoothstep(-.014,.01,capeSun.y);
         }
         gl_FragColor=vec4(color,1.);
         #include <colorspace_fragment>

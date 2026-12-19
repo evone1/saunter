@@ -1,3 +1,5 @@
+import {onLookout} from './capeArt'
+import {capeId} from './capeSun'
 import * as THREE from 'three'
 import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { sceneAssets } from './assetLibrary'
@@ -147,7 +149,14 @@ export function* dressLandscapeSteps(root:THREE.Group,geo:Geography,structure:St
   }
   const use=new Map<string,Placement[]>()
   const treeObstacles:{x:number;n:number;y:number;height:number}[]=[]
+  const cape=geo.cell.id===capeId
   function place(id:string,entry:Placement){
+    if(cape&&onLookout(entry.x,entry.n))return
+    if(cape && ['grass-clump','sorrel','coastal-shrub'].includes(id)){
+      const patch=Math.sin(entry.x*.49+Math.sin(entry.n*.28))+Math.cos(entry.n*.53)
+      if(patch<.46)return
+      entry={...entry,height:entry.height*.66}
+    }
     const forward=manifest?.models[id]?.forward
     if(forward&&forward!=='+Z')entry={...entry,yaw:entry.yaw+({'-Z':Math.PI,'+X':-Math.PI/2,'-X':Math.PI/2}[forward]??0)}
     if(!models.has(id))return
@@ -158,6 +167,14 @@ export function* dressLandscapeSteps(root:THREE.Group,geo:Geography,structure:St
   const grass:Placement[]=[]
   const aroundRoad=(p:number[],margin:number)=>structure.segments.some(seg=>
     segmentDistance(p,seg.a,seg.b)<seg.width/2+margin)
+  if(cape){
+    // ai-estimated shade pockets in the clear verge at 232312889:0.
+    for(const [x,n,height,yaw] of [[781,489,6.1,1.2],[789,495,6.8,.25],[812,583,7.8,.6],[810,589,5.9,2.3],[828,590,5.4,1.7]]){
+      if(isPaved([x,n])||aroundRoad([x,n],.75)||structure.buildingClearance([x,n])<3)continue
+      place(profile.vegetation.tree,{x,n,height,yaw,spread:1.26,provenance:'inferred'})
+      treeObstacles.push({x,n,y:geo.height(x,n),height})
+    }
+  }
   function dressShoulder(){
     // A denser first-person layer for the validation route; it still obeys
     // the same GIS occupancy checks used throughout the tile.
@@ -190,7 +207,7 @@ export function* dressLandscapeSteps(root:THREE.Group,geo:Geography,structure:St
     const yaw=stableNoise(seed,4)*Math.PI*2
     const slope=Math.hypot(geo.height(x+1,y)-geo.height(x-1,y),geo.height(x,y+1)-geo.height(x,y-1))*.5
     if(slope>.68)continue
-    if((green(kind)||coastProximity>12)&&trees<28&&stableNoise(seed,17)<.13&&structure.buildingClearance(point)>7&&
+    if((green(kind)||coastProximity>12)&&trees<(cape?82:28)&&stableNoise(seed,17)<(cape?.38:.13)&&structure.buildingClearance(point)>7&&
       !groves.some(p=>(p.kind==='tree'||p.kind==='palm')&&Math.hypot(p.x-x,p.n-y)<6.5)){
       const height=3.65+stableNoise(seed,18)*3.1
       place(profile.vegetation.tree,{x,n:y,yaw,height})
@@ -459,6 +476,17 @@ export function* dressLandscapeSteps(root:THREE.Group,geo:Geography,structure:St
           clonedMaterials.add(animated)
         }
         material=palmMaterials.get(base)!
+      }
+      if(cape&&!Array.isArray(material)&&['grass-clump','sorrel','island-tree','coastal-shrub'].includes(id)){
+        const wind:THREE.Material=material.clone()
+        wind.onBeforeCompile=shader=>{
+          shader.uniforms.windTime=palmWind
+          shader.vertexShader='uniform float windTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+            float phase=instanceMatrix[3].x*.37+instanceMatrix[3].z*.24;
+            transformed.x+=max(0.,position.y)*.019*sin(windTime*1.6+phase+position.z);`)
+        }
+        clonedMaterials.add(wind)
+        material=wind
       }
       const batches=new Map<string,Placement[]>()
       for(const entry of items){
