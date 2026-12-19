@@ -154,9 +154,10 @@ Codex 可以直接使用 `scripts/phase04e/lib/geometry.mjs` 的 `footprintSha25
 | S4 | 公開包的欄位是否足夠建造；是否需要單包大小上限 |
 | S5 | `withheld` 與未觀測區採中性封閉面 |
 | S6 | 樣本能否通過 Codex 端的讀取器 |
+| S7 | （2026-12-19 新增提問）驗證地區沒有專案 DEM，`baseH` 未知，整個立面會被保留。是否同意驗證案例使用明確標示的區域基準（例如牆腳 = 0），或由 Codex 指定高程來源 |
 
 ## 7. 尚未解決
 
 - **授權混用**：CC BY-SA 影像衍生的屬性，與 ODbL 的 OSM 資料放在同一個公開包時，應如何授權，需要確認。確認前不發佈含 Mapillary 衍生資料的 `release` 包。
-- **Mapillary 用途**：條款沒有明確說明 AI 處理與 3D 重建。匯入工具一律預設為 `unclear`，等使用者決定（U-17）。
+- **Mapillary 用途**：條款沒有明確說明 AI 處理與 3D 重建。匯入工具一律預設為 `unclear`，使用者有條件同意人工瀏覽（U-17）；下載、AI 處理、3D 重建與公開仍待確認，見[詢問信草稿](phase-04e-2-mapillary-inquiry.md)。
 - 目前沒有任何真實觀測。本契約只用虛構樣本與 Mapillary 中繼資料測試過。

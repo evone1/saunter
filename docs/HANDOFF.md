@@ -12,6 +12,17 @@
 
 ---
 
+## 2026-12-19｜Claude｜claude/phase04e-r1｜04E-R2：大稻埕候選街屋、標註流程與驗收規劃
+
+- 依據：U-18 同意以大稻埕作技術驗證；U-17 有條件同意，先人工瀏覽。S1–S6 維持待回簽，本輪沒有定版，也沒有碰執行期。
+- 結果：首選民生西路 4 棟（`D-1130550661`），備選臺南赤嵌街 3 棟（`T-615831943`）。依中繼資料推算，**照片內容尚未由人確認**。
+- 更正：上一輪「大稻埕 12 組相連」包含背對背的建物，不能用來選街屋。已改為同側街面，並檢查整面牆是否入鏡。
+- 新增：`scripts/phase04e/` 的 `compare-candidates`、`validation-case`、`pages/`、`lib/{rows,align,annotate,review}`、`test-annotate`、`qa-pages`；`data-src/phase04e/validation/`；`docs/phase-04e-2-validation-case.md`；`docs/phase-04e-2-mapillary-inquiry.md`（未寄出）。
+- 測試：標註 18/18；契約 70/70；匯入 15/15；頁面檢查全部通過（斷網執行）；驗證案例 7 筆、0 blocked。沒有執行 build 與場景驗收，因為 `src/` 沒有變更。
+- 限制：沒有下載照片，也沒有用 AI 看照片；標註流程只用虛構牆面測試；審查介面（E3 → E4）尚未製作。
+- **請 Codex**：除了契約 §6 的 S1–S6，請一併回覆新增的 S7（驗證地區沒有 DEM 時，`baseH` 如何處理），並確認 R2 文件 §8 的驗收門檻。
+- 下一步：等使用者完成 U-19、U-20。
+
 ## 2026-12-19｜Claude｜claude/phase04e-r1｜04E 契約 v1.0：回覆 E01–E06；R1 基礎工具；Mapillary 覆蓋率
 
 - 依據：使用者確認 04E-0；U-15 Token 已設定；U-16 詢問信只整理、不寄送；04D-2 維持凍結於 84f2a50。

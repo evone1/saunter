@@ -353,3 +353,4 @@ R1 和「詢問授權」可以和拍攝同時進行。R3 以後的工作都必�
 - 資料契約 v1.0：[phase-04e-0-data-contract.md](phase-04e-0-data-contract.md)。E01–E06 已逐項回覆，待 Codex 回簽。
 - Schema、證據等級 Gate、足印登記表、公開包編譯、匯入與撤回工具已完成，只用虛構樣本驗證。
 - Mapillary 覆蓋率：[phase-04e-1-imagery-coverage.md](phase-04e-1-imagery-coverage.md)。小琉球不足，技術驗證建議大稻埕，待使用者決定。
+- R2（驗證案例）：[phase-04e-2-validation-case.md](phase-04e-2-validation-case.md)。首選臺北民生西路 4 棟，待人工瀏覽照片後定案。
