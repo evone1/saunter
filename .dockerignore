@@ -1,0 +1,34 @@
+# Build context for the Saunter container (see docs/deployment.md).
+# The build needs: package*.json, index.html, vite.config.ts, src/, public/, scripts/, data-src/, server/.
+
+.git
+node_modules
+dist
+.data
+**/*.db
+**/*.db-wal
+**/*.db-shm
+saunter-backup-*
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+.claude
+.vscode
+
+# Not needed at runtime or build time
+artifacts
+experiments
+references
+source-assets
+docs
+*.md
+!public/**/*.md
+
+# Licence-restricted files must never ship in a public deployment (.gitignore section D)
+public/assets/characters/traveler/traveler.vrm
+public/assets/characters/traveler/references

@@ -4,7 +4,7 @@
 // Trips that already hold the POI are shown checked and cannot be re-added.
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
 
-const props=defineProps<{trips:{id:string;name:string;added:boolean}[]}>()
+const props=defineProps<{trips:{id:string;name:string;added:boolean}[];placeholder?:string;status?:boolean}>()
 const emit=defineEmits<{pick:[id:string];create:[]}>()
 const open=ref(false),active=ref(-1),root=ref<HTMLElement>(),trigger=ref<HTMLButtonElement>(),list=ref<HTMLElement>()
 const id=`trip-${useId()}`
@@ -53,7 +53,7 @@ defineExpose({hide})
   <div ref="root" class="trip-picker" :class="{'is-open':open}">
     <button ref="trigger" type="button" class="trip-picker-trigger" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="id"
       @click="open?hide():show()" @keydown="onTriggerKey">
-      <span>選擇想加入的旅程</span>
+      <span :class="{'trip-picker-status':status}" :role="status?'status':undefined">{{placeholder||'選擇想加入的旅程'}}</span>
       <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 4.4 6 7.8l3.4-3.4"/></svg>
     </button>
     <Transition name="trip-menu">

@@ -3,10 +3,12 @@
 // shared profile until 保存; 取消 / Escape / backdrop discard the draft.
 // Preview object URLs are revoked whenever they are replaced or the dialog closes.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { AVATAR_TYPES, DEFAULT_TRAVELER, prepareAvatar, useProfileStore } from '../stores/profile'
+import { AVATAR_TYPES, prepareAvatar, useProfileStore } from '../stores/profile'
+import { ApiError } from '../services/api'
+import { useAuthStore } from '../stores/auth'
 
 const emit=defineEmits<{close:[];saved:[]}>()
-const profile=useProfileStore()
+const profile=useProfileStore(),auth=useAuthStore()
 const name=ref(profile.name)
 // undefined: unchanged · null: remove · Blob: new image
 const pending=ref<Blob|null|undefined>(undefined)
@@ -14,7 +16,7 @@ const previewUrl=ref(''),error=ref(''),busy=ref(false),saving=ref(false)
 const fileInput=ref<HTMLInputElement>(),nameInput=ref<HTMLInputElement>(),dialog=ref<HTMLElement>()
 
 const shownAvatar=computed(()=>pending.value===null?'':previewUrl.value||profile.avatarUrl)
-const previewInitial=computed(()=>name.value.trim()?Array.from(name.value.trim())[0].toUpperCase():'S')
+const previewInitial=computed(()=>{const text=name.value.trim()||auth.user?.displayName||'';return text?Array.from(text)[0].toUpperCase():'S'})
 const dirty=computed(()=>name.value.trim()!==profile.name.trim()||pending.value!==undefined)
 
 function setPreview(blob:Blob|null){if(previewUrl.value)URL.revokeObjectURL(previewUrl.value);previewUrl.value=blob?URL.createObjectURL(blob):''}
@@ -32,7 +34,7 @@ async function save(){
   if(saving.value)return
   saving.value=true;error.value=''
   try{await profile.save({name:name.value,avatar:pending.value});emit('saved');emit('close')}
-  catch(reason){console.error('[Saunter] profile save failed',reason);error.value='保存失敗，瀏覽器可能封鎖了本機儲存空間。'}
+  catch(reason){console.error('[Saunter] profile save failed',reason);error.value=reason instanceof ApiError?reason.message:profile.signedIn?'保存失敗，請稍後再試。':'保存失敗，瀏覽器可能封鎖了這個分頁的儲存空間。'}
   finally{saving.value=false}
 }
 function trapTab(event:KeyboardEvent){
@@ -71,11 +73,11 @@ onBeforeUnmount(()=>setPreview(null))
       </div>
       <label class="profile-field">
         <span>旅人名稱</span>
-        <input ref="nameInput" v-model="name" maxlength="24" :placeholder="DEFAULT_TRAVELER" autocomplete="nickname" @keydown.enter.prevent="save">
+        <input ref="nameInput" v-model="name" maxlength="24" :placeholder="auth.user?.displayName||'旅人'" autocomplete="nickname" @keydown.enter.prevent="save">
         <small>會顯示在右上角、個人選單與旅程票券上。</small>
       </label>
       <p v-if="error" class="profile-error" role="alert">{{error}}</p>
-      <p class="profile-local-note">資料只保存在這台裝置的瀏覽器中，沒有雲端同步。</p>
+      <p class="profile-local-note">{{profile.signedIn?'登入期間的設定會保存在你的帳號，換裝置登入也看得到。':'訪客模式下只保存在這個分頁，關閉分頁後就會清空。登入後可以保存在帳號裡。'}}</p>
       <footer class="profile-dialog-actions">
         <button type="button" class="ui-button ui-button--secondary" @click="emit('close')">取消</button>
         <button type="button" class="ui-button ui-button--primary" :disabled="!dirty||saving||busy" @click="save">{{saving?'保存中…':'保存'}}</button>
