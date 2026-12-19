@@ -1,0 +1,66 @@
+{
+ "$type": "ImageryCoverageReport",
+ "schemaVersion": 1,
+ "source": "mapillary",
+ "name": "lukang",
+ "retrievedAt": "2026-12-19T06:57:28.749Z",
+ "bbox": [
+  120.428,
+  24.05,
+  120.44,
+  24.062
+ ],
+ "requests": 5,
+ "criteria": {
+  "minPositions": 3,
+  "minFrontal": 1,
+  "frontalDeg": 30,
+  "obliqueDeg": 70,
+  "longSide": 2048,
+  "distanceM": [
+   3,
+   35
+  ],
+  "positionGapM": 1.5,
+  "recentYears": 5
+ },
+ "images": 2924,
+ "sequences": 102,
+ "refinedPosition": 2924,
+ "cameraTypes": {
+  "perspective": 2847,
+  "spherical": 77
+ },
+ "years": {
+  "2016": 101,
+  "2018": 223,
+  "2019": 3,
+  "2020": 396,
+  "2021": 173,
+  "2022": 238,
+  "2024": 287,
+  "2025": 788,
+  "2026": 715
+ },
+ "longSide": {
+  "2048-3999": 414,
+  "4000+": 1951,
+  "<2048": 559
+ },
+ "buildings": 1352,
+ "footprintSource": "OpenStreetMap via Overpass (ODbL)",
+ "buildingsSeen": 334,
+ "buildingsSeenSharp": 305,
+ "buildingsPassing": 71,
+ "passingGroups": {
+  "1": 63,
+  "2": 4,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6+": 0
+ },
+ "passingRecent": 61,
+ "validationCandidates": [],
+ "note": "Geometric visibility from camera metadata. Image content, occlusion by trees or vehicles, blur and licence exceptions are not checked."
+}

@@ -1,0 +1,698 @@
+{
+ "$type": "ImageryCoverageReport",
+ "schemaVersion": 1,
+ "source": "mapillary",
+ "name": "dadaocheng",
+ "retrievedAt": "2026-12-19T07:00:40.871Z",
+ "bbox": [
+  121.506,
+  25.052,
+  121.514,
+  25.064
+ ],
+ "requests": 41,
+ "criteria": {
+  "minPositions": 3,
+  "minFrontal": 1,
+  "frontalDeg": 30,
+  "obliqueDeg": 70,
+  "longSide": 2048,
+  "distanceM": [
+   3,
+   35
+  ],
+  "positionGapM": 1.5,
+  "recentYears": 5
+ },
+ "images": 24330,
+ "sequences": 1199,
+ "refinedPosition": 24298,
+ "cameraTypes": {
+  "equirectangular": 9,
+  "fisheye": 17869,
+  "perspective": 6084,
+  "spherical": 336,
+  "unknown": 32
+ },
+ "years": {
+  "2014": 10,
+  "2015": 15,
+  "2016": 11908,
+  "2017": 714,
+  "2018": 879,
+  "2019": 2336,
+  "2020": 4980,
+  "2021": 731,
+  "2022": 63,
+  "2023": 193,
+  "2024": 580,
+  "2025": 1494,
+  "2026": 427
+ },
+ "longSide": {
+  "2048-3999": 3868,
+  "4000+": 19931,
+  "<2048": 531
+ },
+ "buildings": 642,
+ "footprintSource": "OpenStreetMap via Overpass (ODbL)",
+ "buildingsSeen": 431,
+ "buildingsSeenSharp": 427,
+ "buildingsPassing": 237,
+ "passingGroups": {
+  "1": 159,
+  "2": 15,
+  "3": 5,
+  "4": 4,
+  "5": 1,
+  "6+": 2
+ },
+ "passingRecent": 173,
+ "validationCandidates": [
+  {
+   "buildings": [
+    {
+     "id": "osm-way-548083951",
+     "facadeId": "osm-way-548083951#f-e9d2a27b1c",
+     "lengthM": 5.2,
+     "views": 30,
+     "sharp": 30,
+     "positions": 28,
+     "frontal": 7,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1502280654",
+     "facadeId": "osm-way-1502280654#f-14999781fa",
+     "lengthM": 5.6,
+     "views": 32,
+     "sharp": 32,
+     "positions": 30,
+     "frontal": 5,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1502280714",
+     "facadeId": "osm-way-1502280714#f-0b52a5c982",
+     "lengthM": 5.1,
+     "views": 30,
+     "sharp": 30,
+     "positions": 28,
+     "frontal": 6,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1502280479",
+     "facadeId": "osm-way-1502280479#f-64d62b0f0b",
+     "lengthM": 5.6,
+     "views": 24,
+     "sharp": 24,
+     "positions": 23,
+     "frontal": 4,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-677225315",
+     "facadeId": "osm-way-677225315#f-8ae50be7ae",
+     "lengthM": 5.2,
+     "views": 20,
+     "sharp": 20,
+     "positions": 19,
+     "frontal": 13,
+     "newest": "2025-06-14",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1502280537",
+     "facadeId": "osm-way-1502280537#f-f18fca922b",
+     "lengthM": 21.2,
+     "views": 33,
+     "sharp": 33,
+     "positions": 26,
+     "frontal": 11,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    }
+   ]
+  },
+  {
+   "buildings": [
+    {
+     "id": "osm-way-780136299",
+     "facadeId": "osm-way-780136299#f-150279629b",
+     "lengthM": 15,
+     "views": 17,
+     "sharp": 17,
+     "positions": 15,
+     "frontal": 3,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525584",
+     "facadeId": "osm-way-1358525584#f-ffe33be749",
+     "lengthM": 5.6,
+     "views": 19,
+     "sharp": 19,
+     "positions": 17,
+     "frontal": 1,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525585",
+     "facadeId": "osm-way-1358525585#f-ce14c0b9d8",
+     "lengthM": 4,
+     "views": 23,
+     "sharp": 23,
+     "positions": 19,
+     "frontal": 3,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525586",
+     "facadeId": "osm-way-1358525586#f-7b9d9a6ddb",
+     "lengthM": 5.2,
+     "views": 22,
+     "sharp": 22,
+     "positions": 15,
+     "frontal": 4,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525587",
+     "facadeId": "osm-way-1358525587#f-289187de09",
+     "lengthM": 5.1,
+     "views": 23,
+     "sharp": 23,
+     "positions": 14,
+     "frontal": 4,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525592",
+     "facadeId": "osm-way-1358525592#f-4329b7f30e",
+     "lengthM": 5.3,
+     "views": 31,
+     "sharp": 30,
+     "positions": 18,
+     "frontal": 7,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    }
+   ]
+  },
+  {
+   "buildings": [
+    {
+     "id": "osm-way-963426228",
+     "facadeId": "osm-way-963426228#f-ca673fb102",
+     "lengthM": 23.2,
+     "views": 68,
+     "sharp": 63,
+     "positions": 16,
+     "frontal": 1,
+     "newest": "2026-01-30",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1130550661",
+     "facadeId": "osm-way-1130550661#f-70dbfda9de",
+     "lengthM": 5.1,
+     "views": 34,
+     "sharp": 29,
+     "positions": 22,
+     "frontal": 1,
+     "newest": "2026-01-30",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1130550660",
+     "facadeId": "osm-way-1130550660#f-d6c619183b",
+     "lengthM": 15.1,
+     "views": 25,
+     "sharp": 21,
+     "positions": 17,
+     "frontal": 4,
+     "newest": "2026-01-30",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1130550658",
+     "facadeId": "osm-way-1130550658#f-fc9c0eabcf",
+     "lengthM": 13,
+     "views": 22,
+     "sharp": 18,
+     "positions": 12,
+     "frontal": 1,
+     "newest": "2026-01-30",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1130555219",
+     "facadeId": "osm-way-1130555219#f-21d0c8de09",
+     "lengthM": 6.3,
+     "views": 37,
+     "sharp": 33,
+     "positions": 10,
+     "frontal": 7,
+     "newest": "2025-05-01",
+     "passes": true,
+     "recent": true
+    }
+   ]
+  },
+  {
+   "buildings": [
+    {
+     "id": "osm-way-677225464",
+     "facadeId": "osm-way-677225464#f-477e18dd4c",
+     "lengthM": 4.9,
+     "views": 50,
+     "sharp": 47,
+     "positions": 16,
+     "frontal": 4,
+     "newest": "2025-06-13",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-677225465",
+     "facadeId": "osm-way-677225465#f-9d1c42a34b",
+     "lengthM": 5.8,
+     "views": 53,
+     "sharp": 50,
+     "positions": 16,
+     "frontal": 4,
+     "newest": "2025-06-13",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-677225467",
+     "facadeId": "osm-way-677225467#f-91db6f5529",
+     "lengthM": 10.8,
+     "views": 28,
+     "sharp": 24,
+     "positions": 20,
+     "frontal": 6,
+     "newest": "2025-06-13",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-677225466",
+     "facadeId": "osm-way-677225466#f-1753bbf003",
+     "lengthM": 10.5,
+     "views": 32,
+     "sharp": 25,
+     "positions": 23,
+     "frontal": 5,
+     "newest": "2025-06-13",
+     "passes": true,
+     "recent": true
+    }
+   ]
+  },
+  {
+   "buildings": [
+    {
+     "id": "osm-way-677250248",
+     "facadeId": "osm-way-677250248#f-67e0836c02",
+     "lengthM": 3.6,
+     "views": 16,
+     "sharp": 16,
+     "positions": 8,
+     "frontal": 14,
+     "newest": "2019-04-02",
+     "passes": true,
+     "recent": false
+    },
+    {
+     "id": "osm-way-677250319",
+     "facadeId": "osm-way-677250319#f-2da5133578",
+     "lengthM": 4.8,
+     "views": 20,
+     "sharp": 20,
+     "positions": 10,
+     "frontal": 19,
+     "newest": "2019-04-02",
+     "passes": true,
+     "recent": false
+    },
+    {
+     "id": "osm-way-1016094020",
+     "facadeId": "osm-way-1016094020#f-450273580d",
+     "lengthM": 5.4,
+     "views": 13,
+     "sharp": 13,
+     "positions": 6,
+     "frontal": 8,
+     "newest": "2019-04-02",
+     "passes": true,
+     "recent": false
+    },
+    {
+     "id": "osm-way-1016094022",
+     "facadeId": "osm-way-1016094022#f-4d981cbc87",
+     "lengthM": 5.4,
+     "views": 6,
+     "sharp": 6,
+     "positions": 3,
+     "frontal": 1,
+     "newest": "2019-04-02",
+     "passes": true,
+     "recent": false
+    }
+   ]
+  },
+  {
+   "buildings": [
+    {
+     "id": "osm-way-1358525534",
+     "facadeId": "osm-way-1358525534#f-47107705be",
+     "lengthM": 4.6,
+     "views": 8,
+     "sharp": 8,
+     "positions": 7,
+     "frontal": 2,
+     "newest": "2025-06-14",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525535",
+     "facadeId": "osm-way-1358525535#f-943822f03f",
+     "lengthM": 3.7,
+     "views": 12,
+     "sharp": 12,
+     "positions": 9,
+     "frontal": 1,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525540",
+     "facadeId": "osm-way-1358525540#f-a0abb343b7",
+     "lengthM": 5.3,
+     "views": 19,
+     "sharp": 19,
+     "positions": 17,
+     "frontal": 1,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525541",
+     "facadeId": "osm-way-1358525541#f-c997c66ddb",
+     "lengthM": 6.9,
+     "views": 12,
+     "sharp": 12,
+     "positions": 12,
+     "frontal": 1,
+     "newest": "2025-06-14",
+     "passes": true,
+     "recent": true
+    }
+   ]
+  },
+  {
+   "buildings": [
+    {
+     "id": "osm-way-1502285532",
+     "facadeId": "osm-way-1502285532#f-acc5ae18fb",
+     "lengthM": 4.8,
+     "views": 10,
+     "sharp": 10,
+     "positions": 6,
+     "frontal": 10,
+     "newest": "2025-03-30",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1502285533",
+     "facadeId": "osm-way-1502285533#f-477c58c9c8",
+     "lengthM": 4.7,
+     "views": 8,
+     "sharp": 8,
+     "positions": 5,
+     "frontal": 8,
+     "newest": "2025-03-30",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1502285534",
+     "facadeId": "osm-way-1502285534#f-b2937a5807",
+     "lengthM": 4.5,
+     "views": 7,
+     "sharp": 7,
+     "positions": 4,
+     "frontal": 7,
+     "newest": "2025-03-30",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1502285535",
+     "facadeId": "osm-way-1502285535#f-b6f8a3e277",
+     "lengthM": 6.1,
+     "views": 5,
+     "sharp": 5,
+     "positions": 3,
+     "frontal": 5,
+     "newest": "2025-03-30",
+     "passes": true,
+     "recent": true
+    }
+   ]
+  },
+  {
+   "buildings": [
+    {
+     "id": "osm-way-824890589",
+     "facadeId": "osm-way-824890589#f-2df4230f4f",
+     "lengthM": 42.5,
+     "views": 20,
+     "sharp": 20,
+     "positions": 16,
+     "frontal": 1,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525579",
+     "facadeId": "osm-way-1358525579#f-9c21391839",
+     "lengthM": 4.9,
+     "views": 20,
+     "sharp": 20,
+     "positions": 13,
+     "frontal": 2,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525578",
+     "facadeId": "osm-way-1358525578#f-31d85c7540",
+     "lengthM": 11.1,
+     "views": 16,
+     "sharp": 16,
+     "positions": 11,
+     "frontal": 2,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    }
+   ]
+  },
+  {
+   "buildings": [
+    {
+     "id": "osm-way-959001481",
+     "facadeId": "osm-way-959001481#f-cd3261ec9a",
+     "lengthM": 10.4,
+     "views": 24,
+     "sharp": 15,
+     "positions": 11,
+     "frontal": 1,
+     "newest": "2026-01-30",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1127454353",
+     "facadeId": "osm-way-1127454353#f-5d7a1546f8",
+     "lengthM": 15,
+     "views": 27,
+     "sharp": 19,
+     "positions": 15,
+     "frontal": 1,
+     "newest": "2026-01-30",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1127954827",
+     "facadeId": "osm-way-1127954827#f-f081ec2146",
+     "lengthM": 9.7,
+     "views": 27,
+     "sharp": 19,
+     "positions": 16,
+     "frontal": 1,
+     "newest": "2026-01-30",
+     "passes": true,
+     "recent": true
+    }
+   ]
+  },
+  {
+   "buildings": [
+    {
+     "id": "osm-way-959001485",
+     "facadeId": "osm-way-959001485#f-d2b8fe1d57",
+     "lengthM": 9,
+     "views": 11,
+     "sharp": 11,
+     "positions": 9,
+     "frontal": 1,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525595",
+     "facadeId": "osm-way-1358525595#f-1b5c40e189",
+     "lengthM": 5.4,
+     "views": 17,
+     "sharp": 17,
+     "positions": 14,
+     "frontal": 1,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525594",
+     "facadeId": "osm-way-1358525594#f-810dc03f81",
+     "lengthM": 6.2,
+     "views": 15,
+     "sharp": 15,
+     "positions": 13,
+     "frontal": 2,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    }
+   ]
+  },
+  {
+   "buildings": [
+    {
+     "id": "osm-way-1358525546",
+     "facadeId": "osm-way-1358525546#f-afce8518d9",
+     "lengthM": 4.8,
+     "views": 8,
+     "sharp": 8,
+     "positions": 8,
+     "frontal": 2,
+     "newest": "2025-06-14",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525547",
+     "facadeId": "osm-way-1358525547#f-3be853ebe8",
+     "lengthM": 5.3,
+     "views": 15,
+     "sharp": 15,
+     "positions": 15,
+     "frontal": 1,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525548",
+     "facadeId": "osm-way-1358525548#f-8b1f714c52",
+     "lengthM": 9.8,
+     "views": 16,
+     "sharp": 16,
+     "positions": 15,
+     "frontal": 1,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    }
+   ]
+  },
+  {
+   "buildings": [
+    {
+     "id": "osm-way-1358525574",
+     "facadeId": "osm-way-1358525574#f-08902e9619",
+     "lengthM": 5.1,
+     "views": 15,
+     "sharp": 15,
+     "positions": 12,
+     "frontal": 1,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525575",
+     "facadeId": "osm-way-1358525575#f-6fa35fe0e4",
+     "lengthM": 5.4,
+     "views": 22,
+     "sharp": 22,
+     "positions": 15,
+     "frontal": 2,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    },
+    {
+     "id": "osm-way-1358525576",
+     "facadeId": "osm-way-1358525576#f-dc95067767",
+     "lengthM": 4.8,
+     "views": 21,
+     "sharp": 21,
+     "positions": 17,
+     "frontal": 1,
+     "newest": "2025-06-15",
+     "passes": true,
+     "recent": true
+    }
+   ]
+  }
+ ],
+ "note": "Geometric visibility from camera metadata. Image content, occlusion by trees or vehicles, blur and licence exceptions are not checked."
+}

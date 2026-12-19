@@ -1,0 +1,67 @@
+{
+ "$type": "ImageryCoverageReport",
+ "schemaVersion": 1,
+ "source": "mapillary",
+ "name": "daxi",
+ "retrievedAt": "2026-12-19T06:58:56.562Z",
+ "bbox": [
+  121.282,
+  24.878,
+  121.294,
+  24.89
+ ],
+ "requests": 9,
+ "criteria": {
+  "minPositions": 3,
+  "minFrontal": 1,
+  "frontalDeg": 30,
+  "obliqueDeg": 70,
+  "longSide": 2048,
+  "distanceM": [
+   3,
+   35
+  ],
+  "positionGapM": 1.5,
+  "recentYears": 5
+ },
+ "images": 7128,
+ "sequences": 99,
+ "refinedPosition": 7128,
+ "cameraTypes": {
+  "perspective": 6953,
+  "spherical": 175
+ },
+ "years": {
+  "2016": 294,
+  "2018": 238,
+  "2019": 335,
+  "2020": 1027,
+  "2021": 81,
+  "2022": 585,
+  "2023": 216,
+  "2024": 347,
+  "2025": 3666,
+  "2026": 339
+ },
+ "longSide": {
+  "2048-3999": 2147,
+  "4000+": 4689,
+  "<2048": 292
+ },
+ "buildings": 148,
+ "footprintSource": "OpenStreetMap via Overpass (ODbL)",
+ "buildingsSeen": 66,
+ "buildingsSeenSharp": 66,
+ "buildingsPassing": 33,
+ "passingGroups": {
+  "1": 29,
+  "2": 2,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6+": 0
+ },
+ "passingRecent": 32,
+ "validationCandidates": [],
+ "note": "Geometric visibility from camera metadata. Image content, occlusion by trees or vehicles, blur and licence exceptions are not checked."
+}

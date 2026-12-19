@@ -1,0 +1,58 @@
+{
+ "$type": "ImageryCoverageReport",
+ "schemaVersion": 1,
+ "source": "mapillary",
+ "name": "liu-qiu",
+ "retrievedAt": "2026-12-19T06:55:56.566Z",
+ "bbox": [
+  120.35,
+  22.315,
+  120.395,
+  22.36
+ ],
+ "requests": 1,
+ "criteria": {
+  "minPositions": 3,
+  "minFrontal": 1,
+  "frontalDeg": 30,
+  "obliqueDeg": 70,
+  "longSide": 2048,
+  "distanceM": [
+   3,
+   35
+  ],
+  "positionGapM": 1.5,
+  "recentYears": 5
+ },
+ "images": 253,
+ "sequences": 18,
+ "refinedPosition": 253,
+ "cameraTypes": {
+  "perspective": 253
+ },
+ "years": {
+  "2017": 5,
+  "2018": 73,
+  "2020": 175
+ },
+ "longSide": {
+  "2048-3999": 19,
+  "4000+": 234
+ },
+ "buildings": 1868,
+ "footprintSource": "footprint registry",
+ "buildingsSeen": 7,
+ "buildingsSeenSharp": 7,
+ "buildingsPassing": 1,
+ "passingGroups": {
+  "1": 1,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6+": 0
+ },
+ "passingRecent": 0,
+ "validationCandidates": [],
+ "note": "Geometric visibility from camera metadata. Image content, occlusion by trees or vehicles, blur and licence exceptions are not checked."
+}

@@ -1,0 +1,62 @@
+{
+ "$type": "ImageryCoverageReport",
+ "schemaVersion": 1,
+ "source": "mapillary",
+ "name": "donggang",
+ "retrievedAt": "2026-12-19T06:58:23.351Z",
+ "bbox": [
+  120.44,
+  22.458,
+  120.458,
+  22.474
+ ],
+ "requests": 5,
+ "criteria": {
+  "minPositions": 3,
+  "minFrontal": 1,
+  "frontalDeg": 30,
+  "obliqueDeg": 70,
+  "longSide": 2048,
+  "distanceM": [
+   3,
+   35
+  ],
+  "positionGapM": 1.5,
+  "recentYears": 5
+ },
+ "images": 3974,
+ "sequences": 37,
+ "refinedPosition": 3974,
+ "cameraTypes": {
+  "perspective": 3974
+ },
+ "years": {
+  "2018": 157,
+  "2020": 270,
+  "2021": 278,
+  "2022": 14,
+  "2023": 915,
+  "2026": 2340
+ },
+ "longSide": {
+  "2048-3999": 2295,
+  "4000+": 1373,
+  "<2048": 306
+ },
+ "buildings": 74,
+ "footprintSource": "OpenStreetMap via Overpass (ODbL)",
+ "buildingsSeen": 30,
+ "buildingsSeenSharp": 29,
+ "buildingsPassing": 9,
+ "passingGroups": {
+  "1": 9,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6+": 0
+ },
+ "passingRecent": 7,
+ "validationCandidates": [],
+ "note": "Geometric visibility from camera metadata. Image content, occlusion by trees or vehicles, blur and licence exceptions are not checked."
+}
