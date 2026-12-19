@@ -12,6 +12,15 @@
 
 ---
 
+## 2026-12-19｜Claude｜claude/street-evidence-reconstruction-plan｜04E-0 第二輪：證據等級、全島來源報表、來源調查、契約提案
+
+- 依據：U-14 已決策（暫停 04D 擴展；以合法、可自動化、可擴展的實景來源為優先；不付費、不租 GPU、不下載大型模型、不用授權未確認的影像）。
+- 新增：`data-src/phase04e/evidence-levels.v1.json`（E0–E5＋none，含三套舊標籤對應）；`scripts/phase04e/feature-source-report.mjs` → `artifacts/phase04e/{feature-source-report.json,feature-source-by-building.csv,candidate-rows.json}`；`docs/phase-04e-0-sources-and-models.md`；`docs/phase-04e-0-codex-contract.md`；規劃文件 §10 已決策、§12 第二輪。
+- 結果：全島 1,868 棟適用欄位 E0 60.2%、E1 23.1%、E2 5.6%、none 11.1%、E3–E5 0%；除了足跡以外，只有 3 棟有 E2 欄位。驗證案例候選 30 排（3–5 棟）＋7 排（6 棟以上）。Commons 實測 183 筆，只有 2 筆靠近 3 棟以上相連的建物，而且都是單張，無法支撐驗證案例。
+- 外部查詢：只讀官方條款與費用頁，以及 Commons 中繼資料；沒有下載影像或模型，沒有註冊帳號，沒有付費。
+- **請 Codex 回覆**：`docs/phase-04e-0-codex-contract.md` §4 的 Q-E1–Q-E6（證據等級欄位、依圖塊打包逐棟外觀、附掛物碰撞門檻、`?evidence=strict|debug`、同視角渲染、04D-2 要繼續到哪個節點）。在確認之前，雙方都不依此修改執行期。
+- 下一步：等使用者確認、U-15（Mapillary Token）、U-16（詢問信）。之後才進入 R1。
+
 ## 2026-12-19｜Claude｜claude/street-evidence-reconstruction-plan｜04E-0 場景重建方向調查
 
 - 起因：使用者指示暫停 Phase 04D 後續擴展，重新確認目標是「依真實街景重建，再轉為日系手繪風格」，而不是 GIS 位置加通用規則配置素材。

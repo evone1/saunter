@@ -1,0 +1,99 @@
+{
+  "$type": "EvidenceLevelSet",
+  "schemaVersion": 1,
+  "id": "saunter-evidence-levels-v1",
+  "status": "proposal",
+  "note": "Phase 04E-0 proposal. Unifies the three existing vocabularies (src/scene/buildingAppearance.ts EvidenceKind, src/scene/phase04b/types.ts EvidenceKind, data-src/phase04d 'source' values). Not wired into runtime code yet; runtime adoption needs Codex confirmation (docs/phase-04e-0-street-evidence-reconstruction-plan.md §12).",
+  "levels": [
+    {
+      "level": "none",
+      "label": "未建模",
+      "meaning": "No data and no generator; the element is absent from the scene.",
+      "claim": "Nothing may be claimed.",
+      "presentation": "absent"
+    },
+    {
+      "level": "E0",
+      "label": "程序隨機",
+      "meaning": "Chosen by probability or noise seeded by the feature ID (stableNoise, rng(hashKey)). Deterministic but unrelated to the real place.",
+      "claim": "地區風格示意",
+      "presentation": "conservative: omit optional fixtures, or use simplified neutral massing; never present as the real appearance"
+    },
+    {
+      "level": "E1",
+      "label": "規則推估",
+      "meaning": "Derived by a fixed rule from real data (tags, POI, geometry, road distance) or from a regional template without randomness.",
+      "claim": "依資料推估",
+      "presentation": "allowed with the regional style; label as inferred in debug and evidence views"
+    },
+    {
+      "level": "E2",
+      "label": "開放資料",
+      "meaning": "Recorded in an open dataset with a licence the project has verified (OSM tag, government open data).",
+      "claim": "依開放資料",
+      "presentation": "normal",
+      "requires": ["reference"]
+    },
+    {
+      "level": "E3",
+      "label": "照片自動辨識（未確認）",
+      "meaning": "Detected by an AI model on a real, licence-cleared image. Not reviewed by a person.",
+      "claim": "依照片自動辨識，尚未確認",
+      "presentation": "normal, flagged as unreviewed in evidence views",
+      "requires": ["imageId", "model", "modelVersion", "confidence"]
+    },
+    {
+      "level": "E4",
+      "label": "照片人工確認",
+      "meaning": "A person compared the value with a licence-cleared image and accepted or corrected it.",
+      "claim": "與照片一致",
+      "presentation": "normal",
+      "requires": ["imageId", "reviewer", "reviewedAt"]
+    },
+    {
+      "level": "E5",
+      "label": "實測",
+      "meaning": "Metric measurement with a stated method and error (survey, LiDAR, SfM with known scale).",
+      "claim": "實測",
+      "presentation": "normal",
+      "requires": ["method", "errorM", "reference"]
+    }
+  ],
+  "rules": [
+    "E3 must never be promoted to E4 or E5 automatically (extends the existing Asset Gate negatives ai-promoted-to-measured and auto-promotion).",
+    "A derived value takes the weakest level among its inputs (a rule applied to an E0 value is E0).",
+    "Art assets (textures, modules) carry provenance, not evidence: an AI-generated texture never raises the evidence level of a building.",
+    "Images enter the pipeline only when StreetImageRecord.license, allowsDerivatives and allowsAIProcessing are verified; otherwise their observations are rejected."
+  ],
+  "legacyMapping": {
+    "buildingAppearance.ts": {
+      "gis": "E2",
+      "photo-checked": "E4",
+      "measured": "E5",
+      "data-inferred": "E1",
+      "regional-template": "E0 or E1 (depends on whether the generator used noise; see feature-source-report)",
+      "unknown": "none"
+    },
+    "phase04b/types.ts": {
+      "gis": "E2",
+      "gis-traced": "E2",
+      "measured": "E5",
+      "photo-checked": "E4",
+      "ai-estimated": "E3 when tied to a real image; otherwise E0",
+      "regional-template": "E0 (weighted pick) or E1 (fixed template value)",
+      "data-inferred": "E1",
+      "manual": "E1 (regional rule written by hand; not a per-building observation)",
+      "synthetic": "E0",
+      "unknown": "none"
+    },
+    "phase04d source": {
+      "osm-mapped": "E2",
+      "osm-centreline": "E2",
+      "official-survey": "E2",
+      "rule-inferred": "E1",
+      "regional-template": "E0 or E1",
+      "manual-annotation": "E4 when made against a licence-cleared image; otherwise E1",
+      "none": "none"
+    }
+  }
+}

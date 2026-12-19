@@ -47,7 +47,7 @@
 | 04D-2c | U-12 第一輪審查後的修正：9 個 v2 模組（雨遮兩型、柱頭、梁頭、供桌、香爐、瓦斯桶、塑膠凳、斗拱），v1 保留為證據並標 `supersededBy`；離線組裝預覽 A–D（背面剔除）；參考資料與成本重估；通知 Codex 接點與尺寸變更（[模組 §6](phase-04d-blender-modules.md)、[同步 §5](phase-04d-2-contract-sync.md)）。不改執行期、場景預設、原始 GIS | Claude | 完成；**U-12 第二次審查幾何通過**（2026-12-18）。使用中 20 個模組 2,710 面、182 KB；示範區淨增估計約 +16.0k 至 +27.4k（已更正口徑）、0 新增 MatKey；全部 `status: review` | 04D-2b | `data-src/phase04d/{modules,region-rules,context,schemas}/`、`scripts/phase04d/{build_street_modules.py,validate-modules.mjs,street_block.py}`、`public/assets/modules/phase04d/*-v2*.glb`、`data-src/phase04/{reconstruction-assets,provenance}/*p04d*`、`experiments/phase04d-2/`、`artifacts/phase04d/04d-2/`、`docs/phase-04d-*.md` | — | `claude/phase04d-2-u12` |
 | 04D-2d | U-12 第二次審查紀錄（幾何通過、狀態維持 `review`）；面數估算口徑更正；使用者截圖的資料端位置診斷（推估為 `osm:way:685714323` 一帶，不是示範區城隍廟）；資料與 recipe 能力矩陣；候選資料來源與授權；通用街區語意方案；真實程度分級（[文件](phase-04d-2-u12-review-and-site-gap.md)）。不改執行期、GIS、Core、契約、生成器 | Claude | 完成，等人工確認截圖位置與 Codex 回覆 Q11–Q17 | 04D-2c | `docs/phase-04d-*.md`、`artifacts/phase04d/04d-2/u12/review-round2.json` | — | `claude/phase04d-2-u12-review` |
 | 04C-G5 | 04C 遺留：遮罩直條 L5 實測 0.375 vs checkVector 0.3646（差 0.0104），對照編碼前後 alpha | Claude | 待辦 | 04C-G4 | `scripts/phase04c/final_assets.py`、遮罩 v3 紀錄 | — | `claude/phase04d` |
-| 04E-0 | 場景重建方向調查：逐項確認建築高度、門窗、雨遮、陽台、屋頂、圍牆、植栽等的生成依據（實景／GIS／規則／隨機），評估以合法實景影像、AI 辨識、地理定位、建築特徵資料與模組組裝為核心的重建流程（[文件](phase-04e-0-street-evidence-reconstruction-plan.md)）。**只做調查與規劃，不改程式、不擴展圖幅** | Claude | 完成（等待 U-14 決策）。結論：實景影像證據 0 筆；外觀除足跡、類型外皆為規則加固定亂數；建議以結構化重建（照片 → 逐棟外觀 → 模組組裝 → 風格化）為主幹 | — | `docs/phase-04e-0-street-evidence-reconstruction-plan.md`、TASK_BOARD、HANDOFF | — | `claude/street-evidence-reconstruction-plan` |
+| 04E-0 | 場景重建方向調查與準備：逐項確認生成依據（[規劃](phase-04e-0-street-evidence-reconstruction-plan.md)）；統一證據等級（`data-src/phase04e/evidence-levels.v1.json`）；全島建築特徵來源報表（`scripts/phase04e/feature-source-report.mjs`）；實景來源與 AI 模型評估、國土測繪中心詢問信草稿（[來源與模型](phase-04e-0-sources-and-models.md)）；實景重建契約提案（[契約](phase-04e-0-codex-contract.md)）；第一個驗證案例（3–5 棟連續建築）候選清單。**只做調查與準備，不改執行期** | Claude | 第二輪完成，**等待使用者確認、Codex 回覆 Q-E1–Q-E6、U-15 Token**。全島 1,868 棟適用欄位：E0 60.2%、E1 23.1%、E2 5.6%、none 11.1%、E3–E5 0%；候選 30 排（3–5 棟）＋7 排（6 棟以上），尚未確認任何一排有足夠合法影像；Commons 實測無法支撐 | U-14 | `docs/phase-04e-0-*.md`、`data-src/phase04e/`、`scripts/phase04e/`、`artifacts/phase04e/`、TASK_BOARD、HANDOFF | — | `claude/street-evidence-reconstruction-plan` |
 
 ## 1c. 獨立功能
 
@@ -71,7 +71,9 @@
 | U-11 | 04D：ESA WorldCover。使用者 04D-2 同意下載整合，只作大範圍輔助證據，不視為高精度實測 | 已決定 |
 | U-12 | 04D：審查正式街區模組。第一次審查（2026-12-18）：未正式核准，要求修正。第二次審查（2026-12-18）：使用中 20 個模組（含 9 個 v2）**幾何審查通過**，陽台托架與柱礎維持 v1，不需第三輪。核准範圍只限基礎幾何；因 `ready` 代表執行期完整核准，紀錄維持 `status: review`，被取代的 9 個 v1 不核准（[紀錄](phase-04d-2-u12-review-and-site-gap.md) §A、`artifacts/phase04d/04d-2/u12/review-round2.json`） | 幾何已通過；`ready` 待 Codex 整合、效能與材質驗證後由使用者決定 |
 | U-13 | F-PHOTO：後端基礎設施（[文件](feature-poi-photo-memories.md) §10） | **已決策（2026-12-19）**：方案 A（Node.js＋Node 24 內建 SQLite＋本機圖片儲存）；同意新增 `sharp`；帳號名稱＋密碼、不收 Email、暫無密碼找回；JPEG／PNG／WebP、單檔 15 MB、4000 萬像素、儲存長邊 2048 px、每人每小時 30 張、總量 500 MB。另要求具備正式部署條件（Docker、環境變數、持久化磁碟），本次不實際部署 |
-| U-14 | 04E-0：場景重建方向（[文件](phase-04e-0-street-evidence-reconstruction-plan.md) §10）：(1) 是否以實地拍攝為主要影像來源與範圍；(2) 是否申請 Mapillary Token 並確認條款；(3) 是否書面詢問國土測繪中心（正射影像、三維建物、1 m DEM、光達）；(4) 是否允許下載 AI 模型權重、在哪台機器執行；(5) 未觀測的屋頂、背面與側面的呈現方式；(6) Codex 的 04D-2 是否一起暫停；(7) 走攝影測量的地標名單 | 待決定 |
+| U-14 | 04E-0：場景重建方向（[文件](phase-04e-0-street-evidence-reconstruction-plan.md) §10） | **已決策（2026-12-19）**：暫停 04D 後續擴展、保留成果；實景資料以合法、可自動化、可擴展的來源為優先，不以實地拍攝為主；同意評估並申請 Mapillary Token；調查國土測繪中心資料並整理詢問信；評估 AI 模型，但不付費、不租 GPU；缺少證據的部分採保守推估或簡化呈現。04D-2 是否繼續待 Codex 回覆 Q-E6 |
+| U-15 | 04E-0：申請 Mapillary Client Token，設定為 Windows 使用者環境變數 `MAPILLARY_TOKEN`（不貼進 repo 或對話）。步驟見 [來源與模型](phase-04e-0-sources-and-models.md) §2.4 | 待辦 |
+| U-16 | 04E-0：是否寄出國土測繪中心詢問信（草稿見 [來源與模型](phase-04e-0-sources-and-models.md) §3.3；學校與聯絡方式由使用者填入，不寫進 repo）；任何付費取得都需另外同意 | 待決定 |
 
 ## 3. 已完成
 

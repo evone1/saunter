@@ -1,0 +1,211 @@
+{
+ "$type": "FeatureSourceReport",
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-19T05:25:32.669Z",
+ "basis": "develop c86d3ee default runtime path (no ?phase04b / ?phase04d flags)",
+ "evidenceLevels": "data-src/phase04e/evidence-levels.v1.json",
+ "island": {
+  "osmSnapshot": "src/data/geography/liuqiu-osm.json",
+  "buildings": 1868,
+  "tagAvailability": {
+   "building:levels": 1,
+   "height": 0,
+   "min_height": 0,
+   "roof:shape": 2,
+   "roof:colour": 21,
+   "roof:material": 0,
+   "building:material": 0,
+   "building:colour": 0,
+   "name": 48,
+   "addr:housenumber": 15
+  },
+  "other": {
+   "barrier=*": 0,
+   "natural=tree": 0,
+   "highway=steps": 39
+  }
+ },
+ "runtime": {
+  "tiles": 11,
+  "buildings": 1868,
+  "kinds": {
+   "townhouse-or-bungalow": 1754,
+   "temple": 33,
+   "shop": 34,
+   "guesthouse": 29,
+   "harbor": 18
+  },
+  "buildingOverrides": 0,
+  "appearanceFiles": [
+   "example-529085445.json"
+  ],
+  "imageryRecords": {
+   "observations": 0,
+   "camera-poses": 0,
+   "scene-objects": 0,
+   "street-segments": 0
+  },
+  "byFeature": {
+   "footprint": {
+    "E2": 1868
+   },
+   "type": {
+    "E0": 1754,
+    "E1": 114
+   },
+   "height": {
+    "E0": 1867,
+    "E1": 1
+   },
+   "storeys": {
+    "E0": 1867,
+    "E2": 1
+   },
+   "roofForm": {
+    "E0": 1866,
+    "E2": 2
+   },
+   "roofMaterial": {
+    "E1": 1868
+   },
+   "frontEdge": {
+    "E1": 1868
+   },
+   "doorPosition": {
+    "E1": 1868
+   },
+   "frontWindows": {
+    "E0": 1867,
+    "E1": 1
+   },
+   "sideWindows": {
+    "E0": 1868
+   },
+   "awning": {
+    "n/a": 1805,
+    "E1": 63
+   },
+   "balcony": {
+    "E0": 1783,
+    "n/a": 85
+   },
+   "arcade": {
+    "n/a": 1834,
+    "E0": 34
+   },
+   "airConditioner": {
+    "E0": 1835,
+    "n/a": 33
+   },
+   "waterTank": {
+    "E0": 1868
+   },
+   "pipe": {
+    "E1": 1835,
+    "n/a": 33
+   },
+   "sign": {
+    "n/a": 1834,
+    "E1": 34
+   },
+   "wallMaterial": {
+    "E0": 1754,
+    "E1": 114
+   },
+   "wallFinishDetail": {
+    "E0": 1868
+   },
+   "fenceOrWall": {
+    "none": 1868
+   },
+   "imageryEvidence": {
+    "none": 1868
+   }
+  },
+  "shareOfApplicableFeatures": {
+   "none": 0.1112,
+   "E0": 0.602,
+   "E1": 0.2311,
+   "E2": 0.0557,
+   "E3": 0,
+   "E4": 0,
+   "E5": 0
+  },
+  "buildingsWithAnyE2BeyondFootprint": 3,
+  "buildingsWithImageryEvidence": 0
+ },
+ "candidateRows": {
+  "frontageBuildings": 1021,
+  "rows3to5": 30,
+  "rows6plus": 7,
+  "file": "artifacts/phase04e/candidate-rows.json"
+ },
+ "phase04bPilotRawLabels": {
+  "footprint": {
+   "gis": 35
+  },
+  "typology": {
+   "regional-template": 26,
+   "data-inferred": 9
+  },
+  "storeys": {
+   "regional-template": 35
+  },
+  "groundStoreyHeightM": {
+   "regional-template": 35
+  },
+  "storeyHeightM": {
+   "regional-template": 35
+  },
+  "roof": {
+   "regional-template": 34,
+   "data-inferred": 1
+  },
+  "frontEdge": {
+   "data-inferred": 35
+  },
+  "arcade": {
+   "regional-template": 35
+  },
+  "balconies": {
+   "regional-template": 35
+  },
+  "groundFloor": {
+   "regional-template": 25,
+   "data-inferred": 10
+  },
+  "grilles": {
+   "regional-template": 35
+  },
+  "wallFinish": {
+   "regional-template": 35
+  },
+  "palette": {
+   "regional-template": 35
+  },
+  "rooftop": {
+   "regional-template": 35
+  },
+  "airConditioners": {
+   "regional-template": 35
+  },
+  "awning": {
+   "regional-template": 35
+  },
+  "pipes": {
+   "regional-template": 35
+  },
+  "signFrame": {
+   "regional-template": 35
+  },
+  "temple": {
+   "regional-template": 1
+  }
+ },
+ "limitations": [
+  "Street-slice refinements (streetSlice.ts refineStreetFacade, residentialDetail.ts) add further rule/noise details in some frontages; they do not raise any level and are not itemised.",
+  "Vegetation and ground surfaces are not per-building; see the plan document §2.",
+  "Classification follows the code paths, not a pixel audit of the rendered scene."
+ ],
+ "detail": "artifacts/phase04e/feature-source-by-building.csv"
+}
