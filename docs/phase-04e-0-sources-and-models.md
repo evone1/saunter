@@ -27,6 +27,8 @@
 
 ## 2. Mapillary
 
+> **更新（2026-12-19）**：影像授權與服務條款已分開整理，以 [phase-04e-2-image-rights.md](phase-04e-2-image-rights.md) 為準。
+
 ### 2.1 條款重點【官方：mapillary.com/terms，生效日 2024-02-15】
 
 | 項目 | 條款內容 | 對本專案的意義 |

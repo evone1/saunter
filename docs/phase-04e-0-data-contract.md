@@ -159,5 +159,5 @@ Codex 可以直接使用 `scripts/phase04e/lib/geometry.mjs` 的 `footprintSha25
 ## 7. 尚未解決
 
 - **授權混用**：CC BY-SA 影像衍生的屬性，與 ODbL 的 OSM 資料放在同一個公開包時，應如何授權，需要確認。確認前不發佈含 Mapillary 衍生資料的 `release` 包。
-- **Mapillary 用途**：條款沒有明確說明 AI 處理與 3D 重建。匯入工具一律預設為 `unclear`，使用者有條件同意人工瀏覽（U-17）；下載、AI 處理、3D 重建與公開仍待確認，見[詢問信草稿](phase-04e-2-mapillary-inquiry.md)。
+- **Mapillary 用途**：影像本身依 CC BY-SA 4.0 可以下載、修改與人工判讀，見[授權整理](phase-04e-2-image-rights.md)；條款沒有明確說明 AI 處理與 3D 重建。匯入工具一律預設為 `unclear`，AI 處理、自動 3D 重建與公開衍生資料仍待確認，見[詢問信草稿](phase-04e-2-mapillary-inquiry.md)。
 - 目前沒有任何真實觀測。本契約只用虛構樣本與 Mapillary 中繼資料測試過。
