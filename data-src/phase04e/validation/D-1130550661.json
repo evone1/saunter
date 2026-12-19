@@ -1,0 +1,270 @@
+{
+ "$type": "ValidationCase",
+ "schemaVersion": 1,
+ "id": "D-1130550661",
+ "area": "dadaocheng",
+ "street": "民生西路",
+ "use": "technical validation only; never part of the published region",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "footprintRevision": "osm-2026-12-19",
+ "attributes": [
+  {
+   "id": "osm:way:1130550661",
+   "facadeId": "osm:way:1130550661#f-70dbfda9de",
+   "facadeLengthM": 5.1,
+   "a": [
+    301674.0499829491,
+    2772174.681414629
+   ],
+   "b": [
+    301668.92471343366,
+    2772174.5955517003
+   ],
+   "levels": {
+    "value": 4,
+    "evidence": {
+     "level": "E2",
+     "method": "gis-tag",
+     "sourceRevision": "osm-2026-12-19"
+    }
+   },
+   "missing": [
+    "heightM",
+    "storeyHeightsM",
+    "roofForm",
+    "roofColour",
+    "wallMaterial",
+    "wallColour",
+    "baseH",
+    "components"
+   ]
+  },
+  {
+   "id": "osm:way:1130550660",
+   "facadeId": "osm:way:1130550660#f-d6c619183b",
+   "facadeLengthM": 15.1,
+   "a": [
+    301668.92471343366,
+    2772174.5955517003
+   ],
+   "b": [
+    301653.7910134332,
+    2772174.349967411
+   ],
+   "levels": {
+    "value": 2,
+    "evidence": {
+     "level": "E2",
+     "method": "gis-tag",
+     "sourceRevision": "osm-2026-12-19"
+    }
+   },
+   "missing": [
+    "heightM",
+    "storeyHeightsM",
+    "roofForm",
+    "roofColour",
+    "wallMaterial",
+    "wallColour",
+    "baseH",
+    "components"
+   ]
+  },
+  {
+   "id": "osm:way:1130550658",
+   "facadeId": "osm:way:1130550658#f-fc9c0eabcf",
+   "facadeLengthM": 13,
+   "a": [
+    301653.7910134332,
+    2772174.349967411
+   ],
+   "b": [
+    301640.7760472048,
+    2772174.1345692603
+   ],
+   "levels": {
+    "value": 2,
+    "evidence": {
+     "level": "E2",
+     "method": "gis-tag",
+     "sourceRevision": "osm-2026-12-19"
+    }
+   },
+   "missing": [
+    "heightM",
+    "storeyHeightsM",
+    "roofForm",
+    "roofColour",
+    "wallMaterial",
+    "wallColour",
+    "baseH",
+    "components"
+   ]
+  },
+  {
+   "id": "osm:way:1130555219",
+   "facadeId": "osm:way:1130555219#f-db9b547b90",
+   "facadeLengthM": 10.7,
+   "a": [
+    301640.7760472048,
+    2772174.1345692603
+   ],
+   "b": [
+    301630.0512962531,
+    2772173.961076547
+   ],
+   "levels": {
+    "value": 5,
+    "evidence": {
+     "level": "E2",
+     "method": "gis-tag",
+     "sourceRevision": "osm-2026-12-19"
+    }
+   },
+   "missing": [
+    "heightM",
+    "storeyHeightsM",
+    "roofForm",
+    "roofColour",
+    "wallMaterial",
+    "wallColour",
+    "baseH",
+    "components"
+   ]
+  }
+ ],
+ "records": [
+  {
+   "$type": "FeatureRecord",
+   "schemaVersion": 1,
+   "id": "osm:way:1130550661",
+   "footprintRevision": "osm-2026-12-19",
+   "footprintSha256": "abcc06f5cd923c84b1f0c8b12ee7994bbbf14273471b8543853155ca68d884c4",
+   "ownerChunkId": "3826-c125-E301625-N2772125",
+   "ring": [
+    [
+     301669.52598975826,
+     2772138.365909952
+    ],
+    [
+     301674.65127288614,
+     2772138.451772866
+    ],
+    [
+     301674.545437167,
+     2772145.086321315
+    ],
+    [
+     301674.0499829491,
+     2772174.681414629
+    ],
+    [
+     301668.92471343366,
+     2772174.5955517003
+    ]
+   ]
+  },
+  {
+   "$type": "FeatureRecord",
+   "schemaVersion": 1,
+   "id": "osm:way:1130550660",
+   "footprintRevision": "osm-2026-12-19",
+   "footprintSha256": "dd378340820870009d097b5736c75ebcb407ca1206139425d5b2d8847010725d",
+   "ownerChunkId": "3826-c125-E301625-N2772125",
+   "ring": [
+    [
+     301654.39241724263,
+     2772138.0760195004
+    ],
+    [
+     301669.5261155487,
+     2772138.3326802994
+    ],
+    [
+     301668.92471343366,
+     2772174.5955517003
+    ],
+    [
+     301653.7910134332,
+     2772174.349967411
+    ],
+    [
+     301654.0026649681,
+     2772161.080870131
+    ],
+    [
+     301654.36825577705,
+     2772139.128215452
+    ]
+   ]
+  },
+  {
+   "$type": "FeatureRecord",
+   "schemaVersion": 1,
+   "id": "osm:way:1130550658",
+   "footprintRevision": "osm-2026-12-19",
+   "footprintSha256": "7c1a8c4aaa3130d0cc97c9e09b0b1e1e267fa26e0055c2bd6b423d0c2ec84cda",
+   "ownerChunkId": "3826-c125-E301625-N2772125",
+   "ring": [
+    [
+     301641.36334558134,
+     2772138.9128555157
+    ],
+    [
+     301654.36825577705,
+     2772139.128215452
+    ],
+    [
+     301654.0026649681,
+     2772161.080870131
+    ],
+    [
+     301653.7910134332,
+     2772174.349967411
+    ],
+    [
+     301640.7760472048,
+     2772174.1345692603
+    ],
+    [
+     301640.9705979321,
+     2772162.7152178236
+    ]
+   ]
+  },
+  {
+   "$type": "FeatureRecord",
+   "schemaVersion": 1,
+   "id": "osm:way:1130555219",
+   "footprintRevision": "osm-2026-12-19",
+   "footprintSha256": "fe74127a88f4a327458b60e94a2db6b22a351eb8f96e5fbfba729ba199f84463",
+   "ownerChunkId": "3826-c125-E301625-N2772125",
+   "ring": [
+    [
+     301627.0367350206,
+     2772138.681432038
+    ],
+    [
+     301641.36334558134,
+     2772138.9128555157
+    ],
+    [
+     301640.9705979321,
+     2772162.7152178236
+    ],
+    [
+     301640.7760472048,
+     2772174.1345692603
+    ],
+    [
+     301630.0512962531,
+     2772173.961076547
+    ],
+    [
+     301625.4360441666,
+     2772169.745546619
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "$type": "ValidationCase",
+ "schemaVersion": 1,
+ "id": "T-615831943",
+ "area": "tainan-west-central",
+ "street": "赤嵌街",
+ "use": "technical validation only; never part of the published region",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "footprintRevision": "osm-2026-12-19",
+ "attributes": [
+  {
+   "id": "osm:way:615831943",
+   "facadeId": "osm:way:615831943#f-91436c59c4",
+   "facadeLengthM": 8.5,
+   "a": [
+    168208.03868883697,
+    2544228.669352879
+   ],
+   "b": [
+    168210.84000672033,
+    2544236.649806246
+   ],
+   "levels": {
+    "value": null,
+    "evidence": {
+     "level": "none",
+     "method": "none"
+    }
+   },
+   "missing": [
+    "heightM",
+    "storeyHeightsM",
+    "roofForm",
+    "roofColour",
+    "wallMaterial",
+    "wallColour",
+    "baseH",
+    "components"
+   ]
+  },
+  {
+   "id": "osm:way:615831945",
+   "facadeId": "osm:way:615831945#f-82f33856df",
+   "facadeLengthM": 4.5,
+   "a": [
+    168210.84000672033,
+    2544236.649806246
+   ],
+   "b": [
+    168212.01179969974,
+    2544240.973509319
+   ],
+   "levels": {
+    "value": null,
+    "evidence": {
+     "level": "none",
+     "method": "none"
+    }
+   },
+   "missing": [
+    "heightM",
+    "storeyHeightsM",
+    "roofForm",
+    "roofColour",
+    "wallMaterial",
+    "wallColour",
+    "baseH",
+    "components"
+   ]
+  },
+  {
+   "id": "osm:way:615831946",
+   "facadeId": "osm:way:615831946#f-9011f34496",
+   "facadeLengthM": 7.3,
+   "a": [
+    168212.01179969974,
+    2544240.973509319
+   ],
+   "b": [
+    168214.8781907835,
+    2544247.724354415
+   ],
+   "levels": {
+    "value": null,
+    "evidence": {
+     "level": "none",
+     "method": "none"
+    }
+   },
+   "missing": [
+    "heightM",
+    "storeyHeightsM",
+    "roofForm",
+    "roofColour",
+    "wallMaterial",
+    "wallColour",
+    "baseH",
+    "components"
+   ]
+  }
+ ],
+ "records": [
+  {
+   "$type": "FeatureRecord",
+   "schemaVersion": 1,
+   "id": "osm:way:615831943",
+   "footprintRevision": "osm-2026-12-19",
+   "footprintSha256": "99ba37a7190acaf066e69144cebc090735b706ffc8b3363544244968e0a2dd56",
+   "ownerChunkId": "3826-c125-E168125-N2544125",
+   "ring": [
+    [
+     168200.05568543513,
+     2544238.757241039
+    ],
+    [
+     168198.65460645966,
+     2544233.748175517
+    ],
+    [
+     168205.07273718703,
+     2544231.885982695
+    ],
+    [
+     168204.47643672174,
+     2544229.696502078
+    ],
+    [
+     168208.03868883697,
+     2544228.669352879
+    ],
+    [
+     168210.84000672033,
+     2544236.649806246
+    ]
+   ]
+  },
+  {
+   "$type": "FeatureRecord",
+   "schemaVersion": 1,
+   "id": "osm:way:615831945",
+   "footprintRevision": "osm-2026-12-19",
+   "footprintSha256": "3996d8f393e87b30745f7802b947fc2e0eb8bfbcae0f37439593459700ae2bb3",
+   "ownerChunkId": "3826-c125-E168125-N2544125",
+   "ring": [
+    [
+     168210.84000672033,
+     2544236.649806246
+    ],
+    [
+     168212.01179969974,
+     2544240.973509319
+    ],
+    [
+     168200.76746242,
+     2544243.327082558
+    ],
+    [
+     168200.05568543513,
+     2544238.757241039
+    ]
+   ]
+  },
+  {
+   "$type": "FeatureRecord",
+   "schemaVersion": 1,
+   "id": "osm:way:615831946",
+   "footprintRevision": "osm-2026-12-19",
+   "footprintSha256": "5340714fe8fbe8bacd923b1ef1cfedeffb1b6ca2ef89289aed9a14eeacf84927",
+   "ownerChunkId": "3826-c125-E168125-N2544125",
+   "ring": [
+    [
+     168212.01179969974,
+     2544240.973509319
+    ],
+    [
+     168214.8781907835,
+     2544247.724354415
+    ],
+    [
+     168205.4287586676,
+     2544250.2121264124
+    ],
+    [
+     168198.44460119298,
+     2544251.6787220747
+    ],
+    [
+     168196.8288311878,
+     2544246.781568587
+    ],
+    [
+     168196.4165255098,
+     2544244.4914176986
+    ],
+    [
+     168200.76746242,
+     2544243.327082558
+    ]
+   ]
+  }
+ ]
+}

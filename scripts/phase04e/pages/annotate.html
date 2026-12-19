@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>立面標註</title>
+<style>body{margin:0;font:15px/1.5 system-ui,"Noto Sans TC",sans-serif;color:#222;background:#f6f4ef;display:grid;grid-template-columns:320px 1fr;height:100vh}aside{overflow:auto;padding:14px}main{overflow:auto;background:#333}canvas{cursor:crosshair}h1{font-size:18px;margin:0 0 8px}label{display:block;margin:8px 0}select,input,button{font:inherit;max-width:100%}button{cursor:pointer;padding:5px 10px;border:1px solid #bbb;border-radius:6px;background:#fff;margin:0 4px 6px 0}li button{padding:0 6px;float:right}ol{padding-left:22px}.s{color:#666;font-size:13px}#hint{background:#e2f1ec;padding:8px;border-radius:8px}</style>
+<aside><h1>立面標註</h1><p class="s">照片只在這台電腦上開啟，不會上傳。</p><label>工作檔 <input id="job" type="file" accept=".json"></label><label>影像 <select id="image"></select></label><label>照片檔 <input id="file" type="file" accept="image/*"></label><label>建物立面 <select id="facade"></select></label>
+<label>標註類型 <select id="kind"></select></label><label>構件代號 <input id="comp" placeholder="例如 c-window-2f-1"></label><p id="hint"></p><button id="undo">復原</button><button id="zin">放大</button><button id="zout">縮小</button><ol id="list"></ol><button id="export">匯出標註</button><p id="msg" role="status"></p></aside><main><canvas id="c"></canvas></main>
+<script>
+const $ = i => document.getElementById(i), PLAIN = ['facade-outline', 'check-point', 'occluded', 'absent']
+const KIND = [['facade-outline', '牆面四角'], ['check-point', '檢查點（牆腳正中央）'], ['window', '窗'], ['door', '門'], ['shutter', '鐵捲門'], ['arcade', '騎樓開口'], ['awning', '雨遮'], ['balcony', '陽台'], ['railing', '欄杆'], ['air-conditioner', '冷氣'], ['sign', '招牌'], ['pipe', '管線'], ['trim', '線腳'], ['other', '其他'], ['occluded', '被遮住的範圍'], ['absent', '確認沒有門窗的範圍']]
+let job, bmp, sha, marks = [], pts = [], z = 1
+const ctx = $('c').getContext('2d'), say = t => $('msg').textContent = t
+$('kind').append(...KIND.map(([v, t]) => new Option(t, v)))
+function draw() {
+  const k = $('kind').value
+  $('hint').textContent = k === 'facade-outline' ? '依序點左下、右下、右上、左上。左右以面對牆面為準，下緣是牆腳，上緣是屋頂或女兒牆頂。' : k === 'check-point' ? '點牆腳線的正中央。這一點不參與計算，只用來檢查誤差。' : '依序點四個角。看不到的角不要猜，改標「被遮住的範圍」。'
+  if (!bmp) return
+  $('c').width = bmp.width * z; $('c').height = bmp.height * z; ctx.drawImage(bmp, 0, 0, $('c').width, $('c').height)
+  const path = (p, c) => { ctx.strokeStyle = ctx.fillStyle = c; ctx.lineWidth = 2; ctx.beginPath(); p.forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](q[0] * z, q[1] * z)); if (p.length > 2) ctx.closePath(); ctx.stroke(); for (const q of p) ctx.fillRect(q[0] * z - 3, q[1] * z - 3, 6, 6) }
+  for (const m of marks) path(m.pixels, m.class === 'facade-outline' ? '#ff4d4d' : m.class === 'occluded' ? '#bbb' : '#39d0a5'); path(pts, '#ffd23f')
+  $('list').replaceChildren(...marks.map((m, i) => { const l = document.createElement('li'), b = document.createElement('button'); l.textContent = `${KIND.find(x => x[0] === m.class)[1]} ${m.componentId ?? ''}`; b.textContent = '刪除'; b.onclick = () => { marks.splice(i, 1); draw() }; l.append(b); return l }))
+}
+$('job').onchange = async e => {
+  job = JSON.parse(await e.target.files[0].text())
+  $('image').replaceChildren(...job.images.map((i, k) => new Option(`${k + 1}（${i.date}，${i.use === 'held-out' ? '保留驗證' : '標註'}）`, i.id)))
+  $('facade').replaceChildren(...job.facades.map((f, k) => new Option(`第 ${k + 1} 棟（面寬 ${f.lengthM} m）`, f.facadeId)))
+}
+$('image').onchange = () => { bmp = null; marks = []; pts = []; $('c').width = $('c').height = 0; $('list').replaceChildren(); $('file').value = ''; say('已換影像，請開啟對應的照片檔。') }
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; const buf = await f.arrayBuffer()
+  sha = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('')
+  bmp = await createImageBitmap(f, { imageOrientation: 'none' }); marks = []; pts = []; z = Math.min(1, (innerWidth - 340) / bmp.width); say(''); draw()
+}
+$('kind').onchange = () => { pts = []; draw() }
+$('c').onclick = e => {
+  const r = $('c').getBoundingClientRect(), k = $('kind').value, component = !PLAIN.includes(k)
+  if (!$('facade').value) return say('請先開啟工作檔。')
+  if (component && !/^[a-z][a-z0-9-]+$/.test($('comp').value)) return say('請先填構件代號（小寫英文與數字）。同一個構件在不同照片要用相同代號。')
+  pts.push([+((e.clientX - r.left) / z).toFixed(1), +((e.clientY - r.top) / z).toFixed(1)]); say('')
+  if (pts.length === (k === 'check-point' ? 1 : 4)) { marks.push({ facadeId: $('facade').value, class: k, ...(component && { componentId: $('comp').value }), pixels: pts }); pts = [] }
+  draw()
+}
+$('undo').onclick = () => { pts.length ? pts.pop() : marks.pop(); draw() }; $('zin').onclick = () => { z *= 1.25; draw() }; $('zout').onclick = () => { z /= 1.25; draw() }
+$('export').onclick = () => {
+  if (!bmp || !$('image').value) return say('請先選擇工作檔與照片。')
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ $type: 'ImageAnnotation', schemaVersion: 1, imageId: $('image').value, width: bmp.width, height: bmp.height, sha256: sha, by: 'annotator-1', at: new Date().toISOString(), marks }, null, 1)], { type: 'application/json' })); a.download = `annotation-${$('image').value}.json`; a.click()
+}
+draw()
+</script></html>
