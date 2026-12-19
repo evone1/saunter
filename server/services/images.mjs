@@ -17,7 +17,29 @@ export function sniffFormat(buffer) {
 
 export function createImageProcessor(limits) {
   const unsupported = () => new AppError(415, 'unsupported_image', '只接受 JPEG、PNG 或 WebP 圖片。')
+  /** Format, size and pixel checks shared by photos and avatars. Returns the sniffed format. */
+  async function inspect(buffer, maxBytes) {
+    if (buffer.length > maxBytes) throw new AppError(413, 'file_too_large', `圖片超過 ${Math.round(maxBytes / 1048576)} MB。`)
+    const sniffed = sniffFormat(buffer)
+    if (!sniffed || !limits.acceptedFormats.includes(sniffed)) throw unsupported()
+    let meta
+    try { meta = await sharp(buffer, { limitInputPixels: false, pages: 1 }).metadata() } catch { throw new AppError(422, 'unreadable_image', '這張圖片無法讀取，可能已損壞。') }
+    if (meta.format !== sniffed) throw unsupported()
+    if (!meta.width || !meta.height) throw new AppError(422, 'unreadable_image', '這張圖片沒有可用的尺寸。')
+    if (meta.width * meta.height > limits.maxInputPixels) {
+      throw new AppError(413, 'too_many_pixels', `圖片解析度超過 ${Math.round(limits.maxInputPixels / 1e6)} 百萬像素。`)
+    }
+    return sniffed
+  }
   return {
+    /** Square 256×256 WebP for the account avatar, centre-cropped, EXIF orientation applied, metadata dropped. */
+    async processAvatar(buffer, { maxBytes, size }) {
+      await inspect(buffer, maxBytes)
+      try {
+        return await sharp(buffer, { limitInputPixels: limits.maxInputPixels, failOn: 'error', pages: 1 }).rotate()
+          .resize({ width: size, height: size, fit: 'cover', position: 'centre' }).webp({ quality: 86, effort: 4 }).toBuffer()
+      } catch { throw new AppError(422, 'unreadable_image', '這張圖片無法處理，可能已損壞。') }
+    },
     async process(buffer) {
       if (buffer.length > limits.maxUploadBytes) throw new AppError(413, 'file_too_large', `圖片超過 ${Math.round(limits.maxUploadBytes / 1048576)} MB。`)
       const sniffed = sniffFormat(buffer)

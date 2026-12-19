@@ -75,6 +75,10 @@ export function createPhotoService({ photos, orphans, storage, images, config, l
     return Number.isInteger(n) && n > 0 ? Math.min(n, limits.maxPageSize) : limits.pageSize
   }
   const hourAgo = () => new Date(Date.now() - 3600e3).toISOString()
+  const usageOf = userId => ({
+    photos: photos.countOwned(userId), bytes: photos.usedBytes(userId), quotaBytes: limits.userQuotaBytes,
+    warnAtBytes: Math.floor(limits.userQuotaBytes * Math.min(100, limits.quotaWarnPercent) / 100),
+  })
 
   function checkRate(userId) {
     const since = hourAgo()
@@ -112,14 +116,14 @@ export function createPhotoService({ photos, orphans, storage, images, config, l
       const result = photos.listOwned(viewer.id, { cursor: decodeCursor(query.cursor), limit: pageLimit(query.limit) })
       return {
         items: result.items.map(row => toDto(row, viewer)), nextCursor: encodeCursor(result.nextCursor),
-        usage: { photos: photos.countOwned(viewer.id), bytes: photos.usedBytes(viewer.id), quotaBytes: limits.userQuotaBytes },
+        usage: usageOf(viewer.id),
       }
     },
     usage(viewer) {
       if (!viewer) throw unauthorized()
       const since = hourAgo()
       return {
-        photos: photos.countOwned(viewer.id), bytes: photos.usedBytes(viewer.id), quotaBytes: limits.userQuotaBytes,
+        ...usageOf(viewer.id),
         uploadsLastHour: photos.uploadsSince(viewer.id, since), uploadsPerHour: limits.uploadsPerHour,
         maxUploadBytes: limits.maxUploadBytes, maxInputPixels: limits.maxInputPixels, acceptedTypes: limits.acceptedFormats.map(f => `image/${f}`),
       }

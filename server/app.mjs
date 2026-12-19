@@ -9,10 +9,12 @@ import {
 import { createStaticHandler } from './http/static.mjs'
 import { createSessionRepository, createUserRepository } from './repositories/users.mjs'
 import { createOrphanRepository, createPhotoRepository } from './repositories/photos.mjs'
+import { createUserDataRepository } from './repositories/userData.mjs'
 import { createAuthService } from './services/auth.mjs'
 import { createImageProcessor } from './services/images.mjs'
 import { createPhotoService } from './services/photos.mjs'
 import { createRateLimiter } from './services/rateLimit.mjs'
+import { createUserDataService } from './services/userData.mjs'
 import { createLocalDiskStorage } from './storage/localDisk.mjs'
 
 const MUTATING = new Set(['POST', 'PATCH', 'PUT', 'DELETE'])
@@ -34,6 +36,11 @@ function drain(req) {
 }
 /** Header every state-changing request must carry. Cross-site forms cannot set it, and cross-origin fetch needs a CORS preflight we refuse. */
 export const CSRF_HEADER = 'x-saunter-request'
+/**
+ * The account a tab believes it is using. Tabs share one cookie, so after a login in another tab a stale tab
+ * would otherwise write into the new account. Not an authorization input: ownership always comes from the session.
+ */
+export const ACCOUNT_HEADER = 'x-saunter-account'
 
 export function createApp(config, { log = console.error } = {}) {
   const db = openDatabase(config.dbPath)
@@ -41,10 +48,10 @@ export function createApp(config, { log = console.error } = {}) {
   const storage = createLocalDiskStorage(config.storageDir)
   const limiter = createRateLimiter()
   const auth = createAuthService({ users: createUserRepository(db), sessions: createSessionRepository(db), limiter, config })
-  const photoService = createPhotoService({
-    photos: createPhotoRepository(db), orphans: createOrphanRepository(db), storage,
-    images: createImageProcessor(config.photos), config, log,
-  })
+  const orphans = createOrphanRepository(db)
+  const images = createImageProcessor(config.photos)
+  const photoService = createPhotoService({ photos: createPhotoRepository(db), orphans, storage, images, config, log })
+  const userData = createUserDataService({ repo: createUserDataRepository(db), orphans, storage, images, limiter, config, log })
   const serveStatic = config.serveStatic && config.staticDir ? createStaticHandler(config.staticDir) : null
   const { cookieName } = config.session
 
@@ -79,6 +86,34 @@ export function createApp(config, { log = console.error } = {}) {
   router.get('/api/auth/me', async ctx => {
     if (ctx.token && !ctx.user) clearSession(ctx.res)
     return { body: { user: ctx.user } }
+  })
+
+  // Account-bound traveller data (exploration record, 旅人名稱, avatar). Owner = session user, always.
+  router.get('/api/me/travel-state', async ctx => ({ body: userData.getState(requireUser(ctx)) }))
+  router.put('/api/me/travel-state', async ctx => {
+    const user = requireUser(ctx)
+    return { body: userData.putState(await readJson(ctx.req, config.userData.maxStateBytes + 1024), user) }
+  })
+  router.get('/api/me/profile', async ctx => ({ body: userData.getProfile(requireUser(ctx)) }))
+  router.patch('/api/me/profile', async ctx => {
+    const user = requireUser(ctx)
+    return { body: userData.updateProfile(await readJson(ctx.req), user) }
+  })
+  router.put('/api/me/avatar', async ctx => {
+    const user = requireUser(ctx)
+    const form = await readMultipart(ctx.req, config.userData.avatarMaxUploadBytes + 64 * 1024)
+    return { body: await userData.setAvatar(form, user) }
+  })
+  router.delete('/api/me/avatar', async ctx => ({ body: await userData.removeAvatar(requireUser(ctx)) }))
+  router.get('/api/me/avatar', async ctx => {
+    const object = await userData.openAvatar(requireUser(ctx))
+    ctx.res.writeHead(200, {
+      'Content-Type': 'image/webp', 'Content-Length': object.size, 'Cache-Control': 'private, no-store', Vary: 'Cookie',
+      'Content-Security-Policy': "default-src 'none'; sandbox", 'Content-Disposition': 'inline',
+    })
+    if (ctx.req.method === 'HEAD') ctx.res.end()
+    else object.stream().on('error', () => ctx.res.destroy()).pipe(ctx.res)
+    return { handled: true }
   })
 
   router.get('/api/pois/:poiKey/photos', async ctx => ({ body: photoService.listPublic(ctx.params.poiKey, ctx.query, ctx.user) }))
@@ -130,7 +165,7 @@ export function createApp(config, { log = console.error } = {}) {
     if (req.method === 'OPTIONS') {
       if (!originAllowed || !origin) return sendJson(res, 403, { error: { code: 'origin_forbidden', message: '不允許的來源。' } })
       res.writeHead(204, {
-        'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE', 'Access-Control-Allow-Headers': `content-type, ${CSRF_HEADER}`,
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE', 'Access-Control-Allow-Headers': `content-type, ${CSRF_HEADER}, ${ACCOUNT_HEADER}`,
         'Access-Control-Max-Age': '600',
       })
       return res.end()
@@ -146,6 +181,10 @@ export function createApp(config, { log = console.error } = {}) {
     const ctx = {
       req, res, url, params: match.params, query: Object.fromEntries(url.searchParams),
       ip: clientIp(req, config.trustProxy), token, user: auth.authenticate(token),
+    }
+    const expected = req.headers[ACCOUNT_HEADER]
+    if (expected && !url.pathname.startsWith('/api/auth/') && expected !== (ctx.user?.id ?? 'guest')) {
+      throw new AppError(409, 'account_changed', '帳號已在其他分頁切換，畫面會改成目前登入的帳號。')
     }
     const result = await match.handler(ctx)
     if (result?.handled) return
@@ -176,6 +215,7 @@ export function createApp(config, { log = console.error } = {}) {
     try {
       auth.purgeExpired()
       await photoService.sweepOrphans()
+      await userData.sweepOrphans()
     } catch (error) { log(error) }
   }
   return {

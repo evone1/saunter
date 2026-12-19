@@ -75,11 +75,21 @@ export function loadConfig() {
       thumbQuality: 76,
       uploadsPerHour: int('SAUNTER_PHOTO_UPLOADS_PER_HOUR', 30, { min: 1 }),
       userQuotaBytes: int('SAUNTER_PHOTO_USER_QUOTA_BYTES', 500 * 1024 * 1024, { min: 1 }),
+      /** The journal only mentions storage once usage reaches this share of the quota. */
+      quotaWarnPercent: int('SAUNTER_PHOTO_QUOTA_WARN_PERCENT', 90, { min: 1 }),
       descriptionMaxLength: 500,
       pageSize: 24,
       maxPageSize: 60,
       /** Files without a database row older than this are treated as orphans. */
       orphanGraceSeconds: int('SAUNTER_ORPHAN_GRACE_SECONDS', 3600, { min: 0 }),
+    }),
+    userData: Object.freeze({
+      /** Largest exploration record (JSON) one account may store. */
+      maxStateBytes: int('SAUNTER_STATE_MAX_BYTES', 512 * 1024, { min: 1024 }),
+      avatarMaxUploadBytes: int('SAUNTER_AVATAR_MAX_UPLOAD_BYTES', 8 * 1024 * 1024, { min: 1 }),
+      avatarSize: 256,
+      avatarUploadsPerHour: int('SAUNTER_AVATAR_UPLOADS_PER_HOUR', 20, { min: 1 }),
+      travelerNameMaxLength: 24,
     }),
   })
 }
