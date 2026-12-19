@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>標註審查</title>
+<style>body{margin:0;font:15px/1.5 system-ui,"Noto Sans TC",sans-serif;color:#222;background:#f6f4ef;display:grid;grid-template-columns:340px 1fr;height:100vh}aside{overflow:auto;padding:14px}main{overflow:auto;background:#333;position:relative}h1{font-size:18px;margin:0 0 8px}button{font:inherit;cursor:pointer;padding:6px 14px;border:1px solid #bbb;border-radius:6px;background:#fff;margin:0 6px 6px 0}button.on{background:#e2f1ec;border-color:#1f6f5c}#fig{position:relative}#fig img{display:block;width:100%}#fig svg{position:absolute;inset:0;width:100%;height:100%}.s{color:#666;font-size:13px}dt{float:left;clear:left;width:90px;color:#666}dd{margin:0 0 4px 90px}</style>
+<aside><h1>標註審查</h1><p class="s">接受後，這筆資料才會從 E3 升為 E4。位置或類型有疑問就退回。</p><label><input id="self" type="checkbox"> 這些標註是我自己畫的</label><p id="count"></p><dl id="info"></dl><p><button id="yes">接受</button><button id="no">退回</button></p><p><button id="prev">上一筆</button><button id="next">下一筆</button></p><p><button id="zin">放大</button><button id="zout">縮小</button></p><p><button id="export">匯出審查結果</button></p><p class="s" id="credit"></p></aside><main><div id="fig"></div></main>
+<script>
+const DATA = /*DATA*/{ id: '', observations: [], images: {} }
+const $ = i => document.getElementById(i), KEY = 'saunter-04e-accept-' + DATA.id, R = JSON.parse(localStorage.getItem(KEY) || '{}'), O = DATA.observations
+const NAME = { 'facade-outline': '牆面四角', 'wall-reference': '參考矩形', window: '窗', door: '門', shutter: '鐵捲門', arcade: '騎樓開口', awning: '雨遮', balcony: '陽台', railing: '欄杆', 'air-conditioner': '冷氣', sign: '招牌', pipe: '管線', trim: '線腳', other: '其他' }
+let at = Math.max(0, O.findIndex(o => !R[o.id])), zoom = 100
+function draw() {
+  const o = O[at]; $('count').textContent = `已審查 ${O.filter(x => R[x.id]).length}／${O.length}`; if (!o) return
+  const im = DATA.images[o.poseId], u = o.facadePolygon.map(p => p[0]), v = o.facadePolygon.map(p => p[1]), m = x => x.toFixed(2) + ' m'
+  const rows = [['第幾筆', at + 1], ['類型', o.state === 'occluded' ? '被遮住的範圍' : o.state === 'confirmed-absent' ? '確認沒有門窗' : NAME[o.class] ?? o.class], ['代號', o.componentId ?? '—'], ['寬 × 高', `${m(Math.max(...u) - Math.min(...u))} × ${m(Math.max(...v) - Math.min(...v))}`], ['離牆腳', m(Math.min(...v))], ['照片日期', im.date]]
+  $('info').replaceChildren(...rows.flatMap(([a, b]) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = a; d.textContent = b; return [t, d] }))
+  const img = new Image(); img.src = im.file; img.alt = ''; $('fig').style.width = zoom + '%'
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), poly = document.createElementNS(svg.namespaceURI, 'polygon'); svg.setAttribute('viewBox', `0 0 ${im.width} ${im.height}`)
+  for (const [k, x] of Object.entries({ points: o.pixelPolygon.map(p => p.join()).join(' '), fill: 'none', stroke: '#ffd23f', 'stroke-width': im.width / 500 })) poly.setAttribute(k, x); svg.append(poly); $('fig').replaceChildren(img, svg)
+  $('credit').textContent = im.credit; $('yes').className = R[o.id] === 'accepted' ? 'on' : ''; $('no').className = R[o.id] === 'rejected' ? 'on' : ''
+}
+const set = s => { if (!O[at]) return; R[O[at].id] = s; localStorage.setItem(KEY, JSON.stringify(R)); if (at < O.length - 1) at++; draw() }
+$('yes').onclick = () => set('accepted'); $('no').onclick = () => set('rejected')
+$('prev').onclick = () => { at = Math.max(0, at - 1); draw() }; $('next').onclick = () => { at = Math.min(O.length - 1, at + 1); draw() }
+$('zin').onclick = () => { zoom *= 1.4; draw() }; $('zout').onclick = () => { zoom = Math.max(50, zoom / 1.4); draw() }
+$('export').onclick = () => { const a = document.createElement('a'), self = $('self').checked; a.href = URL.createObjectURL(new Blob([JSON.stringify({ $type: 'ObservationReviews', schemaVersion: 1, case: DATA.id, by: self ? 'annotator-1' : 'reviewer-1', selfReviewed: self, at: new Date().toISOString(), reviews: R }, null, 1)], { type: 'application/json' })); a.download = 'reviews.json'; a.click() }
+draw()
+</script></html>

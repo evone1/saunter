@@ -8,6 +8,7 @@ export function judgeRow(pack, judgement) {
     if (!seen.length) return { ok: false, usable: 0, reasons: ['尚未判斷'] }
     const good = seen.filter(s => s.b.match === 'yes' && s.d.sharp === 'yes' && s.d.privacy === 'ok' && s.b.occlusion && s.b.occlusion !== 'heavy'), reasons = []
     if (seen.some(s => s.b.match === 'no')) reasons.push('有照片對不上建物')
+    if (seen.some(s => s.b.match === 'split')) reasons.push('OSM 把多棟畫成一棟')
     if (good.length < 3) reasons.push(`可用照片 ${good.length} 張，需要 3 張`)
     if (new Set(good.map(s => s.i.pass)).size < 2) reasons.push('需要 2 段不同的拍攝')
     if (!good.some(s => s.e.angleDeg <= 45 && s.b.occlusion === 'none')) reasons.push('缺少無遮擋的近正面照片')

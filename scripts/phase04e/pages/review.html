@@ -1,13 +1,14 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>候選街屋瀏覽</title>
-<style>body{margin:0;font:15px/1.5 system-ui,"Noto Sans TC",sans-serif;color:#222;background:#f6f4ef;display:grid;grid-template-columns:330px 1fr 350px;height:100vh}section{overflow:auto;padding:14px}h1{font-size:18px;margin:0 0 8px}h2{font-size:15px;margin:14px 0 6px}select,button,textarea{font:inherit}button{cursor:pointer;padding:5px 10px;border:1px solid #bbb;border-radius:6px;background:#fff}button.on{border-color:#1f6f5c;background:#e2f1ec}button.done::after{content:" ✓"}iframe{width:100%;height:calc(100vh - 110px);border:0;background:#ddd}fieldset{border:1px solid #ccc;border-radius:8px;margin:0 0 10px;background:#fff}label{display:block;margin:4px 0;overflow:hidden}label select{float:right}.s{color:#666;font-size:13px}svg{width:100%;background:#fff;border:1px solid #ddd;border-radius:8px}#imgs button{margin:0 4px 6px 0}.ok{color:#1f6f5c;font-weight:600}.no{color:#a33}</style>
-<section><h1>候選街屋瀏覽</h1><p class="s">照片由 Mapillary 官方檢視器顯示，這個頁面不會下載或儲存照片。</p><select id="row" style="width:100%"></select><p id="info" class="s"></p><div id="plan"></div><h2>照片</h2><div id="imgs"></div><h2>目前結果</h2><div id="verdict"></div><p><button id="export">匯出判斷結果</button></p></section>
-<section><p id="head" class="s">選一張照片開始。</p><iframe id="view" title="Mapillary"></iframe></section>
+<style>body{margin:0;font:15px/1.5 system-ui,"Noto Sans TC",sans-serif;color:#222;background:#f6f4ef;display:grid;grid-template-columns:330px 1fr 350px;height:100vh}section{overflow:auto;padding:14px}h1{font-size:18px;margin:0 0 8px}h2{font-size:15px;margin:14px 0 6px}select,button,textarea{font:inherit}button{cursor:pointer;padding:5px 10px;border:1px solid #bbb;border-radius:6px;background:#fff}button.on{border-color:#1f6f5c;background:#e2f1ec}button.done::after{content:" ✓"}iframe{width:100%;height:calc(100vh - 110px);border:0;background:#ddd}fieldset{border:1px solid #ccc;border-radius:8px;margin:0 0 10px;background:#fff}label{display:block;margin:4px 0;overflow:hidden}label select{float:right}.s{color:#666;font-size:13px}svg{width:100%;background:#fff;border:1px solid #ddd;border-radius:8px}#local{display:none;height:calc(100vh - 110px);overflow:auto;background:#333}#local figure{position:relative;margin:0 0 12px}#local img{display:block;width:100%}#local svg{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;border-radius:0}#imgs button{margin:0 4px 6px 0}.ok{color:#1f6f5c;font-weight:600}.no{color:#a33}</style>
+<section><h1>候選街屋瀏覽</h1><p class="s">彩色框是建物的<b>預估</b>位置，可能偏差幾公尺，請以門牌、樓層與相鄰建物判斷。已下載的照片直接從這台電腦開啟，其餘由 Mapillary 檢視器顯示。</p><select id="row" style="width:100%"></select><p id="info" class="s"></p><div id="plan"></div><h2>照片</h2><div id="imgs"></div><h2>目前結果</h2><div id="verdict"></div><p><button id="export">匯出判斷結果</button></p></section>
+<section><p id="head" class="s">選一張照片開始。</p><p id="tools" style="margin:0 0 6px" hidden><button id="zin">放大</button> <button id="zout">縮小</button> <label style="display:inline"><input id="lines" type="checkbox" checked> 顯示預估位置</label> <span id="credit" class="s"></span></p><div id="local"></div><iframe id="view" title="Mapillary"></iframe></section>
 <section id="form"></section>
 <script>
 const DATA = /*DATA*/[]
 const judgeRow = /*JUDGE*/null
 const KEY = 'saunter-04e-review', $ = i => document.getElementById(i), J = JSON.parse(localStorage.getItem(KEY) || '{}'), L = 'ABCDE'
-let row = 0, img = null
+const COLOR = ['#ffd23f', '#39d0a5', '#ff7a59', '#7ab8ff', '#e59bff']
+let row = 0, img = null, zoom = 100
 const save = () => localStorage.setItem(KEY, JSON.stringify(J))
 const el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e }
 function plan(r) {
@@ -29,6 +30,16 @@ const pick = (label, v, opts, set) => {
   const s = el('select'); s.append(new Option('—', ''), ...opts.map(([a, b]) => new Option(b, a))); s.value = v ?? ''
   s.onchange = () => { set(s.value || undefined); save(); draw() }; return el('label', {}, label, s)
 }
+function show(i) {
+  const local = !!i.views?.length; $('local').style.display = local ? 'block' : 'none'; $('view').style.display = local ? 'none' : 'block'; $('tools').hidden = !local
+  if (!local) { $('view').src = 'https://www.mapillary.com/embed?style=photo&image_key=' + encodeURIComponent(i.id); return }
+  $('view').removeAttribute('src'); $('credit').textContent = i.credit
+  $('local').replaceChildren(...i.views.map(v => {
+    const f = el('figure'); f.style.width = zoom + '%'
+    f.innerHTML = `<img alt=""><svg viewBox="0 0 ${v.width} ${v.height}">${$('lines').checked ? v.outlines.map(o => { const x = o.points.map(p => p[0]), y = o.points.map(p => p[1]), s = v.width / 45, c = (n, hi) => Math.max(s, Math.min(hi - s, n)); return `<polygon points="${o.points.map(p => p.join()).join(' ')}" fill="none" stroke="${COLOR[o.building]}" stroke-width="${v.width / 500}" stroke-dasharray="${v.width / 100}"/><text x="${c((Math.min(...x) + Math.max(...x)) / 2, v.width)}" y="${c((Math.min(...y) + Math.max(...y)) / 2, v.height)}" font-size="${s * 1.6}" text-anchor="middle" fill="${COLOR[o.building]}" stroke="#000" stroke-width="${s / 12}" paint-order="stroke">${L[o.building]}</text>` }).join('') : ''}</svg>`
+    f.querySelector('img').src = v.file; return f
+  }))
+}
 function draw() {
   const r = DATA[row], R = J[r.id] ??= { images: {} }
   $('info').textContent = `${r.street ?? ''}｜${r.buildings.length} 棟｜紅線是要看的臨街面，上方是北方`
@@ -36,7 +47,7 @@ function draw() {
   $('imgs').replaceChildren(...r.images.map((i, k) => {
     const d = R.images[i.id], b = el('button', { textContent: `${k + 1}${i.pano ? ' 全景' : ''}`, title: `${i.date}，第 ${i.pass} 段拍攝` })
     b.className = (i.id === img ? 'on ' : '') + (d?.sharp && d.privacy && i.expects.every(e => d.buildings?.[e.building]?.match) ? 'done' : '')
-    b.onclick = () => { img = i.id; $('view').src = 'https://www.mapillary.com/embed?style=photo&image_key=' + encodeURIComponent(i.id); draw() }; return b
+    b.onclick = () => { img = i.id; zoom = 100; show(i); draw() }; return b
   }))
   const v = judgeRow(r, R)
   $('verdict').replaceChildren(...v.buildings.map((b, k) => el('div', { className: b.ok ? 'ok' : 'no' }, `${L[k]}：${b.ok ? '可用' : b.reasons.join('、')}`)),
@@ -52,14 +63,16 @@ function draw() {
     const b = r.buildings[e.building], q = D.buildings[e.building] ??= {}
     return el('fieldset', {}, el('legend', { textContent: `建物 ${L[e.building]}` }),
       el('p', { className: 's', textContent: `OSM ${b.osmLevels ?? '未知'} 層，面寬 ${b.facadeLengthM} m，距離 ${e.distM} m，斜角 ${e.angleDeg}°` + (e.spanPct ? `；預計在畫面左起 ${Math.max(0, Math.min(...e.spanPct))}–${Math.min(100, Math.max(...e.spanPct))}%` : '') }),
-      pick('是不是這一棟', q.match, [['yes', '是'], ['unsure', '不確定'], ['no', '不是']], v => q.match = v),
+      pick('是不是這一棟', q.match, [['yes', '是'], ['split', '框內其實是多棟'], ['unsure', '不確定'], ['no', '不是']], v => q.match = v),
       pick('遮擋', q.occlusion, [['none', '幾乎沒有'], ['some', '部分'], ['heavy', '超過一半']], v => q.occlusion = v),
       pick('樓上外牆', q.upper, [['full', '完整入鏡'], ['partial', '只有部分'], ['none', '看不到']], v => q.upper = v))
   }),
   el('label', {}, '備註（請勿寫人名或車牌）', el('textarea', { rows: 3, value: D.note ?? '', style: 'width:100%;box-sizing:border-box', oninput(e) { D.note = e.target.value; save() } })))
 }
 $('row').append(...DATA.map((r, k) => new Option(`${k + 1}. ${r.area === 'dadaocheng' ? '大稻埕' : '臺南'} ${r.street ?? ''}（${r.buildings.length} 棟）`, k)))
-$('row').onchange = () => { row = +$('row').value; img = null; $('view').removeAttribute('src'); draw() }
+$('row').onchange = () => { row = +$('row').value; img = null; $('view').removeAttribute('src'); $('local').replaceChildren(); draw() }
+const current = () => DATA[row].images.find(x => x.id === img)
+$('zin').onclick = () => { zoom *= 1.4; show(current()) }; $('zout').onclick = () => { zoom = Math.max(50, zoom / 1.4); show(current()) }; $('lines').onchange = () => show(current())
 $('export').onclick = () => el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ $type: 'CandidateJudgements', schemaVersion: 1, by: 'annotator-1', at: new Date().toISOString(), rows: J }, null, 1)], { type: 'application/json' })), download: 'judgements.json' }).click()
 draw()
 </script></html>

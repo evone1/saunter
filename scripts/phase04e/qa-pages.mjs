@@ -32,8 +32,15 @@ try {
   const packs = JSON.parse(fs.readFileSync(path.join(dir, 'candidates.json'), 'utf8'))
 
   await open('review.html')
-  await test('review: all rows listed, nothing judged yet, no photo requested', async () => { assert.equal(await run(`document.querySelectorAll('#row option').length`), packs.length); assert.equal(await run(`document.querySelectorAll('#verdict .ok').length`), 0); assert.equal(await run(`document.getElementById('view').getAttribute('src')`), null) })
-  await test('review: a click opens the official viewer for that photo', async () => { await run(`document.querySelector('#imgs button').click()`); assert.equal(await run(`document.getElementById('view').src`), `https://www.mapillary.com/embed?style=photo&image_key=${packs[0].images[0].id}`) }); await shot('review')
+  await test('review: all rows listed, nothing judged yet, no online viewer opened', async () => { assert.equal(await run(`document.querySelectorAll('#row option').length`), packs.length); assert.equal(await run(`document.querySelectorAll('#verdict .ok').length`), 0); assert.equal(await run(`document.getElementById('view').getAttribute('src')`), null) })
+  const has = id => fs.existsSync(path.join(dir, `../images/mapillary-${id}.jpg`)), remote = packs.findIndex(p => !has(p.images[0].id))
+  const choose = k => run(`(() => { const r = document.getElementById('row'); r.value = ${k}; r.dispatchEvent(new Event('change')); document.querySelector('#imgs button').click() })()`)
+  if (remote >= 0) await test('review: a photo that is not on disk opens in the official viewer', async () => { await choose(remote); assert.equal(await run(`document.getElementById('view').src`), `https://www.mapillary.com/embed?style=photo&image_key=${packs[remote].images[0].id}`) })
+  if (has(packs[0].images[0].id)) await test('review: every downloaded photo of the first row loads from disk with outlines and credit', async () => {
+    await choose(0); for (let i = 0; i < packs[0].images.length; i++) { await run(`document.querySelectorAll('#imgs button')[${i}].click()`); await until(`[...document.querySelectorAll('#local img')].length > 0 && [...document.querySelectorAll('#local img')].every(i => i.naturalWidth > 0)`); assert.ok(await run(`document.querySelectorAll('#local polygon').length`) > 0); assert.match(await run(`document.getElementById('credit').textContent`), /CC BY-SA 4\.0/) }
+    assert.equal(await run(`document.getElementById('view').getAttribute('src')`), null)
+  })
+  await choose(0)
   await test('review: answering every question passes the row; the export gives the same verdict', async () => {
     await run(`(() => { const set = (s, v) => { s.value = v; s.dispatchEvent(new Event('change')) }
       for (let i = 0; i < ${packs[0].images.length}; i++) { document.querySelectorAll('#imgs button')[i].click(); const n = document.querySelectorAll('#form select').length
@@ -54,6 +61,10 @@ try {
     await run(`document.getElementById('export').click()`); const a = JSON.parse(await run(`window.saved.at(-1)`)); assert.deepEqual([a.width, a.height, a.imageId], [1200, 900, '42']); assert.match(a.sha256, /^[0-9a-f]{64}$/); assert.equal(a.marks[0].componentId, 'c-window-1')
     for (const [i, p] of [[100, 400], [300, 400], [300, 200], [100, 200]].entries()) for (const k of [0, 1]) assert.ok(Math.abs(a.marks[0].pixels[i][k] - p[k]) < 1.5, JSON.stringify(a.marks[0].pixels))
   }); await shot('annotate')
+  // Made-up observation on the grey picture: accept page.
+  const obs = ['obs-1', 'obs-2'].map(id => ({ id, imageId: 'img-1', poseId: 'img-1', class: 'window', state: 'present', componentId: 'c-window-1', pixelPolygon: [[100, 400], [300, 400], [300, 200], [100, 200]], facadePolygon: [[1, 4], [2, 4], [2, 5.5], [1, 5.5]] })), acceptPage = path.join(tmp, 'accept.html')
+  fs.writeFileSync(acceptPage, fs.readFileSync(new URL('./pages/accept.html', import.meta.url), 'utf8').replace("/*DATA*/{ id: '', observations: [], images: {} }", () => JSON.stringify({ id: 'qa', observations: obs, images: { 'img-1': { file: 'grey.png', width: 1200, height: 900, date: '2025-06-15', credit: 'test' } } })))
+  await open(path.relative(dir, acceptPage)); await test('accept: decisions are exported with the reviewer role', async () => { for (const b of ['yes', 'no']) await run(`document.getElementById('${b}').click()`); await run(`document.getElementById('self').click(); document.getElementById('export').click()`); const r = JSON.parse(await run(`window.saved.at(-1)`)); assert.deepEqual(r.reviews, { 'obs-1': 'accepted', 'obs-2': 'rejected' }); assert.equal(r.selfReviewed, true); assert.equal(r.by, 'annotator-1'); await until(`document.querySelector('#fig img').naturalWidth > 0`) }); await shot('accept')
   await test('no script errors', () => assert.deepEqual(errors, [])); ws.close()
 } finally { const gone = new Promise(ok => proc.on('exit', ok)); proc.kill(); await gone; try { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }) } catch { /* Chrome may still hold its profile */ } }
 console.log(failed ? `${failed} failed` : 'all page checks passed'); process.exitCode = failed ? 1 : 0

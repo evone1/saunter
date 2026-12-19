@@ -1,0 +1,21 @@
+{
+ "$type": "RightsRecord",
+ "schemaVersion": 1,
+ "id": "rights-mapillary",
+ "source": "mapillary",
+ "license": "CC-BY-SA-4.0",
+ "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "termsUrl": "https://www.mapillary.com/terms",
+ "attribution": "Mapillary contributors, CC BY-SA 4.0",
+ "purposes": {
+  "view": "yes",
+  "deriveAttributes": "yes",
+  "aiProcess": "unclear",
+  "publishDerived": "unclear",
+  "publishImage": "no"
+ },
+ "status": "active",
+ "decidedBy": "owner-1",
+ "decidedAt": "2026-12-19",
+ "note": "Image licence: terms 3(b), CC BY-SA. Individual download: terms 11. deriveAttributes covers reading by a person and measuring from marks made by a person. aiProcess and publishDerived wait for an answer from Mapillary (docs/phase-04e-2-image-rights.md). publishImage is a project choice; the licence itself allows sharing with attribution."
+}
