@@ -12,6 +12,15 @@
 
 ---
 
+## 2026-12-19｜Claude｜claude/phase04f-landmarks｜04F-0：重點景點精準重建規劃
+
+- 依據：使用者改採「重點景點精準重建＋一般街區程序化」，暫停大稻埕驗證，保留 04E 契約與工具。本輪只規劃。
+- 新增：`docs/phase-04f-0-landmark-plan.md`、`docs/phase-04f-0-poi-table.md`、`data-src/phase04f/poi-decisions.v1.json`、`scripts/phase04f/classify-pois.mjs`、`artifacts/phase04f/poi-classification.json`。沒有修改 `src/`、`public/`、GIS 或 Manifest。
+- 結果：221 個 POI 分為專屬模型 13、逐棟外觀 8、環境 14、廟宇樣板 24、程序化 147、併入或僅標記 15。首批建議花瓶岩、碧雲寺、白燈塔、靈山寺、三隆宮，先試做花瓶岩與碧雲寺。
+- 測試：分類表 `--check` 通過；POI 目錄 `--check` 通過；`test-overrides` 12/12。沒有執行 build 與場景驗收，因為 `src/` 沒有變更。執行期缺口由閱讀程式碼得出，尚未用真實模型重現。
+- **請 Codex**：恢復後回覆規劃 §5.2 的 K1–K5。K1 遠景模型、K2 無足印地標為上線必要；K3 串流避免重複繪製為啟用串流前必要。S1–S7 仍待回簽，不影響整棟 GLB。
+- 下一步：等使用者 U-21、U-22。
+
 ## 2026-12-19｜Claude｜claude/phase04e-r1｜04E-R2：第一次人工瀏覽結果、影像授權整理、下載與審查工具
 
 - 依據：使用者匯出第一次判斷結果，並指示把影像授權（CC BY-SA 4.0）與 API 服務條款分開判斷；明確允許的用途可以進行。

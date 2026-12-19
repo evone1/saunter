@@ -50,7 +50,8 @@
 | 04C-G5 | 04C 遺留：遮罩直條 L5 實測 0.375 vs checkVector 0.3646（差 0.0104），對照編碼前後 alpha | Claude | 待辦 | 04C-G4 | `scripts/phase04c/final_assets.py`、遮罩 v3 紀錄 | — | `claude/phase04d` |
 | 04E-0 | 場景重建方向調查與準備：逐項確認生成依據（[規劃](phase-04e-0-street-evidence-reconstruction-plan.md)）；統一證據等級（`data-src/phase04e/evidence-levels.v1.json`）；全島建築特徵來源報表（`scripts/phase04e/feature-source-report.mjs`）；實景來源與 AI 模型評估、國土測繪中心詢問信草稿（[來源與模型](phase-04e-0-sources-and-models.md)）；實景重建契約提案（[契約](phase-04e-0-codex-contract.md)）；第一個驗證案例（3–5 棟連續建築）候選清單。**只做調查與準備，不改執行期** | Claude | 完成，**使用者已確認（2026-12-19）**；Q-E1–Q-E6 併入 04E-R1 的契約。全島 1,868 棟適用欄位：E0 60.2%、E1 23.1%、E2 5.6%、none 11.1%、E3–E5 0%；候選 30 排（3–5 棟）＋7 排（6 棟以上），尚未確認任何一排有足夠合法影像；Commons 實測無法支撐 | U-14 | `docs/phase-04e-0-*.md`、`data-src/phase04e/`、`scripts/phase04e/`、`artifacts/phase04e/`、TASK_BOARD、HANDOFF | — | `claude/street-evidence-reconstruction-plan` |
 | 04E-R1 | 不依賴影像的基礎：契約 v1.0（回覆 E01–E06）；Schema 與 Gate；足印登記表；匯入、撤回與公開包工具；Mapillary 覆蓋率查詢與驗證地區評估（[覆蓋率](phase-04e-1-imagery-coverage.md)）。**不改執行期與正式資料** | Claude | 成果已由使用者確認（2026-12-19）；**契約待 Codex 回簽 S1–S7，未定版** | 04E-0 | `docs/phase-04e-*.md`、`data-src/phase04e/`、`scripts/phase04e/`、`scripts/phase04/validate.mjs`（只匯出 `checkSchema`）、`artifacts/phase04e/` | — | `claude/phase04e-r1` |
-| 04E-R2 | 技術驗證案例的資料端：同側街面候選比較、人工瀏覽頁、離線標註頁、姿態解算與觀測轉換、建築特徵資料、Mapillary 詢問信、驗收規劃（[文件](phase-04e-2-validation-case.md)）。**不改執行期與正式圖幅** | Claude | 進行中：瀏覽、下載、標註、轉換、審查工具完成；**首選民生西路 4 棟第一次瀏覽未通過，等使用者以原始解析度重新確認** | U-17、U-18 | `docs/phase-04e-2-*.md`、`data-src/phase04e/validation/`、`scripts/phase04e/`、`artifacts/phase04e/candidate-comparison.json` | — | `claude/phase04e-r1` |
+| 04E-R2 | 技術驗證案例的資料端：同側街面候選比較、人工瀏覽頁、離線標註頁、姿態解算與觀測轉換、建築特徵資料、Mapillary 詢問信、驗收規劃（[文件](phase-04e-2-validation-case.md)）。**不改執行期與正式圖幅** | Claude | **暫停（使用者決定，2026-12-19）**：改以小琉球代表性景點為驗證目標，見 04F-0。工具與資料保留；首選民生西路 4 棟第一次瀏覽未通過 | U-17、U-18 | `docs/phase-04e-2-*.md`、`data-src/phase04e/validation/`、`scripts/phase04e/`、`artifacts/phase04e/candidate-comparison.json` | — | `claude/phase04e-r1` |
+| 04F-0 | 重點景點精準重建＋一般街區程序化的混合策略規劃：221 個 POI 分類（[表](phase-04f-0-poi-table.md)）、首批景點、照片角度、沿用評估與專屬模型方案（[規劃](phase-04f-0-landmark-plan.md)）。**只做規劃，不改執行期** | Claude | 審查中：等使用者確認（U-21）；執行期缺口 K1–K5 待 Codex 回覆 | 04E-R1 | `docs/phase-04f-0-*.md`、`data-src/phase04f/`、`scripts/phase04f/`、`artifacts/phase04f/` | — | `claude/phase04f-landmarks` |
 
 ## 1c. 獨立功能
 
@@ -78,9 +79,11 @@
 | U-15 | 04E-0：申請 Mapillary Client Token，設定為環境變數 `MAPILLARY_TOKEN` | 完成（2026-12-19）。覆蓋率已查詢，只取中繼資料 |
 | U-16 | 04E-0：國土測繪中心詢問信（[定稿](phase-04e-0-nlsc-inquiry.md)） | 已決定：同意整理，**暫不寄送、不購買資料** |
 | U-17 | 04E：Mapillary 影像用途 | **已決定（2026-12-19）**：查詢、個別照片下載、人工判讀可以進行，保留來源與授權紀錄；AI 處理、3D 重建、公開發布有疑義的部分先詢問，不因此暫停其他開發（[整理](phase-04e-2-image-rights.md)） |
-| U-18 | 04E：技術驗證地區 | **已決定（2026-12-19）**：臺北大稻埕，備選臺南中西區；正式展示地區維持小琉球 |
-| U-19 | 04E：在瀏覽頁確認候選照片，並匯出判斷（[步驟](phase-04e-2-validation-case.md) §4） | 進行中：第一次結果 4 棟都未通過（建物對不上、照片模糊）；瀏覽頁已改用原始檔並標出建物位置，請重新確認 |
-| U-20 | 04E：是否寄出 Mapillary 詢問信（[草稿](phase-04e-2-mapillary-inquiry.md)）。只問 AI 處理、自動 3D 重建、公開衍生資料三項 | 待決定；不影響其他開發 |
+| U-18 | 04E：技術驗證地區 | **已變更（2026-12-19）**：暫停大稻埕驗證，改以小琉球代表性景點驗證。原決定：臺北大稻埕，備選臺南中西區；正式展示地區維持小琉球 |
+| U-19 | 04E：在瀏覽頁確認大稻埕候選照片 | 取消：大稻埕驗證暫停 |
+| U-20 | 04E：是否寄出 Mapillary 詢問信（[草稿](phase-04e-2-mapillary-inquiry.md)） | 擱置：隨大稻埕驗證暫停 |
+| U-21 | 04F：確認 POI 分類、首批五處、試做順序、白燈塔補登，以及是否可用 Commons 照片補角度（[規劃](phase-04f-0-landmark-plan.md) §8） | 待決定 |
+| U-22 | 04F：提供花瓶岩、碧雲寺照片與授權說明（[規格](phase-04f-0-landmark-plan.md) §4） | 待 U-21 |
 
 ## 3. 已完成
 
