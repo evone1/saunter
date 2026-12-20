@@ -61,19 +61,19 @@ try{
     sc.cameraYaw=sc.followYaw=Math.atan2(p[0]-a.E,a.N-p[1])
     return sc.debugPlaceGridPlayer(...p)
   },id)
-  const views=['harbour-terminal','ferry-pier','chenghuang-temple','blue-whale-boat','fuquan-temple','node-6824090558','chilong-temple','shuixian-temple','bailonggong-hotel']
-  if(mode==='tour'||mode==='base'){
+  const views=mode==='terminal'?['harbour-terminal','ferry-pier']:['harbour-terminal','ferry-pier','chenghuang-temple','blue-whale-boat','fuquan-temple','node-6824090558','chilong-temple','shuixian-temple','bailonggong-hotel']
+  if(mode==='tour'||mode==='base'||mode==='terminal'){
     const manifest=await run("fetch('/.data/tile11/catalog.json').then(r=>r.json())")
     for(const id of views){
       const u=manifest.units.find(u=>u.id===id)
       const b=u.frame.bearingDeg*Math.PI/180,[e,n]=u.frame.position
-      if(mode==='tour'){
+      if(mode==='tour'||mode==='terminal'){
         const placed=await move(id)
         console.log(id,placed)
       }else await call((e,n)=>sc.debugPlaceGridPlayer(e,n),e+Math.sin(b)*10,n+Math.cos(b)*10)
       await settle()
       await costs()
-      if(mode==='tour')await capture(id+'-walk')
+      if(mode==='tour'||mode==='terminal')await capture(id+'-walk')
       const {jpg,...view}=await call(u=>{
         const b=u.frame.bearingDeg*Math.PI/180,[e,n]=u.frame.position
         const pt=(x,f,h)=>[e+Math.cos(b)*x+Math.sin(b)*f,h+u.frame.heightM,-n+Math.sin(b)*x-Math.cos(b)*f]
@@ -91,9 +91,9 @@ try{
       data.shots.push(view);save()
     }
   }
-  if(mode==='tour'){
-    for(let i=0;i<30;i++){
-      const missing=await run('T11.sites.filter(a=>!T11.history.some(h=>h.unit===a.u.id&&h.lod===0)).map(a=>a.u.id)')
+  if(mode==='tour'||mode==='coverage'){
+    for(let i=0;i<80;i++){
+      const missing=await run('T11.sites.filter(a=>!T11.seen.has(a.u.id)).map(a=>a.u.id)')
       if(!missing.length)break
       const id=missing[0]
       if(!await move(id))break
@@ -102,8 +102,13 @@ try{
       console.log('next',id,missing.length)
     }
     data.history=await run('T11.history')
-    data.remaining=await run('T11.sites.filter(a=>!T11.history.some(h=>h.unit===a.u.id&&h.lod===0)).map(a=>a.u.id)')
+    data.remaining=await run('T11.sites.filter(a=>!T11.seen.has(a.u.id)).map(a=>a.u.id)')
     save()
+    assert.deepEqual(data.remaining,[])
+    assert.equal(data.ownership.pois.length,88)
+    assert(data.ownership.pois.every(p=>p[1]))
+    assert(data.ownership.sites.every(s=>s.removed.every(([,a,b,c])=>!a&&!b&&c)))
+    assert(data.costs.every(s=>s.cells.every(c=>c.calls<=16)&&!s.stats.duplicates))
   }
   await tab.send('Network.setCacheDisabled',{cacheDisabled:false})
   const gc=async label=>{

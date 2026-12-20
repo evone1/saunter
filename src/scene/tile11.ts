@@ -88,6 +88,7 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
   const chunks=new Map<string,Site[]>()
   const group=new T.Group(),obstacles:T.Mesh[]=[]
   const proxies=new Map<Site,T.Mesh>()
+  const retaining:T.Mesh[]=[]
   const material=new T.MeshStandardMaterial({color:0xded2bb,roughness:1})
   for(const a of sites){
     const {u,E,N,ring,bottom,top,chunk}=a
@@ -106,6 +107,17 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
     const proxy=new T.Mesh(g,material)
     proxy.name='far '+u.id
     group.add(proxy);proxies.set(a,proxy)
+    if(u.id==='harbour-terminal'){
+      // Support the sloping quay with a recessed plinth. Do not raise the road
+      // or interpolate the height of the terminal into the public waterfront.
+      const [w,,d]=u.bounds
+      const low=Math.min(...ring.map(([e,n])=>geo.height(e,n)),0)-.5
+      const plinth=new T.Mesh(new T.BoxGeometry(w-.12,bottom-low,d-.18),
+        new T.MeshStandardMaterial({color:0x948c80,roughness:1}))
+      plinth.position.set(E,(bottom+low)/2,-N);plinth.rotation.y=-a.b
+      plinth.receiveShadow=true;plinth.name='Terminal retaining wall (regional-inference)'
+      retaining.push(plinth);group.add(plinth)
+    }
     if(!a.pier&&!a.boat)obstacles.push(proxy)
   }
   const around=(e:number,n:number)=>buckets.get(key(e,n))??[]
@@ -150,7 +162,8 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
       if(a.pier){
         const x=(e-a.E)*Math.cos(a.b)-(n-a.N)*Math.sin(a.b)
         const f=(e-a.E)*Math.sin(a.b)+(n-a.N)*Math.cos(a.b)+a.u.origin[1]
-        if((Math.abs(x-Math.round(x/5.4)*5.4)<.46&&Math.abs(x)<11.3&&Math.min(Math.abs(f+2),Math.abs(f+5.4))<.46)||
+        const postX=clamp(Math.round(x/5.4),-2,2)*5.4
+        if(Math.hypot(x-postX,Math.min(Math.abs(f+2),Math.abs(f+5.4)))<.13+.32||
            (Math.abs(x-Math.round(x/7.5)*7.5)<1.45&&Math.abs(x)<9&&Math.abs(f+5)<.55))return true
       }else if(!a.u.replace.length&&(inRing([e,n],a.ring)||edge([e,n],a.ring)<.32))return true
     }
@@ -172,7 +185,7 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
       const d=inside?0:edge(p,a.ring)
       if(d>1.4)continue
       // Keep existing slopes inside the authored foundation envelope.
-      const target=clamp(h,a.bottom+.04,a.u.ring?a.top-2:a.h+.06)
+      const target=clamp(h,a.u.id==='harbour-terminal'?-Infinity:a.bottom+.04,a.u.ring?a.top-2:a.h+.06)
       h+=bell(d/1.4)*(target-h)
     }
     return h
@@ -358,6 +371,7 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
     for(const a of sites){a.job?.abort();unload(a)}
     pending.forEach(p=>p.release());pending.clear()
     proxies.forEach(m=>m.geometry.dispose())
+    for(const m of retaining){m.geometry.dispose();(m.material as T.Material).dispose()}
     group.removeFromParent();material.dispose();v2.dispose()
   }
   function stats(){
