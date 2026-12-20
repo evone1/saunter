@@ -66,7 +66,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const testMode=import.meta.env.DEV?new URLSearchParams(location.search).get('phase03d'):null
   const dev=import.meta.env.DEV?new URLSearchParams(location.search):new URLSearchParams()
   const trial=dev.get('phase04f')==='v2'&&tileId==='3826-E186000-N2472000'
-  const landmarks=trial?await import('./landmarks04f').then(m=>m.loadLandmarks(original,lifetime.signal))
+  const landmarks=import.meta.env.DEV&&trial?await import('./landmarks04f').then(m=>m.loadLandmarks(original,lifetime.signal))
     .catch(error=>{console.warn('04F intact tile fallback',error);return undefined}):undefined
   if(landmarks)onCancel.add(landmarks.dispose)
   const geography=landmarks?{...original,height:landmarks.height}:original

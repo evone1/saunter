@@ -101,8 +101,9 @@ export async function loadLandmarks(geo:Geography,signal:AbortSignal){
   // landings. Both rendering and contact use the same stepped surface.
   const lower=stairs[0].line!, upper=stairs[1].line!
   const lead=[23.1,16.5]
+  const [leadE,leadN]=world(lead[0],lead[1])
   const joins=[
-    {line:[lead,lower[0]],lo:base(...world(lead[0],lead[1])),hi:8.7,start:0,end:1.18},
+    {line:[lead,lower[0]],lo:base(leadE,leadN),hi:8.7,start:0,end:1.18},
     {line:[lower[1],upper[0]],lo:19.2,hi:20.98,start:.68,end:.68},
   ].map(j=>{
     const [[x,f],[u,v]]=j.line,len=Math.hypot(u-x,v-f)
