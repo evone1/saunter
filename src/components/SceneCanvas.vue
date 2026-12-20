@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import RideGuidePanel from './RideGuidePanel.vue'
+import {createRideGuide,type RideGuide} from '../scene/rideGuide'
 import {createScooters} from '../scene/scooters'
 let fleet:ReturnType<typeof createScooters>|undefined
 import {clearIdleImages,imageResidency} from '../scene/materials'
 import {uploadMips} from '../scene/streaming/mipUpload'
 import { nextTick,onMounted,onBeforeUnmount,reactive,ref,shallowRef,watch } from 'vue'
 import * as THREE from 'three'
+const guide=shallowRef<RideGuide>()
 import {feature} from '../scene/streaming/prepare'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
@@ -725,6 +728,9 @@ async function buildGridSceneData(load:number){
  if(import.meta.env.DEV&&cell.id==='3826-E186000-N2472000'&&new URLSearchParams(location.search).get('phase05a')==='on'){
    fleet=createScooters(street,player,traveler.vrm,structure.segments,cell.places,gridBlockReason,gridSpawnYaw,
      (x,z)=>gridHeight(x,-z),id=>assembled.streaming?.stateOf(id),(x,z)=>travelerSurfaceHeight({x,z}))
+   if(new URLSearchParams(location.search).get('phase05c')==='on'){
+     guide.value=createRideGuide(fleet,cell,assembled.manifest.sceneOrigin,street,(x,z)=>travelerSurfaceHeight({x,z}))
+   }
  }
  markLoad('playerReady')
  applyGridView()
@@ -838,7 +844,7 @@ function setIslandStage(stage:number){Object.assign(islandLoad,{status:'loading'
 function failIsland(message:string){Object.assign(islandLoad,{status:'error',error:message})}
 function retryIsland(){if(props.mode==='island')setMode()}
 function focusIslandAt(lat:number,lon:number){if(!geographicMap){pendingIslandFocus={lat,lon};return}geographicMap.flyTo({center:[lon,lat],zoom:15.4,pitch:58,duration:900})}
-function clear(){fleet?.dispose();fleet=undefined;if(homeGlobe){scene.remove(homeGlobe.root);homeGlobe.dispose();homeGlobe=undefined;world=undefined as any}if(host.value){host.value.style.cursor='';host.value.removeAttribute('title')}drag=false;globePressed=false;poiInteraction=undefined;poiMarkers.value=[];resetMovement();resetJump();if(sun){sun.color.set('#fff0d4');sun.intensity=2.25;sun.shadow.normalBias=.025;configureShadow(1024,5,500,0);sunOffset.set(-18,30,12)}
+function clear(){guide.value?.dispose();guide.value=undefined;fleet?.dispose();fleet=undefined;if(homeGlobe){scene.remove(homeGlobe.root);homeGlobe.dispose();homeGlobe=undefined;world=undefined as any}if(host.value){host.value.style.cursor='';host.value.removeAttribute('title')}drag=false;globePressed=false;poiInteraction=undefined;poiMarkers.value=[];resetMovement();resetJump();if(sun){sun.color.set('#fff0d4');sun.intensity=2.25;sun.shadow.normalBias=.025;configureShadow(1024,5,500,0);sunOffset.set(-18,30,12)}
 if(hemisphere){hemisphere.color.set('#fff7e7');hemisphere.groundColor.set('#647d72');hemisphere.intensity=1.45}
 if(renderer)renderer.toneMappingExposure=1;cameraObstacles.length=0;followHits.length=0;followDistance=0;gridLoad++;travelerGroundSurfaces.length=0;travelerGroundHits.length=0;islandRun++;if(islandLoad.status!=='idle')Object.assign(islandLoad,{status:'idle',stage:0,label:'',fraction:0,error:''});geographicMap?.remove();geographicMap=undefined;mapMarkers=[];pendingIslandFocus=undefined;activeGridScene=undefined;gridRoadSegments=[];visitBins.clear();gridBuildingPolygons=[];gridDebugHelpers=[];gridSpawnMarker=undefined;gridAttemptMarker=undefined;gridPlayerCollider=undefined;gridCameraHelper=undefined;playerMixer?.stopAllAction();activeTraveler?.vrm.scene.removeFromParent();activeTraveler=undefined;player=undefined as any;playerMixer=undefined;actions=undefined;gridDiagnostics.value=null;gridError.value='';if(loadView.status!=='idle'){loadView.status='idle';loadView.background=false;publishLoad()}loadMarks=undefined;for(const obj of [world,island,street])if(obj){scene.remove(obj);if(obj===islandGeneration?.root){obj.children.filter(o=>o.userData.debugOnly).forEach(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()});islandGeneration.dispose()}else obj.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()})}islandGeneration=undefined;world=island=street=undefined as any}
 function setMode(){clear()
@@ -847,7 +853,8 @@ function setMode(){clear()
 function animate(timestamp=performance.now()){
  frame=requestAnimationFrame(animate);const dt=previousFrameTime?Math.min(.1,(timestamp-previousFrameTime)/1000):1/60;previousFrameTime=timestamp
  const walking=props.mode==='street'||(props.mode==='grid'&&props.gridView==='walk')
- fleet?.update(dt,walking,movementInput.forward,movementInput.side,props.poiPaused)
+ const cruise=guide.value?.tick(dt,walking&&!props.poiPaused&&!document.hidden&&!holdRender)
+ fleet?.update(dt,walking,movementInput.forward,cruise?.side??movementInput.side,props.poiPaused,cruise?.speed)
  if(walking&&player&&fleet?.riding){
   targetPlayerYaw=fleet.riding.yaw
   groundHeight=player.position.y
@@ -971,6 +978,7 @@ function keydown(event:KeyboardEvent){
   }
   const walking=props.mode==='street'||(props.mode==='grid'&&props.gridView==='walk')
   if(!walking||props.poiPaused)return
+  if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyX','Space','KeyR'].includes(event.code))guide.value?.takeover()
   if(fleet&&event.code==='KeyR'){
     event.preventDefault()
     if(!event.repeat&&!airborne&&launchTimer<=0&&landingTimer<=0&&fleet.toggle()){
@@ -1033,7 +1041,9 @@ function gridMovementSnapshot(){return{gridId:activeGridScene?.id||'',position:p
 const debugGridTools=import.meta.env.DEV?{findWalkablePoints:findGridWalkablePoints,placePlayer:debugPlaceGridPlayer,walk:debugWalkGrid,findMergedBoundaryCrossing,findBuildingApproachCase,findCoastApproachCase,probe:(east:number,north:number)=>gridBlockReason([east,north])}:undefined
 defineExpose({loadView,islandLoad,retryIsland,retryGridScene,resetMovement,focusIslandAt,gridError,gridDiagnostics,debugGIS,movementDiagnostic,gridMovementSnapshot,debugGridTools,gridAvatarStatus})
 </script>
-<template>   <div ref="host" class="scene-canvas">     <div ref="mapHost" class="geographic-map" v-show="mode === 'island'"></div>     <Teleport to="body">       <div v-if="mode === 'grid' && debugGIS && gridDiagnostics" class="gis-debug-panel"><small v-if="streamStatus">{{ streamStatus }}</small>         <b>GIS 移動診斷 · {{ gridDiagnostics.gridId }}（F3 切換）</b>         <small>地形：{{ gridDiagnostics.terrainVertices }} 頂點 / {{ gridDiagnostics.terrainTriangles }} 三角形；高程樣本 {{ gridDiagnostics.terrainSamples }}，缺值 {{ gridDiagnostics.terrainNull }}，回退高度 {{ gridDiagnostics.terrainFallback === null ? '無' : gridDiagnostics.terrainFallback.toFixed(2) + 'm' }}</small>         <small>道路：{{ gridDiagnostics.roadWays }} 條 / {{ gridDiagnostics.roadMeshes }} 個網格；建物：{{ gridDiagnostics.buildingInput }} 棟 / {{ gridDiagnostics.buildingMeshes }} 個網格；失敗 {{ gridDiagnostics.buildingFailures }} 棟</small>         <small>陸地範圍 {{ gridDiagnostics.landRange }} · 場景範圍 {{ gridDiagnostics.sceneBounds }}</small>         <small>出生位置 {{ gridDiagnostics.spawn }} · {{ gridDiagnostics.camera }}</small>         <small>移動判定：<strong>{{ movementDiagnostic.reason }}</strong> · 預計位置 {{ movementDiagnostic.candidate }} · 坡度 {{ movementDiagnostic.grade }} · 道路距離 {{ movementDiagnostic.roadDistance }}</small>         <small>WASD / 方向鍵移動；F3 顯示診斷；可行走陸地不受道路資料限制</small>         <small>Render {{ gridDiagnostics.drawCalls }} calls · {{ gridDiagnostics.geometries }} geometries · {{ gridDiagnostics.triangles }} triangles</small>         <small v-if="gridError" class="grid-scene-error">{{ gridError }}</small>       </div>     </Teleport>     <PoiMarkers v-if="mode==='grid' && showPois" :markers="poiMarkers" :favorites="favorites" :visited="poiVisited" :route="poiRoute" :selected="poiPaused?selectedPoi:''" @open="openScenePoi" />
+<template>
+  <RideGuidePanel v-if="guide&&mode==='grid'&&gridView==='walk'&&!poiPaused&&loadView.status==='ready'" :guide="guide" />
+  <div ref="host" class="scene-canvas">     <div ref="mapHost" class="geographic-map" v-show="mode === 'island'"></div>     <Teleport to="body">       <div v-if="mode === 'grid' && debugGIS && gridDiagnostics" class="gis-debug-panel"><small v-if="streamStatus">{{ streamStatus }}</small>         <b>GIS 移動診斷 · {{ gridDiagnostics.gridId }}（F3 切換）</b>         <small>地形：{{ gridDiagnostics.terrainVertices }} 頂點 / {{ gridDiagnostics.terrainTriangles }} 三角形；高程樣本 {{ gridDiagnostics.terrainSamples }}，缺值 {{ gridDiagnostics.terrainNull }}，回退高度 {{ gridDiagnostics.terrainFallback === null ? '無' : gridDiagnostics.terrainFallback.toFixed(2) + 'm' }}</small>         <small>道路：{{ gridDiagnostics.roadWays }} 條 / {{ gridDiagnostics.roadMeshes }} 個網格；建物：{{ gridDiagnostics.buildingInput }} 棟 / {{ gridDiagnostics.buildingMeshes }} 個網格；失敗 {{ gridDiagnostics.buildingFailures }} 棟</small>         <small>陸地範圍 {{ gridDiagnostics.landRange }} · 場景範圍 {{ gridDiagnostics.sceneBounds }}</small>         <small>出生位置 {{ gridDiagnostics.spawn }} · {{ gridDiagnostics.camera }}</small>         <small>移動判定：<strong>{{ movementDiagnostic.reason }}</strong> · 預計位置 {{ movementDiagnostic.candidate }} · 坡度 {{ movementDiagnostic.grade }} · 道路距離 {{ movementDiagnostic.roadDistance }}</small>         <small>WASD / 方向鍵移動；F3 顯示診斷；可行走陸地不受道路資料限制</small>         <small>Render {{ gridDiagnostics.drawCalls }} calls · {{ gridDiagnostics.geometries }} geometries · {{ gridDiagnostics.triangles }} triangles</small>         <small v-if="gridError" class="grid-scene-error">{{ gridError }}</small>       </div>     </Teleport>     <PoiMarkers v-if="mode==='grid' && showPois" :markers="poiMarkers" :favorites="favorites" :visited="poiVisited" :route="poiRoute" :selected="poiPaused?selectedPoi:''" @open="openScenePoi" />
     <div class="view-controls" :class="{'is-waiting':mode==='grid'&&loadView.status!=='ready'}" :aria-hidden="mode==='grid'&&loadView.status!=='ready'" @pointerdown.stop @click.stop>
       <button v-if="mode==='grid'" class="poi-toggle" type="button" :aria-pressed="showPois"
         :title="showPois?'隱藏景點':'顯示景點'" :aria-label="showPois?'隱藏景點':'顯示景點'" @click="emit('toggle-pois')"><PoiIcon/></button>       <button title="放大" @click="adjustView('in')">＋</button>       <button title="縮小" @click="adjustView('out')">−</button>       <i></i>       <button title="向左旋轉" @click="adjustView('left')">↶</button>       <button title="向右旋轉" @click="adjustView('right')">↷</button>       <button title="重設視角" @click="adjustView('reset')"><svg class="view-reset-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1.25"/></svg></button>     </div>   </div> </template>

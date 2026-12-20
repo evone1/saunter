@@ -109,7 +109,14 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
    const yaw=bearing(r)
    for(const side of [1,-1]){
      const w=side*(r.width/2+.42)
-     if(add(id,(r.a[0]+r.b[0])/2+w*Math.cos(yaw),-(r.a[1]+r.b[1])/2-w*Math.sin(yaw),yaw))return true
+     const dx=r.b[0]-r.a[0],dn=r.b[1]-r.a[1],len=Math.hypot(dx,dn)
+     const entry=bikes.find(o=>o.id==='port-terminal')
+     // Leave the perpendicular apron-to-road approach clear of parked vehicles.
+     const projection=entry?((entry.x-r.a[0])*dx+(-entry.z-r.a[1])*dn)/len:Infinity
+     const shift=entry&&len>26&&Math.abs(projection-len/2)<6&&
+       Math.hypot(entry.x-r.a[0]-projection*dx/len,-entry.z-r.a[1]-projection*dn/len)<50
+     const t=shift?(projection>len/2 ? .25 : .75):.5
+     if(add(id,r.a[0]+dx*t+w*Math.cos(yaw),-r.a[1]-dn*t-w*Math.sin(yaw),yaw))return true
    }
    return false
  }
@@ -207,7 +214,7 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
      o.rotateOnAxis(name==='Steering'?up:axle,name==='Steering'?steer:b.spin)
    }
  }
- function update(dt:number,walk:boolean,forward:number,side:number,paused:boolean){
+ function update(dt:number,walk:boolean,forward:number,side:number,paused:boolean,cruise?:number){
    group.visible=walk
    time-=dt
    if(time<=0){
@@ -220,14 +227,14 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
    }
    const b=riding
    if(b&&walk){
-     const wanted=paused||braking||forward<0?0:backing?-1.35:forward>0?10:0
+     const wanted=paused||braking||forward<0?0:cruise!==undefined?cruise:backing?-1.35:forward>0?10:0
      if(Math.sign(wanted)!==blockedDirection)blockedDirection=0
      const goal=blockedDirection?0:wanted
      clock=Math.min(clock+dt,.1)
      while(clock>=1/120){
        const step=1/120
        clock-=step
-       const accel=braking?10:forward<0?6:backing?2.2:forward>0?3.5:1.6
+       const accel=braking?10:forward<0?6:cruise!==undefined?(speed>cruise?5:2.4):backing?2.2:forward>0?3.5:1.6
        speed=paused?0:speed+clamp(goal-speed,-accel*step,accel*step)
        steer=T.MathUtils.damp(steer,-side*.52/(1+Math.abs(speed)*.16),9,step)
        const steps=Math.max(1,Math.ceil(Math.abs(speed)*step/.13))
@@ -259,7 +266,7 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
    if(riding){vrm.scene.position.set(0,0,0);vrm.humanoid.resetNormalizedPose()}
    group.clear();models.forEach(release);models.length=0;bikes.length=0;riding=undefined
  }
- return {update,dispose,toggle,bikes,parkedAt,get riding(){return riding},brake:(v:boolean)=>{braking=v},reverse:(v:boolean)=>{backing=v},
+ return {update,dispose,toggle,bikes,parkedAt,canPass:(x:number,z:number,yaw:number)=>clear(x,z,yaw,riding),get riding(){return riding},brake:(v:boolean)=>{braking=v},reverse:(v:boolean)=>{backing=v},
    stop:()=>{speed=clock=blockedDirection=0;braking=backing=false},getState:()=>({version:1,tileId:'3826-E186000-N2472000',mode:riding?'scooter':'walk',
      east:player.position.x,north:-player.position.z,headingRad:(Math.PI-(riding?.yaw??player.rotation.y)+Math.PI*2)%(Math.PI*2),
      speedMps:speed,vehicleId:riding?.id??null})}
