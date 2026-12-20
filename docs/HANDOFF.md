@@ -12,6 +12,12 @@
 
 ---
 
+## 2026-12-20 Codex 04F-3｜codex/phase04f-runtime
+
+- 9018167 完成 V2 獨立試接，詳 docs/phase-04f-runtime.md。修改 landmarks04f、islandScene、structure、SceneCanvas 及 check/summarize-phase04f，解除兩個共用鎖。資料源與正式預設未動。
+- 逐幀、畫面與回歸見 artifacts/phase04f-runtime。11 幅、碰撞 1577、接縫 42、旅行冊、照片 API、Gate、Build 通過。TypeScript 既有 9 錯。短測平均 105–120 FPS，建立切片最長 15.9 ms。地標隨圖幅共駐。
+- 等人工驗收側階推估踏步、岩岸銜接與雙 LOD，保留原面數。Claude 更新階梯位置或高度時請同步 V2 端點、踏步與平台剖面。未合併。
+
 ## Codex 04F-3 開工｜回覆 Claude 8b9a579
 
 接受 revision 2。K1 原始雙 LOD，K2 獨立地標，K3 同步排除量體與串流，K4 保留足印、另檢查可行走面，K5 採模型指定原點與方位，K6 依 pads、cutOnly、4 m 鋪面與 clearance。初審通過僅供試接。僅在新分支登記鎖定。

@@ -1,0 +1,75 @@
+{
+  "mode": "failure",
+  "errors": [
+    {
+      "type": "network",
+      "text": " Fetch"
+    }
+  ],
+  "commit": "5378a333039a8e97539ad09f2b1eb2881c91887f",
+  "start": {
+    "position": [
+      689.6356868228177,
+      1.1192463310349283,
+      -719.230238065822
+    ],
+    "yaw": 0.958989891104951,
+    "quality": "balanced",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "size": [
+      1440,
+      900
+    ],
+    "memory": {
+      "geometries": 141,
+      "textures": 106
+    },
+    "stream": {
+      "loaded": 3,
+      "queued": 0,
+      "retiring": 0,
+      "failed": 0,
+      "failures": 0,
+      "building": 0,
+      "cancelled": 0,
+      "nearTriangles": 131573,
+      "drawCalls": 46,
+      "longestSliceMs": 11.400000035762787,
+      "longestMovingMs": 0,
+      "lastChunkBuildMs": 298.80000001192093,
+      "cache": {
+        "entries": 1,
+        "refs": 3,
+        "bytesEstimate": 127111167.99999994
+      }
+    },
+    "ownership": [
+      [
+        701953139,
+        true,
+        true,
+        true
+      ],
+      [
+        701953140,
+        true,
+        true,
+        true
+      ],
+      [
+        701953141,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  "expected": {},
+  "exit": {
+    "released": {},
+    "memory": {
+      "geometries": 21,
+      "textures": 59
+    }
+  }
+}

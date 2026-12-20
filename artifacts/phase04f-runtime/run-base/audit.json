@@ -1,0 +1,227 @@
+{
+  "mode": "base",
+  "errors": [],
+  "commit": "5378a333039a8e97539ad09f2b1eb2881c91887f",
+  "start": {
+    "position": [
+      689.6356868228177,
+      1.1192463310349283,
+      -719.230238065822
+    ],
+    "yaw": 0.958989891104951,
+    "quality": "balanced",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) 880M Graphics (0x0000150E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "size": [
+      1440,
+      900
+    ],
+    "memory": {
+      "geometries": 141,
+      "textures": 106
+    },
+    "stream": {
+      "loaded": 3,
+      "queued": 0,
+      "retiring": 0,
+      "failed": 0,
+      "failures": 0,
+      "building": 0,
+      "cancelled": 0,
+      "nearTriangles": 131573,
+      "drawCalls": 46,
+      "longestSliceMs": 7.099999964237213,
+      "longestMovingMs": 0,
+      "lastChunkBuildMs": 294.69999998807907,
+      "cache": {
+        "entries": 1,
+        "refs": 3,
+        "bytesEstimate": 127111167.99999994
+      }
+    },
+    "ownership": [
+      [
+        701953139,
+        true,
+        true,
+        true
+      ],
+      [
+        701953140,
+        true,
+        true,
+        true
+      ],
+      [
+        701953141,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  "views": {
+    "temple-plaza": {
+      "view": {
+        "name": "temple-plaza",
+        "frame": "temple",
+        "eye": [
+          -3,
+          50,
+          5.4
+        ],
+        "target": [
+          -1.5,
+          0,
+          13
+        ],
+        "fov": 52,
+        "before": true,
+        "measure": true
+      },
+      "calls": 54,
+      "triangles": 185385
+    },
+    "temple-air": {
+      "view": {
+        "name": "temple-air",
+        "frame": "temple",
+        "eye": [
+          -58,
+          62,
+          66
+        ],
+        "target": [
+          -1,
+          -12,
+          12
+        ],
+        "fov": 42,
+        "before": true,
+        "measure": true
+      },
+      "calls": 43,
+      "triangles": 183901
+    },
+    "rock-shore": {
+      "view": {
+        "name": "rock-shore",
+        "eye": [
+          205,
+          1046,
+          4.2
+        ],
+        "target": [
+          219.6,
+          1068,
+          4.2
+        ],
+        "fov": 42,
+        "before": true,
+        "measure": true
+      },
+      "calls": 10,
+      "triangles": 170554
+    },
+    "rock-east": {
+      "view": {
+        "name": "rock-east",
+        "eye": [
+          246,
+          1060,
+          5
+        ],
+        "target": [
+          219.6,
+          1068,
+          4
+        ],
+        "fov": 36
+      },
+      "calls": 13,
+      "triangles": 172292
+    },
+    "near-rock": {
+      "view": {
+        "name": "near-rock",
+        "eye": [
+          210.5,
+          1054.5,
+          3.2
+        ],
+        "target": [
+          219.5,
+          1066,
+          4.8
+        ],
+        "fov": 48
+      },
+      "calls": 10,
+      "triangles": 170554
+    },
+    "near-steps": {
+      "view": {
+        "name": "near-steps",
+        "frame": "temple",
+        "eye": [
+          -9.5,
+          31,
+          6.2
+        ],
+        "target": [
+          -2,
+          14,
+          10.2
+        ],
+        "fov": 50
+      },
+      "calls": 63,
+      "triangles": 187328
+    },
+    "near-lingxiao": {
+      "view": {
+        "name": "near-lingxiao",
+        "frame": "temple",
+        "eye": [
+          7,
+          -30,
+          28.6
+        ],
+        "target": [
+          -1,
+          -46,
+          31.5
+        ],
+        "fov": 58
+      },
+      "calls": 47,
+      "triangles": 181575
+    },
+    "near-route": {
+      "view": {
+        "name": "near-route",
+        "frame": "temple",
+        "eye": [
+          34,
+          22,
+          20
+        ],
+        "target": [
+          17,
+          -22,
+          17
+        ],
+        "fov": 52
+      },
+      "calls": 46,
+      "triangles": 185298
+    }
+  },
+  "expected": {},
+  "exit": {
+    "released": {},
+    "memory": {
+      "geometries": 24,
+      "textures": 59
+    }
+  }
+}
