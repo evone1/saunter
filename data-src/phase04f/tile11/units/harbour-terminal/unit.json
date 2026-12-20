@@ -1,0 +1,82 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "harbour-terminal",
+  "owner": "copilot",
+  "level": "B",
+  "status": "review",
+  "photos": [
+    "t05",
+    "t06"
+  ],
+  "frame": {
+    "position": [
+      629.494,
+      690.398
+    ],
+    "heightM": 5.36,
+    "bearingDeg": 123.0
+  },
+  "replacesBuildings": [
+    547240786
+  ],
+  "measures": {
+    "facadeWidthM": {
+      "value": 46.72,
+      "evidence": "gis"
+    },
+    "depthM": {
+      "value": 26.22,
+      "evidence": "gis"
+    },
+    "frontGroundElevationM": {
+      "value": 5.36,
+      "evidence": "gis",
+      "note": "Interpolated from the 10 m AWS Terrain Tiles / Mapzen Terrarium DEM at the front-edge midpoint"
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "The port-facing long edge is selected from the terminal photo and the OSM footprint; exact bearing is not surveyed"
+    },
+    "canopyHeightM": {
+      "value": 8.7,
+      "evidence": "ai-estimated",
+      "note": "Photo proportions only; neither source photo has a scale"
+    }
+  },
+  "confirmed": [
+    "The 2016 photo t05 shows the terminal within the port context",
+    "Photo t06 shows a light ribbed canopy carried by a sequence of differently coloured arch frames",
+    "Photo t06 shows dark glazing below the canopy and an open waterfront frontage",
+    "OSM building footprint 547240786 is 46.72 m by 26.22 m"
+  ],
+  "estimated": [
+    "Canopy rise, frame spacing, member thickness and overall height are scaled from photo proportions without a scale reference",
+    "The selected seaward facade edge and 123 degree bearing are inferred from the photo and OSM footprint rather than a surveyed orientation",
+    "Side and rear elevations, roof underside, internal layout and structural details not visible in the photos",
+    "Exact glass panel widths, mullion sizes, foundation depth and facade materials",
+    "No exterior access stair is included because its plan position and dimensions cannot be resolved from the available views"
+  ],
+  "unknown": [
+    "Shop name, logos, plaques and signage are intentionally left blank",
+    "Interior layout and current appearance",
+    "The date of photo t06"
+  ],
+  "assets": [
+    "p04f-t11-harbour-terminal"
+  ],
+  "textures": [
+    "brush",
+    "wall",
+    "block"
+  ],
+  "placementNotes": [
+    "The model footprint follows OSM building 547240786; no surrounding quay, boats or terrain are included"
+  ],
+  "lodClass": "landmark",
+  "agent": {
+    "name": "GitHub Copilot",
+    "model": "Copilot SDK (runtime model unspecified)"
+  },
+  "date": "2026-12-20"
+}

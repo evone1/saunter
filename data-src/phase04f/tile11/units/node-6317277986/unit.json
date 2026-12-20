@@ -1,0 +1,91 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "node-6317277986",
+  "owner": "claude",
+  "level": "C",
+  "status": "review",
+  "photos": [],
+  "frame": {
+    "position": [
+      117.81,
+      458.3
+    ],
+    "heightM": 13.98,
+    "bearingDeg": 291.4
+  },
+  "replacesBuildings": [],
+  "basic": {
+    "kind": "cafe",
+    "ring": [
+      [
+        2.4,
+        0
+      ],
+      [
+        -2.4,
+        0
+      ],
+      [
+        -2.4,
+        -8
+      ],
+      [
+        2.4,
+        -8
+      ]
+    ],
+    "party": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "floors": 2,
+    "groundFloorM": 3.6,
+    "floorM": 3.1,
+    "foundationM": 0.54,
+    "groundAboveM": 0.02,
+    "wall": "beige",
+    "awning": "awningblue",
+    "style": 0,
+    "seed": 14883
+  },
+  "measures": {
+    "outline": {
+      "evidence": "regional-template",
+      "note": "No footprint in the map. Size from a template; stands at the nearest road, 4.5 m from the POI point"
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "side nearest to a road"
+    },
+    "floors": {
+      "evidence": "regional-template"
+    }
+  },
+  "confirmed": [],
+  "estimated": [
+    "The whole appearance: no usable photo of this place exists",
+    "number of floors, heights, openings, colours, balconies, awning and roof equipment",
+    "facing direction",
+    "position, size and shape of the building"
+  ],
+  "unknown": [
+    "Real appearance",
+    "Shop sign: left blank"
+  ],
+  "assets": [
+    "p04f-t11-node-6317277986"
+  ],
+  "textures": [
+    "brush",
+    "wall"
+  ],
+  "lodClass": "building",
+  "agent": {
+    "name": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-20"
+}

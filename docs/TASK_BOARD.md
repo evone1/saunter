@@ -1,7 +1,7 @@
 # Saunter 任務看板
 
 - 狀態：`待辦`／`可開始`／`進行中`／`審查中`／`完成`／`擱置`。
-- 擁有者：Claude（Claude Code）、Codex、使用者。
+- 擁有者：Claude（Claude Code）、Codex、Copilot（GitHub Copilot）、使用者。
 - **協調狀態以 `origin/develop` 上的本檔為準**（`docs/AI_COLLABORATION.md` §8）。
 - 「鎖定」欄列出正在修改的共用檔案；其他人等該任務合併後再動。
 - 完成的項目移到 §3，保留歷史。
@@ -53,8 +53,13 @@
 | 04E-R2 | 技術驗證案例的資料端：同側街面候選比較、人工瀏覽頁、離線標註頁、姿態解算與觀測轉換、建築特徵資料、Mapillary 詢問信、驗收規劃（[文件](phase-04e-2-validation-case.md)）。**不改執行期與正式圖幅** | Claude | **暫停（使用者決定，2026-12-19）**：改以小琉球代表性景點為驗證目標，見 04F-0。工具與資料保留；首選民生西路 4 棟第一次瀏覽未通過 | U-17、U-18 | `docs/phase-04e-2-*.md`、`data-src/phase04e/validation/`、`scripts/phase04e/`、`artifacts/phase04e/candidate-comparison.json` | — | `claude/phase04e-r1` |
 | 04F-3 | V2 白沙港埠實驗整合 | Codex | 待人工驗收 | 8b9a579 revision 2 | src/scene、SceneCanvas.vue、測試 | 共用鎖解除，未合併 | codex/phase04f-runtime |
 | 04F-0 | 重點景點精準重建＋一般街區程序化的混合策略規劃：221 個 POI 分類（[表](phase-04f-0-poi-table.md)）、首批景點、照片角度、沿用評估與專屬模型方案（[規劃](phase-04f-0-landmark-plan.md)）。**只做規劃，不改執行期** | Claude | **完成（使用者確認，2026-12-20）**；執行期缺口 K1–K6 待 Codex 回覆 | 04E-R1 | `docs/phase-04f-0-*.md`、`data-src/phase04f/`、`scripts/phase04f/`、`artifacts/phase04f/` | — | `claude/phase04f-landmarks` |
-| 04F-1/2 | 花瓶岩＋靈山寺資料準備與離線模型試作：GIS 定位、Commons 照片與授權紀錄、LOD0／LOD1、實景對照、場景預覽與效能（[V1](phase-04f-1-landmark-trial.md)、[V2 美術精修](phase-04f-2-landmark-v2.md)）。**不改執行期** | Claude | 審查中：V1 輪廓與配置初步通過；V2 已通過 Asset Gate，等使用者驗收（U-23）與補拍照片（U-22） | 04F-0 | `docs/phase-04f-1-*.md`、`docs/phase-04f-2-*.md`、`data-src/phase04f/`、`scripts/phase04f/`、`artifacts/phase04f/` | — | `claude/phase04f-landmarks` |
+| 04F-1/2 | 花瓶岩＋靈山寺資料準備與離線模型試作：GIS 定位、Commons 照片與授權紀錄、LOD0／LOD1、實景對照、場景預覽與效能（[V1](phase-04f-1-landmark-trial.md)、[V2 美術精修](phase-04f-2-landmark-v2.md)）。**不改執行期** | Claude | **V2 已通過人工驗收（2026-12-20）**；補拍照片（U-22）後可再修正 | 04F-0 | `docs/phase-04f-1-*.md`、`docs/phase-04f-2-*.md`、`data-src/phase04f/`、`scripts/phase04f/`、`artifacts/phase04f/` | — | `claude/phase04f-landmarks` |
 | 04F-3 | 地標執行期功能：K1 遠景 LOD1、K2 無建物足印擺放、K3 串流排除已覆寫建物、K6 平台整地與鋪面（[說明](phase-04f-1-landmark-trial.md) §7） | Codex | 待開始：等 Codex 確認 | 04F-1/2 驗收 | `src/scene/` 相關模組 | — | — |
+| 04F-T11-R | K7–K10 全區試接 | Codex | 進行中 | e0a0cbb、b99f81a | 執行期 | 鎖定本分支 SceneCanvas.vue、islandScene.ts | codex/phase04f-tile11-runtime |
+| 04F-T11-0 | 圖幅 11「白沙港埠」全 POI 盤點、分工與共用規範（[規劃](phase-04f-3-tile11-plan.md)、[清單](phase-04f-3-tile11-inventory.md)、[拍照清單](phase-04f-3-tile11-photo-list.md)） | Claude | 完成：88 個 POI、82 個單元；改採 A／B／C 等級，缺照片不再阻擋製作 | 04F-1/2 | `docs/phase-04f-3-*`、`data-src/phase04f/tile11/`、`scripts/phase04f/tile11/` | — | `claude/phase04f-tile11` |
+| 04F-T11-A | 圖幅 11：Claude 的單元（廟宇、碼頭、船舶、咖啡店與多數住宿） | Claude | **30 個單元全部完成建模，待驗收（U-26）**：A 級 3、B 級 1、C 級 26（外觀全為推估） | 04F-T11-0 | 各單元資料夾 | — | `claude/phase04f-tile11` |
+| 04F-T11-B | 圖幅 11：Copilot 的單元（餐廳、商店、碼頭航廈與港邊住宿） | Copilot | `harbour-terminal`、百海餐廳（B 級）與全部 48 個 C 級均已建成，待人工驗收 | 04F-T11-0 | 各單元資料夾 | — | `copilot/phase04f-tile11` |
+| 04F-T11-R | 圖幅 11 執行期：K7 資料驅動載入、K8 依距離載入、K9 共用貼圖、K10 標記（[說明](phase-04f-3-tile11-plan.md) §6） | Codex | 待 Codex 回覆 | 04F-3 | `src/scene/` 相關模組 | — | — |
 
 ## 1c. 獨立功能
 
@@ -87,7 +92,10 @@
 | U-20 | 04E：是否寄出 Mapillary 詢問信（[草稿](phase-04e-2-mapillary-inquiry.md)） | 擱置：隨大稻埕驗證暫停 |
 | U-21 | 04F：POI 分類與混合式方案已確認；首批試作改為花瓶岩＋靈山寺，碧雲寺暫緩；照片採授權相容的 Commons 來源 | **已決定（2026-12-20）**；白燈塔補登仍待決定 |
 | U-22 | 04F：補拍花瓶岩、靈山寺缺少的角度並附授權說明（[清單](phase-04f-1-landmark-trial.md) §8） | 待提供 |
-| U-23 | 04F：V1 輪廓與主要配置初步通過，階梯採 2022 年淺藍白（**已決定，2026-12-20**）；V2 美術品質驗收（[項目](phase-04f-2-landmark-v2.md) §9） | V2 待驗收 |
+| U-23 | 04F：V1 輪廓與主要配置初步通過，階梯採 2022 年淺藍白（**已決定，2026-12-20**）；V2 美術品質（[項目](phase-04f-2-landmark-v2.md) §9） | **V2 通過（2026-12-20）** |
+| U-24 | 04F 圖幅 11：依[拍照清單](phase-04f-3-tile11-photo-list.md)提供照片與授權說明，可分批 | 待提供：77 處依優先順序排列；不再阻擋製作，收到後升級 |
+| U-25 | 04F 圖幅 11：招牌要留白、用通用字樣，或取得店家同意後製作；歇業或改名的店是否重建 | 待決定；決定前留白 |
+| U-26 | 04F 圖幅 11：驗收 Claude 的 30 個單元：三座廟、碼頭候船棚、城隍廟、兩艘船、15 家旅宿、8 家咖啡店（[結果與限制](phase-04f-3-tile11-plan.md) §7） | 待驗收 |
 
 ## 3. 已完成
 

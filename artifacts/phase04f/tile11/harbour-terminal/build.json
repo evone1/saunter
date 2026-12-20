@@ -1,0 +1,35 @@
+{
+ "unit": "harbour-terminal",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-harbour-terminal",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-harbour-terminal-lod0.glb",
+     "bytes": 466676,
+     "sha256": "b4aad6308444e8f6e53e5fd08b2544b2ff825a85a7d10ba40c8d43919e8c108e",
+     "triangles": 2648,
+     "draws": 3
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-harbour-terminal-lod1.glb",
+     "bytes": 71824,
+     "sha256": "56733bab2ed4ff3972fc6e4db8d2668cb993c9f2a39a392d6e85f4b7da878e35",
+     "triangles": 822,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    0.0,
+    -12.785,
+    -0.45
+   ],
+   "boundsM": [
+    46.72,
+    9.197,
+    26.87
+   ]
+  }
+ ]
+}

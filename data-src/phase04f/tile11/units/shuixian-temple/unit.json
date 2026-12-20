@@ -1,0 +1,83 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "shuixian-temple",
+  "owner": "claude",
+  "level": "A",
+  "status": "review",
+  "photos": [
+    "t02",
+    "t03"
+  ],
+  "frame": {
+    "position": [
+      386.945,
+      796.605
+    ],
+    "heightM": 10.95,
+    "bearingDeg": 38.8
+  },
+  "replacesBuildings": [
+    727904408
+  ],
+  "measures": {
+    "facadeWidthM": {
+      "value": 13.31,
+      "evidence": "gis"
+    },
+    "depthM": {
+      "value": 15.83,
+      "evidence": "gis"
+    },
+    "heights": {
+      "evidence": "data-inferred",
+      "note": "estimated by proportion to the facade width; no scale in the photo"
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "the north-east side faces the road; not confirmed by a photo"
+    }
+  },
+  "confirmed": [
+    "Two storeys with five openings each",
+    "Full-width balcony with key-pattern slab edge and light metal railing",
+    "Two dragon columns per storey, grey stone walls, painted beams",
+    "Two-tier orange roof with blank sign and two painted side panels between the tiers",
+    "Three figures and two dragons on the ridge, dragons and phoenixes at the corners",
+    "Bronze-coloured lions on brown pedestals, low pink steps"
+  ],
+  "estimated": [
+    "facing direction",
+    "side walls and windows",
+    "rear wall and flat rear roof with parapet",
+    "roof depth and pitch, all heights",
+    "door leaves (photo shows open doorways)",
+    "side paintings (plain panels only)"
+  ],
+  "unknown": [
+    "Plaque, sign board, couplet and LED texts: left blank on purpose",
+    "Interior",
+    "Whether the lantern rows are permanent; a short row is included"
+  ],
+  "assets": [
+    "p04f-t11-shuixian-temple"
+  ],
+  "textures": [
+    "block",
+    "brush",
+    "tile",
+    "tile-normal",
+    "atlas",
+    "trim",
+    "parts-color",
+    "parts-normal",
+    "wall"
+  ],
+  "placementNotes": [],
+  "lodClass": "landmark",
+  "agent": {
+    "name": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-20"
+}

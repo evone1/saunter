@@ -1,0 +1,35 @@
+{
+ "unit": "bailonggong-hotel",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-bailonggong-hotel",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-bailonggong-hotel-lod0.glb",
+     "bytes": 193804,
+     "sha256": "c9e2dec13079391528d8e7aa64c5e51da241539c11da0525f399577c4f5f61f7",
+     "triangles": 982,
+     "draws": 2
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-bailonggong-hotel-lod1.glb",
+     "bytes": 18180,
+     "sha256": "d9de66886c96cf3064cfb62b0d21f1edcb04b177414c70f7925fdcc305ea76e4",
+     "triangles": 110,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    0.0,
+    -3.735,
+    -0.4
+   ],
+   "boundsM": [
+    6.28,
+    12.72,
+    9.29
+   ]
+  }
+ ]
+}

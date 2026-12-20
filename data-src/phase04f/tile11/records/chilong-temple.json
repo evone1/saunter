@@ -1,0 +1,139 @@
+{
+  "$type": "Bundle",
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-p04f-t11-chilong-temple",
+      "inputs": [
+        {
+          "kind": "image",
+          "id": "tile11:t04",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-block",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-brush",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-tile",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-tile-normal",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-atlas",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-trim",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-parts-color",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-parts-normal",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "CC-BY-SA-4.0",
+        "ODbL-1.0",
+        "project-owned"
+      ],
+      "outputLicense": "CC-BY-SA-4.0",
+      "attribution": "Model by the Saunter project, CC BY-SA 4.0. Based on \"小琉球池隆宮.jpg\" by Takada63 (CC-BY-SA-4.0), https://commons.wikimedia.org/wiki/File:小琉球池隆宮.jpg. Outlines and positions © OpenStreetMap contributors (ODbL). Textures: Saunter project.",
+      "tools": [
+        {
+          "name": "Blender",
+          "version": "5.3.1",
+          "license": "GPL-3.0-or-later",
+          "outputTerms": "output files belong to the author"
+        },
+        {
+          "name": "saunter-phase04f-builders",
+          "version": "2",
+          "license": "MIT",
+          "outputTerms": "project-owned"
+        },
+        {
+          "name": "Claude Code (AI assistant: read the photos, wrote the parametric model code)",
+          "version": "claude-opus-5-5",
+          "license": "commercial service terms",
+          "outputTerms": "rights in outputs assigned to the user"
+        }
+      ],
+      "aiUsed": true,
+      "aiFields": [
+        "facing direction",
+        "terrace height and number of steps",
+        "pavilion plan (hexagon) and roof details",
+        "side walls and windows",
+        "rear hall and all rear parts",
+        "all heights and depths behind the facade",
+        "porcelain figures simplified"
+      ],
+      "createdAt": "2026-12-20",
+      "createdBy": "claude-code"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "p04f-t11-chilong-temple",
+      "method": "photo-calibrated",
+      "files": {
+        "glb": "data-src/phase04f/tile11/models/p04f-t11-chilong-temple-lod0.glb",
+        "lod": [
+          {
+            "path": "data-src/phase04f/tile11/models/p04f-t11-chilong-temple-lod1.glb",
+            "maxDistanceM": 1500,
+            "triangles": 1960
+          }
+        ]
+      },
+      "boundsM": [
+        18.796,
+        14.678,
+        27.933
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 16322,
+      "bytes": 3117324,
+      "aiEstimatedRegions": [
+        "facing direction",
+        "terrace height and number of steps",
+        "pavilion plan (hexagon) and roof details",
+        "side walls and windows",
+        "rear hall and all rear parts",
+        "all heights and depths behind the facade",
+        "porcelain figures simplified"
+      ],
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-p04f-t11-chilong-temple",
+      "status": "review",
+      "lodClass": "landmark"
+    }
+  ]
+}

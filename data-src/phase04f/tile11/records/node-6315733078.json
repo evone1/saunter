@@ -1,0 +1,96 @@
+{
+  "$type": "Bundle",
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-p04f-t11-node-6315733078",
+      "inputs": [
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-brush",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-wall",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "ODbL-1.0",
+        "project-owned",
+        "CC-BY-SA-4.0"
+      ],
+      "outputLicense": "CC-BY-SA-4.0",
+      "attribution": "Model by the Saunter project, CC BY-SA 4.0. Estimated appearance; no photo of the place was used. Outlines and positions © OpenStreetMap contributors (ODbL). Textures: Saunter project.",
+      "tools": [
+        {
+          "name": "Blender",
+          "version": "5.3.1",
+          "license": "GPL-3.0-or-later",
+          "outputTerms": "output files belong to the author"
+        },
+        {
+          "name": "saunter-phase04f-builders",
+          "version": "2",
+          "license": "MIT",
+          "outputTerms": "project-owned"
+        },
+        {
+          "name": "GitHub Copilot (AI assistant: wrote the parametric model code)",
+          "version": "Copilot SDK (runtime model unspecified)",
+          "license": "commercial service terms",
+          "outputTerms": "rights in outputs assigned to the user"
+        }
+      ],
+      "aiUsed": true,
+      "aiFields": [
+        "The whole appearance: no usable photo of this place exists",
+        "number of floors, heights, openings, colours, balconies, awning and roof equipment",
+        "facing direction",
+        "position, size and shape of the building"
+      ],
+      "createdAt": "2026-12-20",
+      "createdBy": "github-copilot"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "p04f-t11-node-6315733078",
+      "method": "procedural",
+      "files": {
+        "glb": "data-src/phase04f/tile11/models/p04f-t11-node-6315733078-lod0.glb",
+        "lod": [
+          {
+            "path": "data-src/phase04f/tile11/models/p04f-t11-node-6315733078-lod1.glb",
+            "maxDistanceM": 1500,
+            "triangles": 84
+          }
+        ]
+      },
+      "boundsM": [
+        5.32,
+        9.62,
+        9.15
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 628,
+      "bytes": 164152,
+      "aiEstimatedRegions": [
+        "The whole appearance: no usable photo of this place exists",
+        "number of floors, heights, openings, colours, balconies, awning and roof equipment",
+        "facing direction",
+        "position, size and shape of the building"
+      ],
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-p04f-t11-node-6315733078",
+      "status": "review",
+      "lodClass": "building"
+    }
+  ]
+}

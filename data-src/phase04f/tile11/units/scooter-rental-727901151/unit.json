@@ -1,0 +1,119 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "scooter-rental-727901151",
+  "owner": "copilot",
+  "level": "C",
+  "status": "review",
+  "photos": [],
+  "frame": {
+    "position": [
+      646.07,
+      570.24
+    ],
+    "heightM": 9.4,
+    "bearingDeg": 49.3
+  },
+  "replacesBuildings": [
+    727901151
+  ],
+  "basic": {
+    "kind": "shop",
+    "ring": [
+      [
+        9.91,
+        0
+      ],
+      [
+        -9.91,
+        0
+      ],
+      [
+        -11.41,
+        0.14
+      ],
+      [
+        -19.38,
+        -2.86
+      ],
+      [
+        -22.93,
+        -4.34
+      ],
+      [
+        -20.93,
+        -18.89
+      ],
+      [
+        5.65,
+        -13.96
+      ],
+      [
+        11.89,
+        -13.01
+      ],
+      [
+        10.66,
+        -5.11
+      ]
+    ],
+    "party": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "floors": 2,
+    "groundFloorM": 3.6,
+    "floorM": 3.1,
+    "foundationM": 0.44,
+    "groundAboveM": 1.31,
+    "wall": "palepink",
+    "awning": "awningsand",
+    "style": 0,
+    "seed": 51931
+  },
+  "measures": {
+    "outline": {
+      "evidence": "gis",
+      "building": 727901151
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "side nearest to a road"
+    },
+    "floors": {
+      "evidence": "regional-template"
+    }
+  },
+  "confirmed": [
+    "Outline and position of the building (GIS)"
+  ],
+  "estimated": [
+    "The whole appearance: no usable photo of this place exists",
+    "number of floors, heights, openings, colours, balconies, awning and roof equipment",
+    "facing direction"
+  ],
+  "unknown": [
+    "Real appearance",
+    "Shop sign: left blank"
+  ],
+  "assets": [
+    "p04f-t11-scooter-rental-727901151"
+  ],
+  "textures": [
+    "brush",
+    "wall"
+  ],
+  "lodClass": "building",
+  "agent": {
+    "name": "GitHub Copilot",
+    "model": "Copilot SDK (runtime model unspecified)"
+  },
+  "date": "2026-12-20"
+}

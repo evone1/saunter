@@ -1,0 +1,95 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "foxin-veg",
+  "owner": "copilot",
+  "level": "C",
+  "status": "review",
+  "photos": [],
+  "frame": {
+    "position": [
+      115.09,
+      484.59
+    ],
+    "heightM": 13.82,
+    "bearingDeg": 109.3
+  },
+  "replacesBuildings": [
+    1211216874
+  ],
+  "basic": {
+    "kind": "food",
+    "ring": [
+      [
+        5.31,
+        0
+      ],
+      [
+        -5.31,
+        0
+      ],
+      [
+        -5.46,
+        -23.56
+      ],
+      [
+        5.36,
+        -23.58
+      ]
+    ],
+    "party": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "floors": 3,
+    "groundFloorM": 3.6,
+    "floorM": 3.1,
+    "foundationM": 0.4,
+    "groundAboveM": 1.43,
+    "wall": "cream",
+    "awning": "awningsand",
+    "style": 1,
+    "seed": 6050
+  },
+  "measures": {
+    "outline": {
+      "evidence": "gis",
+      "building": 1211216874
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "side nearest to a road"
+    },
+    "floors": {
+      "evidence": "regional-template"
+    }
+  },
+  "confirmed": [
+    "Outline and position of the building (GIS)"
+  ],
+  "estimated": [
+    "The whole appearance: no usable photo of this place exists",
+    "number of floors, heights, openings, colours, balconies, awning and roof equipment",
+    "facing direction"
+  ],
+  "unknown": [
+    "Real appearance",
+    "Shop sign: left blank",
+    "Exact building identity or placement is uncertain; this is a generic level C placeholder, not a verified depiction of the named business."
+  ],
+  "assets": [
+    "p04f-t11-foxin-veg"
+  ],
+  "textures": [
+    "brush",
+    "wall"
+  ],
+  "lodClass": "building",
+  "agent": {
+    "name": "GitHub Copilot",
+    "model": "Copilot SDK (runtime model unspecified)"
+  },
+  "date": "2026-12-20"
+}

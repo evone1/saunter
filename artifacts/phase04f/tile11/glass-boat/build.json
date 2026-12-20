@@ -1,0 +1,35 @@
+{
+ "unit": "glass-boat",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-glass-boat",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-glass-boat-lod0.glb",
+     "bytes": 73300,
+     "sha256": "b3d10185f1a32f4b3bb34aad48afc1faf58c5728d407e1bba6db35509435ff23",
+     "triangles": 789,
+     "draws": 1
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-glass-boat-lod1.glb",
+     "bytes": 28472,
+     "sha256": "9b7ae35a51b0894d5df05e6e10f555826013fddab5c8b86cd4f6961d361c954c",
+     "triangles": 233,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    0.0,
+    -0.23,
+    -0.8
+   ],
+   "boundsM": [
+    4.34,
+    3.97,
+    13.041
+   ]
+  }
+ ]
+}

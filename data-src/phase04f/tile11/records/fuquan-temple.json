@@ -1,0 +1,159 @@
+{
+  "$type": "Bundle",
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-p04f-t11-fuquan-temple",
+      "inputs": [
+        {
+          "kind": "image",
+          "id": "tile11:t01",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "cropped",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "tile11:t09",
+          "license": "CC-BY-2.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "tile11:t10",
+          "license": "CC-BY-2.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-block",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-brush",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-tile",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-tile-normal",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-atlas",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-trim",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-parts-color",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-parts-normal",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-wall",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "CC-BY-SA-4.0",
+        "CC-BY-2.0",
+        "ODbL-1.0",
+        "project-owned"
+      ],
+      "outputLicense": "CC-BY-SA-4.0",
+      "attribution": "Model by the Saunter project, CC BY-SA 4.0. Based on \"小琉球福泉宮.jpg\" by Koala0090 (CC-BY-SA-4.0), https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E7%90%89%E7%90%83%E7%A6%8F%E6%B3%89%E5%AE%AE.jpg; \"48296619876\" by Rutger van der Maar (CC-BY-2.0), https://www.flickr.com/photos/83468718@N06/48296619876; \"48296727807\" by Rutger van der Maar (CC-BY-2.0), https://www.flickr.com/photos/83468718@N06/48296727807. Outlines and positions © OpenStreetMap contributors (ODbL). Textures: Saunter project.",
+      "tools": [
+        {
+          "name": "Blender",
+          "version": "5.3.1",
+          "license": "GPL-3.0-or-later",
+          "outputTerms": "output files belong to the author"
+        },
+        {
+          "name": "saunter-phase04f-builders",
+          "version": "2",
+          "license": "MIT",
+          "outputTerms": "project-owned"
+        },
+        {
+          "name": "Claude Code (AI assistant: read the photos, wrote the parametric model code)",
+          "version": "claude-opus-5-5",
+          "license": "commercial service terms",
+          "outputTerms": "rights in outputs assigned to the user"
+        }
+      ],
+      "aiUsed": true,
+      "aiFields": [
+        "side walls and windows",
+        "rear wall",
+        "rear hall size, height and roof details",
+        "roof pitch and all heights",
+        "depth and rear of the left shelter",
+        "door leaves (photo shows the doors open)",
+        "porcelain figures simplified and partly reused from other sculpted parts"
+      ],
+      "createdAt": "2026-12-20",
+      "createdBy": "claude-code"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "p04f-t11-fuquan-temple",
+      "method": "photo-calibrated",
+      "files": {
+        "glb": "data-src/phase04f/tile11/models/p04f-t11-fuquan-temple-lod0.glb",
+        "lod": [
+          {
+            "path": "data-src/phase04f/tile11/models/p04f-t11-fuquan-temple-lod1.glb",
+            "maxDistanceM": 1500,
+            "triangles": 1516
+          }
+        ]
+      },
+      "boundsM": [
+        12.512,
+        11.058,
+        15.218
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 12876,
+      "bytes": 2913564,
+      "aiEstimatedRegions": [
+        "side walls and windows",
+        "rear wall",
+        "rear hall size, height and roof details",
+        "roof pitch and all heights",
+        "depth and rear of the left shelter",
+        "door leaves (photo shows the doors open)",
+        "porcelain figures simplified and partly reused from other sculpted parts"
+      ],
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-p04f-t11-fuquan-temple",
+      "status": "review",
+      "lodClass": "landmark"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+ "unit": "seven-eleven-zhongzheng",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-seven-eleven-zhongzheng",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-seven-eleven-zhongzheng-lod0.glb",
+     "bytes": 144748,
+     "sha256": "3533297812c9fffbc1d64f82577d275698fe27429bfc59534968f85ad4e8b4c7",
+     "triangles": 438,
+     "draws": 2
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-seven-eleven-zhongzheng-lod1.glb",
+     "bytes": 15268,
+     "sha256": "5d316a74b0bcc7dd77d8b0685283fe03a8787fa3a9fdd8226a1e2aeb3e9ec147",
+     "triangles": 76,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    0.0,
+    -2.72,
+    -0.41
+   ],
+   "boundsM": [
+    4.36,
+    6.01,
+    7.46
+   ]
+  }
+ ]
+}

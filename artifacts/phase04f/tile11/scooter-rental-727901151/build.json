@@ -1,0 +1,35 @@
+{
+ "unit": "scooter-rental-727901151",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-scooter-rental-727901151",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-scooter-rental-727901151-lod0.glb",
+     "bytes": 215624,
+     "sha256": "598cccc9adb76a97d263bbbfa77db42b97e62da618b1102567fb5a84fd400107",
+     "triangles": 1273,
+     "draws": 2
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-scooter-rental-727901151-lod1.glb",
+     "bytes": 20320,
+     "sha256": "f16ccb40258484a16b251c024ee4aa12cbd0c27c17b680e527b0dfdf5cb3919b",
+     "triangles": 137,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    -5.52,
+    -8.965,
+    -0.44
+   ],
+   "boundsM": [
+    34.919,
+    9.66,
+    19.949
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "zhou-taitai",
+  "owner": "copilot",
+  "level": "C",
+  "status": "review",
+  "photos": [],
+  "frame": {
+    "position": [
+      181.62,
+      524.38
+    ],
+    "heightM": 15.11,
+    "bearingDeg": 320.4
+  },
+  "replacesBuildings": [
+    1211216875
+  ],
+  "basic": {
+    "kind": "food",
+    "ring": [
+      [
+        4.36,
+        0
+      ],
+      [
+        -4.36,
+        0
+      ],
+      [
+        -4.29,
+        -16.37
+      ],
+      [
+        4.43,
+        -16.38
+      ]
+    ],
+    "party": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "floors": 2,
+    "groundFloorM": 3.6,
+    "floorM": 3.1,
+    "foundationM": 0.4,
+    "groundAboveM": 0.6,
+    "wall": "beige",
+    "awning": "awningsand",
+    "style": 2,
+    "seed": 13629
+  },
+  "measures": {
+    "outline": {
+      "evidence": "gis",
+      "building": 1211216875
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "side nearest to a road"
+    },
+    "floors": {
+      "evidence": "regional-template"
+    }
+  },
+  "confirmed": [
+    "Outline and position of the building (GIS)"
+  ],
+  "estimated": [
+    "The whole appearance: no usable photo of this place exists",
+    "number of floors, heights, openings, colours, balconies, awning and roof equipment",
+    "facing direction"
+  ],
+  "unknown": [
+    "Real appearance",
+    "Shop sign: left blank"
+  ],
+  "assets": [
+    "p04f-t11-zhou-taitai"
+  ],
+  "textures": [
+    "brush",
+    "wall"
+  ],
+  "lodClass": "building",
+  "agent": {
+    "name": "GitHub Copilot",
+    "model": "Copilot SDK (runtime model unspecified)"
+  },
+  "date": "2026-12-20"
+}

@@ -1,0 +1,83 @@
+{
+  "glbs": [
+    {
+      "path": "data-src/phase04f/tile11/models/p04f-t11-harbour-terminal-lod0.glb",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "bearingDeg": 0
+    }
+  ],
+  "cameras": [
+    {
+      "name": "front",
+      "eye": [
+        0,
+        62,
+        19
+      ],
+      "target": [
+        0,
+        0,
+        4.5
+      ],
+      "hfovDeg": 42
+    },
+    {
+      "name": "left",
+      "eye": [
+        43,
+        46,
+        20
+      ],
+      "target": [
+        0,
+        0,
+        4.5
+      ],
+      "hfovDeg": 50
+    },
+    {
+      "name": "right",
+      "eye": [
+        -43,
+        46,
+        20
+      ],
+      "target": [
+        0,
+        0,
+        4.5
+      ],
+      "hfovDeg": 50
+    },
+    {
+      "name": "detail",
+      "eye": [
+        4,
+        34,
+        10
+      ],
+      "target": [
+        0,
+        8,
+        5
+      ],
+      "hfovDeg": 46
+    }
+  ],
+  "size": [
+    1280,
+    900
+  ],
+  "out": "artifacts/phase04f/tile11/harbour-terminal",
+  "sea": -0.02,
+  "samples": 32,
+  "sunFrom": [
+    0.4,
+    0.5,
+    0.75
+  ]
+}

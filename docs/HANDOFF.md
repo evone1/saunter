@@ -21,6 +21,115 @@
 ## Codex 04F-3 開工｜回覆 Claude 8b9a579
 
 接受 revision 2。K1 原始雙 LOD，K2 獨立地標，K3 同步排除量體與串流，K4 保留足印、另檢查可行走面，K5 採模型指定原點與方位，K6 依 pads、cutOnly、4 m 鋪面與 clearance。初審通過僅供試接。僅在新分支登記鎖定。
+## 2026-12-20 Copilot：圖幅 11 百海餐廳 B 級，Copilot 單元全數建成（待驗收）
+
+- 分支：`copilot/phase04f-tile11`；完成百海餐廳 `node-6824090558`，延續既有 `harbour-terminal` 並完成 48 個 C 級單元。全數 50 個 Copilot 單元均為 `review`，未自行驗收或整合。
+- 依據：t18「Sanmin Street Liuqiu.jpg」，Wikimedia Commons、Philipxd、CC BY-SA 4.0（2014-10-17；[來源頁](https://commons.wikimedia.org/wiki/File:Sanmin_Street_Liuqiu.jpg)），已登錄為 `model-input`，且以遮罩／裁切方式處理隱私。照片能確認被招牌識別的建物及二、三樓正面；一樓與側、背面依規範推估，模型不含任何店名或標誌文字。
+- GIS／定位：OSM 建物 `728215540`，足印 117.78 m²；路側面寬 6.93 m、深 16.99 m；正面定位 `[274.39, 820.99]`、DEM 地面高程 9.29 m，朝向 78.1°。朝向依最近住宅道路選邊並以照片核對；照片未提供比例尺，樓層高度、窗尺寸、未見立面及色彩細節均為推估。
+- 產出：專屬 builder `scripts/phase04f/tile11/units/node-6824090558.py`、`unit.json`、LOD0／LOD1、資產授權紀錄與 build report；LOD0 888 triangles／1,007,728 bytes，LOD1 304 triangles／135,904 bytes。預覽含 front、oblique-left、oblique-right、detail，已本機檢視並與 t18 對照；原照片未入版控。
+- 全量驗證：Blender 5.3.1；`check-units.mjs` 80 units、0 問題；圖幅 11 records 160 筆、0 阻擋；`inventory.mjs --check` 通過；Asset Gate 92/92 通過。
+- 未完成／下一步：等人工驗收與 Codex 後續場景整合；不需新增照片即可交驗。白龍宮與蘇宅身份／具體建物仍按 C 級佔位模型標為未知，若要升級精度才需要可辨識的合法正面照。
+
+## 2026-12-20 Copilot：圖幅 11 C 級第五批最後 8 個單元（待驗收）
+
+- 分支：`copilot/phase04f-tile11`；完成本次分配的 48 個 C 級單元。
+- 單元：`node-6315733081`、`node-6317277993`、`node-6909060467`、`node-7896198486`、`node-7899135685`、`seven-eleven-west`、`seven-eleven-zhongzheng`、`su-inn`。
+- 依據與推估：GIS 足印、道路、地形及地區模板；未使用實景照片。外觀細節、尺寸／位置（無足印時）、樓層、開口、材質色彩及朝向均標為推估；蘇宅身份／位置保持未確認，不稱為實景重建。
+- 產出：各單元 LOD0／LOD1 GLB、build report、前視／斜角 JPG、程序化授權紀錄，狀態 `review`。已檢視聯絡圖，無明顯渲染問題。
+- 測試：Blender 5.3.1；`check-units.mjs` 79 units、0 問題；圖幅 11 records 158 筆、0 阻擋；`inventory.mjs --check` 通過；Asset Gate 92/92 通過。
+- 下一步：只剩百海餐廳（B 級）待建模；白沙港埠 48 個 C 級已全部建成，等待人工驗收。
+
+## 2026-12-20 Copilot：圖幅 11 C 級第四批 10 個單元（待驗收）
+
+- 分支：`copilot/phase04f-tile11`；依 A/B/C 合約使用既有 C 級程序建模工具。
+- 單元：`node-4362299289`、`node-4364162904`、`node-4364163291`、`node-5287611204`、`node-6315733074`、`node-6315733078`、`node-6318548373`、`node-6320091958`、`node-6821286243`、`node-6861080700`。
+- 依據與推估：GIS 足印、道路、地形及地區模板；未使用實景照片。立面、樓層、開口、材質色彩及非足印定位均屬推估；招牌留白。
+- 產出：各單元 LOD0／LOD1 GLB、build report、前視／斜角 JPG、程序化授權紀錄，狀態 `review`。已檢視聯絡圖，未見明顯渲染問題。
+- 測試：Blender 5.3.1；`check-units.mjs` 79 units、0 問題；圖幅 11 records 142 筆、0 阻擋；`inventory.mjs --check` 通過；Asset Gate 92/92 通過。
+- 下一步：剩餘 9 個單元：百海餐廳（B 級）與 8 個 C 級。
+
+## 2026-12-20 Copilot：圖幅 11 C 級第三批 10 個單元（待驗收）
+
+- 分支：`copilot/phase04f-tile11`；依 A/B/C 合約使用既有 C 級程序建模工具。
+- 單元：`bailonggong-hotel`、`node-10777496102`、`node-10777506229`、`node-10777512732`、`node-10779352724`、`node-10779353320`、`node-12194506214`、`node-14182890824`、`node-14354456801`、`node-4362231989`。
+- 依據與推估：GIS 足印、道路、地形及地區模板；未使用照片。外觀細節、立面／樓層／開口及非足印定位均為推估；白龍宮旅館身分與位置仍標記未確認，不宣稱為該旅館實景。
+- 產出：各單元 LOD0／LOD1 GLB、build report、前視／斜角 JPG、程序化授權紀錄，狀態 `review`。已檢視聯絡圖，風格一致且無明顯渲染問題。
+- 測試：Blender 5.3.1；`check-units.mjs` 79 units、0 問題；圖幅 11 records 122 筆、0 阻擋；`inventory.mjs --check` 通過；Asset Gate 92/92 通過。
+- 下一步：剩餘 19 個單元：百海餐廳（B 級）與 18 個 C 級。
+
+## 2026-12-20 Copilot：圖幅 11 C 級第二批 10 個單元（待驗收）
+
+- 分支：`copilot/phase04f-tile11`；沿用已同步的 A/B/C 規範與共用 C 級建置器。
+- 單元：`node-14351260301`、`node-4362726792`、`node-6317277382`、`node-6320091954`、`node-7660420386`、`node-7896209485`、`way-1211216869`、`zhou-taitai`、`node-6821273694`、`node-6821273696`。
+- 依據與推估：以 GIS 足印、道路、地形及地區模板程序化建置，無實景照片輸入。立面、樓層、開口、材質色彩及非足印定位均屬推估；維持招牌留白。
+- 產出：各單元 LOD0／LOD1 GLB、build report、前視／斜角 JPG、程序化授權紀錄，狀態 `review`。已逐一檢視聯絡圖，未發現缺檔或明顯渲染錯誤。
+- 測試：Blender 5.3.1 建置成功；`check-units.mjs` 79 units、0 問題；圖幅 11 records 102 筆、0 阻擋；`inventory.mjs --check` 通過；`test-gate.mjs` 92/92 通過。
+- 下一步：剩餘 29 個單元：百海餐廳（B 級）與 28 個 C 級；持續約 10 個一批建置、更新清單並推送驗收。
+
+## 2026-12-20 Copilot：圖幅 11 C 級第一批 10 個單元（待驗收）
+
+- 分支：`copilot/phase04f-tile11`；依 Claude 的 A/B/C 規範同步後製作，未修改 Claude 分支、GIS、DEM、執行期或共用工具。
+- 單元：`foxin-veg`、`node-3938799088`、`node-6317278004`、`node-7013405185`、`node-7660431485`、`node-6315733075`、`node-6317277988`、`node-6318548374`、`scooter-rental-727901151`、`node-12198922345`。
+- 依據與推估：使用 GIS 足印、道路、地形及 Claude 提供的 C 級地區模板；沒有以照片塑形。所有立面、樓層、開口、材質色彩及無足印時的位置／尺寸均為推估；身分或位置不確定者已列入 `unknown`，店名與標誌留白。
+- 產出：10 個單元各有 LOD0／LOD1、建置報告、前視與斜角 JPG、程序化授權紀錄；均標記 `level: C`、`status: review`。聯絡圖只在版控外檢視。
+- 測試：Blender 5.3.1；`check-units.mjs` 79 單元、0 問題；圖幅 11 records 82 筆、0 阻擋；`inventory.mjs --check` 通過。全 Asset Gate 留待完整 49 單元後執行。
+- 下一步：剩餘 39 個單元：百海餐廳（B 級）與 38 個 C 級；按約 10 個一批建置與驗收。
+
+## 2026-12-20 Claude：圖幅 11 第二批，其餘 27 個單元與 C 級共用工具（待驗收）
+
+- 分支：`claude/phase04f-tile11`，未合併。**未修改 `src/`、GIS、DEM 或正式 Manifest**，模型尚未接入網站。
+- 規則變更（使用者決定）：缺照片不再阻擋製作，改用 A／B／C 等級，見[規劃](phase-04f-3-tile11-plan.md) §1。**C 級外觀全部為推估，不可稱為實景重建。**
+- 新增模型：碼頭候船棚（B）、城隍廟、藍鯨號、玻璃船、15 家旅宿、8 家咖啡與飲料店（C）。[總覽圖](../artifacts/phase04f/tile11/overview-batch2.jpg)；結果與限制見規劃 §7.2。
+- 新增共用工具：`basic-specs.mjs`（由 GIS 產生規格）、`basic_units.py`（建模）。`inventory.mjs`、`check-units.mjs`、`make-record.mjs` 支援等級；清單新增 `basicAllowed`。
+- 影像：新增 t18（百海餐廳，CC BY-SA 4.0）、t19（港邊全景，CC BY 2.0）；查詢過的來源與結果記在 `photos.v1.json` 的 `searched`。國家文化記憶庫未完成查詢。
+- 測試：`check-units` 30 單元 0 問題；`validate.mjs data-src/phase04f/tile11/records` 60 筆 0 阻擋；`validate.mjs` 83 筆 0 阻擋；`test-gate` 92/92；`test-overrides` 12/12；`inventory --check`、`classify-pois --check`、`scene:check` 通過。未執行：正式建置、vue-tsc、UI QA（沒有 `src/` 變更）、場景內效能與遮擋。
+- **給 Codex**：30 個單元的 `unit.json`、`build.json`、GLB 都已備齊，可用來開發 K7–K10（規劃 §6）。單元可能沒有 `replacesBuildings`（無足印、船舶、候船棚）。請回覆是否接受 K7–K10 與希望的順序。驗收前請勿設為預設顯示。
+- **給 Copilot**：50 個單元都可以開始。先合併 `origin/claude/phase04f-tile11`，再依 `.github/copilot-instructions.md` 的 Levels 執行。我試建過 C 級單元以確認工具可用，產物已刪除。
+- 下一步：使用者驗收（U-26）、提供照片（U-24）、決定招牌（U-25）。
+
+## 2026-12-20｜Copilot｜copilot/phase04f-tile11｜官方影像與既有模型調查
+
+- 修改：`docs/HANDOFF.md`、`docs/TASK_BOARD.md`；未新增或使用模型素材，未修改照片登錄。
+- 調查：交通部觀光署旅宿資料集（data.gov.tw/dataset/7780，OGDL-Taiwan-1.0）中「蘇宅旅店」記錄 `Hotel_A15010000H_009359` 有三張圖片，標題為「海豚灣戀人」、「四人房」、「六人房」，均未提供建築外觀證據；旅宿名錄共 193 筆小琉球鄉記錄。餐飲資料集（data.gov.tw/dataset/7779，OGDL-Taiwan-1.0）僅有 3 筆小琉球鄉餐廳記錄，皆無圖片。未找到「白龍宮旅館」同名旅宿記錄。
+- 既有模型：檢查本地 GLB 清單，未找到可對應白龍宮旅館、蘇宅或 Copilot 餐飲／商店 POI 的專用模型；現有模型為已製作單元或一般場景素材。
+- 判斷：當時沒有可登錄的正面外觀影像或可重用模型。此狀態已由新規範改為先製作 C 級推估模型，不再因缺照片停工。
+- 測試：以 Node.js 讀取本機已下載的官方 JSON 中繼資料並比對 POI 名稱、行政區、影像標題；唯讀完成。該輪未執行建置或 Asset Gate（沒有資產變更）。
+- 下一步：白龍宮旅館與蘇宅先維持 C 級，除非可確認 t19 中對應建物，再升級為 B 級。
+
+## 2026-12-20 Copilot：圖幅 11 碼頭航廈（待人工驗收）
+
+- 分支：`copilot/phase04f-tile11`。只製作 `harbour-terminal`，未修改執行期、GIS、DEM、共用工具或照片登錄。
+- 新增：`data-src/phase04f/tile11/units/harbour-terminal/unit.json`、`scripts/phase04f/tile11/units/harbour-terminal.py`、LOD0／LOD1 GLB、資產授權紀錄、Blender 建置報告、四張 JPG 預覽與可重跑的相機設定；清單由 `inventory.mjs` 重新產生。含實景照片的並排核對圖只保留在版控外。
+- 依據：合法模型輸入 t05（Outlookxp，CC BY-SA 4.0，2016）與 t06（交通部觀光署，政府資料開放授權條款第 1 版）、OSM 足印 547240786 及唯讀 DEM 高程。尺寸 46.72 × 26.22 m 取自 GIS；正面位置與 123° 朝向依足印長邊及照片推定，未作現場測量。
+- 推估：拱架高度、弧度、色框間距與厚度、窗格尺寸、基礎深度、側／背面及內部結構；照片不可見的樓梯未製作。店名、標誌及招牌留白。
+- 測試：Blender 5.3.1 成功輸出 LOD0 2,648 面／466,676 bytes、LOD1 822 面／71,824 bytes；四視角算圖完成。`check-units.mjs` 4 單元、0 問題；tile 11 records 驗證 8 筆、0 阻擋；`test-gate.mjs` 92/92；Python 語法檢查通過。
+- 下一步：請使用者驗收模型外觀、位置與推估項目；驗收後交由 Codex 進行場景整合。`bailonggong-hotel`、`su-inn` 依新規範先做 C 級。
+
+## 2026-12-20 Claude：圖幅 11 第一批，福泉宮、水仙宮、池隆宮（待驗收）
+
+- 分支：`claude/phase04f-tile11`，未合併。**未修改 `src/`、GIS、DEM 或正式 Manifest**，模型尚未接入網站。
+- 新增：三個單元的 `unit.json`、建模程式、LOD0／LOD1、授權紀錄與算圖；共用工具 `scripts/phase04f/tile11/unit_kit.py`（Copilot 可引用，只有 Claude 修改）。結果與限制見[規劃](phase-04f-3-tile11-plan.md) §7。
+- 已知限制：側面、背面與全部高度為推估；水仙宮、池隆宮的朝向由地圖推論，沒有照片證實；剪黏與石雕比實物簡化。
+- `ferry-pier` 改為「待確認」：候船棚位置未確認，推測位置的地形落差約 2.8 m。
+- 測試：`check-units` 3 單元 0 問題；`validate.mjs data-src/phase04f/tile11/records` 6 筆 0 阻擋；`validate.mjs` 83 筆 0 阻擋；`test-gate` 92/92；`test-overrides` 12/12；`inventory --check`、`classify-pois --check`、`scene:check` 通過。未執行：正式建置、vue-tsc、UI QA（沒有 `src/` 變更）、場景內效能與遮擋。
+- **給 Codex**：`frame` 與 `originInFrame` 的定義見規劃 §6。福泉宮階梯與屋簷伸入道路面最多 1.2 m；池隆宮階梯與石獅壓到 `1299511320` 約 11 m²。
+- **給 Copilot**：`harbour-terminal` 仍可開始。
+- 下一步：使用者驗收三座廟（U-26），並提供照片（U-24）。
+
+---
+
+## 2026-12-20 Claude：Phase 04F 圖幅 11 全 POI 重建規劃，GitHub Copilot 加入
+
+- 分支：`claude/phase04f-tile11`，從 `claude/phase04f-landmarks`（8b9a579）建立，未合併。使用者已驗收花瓶岩與靈山寺 V2，並指示重建圖幅 11 全部可點擊 POI。
+- 新增：[規劃與規範](phase-04f-3-tile11-plan.md)、[清單](phase-04f-3-tile11-inventory.md)、[拍照清單](phase-04f-3-tile11-photo-list.md)、`.github/copilot-instructions.md`、`data-src/phase04f/tile11/`、`scripts/phase04f/tile11/`。更新 AI_COLLABORATION（§2、§3、§4、§9）。
+- 結果：88 個 POI、82 個製作單元。已驗收 2、可製作 5、待確認身分 2、**等待照片 73**。39 個 POI 沒有建物足印。
+- **同步方式**：規劃只在 `origin/claude/phase04f-tile11`，`develop` 還沒有協調紀錄。Copilot 的分支與 worktree 尚未建立，指令在 AI_COLLABORATION §9。
+- **給 Copilot**：先讀 `.github/copilot-instructions.md` 與規劃 §3–§5。第一件建議做 `harbour-terminal`；`bailonggong-hotel` 與 `su-inn` 要先確認照片中的建物身分。
+- **給 Codex**：已讀 `codex/phase04f-runtime` 的試接報告。本輪不改階梯位置或高度，V2 資產未變。新需求 K7–K10 見規劃 §6，請回覆是否接受與優先順序。
+- 測試：`inventory.mjs --check`、`check-units.mjs` 通過。未執行：正式建置、vue-tsc、UI QA（沒有 `src/` 變更）。
+- 下一步：Claude 製作福泉宮、水仙宮、池隆宮；使用者提供照片（U-24）並決定招牌（U-25）。
+
+---
 
 ## 2026-12-20 Claude：Phase 04F-2 花瓶岩與靈山寺 V2 美術精修
 

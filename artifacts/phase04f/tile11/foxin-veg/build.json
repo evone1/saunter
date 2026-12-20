@@ -1,0 +1,35 @@
+{
+ "unit": "foxin-veg",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-foxin-veg",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-foxin-veg-lod0.glb",
+     "bytes": 217620,
+     "sha256": "f0ea3bb7057bbb7aa7397ced94e5a9c6700081365db81f0e9a951c0019681bac",
+     "triangles": 1282,
+     "draws": 2
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-foxin-veg-lod1.glb",
+     "bytes": 19196,
+     "sha256": "3524fef3632c19576cef460480db1f389911af72ce0234a094f73207b39e66ab",
+     "triangles": 122,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    0.111,
+    -11.354,
+    -0.4
+   ],
+   "boundsM": [
+    11.242,
+    12.72,
+    24.728
+   ]
+  }
+ ]
+}

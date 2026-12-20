@@ -1,0 +1,35 @@
+{
+ "unit": "fuquan-temple",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-fuquan-temple",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-fuquan-temple-lod0.glb",
+     "bytes": 2913564,
+     "sha256": "6e046ef4a6ac92713e1a9f43a8c690d85fc173292e184e458c4b3c1688dcf20c",
+     "triangles": 12876,
+     "draws": 7
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-fuquan-temple-lod1.glb",
+     "bytes": 408152,
+     "sha256": "f5d21e54a71a9997f54b5194b5144fb9751d9c4d3d764f826aee551723e43ce7",
+     "triangles": 1516,
+     "draws": 4
+    }
+   },
+   "originInFrame": [
+    1.394,
+    -5.809,
+    -0.7
+   ],
+   "boundsM": [
+    12.512,
+    11.058,
+    15.218
+   ]
+  }
+ ]
+}

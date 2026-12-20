@@ -1,0 +1,114 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "node-6317277989",
+  "owner": "claude",
+  "level": "C",
+  "status": "review",
+  "photos": [],
+  "frame": {
+    "position": [
+      236.71,
+      718.11
+    ],
+    "heightM": 10.32,
+    "bearingDeg": 129.2
+  },
+  "replacesBuildings": [
+    701956335
+  ],
+  "basic": {
+    "kind": "lodging",
+    "ring": [
+      [
+        2.45,
+        0
+      ],
+      [
+        -2.45,
+        0
+      ],
+      [
+        -2.88,
+        -19.12
+      ],
+      [
+        -2.05,
+        -19.24
+      ],
+      [
+        0.5,
+        -18.95
+      ],
+      [
+        3.42,
+        -17.83
+      ],
+      [
+        3.57,
+        -16.26
+      ],
+      [
+        2.47,
+        -1
+      ]
+    ],
+    "party": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "floors": 3,
+    "groundFloorM": 3.6,
+    "floorM": 3.1,
+    "foundationM": 0.4,
+    "groundAboveM": 3,
+    "wall": "palepink",
+    "awning": "awningsand",
+    "style": 0,
+    "seed": 59886
+  },
+  "measures": {
+    "outline": {
+      "evidence": "gis",
+      "building": 701956335
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "side nearest to a road"
+    },
+    "floors": {
+      "evidence": "regional-template"
+    }
+  },
+  "confirmed": [
+    "Outline and position of the building (GIS)"
+  ],
+  "estimated": [
+    "The whole appearance: no usable photo of this place exists",
+    "number of floors, heights, openings, colours, balconies, awning and roof equipment",
+    "facing direction"
+  ],
+  "unknown": [
+    "Real appearance",
+    "Shop sign: left blank"
+  ],
+  "assets": [
+    "p04f-t11-node-6317277989"
+  ],
+  "textures": [
+    "brush",
+    "wall"
+  ],
+  "lodClass": "building",
+  "agent": {
+    "name": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-20"
+}

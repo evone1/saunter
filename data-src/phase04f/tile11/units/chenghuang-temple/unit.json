@@ -1,0 +1,63 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "chenghuang-temple",
+  "owner": "claude",
+  "level": "C",
+  "status": "review",
+  "photos": [],
+  "frame": {
+    "position": [
+      638.085,
+      608.59
+    ],
+    "heightM": 8.81,
+    "bearingDeg": 30.6
+  },
+  "replacesBuildings": [
+    1211555070,
+    727901180
+  ],
+  "measures": {
+    "outline": {
+      "evidence": "gis",
+      "note": "front hall simplified to a rectangle; the 5 degree turn of the rear hall is ignored"
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "long side towards road 232294160"
+    }
+  },
+  "confirmed": [
+    "Outline and position of both halls (GIS)"
+  ],
+  "estimated": [
+    "The whole appearance: no usable photo of this place exists",
+    "heights, openings, columns, roof form and ornaments",
+    "facing direction"
+  ],
+  "unknown": [
+    "Real appearance",
+    "Plaque, names and logos: left blank on purpose"
+  ],
+  "assets": [
+    "p04f-t11-chenghuang-temple"
+  ],
+  "textures": [
+    "block",
+    "brush",
+    "tile",
+    "tile-normal",
+    "atlas",
+    "trim",
+    "wall",
+    "parts-color",
+    "parts-normal"
+  ],
+  "lodClass": "landmark",
+  "agent": {
+    "name": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-20"
+}
