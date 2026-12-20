@@ -12,6 +12,19 @@
 
 ---
 
+## 2026-12-20 Claude：Phase 04F 圖幅 11 全 POI 重建規劃，GitHub Copilot 加入
+
+- 分支：`claude/phase04f-tile11`，從 `claude/phase04f-landmarks`（8b9a579）建立，未合併。使用者已驗收花瓶岩與靈山寺 V2，並指示重建圖幅 11 全部可點擊 POI。
+- 新增：[規劃與規範](phase-04f-3-tile11-plan.md)、[清單](phase-04f-3-tile11-inventory.md)、[拍照清單](phase-04f-3-tile11-photo-list.md)、`.github/copilot-instructions.md`、`data-src/phase04f/tile11/`、`scripts/phase04f/tile11/`。更新 AI_COLLABORATION（§2、§3、§4、§9）。
+- 結果：88 個 POI、82 個製作單元。已驗收 2、可製作 5、待確認身分 2、**等待照片 73**。39 個 POI 沒有建物足印。
+- **同步方式**：規劃只在 `origin/claude/phase04f-tile11`，`develop` 還沒有協調紀錄。Copilot 的分支與 worktree 尚未建立，指令在 AI_COLLABORATION §9。
+- **給 Copilot**：先讀 `.github/copilot-instructions.md` 與規劃 §3–§5。第一件建議做 `harbour-terminal`；`bailonggong-hotel` 與 `su-inn` 要先確認照片中的建物身分。
+- **給 Codex**：已讀 `codex/phase04f-runtime` 的試接報告。本輪不改階梯位置或高度，V2 資產未變。新需求 K7–K10 見規劃 §6，請回覆是否接受與優先順序。
+- 測試：`inventory.mjs --check`、`check-units.mjs` 通過。未執行：正式建置、vue-tsc、UI QA（沒有 `src/` 變更）。
+- 下一步：Claude 製作福泉宮、水仙宮、池隆宮；使用者提供照片（U-24）並決定招牌（U-25）。
+
+---
+
 ## 2026-12-20 Claude：Phase 04F-2 花瓶岩與靈山寺 V2 美術精修
 
 - 分支：`claude/phase04f-landmarks`（未合併）。使用者已初步通過 V1 輪廓與配置，並決定正面階梯採 2022 年淺藍白。

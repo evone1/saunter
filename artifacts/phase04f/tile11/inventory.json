@@ -1,0 +1,2510 @@
+{
+ "$type": "Tile11Inventory",
+ "schemaVersion": 1,
+ "tileId": "3826-E186000-N2472000",
+ "tileNumber": 11,
+ "tileName": "白沙港埠",
+ "summary": {
+  "pois": 88,
+  "units": 82,
+  "poiStatus": {
+   "accepted": 2,
+   "ready": 7,
+   "identify": 2,
+   "waiting-photo": 77
+  },
+  "unitStatus": {
+   "accepted": 2,
+   "ready": 5,
+   "identify": 2,
+   "waiting-photo": 73
+  },
+  "kinds": {
+   "heritage": 6,
+   "nature": 3,
+   "harbor": 3,
+   "shop": 16,
+   "lodging": 21,
+   "cafe": 8,
+   "food": 31
+  },
+  "footprints": {
+   "contains": 35,
+   "none": 39,
+   "same-object": 9,
+   "nearest-unconfirmed": 5
+  },
+  "workload": {
+   "claude": {
+    "units": 30,
+    "pois": 33,
+    "points": 72,
+    "startable": 4
+   },
+   "copilot": {
+    "units": 50,
+    "pois": 53,
+    "points": 92,
+    "startable": 3
+   }
+  }
+ },
+ "units": [
+  {
+   "unit": "lingshan-temple",
+   "pois": [
+    {
+     "id": "osm:node:2406736044",
+     "name": "靈山寺",
+     "kind": "heritage",
+     "local": [
+      240.6,
+      986.9
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 701953140,
+      "areaM2": 604
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "heritage",
+   "method": "landmark",
+   "images": "accepted",
+   "photos": [],
+   "difficulty": 5,
+   "status": "accepted",
+   "assets": [
+    "p04f-lingshan-main",
+    "p04f-lingshan-lingxiao",
+    "p04f-lingshan-grounds"
+   ],
+   "note": "V2 已驗收（2026-12-20），不重做"
+  },
+  {
+   "unit": "vase-rock",
+   "pois": [
+    {
+     "id": "rock",
+     "name": "花瓶岩",
+     "kind": "nature",
+     "local": [
+      219.6,
+      1067.4
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 41.2,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "nature",
+   "method": "landmark",
+   "images": "accepted",
+   "photos": [],
+   "difficulty": 5,
+   "status": "accepted",
+   "assets": [
+    "p04f-vase-rock"
+   ],
+   "note": "V2 已驗收（2026-12-20），不重做"
+  },
+  {
+   "unit": "chilong-temple",
+   "pois": [
+    {
+     "id": "osm:way:680988927",
+     "name": "池隆宮",
+     "kind": "heritage",
+     "local": [
+      846.9,
+      21.3
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 680988927,
+      "areaM2": 410
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "heritage",
+   "method": "temple",
+   "images": "front",
+   "photos": [
+    "t04"
+   ],
+   "difficulty": 5,
+   "status": "ready",
+   "assets": [],
+   "note": "正面照為廣角；鐘鼓樓、側面與背面為推估"
+  },
+  {
+   "unit": "ferry-pier",
+   "pois": [
+    {
+     "id": "osm:node:14351260201",
+     "name": "Tungliu",
+     "kind": "harbor",
+     "local": [
+      528.7,
+      761.6
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 89.1,
+      "areaM2": null
+     }
+    },
+    {
+     "id": "osm:node:14356152101",
+     "name": "Tungliu",
+     "kind": "harbor",
+     "local": [
+      590.2,
+      746.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 37.6,
+      "areaM2": null
+     }
+    },
+    {
+     "id": "port",
+     "name": "白沙尾渡船碼頭",
+     "kind": "harbor",
+     "local": [
+      586.1,
+      741.2
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 37.9,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "harbor",
+   "method": "harbour",
+   "images": "partial",
+   "photos": [
+    "t07",
+    "t08",
+    "t11"
+   ],
+   "difficulty": 4,
+   "status": "ready",
+   "assets": [],
+   "note": "碼頭候船棚與護欄；兩個 Tungliu 點位同屬碼頭，現場用途需確認"
+  },
+  {
+   "unit": "fuquan-temple",
+   "pois": [
+    {
+     "id": "osm:way:727901183",
+     "name": "福泉宮",
+     "kind": "heritage",
+     "local": [
+      453.7,
+      703.7
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 727901183,
+      "areaM2": 73
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "heritage",
+   "method": "temple",
+   "images": "front",
+   "photos": [
+    "t01",
+    "t09",
+    "t10"
+   ],
+   "difficulty": 4,
+   "status": "ready",
+   "assets": [],
+   "note": "正面照清楚；側面與背面為推估"
+  },
+  {
+   "unit": "shuixian-temple",
+   "pois": [
+    {
+     "id": "osm:way:727904408",
+     "name": "水仙宮",
+     "kind": "heritage",
+     "local": [
+      384,
+      790.9
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 727904408,
+      "areaM2": 211
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "heritage",
+   "method": "temple",
+   "images": "front",
+   "photos": [
+    "t02",
+    "t03"
+   ],
+   "difficulty": 4,
+   "status": "ready",
+   "assets": [],
+   "note": "正面照清楚；側面與背面為推估"
+  },
+  {
+   "unit": "harbour-terminal",
+   "pois": [
+    {
+     "id": "osm:node:5287570319",
+     "name": "澎坊免稅商店",
+     "kind": "shop",
+     "local": [
+      612.8,
+      689.4
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 547240786,
+      "areaM2": 1225
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "harbour",
+   "images": "partial",
+   "photos": [
+    "t05",
+    "t06"
+   ],
+   "difficulty": 5,
+   "status": "ready",
+   "assets": [],
+   "note": "2016 年與觀光署照片可見彩色拱架；POI 為建物內的免稅商店"
+  },
+  {
+   "unit": "bailonggong-hotel",
+   "pois": [
+    {
+     "id": "osm:node:6821273697",
+     "name": "白龍宮旅館",
+     "kind": "lodging",
+     "local": [
+      475.4,
+      731
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 30,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "partial",
+   "photos": [
+    "t09",
+    "t10",
+    "t11"
+   ],
+   "difficulty": 3,
+   "status": "identify",
+   "assets": [],
+   "note": "港邊全景拍到白底紅線高樓，直式招牌只讀得出結尾「旅館」；身分很可能但未確認"
+  },
+  {
+   "unit": "su-inn",
+   "pois": [
+    {
+     "id": "osm:node:6315733080",
+     "name": "蘇宅",
+     "kind": "lodging",
+     "local": [
+      351.2,
+      720.2
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 29.6,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "partial",
+   "photos": [
+    "t09",
+    "t10",
+    "t12"
+   ],
+   "difficulty": 3,
+   "status": "identify",
+   "assets": [],
+   "note": "只拍到高樓層與屋頂招牌「蘇宅」；一樓與正面沒有照片"
+  },
+  {
+   "unit": "chenghuang-temple",
+   "pois": [
+    {
+     "id": "osm:node:7262704177",
+     "name": "城隍廟",
+     "kind": "heritage",
+     "local": [
+      632.5,
+      600.9
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 1211555070,
+      "areaM2": 208
+     }
+    },
+    {
+     "id": "osm:way:727901180",
+     "name": "玉勅鳳邑琉球城隍廟",
+     "kind": "heritage",
+     "local": [
+      631,
+      594.3
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 727901180,
+      "areaM2": 98
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "heritage",
+   "method": "temple",
+   "images": "none",
+   "photos": [],
+   "difficulty": 4,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "先前列出的 208 m² 足印與節點重疊，主體是哪一棟需照片確認"
+  },
+  {
+   "unit": "node-6261845503",
+   "pois": [
+    {
+     "id": "osm:node:6261845503",
+     "name": "龍蝦洞海景民宿",
+     "kind": "lodging",
+     "local": [
+      999.3,
+      187
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 680988996,
+      "areaM2": 395
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6317277384",
+   "pois": [
+    {
+     "id": "osm:node:6317277384",
+     "name": "琉夏萊",
+     "kind": "lodging",
+     "local": [
+      279.9,
+      792.3
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 728215542,
+      "areaM2": 253
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-8843521933",
+   "pois": [
+    {
+     "id": "osm:node:8843521933",
+     "name": "大海的天空",
+     "kind": "lodging",
+     "local": [
+      456.7,
+      456.7
+     ],
+     "footprint": {
+      "relation": "nearest-unconfirmed",
+      "id": 685724552,
+      "distanceM": 2.1,
+      "areaM2": 321
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "只有鄰近足印，需確認是否同一棟"
+  },
+  {
+   "unit": "way-701953106",
+   "pois": [
+    {
+     "id": "osm:way:701953106",
+     "name": "柔依流居民宿",
+     "kind": "lodging",
+     "local": [
+      141.9,
+      633.2
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 701953106,
+      "areaM2": 399
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "way-732708868",
+   "pois": [
+    {
+     "id": "osm:way:732708868",
+     "name": "阿雅娜",
+     "kind": "lodging",
+     "local": [
+      190.5,
+      609.2
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 732708868,
+      "areaM2": 235
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-4170687890",
+   "pois": [
+    {
+     "id": "osm:node:4170687890",
+     "name": "灰窯人文咖啡",
+     "kind": "cafe",
+     "local": [
+      264.3,
+      832.2
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 728215539,
+      "areaM2": 89
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "cafe",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6317277998",
+   "pois": [
+    {
+     "id": "osm:node:6317277998",
+     "name": "茶的魔手",
+     "kind": "cafe",
+     "local": [
+      170.5,
+      666.7
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 701953103,
+      "areaM2": 150
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "cafe",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-7619624885",
+   "pois": [
+    {
+     "id": "osm:node:7619624885",
+     "name": "西曬咖啡",
+     "kind": "cafe",
+     "local": [
+      590.6,
+      466.9
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 685724486,
+      "areaM2": 131
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "cafe",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-7619625885",
+   "pois": [
+    {
+     "id": "osm:node:7619625885",
+     "name": "慢板咖啡",
+     "kind": "cafe",
+     "local": [
+      432.8,
+      469.9
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 685724551,
+      "areaM2": 107
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "cafe",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-14352341301",
+   "pois": [
+    {
+     "id": "osm:node:14352341301",
+     "name": "Fish Villa",
+     "kind": "lodging",
+     "local": [
+      982.5,
+      8.7
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 680988886,
+      "areaM2": 99
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-2406736192",
+   "pois": [
+    {
+     "id": "osm:node:2406736192",
+     "name": "椰林渡假村",
+     "kind": "lodging",
+     "local": [
+      27.2,
+      693.5
+     ],
+     "footprint": {
+      "relation": "nearest-unconfirmed",
+      "id": 674681589,
+      "distanceM": 3,
+      "areaM2": 161
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "只有鄰近足印，需確認是否同一棟"
+  },
+  {
+   "unit": "node-6315733077",
+   "pois": [
+    {
+     "id": "osm:node:6315733077",
+     "name": "蔡老師民宿",
+     "kind": "lodging",
+     "local": [
+      252.6,
+      768.4
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 701956343,
+      "areaM2": 112
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6317277383",
+   "pois": [
+    {
+     "id": "osm:node:6317277383",
+     "name": "吉樂多民宿",
+     "kind": "lodging",
+     "local": [
+      227.9,
+      777.3
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 701956337,
+      "areaM2": 151
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6317277989",
+   "pois": [
+    {
+     "id": "osm:node:6317277989",
+     "name": "萊家莉民宿",
+     "kind": "lodging",
+     "local": [
+      234.8,
+      717.9
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 701956335,
+      "areaM2": 107
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6317277990",
+   "pois": [
+    {
+     "id": "osm:node:6317277990",
+     "name": "藍沙民宿",
+     "kind": "lodging",
+     "local": [
+      232,
+      766.3
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 701956338,
+      "areaM2": 79
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6317277997",
+   "pois": [
+    {
+     "id": "osm:node:6317277997",
+     "name": "琉心花園民宿",
+     "kind": "lodging",
+     "local": [
+      229.6,
+      717.7
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 701956336,
+      "areaM2": 85
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6317277999",
+   "pois": [
+    {
+     "id": "osm:node:6317277999",
+     "name": "牽手旅店",
+     "kind": "lodging",
+     "local": [
+      222.7,
+      824
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 701956351,
+      "areaM2": 154
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6317278000",
+   "pois": [
+    {
+     "id": "osm:node:6317278000",
+     "name": "亮晶晶民宿",
+     "kind": "lodging",
+     "local": [
+      153.2,
+      549.2
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 13.4,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6317897507",
+   "pois": [
+    {
+     "id": "osm:node:6317897507",
+     "name": "辰光民宿",
+     "kind": "lodging",
+     "local": [
+      161,
+      748.1
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 6.9,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "blue-whale-boat",
+   "pois": [
+    {
+     "id": "osm:node:6315733076",
+     "name": "藍鯨號-觀光船",
+     "kind": "nature",
+     "local": [
+      665.8,
+      617.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 23.5,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "nature",
+   "method": "vessel",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "船舶會移動，只放在點位旁"
+  },
+  {
+   "unit": "glass-boat",
+   "pois": [
+    {
+     "id": "osm:node:6315733079",
+     "name": "探索拉美-玻璃船",
+     "kind": "nature",
+     "local": [
+      669.8,
+      614.5
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 25.5,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "nature",
+   "method": "vessel",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "船舶會移動，只放在點位旁"
+  },
+  {
+   "unit": "node-3938771517",
+   "pois": [
+    {
+     "id": "osm:node:3938771517",
+     "name": "晴石嶼",
+     "kind": "cafe",
+     "local": [
+      611.3,
+      518.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 19.3,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "cafe",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-5287612834",
+   "pois": [
+    {
+     "id": "osm:node:5287612834",
+     "name": "小琉球咖啡",
+     "kind": "cafe",
+     "local": [
+      342.3,
+      789.5
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 29.5,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "cafe",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6317277986",
+   "pois": [
+    {
+     "id": "osm:node:6317277986",
+     "name": "茶水印",
+     "kind": "cafe",
+     "local": [
+      125.7,
+      455.2
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 25,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "cafe",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6317278002",
+   "pois": [
+    {
+     "id": "osm:node:6317278002",
+     "name": "鮮茶道",
+     "kind": "cafe",
+     "local": [
+      132.9,
+      472.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 7.4,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "cafe",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "foxin-veg",
+   "pois": [
+    {
+     "id": "osm:node:6261815959",
+     "name": "佛心素食",
+     "kind": "food",
+     "local": [
+      108.1,
+      465.1
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 15.4,
+      "areaM2": null
+     }
+    },
+    {
+     "id": "osm:way:1211216874",
+     "name": "佛心素食",
+     "kind": "food",
+     "local": [
+      102.1,
+      490.3
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 1211216874,
+      "areaM2": 253
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-3938799088",
+   "pois": [
+    {
+     "id": "osm:node:3938799088",
+     "name": "真饌海鮮樓",
+     "kind": "food",
+     "local": [
+      628.4,
+      532.7
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 727901153,
+      "areaM2": 234
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6317278004",
+   "pois": [
+    {
+     "id": "osm:node:6317278004",
+     "name": "老北方牛肉麵",
+     "kind": "food",
+     "local": [
+      155.4,
+      633.5
+     ],
+     "footprint": {
+      "relation": "nearest-unconfirmed",
+      "id": 701953106,
+      "distanceM": 0.4,
+      "areaM2": 399
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "只有鄰近足印，需確認是否同一棟"
+  },
+  {
+   "unit": "node-7013405185",
+   "pois": [
+    {
+     "id": "osm:node:7013405185",
+     "name": "三姐早餐店",
+     "kind": "food",
+     "local": [
+      228.9,
+      586.4
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 293707988,
+      "areaM2": 328
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-7660431485",
+   "pois": [
+    {
+     "id": "osm:node:7660431485",
+     "name": "26 Brunch",
+     "kind": "food",
+     "local": [
+      250.6,
+      500.6
+     ],
+     "footprint": {
+      "relation": "nearest-unconfirmed",
+      "id": 828728304,
+      "distanceM": 2.8,
+      "areaM2": 320
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "只有鄰近足印，需確認是否同一棟"
+  },
+  {
+   "unit": "node-6315733075",
+   "pois": [
+    {
+     "id": "osm:node:6315733075",
+     "name": "賢濱民宿",
+     "kind": "lodging",
+     "local": [
+      571.8,
+      659.2
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 727901167,
+      "areaM2": 227
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6317277988",
+   "pois": [
+    {
+     "id": "osm:node:6317277988",
+     "name": "全家便利商店",
+     "kind": "shop",
+     "local": [
+      142.7,
+      522.9
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 674681611,
+      "areaM2": 223
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6318548374",
+   "pois": [
+    {
+     "id": "osm:node:6318548374",
+     "name": "好客多生鮮超市",
+     "kind": "shop",
+     "local": [
+      118.9,
+      505
+     ],
+     "footprint": {
+      "relation": "nearest-unconfirmed",
+      "id": 701953121,
+      "distanceM": 4.6,
+      "areaM2": 377
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "只有鄰近足印，需確認是否同一棟"
+  },
+  {
+   "unit": "scooter-rental-727901151",
+   "pois": [
+    {
+     "id": "osm:node:11240351252",
+     "name": "機車出租",
+     "kind": "shop",
+     "local": [
+      638.2,
+      574.8
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 727901151,
+      "areaM2": 507
+     }
+    },
+    {
+     "id": "osm:node:11240351253",
+     "name": "機車出租",
+     "kind": "shop",
+     "local": [
+      632.6,
+      568.1
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 727901151,
+      "areaM2": 507
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 3,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-12198922345",
+   "pois": [
+    {
+     "id": "osm:node:12198922345",
+     "name": "旺來在地食堂",
+     "kind": "food",
+     "local": [
+      642.2,
+      506.5
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 685724562,
+      "areaM2": 72
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-14351260301",
+   "pois": [
+    {
+     "id": "osm:node:14351260301",
+     "name": "Summer Seafood Restaurant",
+     "kind": "food",
+     "local": [
+      296,
+      508.3
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 828728313,
+      "areaM2": 49
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-4362726792",
+   "pois": [
+    {
+     "id": "osm:node:4362726792",
+     "name": "大眾小吃",
+     "kind": "food",
+     "local": [
+      492.3,
+      404.1
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 685724481,
+      "areaM2": 167
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6317277382",
+   "pois": [
+    {
+     "id": "osm:node:6317277382",
+     "name": "夏味鮮",
+     "kind": "food",
+     "local": [
+      245.4,
+      732.9
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 701956332,
+      "areaM2": 80
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6320091954",
+   "pois": [
+    {
+     "id": "osm:node:6320091954",
+     "name": "達欣餐廳",
+     "kind": "food",
+     "local": [
+      31.6,
+      295
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 1418743968,
+      "areaM2": 162
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6824090558",
+   "pois": [
+    {
+     "id": "osm:node:6824090558",
+     "name": "百海餐廳",
+     "kind": "food",
+     "local": [
+      270.5,
+      820.2
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 728215540,
+      "areaM2": 118
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-7660420386",
+   "pois": [
+    {
+     "id": "osm:node:7660420386",
+     "name": "春子麵食館",
+     "kind": "food",
+     "local": [
+      814.2,
+      436.6
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 680988964,
+      "areaM2": 116
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-7896209485",
+   "pois": [
+    {
+     "id": "osm:node:7896209485",
+     "name": "肆不惑",
+     "kind": "food",
+     "local": [
+      702,
+      318.9
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 685714335,
+      "areaM2": 79
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "way-1211216869",
+   "pois": [
+    {
+     "id": "osm:way:1211216869",
+     "name": "緣‧素食鹹酥雞",
+     "kind": "food",
+     "local": [
+      651.4,
+      506.6
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 1211216869,
+      "areaM2": 6
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "zhou-taitai",
+   "pois": [
+    {
+     "id": "osm:node:5283600323",
+     "name": "粥太太養生蔬食",
+     "kind": "food",
+     "local": [
+      184.6,
+      520.8
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 1211216875,
+      "areaM2": 143
+     }
+    },
+    {
+     "id": "osm:way:1211216875",
+     "name": "粥太太養生蔬食",
+     "kind": "food",
+     "local": [
+      186.5,
+      519.9
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 1211216875,
+      "areaM2": 143
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6821273694",
+   "pois": [
+    {
+     "id": "osm:node:6821273694",
+     "name": "水晶渡假民宿",
+     "kind": "lodging",
+     "local": [
+      454.7,
+      744.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 35.8,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6821273696",
+   "pois": [
+    {
+     "id": "osm:node:6821273696",
+     "name": "海豚灣民宿",
+     "kind": "lodging",
+     "local": [
+      469.8,
+      734.1
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 29.2,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6821286243",
+   "pois": [
+    {
+     "id": "osm:node:6821286243",
+     "name": "琉球好民宿",
+     "kind": "lodging",
+     "local": [
+      392.3,
+      813
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 727904412,
+      "areaM2": 77
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-4364163291",
+   "pois": [
+    {
+     "id": "osm:node:4364163291",
+     "name": "王老師手工麻花卷",
+     "kind": "shop",
+     "local": [
+      939.2,
+      307.6
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 683596197,
+      "areaM2": 34
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-6315733081",
+   "pois": [
+    {
+     "id": "osm:node:6315733081",
+     "name": "和春機車出租",
+     "kind": "shop",
+     "local": [
+      592.1,
+      642.3
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 727901171,
+      "areaM2": 113
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "seven-eleven-west",
+   "pois": [
+    {
+     "id": "osm:node:6320091956",
+     "name": "7-Eleven",
+     "kind": "shop",
+     "local": [
+      11.9,
+      299.3
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 1211295552,
+      "areaM2": 158
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": ""
+  },
+  {
+   "unit": "node-10777496102",
+   "pois": [
+    {
+     "id": "osm:node:10777496102",
+     "name": "Hi Dessert",
+     "kind": "food",
+     "local": [
+      310.9,
+      618.6
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 19,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-10777506229",
+   "pois": [
+    {
+     "id": "osm:node:10777506229",
+     "name": "A&Z Amazing Kitchen",
+     "kind": "food",
+     "local": [
+      303.8,
+      615.5
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 20.3,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-10779352724",
+   "pois": [
+    {
+     "id": "osm:node:10779352724",
+     "name": "美式漢堡",
+     "kind": "food",
+     "local": [
+      367.5,
+      743.6
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 39.3,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-10779353320",
+   "pois": [
+    {
+     "id": "osm:node:10779353320",
+     "name": "蜜仔琉部",
+     "kind": "food",
+     "local": [
+      365.9,
+      792.4
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 7.1,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-14182890824",
+   "pois": [
+    {
+     "id": "osm:node:14182890824",
+     "name": "三媽臭臭鍋",
+     "kind": "food",
+     "local": [
+      121.6,
+      534.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 19,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-14354456801",
+   "pois": [
+    {
+     "id": "osm:node:14354456801",
+     "name": "Seafood Fried Rice",
+     "kind": "food",
+     "local": [
+      120.8,
+      512.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 12.1,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-4362231989",
+   "pois": [
+    {
+     "id": "osm:node:4362231989",
+     "name": "小蝌蚪",
+     "kind": "food",
+     "local": [
+      555.6,
+      669.6
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 15.9,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-4362299289",
+   "pois": [
+    {
+     "id": "osm:node:4362299289",
+     "name": "阿對麵店",
+     "kind": "food",
+     "local": [
+      242.3,
+      702.1
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 10.3,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6315733074",
+   "pois": [
+    {
+     "id": "osm:node:6315733074",
+     "name": "介玉嬤早餐",
+     "kind": "food",
+     "local": [
+      337.1,
+      775
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 37.2,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6315733078",
+   "pois": [
+    {
+     "id": "osm:node:6315733078",
+     "name": "小籠包",
+     "kind": "food",
+     "local": [
+      374.8,
+      724.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 46.9,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6317277993",
+   "pois": [
+    {
+     "id": "osm:node:6317277993",
+     "name": "通發美食餐廳",
+     "kind": "food",
+     "local": [
+      134.2,
+      555.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 17.7,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6320091958",
+   "pois": [
+    {
+     "id": "osm:node:6320091958",
+     "name": "回琉麵館",
+     "kind": "food",
+     "local": [
+      413,
+      736
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 49.6,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-7896198486",
+   "pois": [
+    {
+     "id": "osm:node:7896198486",
+     "name": "小島燒",
+     "kind": "food",
+     "local": [
+      61.9,
+      357.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 12.3,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-7899135685",
+   "pois": [
+    {
+     "id": "osm:node:7899135685",
+     "name": "大豐米食",
+     "kind": "food",
+     "local": [
+      358,
+      764.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 27.5,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-10777512732",
+   "pois": [
+    {
+     "id": "osm:node:10777512732",
+     "name": "Ole Ola",
+     "kind": "shop",
+     "local": [
+      365.4,
+      711.1
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 30.3,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-12194506214",
+   "pois": [
+    {
+     "id": "osm:node:12194506214",
+     "name": "寶哥手作麻花捲",
+     "kind": "shop",
+     "local": [
+      608.2,
+      533.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 13.9,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-4364162904",
+   "pois": [
+    {
+     "id": "osm:node:4364162904",
+     "name": "鄭記琉球香腸",
+     "kind": "shop",
+     "local": [
+      290.4,
+      607.2
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 8.9,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-5287611204",
+   "pois": [
+    {
+     "id": "osm:node:5287611204",
+     "name": "Liuchiu Fun",
+     "kind": "shop",
+     "local": [
+      348.5,
+      784.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 23.7,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6318548373",
+   "pois": [
+    {
+     "id": "osm:node:6318548373",
+     "name": "琉球鄉農會超市",
+     "kind": "shop",
+     "local": [
+      115.1,
+      507
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 5.1,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6861080700",
+   "pois": [
+    {
+     "id": "osm:node:6861080700",
+     "name": "秀記香腸店",
+     "kind": "shop",
+     "local": [
+      284.8,
+      773.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 17.2,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6909060467",
+   "pois": [
+    {
+     "id": "osm:node:6909060467",
+     "name": "海龜的故事",
+     "kind": "shop",
+     "local": [
+      343.2,
+      773.2
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 32.4,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "seven-eleven-zhongzheng",
+   "pois": [
+    {
+     "id": "osm:node:2406907443",
+     "name": "7-Eleven",
+     "kind": "shop",
+     "local": [
+      335.7,
+      793.2
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 32.2,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [
+    "t13"
+   ],
+   "difficulty": 1,
+   "status": "waiting-photo",
+   "assets": [],
+   "note": "街景只拍到路口立牌，沒有拍到店面"
+  }
+ ]
+}

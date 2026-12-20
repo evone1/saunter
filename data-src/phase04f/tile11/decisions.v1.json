@@ -1,0 +1,133 @@
+{
+ "schemaVersion": 1,
+ "tileId": "3826-E186000-N2472000",
+ "tileNumber": 11,
+ "tileName": "白沙港埠",
+ "note": "Hand-made planning decisions. The inventory table is generated from this file, the POI catalogue, the photo list and the unit records. Owner: Claude Code.",
+ "ownerByKind": {
+  "heritage": "claude",
+  "harbor": "claude",
+  "nature": "claude",
+  "lodging": "claude",
+  "food": "copilot",
+  "cafe": "claude",
+  "shop": "copilot"
+ },
+ "ownerOverrides": {
+  "copilot": [
+   "osm:node:6821273694",
+   "osm:node:6821273696",
+   "osm:node:6821286243",
+   "osm:node:6315733075"
+  ],
+  "claude": []
+ },
+ "poiUnits": {
+  "osm:node:5283600323": "zhou-taitai",
+  "osm:way:1211216875": "zhou-taitai",
+  "osm:node:6261815959": "foxin-veg",
+  "osm:way:1211216874": "foxin-veg",
+  "port": "ferry-pier",
+  "osm:node:14351260201": "ferry-pier",
+  "osm:node:14356152101": "ferry-pier",
+  "osm:node:5287570319": "harbour-terminal",
+  "osm:way:727901180": "chenghuang-temple",
+  "osm:node:7262704177": "chenghuang-temple",
+  "osm:node:11240351252": "scooter-rental-727901151",
+  "osm:node:11240351253": "scooter-rental-727901151",
+  "rock": "vase-rock",
+  "osm:node:2406736044": "lingshan-temple",
+  "osm:way:727901183": "fuquan-temple",
+  "osm:way:727904408": "shuixian-temple",
+  "osm:way:680988927": "chilong-temple",
+  "osm:node:6821273697": "bailonggong-hotel",
+  "osm:node:6315733080": "su-inn",
+  "osm:node:2406907443": "seven-eleven-zhongzheng",
+  "osm:node:6320091956": "seven-eleven-west",
+  "osm:node:6315733076": "blue-whale-boat",
+  "osm:node:6315733079": "glass-boat"
+ },
+ "units": {
+  "vase-rock": {
+   "method": "landmark",
+   "difficulty": 5,
+   "status": "accepted",
+   "assets": [
+    "p04f-vase-rock"
+   ],
+   "note": "V2 已驗收（2026-12-20），不重做"
+  },
+  "lingshan-temple": {
+   "method": "landmark",
+   "difficulty": 5,
+   "status": "accepted",
+   "assets": [
+    "p04f-lingshan-main",
+    "p04f-lingshan-lingxiao",
+    "p04f-lingshan-grounds"
+   ],
+   "note": "V2 已驗收（2026-12-20），不重做"
+  },
+  "fuquan-temple": {
+   "method": "temple",
+   "difficulty": 4,
+   "images": "front",
+   "note": "正面照清楚；側面與背面為推估"
+  },
+  "shuixian-temple": {
+   "method": "temple",
+   "difficulty": 4,
+   "images": "front",
+   "note": "正面照清楚；側面與背面為推估"
+  },
+  "chilong-temple": {
+   "method": "temple",
+   "difficulty": 5,
+   "images": "front",
+   "note": "正面照為廣角；鐘鼓樓、側面與背面為推估"
+  },
+  "chenghuang-temple": {
+   "method": "temple",
+   "difficulty": 4,
+   "note": "先前列出的 208 m² 足印與節點重疊，主體是哪一棟需照片確認"
+  },
+  "harbour-terminal": {
+   "method": "harbour",
+   "difficulty": 5,
+   "images": "partial",
+   "note": "2016 年與觀光署照片可見彩色拱架；POI 為建物內的免稅商店",
+   "owner": "copilot"
+  },
+  "ferry-pier": {
+   "method": "harbour",
+   "difficulty": 4,
+   "images": "partial",
+   "note": "碼頭候船棚與護欄；兩個 Tungliu 點位同屬碼頭，現場用途需確認"
+  },
+  "blue-whale-boat": {
+   "method": "vessel",
+   "difficulty": 2,
+   "note": "船舶會移動，只放在點位旁"
+  },
+  "glass-boat": {
+   "method": "vessel",
+   "difficulty": 2,
+   "note": "船舶會移動，只放在點位旁"
+  },
+  "bailonggong-hotel": {
+   "images": "partial",
+   "difficulty": 3,
+   "owner": "copilot",
+   "note": "港邊全景拍到白底紅線高樓，直式招牌只讀得出結尾「旅館」；身分很可能但未確認"
+  },
+  "su-inn": {
+   "images": "partial",
+   "difficulty": 3,
+   "owner": "copilot",
+   "note": "只拍到高樓層與屋頂招牌「蘇宅」；一樓與正面沒有照片"
+  },
+  "seven-eleven-zhongzheng": {
+   "note": "街景只拍到路口立牌，沒有拍到店面"
+  }
+ }
+}

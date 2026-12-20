@@ -1,0 +1,309 @@
+{
+ "schemaVersion": 1,
+ "note": "Photos opened for tile 11. The files stay outside the repository; `use`: model-input (may shape a model), reference (context only), unidentified (place not matched to a POI, never used). `shows` lists unit ids.",
+ "photos": [
+  {
+   "id": "t01",
+   "title": "小琉球福泉宮.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E7%90%89%E7%90%83%E7%A6%8F%E6%B3%89%E5%AE%AE.jpg",
+   "author": "Koala0090",
+   "licence": "CC-BY-SA-4.0",
+   "date": "2022-03-09",
+   "size": [
+    4000,
+    3000
+   ],
+   "sha256": "58b25d7377bda2ed22f3e631d15389be22fad463fb7746bd4807bef296e761e8",
+   "privacy": "cropped",
+   "use": "model-input",
+   "shows": [
+    "fuquan-temple"
+   ]
+  },
+  {
+   "id": "t02",
+   "title": "小琉球水仙宮.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:小琉球水仙宮.jpg",
+   "author": "Takada63",
+   "licence": "CC-BY-SA-4.0",
+   "date": "2020-11-29",
+   "size": [
+    1686,
+    1259
+   ],
+   "sha256": "21cb3fe29e23aa1594869b649d06527b202f5289ca0fbd3619292540250831eb",
+   "privacy": "not-applicable",
+   "use": "model-input",
+   "shows": [
+    "shuixian-temple"
+   ]
+  },
+  {
+   "id": "t03",
+   "title": "Xiaoliuqiu Narcissus Palace - Pingtung Country,Taiwan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Xiaoliuqiu_Narcissus_Palace_-_Pingtung_Country,Taiwan.jpg",
+   "author": "Chiou YuChun",
+   "licence": "CC-BY-SA-4.0",
+   "date": "2021-12-11",
+   "size": [
+    1108,
+    1478
+   ],
+   "sha256": "5b892c7807b7508882b232a317d7acd4f08ff7de1e47f61ca8b38b49b3a64bff",
+   "privacy": "not-applicable",
+   "use": "model-input",
+   "shows": [
+    "shuixian-temple"
+   ]
+  },
+  {
+   "id": "t04",
+   "title": "小琉球池隆宮.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:小琉球池隆宮.jpg",
+   "author": "Takada63",
+   "licence": "CC-BY-SA-4.0",
+   "date": "2019-12-05",
+   "size": [
+    4752,
+    3168
+   ],
+   "sha256": "b98cbfde8c4cbf12dbba3eaaedd46afc9f2931370526011417abe2076acf7f7a",
+   "privacy": "not-applicable",
+   "use": "model-input",
+   "shows": [
+    "chilong-temple"
+   ]
+  },
+  {
+   "id": "t05",
+   "title": "停在白沙尾觀光港的泰富3號.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%81%9C%E5%9C%A8%E7%99%BD%E6%B2%99%E5%B0%BE%E8%A7%80%E5%85%89%E6%B8%AF%E7%9A%84%E6%B3%B0%E5%AF%8C3%E8%99%9F.jpg",
+   "author": "Outlookxp",
+   "licence": "CC-BY-SA-4.0",
+   "date": "2016-08-07",
+   "size": [
+    3264,
+    2171
+   ],
+   "sha256": "a65543725775a7b3b57d7b172d01c874a510e5d1c1bd4126a65370f19f67a4db",
+   "privacy": "not-applicable",
+   "use": "model-input",
+   "shows": [
+    "harbour-terminal"
+   ]
+  },
+  {
+   "id": "t06",
+   "title": "白沙觀光港 0",
+   "page": "https://data.gov.tw/dataset/7777",
+   "author": "交通部觀光署（觀光資訊資料庫）",
+   "licence": "OGDL-Taiwan-1.0",
+   "date": "unknown",
+   "size": [
+    500,
+    333
+   ],
+   "sha256": "d671ccf8c60b36c1ebc39f569196ce77e980372420040146c0ebd3c699ebe942",
+   "privacy": "not-applicable",
+   "use": "model-input",
+   "shows": [
+    "harbour-terminal"
+   ]
+  },
+  {
+   "id": "t07",
+   "title": "小琉球白沙尾港.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E7%90%89%E7%90%83%E7%99%BD%E6%B2%99%E5%B0%BE%E6%B8%AF.jpg",
+   "author": "Outlookxp",
+   "licence": "CC-BY-SA-4.0",
+   "date": "2016-08-07",
+   "size": [
+    3264,
+    2448
+   ],
+   "sha256": "f44d1a166fd1fc7eeab841d028d851ac5a6e8807ea14f83b0f5af81a9ccb3918",
+   "privacy": "not-applicable",
+   "use": "reference",
+   "shows": [
+    "ferry-pier"
+   ]
+  },
+  {
+   "id": "t08",
+   "title": "停在白沙尾觀光港的東昇11號.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%81%9C%E5%9C%A8%E7%99%BD%E6%B2%99%E5%B0%BE%E8%A7%80%E5%85%89%E6%B8%AF%E7%9A%84%E6%9D%B1%E6%98%8711%E8%99%9F.jpg",
+   "author": "Outlookxp",
+   "licence": "CC-BY-SA-4.0",
+   "date": "2016-08-07",
+   "size": [
+    3264,
+    2231
+   ],
+   "sha256": "0de86ae98b354df6746c0beff411b0daec4fc44ca79bcc7e7824a22faf07f947",
+   "privacy": "cropped",
+   "use": "model-input",
+   "shows": [
+    "ferry-pier"
+   ]
+  },
+  {
+   "id": "t09",
+   "title": "48296619876",
+   "page": "https://www.flickr.com/photos/83468718@N06/48296619876",
+   "author": "Rutger van der Maar",
+   "licence": "CC-BY-2.0",
+   "date": "2014-08-23",
+   "size": [
+    1024,
+    707
+   ],
+   "sha256": "5bab51087fb60fed5b344d11c1dbdab1d18e29452a1471bdf172903be072a1bc",
+   "privacy": "not-applicable",
+   "use": "model-input",
+   "shows": [
+    "bailonggong-hotel",
+    "su-inn",
+    "fuquan-temple"
+   ]
+  },
+  {
+   "id": "t10",
+   "title": "48296727807",
+   "page": "https://www.flickr.com/photos/83468718@N06/48296727807",
+   "author": "Rutger van der Maar",
+   "licence": "CC-BY-2.0",
+   "date": "2014-08-23",
+   "size": [
+    1024,
+    709
+   ],
+   "sha256": "5ba853920d591c1f49bc277d98f07a52360bf37605882ccff5e2406b5073ec10",
+   "privacy": "not-applicable",
+   "use": "model-input",
+   "shows": [
+    "bailonggong-hotel",
+    "su-inn",
+    "fuquan-temple"
+   ]
+  },
+  {
+   "id": "t11",
+   "title": "48293997152",
+   "page": "https://www.flickr.com/photos/83468718@N06/48293997152",
+   "author": "Rutger van der Maar",
+   "licence": "CC-BY-2.0",
+   "date": "2014-08-23",
+   "size": [
+    1024,
+    738
+   ],
+   "sha256": "14fb5fb1515b62b208c5acbab60e5f7ba908dea04d04567e22a56144aabdf98c",
+   "privacy": "cropped",
+   "use": "model-input",
+   "shows": [
+    "bailonggong-hotel",
+    "ferry-pier"
+   ]
+  },
+  {
+   "id": "t12",
+   "title": "蘇宅旅店 2",
+   "page": "https://data.gov.tw/dataset/7780",
+   "author": "交通部觀光署（觀光資訊資料庫）",
+   "licence": "OGDL-Taiwan-1.0",
+   "date": "unknown",
+   "size": [
+    639,
+    479
+   ],
+   "sha256": "3d203e726891e88be036a703c55949cf5c0c3b24e56e7473721b834189bdd293",
+   "privacy": "not-applicable",
+   "use": "reference",
+   "shows": [
+    "su-inn"
+   ]
+  },
+  {
+   "id": "t13",
+   "title": "Street View of Zhongzheng Road, Lamay Island.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Street_View_of_Zhongzheng_Road,_Lamay_Island.JPG",
+   "author": "Taiwania Justo",
+   "licence": "CC-BY-SA-4.0",
+   "date": "2015-10-09",
+   "size": [
+    6016,
+    4000
+   ],
+   "sha256": "ebdb16973b596dc072dfdc03eef79b504001712ce748b455de45bbb9a87e3ec3",
+   "privacy": "cropped",
+   "use": "reference",
+   "shows": [
+    "seven-eleven-zhongzheng"
+   ]
+  },
+  {
+   "id": "t14",
+   "title": "20263697351",
+   "page": "https://www.flickr.com/photos/126082626@N04/20263697351",
+   "author": "cowmei24",
+   "licence": "CC-BY-SA-2.0",
+   "date": "2015-08-01",
+   "size": [
+    1024,
+    768
+   ],
+   "sha256": "c5d65a573a49b2961d44397504ba1ee85d1f8b66fa15e193d0c8c168cc4c2c66",
+   "privacy": "not-applicable",
+   "use": "unidentified",
+   "shows": []
+  },
+  {
+   "id": "t15",
+   "title": "26331236010",
+   "page": "https://www.flickr.com/photos/33039598@N08/26331236010",
+   "author": "ddio.tw",
+   "licence": "CC-BY-SA-2.0",
+   "date": "2016-04-24",
+   "size": [
+    1024,
+    427
+   ],
+   "sha256": "c89e629c5a5c0aedd29c0716b4019b49915d4f2f86bb3e7aa2558d0df8819259",
+   "privacy": "not-applicable",
+   "use": "unidentified",
+   "shows": []
+  },
+  {
+   "id": "t16",
+   "title": "Street View of Lamay Island.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Street_View_of_Lamay_Island.JPG",
+   "author": "Taiwania Justo",
+   "licence": "CC-BY-SA-4.0",
+   "date": "2015-10-09",
+   "size": [
+    6016,
+    4000
+   ],
+   "sha256": "f22f8e669d2caaf65971ba2f421af0127ce4c67fa376cfa6cbc55a5ccfef1227",
+   "privacy": "cropped",
+   "use": "unidentified",
+   "shows": []
+  },
+  {
+   "id": "t17",
+   "title": "Snorkelling People in Lamay Island 01.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Snorkelling_People_in_Lamay_Island_01.JPG",
+   "author": "Taiwania Justo",
+   "licence": "CC-BY-SA-4.0",
+   "date": "2015-10-09",
+   "size": [
+    6016,
+    4000
+   ],
+   "sha256": "c71aaa9eeba3a1b03ae559276d2ea7fca7717edf1c7c1b79fd904bf810d88ff1",
+   "privacy": "cropped",
+   "use": "unidentified",
+   "shows": []
+  }
+ ]
+}
