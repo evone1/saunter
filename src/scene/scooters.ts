@@ -50,7 +50,7 @@ function pose(v:Vrm,b:Bike,dt:number){
    foot.quaternion.copy(foot.parent!.getWorldQuaternion(new Q()).invert().multiply(parent.getWorldQuaternion(new Q())))
    reach(bone(`${side}UpperArm`),bone(`${side}LowerArm`),bone(`${side}Hand`),at(b,'Grip'+suffix).add(pole(0,.025,-.065)),pole(.55,-1,-.3))
  }
- v.update(dt)
+ v.update(Math.min(dt,1/30))
 }
 function release(root:T.Object3D){
  const materials=new Set<T.Material>(),geometries=new Set<T.BufferGeometry>()
@@ -65,6 +65,7 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
  blocked:(point:number[])=>string,spawnYaw:number,height:(x:number,z:number)=>number,stateOf:(id:string)=>string|undefined,surface:(x:number,z:number)=>number){
  const bikes:Bike[]=[],models:T.Group[]=[],abort=new AbortController()
  let riding:Bike|undefined,speed=0,steer=0,roll=0,braking=false,backing=false
+ let blockedDirection=0,clock=0
  let message='',expires=0,time=0
  const group=new T.Group()
  group.name='05A • scooter fleet'
@@ -86,11 +87,14 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
    }
    return true
  }
- function ground(b:Bike,lean=0){
+ function ground(b:Bike,lean=0,dt=0){
    const h=(d:number)=>surface(b.x+d*Math.sin(b.yaw),b.z+d*Math.cos(b.yaw))
    const f=h(.64),r=h(-.636)
-   b.root.position.set(b.x,(f+r)/2,b.z)
-   b.root.rotation.set(-Math.atan2(f-r,1.276),b.yaw,lean,'YXZ')
+   const y=(f+r)/2,pitch=-Math.atan2(f-r,1.276)
+   // Only filter the visual suspension. Collision probes always use terrain coordinates.
+   const rideY=dt?clamp(T.MathUtils.damp(b.root.position.y,y,32,dt),y-.035,y+.035):y
+   b.root.position.set(b.x,rideY,b.z)
+   b.root.rotation.set(dt?T.MathUtils.damp(b.root.rotation.x,pitch,17,dt):pitch,b.yaw,lean,'YXZ')
  }
  function add(id:string,x:number,z:number,yaw:number){
    if(Math.hypot(x-player.position.x,z-player.position.z)<1.4||bikes.some(o=>Math.hypot(x-o.x,z-o.z)<7)||!clear(x,z,yaw))return false
@@ -178,6 +182,8 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
        if(blocked([x,-z])||Math.abs(height(x,z)-player.position.y)>.6){say('請從車側靠近');return false}
      }
      swap(b,0);riding=b;expires=0
+     player.position.copy(b.root.position);player.quaternion.copy(b.root.quaternion)
+     pose(vrm,b,0);vrm.springBoneManager?.reset()
      return true
    }
    if(Math.abs(speed)>.05){say('請先按住空白鍵停車');return false}
@@ -189,7 +195,7 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
      riding=undefined;speed=steer=roll=0;braking=false
      ground(b);animateParts(b)
      player.position.set(x,height(x,z),z);player.rotation.set(0,b.yaw,0)
-     vrm.scene.position.set(0,0,0);vrm.humanoid.resetNormalizedPose();vrm.update(0)
+     vrm.scene.position.set(0,0,0);vrm.humanoid.resetNormalizedPose();vrm.update(0);vrm.springBoneManager?.reset()
      say('已停車');return true
    }
    say('兩側空間不足，請換個位置');return false
@@ -214,23 +220,33 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
    }
    const b=riding
    if(b&&walk){
-     const goal=paused||braking||forward<0?0:backing?-1.35:forward>0?10:0
-     const accel=braking?10:forward<0?6:backing?2.2:forward>0?3.5:1.6
-     speed=paused?0:speed+clamp(goal-speed,-accel*dt,accel*dt)
-     steer=T.MathUtils.damp(steer,-side*.52/(1+Math.abs(speed)*.16),9,dt)
-     const steps=Math.max(1,Math.ceil(Math.abs(speed)*dt/.13))
-     for(let i=0;i<steps;i++){
-       const d=speed*dt/steps,yaw=b.yaw+d*Math.tan(steer)/1.276
-       const x=b.x+d*Math.sin(yaw),z=b.z+d*Math.cos(yaw)
-       if(d&&!clear(x,z,yaw,b)){
-         speed=0
-         say(d>0?'前方受阻 · 按住 X 倒車':'後方受阻')
-         break
+     const wanted=paused||braking||forward<0?0:backing?-1.35:forward>0?10:0
+     if(Math.sign(wanted)!==blockedDirection)blockedDirection=0
+     const goal=blockedDirection?0:wanted
+     clock=Math.min(clock+dt,.1)
+     while(clock>=1/120){
+       const step=1/120
+       clock-=step
+       const accel=braking?10:forward<0?6:backing?2.2:forward>0?3.5:1.6
+       speed=paused?0:speed+clamp(goal-speed,-accel*step,accel*step)
+       steer=T.MathUtils.damp(steer,-side*.52/(1+Math.abs(speed)*.16),9,step)
+       const steps=Math.max(1,Math.ceil(Math.abs(speed)*step/.13))
+       for(let i=0;i<steps;i++){
+         const d=speed*step/steps,yaw=b.yaw+d*Math.tan(steer)/1.276
+         const x=b.x+d*Math.sin(yaw),z=b.z+d*Math.cos(yaw)
+         if(d&&!clear(x,z,yaw,b)){
+           blockedDirection=Math.sign(d)
+           speed=0
+           clock=0
+           say(d>0?'前方受阻 · 按住 X 倒車':'後方受阻')
+           break
+         }
+         b.x=x;b.z=z;b.yaw=yaw;b.spin=(b.spin+d/.248)%(Math.PI*2)
        }
-       b.x=x;b.z=z;b.yaw=yaw;b.spin=(b.spin+d/.248)%(Math.PI*2)
+       const target=-clamp(speed*speed*Math.tan(steer)/25,-.32,.32)
+       roll+=clamp(T.MathUtils.damp(roll,target,7,step)-roll,-step*1.05,step*1.05)
      }
-     roll=T.MathUtils.damp(roll,-clamp(speed*speed*Math.tan(steer)/25,-.32,.32),7,dt)
-     ground(b,roll);animateParts(b)
+     ground(b,roll,dt);animateParts(b)
      player.position.copy(b.root.position);player.quaternion.copy(b.root.quaternion)
      pose(vrm,b,dt)
    }
@@ -244,7 +260,7 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
    group.clear();models.forEach(release);models.length=0;bikes.length=0;riding=undefined
  }
  return {update,dispose,toggle,bikes,parkedAt,get riding(){return riding},brake:(v:boolean)=>{braking=v},reverse:(v:boolean)=>{backing=v},
-   stop:()=>{speed=0;braking=backing=false},getState:()=>({version:1,tileId:'3826-E186000-N2472000',mode:riding?'scooter':'walk',
+   stop:()=>{speed=clock=blockedDirection=0;braking=backing=false},getState:()=>({version:1,tileId:'3826-E186000-N2472000',mode:riding?'scooter':'walk',
      east:player.position.x,north:-player.position.z,headingRad:(Math.PI-(riding?.yaw??player.rotation.y)+Math.PI*2)%(Math.PI*2),
      speedMps:speed,vehicleId:riding?.id??null})}
 }
