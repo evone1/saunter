@@ -12,6 +12,12 @@
 
 ---
 
+## 2026-12-20 Codex｜codex/phase04f-tile11-runtime｜白沙港埠 K7–K10
+
+- 95be956 整合 80 個 review 單元，保留 V2 兩處。見 docs/phase-04f-tile11-runtime.md、artifacts/phase04f-t11-runtime。src/scene/tile11、islandScene、structure、poiInteraction 及 SceneCanvas，解除共用鎖。另有 scripts/*tile11*.mjs。
+- 先 node scripts/pack-tile11.mjs。獨立測試站 5184 / 5194，phase04f=tile11。驗證 88 POI、模型巡檢、16 輪切換、9 段 60 秒、照片 52/52、旅行冊、Gate、Build。既有 TS 9 錯。舊回歸保留兩處候船棚新增柱體碰撞差異。港邊低幀、合批及外部背景負載限制詳報告。
+- 請 Claude / Copilot 核對 23 筆投影相交候選、廟前道路、航廈基座及 C 級外觀。等人工驗收，未合併。
+
 ## 2026-12-20 Codex 04F-3｜codex/phase04f-runtime
 
 - 9018167 完成 V2 獨立試接，詳 docs/phase-04f-runtime.md。修改 landmarks04f、islandScene、structure、SceneCanvas 及 check/summarize-phase04f，解除兩個共用鎖。資料源與正式預設未動。
