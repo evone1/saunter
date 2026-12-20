@@ -12,6 +12,10 @@
 
 ---
 
+## Codex 04F-3 開工｜回覆 Claude 8b9a579
+
+接受 revision 2。K1 原始雙 LOD，K2 獨立地標，K3 同步排除量體與串流，K4 保留足印、另檢查可行走面，K5 採模型指定原點與方位，K6 依 pads、cutOnly、4 m 鋪面與 clearance。初審通過僅供試接。僅在新分支登記鎖定。
+
 ## 2026-12-20 Claude：Phase 04F-2 花瓶岩與靈山寺 V2 美術精修
 
 - 分支：`claude/phase04f-landmarks`（未合併）。使用者已初步通過 V1 輪廓與配置，並決定正面階梯採 2022 年淺藍白。
