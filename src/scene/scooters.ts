@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {batchScooter} from './scooterBatches'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import type {Traveler} from '../data/characters/vrmTraveler'
 
@@ -152,6 +153,7 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
      if(!res.ok)throw Error('Scooter '+res.status)
      const {scene}=await new GLTFLoader().parseAsync(await res.arrayBuffer(),'')
      if(abort.signal.aborted){release(scene);return}
+     batchScooter(scene,i===1)
      scene.traverse(o=>{if(o instanceof T.Mesh){o.castShadow=true;o.receiveShadow=true}})
      models[i]=scene
    }

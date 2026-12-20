@@ -1,0 +1,34 @@
+[
+  {
+    "lod": 0,
+    "delta": 0,
+    "before": 36,
+    "after": 30,
+    "triangles": 9942,
+    "max": 3.332000965185822e-8
+  },
+  {
+    "lod": 0,
+    "delta": 0.4,
+    "before": 36,
+    "after": 30,
+    "triangles": 9942,
+    "max": 3.332000972319028e-8
+  },
+  {
+    "lod": 0,
+    "delta": -0.8,
+    "before": 36,
+    "after": 30,
+    "triangles": 9942,
+    "max": 3.332000966679029e-8
+  },
+  {
+    "lod": 1,
+    "delta": 0,
+    "before": 30,
+    "after": 13,
+    "triangles": 2472,
+    "max": 5.934117257028228e-8
+  }
+]
