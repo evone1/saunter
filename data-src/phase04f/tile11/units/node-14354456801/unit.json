@@ -1,0 +1,92 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "node-14354456801",
+  "owner": "copilot",
+  "level": "C",
+  "status": "review",
+  "photos": [],
+  "frame": {
+    "position": [
+      126.63,
+      510.71
+    ],
+    "heightM": 14.52,
+    "bearingDeg": 105.3
+  },
+  "replacesBuildings": [],
+  "basic": {
+    "kind": "food",
+    "ring": [
+      [
+        2.4,
+        0
+      ],
+      [
+        -2.4,
+        0
+      ],
+      [
+        -2.4,
+        -8
+      ],
+      [
+        2.4,
+        -8
+      ]
+    ],
+    "party": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "floors": 2,
+    "groundFloorM": 3.6,
+    "floorM": 3.1,
+    "foundationM": 0.4,
+    "groundAboveM": 0.52,
+    "wall": "beige",
+    "awning": "awningblue",
+    "style": 0,
+    "seed": 15202
+  },
+  "measures": {
+    "outline": {
+      "evidence": "regional-template",
+      "note": "No footprint in the map. Size from a template; stands at the nearest road, 2.0 m from the POI point"
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "side nearest to a road"
+    },
+    "floors": {
+      "evidence": "regional-template"
+    }
+  },
+  "confirmed": [],
+  "estimated": [
+    "The whole appearance: no usable photo of this place exists",
+    "number of floors, heights, openings, colours, balconies, awning and roof equipment",
+    "facing direction",
+    "position, size and shape of the building"
+  ],
+  "unknown": [
+    "Real appearance",
+    "Shop sign: left blank",
+    "Exact building identity or placement is uncertain; this is a generic level C placeholder, not a verified depiction of the named business."
+  ],
+  "assets": [
+    "p04f-t11-node-14354456801"
+  ],
+  "textures": [
+    "brush",
+    "wall"
+  ],
+  "lodClass": "building",
+  "agent": {
+    "name": "GitHub Copilot",
+    "model": "Copilot SDK (runtime model unspecified)"
+  },
+  "date": "2026-12-20"
+}

@@ -9,14 +9,14 @@
   "units": 82,
   "poiStatus": {
    "accepted": 2,
-   "review": 57,
-   "building": 28,
+   "review": 67,
+   "building": 18,
    "ready": 1
   },
   "unitStatus": {
    "accepted": 2,
-   "review": 51,
-   "building": 28,
+   "review": 61,
+   "building": 18,
    "ready": 1
   },
   "levels": {
@@ -50,7 +50,7 @@
     "units": 50,
     "pois": 53,
     "points": 92,
-    "built": 21
+    "built": 31
    }
   }
  },
@@ -1363,6 +1363,44 @@
    "note": "只有鄰近足印，需確認是否同一棟"
   },
   {
+   "unit": "bailonggong-hotel",
+   "pois": [
+    {
+     "id": "osm:node:6821273697",
+     "name": "白龍宮旅館",
+     "kind": "lodging",
+     "local": [
+      475.4,
+      731
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 30,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "partial",
+   "photos": [
+    "t09",
+    "t10",
+    "t11",
+    "t19"
+   ],
+   "difficulty": 3,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-bailonggong-hotel"
+   ],
+   "note": "高解析全景 t19 可看到港邊旅宿整排立面；確認哪一棟是白龍宮旅館後升為 B 級，確認前先做 C 級"
+  },
+  {
    "unit": "node-6315733075",
    "pois": [
     {
@@ -1874,42 +1912,301 @@
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
-   "unit": "bailonggong-hotel",
+   "unit": "node-10777496102",
    "pois": [
     {
-     "id": "osm:node:6821273697",
-     "name": "白龍宮旅館",
-     "kind": "lodging",
+     "id": "osm:node:10777496102",
+     "name": "Hi Dessert",
+     "kind": "food",
      "local": [
-      475.4,
-      731
+      310.9,
+      618.6
      ],
      "footprint": {
       "relation": "none",
       "id": null,
-      "distanceM": 30,
+      "distanceM": 19,
       "areaM2": null
      }
     }
    ],
    "owner": "copilot",
-   "kind": "lodging",
-   "method": "building",
-   "images": "partial",
-   "photos": [
-    "t09",
-    "t10",
-    "t11",
-    "t19"
-   ],
-   "difficulty": 3,
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "building",
+   "status": "review",
    "assets": [
-    "p04f-t11-bailonggong-hotel"
+    "p04f-t11-node-10777496102"
    ],
-   "note": "高解析全景 t19 可看到港邊旅宿整排立面；確認哪一棟是白龍宮旅館後升為 B 級，確認前先做 C 級"
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-10777506229",
+   "pois": [
+    {
+     "id": "osm:node:10777506229",
+     "name": "A&Z Amazing Kitchen",
+     "kind": "food",
+     "local": [
+      303.8,
+      615.5
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 20.3,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-10777506229"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-10779352724",
+   "pois": [
+    {
+     "id": "osm:node:10779352724",
+     "name": "美式漢堡",
+     "kind": "food",
+     "local": [
+      367.5,
+      743.6
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 39.3,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-10779352724"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-10779353320",
+   "pois": [
+    {
+     "id": "osm:node:10779353320",
+     "name": "蜜仔琉部",
+     "kind": "food",
+     "local": [
+      365.9,
+      792.4
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 7.1,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-10779353320"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-14182890824",
+   "pois": [
+    {
+     "id": "osm:node:14182890824",
+     "name": "三媽臭臭鍋",
+     "kind": "food",
+     "local": [
+      121.6,
+      534.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 19,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-14182890824"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-14354456801",
+   "pois": [
+    {
+     "id": "osm:node:14354456801",
+     "name": "Seafood Fried Rice",
+     "kind": "food",
+     "local": [
+      120.8,
+      512.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 12.1,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-14354456801"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-4362231989",
+   "pois": [
+    {
+     "id": "osm:node:4362231989",
+     "name": "小蝌蚪",
+     "kind": "food",
+     "local": [
+      555.6,
+      669.6
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 15.9,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-4362231989"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-10777512732",
+   "pois": [
+    {
+     "id": "osm:node:10777512732",
+     "name": "Ole Ola",
+     "kind": "shop",
+     "local": [
+      365.4,
+      711.1
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 30.3,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-10777512732"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-12194506214",
+   "pois": [
+    {
+     "id": "osm:node:12194506214",
+     "name": "寶哥手作麻花捲",
+     "kind": "shop",
+     "local": [
+      608.2,
+      533.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 13.9,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-12194506214"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
    "unit": "su-inn",
@@ -2076,237 +2373,6 @@
     "p04f-t11-seven-eleven-west"
    ],
    "note": ""
-  },
-  {
-   "unit": "node-10777496102",
-   "pois": [
-    {
-     "id": "osm:node:10777496102",
-     "name": "Hi Dessert",
-     "kind": "food",
-     "local": [
-      310.9,
-      618.6
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 19,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-10777496102"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-10777506229",
-   "pois": [
-    {
-     "id": "osm:node:10777506229",
-     "name": "A&Z Amazing Kitchen",
-     "kind": "food",
-     "local": [
-      303.8,
-      615.5
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 20.3,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-10777506229"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-10779352724",
-   "pois": [
-    {
-     "id": "osm:node:10779352724",
-     "name": "美式漢堡",
-     "kind": "food",
-     "local": [
-      367.5,
-      743.6
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 39.3,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-10779352724"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-10779353320",
-   "pois": [
-    {
-     "id": "osm:node:10779353320",
-     "name": "蜜仔琉部",
-     "kind": "food",
-     "local": [
-      365.9,
-      792.4
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 7.1,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-10779353320"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-14182890824",
-   "pois": [
-    {
-     "id": "osm:node:14182890824",
-     "name": "三媽臭臭鍋",
-     "kind": "food",
-     "local": [
-      121.6,
-      534.3
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 19,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-14182890824"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-14354456801",
-   "pois": [
-    {
-     "id": "osm:node:14354456801",
-     "name": "Seafood Fried Rice",
-     "kind": "food",
-     "local": [
-      120.8,
-      512.3
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 12.1,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-14354456801"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-4362231989",
-   "pois": [
-    {
-     "id": "osm:node:4362231989",
-     "name": "小蝌蚪",
-     "kind": "food",
-     "local": [
-      555.6,
-      669.6
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 15.9,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-4362231989"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
    "unit": "node-4362299289",
@@ -2536,72 +2602,6 @@
    "status": "building",
    "assets": [
     "p04f-t11-node-7899135685"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-10777512732",
-   "pois": [
-    {
-     "id": "osm:node:10777512732",
-     "name": "Ole Ola",
-     "kind": "shop",
-     "local": [
-      365.4,
-      711.1
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 30.3,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "shop",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-10777512732"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-12194506214",
-   "pois": [
-    {
-     "id": "osm:node:12194506214",
-     "name": "寶哥手作麻花捲",
-     "kind": "shop",
-     "local": [
-      608.2,
-      533.8
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 13.9,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "shop",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-12194506214"
    ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
