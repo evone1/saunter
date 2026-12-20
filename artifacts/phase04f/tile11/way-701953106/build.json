@@ -1,0 +1,35 @@
+{
+ "unit": "way-701953106",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-way-701953106",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-way-701953106-lod0.glb",
+     "bytes": 603628,
+     "sha256": "996561c926881b1e6eb3c7eab279bc95c95837419bbb5c9f27086e44f2d7d2ba",
+     "triangles": 5778,
+     "draws": 2
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-way-701953106-lod1.glb",
+     "bytes": 58092,
+     "sha256": "a37fcf339aed055dbf8940e4a613e3afc53d37efb5e2dfa0bd40a8256128f342",
+     "triangles": 574,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    0.063,
+    -13.97,
+    -0.43
+   ],
+   "boundsM": [
+    14.856,
+    15.85,
+    29.76
+   ]
+  }
+ ]
+}

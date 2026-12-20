@@ -304,6 +304,85 @@
    "privacy": "cropped",
    "use": "unidentified",
    "shows": []
+  },
+  {
+   "id": "t18",
+   "title": "Sanmin Street Liuqiu.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sanmin_Street_Liuqiu.jpg",
+   "author": "Philipxd",
+   "licence": "CC-BY-SA-4.0",
+   "date": "2014-10-17",
+   "size": [
+    800,
+    533
+   ],
+   "sha256": "85fc7f77cce9f7f2a767e8f9d53e1868417d7d689c1b66259ac8bcaa3da9e8be",
+   "privacy": "cropped",
+   "use": "model-input",
+   "shows": [
+    "node-6824090558"
+   ]
+  },
+  {
+   "id": "t19",
+   "title": "Xiao Liuqiu island.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Xiao_Liuqiu_island.jpg",
+   "author": "Rutger van der Maar",
+   "licence": "CC-BY-2.0",
+   "date": "2014-08-23",
+   "size": [
+    2048,
+    1417
+   ],
+   "sha256": "f02d873a090baef8a58780affd158143c15bb8578b4b47b52f88119fbd09b4ae",
+   "privacy": "not-applicable",
+   "use": "model-input",
+   "shows": [
+    "bailonggong-hotel",
+    "su-inn"
+   ]
+  }
+ ],
+ "searched": [
+  {
+   "source": "Wikimedia Commons, 25 queries including video",
+   "date": "2026-12-20",
+   "result": "2 new usable photos (t18, t19); no video of the island"
+  },
+  {
+   "source": "Tourism Administration open media portal (media.taiwan.net.tw, OGDL-Taiwan-1.0)",
+   "date": "2026-12-20",
+   "result": "30 photo and leaflet items read by title and caption: lighthouse, Vase Rock, Biyun Temple, beaches, visitor centre; none shows an open POI of tile 11. Two videos are limited to tourism promotion and were not used"
+  },
+  {
+   "source": "Dapeng Bay National Scenic Area website",
+   "date": "2026-12-20",
+   "result": "written consent required for images; not used"
+  },
+  {
+   "source": "National Cultural Memory Bank (tcmb.culture.tw)",
+   "date": "2026-12-20",
+   "result": "licences differ per item; the search page returned no readable results without a browser and the API needs a key with a fixed IP; not completed"
+  },
+  {
+   "source": "Flickr search pages",
+   "date": "2026-12-20",
+   "result": "not read, robots.txt disallows /search; Flickr photos were searched through Openverse only"
+  },
+  {
+   "source": "Sketchfab",
+   "date": "2026-12-20",
+   "result": "2 dive-site scans of the island, no building"
+  },
+  {
+   "source": "NLSC map services",
+   "date": "2026-12-20",
+   "result": "open map layers stop at 1:18,000; the building outline layer is not marked as open data; not used"
+  },
+  {
+   "source": "Photos of other branches of chain stores",
+   "date": "2026-12-20",
+   "result": "exist on Commons but do not show the local shop; not used as evidence"
   }
  ]
 }

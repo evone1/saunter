@@ -1,0 +1,63 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "ferry-pier",
+  "owner": "claude",
+  "level": "B",
+  "status": "review",
+  "photos": [
+    "t08",
+    "t11"
+  ],
+  "frame": {
+    "position": [
+      605.2,
+      720.06
+    ],
+    "heightM": 0.9,
+    "bearingDeg": 304.8
+  },
+  "replacesBuildings": [],
+  "measures": {
+    "position": {
+      "evidence": "data-inferred",
+      "note": "quay in front of the terminal; photo t05 shows a canopy there. The canopy in t08 may stand on another quay"
+    },
+    "size": {
+      "evidence": "ai-estimated",
+      "note": "only edges are visible"
+    }
+  },
+  "confirmed": [
+    "Blue steel posts with raised heads above the roof",
+    "Blue roof edge with a ribbed grey sheet roof and visible beams",
+    "Dark mushroom bollards and tyre fenders at the quay edge",
+    "Light railing behind the shelter"
+  ],
+  "estimated": [
+    "position along the quay",
+    "length, width, height and number of posts",
+    "roof slope",
+    "benches",
+    "underside layout outside the photo"
+  ],
+  "unknown": [
+    "Present condition (photos from 2014 and 2016)",
+    "Notice boards: left blank on purpose"
+  ],
+  "assets": [
+    "p04f-t11-ferry-pier"
+  ],
+  "textures": [
+    "brush"
+  ],
+  "placementNotes": [
+    "Ground under the shelter falls from 1.4 m to 0.2 m; the posts reach 1.2 m below the origin"
+  ],
+  "lodClass": "building",
+  "agent": {
+    "name": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-20"
+}

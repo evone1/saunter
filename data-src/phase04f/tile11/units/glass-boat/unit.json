@@ -1,0 +1,50 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "glass-boat",
+  "owner": "claude",
+  "level": "C",
+  "status": "review",
+  "photos": [],
+  "frame": {
+    "position": [
+      682.8,
+      620.4
+    ],
+    "heightM": -0.24,
+    "bearingDeg": 304.7
+  },
+  "replacesBuildings": [],
+  "measures": {
+    "position": {
+      "evidence": "data-inferred",
+      "note": "moored at the quay next to the POI point; the real boat moves"
+    },
+    "size": {
+      "evidence": "regional-template"
+    }
+  },
+  "confirmed": [],
+  "estimated": [
+    "The whole appearance: no usable photo of this boat exists",
+    "type (glass-bottom boat) read from the POI name",
+    "size, colours, cabin and deck layout",
+    "mooring position and heading"
+  ],
+  "unknown": [
+    "Real appearance",
+    "Plaque, names and logos: left blank on purpose"
+  ],
+  "assets": [
+    "p04f-t11-glass-boat"
+  ],
+  "textures": [
+    "brush"
+  ],
+  "lodClass": "building",
+  "agent": {
+    "name": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-20"
+}

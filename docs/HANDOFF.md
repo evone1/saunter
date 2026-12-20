@@ -12,6 +12,18 @@
 
 ---
 
+## 2026-12-20 Claude：圖幅 11 第二批，其餘 27 個單元與 C 級共用工具（待驗收）
+
+- 分支：`claude/phase04f-tile11`，未合併。**未修改 `src/`、GIS、DEM 或正式 Manifest**，模型尚未接入網站。
+- 規則變更（使用者決定）：缺照片不再阻擋製作，改用 A／B／C 等級，見[規劃](phase-04f-3-tile11-plan.md) §1。**C 級外觀全部為推估，不可稱為實景重建。**
+- 新增模型：碼頭候船棚（B）、城隍廟、藍鯨號、玻璃船、15 家旅宿、8 家咖啡與飲料店（C）。[總覽圖](../artifacts/phase04f/tile11/overview-batch2.jpg)；結果與限制見規劃 §7.2。
+- 新增共用工具：`basic-specs.mjs`（由 GIS 產生規格）、`basic_units.py`（建模）。`inventory.mjs`、`check-units.mjs`、`make-record.mjs` 支援等級；清單新增 `basicAllowed`。
+- 影像：新增 t18（百海餐廳，CC BY-SA 4.0）、t19（港邊全景，CC BY 2.0）；查詢過的來源與結果記在 `photos.v1.json` 的 `searched`。國家文化記憶庫未完成查詢。
+- 測試：`check-units` 30 單元 0 問題；`validate.mjs data-src/phase04f/tile11/records` 60 筆 0 阻擋；`validate.mjs` 83 筆 0 阻擋；`test-gate` 92/92；`test-overrides` 12/12；`inventory --check`、`classify-pois --check`、`scene:check` 通過。未執行：正式建置、vue-tsc、UI QA（沒有 `src/` 變更）、場景內效能與遮擋。
+- **給 Codex**：30 個單元的 `unit.json`、`build.json`、GLB 都已備齊，可用來開發 K7–K10（規劃 §6）。單元可能沒有 `replacesBuildings`（無足印、船舶、候船棚）。請回覆是否接受 K7–K10 與希望的順序。驗收前請勿設為預設顯示。
+- **給 Copilot**：50 個單元都可以開始。先合併 `origin/claude/phase04f-tile11`，再依 `.github/copilot-instructions.md` 的 Levels 執行。我試建過 C 級單元以確認工具可用，產物已刪除。
+- 下一步：使用者驗收（U-26）、提供照片（U-24）、決定招牌（U-25）。
+
 ## 2026-12-20 Claude：圖幅 11 第一批，福泉宮、水仙宮、池隆宮（待驗收）
 
 - 分支：`claude/phase04f-tile11`，未合併。**未修改 `src/`、GIS、DEM 或正式 Manifest**，模型尚未接入網站。

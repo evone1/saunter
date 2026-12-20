@@ -1,0 +1,35 @@
+{
+ "unit": "blue-whale-boat",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-blue-whale-boat",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-blue-whale-boat-lod0.glb",
+     "bytes": 78496,
+     "sha256": "b2bbf1d23506451937634f057a98f240d2c4af85a793b1532faab7857ee1cf7a",
+     "triangles": 847,
+     "draws": 1
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-blue-whale-boat-lod1.glb",
+     "bytes": 28480,
+     "sha256": "e69517d825377a60fe339eea13b43dc5a42f09998fee3b3f3fa8f6515ece8015",
+     "triangles": 233,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    0.0,
+    0.018,
+    -1.7
+   ],
+   "boundsM": [
+    4.94,
+    6.606,
+    17.036
+   ]
+  }
+ ]
+}

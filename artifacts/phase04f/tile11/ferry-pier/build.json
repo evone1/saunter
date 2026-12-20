@@ -1,0 +1,35 @@
+{
+ "unit": "ferry-pier",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-ferry-pier",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-ferry-pier-lod0.glb",
+     "bytes": 256164,
+     "sha256": "7153862f8d9da668e5209feed949580ee66769c0d7d069251e5f348e53f5be06",
+     "triangles": 3026,
+     "draws": 1
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-ferry-pier-lod1.glb",
+     "bytes": 46948,
+     "sha256": "928e2b8e5c406419a17a6d95840952278891edecc26226fb425d894903864711",
+     "triangles": 452,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    0.0,
+    -3.2,
+    -1.2
+   ],
+   "boundsM": [
+    24.1,
+    6.55,
+    6.92
+   ]
+  }
+ ]
+}

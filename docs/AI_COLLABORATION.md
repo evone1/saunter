@@ -65,7 +65,7 @@ GitHub Copilot 只負責圖幅 11 的指定景點，規則見 §9。
 | 主目錄 | `C:\Users\sxdhw\OneDrive\Desktop\Saunter` | `develop`（或 `main`） | — | — | 使用者管理、整合、合併、驗收；不做功能開發 |
 | Claude Code | `C:\dev\saunter-worktrees\claude` | `claude/phase04c` | 5190 | 9310 | Claude 的 04C 工作 |
 | Codex | `C:\dev\saunter-worktrees\codex` | `codex/phase04c` | 5183 | 9253 | Codex 的 04C 工作 |
-| GitHub Copilot | `C:\dev\saunter-worktrees\copilot` | `copilot/phase04f-tile11` | 5200 | 9320 | 圖幅 11 指定單元（尚未建立，見 §9） |
+| GitHub Copilot | `C:\dev\saunter-worktrees\copilot` | `copilot/phase04f-tile11` | 5200 | 9320 | 圖幅 11 指定單元（本機已建立，見 §9） |
 
 各 worktree 有自己的 `node_modules`，並已用 `scripts/dev/setup-worktree.ps1` 從主目錄**複製**本機限定資產（`traveler.vrm`、角色參考圖）。這些檔案在 `.gitignore` §D，`git status` 不會出現，也不可以強制加入。
 
@@ -142,10 +142,10 @@ cd C:\dev\saunter-worktrees\<名稱>; npm ci
 
 - **範圍**：只製作[圖幅 11 清單](phase-04f-3-tile11-inventory.md)中標為 GitHub Copilot 的單元。規格依[圖幅 11 重建規範](phase-04f-3-tile11-plan.md)，工作規則在 `.github/copilot-instructions.md`。
 - **分支與 worktree**：`copilot/*`，本機在 `C:\dev\saunter-worktrees\copilot`。GitHub 雲端代理可自行建立 `copilot/*` 分支，一個 PR 只做一個單元，目標為 `copilot/phase04f-tile11`。
-- **首次建立**（尚未執行；由使用者或 Copilot 啟動時執行一次）：
+- **現況（2026-12-20）**：本機 worktree 與分支已存在，停在 `ec6d046`；分支尚未推送到 GitHub。Copilot 開始前先取得最新規範與共用工具：
   ```powershell
   git fetch origin
-  git worktree add C:\dev\saunter-worktrees\copilot -b copilot/phase04f-tile11 origin/claude/phase04f-tile11
+  git -C C:\dev\saunter-worktrees\copilot merge origin/claude/phase04f-tile11
   git -C C:\dev\saunter-worktrees\copilot push -u origin copilot/phase04f-tile11
   ```
 - **不可修改**：`src/**`、`public/**`、`server/**`、GIS、DEM、共用工具組、共用貼圖、`decisions.v1.json`、`photos.v1.json`，以及已驗收的花瓶岩與靈山寺。
