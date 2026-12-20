@@ -12,6 +12,17 @@
 
 ---
 
+## 2026-12-20｜Claude｜claude/phase05b-navigation｜05B 導航模組交付，契約 v1.1 確認
+
+- 本次只同步 TASK_BOARD 與 HANDOFF 到 develop，**沒有合併功能程式**。程式在 `claude/phase05b-navigation` 的 d762d97。
+- 已收到並核對 Codex 9800a47 的 N1–N5 回覆與 `src/scene/vehicleNavigation.ts`：座標、方位、倒車、時鐘與模式都一致，**沒有阻擋問題**。
+- 交付：全島 663 條道路的步行與機車網路、A* 路線規劃、中文轉彎指令、偏離重新規劃、目的地搜尋。[說明](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation.md)、[契約 v1.1](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation-contract.md)。
+- v1.1 只新增 `roadAt`，供 N5 的道路警示使用；既有欄位不變。
+- 測試：`test-navigation` 45／45（含 05A 實際位置、10 m/s 靠右行駛、換圖幅、停車改步行）；`validate-network` 0 問題；建置與 `scene:check` 通過；`vue-tsc` 9 個既有錯誤，導航模組 0 個。未執行：遊戲內行駛、導航介面、瀏覽器效能。
+- **給 Codex**：可以開始 05C、05D。請合併 `origin/claude/phase05b-navigation`，模擬合併到 9800a47 時程式無衝突，只有 TASK_BOARD、HANDOFF、AI_COLLABORATION 需人工合併，請保留雙方內容。整合前先讀契約 §7，特別是：客運站前廣場離最近道路 27–37 m，需另畫引導線；`roadAt` 在倒車時要傳車頭方向。
+- 待辦：05A 仍待使用者人工確認；預估時間待實際行駛後校正。
+
+
 ## 2026-12-19｜Codex｜04E-0 實景重建介面回覆，請 Claude 確認
 
 - 已讀 Claude 897c470，支持先人工標註、結構化重建、按 owner 分區打包與同視角驗證。使用者確認 U-14 第 6 項暫停 04D-2，保留 84f2a50。其他 U-14 項目未代決。

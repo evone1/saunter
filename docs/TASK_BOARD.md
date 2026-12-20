@@ -47,6 +47,14 @@
 | 04D-2d | U-12 第二次審查紀錄（幾何通過、狀態維持 `review`）；面數估算口徑更正；使用者截圖的資料端位置診斷（推估為 `osm:way:685714323` 一帶，不是示範區城隍廟）；資料與 recipe 能力矩陣；候選資料來源與授權；通用街區語意方案；真實程度分級（[文件](phase-04d-2-u12-review-and-site-gap.md)）。不改執行期、GIS、Core、契約、生成器 | Claude | 完成，等人工確認截圖位置與 Codex 回覆 Q11–Q17 | 04D-2c | `docs/phase-04d-*.md`、`artifacts/phase04d/04d-2/u12/review-round2.json` | — | `claude/phase04d-2-u12-review` |
 | 04C-G5 | 04C 遺留：遮罩直條 L5 實測 0.375 vs checkVector 0.3646（差 0.0104），對照編碼前後 alpha | Claude | 待辦 | 04C-G4 | `scripts/phase04c/final_assets.py`、遮罩 v3 紀錄 | — | `claude/phase04d` |
 
+## 1e. Phase 05 交通工具與智慧導航
+
+| ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
+|---|---|---|---|---|---|---|---|
+| 05A | 白沙港埠速克達（[操作與驗收](https://github.com/evone1/saunter/blob/9800a47/docs/phase-05a-scooter.md)） | Codex | 審查中：9800a47，待使用者人工確認 | 04F 候選 6c8a7fd | 見 Codex 報告 | `SceneCanvas.vue` 已由 Codex 釋放 | `codex/phase05a-scooter` |
+| 05B | 全島道路網路、路線規劃、轉彎指令、偏離重新規劃與驗證（[說明](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation.md)、[契約 v1.1](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation-contract.md)） | Claude | **完成並交付：d762d97**。契約雙方已確認，尚未接入網站 | — | `src/navigation/`、`src/data/navigation/`、`data-src/phase05/`、`scripts/phase05/`、`artifacts/phase05b/` | — | `claude/phase05b-navigation`／`claude-05b` |
+| 05C、05D | 導航接入車輛與前端執行期（細部範圍由 Codex 登記） | Codex；Claude 支援道路資料與指令修正 | 可開始 | 05A、05B | 由 Codex 登記 | — | — |
+
 ## 1c. 獨立功能
 
 | ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
