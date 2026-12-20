@@ -4,7 +4,7 @@ import {openTab,wait,writeJSON} from './phase04a/cdp.mjs'
 import {execSync} from 'node:child_process'
 assert.equal(process.env.SAUNTER_CDP_PORT,'9254')
 const [label,mode='tour']=process.argv.slice(2)
-const dir='artifacts/phase04f-t11-runtime/'+label+'/'
+const dir=(process.env.T11_FINAL?'artifacts/phase04f-t11-final/':'artifacts/phase04f-t11-runtime/')+label+'/'
 assert(/^[\w-]+$/.test(label)&&!fs.existsSync(dir))
 const tab=await openTab(),{run,until}=tab
 const data={errors:tab.errors,commit:execSync('git rev-parse HEAD').toString().trim(),mode,shots:[],samples:[],memory:[]}
@@ -61,13 +61,13 @@ try{
     sc.cameraYaw=sc.followYaw=Math.atan2(p[0]-a.E,a.N-p[1])
     return sc.debugPlaceGridPlayer(...p)
   },id)
-  const views=mode==='terminal'?['harbour-terminal','ferry-pier']:['harbour-terminal','ferry-pier','chenghuang-temple','blue-whale-boat','fuquan-temple','node-6824090558','chilong-temple','shuixian-temple','bailonggong-hotel']
-  if(mode==='tour'||mode==='base'||mode==='terminal'){
+  const views=mode==='street'?[...new Set(JSON.parse(fs.readFileSync('artifacts/phase04f-t11-runtime/final-tour/bounds.json')).map(x=>x[0])),'harbour-terminal','bailonggong-hotel']:mode==='terminal'?['harbour-terminal','ferry-pier']:['harbour-terminal','ferry-pier','chenghuang-temple','blue-whale-boat','fuquan-temple','node-6824090558','chilong-temple','shuixian-temple','bailonggong-hotel']
+  if(mode==='tour'||mode==='base'||mode==='terminal'||mode==='street'){
     const manifest=await run("fetch('/.data/tile11/catalog.json').then(r=>r.json())")
     for(const id of views){
       const u=manifest.units.find(u=>u.id===id)
       const b=u.frame.bearingDeg*Math.PI/180,[e,n]=u.frame.position
-      if(mode==='tour'||mode==='terminal'){
+      if(mode==='tour'||mode==='terminal'||mode==='street'){
         const placed=await move(id)
         console.log(id,placed)
       }else await call((e,n)=>sc.debugPlaceGridPlayer(e,n),e+Math.sin(b)*10,n+Math.cos(b)*10)
@@ -79,14 +79,15 @@ try{
         const pt=(x,f,h)=>[e+Math.cos(b)*x+Math.sin(b)*f,h+u.frame.heightM,-n+Math.sin(b)*x-Math.cos(b)*f]
         const c=sc.camera.clone(),r=sc.renderer
         const radius=Math.max(11,u.bounds[0]*.9,u.bounds[1]*1.5)
-        c.position.set(...pt(radius*.48,radius,Math.max(5,u.bounds[1]*.79)))
+        if(u.street)c.position.set(...pt(radius*.22,radius*.6,Math.max(9,radius*.88)))
+        else c.position.set(...pt(radius*.48,radius,Math.max(5,u.bounds[1]*.79)))
         c.lookAt(...pt(u.origin[0],u.origin[1],u.bounds[1]*.35));c.fov=48;c.updateProjectionMatrix()
         const was=sc.player.visible
         sc.player.visible=false
         r.render(sc.scene,c);sc.player.visible=was
         return {id:u.id,pos:c.position.toArray(),rot:c.quaternion.toArray(),lod:T11?.sites.find(s=>s.u.id===u.id)?.current?.lod,
           jpg:r.domElement.toDataURL('image/jpeg',.95)}
-      },u)
+      },{...u,street:mode==='street'})
       fs.writeFileSync(dir+id+'.jpg',Buffer.from(jpg.split(',')[1],'base64'))
       data.shots.push(view);save()
     }
