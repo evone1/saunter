@@ -1,0 +1,258 @@
+[
+  {
+    "index": 1,
+    "id": "chenghuang-temple",
+    "target": "b727901179",
+    "ceiling": 17.433989097011274,
+    "entries": [
+      {
+        "lod": 0,
+        "state": "source",
+        "faces": 26,
+        "insideAreaM2": 4.3742335580015155
+      },
+      {
+        "lod": 0,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      },
+      {
+        "lod": 1,
+        "state": "source",
+        "faces": 8,
+        "insideAreaM2": 4.568255423118003
+      },
+      {
+        "lod": 1,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "id": "chenghuang-temple",
+    "target": "b727901181",
+    "ceiling": 15.650615690858249,
+    "entries": [
+      {
+        "lod": 0,
+        "state": "source",
+        "faces": 58,
+        "insideAreaM2": 6.720222162803507
+      },
+      {
+        "lod": 0,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      },
+      {
+        "lod": 1,
+        "state": "source",
+        "faces": 22,
+        "insideAreaM2": 6.6935507429021115
+      },
+      {
+        "lod": 1,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "id": "chenghuang-temple",
+    "target": "b727901178",
+    "ceiling": 18.47185176151442,
+    "entries": [
+      {
+        "lod": 0,
+        "state": "source",
+        "faces": 80,
+        "insideAreaM2": 11.384162844335762
+      },
+      {
+        "lod": 0,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      },
+      {
+        "lod": 1,
+        "state": "source",
+        "faces": 33,
+        "insideAreaM2": 11.25930710855663
+      },
+      {
+        "lod": 1,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "id": "chenghuang-temple",
+    "target": "b727901150",
+    "ceiling": 17.52440561360281,
+    "entries": [
+      {
+        "lod": 0,
+        "state": "source",
+        "faces": 20,
+        "insideAreaM2": 0.2223750799972138
+      },
+      {
+        "lod": 0,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      },
+      {
+        "lod": 1,
+        "state": "source",
+        "faces": 6,
+        "insideAreaM2": 0.1486723960515085
+      },
+      {
+        "lod": 1,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      }
+    ]
+  },
+  {
+    "index": 19,
+    "id": "node-8843521933",
+    "target": "node-7619625885",
+    "ceiling": 22.03,
+    "entries": [
+      {
+        "lod": 0,
+        "state": "source",
+        "faces": 57,
+        "insideAreaM2": 63.13982588532127
+      },
+      {
+        "lod": 0,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      },
+      {
+        "lod": 1,
+        "state": "source",
+        "faces": 10,
+        "insideAreaM2": 60.73340670173429
+      },
+      {
+        "lod": 1,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "id": "node-6317277997",
+    "target": "b701956331",
+    "ceiling": 19.740569013292657,
+    "entries": [
+      {
+        "lod": 0,
+        "state": "source",
+        "faces": 51,
+        "insideAreaM2": 147.76711573661828
+      },
+      {
+        "lod": 0,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      },
+      {
+        "lod": 1,
+        "state": "source",
+        "faces": 3,
+        "insideAreaM2": 147.762605852904
+      },
+      {
+        "lod": 1,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "id": "node-6317277383",
+    "target": "node-6317277990",
+    "ceiling": 26.39,
+    "entries": [
+      {
+        "lod": 0,
+        "state": "source",
+        "faces": 73,
+        "insideAreaM2": 154.95986484382237
+      },
+      {
+        "lod": 0,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      },
+      {
+        "lod": 1,
+        "state": "source",
+        "faces": 7,
+        "insideAreaM2": 152.329153804966
+      },
+      {
+        "lod": 1,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "id": "node-12198922345",
+    "target": "b685724563",
+    "ceiling": 14.179541577754907,
+    "entries": [
+      {
+        "lod": 0,
+        "state": "source",
+        "faces": 25,
+        "insideAreaM2": 57.10437137933446
+      },
+      {
+        "lod": 0,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      },
+      {
+        "lod": 1,
+        "state": "source",
+        "faces": 3,
+        "insideAreaM2": 57.10437130602351
+      },
+      {
+        "lod": 1,
+        "state": "prepared",
+        "faces": 0,
+        "insideAreaM2": 0
+      }
+    ]
+  }
+]

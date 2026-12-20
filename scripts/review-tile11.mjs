@@ -2,13 +2,15 @@ import {openTab,wait,writeJSON} from './phase04a/cdp.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 assert.equal(process.env.SAUNTER_CDP_PORT,'9254')
-const dir='artifacts/phase04f-t11-runtime/'+process.argv[2]+'/'
+const final=process.env.T11_FINAL==='1'
+const base=final?'artifacts/phase04f-t11-final/':'artifacts/phase04f-t11-runtime/'
+const dir=base+process.argv[2]+'/'
 assert(/^[\w-]+$/.test(process.argv[2])&&!fs.existsSync(dir))
 const tab=await openTab(),{run,until}=tab
 const root='http://127.0.0.1:5184/'
 const data={errors:tab.errors}
 try{
-  await tab.send('Page.navigate',{url:root+'artifacts/phase04f-t11-runtime/compare.html'})
+  await tab.send('Page.navigate',{url:root+base+'compare.html'})
   await until('document.getElementById("units")?.options.length===82',20000)
   data.links=await run(`(async()=>{
     const el=id=>document.getElementById(id)
@@ -28,7 +30,7 @@ try{
     el('views').value='chenghuang-temple';el('views').dispatchEvent(new Event('change'))
     return {views,links}
   })()`)
-  assert.equal(data.links.views.length,9)
+  assert.equal(data.links.views.length,final?18:9)
   assert.equal(new Set(data.links.links.map(a=>a[1])).size,82)
   await wait(500);await tab.capture(dir+'compare.jpg')
   const u=JSON.parse(fs.readFileSync('.data/tile11/catalog.json')).units.find(x=>x.id==='harbour-terminal')

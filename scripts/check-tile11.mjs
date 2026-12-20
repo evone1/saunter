@@ -139,10 +139,11 @@ try{
       data.samples.push(await snapshot());save()
     }
   }
+  const diagnostic=process.env.T11_DIAG==='1'
   if(mode==='bench'){
     const key=type=>tab.send('Input.dispatchKeyEvent',{type,key:'w',code:'KeyW',windowsVirtualKeyCode:87})
     const routes=['232294168:11','232294171:5','232300657:0']
-    for(let round=0;round<3;round++)for(const route of routes){
+    for(let round=0;round<(diagnostic?1:3);round++)for(const route of routes){
       const points=await call(id=>{
         const r=gen.structure.segments.find(r=>r.id===id)
         const p=i=>r.a.map((x,j)=>x+(r.b[j]-x)*i/100)
@@ -159,6 +160,16 @@ try{
       assert.equal(points[2],'PLACED')
       await settle()
       const before=await snapshot()
+      if(diagnostic)await run(`(()=>{
+        window.slow=[]
+        window.obs=new PerformanceObserver(list=>slow.push(...list.getEntries().map(f=>({
+          duration:f.duration,blocking:f.blockingDuration,scripts:f.scripts.map(s=>[
+            s.duration,s.invoker,s.sourceFunctionName,s.sourceURL.split('?')[0].split('/').pop()
+          ])
+        }))))
+        obs.observe({type:'long-animation-frame'})
+        return true
+      })()`)
       let frames
       await key('rawKeyDown')
       try{
@@ -189,13 +200,14 @@ try{
         fps:1000/avg(times),low:1000/avg(times.slice(-Math.ceil(times.length*.01))),mean:avg(times),
         p95:q(.95),p99:q(.99),max:q(1),calls:avg(frames.map(f=>f[5])),triangles:avg(frames.map(f=>f[6])),
         walkFrames:frames.filter(f=>f[4]==='walk').length,count:times.length}
+      if(diagnostic)result.longFrames=await run('obs.disconnect();slow')
       data.samples.push(result);save()
       console.log(file,result.fps,result.low,result.p99,result.walkFrames)
       await capture(file.slice(0,-5))
     }
   }
   if(mode==='memory'){
-    for(let i=0;i<16;i++){
+    for(let i=0;i<(diagnostic?6:16);i++){
       for(const id of ['chilong-temple','node-6824090558','harbour-terminal']){
         assert.equal(await move(id),'PLACED')
         if(i%2===0&&id!=='harbour-terminal')await wait(85)
@@ -204,6 +216,19 @@ try{
       await gc('port-'+i)
       await overview()
       await gc('far-'+i)
+      if(diagnostic&&i===1)await tab.send('HeapProfiler.startSampling',{samplingInterval:8192})
+      if(diagnostic&&i>=3){
+        const {profile}=await tab.send(i===5?'HeapProfiler.stopSampling':'HeapProfiler.getSamplingProfile')
+        const retained=[]
+        function visit(n,path){
+          const f=n.callFrame
+          const next=[...path,[f.functionName,f.url.split('?')[0].split('/').pop()?.slice(0,70),f.lineNumber+1]]
+          if(n.selfSize)retained.push([n.selfSize,next.slice(-6)])
+          n.children.forEach(c=>visit(c,next))
+        }
+        visit(profile.head,[])
+        writeJSON(dir+'retained-'+i+'.json',retained.sort((a,b)=>b[0]-a[0]))
+      }
       if(i===0)await capture('overview')
       console.log(i,data.memory.at(-1).tile)
       assert.equal(data.memory.at(-1).tile.textures,0)

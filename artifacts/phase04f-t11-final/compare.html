@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾境 · 白沙港埠模型檢視</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#253c3a;font:16px/1.6 system-ui,sans-serif}
+main{width:min(1410px,95%);margin:auto;padding:22px 0}h1{font:600 clamp(24px,4vw,42px) serif;margin:8px 0}
+small{letter-spacing:2px}nav,footer,header{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0}
+a,select,button{font:inherit;color:inherit;border:1px solid #9aaba2;border-radius:9px;background:transparent;padding:8px 13px;text-decoration:none;cursor:pointer}
+nav select{max-width:100%}a:hover,button:hover,button[aria-pressed=true],#go{background:#365c52;color:white}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{margin:0}figure a{padding:0;display:block;border:0}img{width:100%;display:block;border-radius:10px}figcaption{margin-bottom:7px}
+section.solo{grid-template-columns:1fr}section.solo figure:first-child{display:none}
+p{max-width:73em;color:#52605d}hr{margin-top:32px;border:none;border-top:1px solid #c1c7b9}
+@media(max-width:740px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<small>SAUNTER　/　04F　·　圖幅 11</small>
+<h1>白沙港埠 · 街區精修對照</h1>
+<p>左右為相同相機的兩次實際渲染。點圖可看原尺寸。光影、水面與背景串流可能不同。</p>
+<nav><select id="views" aria-label="比較景點"></select><button id="next">下一處 →</button><button id="solo" aria-pressed="false">僅看新版</button><a id="walk">港區實走畫面</a></nav>
+<section><figure><figcaption>精修前 · 全區初版</figcaption><a><img alt="精修前"></a></figure>
+<figure><figcaption>精修後 · 全區實驗版</figcaption><a><img alt="精修後"></a></figure></section>
+<hr>
+<h2>選擇探索起點</h2>
+<p>開啟後進入小琉球 → 白沙港埠 → 第三人稱探索。起點會避開水域及建物，找不到合適位置時會回到預設出生點。</p>
+<nav><select id="units" aria-label="全部製作單元"></select><a id="go">進入 3D 場景 ↗</a></nav>
+<p id="detail"></p>
+<p>新增 80 個模型均待驗收。C 級為推估外觀，店家身分、樓高及構件不可當成實測結果。</p>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id)
+const [inventory,shots]=await Promise.all(['../phase04f/tile11/inventory.json','r-street/audit.json'].map(p=>fetch(p).then(r=>r.json())))
+const index=new Map(inventory.units.map(x=>[x.unit,x]))
+const title=u=>u.pois.map(p=>p.name).join('／')
+for(const u of inventory.units)$('units').add(new Option(title(u),u.unit))
+for(const {id} of shots.shots)$('views').add(new Option(title(index.get(id)),id))
+function link(){
+ const u=index.get($('units').value)
+ $('go').href='/?phase04b=tile&phase04c-stream=on&phase04e=on&phase04f=tile11&visit='+({'vase-rock':'rock','lingshan-temple':'temple'}[u.unit]??encodeURIComponent(u.unit))
+ $('detail').textContent=[u.unit,u.level+' 級',u.status==='accepted'?'初審通過':'待驗收'].join('　·　')
+}
+function show(){
+ const id=$('views').value
+ const after='r-street/'
+ document.querySelectorAll('img').forEach((img,i)=>img.parentNode.href=img.src=(i?after:'apron-before/')+id+'.jpg')
+ $('walk').href='r-bench/232294168-11-2.jpg'
+ $('units').value=id;link()
+}
+$('units').onchange=link
+$('views').onchange=show
+$('next').onclick=()=>{$('views').selectedIndex=($('views').selectedIndex+1)%shots.shots.length;show()}
+$('solo').onclick=()=>$('solo').setAttribute('aria-pressed',document.querySelector('section').classList.toggle('solo'))
+show()
+</script>
+</html>

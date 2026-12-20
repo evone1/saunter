@@ -1,0 +1,90 @@
+[build]
+~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(!) Some chunks are larger than 500 kBs after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-m
+anualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 31.95s
+[scene]
+11 scenes, 68 mapped land-use polygons, 50 shared building IDs
+[gate]
+ct block got block geometry.uv
+ok   invalid/tool-code-mit-weights-nc.json      expect block got block license.tool-output-terms
+ok   invalid/tool-output-terms-missing.json     expect block got block license.tool-output-terms-missing
+ok   invalid/triangle-count-mismatch.json       expect block got block record.triangles-mismatch
+ok   invalid/units-centimetres.json             expect block got block geometry.units
+ok   data-src/phase04 tree (83 records)
+
+92/92 gate tests passed
+[assets]
+exture-assets/p04-trim-window-glazing-v1.json)
+   ! [provenance.reference-images-unrecorded] p04-trim-window-glazing-v1: whether reference images were uploaded is not recorded
+   ! [provenance.prompt-missing] p04-trim-window-glazing-v1: original prompt not recorded (missing)
+   ! [provenance.date-missing] p04-trim-window-glazing-v1: generation date not recorded (first seen commit 2f543d9 (2026-12-16, project baseline after Phase 04B); Phase 03A asset)
+
+83 record(s), 0 blocked
+[photos]
+景點後重新進入（重複請求）：結果一致 — API 層；介面層見 qa-ui
+PASS T19 同一景點的穩定鍵：前端 poiKey 與分區無關，舊鍵經 alias 仍可取得 — tileId／名稱變動不影響鍵；alias 後新舊鍵回傳同一組照片
+PASS B01 備份與還原：還原後資料與圖片可用 — 9 個檔案
+PASS A09 Session 到期後失效（TTL 2 秒）
+PASS A10 登入頻率限制：連續失敗後 429（含正確密碼）
+PASS Q02 上傳頻率限制：每小時上限後 429；刪除不會退回額度
+PASS Q03 容量上限：超過後 413，拒絕的上傳不留下檔案 — 接受 1 張（87324 bytes）後拒絕
+PASS S05 孤立檔清理：沒有資料列的檔案與失敗刪除紀錄在啟動時清除
+PASS A11 CORS：只有設定的來源取得 Allow-Origin＋Credentials
+PASS A12 正式環境：缺少 SESSION_SECRET 拒絕啟動；設定後 Cookie 為 Secure＋__Host-
+
+52/52 passed
+[override]
+s exactly once (no double display)
+ok exclusionPolygon claims footprints by centroid
+ok two groups claiming one member = conflict, member stays visible
+ok an owner is never hidden by another group
+ok unknown ids warn instead of breaking
+ok collision proxy without path falls back to footprint
+ok legacy headingDegrees keeps historic yaw; bearing is clockwise from north
+ok scale3 over scale, legacy scale unchanged
+ok deterministic regardless of key order
+12 override tests passed
+[classification]
+{"total":221,"groups":{"S":13,"A":8,"E":14,"R":24,"P":147,"X":15},"photos":{"full":5,"set":16,"few":38,"none":162},"kinds":{"heritage":34,"nature":29,"harbor":5,"viewpoint":5,"cafe":14,"food":51,"lodging":55,"shop":28},"withFootprint":99,"commercial":148,"commercialWithFootprint":67,"buildings":1868,"poiBuildings":94}
+[streamer]
+plit(' ');node @a *> "$d/$($entry.Key).log"
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:63804) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS shared cache, idempotent release, grace, late resolution, cancelled upload, atomic swap, hysteresis, retirement, failed retries, teardown
+[units]
+80 unit(s), 0 problem(s)
+[chunks]
+iangles at any chunk centre <= scene budget (worst 532770)
+ok   spawn chunk is built first
+ok   frame budget: 4 ms moving, 8 ms idle, 2 ms after a slow frame
+ok   failed builds retry after 1 s / 4 s and are abandoned on the 3rd failure (massing stays)
+ok   state machine accepts the happy path and rejects illegal transitions
+ok   cancel during build disposes partial output before returning to idle
+
+78/78 chunk tests passed (11 tiles, 1921 building ownerships, max 42 per chunk)
+[records]
+-src/phase04f/tile11/records/way-701953106.json)
+PASS  AssetProvenance prov-p04f-t11-way-732708868 (data-src/phase04f/tile11/records/way-732708868.json)
+PASS  ReconstructionAsset p04f-t11-way-732708868 (data-src/phase04f/tile11/records/way-732708868.json)
+PASS  AssetProvenance prov-p04f-t11-zhou-taitai (data-src/phase04f/tile11/records/zhou-taitai.json)
+PASS  ReconstructionAsset p04f-t11-zhou-taitai (data-src/phase04f/tile11/records/zhou-taitai.json)
+
+160 record(s), 0 blocked
+[landmark]
+ ReconstructionAsset p04f-lingshan-main (data-src/phase04f/records/p04f-lingshan.json)
+PASS  ReconstructionAsset p04f-lingshan-lingxiao (data-src/phase04f/records/p04f-lingshan.json)
+PASS  ReconstructionAsset p04f-lingshan-grounds (data-src/phase04f/records/p04f-lingshan.json)
+PASS  AssetProvenance prov-p04f-vase-rock (data-src/phase04f/records/p04f-vase-rock.json)
+PASS  ReconstructionAsset p04f-vase-rock (data-src/phase04f/records/p04f-vase-rock.json)
+
+6 record(s), 0 blocked
