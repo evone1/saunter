@@ -88,8 +88,8 @@ try{
     }
   }
   if(mode==='tour'){
-    for(let i=0;i<30;i++){
-      const missing=await run('T11.sites.filter(a=>!T11.history.some(h=>h.unit===a.u.id&&h.lod===0)).map(a=>a.u.id)')
+    for(let i=0;i<80;i++){
+      const missing=await run('T11.sites.filter(a=>!T11.seen.has(a.u.id)).map(a=>a.u.id)')
       if(!missing.length)break
       const id=missing[0]
       if(!await move(id))break
@@ -97,7 +97,7 @@ try{
       console.log('next',id,missing.length)
     }
     data.history=await run('T11.history')
-    data.remaining=await run('T11.sites.filter(a=>!T11.history.some(h=>h.unit===a.u.id&&h.lod===0)).map(a=>a.u.id)')
+    data.remaining=await run('T11.sites.filter(a=>!T11.seen.has(a.u.id)).map(a=>a.u.id)')
     save()
   }
   data.end=await snapshot()

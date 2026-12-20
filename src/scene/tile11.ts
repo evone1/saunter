@@ -16,6 +16,13 @@ const edge=(p:Point,r:Point[])=>Math.min(...r.map((a,i)=>segmentDistance(p,a,r[(
 const clamp=T.MathUtils.clamp
 const bell=(t:number)=>1-T.MathUtils.smoothstep(t,0,1)
 
+// Profiles match the front step runs in the delivered unit builders (local metres).
+const treads:Record<string,[number,number,number,number,number]>={
+  'chenghuang-temple':[4.2,.9,0,.45,3],
+  'chilong-temple':[5,5.15,0,2.72,16],
+  'fuquan-temple':[2.98,.85,.05,.35,2],
+  'shuixian-temple':[6.05,1.05,.35,.30,2],
+}
 function unitInfo(u:Unit){
   const {position:[e,n],heightM:h,bearingDeg}=u.frame
   const b=bearingDeg*Math.PI/180,c=Math.cos(b),s=Math.sin(b)
@@ -26,7 +33,9 @@ function unitInfo(u:Unit){
   const boat=u.id.endsWith('-boat'),pier=u.id==='ferry-pier'
   const bottom=h+z,top=bottom+y
   const chunk='3826-c125-E'+(186000+Math.floor(E/125)*125)+'-N'+(2472000+Math.floor(N/125)*125)
-  return {u,E,N,h,at,b,ring,boat,pier,bottom,top,chunk,
+  const local=(e1:number,n1:number)=>[(e1-e)*c-(n1-n)*s,(e1-e)*s+(n1-n)*c]
+  const half=u.ring?Math.min(9,Math.abs(u.ring[0][0]-u.ring[1][0])/2):w*.46
+  return {u,E,N,h,at,b,ring,boat,pier,bottom,top,chunk,local,half,steps:treads[u.id],
     distance:Infinity,want:2,current:null as Part|null,job:null as AbortController|null,retry:0}
 }
 type Site=ReturnType<typeof unitInfo>
@@ -99,9 +108,44 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
     if(!a.pier&&!a.boat)obstacles.push(proxy)
   }
   const around=(e:number,n:number)=>buckets.get(key(e,n))??[]
+  function floor(e:number,n:number){
+    for(const a of around(e,n)){
+      if(!a.steps)continue
+      const [half,start,end,rise,count]=a.steps,[x,f]=a.local(e,n)
+      if(Math.abs(x)<half-.23&&f>=end&&f<=start)
+        return a.h+rise*Math.min(count,1+Math.floor((start-f)*count/(start-end)))/count
+    }
+    return v2.floor(e,n)
+  }
+  function apron(e:number,n:number){
+    // Approximate a short continuous apron towards the street, never changing IDs.
+    for(const a of around(e,n)){
+      if(a.boat||a.pier)continue
+      const [x,f]=a.local(e,n)
+      if(f<-.55||f>(a.steps?6.4:3.7)||Math.abs(x)>a.half+.3)continue
+      return a
+    }
+  }
+  function paint(g:T.BufferGeometry){
+    const {position,pavedMix,hardFinish,surfaceMix}=g.attributes
+    for(let i=0;i<position.count;i++){
+      if(pavedMix.getX(i)>.5||surfaceMix.getW(i)>.3)continue
+      const a=apron(position.getX(i),-position.getZ(i))
+      if(!a)continue
+      pavedMix.setX(i,.96)
+      hardFinish.setXY(i,0,a.steps?.86:.12)
+    }
+  }
+  function refine(e:number,n:number){
+    return around(e,n).some(a=>!a.boat&&Math.abs(a.local(e,n)[0])<a.half+8&&Math.abs(a.local(e,n)[1])<11)
+  }
   function blocked(e:number,n:number){
     if(v2.blocked(e,n))return true
     for(const a of around(e,n)){
+      if(a.steps){
+        const [x,f]=a.local(e,n),[half,start]=a.steps
+        if(f>0&&f<start&&Math.abs(x)>=half-.23&&Math.abs(x)<half+.4)return true
+      }
       if(a.pier){
         const x=(e-a.E)*Math.cos(a.b)-(n-a.N)*Math.sin(a.b)
         const f=(e-a.E)*Math.sin(a.b)+(n-a.N)*Math.cos(a.b)+a.u.origin[1]
@@ -112,12 +156,17 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
     return false
   }
   function clear(p:number[]){
-    return v2.clear(p)||around(p[0],p[1]).some(a=>inRing(p,a.ring)||edge(p,a.ring)<.55)
+    return v2.clear(p)||!!apron(p[0],p[1])||around(p[0],p[1]).some(a=>inRing(p,a.ring)||edge(p,a.ring)<.55)
   }
   function height(e:number,n:number){
     let h=v2.height(e,n)
     for(const a of around(e,n)){
       if(a.boat||a.pier)continue
+      const [x,f]=a.local(e,n)
+      if(a.steps&&Math.abs(x)<a.steps[0]+.5&&f>=0&&f<a.steps[1]+1.6){
+        h+=(a.h-h)*bell(Math.max(0,f-a.steps[1])/1.6)
+        continue
+      }
       const p=[e,n],inside=inRing(p,a.ring)
       const d=inside?0:edge(p,a.ring)
       if(d>1.4)continue
@@ -141,6 +190,10 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
     }
   }
   function marker(id:string,ok:(p:Point)=>boolean){
+    if(id==='rock'||id==='osm:node:2406736044'){
+      const p=v2.spawn(id==='rock')?.point
+      if(p&&ok(p))return {point:p,reachable:true,anchor:id==='rock'?new T.Vector3(220.526,12,-1067.553):new T.Vector3(241.43,18,-984.35)}
+    }
     const a=pois.get(id)
     if(!a)return
     const p=approach(a,ok)
@@ -155,7 +208,7 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
   }
   const lifetime=new AbortController(),pool=texturePool(lifetime.signal)
   let active=0,disposed=false,loads=0,unloads=0,cancelled=0,peak=0
-  const failed=new Set<string>(),history:{unit:string;lod:number;ms:number}[]=[]
+  const seen=new Set<string>(),failed=new Set<string>(),history:{unit:string;lod:number;ms:number}[]=[]
   const pending=new Map<Site,Part>()
   async function request(a:Site){
     const lod=a.want,job=a.job=new AbortController(),start=performance.now()
@@ -229,6 +282,7 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
     if(next){
       const [a,part]=next
       pending.delete(a);unload(a);group.add(part.mesh)
+      if(part.lod===0)seen.add(a.u.id)
       proxies.get(a)!.visible=false;a.current=part;loads++
     }
     if(active+pending.size<3&&wanted.length){
@@ -251,6 +305,6 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
       duplicates:sites.filter(a=>proxies.get(a)!.visible===!!a.current).length}
   }
   v2.root.add(group)
-  return {...v2,replaced,clear,blocked,spawn,height,walk:(e:number,n:number)=>v2.floor(e,n)??height(e,n),
-    update,dispose,tile:{sites,chunks,marker,obstacles,stats,history,approach}}
+  return {...v2,replaced,clear,blocked,spawn,height,floor,walk:(e:number,n:number)=>floor(e,n)??height(e,n),
+    update,dispose,tile:{sites,seen,paint,refine,chunks,marker,obstacles,stats,history,approach}}
 }

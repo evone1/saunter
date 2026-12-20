@@ -81,7 +81,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const meadow=dev.get('phase03e3')==='off'?undefined:meadowQuality[qualityName==='high'||qualityName==='performance'?qualityName:'balanced']
   const useGroundArt=testMode!=='off'
   const full=buildStructure(geography,streetSliceSpec(tileId),useGroundArt,
-    landmarks?(e,n)=>Math.abs(e-241)<65&&Math.abs(n-984)<70:undefined)
+    landmarks?(e,n)=>Math.abs(e-241)<65&&Math.abs(n-984)<70?16:tile11?.refine(e,n)?5:0:undefined)
   const structure=landmarks?{...full,buildings:full.buildings.filter(b=>!landmarks.replaced.has(b.id))}:full
   await step('structure','roads')
   const candidate=await pendingIndex
@@ -167,6 +167,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   root.add(environment.ocean,environment.sky)
   measure('ocean-sky',clock)
   paintTerrain(structure.terrain,geography,structure)
+  tile11?.paint(structure.terrain)
   if(deferred&&materials.groundArt.enabled)structure.terrain.setAttribute('terrainDetail',
     new THREE.BufferAttribute(new Float32Array(structure.terrain.attributes.position.count*3),3))
   const terrainAudit=materials.groundArt.enabled&&!deferred?paintTerrainDetail(structure.terrain,geography,structure):null

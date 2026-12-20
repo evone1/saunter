@@ -39,7 +39,7 @@ export function signedArea(ring: Ring) {
   },0)*.5
 }
 
-export function terrainGeometry(cell: GridSceneCell, height: HeightSampler, offset: Point=[0,0], preview=false, refine?:(x:number,n:number)=>boolean) {
+export function terrainGeometry(cell: GridSceneCell, height: HeightSampler, offset: Point=[0,0], preview=false, refine?:(x:number,n:number)=>boolean|number) {
   const grid=cell.terrain.sampleSpacingMeters
   const step=preview?grid*4:grid
   const vertices=new Map<string,number>(),position:number[]=[],index:number[]=[],uv:number[]=[]
@@ -77,14 +77,15 @@ export function terrainGeometry(cell: GridSceneCell, height: HeightSampler, offs
         for(let x=minX;x<maxX;x+=step){
           const square=polygonClip(polygonClip(band,p=>p[0]-x),p=>x+step-p[0])
           if(square.length<3)continue
-          if(refine?.(x+step/2,y+step/2)){
+          const split=refine?.(x+step/2,y+step/2)
+          if(split){
             // Preserve GIS clipping, refine only the small area touched by the landmark.
-            const pitch=step/16
-            for(let j=0;j<16;j++){
+            const divisions=split===true?16:split,pitch=step/divisions
+            for(let j=0;j<divisions;j++){
               const b=y+j*pitch
               const row=polygonClip(polygonClip(square,p=>p[1]-b),p=>b+pitch-p[1])
               if(row.length<3)continue
-              for(let i=0;i<16;i++){
+              for(let i=0;i<divisions;i++){
                 const a=x+i*pitch
                 const q=polygonClip(polygonClip(row,p=>p[0]-a),p=>a+pitch-p[0])
                 append(polygonClip(q,p=>a+b+pitch-p[0]-p[1]))
@@ -290,7 +291,7 @@ function makeRoads(geo: Geography,detail?:RoadDetail,groundArt=false) {
   return {segments,roads:[...buffers].map(([surface,b])=>({surface,geometry:makeGeometry(b.position,b.uv,b.index)}))}
 }
 
-export function buildStructure(geo: Geography,detail?:RoadDetail,groundArt=false,refine?:(x:number,n:number)=>boolean): Structure {
+export function buildStructure(geo: Geography,detail?:RoadDetail,groundArt=false,refine?:(x:number,n:number)=>boolean|number): Structure {
   const started=performance.now()
   const {segments,roads}=makeRoads(geo,detail,groundArt)
   // Phase 04A: grid-indexed exact queries (same results as the former linear scans).
