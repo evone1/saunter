@@ -268,7 +268,14 @@ await check('touch-tablet',async()=>{
   await rm.send('Emulation.setEmulatedMedia',{features:[]})
   await rm.size(1024,768,false,true)
   await rm.navigate(BASE);await wait(1500)
-  await rm.run(`app.enterIsland();true`);await wait(3000)
+  await rm.run(`app.enterIsland();true`)
+  // The travel pass can still intercept a touch after the island UI mounts.
+  await rm.until(`(()=>{
+    const card=document.querySelector('.grid-card:nth-child(3)')
+    if(!card)return false
+    const {x,y,width,height}=card.getBoundingClientRect()
+    return card.contains(document.elementFromPoint(x+width/2,y+height/2))
+  })()`,90000,150)
   const tap=async sel=>{const r=await rm.rect(sel);await rm.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r.x+r.width/2,y:r.y+r.height/2}]});await rm.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(400)}
   await tap('.grid-card:nth-child(3)')
   const sel=await rm.run('app.selectedGridId')
