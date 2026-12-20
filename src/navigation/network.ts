@@ -1,5 +1,5 @@
-import type { NavGraph, SnapPoint, TravelMode, XY } from './types'
-import { cumulative, nearestOnSegment } from './geometry'
+import type { NavGraph, RoadInfo, SnapPoint, TravelMode, XY } from './types'
+import { bearing, cumulative, nearestOnSegment, turnAngle } from './geometry'
 
 export type Edge = {
   id: number; a: number; b: number; wayId: number; roadClass: string; roadName: string; tileId: string; flags: string[]
@@ -81,6 +81,26 @@ export class NavNetwork {
       const part = reach(s, back, reach(s, forward)); let count = 0
       for (let i = 0; i < size; i++) if (part[i]) { done[i] = 1; count++ }
       if (count > most) { most = count; best = part }
+    }
+    return best
+  }
+
+  /**
+   * The mapped road at a position, whether or not it may be used. Next to a junction an allowed road wins over a closed
+   * one that is less than 4 m nearer, so crossing a side street does not raise a warning.
+   */
+  roadAt(p: XY, mode: TravelMode, headingDeg?: number, maxM = 12): RoadInfo | null {
+    if (!p.every(Number.isFinite)) return null
+    let best: RoadInfo | null = null, rank = Infinity
+    for (const e of this.edges) for (let i = 1; i < e.points.length; i++) {
+      const a = e.points[i - 1], b = e.points[i]
+      if (Math.min(a[0], b[0]) - maxM > p[0] || Math.max(a[0], b[0]) + maxM < p[0] || Math.min(a[1], b[1]) - maxM > p[1] || Math.max(a[1], b[1]) + maxM < p[1]) continue
+      const { distanceM } = nearestOnSegment(p, a, b)
+      if (distanceM > maxM) continue
+      const oneWay = e[mode] === 1 ? bearing(a, b) : e[mode] === 2 ? bearing(b, a) : null
+      const status = !e[mode] ? 'closed' : oneWay !== null && headingDeg !== undefined && Math.abs(turnAngle(oneWay, headingDeg)) > 120 ? 'wrong-way' : 'allowed'
+      const value = distanceM + (status === 'allowed' ? 0 : 4)
+      if (value < rank) { rank = value; best = { wayId: e.wayId, roadName: e.roadName, roadClass: e.roadClass, tileId: e.tileId, distanceM, status } }
     }
     return best
   }

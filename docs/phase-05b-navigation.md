@@ -1,7 +1,7 @@
 # Phase 05B：道路網路與路線規劃
 
 - 日期：2026-12-20；分支 `claude/phase05b-navigation`，worktree `C:\dev\saunter-worktrees\claude-05b`
-- 狀態：資料、演算法與測試完成；**尚未接入網站**，等 Codex 確認[契約](phase-05b-navigation-contract.md)
+- 狀態：完成並交付，[契約 v1.1](phase-05b-navigation-contract.md) 雙方已確認；**尚未接入網站**，由 Codex 於 05C、05D 整合
 - 資料來源：現有 OSM 快照（2026-12-09，ODbL 1.0，© OpenStreetMap contributors）與場景 DEM。**沒有使用任何外部導航 API，也沒有修改 GIS 原始資料。**
 
 ## 1. 資料盤點
@@ -72,7 +72,7 @@ node scripts/phase05/draw-routes.mjs                 # 重畫路線圖並列出�
 
 | 檢查 | 結果 |
 |---|---|
-| 自動化測試 | 38／38 |
+| 自動化測試（含 05A 實際位置、10 m/s 靠右行駛、換圖幅、停車改步行） | 45／45 |
 | 網路驗證 | 0 個問題 |
 | 221 個目的地，步行與機車往返碼頭 | 全部可達 |
 | 最短路徑對照獨立的 Dijkstra | 40 組一致 |

@@ -70,6 +70,10 @@ export type RouteRequest = {
   maxSnapM?: number
 }
 
+/** The road under a position, for warnings during free riding. `closed` and `wrong-way` follow the map data only. */
+export type RoadStatus = 'allowed' | 'wrong-way' | 'closed'
+export type RoadInfo = { wayId: number; roadName: string; roadClass: string; tileId: string; distanceM: number; status: RoadStatus }
+
 export type Destination = { id: string; name: string; kind: string; category: string; projected: XY; tileId: string; tags: string[] }
 
 export type NavStatus = 'idle' | 'navigating' | 'off-route' | 'arrived' | 'failed'

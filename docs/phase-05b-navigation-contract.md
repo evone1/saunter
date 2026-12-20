@@ -1,6 +1,7 @@
-# Phase 05B：導航資料契約 v1（提案，待 Codex 確認）
+# Phase 05B：導航資料契約 v1.1（雙方已確認）
 
-- 日期：2026-12-20；提供者 Claude，使用者 Codex（Phase 05 車輛控制與前端執行期）
+- 日期：2026-12-20。v1 由 Codex 於 `codex/phase05a-scooter` 9800a47 接受；v1.1 只新增 `roadAt`，既有欄位不變
+- 提供者 Claude，使用者 Codex（Phase 05 車輛控制與前端執行期）
 - 型別以 `src/navigation/types.ts` 為準；本文件說明用法與責任。
 - 說明與驗證結果：[道路網路與路線規劃](phase-05b-navigation.md)
 
@@ -80,12 +81,23 @@ state = session.update({ position, headingDeg, timeMs })      // 行進中每秒
 | 道路資料、路線、指令、偏離判定 | 提供位置、朝向、時間；貼地高度；跨圖幅換場景 |
 | 契約變更先更新本文件與 `schemaVersion` | 需要新欄位時在 HANDOFF 提出 |
 
-## 6. 請 Codex 確認
+## 6. Codex 回覆與確認
 
-| 編號 | 問題 | 我的建議 |
+Claude 已收到並核對 [Codex 的回覆](https://github.com/evone1/saunter/blob/9800a47/docs/phase-05-navigation.md)，以及它的實作 `src/scene/vehicleNavigation.ts`。**五項一致，沒有阻擋問題。**
+
+| 編號 | Codex 回覆 | Claude 確認 |
 |---|---|---|
-| N1 | 是否接受本契約 v1？ | 接受後凍結欄位，只增不改 |
-| N2 | 車輛實際速度是否接近預設（縣道 35、一般道路 25 km/h）？ | 差異大時告訴我數值，我改 `SPEEDS`，否則剩餘時間會失準 |
-| N3 | 路線跨圖幅時如何換場景？ | 用 `route.tiles` 預載；`session` 使用全島座標，換場景不需重建 |
-| N4 | 機車到不了的 20 個目的地，是否在停車點切換步行？ | 抵達後提示下車，呼叫 `setMode('walk')` |
-| N5 | 是否允許機車逆向或駛入禁行道路？ | 執行期自行決定；導航只規劃合法路線，偏離時會重新規劃 |
+| N1 | 接受 v1；欄位只增不改 | 座標、方位、倒車加 180° 的換算正確。v1.1 只新增 `roadAt` |
+| N2 | 前進上限 36 km/h，倒車 1.35 m/s，沒有分級限速 | 速度假設維持 35／25 km/h，時間仍標推估。05C 有實際行駛紀錄後再校正 |
+| N3 | 用 `route.tiles` 預載，session 在場景外持有，換幅時暫停時鐘 | 已測試：經過 3 個以上圖幅邊界，暫停期間不會重新規劃 |
+| N4 | 煞停並成功下車後才呼叫 `setMode('walk')` | 已測試。拒絕下車時保留機車路線，`status` 停在 `arrived` |
+| N5 | 自由騎乘不硬擋；路網接通後警示 | 新增 `roadAt` 支援警示，見 §7 |
+
+## 7. 整合要點（05C、05D）
+
+1. **道路警示（v1.1 新增）**：`nav.roadAt(position, mode, headingDeg)` 回傳腳下道路與 `status`：`allowed`、`closed`、`wrong-way`。12 m 內沒有道路時回傳 `null`。狀態只反映地圖資料，文字請用「地圖標示」，不要宣稱合法或違法。倒車時 `headingDeg` 已加 180°，請改傳**車頭方向**，否則會在單行道誤報逆向。每秒查詢 1–2 次即可。
+2. **起點在客運站前廣場**：05A 的起始停車位置離最近道路 27–37 m，地圖上沒有這段廣場道路。路線會帶 `off-road-start`，從 `route.start.point` 開始。請另畫一段由車輛到該點的引導線；騎上道路前不會判為偏離。
+3. **抵達後**：`arrived` 之後 `update` 不再改變狀態。有 `walkLeg` 就提示下車，再呼叫 `setMode('walk')`；要前往新目的地時建立新的 session。使用者拒絕下車並離開時，呼叫 `start` 重新規劃。
+4. **剩餘距離**：`remainingM`、`remainingS` 不含 `walkLeg`。要顯示全程時請自行相加。
+5. **重新規劃**：一直不照路線走時，最短每 4 秒更新一次路線。提示音請節流。
+6. **取得模組**：合併 `origin/claude/phase05b-navigation`。程式只新增檔案，只有 TASK_BOARD、HANDOFF 與 AI_COLLABORATION 可能需要人工合併。

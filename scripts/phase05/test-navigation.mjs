@@ -97,6 +97,37 @@ test('no new route while the clock stands still or a position is missing', () =>
 test('far from every road the old line stays and the state says why', () => { const s = nav.createSession({ to: place('cave').projected, mode: 'walk' }); s.start({ position: place('port').projected, timeMs: 0 }); s.update({ position: [0, 0], timeMs: 5000 }); const x = s.update({ position: [0, 0], timeMs: 9000 }); assert.equal(x.status, 'off-route'); assert.equal(x.failure, 'start-too-far'); assert.ok(x.route) })
 test('getting off the scooter switches to footpaths', () => { const d = places.find(p => nav.plan({ from: place('port').projected, to: p.projected, mode: 'scooter' }).route?.walkLeg), s = nav.createSession({ to: d.projected, mode: 'scooter' }), r = s.start({ position: place('port').projected, timeMs: 0 }).route, x = s.setMode('walk', { position: r.end.point, timeMs: 1000 }); assert.equal(x.route.mode, 'walk'); near(x.route.distanceM, r.walkLeg.distanceM, .1) })
 
+// --- the Codex scooter (phase 05A, 9800a47): 10 m/s, 5 updates per second, keeps right ---------------------------------
+const CODEX = JSON.parse(fs.readFileSync('artifacts/phase05b/fixtures/codex-05a-samples.json', 'utf8')).samples
+const onRight = (r, s, by) => { const a = N.pointAt(r.points, r.cumulativeM, Math.max(0, s - .5)), b = N.pointAt(r.points, r.cumulativeM, Math.min(r.distanceM, s + .5)), l = N.distance(a, b) || 1, p = N.pointAt(r.points, r.cumulativeM, s); return [p[0] + (b[1] - a[1]) / l * by, p[1] - (b[0] - a[0]) / l * by] }
+const ride = (s, r, t = 0, onTile = () => 0) => { const log = []; let tile = r.tiles[0].tileId; for (let d = 0; d < r.distanceM + 2 && s.state.status !== 'arrived'; d += 2) { t += 200; const now = r.tiles.find(x => d <= x.toM)?.tileId ?? tile; if (now !== tile) { tile = now; onTile(log, t) } log.push(s.update({ position: onRight(r, d, 1.8), headingDeg: 0, timeMs: t })) } return { log, t } }
+test('recorded 05A positions are accepted: riding, reversing, getting on and off', () => {
+  let mode = CODEX[0].mode; const s = nav.createSession({ to: place('cave').projected, mode }); s.start(CODEX[0].update)
+  for (const x of CODEX.slice(1)) { const st = x.mode === mode ? s.update(x.update) : s.setMode(mode = x.mode, x.update); assert.equal(st.status, 'navigating'); assert.equal(st.route.mode, mode); assert.ok(st.offsetM < 45) }
+})
+test('starting on the terminal forecourt, 37 m from any mapped road, is not a deviation', () => {
+  const u = CODEX[1].update, s = nav.createSession({ to: place('cave').projected, mode: 'scooter' }), a = s.start({ ...u, timeMs: 0 }), from = u.position, to = a.route.points[0], far = N.distance(from, to); assert.ok(far > 30 && a.route.notices.includes('off-road-start'))
+  let t = 0; for (let d = 0; d < far; d += 1) { t += 200; assert.equal(s.update({ position: [from[0] + (to[0] - from[0]) * d / far, from[1] + (to[1] - from[1]) * d / far], timeMs: t }).status, 'navigating') }
+  ride(s, a.route, t); assert.equal(s.state.status, 'arrived'); assert.equal(s.state.routeVersion, 1)
+})
+test('riding at 10 m/s on the right of the road never leaves the route: 25 trips', () => { for (let i = 0; i < 25; i++) { const s = nav.createSession({ to: pick(), mode: 'scooter' }), a = s.start({ position: place('port').projected, timeMs: 0 }); ride(s, a.route); assert.equal(s.state.status, 'arrived'); assert.equal(s.state.routeVersion, 1) } })
+test('the session outlives a tile change while the clock is paused', () => {
+  let changes = 0; const s = nav.createSession({ to: place('reef').projected, mode: 'scooter' }), a = s.start({ position: place('port').projected, timeMs: 0 })
+  ride(s, a.route, 0, (log, t) => { changes++; const before = s.state; for (let i = 0; i < 20; i++) s.update({ position: before.position, timeMs: t }); assert.equal(s.state.routeVersion, 1); assert.equal(s.state.status, before.status) })
+  assert.ok(changes >= 3); assert.equal(s.state.status, 'arrived')
+})
+test('park, get off and walk to the destination; refusing to get off keeps the scooter route', () => {
+  const s = nav.createSession({ to: place('forest').projected, mode: 'scooter' }), a = s.start({ position: place('port').projected, timeMs: 0 }); const { t } = ride(s, a.route); assert.equal(s.state.status, 'arrived'); assert.ok(s.state.route.walkLeg)
+  const parked = s.state.position, still = s.update({ position: parked, timeMs: t + 200 }); assert.equal(still.status, 'arrived'); assert.equal(still.route.mode, 'scooter'); assert.deepEqual(still.events, [])
+  const w = s.setMode('walk', { position: parked, timeMs: t + 400 }); assert.equal(w.route.mode, 'walk'); drive(s, w.route, 1.4, 0, t + 400); assert.equal(s.state.status, 'arrived'); near(s.state.route.end.point[0], a.route.walkLeg.end.point[0])
+})
+test('riding somewhere else does not flood the runtime with new routes', () => { const s = nav.createSession({ to: place('cave').projected, mode: 'scooter' }), other = plan(place('port').projected, place('reef').projected, 'scooter'); s.start({ position: place('port').projected, timeMs: 0 }); let n = 0, t = 0; for (let d = 0; d < other.distanceM; d += 2) { t += 200; n += s.update({ position: N.pointAt(other.points, other.cumulativeM, d), timeMs: t }).events.filter(e => e === 'rerouted').length } assert.ok(n > 0); assert.ok(n <= t / 4000) })
+test('roadAt tells allowed, closed and wrong-way roads apart', () => {
+  const mid = id => { const e = net.edges.find(x => x.wayId === id && x.lengthM > 12) ?? net.edges.find(x => x.wayId === id), s = e.lengthM / 2; return { p: N.pointAt(e.points, e.cum, s), h: N.bearing(N.pointAt(e.points, e.cum, s - .5), N.pointAt(e.points, e.cum, s + .5)) } }
+  const one = mid(1071238900); assert.equal(nav.roadAt(one.p, 'scooter', one.h).status, 'allowed'); assert.equal(nav.roadAt(one.p, 'scooter', one.h + 180).status, 'wrong-way'); assert.equal(nav.roadAt(one.p, 'walk', one.h + 180).status, 'allowed')
+  const shut = mid(232300689); assert.equal(nav.roadAt(shut.p, 'scooter').status, 'closed'); assert.equal(nav.roadAt([0, 0], 'scooter'), null); assert.equal(nav.roadAt([NaN, 0], 'scooter'), null)
+})
+
 // --- speed ------------------------------------------------------------------------------------------------------------
 test('planning is quick enough to run during play', () => { const times = []; for (let i = 0; i < 300; i++) { const a = pick(), b = pick(), t = performance.now(); nav.plan({ from: a, to: b, mode: i % 2 ? 'walk' : 'scooter' }); times.push(performance.now() - t) } times.sort((a, b) => a - b); console.log(`     plan(): median ${times[150].toFixed(2)} ms, P95 ${times[285].toFixed(2)} ms, max ${times[299].toFixed(2)} ms`); assert.ok(times[285] < 30) })
 

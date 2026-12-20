@@ -1,5 +1,5 @@
 // Public entry of the navigation module. Other modules import from here only.
-import type { NavGraph, RouteRequest, RouteResult } from './types'
+import type { NavGraph, RoadInfo, RouteRequest, RouteResult, TravelMode, XY } from './types'
 import { NavNetwork } from './network'
 import { planRoute } from './router'
 import { NavigationSession, type SessionOptions } from './session'
@@ -13,11 +13,13 @@ export type Navigator = {
   network: NavNetwork
   plan(request: RouteRequest): RouteResult
   createSession(options: SessionOptions): NavigationSession
+  /** Added in v1.1: the road under a position and whether the map allows this mode and direction there. */
+  roadAt(position: XY, mode: TravelMode, headingDeg?: number): RoadInfo | null
 }
 
 export function createNavigator(graph: NavGraph): Navigator {
   const network = new NavNetwork(graph), plan = (r: RouteRequest) => planRoute(network, r)
-  return { network, plan, createSession: options => new NavigationSession(plan, options) }
+  return { network, plan, createSession: options => new NavigationSession(plan, options), roadAt: (p, mode, heading) => network.roadAt(p, mode, heading) }
 }
 
 let liuqiu: Promise<Navigator> | null = null
