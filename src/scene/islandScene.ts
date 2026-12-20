@@ -81,7 +81,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const meadow=dev.get('phase03e3')==='off'?undefined:meadowQuality[qualityName==='high'||qualityName==='performance'?qualityName:'balanced']
   const useGroundArt=testMode!=='off'
   const full=buildStructure(geography,streetSliceSpec(tileId),useGroundArt,
-    landmarks?(e,n)=>Math.abs(e-241)<65&&Math.abs(n-984)<70?16:tile11?.refine(e,n)?5:0:undefined)
+    landmarks?(e,n)=>Math.abs(e-241)<65&&Math.abs(n-984)<70?16:tile11?.refine(e,n)?8:0:undefined)
+  tile11?.connect(full)
   const structure=landmarks?{...full,buildings:full.buildings.filter(b=>!landmarks.replaced.has(b.id))}:full
   await step('structure','roads')
   const candidate=await pendingIndex

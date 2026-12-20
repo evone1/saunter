@@ -11,7 +11,7 @@ const data={errors:tab.errors,commit:execSync('git rev-parse HEAD').toString().t
 const save=()=>writeJSON(dir+'audit.json',data)
 const call=(fn,...args)=>run('('+fn.toString()+')(...'+JSON.stringify(args)+')')
 const capture=name=>tab.capture(dir+name+'.jpg')
-const url='http://127.0.0.1:5184/?phase04b=tile&phase04c-stream=on&phase04e=on&phase04f='+(mode==='base'?'v2':'tile11')+'&visit=harbour-terminal'
+const url='http://127.0.0.1:5184/?phase04b=tile&phase04c-stream=on&phase04e=on&phase04f='+(mode==='base'?'v2':'tile11')+'&visit=harbour-terminal'+(mode==='legacy'?'&t11-batch=legacy':'')
 try{
   await tab.send('Network.setCacheDisabled',{cacheDisabled:true})
   await tab.navigate(url)
@@ -28,7 +28,7 @@ try{
     const r=sc.renderer,g=r.getContext()
     return {position:sc.player.position.toArray(),gpu:g.getParameter(g.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),
       size:[r.domElement.width,r.domElement.height],calls:r.info.render.calls,triangles:r.info.render.triangles,
-      memory:r.info.memory,programs:r.info.programs.length,tile:T11?.stats(),stream:gen.streaming.stats(),
+      memory:r.info.memory,programs:r.info.programs.length,tile:T11?.stats(),paving:T11?.pavingAudit,stream:gen.streaming.stats(),
       network:['/.data/tile11/','/data-src/phase04f/','/'].map(k=>{
         const a=performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin+k)&&r.startTime>t0)
         return [k,a.length,a.reduce((n,r)=>n+r.transferSize,0),a.reduce((n,r)=>n+r.encodedBodySize,0)]
@@ -51,6 +51,7 @@ try{
           center:sc.gridBlockReason([a.E,a.N])
         })),roads:gen.structure.segments.map(({a,b,width,id})=>({a,b,width,id}))}
     })
+    data.envelopes=await run("gen.collisionBuildings.map(({id,base,height,ring,foundation})=>({id,base,height,ring,foundation}))")
     save()
   }
   function T11Mode(){return mode!=='base'}
@@ -79,9 +80,9 @@ try{
         const pt=(x,f,h)=>[e+Math.cos(b)*x+Math.sin(b)*f,h+u.frame.heightM,-n+Math.sin(b)*x-Math.cos(b)*f]
         const c=sc.camera.clone(),r=sc.renderer
         const radius=Math.max(11,u.bounds[0]*.9,u.bounds[1]*1.5)
-        if(u.street)c.position.set(...pt(radius*.22,radius*.6,Math.max(9,radius*.88)))
+        if(u.street){c.position.set(...pt(radius*.32,radius*.79,Math.max(9,radius*.72)));c.lookAt(...pt(0,1.3,1.2))}
         else c.position.set(...pt(radius*.48,radius,Math.max(5,u.bounds[1]*.79)))
-        c.lookAt(...pt(u.origin[0],u.origin[1],u.bounds[1]*.35));c.fov=48;c.updateProjectionMatrix()
+        if(!u.street)c.lookAt(...pt(u.origin[0],u.origin[1],u.bounds[1]*.35));c.fov=48;c.updateProjectionMatrix()
         const was=sc.player.visible
         sc.player.visible=false
         r.render(sc.scene,c);sc.player.visible=was
@@ -129,6 +130,14 @@ try{
     await run('document.querySelector(".grid-view-switch button:last-child").click();true')
     await wait(2100)
     await settle()
+  }
+  if(['legacy','split'].includes(mode)){
+    for(let i=0;i<2;i++)for(const id of ['chilong-temple','node-6824090558','harbour-terminal']){
+      await move(id)
+      await settle()
+      await costs()
+      data.samples.push(await snapshot());save()
+    }
   }
   if(mode==='bench'){
     const key=type=>tab.send('Input.dispatchKeyEvent',{type,key:'w',code:'KeyW',windowsVirtualKeyCode:87})

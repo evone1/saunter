@@ -1,0 +1,508 @@
+[
+  {
+    "index": 1,
+    "id": "chenghuang-temple",
+    "target": "b727901179",
+    "areaM2": 74.72,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 6524,
+        "projected": 12,
+        "low": 0,
+        "min": 4.387
+      },
+      {
+        "lod": 1,
+        "triangles": 1208,
+        "projected": 4,
+        "low": 0,
+        "min": 4.38
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "id": "chenghuang-temple",
+    "target": "b727901181",
+    "areaM2": 67.47,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 6524,
+        "projected": 43,
+        "low": 0,
+        "min": 4.4624
+      },
+      {
+        "lod": 1,
+        "triangles": 1208,
+        "projected": 16,
+        "low": 0,
+        "min": 4.38
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "id": "ferry-pier",
+    "target": "r1562228616:1",
+    "areaM2": 56.79,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 3026,
+        "projected": 560,
+        "low": 48,
+        "min": 0.095
+      },
+      {
+        "lod": 1,
+        "triangles": 452,
+        "projected": 120,
+        "low": 0,
+        "min": 3.23
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "id": "fuquan-temple",
+    "target": "r232292148:4",
+    "areaM2": 32.15,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 12876,
+        "projected": 6487,
+        "low": 469,
+        "min": 0.14
+      },
+      {
+        "lod": 1,
+        "triangles": 1516,
+        "projected": 528,
+        "low": 44,
+        "min": 0.14
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "id": "chenghuang-temple",
+    "target": "b727901178",
+    "areaM2": 20.56,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 6524,
+        "projected": 58,
+        "low": 2,
+        "min": 0.45
+      },
+      {
+        "lod": 1,
+        "triangles": 1208,
+        "projected": 20,
+        "low": 2,
+        "min": 0.45
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "id": "seven-eleven-west",
+    "target": "r232333452:0",
+    "areaM2": 14.06,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 1318,
+        "projected": 256,
+        "low": 38,
+        "min": 0
+      },
+      {
+        "lod": 1,
+        "triangles": 116,
+        "projected": 10,
+        "low": 2,
+        "min": 0.12
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "id": "ferry-pier",
+    "target": "r1562228616:0",
+    "areaM2": 13.6,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 3026,
+        "projected": 139,
+        "low": 22,
+        "min": 0.095
+      },
+      {
+        "lod": 1,
+        "triangles": 452,
+        "projected": 35,
+        "low": 0,
+        "min": 3.23
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "id": "chilong-temple",
+    "target": "r1299511320:0",
+    "areaM2": 12.43,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 16322,
+        "projected": 747,
+        "low": 486,
+        "min": 0.1
+      },
+      {
+        "lod": 1,
+        "triangles": 1960,
+        "projected": 70,
+        "low": 61,
+        "min": 0.1
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "id": "ferry-pier",
+    "target": "r843351542:0",
+    "areaM2": 8.92,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 3026,
+        "projected": 114,
+        "low": 6,
+        "min": -1.0709
+      },
+      {
+        "lod": 1,
+        "triangles": 452,
+        "projected": 8,
+        "low": 0,
+        "min": 3.13
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "id": "chenghuang-temple",
+    "target": "b727901150",
+    "areaM2": 8.06,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 6524,
+        "projected": 20,
+        "low": 0,
+        "min": 5.8564
+      },
+      {
+        "lod": 1,
+        "triangles": 1208,
+        "projected": 6,
+        "low": 0,
+        "min": 5.8694
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "id": "fuquan-temple",
+    "target": "r232292148:5",
+    "areaM2": 7.18,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 12876,
+        "projected": 2531,
+        "low": 203,
+        "min": 0.175
+      },
+      {
+        "lod": 1,
+        "triangles": 1516,
+        "projected": 190,
+        "low": 7,
+        "min": 0.35
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "id": "node-12198922345",
+    "target": "r631441297:28",
+    "areaM2": 4.88,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 630,
+        "projected": 108,
+        "low": 18,
+        "min": 0
+      },
+      {
+        "lod": 1,
+        "triangles": 104,
+        "projected": 10,
+        "low": 2,
+        "min": 0.12
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "id": "zhou-taitai",
+    "target": "r1187641511:0",
+    "areaM2": 1.58,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 1330,
+        "projected": 158,
+        "low": 24,
+        "min": 0
+      },
+      {
+        "lod": 1,
+        "triangles": 108,
+        "projected": 10,
+        "low": 2,
+        "min": 0.12
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "id": "node-6315733075",
+    "target": "r232294160:6",
+    "areaM2": 1.39,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 2674,
+        "projected": 429,
+        "low": 15,
+        "min": 0
+      },
+      {
+        "lod": 1,
+        "triangles": 290,
+        "projected": 70,
+        "low": 2,
+        "min": 0.12
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "id": "node-6315733081",
+    "target": "r232294160:5",
+    "areaM2": 1.24,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 639,
+        "projected": 91,
+        "low": 12,
+        "min": 0
+      },
+      {
+        "lod": 1,
+        "triangles": 107,
+        "projected": 11,
+        "low": 2,
+        "min": 0.12
+      }
+    ]
+  },
+  {
+    "index": 16,
+    "id": "node-7013405185",
+    "target": "r232333444:22",
+    "areaM2": 0.97,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 1783,
+        "projected": 87,
+        "low": 14,
+        "min": 0
+      },
+      {
+        "lod": 1,
+        "triangles": 121,
+        "projected": 9,
+        "low": 2,
+        "min": 0.12
+      }
+    ]
+  },
+  {
+    "index": 17,
+    "id": "node-6824090558",
+    "target": "r232294173:10",
+    "areaM2": 0.5,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 888,
+        "projected": 60,
+        "low": 17,
+        "min": 0.46
+      },
+      {
+        "lod": 1,
+        "triangles": 304,
+        "projected": 40,
+        "low": 17,
+        "min": 0.46
+      }
+    ]
+  },
+  {
+    "index": 18,
+    "id": "node-6261845503",
+    "target": "r680988998:0",
+    "areaM2": 0.22,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 1886,
+        "projected": 58,
+        "low": 6,
+        "min": 0.65
+      },
+      {
+        "lod": 1,
+        "triangles": 140,
+        "projected": 4,
+        "low": 0,
+        "min": 2.75
+      }
+    ]
+  },
+  {
+    "index": 19,
+    "id": "node-8843521933",
+    "target": "node-7619625885",
+    "areaM2": 0.19,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 1582,
+        "projected": 22,
+        "low": 0,
+        "min": 3.51
+      },
+      {
+        "lod": 1,
+        "triangles": 178,
+        "projected": 4,
+        "low": 0,
+        "min": 6.7
+      }
+    ]
+  },
+  {
+    "index": 20,
+    "id": "scooter-rental-727901151",
+    "target": "r1187625614:1",
+    "areaM2": 0.17,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 1273,
+        "projected": 42,
+        "low": 3,
+        "min": 0
+      },
+      {
+        "lod": 1,
+        "triangles": 137,
+        "projected": 8,
+        "low": 1,
+        "min": 0.12
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "id": "node-6317277997",
+    "target": "b701956331",
+    "areaM2": 0.16,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 758,
+        "projected": 18,
+        "low": 0,
+        "min": 3.51
+      },
+      {
+        "lod": 1,
+        "triangles": 110,
+        "projected": 2,
+        "low": 0,
+        "min": 9.8
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "id": "node-6317277383",
+    "target": "node-6317277990",
+    "areaM2": 0.11,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 2464,
+        "projected": 14,
+        "low": 0,
+        "min": 3.51
+      },
+      {
+        "lod": 1,
+        "triangles": 292,
+        "projected": 1,
+        "low": 0,
+        "min": 9.8
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "id": "node-12198922345",
+    "target": "b685724563",
+    "areaM2": 0.11,
+    "scan": [
+      {
+        "lod": 0,
+        "triangles": 630,
+        "projected": 15,
+        "low": 0,
+        "min": 3.51
+      },
+      {
+        "lod": 1,
+        "triangles": 104,
+        "projected": 2,
+        "low": 0,
+        "min": 6.7
+      }
+    ]
+  }
+]

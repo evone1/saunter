@@ -1,6 +1,7 @@
 // Dev-only derived cache. No modification to the creators' source assets.
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
+import {trimNeighbours} from './tile11-neighbour-cuts.mjs'
 import assert from 'node:assert/strict'
 const hash=b=>createHash('sha256').update(b).digest('hex')
 const out='.data/tile11/',dir='data-src/phase04f/tile11/',art='artifacts/phase04f/tile11/'
@@ -36,13 +37,16 @@ for(const entry of inventory){
       delete i.bufferView
       i.uri=key
     }
+    const clipped=trimNeighbours(u,asset,g,bin)
     const parts=[],views=[],map=new Map()
     let size=0
     g.bufferViews.forEach((v,index)=>{
       if(drop.has(index))return
       const o=v.byteOffset??0
       map.set(index,views.length)
-      parts.push(bin.subarray(o,o+v.byteLength),Buffer.alloc((-v.byteLength)&3))
+      const part=clipped.get(index)??bin.subarray(o,o+v.byteLength)
+      v.byteLength=part.length
+      parts.push(part,Buffer.alloc((-part.length)&3))
       views.push({...v,byteOffset:size})
       size+=(v.byteLength+3)&~3
     })
