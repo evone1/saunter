@@ -1,0 +1,118 @@
+{
+  "$type": "Bundle",
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-p04f-t11-harbour-terminal",
+      "inputs": [
+        {
+          "kind": "image",
+          "id": "tile11:t05",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "tile11:t06",
+          "license": "OGDL-Taiwan-1.0",
+          "privacy": "not-applicable",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-brush",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-wall",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-block",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "CC-BY-SA-4.0",
+        "OGDL-Taiwan-1.0",
+        "ODbL-1.0",
+        "project-owned"
+      ],
+      "outputLicense": "CC-BY-SA-4.0",
+      "attribution": "Model by the Saunter project, CC BY-SA 4.0. Based on \"停在白沙尾觀光港的泰富3號.jpg\" by Outlookxp (CC-BY-SA-4.0), https://commons.wikimedia.org/wiki/File:%E5%81%9C%E5%9C%A8%E7%99%BD%E6%B2%99%E5%B0%BE%E8%A7%80%E5%85%89%E6%B8%AF%E7%9A%84%E6%B3%B0%E5%AF%8C3%E8%99%9F.jpg; \"白沙觀光港 0\" by 交通部觀光署（觀光資訊資料庫） (OGDL-Taiwan-1.0), https://data.gov.tw/dataset/7777. Outlines and positions © OpenStreetMap contributors (ODbL). Textures: Saunter project.",
+      "tools": [
+        {
+          "name": "Blender",
+          "version": "5.3.1",
+          "license": "GPL-3.0-or-later",
+          "outputTerms": "output files belong to the author"
+        },
+        {
+          "name": "saunter-phase04f-builders",
+          "version": "2",
+          "license": "MIT",
+          "outputTerms": "project-owned"
+        },
+        {
+          "name": "GitHub Copilot (AI assistant: read the photos, wrote the parametric model code)",
+          "version": "Copilot SDK (runtime model unspecified)",
+          "license": "commercial service terms",
+          "outputTerms": "rights in outputs assigned to the user"
+        }
+      ],
+      "aiUsed": true,
+      "aiFields": [
+        "Canopy rise, frame spacing, member thickness and overall height are scaled from photo proportions without a scale reference",
+        "The selected seaward facade edge and 123 degree bearing are inferred from the photo and OSM footprint rather than a surveyed orientation",
+        "Side and rear elevations, roof underside, internal layout and structural details not visible in the photos",
+        "Exact glass panel widths, mullion sizes, foundation depth and facade materials",
+        "No exterior access stair is included because its plan position and dimensions cannot be resolved from the available views"
+      ],
+      "createdAt": "2026-12-20",
+      "createdBy": "github-copilot"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "p04f-t11-harbour-terminal",
+      "method": "photo-calibrated",
+      "files": {
+        "glb": "data-src/phase04f/tile11/models/p04f-t11-harbour-terminal-lod0.glb",
+        "lod": [
+          {
+            "path": "data-src/phase04f/tile11/models/p04f-t11-harbour-terminal-lod1.glb",
+            "maxDistanceM": 1500,
+            "triangles": 822
+          }
+        ]
+      },
+      "boundsM": [
+        46.72,
+        9.197,
+        26.87
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 2648,
+      "bytes": 466676,
+      "aiEstimatedRegions": [
+        "Canopy rise, frame spacing, member thickness and overall height are scaled from photo proportions without a scale reference",
+        "The selected seaward facade edge and 123 degree bearing are inferred from the photo and OSM footprint rather than a surveyed orientation",
+        "Side and rear elevations, roof underside, internal layout and structural details not visible in the photos",
+        "Exact glass panel widths, mullion sizes, foundation depth and facade materials",
+        "No exterior access stair is included because its plan position and dimensions cannot be resolved from the available views"
+      ],
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-p04f-t11-harbour-terminal",
+      "status": "review",
+      "lodClass": "landmark"
+    }
+  ]
+}

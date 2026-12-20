@@ -9,15 +9,13 @@
   "units": 82,
   "poiStatus": {
    "accepted": 2,
-   "review": 3,
-   "ready": 1,
+   "review": 4,
    "identify": 5,
    "waiting-photo": 77
   },
   "unitStatus": {
    "accepted": 2,
-   "review": 3,
-   "ready": 1,
+   "review": 4,
    "identify": 3,
    "waiting-photo": 73
   },
@@ -241,8 +239,10 @@
     "t06"
    ],
    "difficulty": 5,
-   "status": "ready",
-   "assets": [],
+   "status": "review",
+   "assets": [
+    "p04f-t11-harbour-terminal"
+   ],
    "note": "2016 年與觀光署照片可見彩色拱架；POI 為建物內的免稅商店"
   },
   {

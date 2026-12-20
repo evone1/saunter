@@ -12,6 +12,15 @@
 
 ---
 
+## 2026-12-20 Copilot：圖幅 11 碼頭航廈（待人工驗收）
+
+- 分支：`copilot/phase04f-tile11`。只製作 `harbour-terminal`，未修改執行期、GIS、DEM、共用工具或照片登錄。
+- 新增：`data-src/phase04f/tile11/units/harbour-terminal/unit.json`、`scripts/phase04f/tile11/units/harbour-terminal.py`、LOD0／LOD1 GLB、資產授權紀錄、Blender 建置報告、四張 JPG 預覽與可重跑的相機設定；清單由 `inventory.mjs` 重新產生。含實景照片的並排核對圖只保留在版控外。
+- 依據：合法模型輸入 t05（Outlookxp，CC BY-SA 4.0，2016）與 t06（交通部觀光署，政府資料開放授權條款第 1 版）、OSM 足印 547240786 及唯讀 DEM 高程。尺寸 46.72 × 26.22 m 取自 GIS；正面位置與 123° 朝向依足印長邊及照片推定，未作現場測量。
+- 推估：拱架高度、弧度、色框間距與厚度、窗格尺寸、基礎深度、側／背面及內部結構；照片不可見的樓梯未製作。店名、標誌及招牌留白。
+- 測試：Blender 5.3.1 成功輸出 LOD0 2,648 面／466,676 bytes、LOD1 822 面／71,824 bytes；四視角算圖完成。`check-units.mjs` 4 單元、0 問題；tile 11 records 驗證 8 筆、0 阻擋；`test-gate.mjs` 92/92；Python 語法檢查通過。
+- 下一步：請使用者驗收模型外觀、位置與推估項目；驗收後交由 Codex 進行場景整合。`bailonggong-hotel`、`su-inn` 仍待確認照片身分，未納入本次製作。
+
 ## 2026-12-20 Claude：圖幅 11 第一批，福泉宮、水仙宮、池隆宮（待驗收）
 
 - 分支：`claude/phase04f-tile11`，未合併。**未修改 `src/`、GIS、DEM 或正式 Manifest**，模型尚未接入網站。
