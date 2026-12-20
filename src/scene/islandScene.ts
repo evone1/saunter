@@ -61,19 +61,30 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     clock=performance.now()
   }
   hooks.stage?.('data')
-  const [geography,artAssets]=await Promise.all([loadGeography(tileId,regionId),loadEnvironmentManifest()])
+  const [original,artAssets]=await Promise.all([loadGeography(tileId,regionId),loadEnvironmentManifest()])
   await step('data','terrain')
   const testMode=import.meta.env.DEV?new URLSearchParams(location.search).get('phase03d'):null
   const dev=import.meta.env.DEV?new URLSearchParams(location.search):new URLSearchParams()
-  const streamRequested=dev.get('phase04b')==='tile'&&dev.get('phase04c-stream')==='on'
+  const trial=dev.get('phase04f')==='v2'&&tileId==='3826-E186000-N2472000'
+  const landmarks=trial?await import('./landmarks04f').then(m=>m.loadLandmarks(original,lifetime.signal))
+    .catch(error=>{console.warn('04F intact tile fallback',error);return undefined}):undefined
+  if(landmarks)onCancel.add(landmarks.dispose)
+  const geography=landmarks?{...original,height:landmarks.height}:original
+  const streamRequested=trial||dev.get('phase04b')==='tile'&&dev.get('phase04c-stream')==='on'
   const pendingIndex=streamRequested?loadIndex(tileId,lifetime.signal):undefined
   const qualityName=dev.get('vegetation-quality')
   const meadow=dev.get('phase03e3')==='off'?undefined:meadowQuality[qualityName==='high'||qualityName==='performance'?qualityName:'balanced']
   const useGroundArt=testMode!=='off'
-  const structure=buildStructure(geography,streetSliceSpec(tileId),useGroundArt)
+  const full=buildStructure(geography,streetSliceSpec(tileId),useGroundArt,
+    landmarks?(e,n)=>Math.abs(e-241)<65&&Math.abs(n-984)<70:undefined)
+  const structure=landmarks?{...full,buildings:full.buildings.filter(b=>!landmarks.replaced.has(b.id))}:full
   await step('structure','roads')
   const candidate=await pendingIndex
-  const index=candidate&&runtimeIndex(candidate,geography,structure)
+  const complete=candidate&&runtimeIndex(candidate,geography,full)
+  const index=complete&&landmarks?{...complete,chunks:complete.chunks.map(chunk=>{
+    const buildings=chunk.buildings.filter(id=>!landmarks.replaced.has(Number(id.split(':').pop())))
+    return {...chunk,buildings,counts:{...chunk.counts,buildings:buildings.length}}
+  }).filter(chunk=>chunk.buildings.length)}:complete
   if(candidate&&!index)console.warn('SceneChunk ownership mismatch, using legacy tile')
   const deferred=!!index&&!!hooks.deferDetails
   if(index){
@@ -88,7 +99,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const overrides=artAssets?.buildingOverrides??{}
   const useResidential=!import.meta.env.DEV||new URLSearchParams(location.search).get('phase03e2')!=='off'
   const residential=new Map<number,ResidentialDetail>()
-  const spawn=spawnFor(geography,structure)
+  const arrival=landmarks?.spawn(dev.get('visit')==='rock')
+  const spawn=arrival&&structure.buildingClearance(arrival.point)>1?arrival:spawnFor(geography,structure)
   const nearSpawn=(b:typeof structure.buildings[number])=>
     Math.hypot(b.ring[0][0]-spawn.point[0],b.ring[0][1]-spawn.point[1])
   const secondary=new Set(!slice&&finishScope?structure.buildings.filter(b=>b.front&&b.front.distance<10)
@@ -241,7 +253,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     dev.get('phase03e4b')==='off'?undefined:{debug:dev.get('port-debug')},deferred)
   measure('living',clock)
   const ground=createSurfaceClassification(geography,structure)
-  const isPaved=(point:number[])=>paving?.isPaved(point)||living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
+  const isPaved=(point:number[])=>landmarks?.clear(point)||paving?.isPaved(point)||living.isPaved(point)||['asphalt','concrete','tile'].includes(ground(point,false).surface)
   const bark=await materials.getMaterial('bark')
   const groveStart=performance.now()
   const plan=slice?planStreetGroveSteps(geography,structure,slice,isPaved):undefined
@@ -276,7 +288,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   details.name='Phase 04A scenery details'
   const nearbySteps=(target:THREE.Group)=>dressLandscapeSteps(target,geography,structure,assets,profile,artAssets,materials.cards,materialOverrides,bark,living.placements,isPaved,groves,appearances,materials.vegetationTextures,meadow)
   const grassSteps=(target:THREE.Group)=>dressMeadowSteps(target,geography,structure,artAssets?.vegetationAtlases,materials.vegetationTextures,meadow,p=>{
-      if(paving?.isPaved(p)||living.isPaved(p))return false
+      if(landmarks?.clear(p)||paving?.isPaved(p)||living.isPaved(p))return false
       const value=ground(p,false).surface
       return value==='grass'||value==='soil'||value==='gravel'
     },dev.get('vegetation-debug')==='density')
@@ -297,7 +309,13 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   measure('scenery-inline',clock)
 
   onCancel.delete(releaseMaterials)
+  if(landmarks){
+    landmarks.sweep(root)
+    root.add(landmarks.root)
+    onCancel.delete(landmarks.dispose)
+  }
   const scene={
+    landmarks,collisionBuildings:full.buildings,
     root,cell,manifest,height,structure,spawn,profile,appearances,living,slice,groves,streaming,chunkTimings:built?.timings,
     get vegetationStats(){return landscape?.vegetationStats},
     phase04b:phase04bScene?{stats:phase04bScene.stats,recipes:phase04bScene.recipes}:undefined,
@@ -345,6 +363,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
         if(name==='meadow'){
           // meadow sections attach/detach themselves at runtime under `part`
         }
+        landmarks?.sweep(part)
         collectMaterials(part)
         if(options.prepare)await options.prepare(part)
         if(disposed){disposePart(part);return}
@@ -361,6 +380,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
         for(const chunk of detailRoot.children)if(chunk.visible)
           chunk.userData.setLod?.(camera.position.x,-camera.position.z)
       }
+      landmarks?.update(camera,overview)
       environment.update(seconds)
       architecture.update(camera,overview)
       phase04bScene?.update(camera,overview)
@@ -374,6 +394,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
       if(disposed)return
       lifetime.abort()
       disposed=true
+      landmarks?.dispose()
       for(const mesh of indexedSurfaces)disposeBoundsTree.call(mesh.geometry)
       collectMaterials(root)
       disposePart(root)

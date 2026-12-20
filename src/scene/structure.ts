@@ -39,7 +39,7 @@ export function signedArea(ring: Ring) {
   },0)*.5
 }
 
-export function terrainGeometry(cell: GridSceneCell, height: HeightSampler, offset: Point=[0,0], preview=false) {
+export function terrainGeometry(cell: GridSceneCell, height: HeightSampler, offset: Point=[0,0], preview=false, refine?:(x:number,n:number)=>boolean) {
   const grid=cell.terrain.sampleSpacingMeters
   const step=preview?grid*4:grid
   const vertices=new Map<string,number>(),position:number[]=[],index:number[]=[],uv:number[]=[]
@@ -77,7 +77,21 @@ export function terrainGeometry(cell: GridSceneCell, height: HeightSampler, offs
         for(let x=minX;x<maxX;x+=step){
           const square=polygonClip(polygonClip(band,p=>p[0]-x),p=>x+step-p[0])
           if(square.length<3)continue
-          if(preview)append(square)
+          if(refine?.(x+step/2,y+step/2)){
+            // Preserve GIS clipping, refine only the small area touched by the landmark.
+            const pitch=step/16
+            for(let j=0;j<16;j++){
+              const b=y+j*pitch
+              const row=polygonClip(polygonClip(square,p=>p[1]-b),p=>b+pitch-p[1])
+              if(row.length<3)continue
+              for(let i=0;i<16;i++){
+                const a=x+i*pitch
+                const q=polygonClip(polygonClip(row,p=>p[0]-a),p=>a+pitch-p[0])
+                append(polygonClip(q,p=>a+b+pitch-p[0]-p[1]))
+                append(polygonClip(q,p=>p[0]+p[1]-a-b-pitch))
+              }
+            }
+          }else if(preview)append(square)
           else {
             append(polygonClip(square,p=>x+y+step-p[0]-p[1]))
             append(polygonClip(square,p=>p[0]+p[1]-x-y-step))
@@ -276,7 +290,7 @@ function makeRoads(geo: Geography,detail?:RoadDetail,groundArt=false) {
   return {segments,roads:[...buffers].map(([surface,b])=>({surface,geometry:makeGeometry(b.position,b.uv,b.index)}))}
 }
 
-export function buildStructure(geo: Geography,detail?:RoadDetail,groundArt=false): Structure {
+export function buildStructure(geo: Geography,detail?:RoadDetail,groundArt=false,refine?:(x:number,n:number)=>boolean): Structure {
   const started=performance.now()
   const {segments,roads}=makeRoads(geo,detail,groundArt)
   // Phase 04A: grid-indexed exact queries (same results as the former linear scans).
@@ -336,7 +350,7 @@ export function buildStructure(geo: Geography,detail?:RoadDetail,groundArt=false
   })
   const buildingClearance=ringClearanceIndex(buildings.map(b=>b.collision))
   performance.measure('saunter:road-collision',{start:started})
-  const meshStart=performance.now(),terrain=terrainGeometry(geo.cell,geo.height)
+  const meshStart=performance.now(),terrain=terrainGeometry(geo.cell,geo.height,[0,0],false,refine)
   performance.measure('saunter:terrain-grid',{start:meshStart})
   return {terrain,roads,segments,buildings,coast,roadDistance,coastDistance,harborDistance,buildingClearance}
 }
