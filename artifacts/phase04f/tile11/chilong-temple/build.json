@@ -1,0 +1,35 @@
+{
+ "unit": "chilong-temple",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-chilong-temple",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-chilong-temple-lod0.glb",
+     "bytes": 3117324,
+     "sha256": "3be512c9f717f856864bf0048ed7121d05705e978ae9e5829949492223c0455c",
+     "triangles": 16322,
+     "draws": 6
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-chilong-temple-lod1.glb",
+     "bytes": 451984,
+     "sha256": "677f7dd8f71297ea362fc1ff6350dca21ea9fc91c30b808e2be1f9345b56e846",
+     "triangles": 1960,
+     "draws": 4
+    }
+   },
+   "originInFrame": [
+    0.0,
+    -8.416,
+    -1.3
+   ],
+   "boundsM": [
+    18.796,
+    14.678,
+    27.933
+   ]
+  }
+ ]
+}

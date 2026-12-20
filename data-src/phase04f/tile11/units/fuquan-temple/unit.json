@@ -1,0 +1,88 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "fuquan-temple",
+  "owner": "claude",
+  "status": "review",
+  "photos": [
+    "t01",
+    "t09",
+    "t10"
+  ],
+  "frame": {
+    "position": [
+      449.725,
+      697.445
+    ],
+    "heightM": 11.29,
+    "bearingDeg": 216.6
+  },
+  "replacesBuildings": [
+    727901183
+  ],
+  "measures": {
+    "facadeWidthM": {
+      "value": 5.96,
+      "evidence": "gis"
+    },
+    "depthM": {
+      "value": 12.28,
+      "evidence": "gis"
+    },
+    "heights": {
+      "evidence": "data-inferred",
+      "note": "estimated by proportion to the facade width; no scale in the photo"
+    },
+    "facing": {
+      "evidence": "photo-checked",
+      "note": "photo coordinates lie south-west of the building"
+    }
+  },
+  "confirmed": [
+    "Two stacked red-brown tiled roofs with raised corners",
+    "Tall porcelain ridge with two facing dragons; lions on the upper corners, dragons on the lower corners",
+    "Gilded figure rows and beam",
+    "Two grey-green stone dragon columns, dark stone wall, one main and two side openings",
+    "Two low dark red steps",
+    "Separate red-tiled shelter on the viewer's left",
+    "A second, higher roof behind the front hall"
+  ],
+  "estimated": [
+    "side walls and windows",
+    "rear wall",
+    "rear hall size, height and roof details",
+    "roof pitch and all heights",
+    "depth and rear of the left shelter",
+    "door leaves (photo shows the doors open)",
+    "porcelain figures simplified and partly reused from other sculpted parts"
+  ],
+  "unknown": [
+    "Plaque, sign board, couplet and LED texts: left blank on purpose",
+    "Interior",
+    "Festival lanterns in the photo are temporary and were not modelled"
+  ],
+  "assets": [
+    "p04f-t11-fuquan-temple"
+  ],
+  "textures": [
+    "block",
+    "brush",
+    "tile",
+    "tile-normal",
+    "atlas",
+    "trim",
+    "parts-color",
+    "parts-normal",
+    "wall"
+  ],
+  "placementNotes": [
+    "The steps and eaves reach up to 1.2 m into the mapped width of road 232292148 and 0.8 m into 1299511316",
+    "The left shelter lies outside the mapped footprint"
+  ],
+  "lodClass": "landmark",
+  "agent": {
+    "name": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-20"
+}

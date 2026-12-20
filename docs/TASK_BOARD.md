@@ -55,7 +55,7 @@
 | 04F-1/2 | 花瓶岩＋靈山寺資料準備與離線模型試作：GIS 定位、Commons 照片與授權紀錄、LOD0／LOD1、實景對照、場景預覽與效能（[V1](phase-04f-1-landmark-trial.md)、[V2 美術精修](phase-04f-2-landmark-v2.md)）。**不改執行期** | Claude | **V2 已通過人工驗收（2026-12-20）**；補拍照片（U-22）後可再修正 | 04F-0 | `docs/phase-04f-1-*.md`、`docs/phase-04f-2-*.md`、`data-src/phase04f/`、`scripts/phase04f/`、`artifacts/phase04f/` | — | `claude/phase04f-landmarks` |
 | 04F-3 | 地標執行期功能：K1 遠景 LOD1、K2 無建物足印擺放、K3 串流排除已覆寫建物、K6 平台整地與鋪面（[說明](phase-04f-1-landmark-trial.md) §7） | Codex | 待開始：等 Codex 確認 | 04F-1/2 驗收 | `src/scene/` 相關模組 | — | — |
 | 04F-T11-0 | 圖幅 11「白沙港埠」全 POI 盤點、分工與共用規範（[規劃](phase-04f-3-tile11-plan.md)、[清單](phase-04f-3-tile11-inventory.md)、[拍照清單](phase-04f-3-tile11-photo-list.md)） | Claude | 完成：88 個 POI、82 個單元；73 個單元等待照片 | 04F-1/2 | `docs/phase-04f-3-*`、`data-src/phase04f/tile11/`、`scripts/phase04f/tile11/` | — | `claude/phase04f-tile11` |
-| 04F-T11-A | 圖幅 11：Claude 的單元（廟宇、碼頭、船舶、咖啡店與多數住宿） | Claude | 進行中：先做福泉宮、水仙宮、池隆宮、碼頭 | 04F-T11-0 | 各單元資料夾 | — | `claude/phase04f-tile11` |
+| 04F-T11-A | 圖幅 11：Claude 的單元（廟宇、碼頭、船舶、咖啡店與多數住宿） | Claude | 福泉宮、水仙宮、池隆宮待驗收（U-26）；碼頭待確認位置；其餘等待照片 | 04F-T11-0 | 各單元資料夾 | — | `claude/phase04f-tile11` |
 | 04F-T11-B | 圖幅 11：Copilot 的單元（餐廳、商店、碼頭航廈與港邊住宿） | Copilot | 可開始：`harbour-terminal`；`bailonggong-hotel`、`su-inn` 先確認身分 | 04F-T11-0 | 各單元資料夾 | — | `copilot/phase04f-tile11` |
 | 04F-T11-R | 圖幅 11 執行期：K7 資料驅動載入、K8 依距離載入、K9 共用貼圖、K10 標記（[說明](phase-04f-3-tile11-plan.md) §6） | Codex | 待 Codex 回覆 | 04F-3 | `src/scene/` 相關模組 | — | — |
 
@@ -93,6 +93,7 @@
 | U-23 | 04F：V1 輪廓與主要配置初步通過，階梯採 2022 年淺藍白（**已決定，2026-12-20**）；V2 美術品質（[項目](phase-04f-2-landmark-v2.md) §9） | **V2 通過（2026-12-20）** |
 | U-24 | 04F 圖幅 11：依[拍照清單](phase-04f-3-tile11-photo-list.md)提供照片與授權說明，可分批 | 待提供：73 個單元沒有合法影像 |
 | U-25 | 04F 圖幅 11：招牌要留白、用通用字樣，或取得店家同意後製作；歇業或改名的店是否重建 | 待決定；決定前留白 |
+| U-26 | 04F 圖幅 11：驗收福泉宮、水仙宮、池隆宮（[結果與限制](phase-04f-3-tile11-plan.md) §7） | 待驗收 |
 
 ## 3. 已完成
 

@@ -12,6 +12,19 @@
 
 ---
 
+## 2026-12-20 Claude：圖幅 11 第一批，福泉宮、水仙宮、池隆宮（待驗收）
+
+- 分支：`claude/phase04f-tile11`，未合併。**未修改 `src/`、GIS、DEM 或正式 Manifest**，模型尚未接入網站。
+- 新增：三個單元的 `unit.json`、建模程式、LOD0／LOD1、授權紀錄與算圖；共用工具 `scripts/phase04f/tile11/unit_kit.py`（Copilot 可引用，只有 Claude 修改）。結果與限制見[規劃](phase-04f-3-tile11-plan.md) §7。
+- 已知限制：側面、背面與全部高度為推估；水仙宮、池隆宮的朝向由地圖推論，沒有照片證實；剪黏與石雕比實物簡化。
+- `ferry-pier` 改為「待確認」：候船棚位置未確認，推測位置的地形落差約 2.8 m。
+- 測試：`check-units` 3 單元 0 問題；`validate.mjs data-src/phase04f/tile11/records` 6 筆 0 阻擋；`validate.mjs` 83 筆 0 阻擋；`test-gate` 92/92；`test-overrides` 12/12；`inventory --check`、`classify-pois --check`、`scene:check` 通過。未執行：正式建置、vue-tsc、UI QA（沒有 `src/` 變更）、場景內效能與遮擋。
+- **給 Codex**：`frame` 與 `originInFrame` 的定義見規劃 §6。福泉宮階梯與屋簷伸入道路面最多 1.2 m；池隆宮階梯與石獅壓到 `1299511320` 約 11 m²。
+- **給 Copilot**：`harbour-terminal` 仍可開始。
+- 下一步：使用者驗收三座廟（U-26），並提供照片（U-24）。
+
+---
+
 ## 2026-12-20 Claude：Phase 04F 圖幅 11 全 POI 重建規劃，GitHub Copilot 加入
 
 - 分支：`claude/phase04f-tile11`，從 `claude/phase04f-landmarks`（8b9a579）建立，未合併。使用者已驗收花瓶岩與靈山寺 V2，並指示重建圖幅 11 全部可點擊 POI。

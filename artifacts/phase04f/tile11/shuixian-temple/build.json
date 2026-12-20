@@ -1,0 +1,35 @@
+{
+ "unit": "shuixian-temple",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-shuixian-temple",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-shuixian-temple-lod0.glb",
+     "bytes": 2923436,
+     "sha256": "85ab2c57ccfa3fe5bb39f1c7621d58becb78eec1fc49e7f672f6b53a3a25b7f0",
+     "triangles": 13658,
+     "draws": 7
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-shuixian-temple-lod1.glb",
+     "bytes": 413744,
+     "sha256": "fb3848505505119351cf59559d3f9bb1379cd3d0281cf7ad05c07c2084ff7136",
+     "triangles": 1538,
+     "draws": 4
+    }
+   },
+   "originInFrame": [
+    0.002,
+    -6.88,
+    -0.8
+   ],
+   "boundsM": [
+    16.354,
+    14.808,
+    17.9
+   ]
+  }
+ ]
+}

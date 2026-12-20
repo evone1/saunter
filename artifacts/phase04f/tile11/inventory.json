@@ -9,21 +9,23 @@
   "units": 82,
   "poiStatus": {
    "accepted": 2,
-   "ready": 7,
-   "identify": 2,
+   "review": 3,
+   "ready": 1,
+   "identify": 5,
    "waiting-photo": 77
   },
   "unitStatus": {
    "accepted": 2,
-   "ready": 5,
-   "identify": 2,
+   "review": 3,
+   "ready": 1,
+   "identify": 3,
    "waiting-photo": 73
   },
   "kinds": {
    "heritage": 6,
    "nature": 3,
-   "harbor": 3,
    "shop": 16,
+   "harbor": 3,
    "lodging": 21,
    "cafe": 8,
    "food": 31
@@ -139,9 +141,109 @@
     "t04"
    ],
    "difficulty": 5,
+   "status": "review",
+   "assets": [
+    "p04f-t11-chilong-temple"
+   ],
+   "note": "正面照為廣角；鐘鼓樓、側面與背面為推估"
+  },
+  {
+   "unit": "fuquan-temple",
+   "pois": [
+    {
+     "id": "osm:way:727901183",
+     "name": "福泉宮",
+     "kind": "heritage",
+     "local": [
+      453.7,
+      703.7
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 727901183,
+      "areaM2": 73
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "heritage",
+   "method": "temple",
+   "images": "front",
+   "photos": [
+    "t01",
+    "t09",
+    "t10"
+   ],
+   "difficulty": 4,
+   "status": "review",
+   "assets": [
+    "p04f-t11-fuquan-temple"
+   ],
+   "note": "正面照清楚；側面與背面為推估"
+  },
+  {
+   "unit": "shuixian-temple",
+   "pois": [
+    {
+     "id": "osm:way:727904408",
+     "name": "水仙宮",
+     "kind": "heritage",
+     "local": [
+      384,
+      790.9
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 727904408,
+      "areaM2": 211
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "heritage",
+   "method": "temple",
+   "images": "front",
+   "photos": [
+    "t02",
+    "t03"
+   ],
+   "difficulty": 4,
+   "status": "review",
+   "assets": [
+    "p04f-t11-shuixian-temple"
+   ],
+   "note": "正面照清楚；側面與背面為推估"
+  },
+  {
+   "unit": "harbour-terminal",
+   "pois": [
+    {
+     "id": "osm:node:5287570319",
+     "name": "澎坊免稅商店",
+     "kind": "shop",
+     "local": [
+      612.8,
+      689.4
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 547240786,
+      "areaM2": 1225
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "harbour",
+   "images": "partial",
+   "photos": [
+    "t05",
+    "t06"
+   ],
+   "difficulty": 5,
    "status": "ready",
    "assets": [],
-   "note": "正面照為廣角；鐘鼓樓、側面與背面為推估"
+   "note": "2016 年與觀光署照片可見彩色拱架；POI 為建物內的免稅商店"
   },
   {
    "unit": "ferry-pier",
@@ -202,103 +304,9 @@
     "t11"
    ],
    "difficulty": 4,
-   "status": "ready",
+   "status": "identify",
    "assets": [],
-   "note": "碼頭候船棚與護欄；兩個 Tungliu 點位同屬碼頭，現場用途需確認"
-  },
-  {
-   "unit": "fuquan-temple",
-   "pois": [
-    {
-     "id": "osm:way:727901183",
-     "name": "福泉宮",
-     "kind": "heritage",
-     "local": [
-      453.7,
-      703.7
-     ],
-     "footprint": {
-      "relation": "same-object",
-      "id": 727901183,
-      "areaM2": 73
-     }
-    }
-   ],
-   "owner": "claude",
-   "kind": "heritage",
-   "method": "temple",
-   "images": "front",
-   "photos": [
-    "t01",
-    "t09",
-    "t10"
-   ],
-   "difficulty": 4,
-   "status": "ready",
-   "assets": [],
-   "note": "正面照清楚；側面與背面為推估"
-  },
-  {
-   "unit": "shuixian-temple",
-   "pois": [
-    {
-     "id": "osm:way:727904408",
-     "name": "水仙宮",
-     "kind": "heritage",
-     "local": [
-      384,
-      790.9
-     ],
-     "footprint": {
-      "relation": "same-object",
-      "id": 727904408,
-      "areaM2": 211
-     }
-    }
-   ],
-   "owner": "claude",
-   "kind": "heritage",
-   "method": "temple",
-   "images": "front",
-   "photos": [
-    "t02",
-    "t03"
-   ],
-   "difficulty": 4,
-   "status": "ready",
-   "assets": [],
-   "note": "正面照清楚；側面與背面為推估"
-  },
-  {
-   "unit": "harbour-terminal",
-   "pois": [
-    {
-     "id": "osm:node:5287570319",
-     "name": "澎坊免稅商店",
-     "kind": "shop",
-     "local": [
-      612.8,
-      689.4
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 547240786,
-      "areaM2": 1225
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "shop",
-   "method": "harbour",
-   "images": "partial",
-   "photos": [
-    "t05",
-    "t06"
-   ],
-   "difficulty": 5,
-   "status": "ready",
-   "assets": [],
-   "note": "2016 年與觀光署照片可見彩色拱架；POI 為建物內的免稅商店"
+   "note": "候船棚的位置未確認；推測位置的 DEM 在 45 m 內落差約 2.8 m，平的棚子無法直接放置；照片只拍到棚緣。需現場照片與整地決定"
   },
   {
    "unit": "bailonggong-hotel",

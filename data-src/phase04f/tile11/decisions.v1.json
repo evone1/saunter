@@ -102,7 +102,8 @@
    "method": "harbour",
    "difficulty": 4,
    "images": "partial",
-   "note": "碼頭候船棚與護欄；兩個 Tungliu 點位同屬碼頭，現場用途需確認"
+   "status": "identify",
+   "note": "候船棚的位置未確認；推測位置的 DEM 在 45 m 內落差約 2.8 m，平的棚子無法直接放置；照片只拍到棚緣。需現場照片與整地決定"
   },
   "blue-whale-boat": {
    "method": "vessel",

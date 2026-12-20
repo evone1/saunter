@@ -1,0 +1,82 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "chilong-temple",
+  "owner": "claude",
+  "status": "review",
+  "photos": [
+    "t04"
+  ],
+  "frame": {
+    "position": [
+      837.94,
+      31.06
+    ],
+    "heightM": 18.26,
+    "bearingDeg": 309.6
+  },
+  "replacesBuildings": [
+    680988927
+  ],
+  "measures": {
+    "facadeWidthM": {
+      "value": 18.72,
+      "evidence": "gis"
+    },
+    "depthM": {
+      "value": 21.89,
+      "evidence": "gis"
+    },
+    "heights": {
+      "evidence": "ai-estimated",
+      "note": "wide-angle photo without scale"
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "the photo shows buildings close on the left and open ground on the right; only the north-west side fits the map. If this is wrong, width and depth swap"
+    }
+  },
+  "confirmed": [
+    "Raised terrace with a broad dark red flight of steps, carved balustrades and two stone lions",
+    "Scrolled stone screen at the stair head with an incense burner behind it",
+    "Centre hall with two dragon columns, two red outer columns and gilded beams",
+    "Two-tier orange centre roof with a tall porcelain ridge",
+    "Side halls with balconies that carry two-tier pavilions on both sides"
+  ],
+  "estimated": [
+    "facing direction",
+    "terrace height and number of steps",
+    "pavilion plan (hexagon) and roof details",
+    "side walls and windows",
+    "rear hall and all rear parts",
+    "all heights and depths behind the facade",
+    "porcelain figures simplified"
+  ],
+  "unknown": [
+    "Plaque, sign board, couplet and LED texts: left blank on purpose",
+    "Interior",
+    "Bell, drum or other contents of the pavilions"
+  ],
+  "assets": [
+    "p04f-t11-chilong-temple"
+  ],
+  "textures": [
+    "block",
+    "brush",
+    "tile",
+    "tile-normal",
+    "atlas",
+    "trim",
+    "parts-color",
+    "parts-normal"
+  ],
+  "placementNotes": [
+    "The stairs and lions cover about 11 m2 of the mapped width of road 1299511320"
+  ],
+  "lodClass": "landmark",
+  "agent": {
+    "name": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-20"
+}
