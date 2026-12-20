@@ -1,0 +1,79 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "node-6824090558",
+  "owner": "copilot",
+  "level": "B",
+  "status": "review",
+  "photos": [
+    "t18"
+  ],
+  "frame": {
+    "position": [
+      274.39,
+      820.99
+    ],
+    "heightM": 9.29,
+    "bearingDeg": 78.1
+  },
+  "replacesBuildings": [
+    728215540
+  ],
+  "measures": {
+    "facadeWidthM": {
+      "value": 6.93,
+      "evidence": "gis",
+      "note": "Width of the road-facing edge of OSM footprint 728215540"
+    },
+    "depthM": {
+      "value": 16.99,
+      "evidence": "gis",
+      "note": "Depth of OSM footprint 728215540"
+    },
+    "outline": {
+      "evidence": "gis",
+      "building": 728215540,
+      "areaM2": 117.78
+    },
+    "frontGroundElevationM": {
+      "value": 9.29,
+      "evidence": "dem",
+      "note": "Interpolated from the tile 11 terrain grid at the road-facing edge"
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "Road-facing edge selected from GIS proximity to a residential road and checked against photo t18"
+    }
+  },
+  "confirmed": [
+    "Photo t18 identifies the assigned building and shows its upper two facade levels, window openings and horizontal facade bands; no lettering is reproduced.",
+    "GIS footprint 728215540 defines the building outline and road-facing edge."
+  ],
+  "estimated": [
+    "The first-floor frontage and all side and rear elevations are not reliably visible in t18.",
+    "Floor heights, window dimensions and positions on obscured areas, wall thicknesses, parapet dimensions and rooftop details are estimated.",
+    "Hand-painted wall and trim colours approximate the photo; they are not measured.",
+    "Interior layout and structural details are estimated and are not represented."
+  ],
+  "unknown": [
+    "Current appearance and interior layout.",
+    "Shop name, logos, plaques and sign lettering are intentionally omitted."
+  ],
+  "assets": [
+    "p04f-t11-node-6824090558"
+  ],
+  "textures": [
+    "brush",
+    "wall",
+    "block"
+  ],
+  "placementNotes": [
+    "The model follows the GIS footprint; nearby buildings and streets are not included."
+  ],
+  "lodClass": "building",
+  "agent": {
+    "name": "GitHub Copilot",
+    "model": "Copilot SDK (runtime model unspecified)"
+  },
+  "date": "2026-12-20"
+}

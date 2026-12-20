@@ -1,0 +1,108 @@
+{
+  "$type": "Bundle",
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-p04f-t11-node-6824090558",
+      "inputs": [
+        {
+          "kind": "image",
+          "id": "tile11:t18",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "cropped",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-brush",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-wall",
+          "license": "project-owned"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-block",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "CC-BY-SA-4.0",
+        "ODbL-1.0",
+        "project-owned"
+      ],
+      "outputLicense": "CC-BY-SA-4.0",
+      "attribution": "Model by the Saunter project, CC BY-SA 4.0. Based on \"Sanmin Street Liuqiu.jpg\" by Philipxd (CC-BY-SA-4.0), https://commons.wikimedia.org/wiki/File:Sanmin_Street_Liuqiu.jpg. Outlines and positions © OpenStreetMap contributors (ODbL). Textures: Saunter project.",
+      "tools": [
+        {
+          "name": "Blender",
+          "version": "5.3.1",
+          "license": "GPL-3.0-or-later",
+          "outputTerms": "output files belong to the author"
+        },
+        {
+          "name": "saunter-phase04f-builders",
+          "version": "2",
+          "license": "MIT",
+          "outputTerms": "project-owned"
+        },
+        {
+          "name": "GitHub Copilot (AI assistant: read the photos, wrote the parametric model code)",
+          "version": "Copilot SDK (runtime model unspecified)",
+          "license": "commercial service terms",
+          "outputTerms": "rights in outputs assigned to the user"
+        }
+      ],
+      "aiUsed": true,
+      "aiFields": [
+        "The first-floor frontage and all side and rear elevations are not reliably visible in t18.",
+        "Floor heights, window dimensions and positions on obscured areas, wall thicknesses, parapet dimensions and rooftop details are estimated.",
+        "Hand-painted wall and trim colours approximate the photo; they are not measured.",
+        "Interior layout and structural details are estimated and are not represented."
+      ],
+      "createdAt": "2026-12-20",
+      "createdBy": "github-copilot"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "p04f-t11-node-6824090558",
+      "method": "photo-calibrated",
+      "files": {
+        "glb": "data-src/phase04f/tile11/models/p04f-t11-node-6824090558-lod0.glb",
+        "lod": [
+          {
+            "path": "data-src/phase04f/tile11/models/p04f-t11-node-6824090558-lod1.glb",
+            "maxDistanceM": 1500,
+            "triangles": 304
+          }
+        ]
+      },
+      "boundsM": [
+        7.33,
+        10.34,
+        17.255
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 888,
+      "bytes": 1007728,
+      "aiEstimatedRegions": [
+        "The first-floor frontage and all side and rear elevations are not reliably visible in t18.",
+        "Floor heights, window dimensions and positions on obscured areas, wall thicknesses, parapet dimensions and rooftop details are estimated.",
+        "Hand-painted wall and trim colours approximate the photo; they are not measured.",
+        "Interior layout and structural details are estimated and are not represented."
+      ],
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-p04f-t11-node-6824090558",
+      "status": "review",
+      "lodClass": "building"
+    }
+  ]
+}

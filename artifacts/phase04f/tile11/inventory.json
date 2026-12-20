@@ -9,13 +9,11 @@
   "units": 82,
   "poiStatus": {
    "accepted": 2,
-   "review": 85,
-   "ready": 1
+   "review": 86
   },
   "unitStatus": {
    "accepted": 2,
-   "review": 79,
-   "ready": 1
+   "review": 80
   },
   "levels": {
    "A": 5,
@@ -48,7 +46,7 @@
     "units": 50,
     "pois": 53,
     "points": 92,
-    "built": 49
+    "built": 50
    }
   }
  },
@@ -1740,6 +1738,40 @@
    "note": ""
   },
   {
+   "unit": "node-6824090558",
+   "pois": [
+    {
+     "id": "osm:node:6824090558",
+     "name": "百海餐廳",
+     "kind": "food",
+     "local": [
+      270.5,
+      820.2
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 728215540,
+      "areaM2": 118
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "partial",
+   "photos": [
+    "t18"
+   ],
+   "difficulty": 2,
+   "level": "B",
+   "basicAllowed": false,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6824090558"
+   ],
+   "note": "t18 憑招牌可確認二、三樓外牆；一樓與側面為推估"
+  },
+  {
    "unit": "node-7660420386",
    "pois": [
     {
@@ -2802,38 +2834,6 @@
     "p04f-t11-seven-eleven-zhongzheng"
    ],
    "note": "街景只拍到路口立牌，沒有拍到店面"
-  },
-  {
-   "unit": "node-6824090558",
-   "pois": [
-    {
-     "id": "osm:node:6824090558",
-     "name": "百海餐廳",
-     "kind": "food",
-     "local": [
-      270.5,
-      820.2
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 728215540,
-      "areaM2": 118
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "building",
-   "images": "partial",
-   "photos": [
-    "t18"
-   ],
-   "difficulty": 2,
-   "level": "B",
-   "basicAllowed": false,
-   "status": "ready",
-   "assets": [],
-   "note": "t18 憑招牌可確認二、三樓外牆；一樓與側面為推估"
   }
  ]
 }

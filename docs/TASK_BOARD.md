@@ -56,7 +56,7 @@
 | 04F-3 | 地標執行期功能：K1 遠景 LOD1、K2 無建物足印擺放、K3 串流排除已覆寫建物、K6 平台整地與鋪面（[說明](phase-04f-1-landmark-trial.md) §7） | Codex | 待開始：等 Codex 確認 | 04F-1/2 驗收 | `src/scene/` 相關模組 | — | — |
 | 04F-T11-0 | 圖幅 11「白沙港埠」全 POI 盤點、分工與共用規範（[規劃](phase-04f-3-tile11-plan.md)、[清單](phase-04f-3-tile11-inventory.md)、[拍照清單](phase-04f-3-tile11-photo-list.md)） | Claude | 完成：88 個 POI、82 個單元；改採 A／B／C 等級，缺照片不再阻擋製作 | 04F-1/2 | `docs/phase-04f-3-*`、`data-src/phase04f/tile11/`、`scripts/phase04f/tile11/` | — | `claude/phase04f-tile11` |
 | 04F-T11-A | 圖幅 11：Claude 的單元（廟宇、碼頭、船舶、咖啡店與多數住宿） | Claude | **30 個單元全部完成建模，待驗收（U-26）**：A 級 3、B 級 1、C 級 26（外觀全為推估） | 04F-T11-0 | 各單元資料夾 | — | `claude/phase04f-tile11` |
-| 04F-T11-B | 圖幅 11：Copilot 的單元（餐廳、商店、碼頭航廈與港邊住宿） | Copilot | `harbour-terminal` 與全部 48 個 C 級已建成、待人工驗收；僅剩百海餐廳（B 級）待製作 | 04F-T11-0 | 各單元資料夾 | — | `copilot/phase04f-tile11` |
+| 04F-T11-B | 圖幅 11：Copilot 的單元（餐廳、商店、碼頭航廈與港邊住宿） | Copilot | `harbour-terminal`、百海餐廳（B 級）與全部 48 個 C 級均已建成，待人工驗收 | 04F-T11-0 | 各單元資料夾 | — | `copilot/phase04f-tile11` |
 | 04F-T11-R | 圖幅 11 執行期：K7 資料驅動載入、K8 依距離載入、K9 共用貼圖、K10 標記（[說明](phase-04f-3-tile11-plan.md) §6） | Codex | 待 Codex 回覆 | 04F-3 | `src/scene/` 相關模組 | — | — |
 
 ## 1c. 獨立功能

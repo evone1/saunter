@@ -12,6 +12,15 @@
 
 ---
 
+## 2026-12-20 Copilot：圖幅 11 百海餐廳 B 級，Copilot 單元全數建成（待驗收）
+
+- 分支：`copilot/phase04f-tile11`；完成百海餐廳 `node-6824090558`，延續既有 `harbour-terminal` 並完成 48 個 C 級單元。全數 50 個 Copilot 單元均為 `review`，未自行驗收或整合。
+- 依據：t18「Sanmin Street Liuqiu.jpg」，Wikimedia Commons、Philipxd、CC BY-SA 4.0（2014-10-17；[來源頁](https://commons.wikimedia.org/wiki/File:Sanmin_Street_Liuqiu.jpg)），已登錄為 `model-input`，且以遮罩／裁切方式處理隱私。照片能確認被招牌識別的建物及二、三樓正面；一樓與側、背面依規範推估，模型不含任何店名或標誌文字。
+- GIS／定位：OSM 建物 `728215540`，足印 117.78 m²；路側面寬 6.93 m、深 16.99 m；正面定位 `[274.39, 820.99]`、DEM 地面高程 9.29 m，朝向 78.1°。朝向依最近住宅道路選邊並以照片核對；照片未提供比例尺，樓層高度、窗尺寸、未見立面及色彩細節均為推估。
+- 產出：專屬 builder `scripts/phase04f/tile11/units/node-6824090558.py`、`unit.json`、LOD0／LOD1、資產授權紀錄與 build report；LOD0 888 triangles／1,007,728 bytes，LOD1 304 triangles／135,904 bytes。預覽含 front、oblique-left、oblique-right、detail，已本機檢視並與 t18 對照；原照片未入版控。
+- 全量驗證：Blender 5.3.1；`check-units.mjs` 80 units、0 問題；圖幅 11 records 160 筆、0 阻擋；`inventory.mjs --check` 通過；Asset Gate 92/92 通過。
+- 未完成／下一步：等人工驗收與 Codex 後續場景整合；不需新增照片即可交驗。白龍宮與蘇宅身份／具體建物仍按 C 級佔位模型標為未知，若要升級精度才需要可辨識的合法正面照。
+
 ## 2026-12-20 Copilot：圖幅 11 C 級第五批最後 8 個單元（待驗收）
 
 - 分支：`copilot/phase04f-tile11`；完成本次分配的 48 個 C 級單元。
