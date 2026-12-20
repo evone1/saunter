@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {inRing,inLand,segmentDistance,type Point,type Geography} from './geography'
 import type {StreamView} from './streaming/types'
@@ -254,7 +255,65 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
       }
     }finally{active--;a.job=null}
   }
+  // Batch only compatible opaque meshes within one owner cell. Source geometry stays
+  // valid for camera probes. A swap invalidates the batch before releasing its leases.
+  const batches=new Map<string,T.Mesh[]>(),dirty=new Set(chunks.keys())
+  let maxBatchMs=0
+  function invalidate(id:string){
+    if(dirty.has(id))return
+    for(const m of batches.get(id)??[]){m.removeFromParent();m.geometry.dispose()}
+    batches.delete(id)
+    for(const a of chunks.get(id)!){
+      proxies.get(a)!.visible=!a.current
+      if(a.current)a.current.mesh.traverse(o=>{if(o instanceof T.Mesh)o.visible=true})
+    }
+    dirty.add(id)
+  }
+  function rebuild(id:string){
+    const start=performance.now()
+    const sets=new Map<string,T.Mesh[]>()
+    const merged:T.Mesh[]=[]
+    for(const a of chunks.get(id)!){
+      const obj=a.current?.mesh??proxies.get(a)!
+      obj.updateWorldMatrix(true,true)
+      obj.traverse(o=>{
+        if(!(o instanceof T.Mesh)||Array.isArray(o.material)||o.material.transparent)return
+        const m=o.material
+        const k=[m.name,m.map?.uuid,m.vertexColors,m.roughness,m.metalness,m.color.getHex(),m.side,
+          !!o.geometry.index,Object.keys(o.geometry.attributes).sort().join(),o.castShadow].join('/')
+        if(!sets.has(k))sets.set(k,[])
+        sets.get(k)!.push(o)
+      })
+    }
+    const inverse=group.matrixWorld.clone().invert()
+    for(const meshes of sets.values()){
+      if(meshes.length<2)continue
+      const geometries=meshes.map(m=>m.geometry.clone().applyMatrix4(inverse.clone().multiply(m.matrixWorld)))
+      const g=mergeGeometries(geometries)
+      geometries.forEach(b=>b.dispose())
+      if(!g)continue
+      const first=meshes[0],mesh=new T.Mesh(g,first.material)
+      mesh.name='Tile11 '+id;mesh.castShadow=first.castShadow;mesh.receiveShadow=first.receiveShadow
+      meshes.forEach(m=>{m.visible=false})
+      merged.push(mesh);group.add(mesh)
+    }
+    batches.set(id,merged)
+    dirty.delete(id)
+    maxBatchMs=Math.max(maxBatchMs,performance.now()-start)
+  }
+  function costs(){
+    return Array.from(chunks,([chunk,items])=>{
+      let calls=0,triangles=0
+      const count=(o:T.Object3D)=>{
+        if(o instanceof T.Mesh&&o.visible){calls++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3}
+      }
+      for(const a of items)(a.current?.mesh??proxies.get(a)!).traverse(count)
+      for(const m of batches.get(chunk)??[])count(m)
+      return {chunk,calls,triangles}
+    })
+  }
   function unload(a:Site){
+    invalidate(a.chunk)
     if(a.current){a.current.release();a.current=null;unloads++}
     proxies.get(a)!.visible=true
   }
@@ -274,7 +333,7 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
         if(a.job&&!a.job.signal.aborted){a.job.abort();cancelled++}
         pending.get(a)?.release();pending.delete(a)
       }
-      if(want===2){unload(a);continue}
+      if(want===2){if(a.current)unload(a);continue}
       if(!a.job&&!pending.has(a)&&a.current?.lod!==want&&a.retry<=performance.now())wanted.push(a)
     }
     // Publish at most one complete replacement per frame. Keep fallback until ready.
@@ -285,6 +344,8 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
       if(part.lod===0)seen.add(a.u.id)
       proxies.get(a)!.visible=false;a.current=part;loads++
     }
+    const cell=dirty.values().next().value
+    if(cell)rebuild(cell)
     if(active+pending.size<3&&wanted.length){
       const score=(a:Site)=>a.distance+Math.hypot(e+vx*2-a.E,n+vn*2-a.N)*.4
       wanted.sort((a,b)=>score(a)-score(b))
@@ -300,11 +361,11 @@ export async function extendTile(v2:Awaited<ReturnType<typeof loadLandmarks>>,ge
     group.removeFromParent();material.dispose();v2.dispose()
   }
   function stats(){
-    return {active,peak,loads,unloads,cancelled,failed:[...failed],textures:pool.pool.size,queued:pending.size,
+    return {dirty:dirty.size,maxBatchMs,active,peak,loads,unloads,cancelled,failed:[...failed],textures:pool.pool.size,queued:pending.size,
       resident:sites.filter(a=>a.current).length,missing:sites.filter(a=>a.want<2&&a.want!==a.current?.lod).length,
-      duplicates:sites.filter(a=>proxies.get(a)!.visible===!!a.current).length}
+      duplicates:sites.filter(a=>a.current&&proxies.get(a)!.visible).length}
   }
   v2.root.add(group)
   return {...v2,replaced,clear,blocked,spawn,height,floor,walk:(e:number,n:number)=>floor(e,n)??height(e,n),
-    update,dispose,tile:{sites,seen,paint,refine,chunks,marker,obstacles,stats,history,approach}}
+    update,dispose,tile:{sites,costs,seen,paint,refine,chunks,marker,obstacles,stats,history,approach}}
 }

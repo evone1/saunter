@@ -22,7 +22,7 @@ try{
   data.first=await run('performance.now()-t0')
   await run('window.gen=sc.islandGeneration;window.T11=gen.tile11;true')
   if(mode!=='base')assert(await run('!!T11'))
-  const settle=async()=>{await wait(450);await until('gen.detailsReady&&gen.streaming.progress().settled&&(!T11||(!T11.stats().active&&!T11.stats().queued&&!T11.stats().missing))',120000);await wait(400)}
+  const settle=async()=>{await wait(450);await until('gen.detailsReady&&gen.streaming.progress().settled&&(!T11||(!T11.stats().dirty&&!T11.stats().active&&!T11.stats().queued&&!T11.stats().missing))',120000);await wait(400)}
   await settle()
   const snapshot=()=>call(()=>{
     const r=sc.renderer,g=r.getContext()
@@ -34,6 +34,9 @@ try{
         return [k,a.length,a.reduce((n,r)=>n+r.transferSize,0),a.reduce((n,r)=>n+r.encodedBodySize,0)]
       })}
   })
+  data.costs=[]
+  const costs=async()=>{if(mode!=='base')data.costs.push(await run('({cells:T11.costs(),stats:T11.stats()})'))}
+  await costs()
   data.start=await snapshot();save();await capture('arrival')
   console.log(JSON.stringify(data.start))
   if(T11Mode()){
@@ -69,6 +72,7 @@ try{
         console.log(id,placed)
       }else await call((e,n)=>sc.debugPlaceGridPlayer(e,n),e+Math.sin(b)*10,n+Math.cos(b)*10)
       await settle()
+      await costs()
       if(mode==='tour')await capture(id+'-walk')
       const {jpg,...view}=await call(u=>{
         const b=u.frame.bearingDeg*Math.PI/180,[e,n]=u.frame.position
@@ -88,17 +92,109 @@ try{
     }
   }
   if(mode==='tour'){
-    for(let i=0;i<80;i++){
-      const missing=await run('T11.sites.filter(a=>!T11.seen.has(a.u.id)).map(a=>a.u.id)')
+    for(let i=0;i<30;i++){
+      const missing=await run('T11.sites.filter(a=>!T11.history.some(h=>h.unit===a.u.id&&h.lod===0)).map(a=>a.u.id)')
       if(!missing.length)break
       const id=missing[0]
       if(!await move(id))break
       await settle()
+      await costs()
       console.log('next',id,missing.length)
     }
     data.history=await run('T11.history')
-    data.remaining=await run('T11.sites.filter(a=>!T11.seen.has(a.u.id)).map(a=>a.u.id)')
+    data.remaining=await run('T11.sites.filter(a=>!T11.history.some(h=>h.unit===a.u.id&&h.lod===0)).map(a=>a.u.id)')
     save()
+  }
+  await tab.send('Network.setCacheDisabled',{cacheDisabled:false})
+  const gc=async label=>{
+    await tab.send('HeapProfiler.collectGarbage')
+    await wait(250)
+    await tab.send('HeapProfiler.collectGarbage')
+    const heap=await tab.send('Runtime.getHeapUsage')
+    data.memory.push({label,heap,...await snapshot()})
+    save()
+  }
+  const overview=async()=>{
+    await run('document.querySelector(".grid-view-switch button:first-child").click();true')
+    await wait(2200)
+    await until('T11.stats().active===0&&T11.stats().resident===0',12000)
+  }
+  const walk=async()=>{
+    await run('document.querySelector(".grid-view-switch button:last-child").click();true')
+    await wait(2100)
+    await settle()
+  }
+  if(mode==='bench'){
+    const key=type=>tab.send('Input.dispatchKeyEvent',{type,key:'w',code:'KeyW',windowsVirtualKeyCode:87})
+    const routes=['232294168:11','232294171:5','232300657:0']
+    for(let round=0;round<3;round++)for(const route of routes){
+      const points=await call(id=>{
+        const r=gen.structure.segments.find(r=>r.id===id)
+        const p=i=>r.a.map((x,j)=>x+(r.b[j]-x)*i/100)
+        let lo=0,hi=0,n=0
+        for(let i=0;i<=100;i++){
+          if(sc.gridBlockReason(p(i)))n=i+1
+          else if(i-n>hi-lo){lo=n;hi=i}
+        }
+        const [a,b]=[p(lo+3),p(hi-3)]
+        sc.resetMovement()
+        sc.cameraYaw=sc.followYaw=Math.atan2(a[0]-b[0],b[1]-a[1])
+        return [a,b,sc.debugPlaceGridPlayer(...a)]
+      },route)
+      assert.equal(points[2],'PLACED')
+      await settle()
+      const before=await snapshot()
+      let frames
+      await key('rawKeyDown')
+      try{
+        frames=await call(async ([a,b])=>{
+          const f=[],start=performance.now()
+          let prev=start,dest=b,stuck=0,px=sc.player.position.x,pz=sc.player.position.z
+          while(prev-start<60000){
+            await new Promise(requestAnimationFrame)
+            const now=performance.now(),{x,y,z}=sc.player.position,r=sc.renderer.info.render
+            const dist=Math.hypot(x-px,z-pz)
+            stuck=dist<.0001?stuck+1:0
+            f.push([+(now-prev).toFixed(3),+x.toFixed(3),+y.toFixed(3),+z.toFixed(3),sc.animationState,r.calls,r.triangles])
+            if(Math.hypot(dest[0]-x,dest[1]+z)<.6||stuck>20){
+              dest=dest===b?a:b
+              sc.cameraYaw=sc.followYaw=Math.atan2(x-dest[0],dest[1]+z)
+              stuck=0
+            }
+            prev=now;px=x;pz=z
+          }
+          return f
+        },points)
+      }finally{await key('keyUp')}
+      const file=route.replace(':','-')+'-'+round+'.json'
+      fs.writeFileSync(dir+file,JSON.stringify(frames))
+      const times=frames.map(f=>f[0]).sort((a,b)=>a-b)
+      const q=p=>times[Math.ceil(times.length*p)-1],avg=a=>a.reduce((s,n)=>s+n,0)/a.length
+      const result={file,before,after:await snapshot(),points,seconds:times.length*avg(times)/1000,
+        fps:1000/avg(times),low:1000/avg(times.slice(-Math.ceil(times.length*.01))),mean:avg(times),
+        p95:q(.95),p99:q(.99),max:q(1),calls:avg(frames.map(f=>f[5])),triangles:avg(frames.map(f=>f[6])),
+        walkFrames:frames.filter(f=>f[4]==='walk').length,count:times.length}
+      data.samples.push(result);save()
+      console.log(file,result.fps,result.low,result.p99,result.walkFrames)
+      await capture(file.slice(0,-5))
+    }
+  }
+  if(mode==='memory'){
+    for(let i=0;i<16;i++){
+      for(const id of ['chilong-temple','node-6824090558','harbour-terminal']){
+        assert.equal(await move(id),'PLACED')
+        if(i%2===0&&id!=='harbour-terminal')await wait(85)
+        else await settle()
+      }
+      await gc('port-'+i)
+      await overview()
+      await gc('far-'+i)
+      if(i===0)await capture('overview')
+      console.log(i,data.memory.at(-1).tile)
+      assert.equal(data.memory.at(-1).tile.textures,0)
+      assert.equal(data.memory.at(-1).tile.duplicates,0)
+      await walk()
+    }
   }
   data.end=await snapshot()
   await run('window.gen=null;window.T11=null;document.querySelector(".grid-scene-back").click();true')
