@@ -9,20 +9,20 @@
   "units": 82,
   "poiStatus": {
    "accepted": 2,
-   "review": 34,
-   "ready": 50,
-   "identify": 2
+   "review": 46,
+   "building": 39,
+   "ready": 1
   },
   "unitStatus": {
    "accepted": 2,
-   "review": 31,
-   "ready": 47,
-   "identify": 2
+   "review": 41,
+   "building": 38,
+   "ready": 1
   },
   "levels": {
    "A": 5,
-   "B": 5,
-   "C": 72
+   "B": 3,
+   "C": 74
   },
   "kinds": {
    "heritage": 6,
@@ -50,7 +50,7 @@
     "units": 50,
     "pois": 53,
     "points": 92,
-    "built": 1
+    "built": 11
    }
   }
  },
@@ -1226,8 +1226,10 @@
    "difficulty": 3,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "review",
+   "assets": [
+    "p04f-t11-foxin-veg"
+   ],
    "note": ""
   },
   {
@@ -1256,8 +1258,10 @@
    "difficulty": 3,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-3938799088"
+   ],
    "note": ""
   },
   {
@@ -1287,8 +1291,10 @@
    "difficulty": 3,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317278004"
+   ],
    "note": "只有鄰近足印，需確認是否同一棟"
   },
   {
@@ -1317,8 +1323,10 @@
    "difficulty": 3,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-7013405185"
+   ],
    "note": ""
   },
   {
@@ -1348,8 +1356,10 @@
    "difficulty": 3,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-7660431485"
+   ],
    "note": "只有鄰近足印，需確認是否同一棟"
   },
   {
@@ -1378,8 +1388,10 @@
    "difficulty": 3,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6315733075"
+   ],
    "note": ""
   },
   {
@@ -1408,8 +1420,10 @@
    "difficulty": 3,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317277988"
+   ],
    "note": ""
   },
   {
@@ -1439,8 +1453,10 @@
    "difficulty": 3,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6318548374"
+   ],
    "note": "只有鄰近足印，需確認是否同一棟"
   },
   {
@@ -1483,8 +1499,10 @@
    "difficulty": 3,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "review",
+   "assets": [
+    "p04f-t11-scooter-rental-727901151"
+   ],
    "note": ""
   },
   {
@@ -1513,9 +1531,87 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-12198922345"
+   ],
    "note": ""
+  },
+  {
+   "unit": "bailonggong-hotel",
+   "pois": [
+    {
+     "id": "osm:node:6821273697",
+     "name": "白龍宮旅館",
+     "kind": "lodging",
+     "local": [
+      475.4,
+      731
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 30,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "partial",
+   "photos": [
+    "t09",
+    "t10",
+    "t11",
+    "t19"
+   ],
+   "difficulty": 3,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "building",
+   "assets": [
+    "p04f-t11-bailonggong-hotel"
+   ],
+   "note": "高解析全景 t19 可看到港邊旅宿整排立面；確認哪一棟是白龍宮旅館後升為 B 級，確認前先做 C 級"
+  },
+  {
+   "unit": "su-inn",
+   "pois": [
+    {
+     "id": "osm:node:6315733080",
+     "name": "蘇宅",
+     "kind": "lodging",
+     "local": [
+      351.2,
+      720.2
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 29.6,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "partial",
+   "photos": [
+    "t09",
+    "t10",
+    "t12",
+    "t19"
+   ],
+   "difficulty": 3,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "building",
+   "assets": [
+    "p04f-t11-su-inn"
+   ],
+   "note": "t19 可看到屋頂的蘇宅招牌，本體多被前排遮住；確認立面後升為 B 級，確認前先做 C 級"
   },
   {
    "unit": "node-14351260301",
@@ -1543,8 +1639,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-14351260301"
+   ],
    "note": ""
   },
   {
@@ -1573,8 +1671,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-4362726792"
+   ],
    "note": ""
   },
   {
@@ -1603,8 +1703,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6317277382"
+   ],
    "note": ""
   },
   {
@@ -1633,41 +1735,11 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6320091954"
+   ],
    "note": ""
-  },
-  {
-   "unit": "node-6824090558",
-   "pois": [
-    {
-     "id": "osm:node:6824090558",
-     "name": "百海餐廳",
-     "kind": "food",
-     "local": [
-      270.5,
-      820.2
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 728215540,
-      "areaM2": 118
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "building",
-   "images": "partial",
-   "photos": [
-    "t18"
-   ],
-   "difficulty": 2,
-   "level": "B",
-   "basicAllowed": false,
-   "status": "ready",
-   "assets": [],
-   "note": "t18 憑招牌可確認二、三樓外牆；一樓與側面為推估"
   },
   {
    "unit": "node-7660420386",
@@ -1695,8 +1767,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-7660420386"
+   ],
    "note": ""
   },
   {
@@ -1725,8 +1799,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-7896209485"
+   ],
    "note": ""
   },
   {
@@ -1755,8 +1831,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-way-1211216869"
+   ],
    "note": ""
   },
   {
@@ -1799,8 +1877,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-zhou-taitai"
+   ],
    "note": ""
   },
   {
@@ -1830,8 +1910,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6821273694"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -1861,8 +1943,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6821273696"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -1891,8 +1975,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6821286243"
+   ],
    "note": ""
   },
   {
@@ -1921,8 +2007,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-4364163291"
+   ],
    "note": ""
   },
   {
@@ -1951,8 +2039,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6315733081"
+   ],
    "note": ""
   },
   {
@@ -1981,8 +2071,10 @@
    "difficulty": 2,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-seven-eleven-west"
+   ],
    "note": ""
   },
   {
@@ -2012,8 +2104,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-10777496102"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2043,8 +2137,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-10777506229"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2074,8 +2170,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-10779352724"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2105,8 +2203,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-10779353320"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2136,8 +2236,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-14182890824"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2167,8 +2269,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-14354456801"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2198,8 +2302,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-4362231989"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2229,8 +2335,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-4362299289"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2260,8 +2368,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6315733074"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2291,8 +2401,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6315733078"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2322,8 +2434,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6317277993"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2353,8 +2467,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6320091958"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2384,8 +2500,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-7896198486"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2415,8 +2533,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-7899135685"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2446,8 +2566,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-10777512732"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2477,8 +2599,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-12194506214"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2508,8 +2632,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-4364162904"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2539,8 +2665,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-5287611204"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2570,8 +2698,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6318548373"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2601,8 +2731,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6861080700"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2632,8 +2764,10 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-node-6909060467"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -2665,81 +2799,43 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "ready",
-   "assets": [],
+   "status": "building",
+   "assets": [
+    "p04f-t11-seven-eleven-zhongzheng"
+   ],
    "note": "街景只拍到路口立牌，沒有拍到店面"
   },
   {
-   "unit": "bailonggong-hotel",
+   "unit": "node-6824090558",
    "pois": [
     {
-     "id": "osm:node:6821273697",
-     "name": "白龍宮旅館",
-     "kind": "lodging",
+     "id": "osm:node:6824090558",
+     "name": "百海餐廳",
+     "kind": "food",
      "local": [
-      475.4,
-      731
+      270.5,
+      820.2
      ],
      "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 30,
-      "areaM2": null
+      "relation": "contains",
+      "id": 728215540,
+      "areaM2": 118
      }
     }
    ],
    "owner": "copilot",
-   "kind": "lodging",
+   "kind": "food",
    "method": "building",
    "images": "partial",
    "photos": [
-    "t09",
-    "t10",
-    "t11",
-    "t19"
+    "t18"
    ],
-   "difficulty": 3,
+   "difficulty": 2,
    "level": "B",
-   "basicAllowed": true,
-   "status": "identify",
+   "basicAllowed": false,
+   "status": "ready",
    "assets": [],
-   "note": "高解析全景 t19 可看到港邊旅宿整排立面；確認哪一棟是白龍宮旅館後升為 B 級，確認前先做 C 級"
-  },
-  {
-   "unit": "su-inn",
-   "pois": [
-    {
-     "id": "osm:node:6315733080",
-     "name": "蘇宅",
-     "kind": "lodging",
-     "local": [
-      351.2,
-      720.2
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 29.6,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "lodging",
-   "method": "building",
-   "images": "partial",
-   "photos": [
-    "t09",
-    "t10",
-    "t12",
-    "t19"
-   ],
-   "difficulty": 3,
-   "level": "B",
-   "basicAllowed": true,
-   "status": "identify",
-   "assets": [],
-   "note": "t19 可看到屋頂的蘇宅招牌，本體多被前排遮住；確認立面後升為 B 級，確認前先做 C 級"
+   "note": "t18 憑招牌可確認二、三樓外牆；一樓與側面為推估"
   }
  ]
 }
