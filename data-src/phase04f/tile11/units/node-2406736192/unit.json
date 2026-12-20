@@ -1,0 +1,113 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "node-2406736192",
+  "owner": "claude",
+  "level": "C",
+  "status": "review",
+  "photos": [],
+  "frame": {
+    "position": [
+      41.42,
+      692.48
+    ],
+    "heightM": 41.07,
+    "bearingDeg": 126.2
+  },
+  "replacesBuildings": [
+    674681589
+  ],
+  "basic": {
+    "kind": "lodging",
+    "ring": [
+      [
+        2.62,
+        0
+      ],
+      [
+        -2.62,
+        0
+      ],
+      [
+        -2.52,
+        -20.47
+      ],
+      [
+        13.87,
+        -20.48
+      ],
+      [
+        13.84,
+        -15.06
+      ],
+      [
+        0.59,
+        -15.05
+      ],
+      [
+        0.57,
+        -11.88
+      ],
+      [
+        2.68,
+        -11.87
+      ]
+    ],
+    "party": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "floors": 3,
+    "groundFloorM": 3.6,
+    "floorM": 3.1,
+    "foundationM": 0.4,
+    "groundAboveM": 4.07,
+    "wall": "paleblue",
+    "awning": "awningred",
+    "style": 1,
+    "seed": 5990
+  },
+  "measures": {
+    "outline": {
+      "evidence": "data-inferred",
+      "building": 674681589
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "side nearest to a road"
+    },
+    "floors": {
+      "evidence": "regional-template"
+    }
+  },
+  "confirmed": [],
+  "estimated": [
+    "The whole appearance: no usable photo of this place exists",
+    "number of floors, heights, openings, colours, balconies, awning and roof equipment",
+    "facing direction",
+    "which building belongs to the POI (nearest footprint used)"
+  ],
+  "unknown": [
+    "Real appearance",
+    "Shop sign: left blank"
+  ],
+  "assets": [
+    "p04f-t11-node-2406736192"
+  ],
+  "textures": [
+    "brush",
+    "wall"
+  ],
+  "lodClass": "building",
+  "agent": {
+    "name": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-20"
+}

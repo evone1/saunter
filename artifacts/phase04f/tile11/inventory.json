@@ -9,23 +9,28 @@
   "units": 82,
   "poiStatus": {
    "accepted": 2,
-   "review": 4,
-   "identify": 5,
-   "waiting-photo": 77
+   "review": 34,
+   "ready": 50,
+   "identify": 2
   },
   "unitStatus": {
    "accepted": 2,
-   "review": 4,
-   "identify": 3,
-   "waiting-photo": 73
+   "review": 31,
+   "ready": 47,
+   "identify": 2
+  },
+  "levels": {
+   "A": 5,
+   "B": 5,
+   "C": 72
   },
   "kinds": {
    "heritage": 6,
    "nature": 3,
-   "shop": 16,
    "harbor": 3,
    "lodging": 21,
    "cafe": 8,
+   "shop": 16,
    "food": 31
   },
   "footprints": {
@@ -39,13 +44,13 @@
     "units": 30,
     "pois": 33,
     "points": 72,
-    "startable": 4
+    "built": 30
    },
    "copilot": {
     "units": 50,
     "pois": 53,
     "points": 92,
-    "startable": 3
+    "built": 1
    }
   }
  },
@@ -74,6 +79,8 @@
    "images": "accepted",
    "photos": [],
    "difficulty": 5,
+   "level": "A",
+   "basicAllowed": false,
    "status": "accepted",
    "assets": [
     "p04f-lingshan-main",
@@ -107,6 +114,8 @@
    "images": "accepted",
    "photos": [],
    "difficulty": 5,
+   "level": "A",
+   "basicAllowed": false,
    "status": "accepted",
    "assets": [
     "p04f-vase-rock"
@@ -139,111 +148,13 @@
     "t04"
    ],
    "difficulty": 5,
+   "level": "A",
+   "basicAllowed": false,
    "status": "review",
    "assets": [
     "p04f-t11-chilong-temple"
    ],
    "note": "正面照為廣角；鐘鼓樓、側面與背面為推估"
-  },
-  {
-   "unit": "fuquan-temple",
-   "pois": [
-    {
-     "id": "osm:way:727901183",
-     "name": "福泉宮",
-     "kind": "heritage",
-     "local": [
-      453.7,
-      703.7
-     ],
-     "footprint": {
-      "relation": "same-object",
-      "id": 727901183,
-      "areaM2": 73
-     }
-    }
-   ],
-   "owner": "claude",
-   "kind": "heritage",
-   "method": "temple",
-   "images": "front",
-   "photos": [
-    "t01",
-    "t09",
-    "t10"
-   ],
-   "difficulty": 4,
-   "status": "review",
-   "assets": [
-    "p04f-t11-fuquan-temple"
-   ],
-   "note": "正面照清楚；側面與背面為推估"
-  },
-  {
-   "unit": "shuixian-temple",
-   "pois": [
-    {
-     "id": "osm:way:727904408",
-     "name": "水仙宮",
-     "kind": "heritage",
-     "local": [
-      384,
-      790.9
-     ],
-     "footprint": {
-      "relation": "same-object",
-      "id": 727904408,
-      "areaM2": 211
-     }
-    }
-   ],
-   "owner": "claude",
-   "kind": "heritage",
-   "method": "temple",
-   "images": "front",
-   "photos": [
-    "t02",
-    "t03"
-   ],
-   "difficulty": 4,
-   "status": "review",
-   "assets": [
-    "p04f-t11-shuixian-temple"
-   ],
-   "note": "正面照清楚；側面與背面為推估"
-  },
-  {
-   "unit": "harbour-terminal",
-   "pois": [
-    {
-     "id": "osm:node:5287570319",
-     "name": "澎坊免稅商店",
-     "kind": "shop",
-     "local": [
-      612.8,
-      689.4
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 547240786,
-      "areaM2": 1225
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "shop",
-   "method": "harbour",
-   "images": "partial",
-   "photos": [
-    "t05",
-    "t06"
-   ],
-   "difficulty": 5,
-   "status": "review",
-   "assets": [
-    "p04f-t11-harbour-terminal"
-   ],
-   "note": "2016 年與觀光署照片可見彩色拱架；POI 為建物內的免稅商店"
   },
   {
    "unit": "ferry-pier",
@@ -304,75 +215,13 @@
     "t11"
    ],
    "difficulty": 4,
-   "status": "identify",
-   "assets": [],
-   "note": "候船棚的位置未確認；推測位置的 DEM 在 45 m 內落差約 2.8 m，平的棚子無法直接放置；照片只拍到棚緣。需現場照片與整地決定"
-  },
-  {
-   "unit": "bailonggong-hotel",
-   "pois": [
-    {
-     "id": "osm:node:6821273697",
-     "name": "白龍宮旅館",
-     "kind": "lodging",
-     "local": [
-      475.4,
-      731
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 30,
-      "areaM2": null
-     }
-    }
+   "level": "B",
+   "basicAllowed": false,
+   "status": "review",
+   "assets": [
+    "p04f-t11-ferry-pier"
    ],
-   "owner": "copilot",
-   "kind": "lodging",
-   "method": "building",
-   "images": "partial",
-   "photos": [
-    "t09",
-    "t10",
-    "t11"
-   ],
-   "difficulty": 3,
-   "status": "identify",
-   "assets": [],
-   "note": "港邊全景拍到白底紅線高樓，直式招牌只讀得出結尾「旅館」；身分很可能但未確認"
-  },
-  {
-   "unit": "su-inn",
-   "pois": [
-    {
-     "id": "osm:node:6315733080",
-     "name": "蘇宅",
-     "kind": "lodging",
-     "local": [
-      351.2,
-      720.2
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 29.6,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "lodging",
-   "method": "building",
-   "images": "partial",
-   "photos": [
-    "t09",
-    "t10",
-    "t12"
-   ],
-   "difficulty": 3,
-   "status": "identify",
-   "assets": [],
-   "note": "只拍到高樓層與屋頂招牌「蘇宅」；一樓與正面沒有照片"
+   "note": "候船棚依 2014、2016 年照片；確切位置與長度為推估，需現場照片確認"
   },
   {
    "unit": "chenghuang-temple",
@@ -412,9 +261,84 @@
    "images": "none",
    "photos": [],
    "difficulty": 4,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-chenghuang-temple"
+   ],
    "note": "先前列出的 208 m² 足印與節點重疊，主體是哪一棟需照片確認"
+  },
+  {
+   "unit": "fuquan-temple",
+   "pois": [
+    {
+     "id": "osm:way:727901183",
+     "name": "福泉宮",
+     "kind": "heritage",
+     "local": [
+      453.7,
+      703.7
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 727901183,
+      "areaM2": 73
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "heritage",
+   "method": "temple",
+   "images": "front",
+   "photos": [
+    "t01",
+    "t09",
+    "t10"
+   ],
+   "difficulty": 4,
+   "level": "A",
+   "basicAllowed": false,
+   "status": "review",
+   "assets": [
+    "p04f-t11-fuquan-temple"
+   ],
+   "note": "正面照清楚；側面與背面為推估"
+  },
+  {
+   "unit": "shuixian-temple",
+   "pois": [
+    {
+     "id": "osm:way:727904408",
+     "name": "水仙宮",
+     "kind": "heritage",
+     "local": [
+      384,
+      790.9
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 727904408,
+      "areaM2": 211
+     }
+    }
+   ],
+   "owner": "claude",
+   "kind": "heritage",
+   "method": "temple",
+   "images": "front",
+   "photos": [
+    "t02",
+    "t03"
+   ],
+   "difficulty": 4,
+   "level": "A",
+   "basicAllowed": false,
+   "status": "review",
+   "assets": [
+    "p04f-t11-shuixian-temple"
+   ],
+   "note": "正面照清楚；側面與背面為推估"
   },
   {
    "unit": "node-6261845503",
@@ -440,8 +364,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6261845503"
+   ],
    "note": ""
   },
   {
@@ -468,8 +396,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317277384"
+   ],
    "note": ""
   },
   {
@@ -497,8 +429,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-8843521933"
+   ],
    "note": "只有鄰近足印，需確認是否同一棟"
   },
   {
@@ -525,8 +461,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-way-701953106"
+   ],
    "note": ""
   },
   {
@@ -553,8 +493,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-way-732708868"
+   ],
    "note": ""
   },
   {
@@ -581,8 +525,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-4170687890"
+   ],
    "note": ""
   },
   {
@@ -609,8 +557,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317277998"
+   ],
    "note": ""
   },
   {
@@ -637,8 +589,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-7619624885"
+   ],
    "note": ""
   },
   {
@@ -665,8 +621,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-7619625885"
+   ],
    "note": ""
   },
   {
@@ -693,8 +653,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-14352341301"
+   ],
    "note": ""
   },
   {
@@ -722,8 +686,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-2406736192"
+   ],
    "note": "只有鄰近足印，需確認是否同一棟"
   },
   {
@@ -750,8 +718,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6315733077"
+   ],
    "note": ""
   },
   {
@@ -778,8 +750,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317277383"
+   ],
    "note": ""
   },
   {
@@ -806,8 +782,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317277989"
+   ],
    "note": ""
   },
   {
@@ -834,8 +814,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317277990"
+   ],
    "note": ""
   },
   {
@@ -862,8 +846,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317277997"
+   ],
    "note": ""
   },
   {
@@ -890,8 +878,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317277999"
+   ],
    "note": ""
   },
   {
@@ -919,8 +911,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317278000"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -948,8 +944,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317897507"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -977,8 +977,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-blue-whale-boat"
+   ],
    "note": "船舶會移動，只放在點位旁"
   },
   {
@@ -1006,8 +1010,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-glass-boat"
+   ],
    "note": "船舶會移動，只放在點位旁"
   },
   {
@@ -1035,8 +1043,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-3938771517"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -1064,8 +1076,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-5287612834"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -1093,8 +1109,12 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317277986"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
@@ -1122,9 +1142,48 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
-   "assets": [],
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317278002"
+   ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "harbour-terminal",
+   "pois": [
+    {
+     "id": "osm:node:5287570319",
+     "name": "澎坊免稅商店",
+     "kind": "shop",
+     "local": [
+      612.8,
+      689.4
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 547240786,
+      "areaM2": 1225
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "harbour",
+   "images": "partial",
+   "photos": [
+    "t05",
+    "t06"
+   ],
+   "difficulty": 5,
+   "level": "B",
+   "basicAllowed": false,
+   "status": "review",
+   "assets": [
+    "p04f-t11-harbour-terminal"
+   ],
+   "note": "2016 年與觀光署照片可見彩色拱架；POI 為建物內的免稅商店"
   },
   {
    "unit": "foxin-veg",
@@ -1165,7 +1224,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1193,7 +1254,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1222,7 +1285,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "只有鄰近足印，需確認是否同一棟"
   },
@@ -1250,7 +1315,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1279,7 +1346,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "只有鄰近足印，需確認是否同一棟"
   },
@@ -1307,7 +1376,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1335,7 +1406,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1364,7 +1437,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "只有鄰近足印，需確認是否同一棟"
   },
@@ -1406,7 +1481,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 3,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1434,7 +1511,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1462,7 +1541,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1490,7 +1571,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1518,7 +1601,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1546,7 +1631,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1571,12 +1658,16 @@
    "owner": "copilot",
    "kind": "food",
    "method": "building",
-   "images": "none",
-   "photos": [],
+   "images": "partial",
+   "photos": [
+    "t18"
+   ],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "B",
+   "basicAllowed": false,
+   "status": "ready",
    "assets": [],
-   "note": ""
+   "note": "t18 憑招牌可確認二、三樓外牆；一樓與側面為推估"
   },
   {
    "unit": "node-7660420386",
@@ -1602,7 +1693,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1630,7 +1723,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1658,7 +1753,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1700,7 +1797,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1729,7 +1828,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -1758,7 +1859,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -1786,7 +1889,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1814,7 +1919,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1842,7 +1949,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1870,7 +1979,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 2,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": ""
   },
@@ -1899,7 +2010,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -1928,7 +2041,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -1957,7 +2072,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -1986,7 +2103,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2015,7 +2134,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2044,7 +2165,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2073,7 +2196,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2102,7 +2227,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2131,7 +2258,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2160,7 +2289,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2189,7 +2320,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2218,7 +2351,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2247,7 +2382,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2276,7 +2413,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2305,7 +2444,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2334,7 +2475,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2363,7 +2506,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2392,7 +2537,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2421,7 +2568,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2450,7 +2599,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2479,7 +2630,9 @@
    "images": "none",
    "photos": [],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2510,9 +2663,83 @@
     "t13"
    ],
    "difficulty": 1,
-   "status": "waiting-photo",
+   "level": "C",
+   "basicAllowed": true,
+   "status": "ready",
    "assets": [],
    "note": "街景只拍到路口立牌，沒有拍到店面"
+  },
+  {
+   "unit": "bailonggong-hotel",
+   "pois": [
+    {
+     "id": "osm:node:6821273697",
+     "name": "白龍宮旅館",
+     "kind": "lodging",
+     "local": [
+      475.4,
+      731
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 30,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "partial",
+   "photos": [
+    "t09",
+    "t10",
+    "t11",
+    "t19"
+   ],
+   "difficulty": 3,
+   "level": "B",
+   "basicAllowed": true,
+   "status": "identify",
+   "assets": [],
+   "note": "高解析全景 t19 可看到港邊旅宿整排立面；確認哪一棟是白龍宮旅館後升為 B 級，確認前先做 C 級"
+  },
+  {
+   "unit": "su-inn",
+   "pois": [
+    {
+     "id": "osm:node:6315733080",
+     "name": "蘇宅",
+     "kind": "lodging",
+     "local": [
+      351.2,
+      720.2
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 29.6,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "partial",
+   "photos": [
+    "t09",
+    "t10",
+    "t12",
+    "t19"
+   ],
+   "difficulty": 3,
+   "level": "B",
+   "basicAllowed": true,
+   "status": "identify",
+   "assets": [],
+   "note": "t19 可看到屋頂的蘇宅招牌，本體多被前排遮住；確認立面後升為 B 級，確認前先做 C 級"
   }
  ]
 }

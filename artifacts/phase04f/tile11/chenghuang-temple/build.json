@@ -1,0 +1,35 @@
+{
+ "unit": "chenghuang-temple",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-chenghuang-temple",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-chenghuang-temple-lod0.glb",
+     "bytes": 2514572,
+     "sha256": "3a68927fd83c14ed9a3003c441c8a07fced781d7934e68efc0b934d5f666fee3",
+     "triangles": 6524,
+     "draws": 7
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-chenghuang-temple-lod1.glb",
+     "bytes": 395144,
+     "sha256": "d210de51dabb120c36f51074ba14852eb23b3a301ec5560abeb13717321641cd",
+     "triangles": 1208,
+     "draws": 4
+    }
+   },
+   "originInFrame": [
+    0.001,
+    -11.78,
+    -2.0
+   ],
+   "boundsM": [
+    22.926,
+    11.458,
+    26.999
+   ]
+  }
+ ]
+}

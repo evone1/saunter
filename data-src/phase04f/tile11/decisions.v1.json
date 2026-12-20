@@ -102,8 +102,7 @@
    "method": "harbour",
    "difficulty": 4,
    "images": "partial",
-   "status": "identify",
-   "note": "候船棚的位置未確認；推測位置的 DEM 在 45 m 內落差約 2.8 m，平的棚子無法直接放置；照片只拍到棚緣。需現場照片與整地決定"
+   "note": "候船棚依 2014、2016 年照片；確切位置與長度為推估，需現場照片確認"
   },
   "blue-whale-boat": {
    "method": "vessel",
@@ -119,16 +118,22 @@
    "images": "partial",
    "difficulty": 3,
    "owner": "copilot",
-   "note": "港邊全景拍到白底紅線高樓，直式招牌只讀得出結尾「旅館」；身分很可能但未確認"
+   "note": "高解析全景 t19 可看到港邊旅宿整排立面；確認哪一棟是白龍宮旅館後升為 B 級，確認前先做 C 級",
+   "status": "identify"
   },
   "su-inn": {
    "images": "partial",
    "difficulty": 3,
    "owner": "copilot",
-   "note": "只拍到高樓層與屋頂招牌「蘇宅」；一樓與正面沒有照片"
+   "note": "t19 可看到屋頂的蘇宅招牌，本體多被前排遮住；確認立面後升為 B 級，確認前先做 C 級",
+   "status": "identify"
   },
   "seven-eleven-zhongzheng": {
    "note": "街景只拍到路口立牌，沒有拍到店面"
+  },
+  "node-6824090558": {
+   "images": "partial",
+   "note": "t18 憑招牌可確認二、三樓外牆；一樓與側面為推估"
   }
  }
 }

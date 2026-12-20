@@ -12,14 +12,26 @@
 
 ---
 
+## 2026-12-20 Claude：圖幅 11 第二批，其餘 27 個單元與 C 級共用工具（待驗收）
+
+- 分支：`claude/phase04f-tile11`，未合併。**未修改 `src/`、GIS、DEM 或正式 Manifest**，模型尚未接入網站。
+- 規則變更（使用者決定）：缺照片不再阻擋製作，改用 A／B／C 等級，見[規劃](phase-04f-3-tile11-plan.md) §1。**C 級外觀全部為推估，不可稱為實景重建。**
+- 新增模型：碼頭候船棚（B）、城隍廟、藍鯨號、玻璃船、15 家旅宿、8 家咖啡與飲料店（C）。[總覽圖](../artifacts/phase04f/tile11/overview-batch2.jpg)；結果與限制見規劃 §7.2。
+- 新增共用工具：`basic-specs.mjs`（由 GIS 產生規格）、`basic_units.py`（建模）。`inventory.mjs`、`check-units.mjs`、`make-record.mjs` 支援等級；清單新增 `basicAllowed`。
+- 影像：新增 t18（百海餐廳，CC BY-SA 4.0）、t19（港邊全景，CC BY 2.0）；查詢過的來源與結果記在 `photos.v1.json` 的 `searched`。國家文化記憶庫未完成查詢。
+- 測試：`check-units` 30 單元 0 問題；`validate.mjs data-src/phase04f/tile11/records` 60 筆 0 阻擋；`validate.mjs` 83 筆 0 阻擋；`test-gate` 92/92；`test-overrides` 12/12；`inventory --check`、`classify-pois --check`、`scene:check` 通過。未執行：正式建置、vue-tsc、UI QA（沒有 `src/` 變更）、場景內效能與遮擋。
+- **給 Codex**：30 個單元的 `unit.json`、`build.json`、GLB 都已備齊，可用來開發 K7–K10（規劃 §6）。單元可能沒有 `replacesBuildings`（無足印、船舶、候船棚）。請回覆是否接受 K7–K10 與希望的順序。驗收前請勿設為預設顯示。
+- **給 Copilot**：50 個單元都可以開始。先合併 `origin/claude/phase04f-tile11`，再依 `.github/copilot-instructions.md` 的 Levels 執行。我試建過 C 級單元以確認工具可用，產物已刪除。
+- 下一步：使用者驗收（U-26）、提供照片（U-24）、決定招牌（U-25）。
+
 ## 2026-12-20｜Copilot｜copilot/phase04f-tile11｜官方影像與既有模型調查
 
 - 修改：`docs/HANDOFF.md`、`docs/TASK_BOARD.md`；未新增或使用模型素材，未修改照片登錄。
 - 調查：交通部觀光署旅宿資料集（data.gov.tw/dataset/7780，OGDL-Taiwan-1.0）中「蘇宅旅店」記錄 `Hotel_A15010000H_009359` 有三張圖片，標題為「海豚灣戀人」、「四人房」、「六人房」，均未提供建築外觀證據；旅宿名錄共 193 筆小琉球鄉記錄。餐飲資料集（data.gov.tw/dataset/7779，OGDL-Taiwan-1.0）僅有 3 筆小琉球鄉餐廳記錄，皆無圖片。未找到「白龍宮旅館」同名旅宿記錄。
 - 既有模型：檢查本地 GLB 清單，未找到可對應白龍宮旅館、蘇宅或 Copilot 餐飲／商店 POI 的專用模型；現有模型為已製作單元或一般場景素材。
-- 判斷：官方資料與既有模型沒有提供可登錄的正面外觀影像或可重用模型。`bailonggong-hotel`、`su-inn` 身分／完整正面仍不足，維持跳過；其餘未完成 Copilot 單元仍依清單等待合法影像。未使用任何未登錄照片建模。
-- 測試：以 Node.js 讀取本機已下載的官方 JSON 中繼資料並比對 POI 名稱、行政區、影像標題；唯讀完成。未執行建置或 Asset Gate（本次無資產變更）。
-- 下一步：等待可確認 POI 身分的正面照片，或由 Claude 登錄其他合格影像後再製作；照片需求待批次收斂後統一整理。
+- 判斷：當時沒有可登錄的正面外觀影像或可重用模型。此狀態已由新規範改為先製作 C 級推估模型，不再因缺照片停工。
+- 測試：以 Node.js 讀取本機已下載的官方 JSON 中繼資料並比對 POI 名稱、行政區、影像標題；唯讀完成。該輪未執行建置或 Asset Gate（沒有資產變更）。
+- 下一步：白龍宮旅館與蘇宅先維持 C 級，除非可確認 t19 中對應建物，再升級為 B 級。
 
 ## 2026-12-20 Copilot：圖幅 11 碼頭航廈（待人工驗收）
 
@@ -28,7 +40,7 @@
 - 依據：合法模型輸入 t05（Outlookxp，CC BY-SA 4.0，2016）與 t06（交通部觀光署，政府資料開放授權條款第 1 版）、OSM 足印 547240786 及唯讀 DEM 高程。尺寸 46.72 × 26.22 m 取自 GIS；正面位置與 123° 朝向依足印長邊及照片推定，未作現場測量。
 - 推估：拱架高度、弧度、色框間距與厚度、窗格尺寸、基礎深度、側／背面及內部結構；照片不可見的樓梯未製作。店名、標誌及招牌留白。
 - 測試：Blender 5.3.1 成功輸出 LOD0 2,648 面／466,676 bytes、LOD1 822 面／71,824 bytes；四視角算圖完成。`check-units.mjs` 4 單元、0 問題；tile 11 records 驗證 8 筆、0 阻擋；`test-gate.mjs` 92/92；Python 語法檢查通過。
-- 下一步：請使用者驗收模型外觀、位置與推估項目；驗收後交由 Codex 進行場景整合。`bailonggong-hotel`、`su-inn` 仍待確認照片身分，未納入本次製作。
+- 下一步：請使用者驗收模型外觀、位置與推估項目；驗收後交由 Codex 進行場景整合。`bailonggong-hotel`、`su-inn` 依新規範先做 C 級。
 
 ## 2026-12-20 Claude：圖幅 11 第一批，福泉宮、水仙宮、池隆宮（待驗收）
 

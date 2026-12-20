@@ -1,0 +1,108 @@
+{
+  "$type": "Bundle",
+  "records": [
+    {
+      "$type": "AssetProvenance",
+      "id": "prov-p04f-t11-ferry-pier",
+      "inputs": [
+        {
+          "kind": "image",
+          "id": "tile11:t08",
+          "license": "CC-BY-SA-4.0",
+          "privacy": "cropped",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "image",
+          "id": "tile11:t11",
+          "license": "CC-BY-2.0",
+          "privacy": "cropped",
+          "allowsAIProcessing": "yes"
+        },
+        {
+          "kind": "gis",
+          "id": "osm-2026-12-09",
+          "license": "ODbL-1.0"
+        },
+        {
+          "kind": "manual",
+          "id": "p04f-v2-brush",
+          "license": "project-owned"
+        }
+      ],
+      "licenseChain": [
+        "CC-BY-SA-4.0",
+        "CC-BY-2.0",
+        "ODbL-1.0",
+        "project-owned"
+      ],
+      "outputLicense": "CC-BY-SA-4.0",
+      "attribution": "Model by the Saunter project, CC BY-SA 4.0. Based on \"停在白沙尾觀光港的東昇11號.jpg\" by Outlookxp (CC-BY-SA-4.0), https://commons.wikimedia.org/wiki/File:%E5%81%9C%E5%9C%A8%E7%99%BD%E6%B2%99%E5%B0%BE%E8%A7%80%E5%85%89%E6%B8%AF%E7%9A%84%E6%9D%B1%E6%98%8711%E8%99%9F.jpg; \"48293997152\" by Rutger van der Maar (CC-BY-2.0), https://www.flickr.com/photos/83468718@N06/48293997152. Outlines and positions © OpenStreetMap contributors (ODbL). Textures: Saunter project.",
+      "tools": [
+        {
+          "name": "Blender",
+          "version": "5.3.1",
+          "license": "GPL-3.0-or-later",
+          "outputTerms": "output files belong to the author"
+        },
+        {
+          "name": "saunter-phase04f-builders",
+          "version": "2",
+          "license": "MIT",
+          "outputTerms": "project-owned"
+        },
+        {
+          "name": "Claude Code (AI assistant: read the photos, wrote the parametric model code)",
+          "version": "claude-opus-5-5",
+          "license": "commercial service terms",
+          "outputTerms": "rights in outputs assigned to the user"
+        }
+      ],
+      "aiUsed": true,
+      "aiFields": [
+        "position along the quay",
+        "length, width, height and number of posts",
+        "roof slope",
+        "benches",
+        "underside layout outside the photo"
+      ],
+      "createdAt": "2026-12-20",
+      "createdBy": "claude-code"
+    },
+    {
+      "$type": "ReconstructionAsset",
+      "assetId": "p04f-t11-ferry-pier",
+      "method": "photo-calibrated",
+      "files": {
+        "glb": "data-src/phase04f/tile11/models/p04f-t11-ferry-pier-lod0.glb",
+        "lod": [
+          {
+            "path": "data-src/phase04f/tile11/models/p04f-t11-ferry-pier-lod1.glb",
+            "maxDistanceM": 1500,
+            "triangles": 452
+          }
+        ]
+      },
+      "boundsM": [
+        24.1,
+        6.55,
+        6.92
+      ],
+      "pivot": "bottom-center",
+      "forward": "-Z",
+      "triangles": 3026,
+      "bytes": 256164,
+      "aiEstimatedRegions": [
+        "position along the quay",
+        "length, width, height and number of posts",
+        "roof slope",
+        "benches",
+        "underside layout outside the photo"
+      ],
+      "styleProfileId": "painted-coast-v1",
+      "provenanceId": "prov-p04f-t11-ferry-pier",
+      "status": "review",
+      "lodClass": "building"
+    }
+  ]
+}

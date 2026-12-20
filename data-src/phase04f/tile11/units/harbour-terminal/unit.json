@@ -3,6 +3,7 @@
   "schemaVersion": 1,
   "unit": "harbour-terminal",
   "owner": "copilot",
+  "level": "B",
   "status": "review",
   "photos": [
     "t05",

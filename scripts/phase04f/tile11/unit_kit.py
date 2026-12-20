@@ -83,8 +83,9 @@ class UnitKit(Kit):
         iw, i0, i1 = inner; return self.roof(rect(x - w / 2, x + w / 2, y0, y1), rect(x - iw / 2, x + iw / 2, i0, i1), z, z + h, kind, **kw)
 
 
-def run(unit, builders, small_parts=True):
-    reset(); P = ROOT / '.data/phase04f'; Kit.parts, Kit.low = dict(np.load(P / 'parts.npz')), dict(np.load(P / 'parts_low.npz')); near, far = materials(); near = {**near, 'parts': near['parts-small' if small_parts else 'parts']}; out = []
+def run(unit, builders, small_parts=True, small=False):
+    """Build, export and report all assets of one unit. `small` uses the reduced brush sheet for LOD0 as well."""
+    reset(); P = ROOT / '.data/phase04f'; Kit.parts, Kit.low = dict(np.load(P / 'parts.npz')), dict(np.load(P / 'parts_low.npz')); near, far = materials(); near = {**near, 'parts': near['parts-small' if small_parts else 'parts'], **({'paint': far['paint']} if small else {})}; out = []
     for name, fn in builders.items():
         entry, centre = {'id': name, 'files': {}}, None
         for lod in (0, 1):

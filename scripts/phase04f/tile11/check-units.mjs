@@ -10,9 +10,9 @@ for(const n of list){
   no(row,'not in the inventory');if(!row)continue
   no(row.status!=='accepted','already accepted, must not be rebuilt');no(u.unit===n,'unit id differs from the folder')
   no(['building','review'].includes(u.status),'status must be building or review');no(u.owner===row.owner,`owner is ${row.owner} in the plan`)
-  no(Array.isArray(u.photos)&&u.photos.length,'needs at least one photo');for(const id of u.photos??[])no(photos[id]?.use==='model-input',`photo ${id} is not cleared as model-input`)
+  no(Array.isArray(u.photos)&&(u.level==='C'?!u.photos.length:u.photos.length),u.level==='C'?'level C must not list photos':'needs at least one photo (or level C)');no(!u.level||['A','B','C'].includes(u.level),'level must be A, B or C');for(const id of u.photos??[])no(photos[id]?.use==='model-input',`photo ${id} is not cleared as model-input`)
   for(const k of ['confirmed','estimated','unknown'])no(Array.isArray(u[k]),`missing list "${k}"`);no(u.estimated?.length,'estimated parts must be listed')
-  const f=u.frame??{};no(f.position?.length===2&&Number.isFinite(f.heightM)&&Number.isFinite(f.bearingDeg),'frame needs position, heightM and bearingDeg')
+  no(u.level!=='C'||row.basicAllowed,'photos are available, do not use level C');const f=u.frame??{};no(f.position?.length===2&&Number.isFinite(f.heightM)&&Number.isFinite(f.bearingDeg),'frame needs position, heightM and bearingDeg')
   for(const b of u.replacesBuildings??[]){no(!taken.has(b),`building ${b} is already replaced by ${taken.get(b)}`);taken.set(b,n)}
   no(u.agent?.name&&u.agent?.model,'agent name and model are required')
   if(u.status!=='review')continue
