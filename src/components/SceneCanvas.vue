@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {createScooters} from '../scene/scooters'
+let fleet:ReturnType<typeof createScooters>|undefined
 import {clearIdleImages,imageResidency} from '../scene/materials'
 import {uploadMips} from '../scene/streaming/mipUpload'
 import { nextTick,onMounted,onBeforeUnmount,reactive,ref,shallowRef,watch } from 'vue'
@@ -219,7 +221,7 @@ function updateFollowCamera(dt:number){
   followHeight=dt>0?THREE.MathUtils.damp(followHeight,targetHeight,jumpSettings.cameraResponse,dt):targetHeight
 
   followOrigin.set(player.position.x,Math.max(followHeight,airborne?groundHeight:player.position.y)+1,player.position.z)
-  followOffset.set(Math.sin(followYaw)*cameraDistance,followHeight+verticalOffsetMeters+cameraPitch*cameraDistance-followOrigin.y,Math.cos(followYaw)*cameraDistance)
+  followOffset.set(Math.sin(followYaw)*cameraDistance,followHeight+verticalOffsetMeters+(fleet?.riding ? .36 : 0)+cameraPitch*cameraDistance-followOrigin.y,Math.cos(followYaw)*cameraDistance)
   let clearDistance=clearCameraDistance()
   if(clearDistance<2.9){
     // Pivot above the traveler when there is insufficient room behind them.
@@ -231,7 +233,7 @@ function updateFollowCamera(dt:number){
   const framing=Math.min(1,followDistance/followOffset.length())
   const closeFraming=.12*THREE.MathUtils.clamp((distanceMeters-cameraDistance)/(distanceMeters-travelerAsset.camera.minDistanceMeters),0,1)
   const jumpLift=airborne||landingTimer>0?Math.max(0,followHeight-(airborne?groundHeight:player.position.y)):0
-  const aimHeight=.83+(targetHeightMeters-.83)*cameraDistance/distanceMeters*framing-closeFraming-jumpLift
+  const aimHeight=(fleet?.riding ? .58 : .83)+(targetHeightMeters-.83)*cameraDistance/distanceMeters*framing-closeFraming-jumpLift
   camera.lookAt(player.position.x,followHeight+aimHeight,player.position.z)
 }
 
@@ -261,7 +263,7 @@ const PLAYER_RADIUS=travelerAsset.collider.radiusMeters,MAX_WALK_GRADE=.78
 function buildingCollision(point:number[]){if(islandGeneration?.streaming)return islandGeneration.structure.buildingClearance(point)<PLAYER_RADIUS;for(const ring of gridBuildingPolygons){if(inPolygon(point,ring))return true;for(let i=0;i<ring.length;i++)if(distanceToGridRoad(point,ring[i],ring[(i+1)%ring.length])<PLAYER_RADIUS)return true}return false}
 function terrainGrade(point:number[]){const step=Math.max(3,(activeGridScene?.terrain.sampleSpacingMeters||10)/2),east=(gridHeight(point[0]+step,point[1])-gridHeight(point[0]-step,point[1]))/(step*2),north=(gridHeight(point[0],point[1]+step)-gridHeight(point[0],point[1]-step))/(step*2);return Math.hypot(east,north)}
 function gridBlockReason(point:number[]){const cell=activeGridScene;if(!cell)return'OUTSIDE_REGION';if(point[0]<0||point[1]<0||point[0]>cell.properties.widthMeters||point[1]>cell.properties.heightMeters)return'OUTSIDE_REGION';if(!inGridLand(point,cell.land))return'WATER_COLLISION';const radius=PLAYER_RADIUS*.82;for(const [dx,dn] of [[0,0],[radius,0],[-radius,0],[0,radius],[0,-radius]] as number[][])if(!inGridLand([point[0]+dx,point[1]+dn],cell.land))return'WATER_COLLISION';const lm=islandGeneration?.landmarks;if(buildingCollision(point)||lm?.blocked(point[0],point[1]))return'BUILDING_COLLISION';if(lm?.floor(point[0],point[1])!==undefined)return'';const grade=terrainGrade(point);if(!Number.isFinite(grade))return'INVALID_TERRAIN_HEIGHT';if(grade>MAX_WALK_GRADE)return'SLOPE_TOO_STEEP';return''}
-function moveOnGrid(dx:number,dz:number){if(!activeGridScene||!player)return;const start=player.position.clone();const sweep=(xStep:number,zStep:number)=>{const p=start.clone(),count=Math.max(1,Math.ceil(Math.hypot(xStep,zStep)/.18)),cx=xStep/count,cz=zStep/count;let reason='';for(let i=0;i<count;i++){const candidate=[p.x+cx,-(p.z+cz)];reason=gridBlockReason(candidate);if(reason)break;if(islandGeneration?.landmarks?.clear(candidate)&&Math.abs(gridHeight(candidate[0],candidate[1])-gridHeight(p.x,-p.z))>.42){reason='SLOPE_TOO_STEEP';break}p.x+=cx;p.z+=cz;p.y=gridHeight(candidate[0],candidate[1])}return{p,reason,travel:Math.hypot(p.x-start.x,p.z-start.z)}};const full=sweep(dx,dz);let chosen=full;if(full.reason){const alongX=sweep(dx,0),alongZ=sweep(0,dz);chosen=alongX.travel>=alongZ.travel?alongX:alongZ;const attempted=[start.x+dx,-(start.z+dz)];movementDiagnostic.value={reason:chosen.travel>.005?`SLIDE 繚 ${full.reason}`:full.reason,candidate:`E ${attempted[0].toFixed(1)} 繚 N ${attempted[1].toFixed(1)}`,grade:`${(terrainGrade(attempted)*100).toFixed(0)}%`,roadDistance:`${gridRoadDistance(attempted).toFixed(1)} m`};if(gridAttemptMarker){gridAttemptMarker.position.set(attempted[0],gridHeight(attempted[0],attempted[1])+.22,-attempted[1]);gridAttemptMarker.visible=true}}else{movementDiagnostic.value={reason:'WALKABLE',candidate:'—',grade:`${(terrainGrade([full.p.x,-full.p.z])*100).toFixed(0)}%`,roadDistance:`${gridRoadDistance([full.p.x,-full.p.z]).toFixed(1)} m`};if(gridAttemptMarker)gridAttemptMarker.visible=false}
+function moveOnGrid(dx:number,dz:number){if(!activeGridScene||!player)return;const start=player.position.clone();const sweep=(xStep:number,zStep:number)=>{const p=start.clone(),count=Math.max(1,Math.ceil(Math.hypot(xStep,zStep)/.18)),cx=xStep/count,cz=zStep/count;let reason='';for(let i=0;i<count;i++){const candidate=[p.x+cx,-(p.z+cz)];reason=gridBlockReason(candidate);if(!reason&&fleet?.parkedAt(candidate[0],-candidate[1]))reason='BUILDING_COLLISION';if(reason)break;if(islandGeneration?.landmarks?.clear(candidate)&&Math.abs(gridHeight(candidate[0],candidate[1])-gridHeight(p.x,-p.z))>.42){reason='SLOPE_TOO_STEEP';break}p.x+=cx;p.z+=cz;p.y=gridHeight(candidate[0],candidate[1])}return{p,reason,travel:Math.hypot(p.x-start.x,p.z-start.z)}};const full=sweep(dx,dz);let chosen=full;if(full.reason){const alongX=sweep(dx,0),alongZ=sweep(0,dz);chosen=alongX.travel>=alongZ.travel?alongX:alongZ;const attempted=[start.x+dx,-(start.z+dz)];movementDiagnostic.value={reason:chosen.travel>.005?`SLIDE 繚 ${full.reason}`:full.reason,candidate:`E ${attempted[0].toFixed(1)} 繚 N ${attempted[1].toFixed(1)}`,grade:`${(terrainGrade(attempted)*100).toFixed(0)}%`,roadDistance:`${gridRoadDistance(attempted).toFixed(1)} m`};if(gridAttemptMarker){gridAttemptMarker.position.set(attempted[0],gridHeight(attempted[0],attempted[1])+.22,-attempted[1]);gridAttemptMarker.visible=true}}else{movementDiagnostic.value={reason:'WALKABLE',candidate:'—',grade:`${(terrainGrade([full.p.x,-full.p.z])*100).toFixed(0)}%`,roadDistance:`${gridRoadDistance([full.p.x,-full.p.z]).toFixed(1)} m`};if(gridAttemptMarker)gridAttemptMarker.visible=false}
  if(chosen.travel>.001){if(airborne)chosen.p.y=start.y;player.position.copy(chosen.p);markGridRoads()}}
 function findGridWalkablePoints(limit=8){const cell=activeGridScene;if(!cell)return[];const result:{east:number;north:number;roadDistance:number;grade:number}[]=[],step=12;for(let north=step;north<cell.properties.heightMeters-step&&result.length<limit;north+=step)for(let east=step;east<cell.properties.widthMeters-step&&result.length<limit;east+=step){const point=[east,north],roadDistance=gridRoadDistance(point);if(roadDistance<12||gridBlockReason(point))continue;result.push({east,north,roadDistance:Number(roadDistance.toFixed(1)),grade:Number((terrainGrade(point)*100).toFixed(1))})}return result}
 function debugPlaceGridPlayer(east:number,north:number){if(!import.meta.env.DEV||!player)return'NOT_AVAILABLE';const reason=gridBlockReason([east,north]);if(reason)return reason;player.position.set(east,gridHeight(east,north),-north);if(activeTraveler){alignTravelerToSurface(activeTraveler.vrm);player.updateWorldMatrix(true,true);activeTraveler.vrm.springBoneManager?.reset()}markGridRoads();return'PLACED'}
@@ -287,9 +289,9 @@ function configureShadow(size:number,extent:number,far:number,bias:number){
 }
 let sun:THREE.DirectionalLight, hemisphere:THREE.HemisphereLight
 
-function travelerSurfaceHeight(){
+function travelerSurfaceHeight(point:{x:number;z:number}=player.position){
   if(!travelerGroundSurfaces.length)return .08
-  const {x,z}=player.position
+  const {x,z}=point
   const authored=islandGeneration?.landmarks?.floor(x,-z)
   if(authored!==undefined)return authored
   const approximate=gridHeight(x,-z)
@@ -360,6 +362,7 @@ function updateJump(dt:number){
 }
 
 function resetMovement(){
+  fleet?.stop()
   movementInput.reset()
   moveSpeed=0
   spaceHeld=jumpRequested=false
@@ -719,6 +722,10 @@ async function buildGridSceneData(load:number){
  // thresholds) and the full building/water colliders before input is allowed.
  const spawnCheck=gridBlockReason([start[0],start[1]])
  if(spawnCheck)console.warn('Spawn point reports',spawnCheck,cell.id)
+ if(import.meta.env.DEV&&cell.id==='3826-E186000-N2472000'&&new URLSearchParams(location.search).get('phase05a')==='on'){
+   fleet=createScooters(street,player,traveler.vrm,structure.segments,cell.places,gridBlockReason,gridSpawnYaw,
+     (x,z)=>gridHeight(x,-z),id=>assembled.streaming?.stateOf(id),(x,z)=>travelerSurfaceHeight({x,z}))
+ }
  markLoad('playerReady')
  applyGridView()
  setLoadStage('scenery')
@@ -831,7 +838,7 @@ function setIslandStage(stage:number){Object.assign(islandLoad,{status:'loading'
 function failIsland(message:string){Object.assign(islandLoad,{status:'error',error:message})}
 function retryIsland(){if(props.mode==='island')setMode()}
 function focusIslandAt(lat:number,lon:number){if(!geographicMap){pendingIslandFocus={lat,lon};return}geographicMap.flyTo({center:[lon,lat],zoom:15.4,pitch:58,duration:900})}
-function clear(){if(homeGlobe){scene.remove(homeGlobe.root);homeGlobe.dispose();homeGlobe=undefined;world=undefined as any}if(host.value){host.value.style.cursor='';host.value.removeAttribute('title')}drag=false;globePressed=false;poiInteraction=undefined;poiMarkers.value=[];resetMovement();resetJump();if(sun){sun.color.set('#fff0d4');sun.intensity=2.25;sun.shadow.normalBias=.025;configureShadow(1024,5,500,0);sunOffset.set(-18,30,12)}
+function clear(){fleet?.dispose();fleet=undefined;if(homeGlobe){scene.remove(homeGlobe.root);homeGlobe.dispose();homeGlobe=undefined;world=undefined as any}if(host.value){host.value.style.cursor='';host.value.removeAttribute('title')}drag=false;globePressed=false;poiInteraction=undefined;poiMarkers.value=[];resetMovement();resetJump();if(sun){sun.color.set('#fff0d4');sun.intensity=2.25;sun.shadow.normalBias=.025;configureShadow(1024,5,500,0);sunOffset.set(-18,30,12)}
 if(hemisphere){hemisphere.color.set('#fff7e7');hemisphere.groundColor.set('#647d72');hemisphere.intensity=1.45}
 if(renderer)renderer.toneMappingExposure=1;cameraObstacles.length=0;followHits.length=0;followDistance=0;gridLoad++;travelerGroundSurfaces.length=0;travelerGroundHits.length=0;islandRun++;if(islandLoad.status!=='idle')Object.assign(islandLoad,{status:'idle',stage:0,label:'',fraction:0,error:''});geographicMap?.remove();geographicMap=undefined;mapMarkers=[];pendingIslandFocus=undefined;activeGridScene=undefined;gridRoadSegments=[];visitBins.clear();gridBuildingPolygons=[];gridDebugHelpers=[];gridSpawnMarker=undefined;gridAttemptMarker=undefined;gridPlayerCollider=undefined;gridCameraHelper=undefined;playerMixer?.stopAllAction();activeTraveler?.vrm.scene.removeFromParent();activeTraveler=undefined;player=undefined as any;playerMixer=undefined;actions=undefined;gridDiagnostics.value=null;gridError.value='';if(loadView.status!=='idle'){loadView.status='idle';loadView.background=false;publishLoad()}loadMarks=undefined;for(const obj of [world,island,street])if(obj){scene.remove(obj);if(obj===islandGeneration?.root){obj.children.filter(o=>o.userData.debugOnly).forEach(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()});islandGeneration.dispose()}else obj.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()})}islandGeneration=undefined;world=island=street=undefined as any}
 function setMode(){clear()
@@ -840,7 +847,14 @@ function setMode(){clear()
 function animate(timestamp=performance.now()){
  frame=requestAnimationFrame(animate);const dt=previousFrameTime?Math.min(.1,(timestamp-previousFrameTime)/1000):1/60;previousFrameTime=timestamp
  const walking=props.mode==='street'||(props.mode==='grid'&&props.gridView==='walk')
- if(walking&&player){
+ fleet?.update(dt,walking,movementInput.forward,movementInput.side,props.poiPaused)
+ if(walking&&player&&fleet?.riding){
+  targetPlayerYaw=fleet.riding.yaw
+  groundHeight=player.position.y
+  if(!drag&&Math.abs(fleet.getState().speedMps)>.2)cameraYaw=dampAngle(cameraYaw,targetPlayerYaw+Math.PI,4,dt)
+  markGridRoads()
+  updateFollowCamera(dt)
+ }else if(walking&&player){
   const { forward,side,running }=movementInput
   const v=new THREE.Vector3(-Math.sin(cameraYaw)*forward+Math.cos(cameraYaw)*side,0,-Math.cos(cameraYaw)*forward-Math.sin(cameraYaw)*side)
   const oldX=player.position.x,oldZ=player.position.z
@@ -874,7 +888,7 @@ function animate(timestamp=performance.now()){
   if(props.mode==='street'){const now=performance.now();if(now-lastProgress>900){lastProgress=now;emit('progress','harbor')};let near=legacyPois.find(p=>Math.hypot(p.x-player.position.x,p.z-player.position.z)<4);if(near?.id!==activePoi){activePoi=near?.id||'';emit('nearby',activePoi)}}
   updateFollowCamera(dt)
  }
- if(!walking&&activeTraveler)updateTraveler(dt,0)
+ if(!walking&&activeTraveler&&!fleet?.riding)updateTraveler(dt,0)
  if(walking&&activeTraveler)sun.target.position.copy(player.position)
  else sun.target.position.set(0,0,0)
  sun.position.copy(sun.target.position).add(sunOffset)
@@ -957,6 +971,18 @@ function keydown(event:KeyboardEvent){
   }
   const walking=props.mode==='street'||(props.mode==='grid'&&props.gridView==='walk')
   if(!walking||props.poiPaused)return
+  if(fleet&&event.code==='KeyR'){
+    event.preventDefault()
+    if(!event.repeat&&!airborne&&launchTimer<=0&&landingTimer<=0&&fleet.toggle()){
+      resetMovement()
+      targetPlayerYaw=fleet.riding?.yaw??player.rotation.y
+      if(fleet.riding)followYaw=cameraYaw=targetPlayerYaw+Math.PI
+      else {groundHeight=player.position.y;if(activeTraveler)alignTravelerToSurface(activeTraveler.vrm)}
+    }
+    return
+  }
+  if(fleet?.riding&&event.code==='KeyX'){event.preventDefault();fleet.reverse(true);return}
+  if(fleet?.riding&&event.code==='Space'){event.preventDefault();fleet.brake(true);return}
   if(event.code==='Space'||event.key===' '){
     event.preventDefault()
     if(!event.repeat&&!spaceHeld&&player&&!airborne&&launchTimer<=0&&landingTimer<=0)jumpRequested=true
@@ -972,6 +998,8 @@ function keydown(event:KeyboardEvent){
 }
 
 function keyup(event:KeyboardEvent){
+  if(event.code==='KeyX')fleet?.reverse(false)
+  if(event.code==='Space')fleet?.brake(false)
   if(event.code==='Space'||event.key===' ')spaceHeld=false
   movementInput.release(event.key.toLowerCase())
 }
