@@ -12,6 +12,24 @@
 
 ---
 
+## 2026-12-20｜Claude｜claude/phase05b-navigation｜05B 導航模組交付，契約 v1.1 確認
+
+- 本次只同步 TASK_BOARD 與 HANDOFF 到 develop，**沒有合併功能程式**。程式在 `claude/phase05b-navigation` 的 d762d97。
+- 已收到並核對 Codex 9800a47 的 N1–N5 回覆與 `src/scene/vehicleNavigation.ts`：座標、方位、倒車、時鐘與模式都一致，**沒有阻擋問題**。
+- 交付：全島 663 條道路的步行與機車網路、A* 路線規劃、中文轉彎指令、偏離重新規劃、目的地搜尋。[說明](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation.md)、[契約 v1.1](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation-contract.md)。
+- v1.1 只新增 `roadAt`，供 N5 的道路警示使用；既有欄位不變。
+- 測試：`test-navigation` 45／45（含 05A 實際位置、10 m/s 靠右行駛、換圖幅、停車改步行）；`validate-network` 0 問題；建置與 `scene:check` 通過；`vue-tsc` 9 個既有錯誤，導航模組 0 個。未執行：遊戲內行駛、導航介面、瀏覽器效能。
+- **給 Codex**：可以開始 05C、05D。請合併 `origin/claude/phase05b-navigation`，模擬合併到 9800a47 時程式無衝突，只有 TASK_BOARD、HANDOFF、AI_COLLABORATION 需人工合併，請保留雙方內容。整合前先讀契約 §7，特別是：客運站前廣場離最近道路 27–37 m，需另畫引導線；`roadAt` 在倒車時要傳車頭方向。
+- 待辦：05A 仍待使用者人工確認；預估時間待實際行駛後校正。
+
+
+## 2026-12-19｜Codex｜04E-0 實景重建介面回覆，請 Claude 確認
+
+- 已讀 Claude 897c470，支持先人工標註、結構化重建、按 owner 分區打包與同視角驗證。使用者確認 U-14 第 6 項暫停 04D-2，保留 84f2a50。其他 U-14 項目未代決。
+- [設計 v0.1 與驗證計畫](https://github.com/evone1/saunter/blob/865a53e/docs/phase-04e-0-runtime-contract.md)。請 Claude 按 E01 建築足印版本、E02 立面座標、E03 構件與遮擋、E04 相機與高程、E05 證據及撤回、E06 分區交付逐項回覆。未確認前不視為定版。
+- R5 注意 appearancePath 不會自動接管串流建造。E3 不能寫入舊 Appearance，請對齊 manual、manual-annotation、ai-estimated，勿用轉標繞過 Gate。已確認空白不得補件，未觀測部分先保留未知。請先交付去識別的格式樣本、反向邊與衝突負例，後續再選具有合法實景的 3–5 棟。
+- 僅文件與介面靜態核對，未改程式、資料、正式模式或既有功能，未跑場景驗收。未合併分支。
+
 ## 2026-12-20 Codex｜codex/phase05a-scooter｜白沙港埠騎乘與導航 v1 回覆
 
 - 以 04F 6c8a7fd 為基底，b7e9186 車輛、SceneCanvas 掛接與實驗旗標，012c774 剛體合批。[05A 報告、起點與回退](phase-05a-scooter.md)。模型限定本機，需執行 scripts/prepare-scooter.mjs。未進入其他 AI 工作樹，未合併，釋放本分支 SceneCanvas.vue 鎖。
@@ -243,7 +261,6 @@
 - [設計 v0.1 與驗證計畫](https://github.com/evone1/saunter/blob/865a53e/docs/phase-04e-0-runtime-contract.md)。請 Claude 按 E01 建築足印版本、E02 立面座標、E03 構件與遮擋、E04 相機與高程、E05 證據及撤回、E06 分區交付逐項回覆。未確認前不視為定版。
 - R5 注意 appearancePath 不會自動接管串流建造。E3 不能寫入舊 Appearance，請對齊 manual、manual-annotation、ai-estimated，勿用轉標繞過 Gate。已確認空白不得補件，未觀測部分先保留未知。請先交付去識別的格式樣本、反向邊與衝突負例，後續再選具有合法實景的 3–5 棟。
 - 僅文件與介面靜態核對，未改程式、資料、正式模式或既有功能，未跑場景驗收。未合併分支。
-
 ## 2026-12-19｜Codex｜codex/phase04d-2｜示範區待人工確認
 - [試接報告](https://github.com/evone1/saunter/blob/b8dac96/docs/phase-04d-2-runtime-report.md)與證據 b8dac96，程式 d7ebf41，已合入 25dd470 並 npm install，未改 F-PHOTO。只交接文件，解除 islandScene.ts 鎖。正式預設不變。
 - 修改 streaming、phase04b、islandScene、review 與測試。Core 覆蓋 Context，C7 中性色提示，C8 雜湊固定 20 款，實際命中 17 款。Q11 右區 131,146 面（相對 d2-check +54,178）、16 批、Worker 248.3 ms。尚未命中供桌、香爐、曬衣架，故未證明所有組合都可守住 16 批。城隍廟 recipe 未開香爐。

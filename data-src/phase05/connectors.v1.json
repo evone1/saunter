@@ -1,0 +1,9 @@
+{
+ "$type": "NavConnectors",
+ "schemaVersion": 1,
+ "note": "Short walking links that OSM does not draw. They are inferred from the map, not surveyed. Only add a link when the map itself supports it; everything else stays in the review list of artifacts/phase05b/network-report.json.",
+ "connectors": [
+  { "osmNode": 12037655700, "wayId": 232292153, "walk": 3, "scooter": 0, "evidence": "inferred", "reason": "End of a footway tagged footway=sidewalk, 4.7 m from the centre line of 美人路 (2 lanes). Detour without the link: 590 m", "reviewed": "2026-12-20" },
+  { "osmNode": 12037655698, "wayId": 232292153, "walk": 3, "scooter": 0, "evidence": "inferred", "reason": "End of a footway tagged footway=sidewalk, 4.5 m from the centre line of 美人路 (2 lanes). Detour without the link: 749 m", "reviewed": "2026-12-20" }
+ ]
+}

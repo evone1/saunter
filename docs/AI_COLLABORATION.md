@@ -29,6 +29,8 @@ GitHub Copilot 只負責圖幅 11 的指定景點，規則見 §9。
 | Phase 04B 規則層 | `src/scene/phase04b/{types,seed,recipe,index}.ts` | Claude | |
 | Phase 04B 幾何層 | `src/scene/phase04b/{kit,building,temple}.ts` | Codex（自 04C 起接手） | 由 Claude 在 04B 建立；改公開介面（`Kit`、`BuildInput`）需通知 Claude |
 | 離線資料與閘門 | `data-src/phase04/**`、`scripts/phase04/**`、`scripts/phase04b/export-recipes.mjs` | Claude | |
+| Phase 05 導航資料與路線規劃 | `src/navigation/**`、`src/data/navigation/**`、`data-src/phase05/**`、`scripts/phase05/**`、`artifacts/phase05b/**` | Claude | 契約見 `docs/phase-05b-navigation-contract.md`；車輛控制、導航介面與 3D 呈現屬 Codex |
+
 | 04F 地標資料、工具組與貼圖 | `data-src/phase04f/**`、`scripts/phase04f/**`、`artifacts/phase04f/**`（不含下一列） | Claude | Codex 的執行期驗證放在 `artifacts/phase04f-runtime/**` |
 | 04F 圖幅 11 的單元 | `data-src/phase04f/tile11/{units,models,records}/`、`scripts/phase04f/tile11/units/`、`artifacts/phase04f/tile11/<單元>/` | **依清單：Claude 或 Copilot** | 一個單元一個負責人，見[清單](phase-04f-3-tile11-inventory.md)與 §9 |
 | 地標執行期 | `src/scene/landmarks04f.ts` | Codex | Claude、Copilot 不修改 |

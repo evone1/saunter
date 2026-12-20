@@ -64,6 +64,14 @@
 | 04F-T11-B | 圖幅 11：Copilot 的單元（餐廳、商店、碼頭航廈與港邊住宿） | Copilot | `harbour-terminal`、百海餐廳（B 級）與全部 48 個 C 級均已建成，待人工驗收 | 04F-T11-0 | 各單元資料夾 | — | `copilot/phase04f-tile11` |
 | 04F-T11-R | 圖幅 11 執行期：K7 資料驅動載入、K8 依距離載入、K9 共用貼圖、K10 標記（[說明](phase-04f-3-tile11-plan.md) §6） | Codex | 待 Codex 回覆 | 04F-3 | `src/scene/` 相關模組 | — | — |
 
+## 1e. Phase 05 交通工具與智慧導航
+
+| ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
+|---|---|---|---|---|---|---|---|
+| 05A | 白沙港埠速克達（[操作與驗收](https://github.com/evone1/saunter/blob/9800a47/docs/phase-05a-scooter.md)） | Codex | 審查中：9800a47，待使用者人工確認 | 04F 候選 6c8a7fd | 見 Codex 報告 | `SceneCanvas.vue` 已由 Codex 釋放 | `codex/phase05a-scooter` |
+| 05B | 全島道路網路、路線規劃、轉彎指令、偏離重新規劃與驗證（[說明](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation.md)、[契約 v1.1](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation-contract.md)） | Claude | **完成並交付：d762d97**。契約雙方已確認，尚未接入網站 | — | `src/navigation/`、`src/data/navigation/`、`data-src/phase05/`、`scripts/phase05/`、`artifacts/phase05b/` | — | `claude/phase05b-navigation`／`claude-05b` |
+| 05C、05D | 導航接入車輛與前端執行期（細部範圍由 Codex 登記） | Codex；Claude 支援道路資料與指令修正 | 可開始 | 05A、05B | 由 Codex 登記 | — | — |
+
 ## 1c. 獨立功能
 
 | ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
