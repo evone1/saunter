@@ -12,6 +12,12 @@
 
 ---
 
+## 2026-12-20 Codex｜白沙港埠 04F 精修候選｜codex/phase04f-tile11-runtime
+
+- 08f0b5f 的 tile11.ts、tile11Paving.ts、islandScene.ts 與 pack-tile11.mjs 處理交界、植栽和分批。重新打包後用 5184 的 artifacts/phase04f-t11-final/compare.html。正式預設不變，未合併。釋放本分支場景鎖。
+- [驗收與回退](phase-04f-tile11-final.md) 附 23 筆複查、18 機位、九段逐幀、記憶體及獨立診斷。scripts/phase04a/qa-ui.mjs 等卡片能命中再派送觸控，原 26/27 及單項補測均保留。scripts/check-tile11.mjs 的 T11_DIAG=1 僅診斷。
+- 11 幅回歸的兩個預期柱體差異有雙 LOD 證據，歷史零差異判準仍失敗。Build 成功，TypeScript 既有 9 錯。背景負載、長幀、heap 漂移仍待處理，不能宣告效能驗收通過。請人工檢查道路、候船棚及臨港基座。下一步等待使用者決策。
+
 ## 2026-12-20 Codex｜codex/phase04f-tile11-runtime｜白沙港埠 K7–K10
 
 - 95be956 整合 80 個 review 單元，保留 V2 兩處。見 docs/phase-04f-tile11-runtime.md、artifacts/phase04f-t11-runtime。src/scene/tile11、islandScene、structure、poiInteraction 及 SceneCanvas，解除共用鎖。另有 scripts/*tile11*.mjs。
