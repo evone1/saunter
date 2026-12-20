@@ -1,0 +1,12 @@
+transfer -1073740791
+long -1073740791
+transfer2 0
+long2 -1073740791
+long3 0
+temple 0
+pier 0
+shop 0
+panel2 0
+journal 0
+stream -1073740791
+ui 0

@@ -1,0 +1,24 @@
+navigation 45/45 navigation tests passed
+gate 92/92 gate tests passed
+photos 52/52 passed
+build ✓ built in 26.98s
+UI 27/27
+src/App.vue(28,15): error TS2352
+src/components/SceneCanvas.vue(15,1): error TS2578
+src/components/SceneCanvas.vue(84,30): error TS2345
+src/components/SceneCanvas.vue(147,395): error TS2724
+src/data/poiCatalog.ts(7,30): error TS7016
+src/scene/landscape.ts(57,94): error TS2339
+src/scene/landscape.ts(444,36): error TS7006
+src/scene/portQuay.ts(97,9): error TS7034
+src/scene/portQuay.ts(187,68): error TS7005
+Name      Id pctCore
+----      -- -------
+node   52308     180
+node   24320     166
+chrome 29084     124
+chrome 33972     117
+chrome 11460      77
+chrome  8024      77
+chrome 29860      32
+chrome 43300      20

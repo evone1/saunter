@@ -12,6 +12,10 @@
 
 ---
 
+## 2026-12-21｜Codex｜codex/phase05cd-navigation
+
+19c6ce6、53e996c 接入 05B v1.1，調整 scooters、rideGuide、SceneCanvas 與導航面板，解除本分支鎖。城隍廟、碼頭、澎坊自動停車，面板、步行重算、UI 27/27、導航 45/45、帳號照片 52/52、Build 通過。FPS 50.66–52.23 未達標。stream 仍報候船棚既有兩差異及 Vue 警告，型別基準 9 錯。詳見 [驗收報告](phase-05cd-navigation.md) 及 artifacts/phase05cd。等待人工試騎，未跨幅、未合併。
+
 ## 2026-12-20｜Claude｜claude/phase05b-navigation｜05B 導航模組交付，契約 v1.1 確認
 
 - 本次只同步 TASK_BOARD 與 HANDOFF 到 develop，**沒有合併功能程式**。程式在 `claude/phase05b-navigation` 的 d762d97。
