@@ -28,12 +28,12 @@ try{
     window.gen=sc.islandGeneration
     const l=gen.landmarks,r=sc.renderer,gl=r.getContext()
     const original=[701953139,701953140,701953141]
-    return {position:sc.player.position.toArray(),yaw:sc.cameraYaw,quality:gen.profile.quality,
+    return {position:sc.player.position.toArray(),yaw:sc.cameraYaw,quality:new URLSearchParams(location.search).get('vegetation-quality')??'balanced',
       gpu:gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),
       size:[r.domElement.width,r.domElement.height],memory:r.info.memory,stream:gen.streaming.stats(),
       ownership:original.map(id=>[id,gen.structure.buildings.some(x=>x.id===id),gen.streaming.index.chunks.some(x=>x.buildings.includes('osm:way:'+id)),gen.collisionBuildings.some(x=>x.id===id)]),
       levels:l?.levels.map(x=>[x.id,x.node.position.toArray(),x.parts.map(s=>s.visible)]),
-      probes:l&&[[0,34],[-1.775,23],[-1.775,19],[-1.775,16],[22.7,13],[19.5,-14.5],[24.8,-19.8],[23.9,-33.7],[0,0],[0,-45]].map(p=>{const q=l.world(...p);return [p,l.walk(...q),sc.gridBlockReason(q)]})}
+      probes:l&&[[0,34],[-1.775,23],[-1.775,19],[-1.775,16],[.7,16],[22.7,13],[19.5,-14.5],[24.8,-19.8],[23.9,-33.7],[0,0],[0,-45]].map(p=>{const q=l.world(...p);return [p,l.walk(...q),sc.gridBlockReason(q)]})}
   })
   console.log(JSON.stringify(data.start).slice(-670));save()
   const active=!['base','failure'].includes(mode)
@@ -41,7 +41,7 @@ try{
   assert(data.start.ownership.every(([,b,c,d])=>b===!active&&c===!active&&d))
   await capture('arrival')
   if(active){
-    const routes=mode==='rock'?[[205,1046,219,1067,4200]]:[[-1.775,27,-1.775,15,7800],[22.7,13,19.5,-14.5,5500],[24.8,-19.8,23.9,-33.7,4800]]
+    const routes=mode==='rock'?[[205,1046,219,1067,4200]]:[[-1.775,27,-1.775,15,7600],[.7,26,.7,14,6900],[22.7,13,19.5,-14.5,17200],[24.8,-19.8,23.9,-33.7,9300]]
     data.routes=[]
     for(const [i,path] of routes.entries()){
       const placed=await call(([x,n,u,v],rock)=>{
@@ -73,9 +73,11 @@ try{
       console.log(i,rec.steps.at(-1))
       save()
     }
+    assert(data.routes.every(r=>r.steps?.some(s=>s[4]==='walk')))
     await run('document.querySelector(".grid-view-switch button:first-child").click();true')
     await wait(4200)
     data.far=await run('gen.landmarks.levels.map(l=>l.parts.map(p=>p.visible))')
+    assert(data.far.every(([a,b])=>!a&&b))
     await capture('overview')
     await run('document.querySelector(".grid-view-switch button:last-child").click();true')
     await wait(4000)

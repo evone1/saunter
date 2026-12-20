@@ -139,6 +139,9 @@ export async function loadLandmarks(geo:Geography,signal:AbortSignal){
     if(Math.hypot(e-220.526,n-1067.553)<2.7)return true
     if(!close(e,n))return false
     const [x,f]=frame(e,n)
+    // V2 offering rail and incense burner. Keep the side aisles open.
+    if(Math.abs(x+1.6)<1.48&&Math.abs(f-16.2)<.32)return true
+    if(Math.abs(x+1.6)<.87&&Math.abs(f-15.25)<.64)return true
     if(f<13.3&&f>9&&Math.abs(x+1.775)<6.7)return true
     if(Math.abs(f+44)<4.5&&(Math.abs(x+17.4)<4||Math.abs(x-16.2)<4))return true
     for(const p of stairs){
@@ -165,10 +168,13 @@ export async function loadLandmarks(geo:Geography,signal:AbortSignal){
         o.getMatrixAt(i,m)
         v.setFromMatrixPosition(m).applyMatrix4(o.matrixWorld)
         if(clear([v.x,-v.z]))continue
-        if(i!==count)o.setMatrixAt(count,m)
+        if(i!==count){
+          o.setMatrixAt(count,m)
+          if(o.instanceColor)o.instanceColor.copyAt(count,o.instanceColor,i)
+        }
         count++
       }
-      if(count!==o.count){o.count=count;o.instanceMatrix.needsUpdate=true}
+      if(count!==o.count){o.count=count;o.instanceMatrix.needsUpdate=true;if(o.instanceColor)o.instanceColor.needsUpdate=true}
     })
   }
   function update(camera:T.Camera,overview:boolean){
