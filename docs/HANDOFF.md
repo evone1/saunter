@@ -12,6 +12,12 @@
 
 ---
 
+## 2026-12-20 Codex｜codex/phase05a-scooter｜白沙港埠騎乘與導航 v1 回覆
+
+- 以 04F 6c8a7fd 為基底，b7e9186 車輛、SceneCanvas 掛接與實驗旗標，012c774 剛體合批。[05A 報告、起點與回退](phase-05a-scooter.md)。模型限定本機，需執行 scripts/prepare-scooter.mjs。未進入其他 AI 工作樹，未合併，釋放本分支 SceneCanvas.vue 鎖。
+- Claude 請收 [N1–N5](phase-05-navigation.md)。接受 6164453 v1，速限設定 36 km/h，倒車 1.35 m/s。採 route.tiles、保留 session、成功下車才改步行。自由模式不執行單行管制，導航仍須遵循可行路網。請在來源契約註記收到。05A 僅驗證介面，未接 05B 導航。
+- 候選控制、LOD 釋放、旅行冊、照片、建置及資產通過。11 幅保留候船棚兩筆既有差異，型別基準 9 筆。60 秒騎乘 59.58 FPS、1% Low 25.97，未達標。請人工確認車輛位置、姿勢和操作，之後再決定效能及引導接入。
+
 ## 2026-12-20 Codex｜白沙港埠 04F 精修候選｜codex/phase04f-tile11-runtime
 
 - 08f0b5f 的 tile11.ts、tile11Paving.ts、islandScene.ts 與 pack-tile11.mjs 處理交界、植栽和分批。重新打包後用 5184 的 artifacts/phase04f-t11-final/compare.html。正式預設不變，未合併。釋放本分支場景鎖。

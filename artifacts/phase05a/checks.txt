@@ -1,0 +1,13 @@
+landmark 0
+gate 0
+assets 0
+override 0
+classification 0
+chunks 0
+streamer 0
+lod 0
+photos 0
+scene 0
+provenance 0
+build 0
+types 2

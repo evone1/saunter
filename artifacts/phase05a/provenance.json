@@ -1,0 +1,38 @@
+{
+  "$type": "AssetProvenance",
+  "id": "prov-p05a-scooter",
+  "inputs": [
+    {
+      "kind": "model-output",
+      "id": "user:scooter-lod0-lod1",
+      "license": "user-owned-with-consent"
+    }
+  ],
+  "licenseChain": [
+    "user-owned-with-consent"
+  ],
+  "outputLicense": "project-owned",
+  "attribution": "Saunter scooter by ChatGPT Dot, supplied by user for local testing. No public GLB distribution.",
+  "tools": [
+    {
+      "name": "Blender",
+      "version": "4.3.2",
+      "license": "GPL-3.0-or-later",
+      "outputTerms": "creator output"
+    },
+    {
+      "name": "ChatGPT Dot",
+      "version": "unspecified",
+      "license": "service terms",
+      "outputTerms": "user-supplied project output for local testing only"
+    }
+  ],
+  "aiUsed": true,
+  "aiFields": [
+    "original scooter design",
+    "geometry",
+    "materials"
+  ],
+  "createdAt": "2026-12-20",
+  "createdBy": "ChatGPT Dot"
+}

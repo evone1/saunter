@@ -55,7 +55,7 @@
 | 04F-0 | 重點景點精準重建＋一般街區程序化的混合策略規劃：221 個 POI 分類（[表](phase-04f-0-poi-table.md)）、首批景點、照片角度、沿用評估與專屬模型方案（[規劃](phase-04f-0-landmark-plan.md)）。**只做規劃，不改執行期** | Claude | **完成（使用者確認，2026-12-20）**；執行期缺口 K1–K6 待 Codex 回覆 | 04E-R1 | `docs/phase-04f-0-*.md`、`data-src/phase04f/`、`scripts/phase04f/`、`artifacts/phase04f/` | — | `claude/phase04f-landmarks` |
 | 04F-1/2 | 花瓶岩＋靈山寺資料準備與離線模型試作：GIS 定位、Commons 照片與授權紀錄、LOD0／LOD1、實景對照、場景預覽與效能（[V1](phase-04f-1-landmark-trial.md)、[V2 美術精修](phase-04f-2-landmark-v2.md)）。**不改執行期** | Claude | **V2 已通過人工驗收（2026-12-20）**；補拍照片（U-22）後可再修正 | 04F-0 | `docs/phase-04f-1-*.md`、`docs/phase-04f-2-*.md`、`data-src/phase04f/`、`scripts/phase04f/`、`artifacts/phase04f/` | — | `claude/phase04f-landmarks` |
 | 04F-3 | 地標執行期功能：K1 遠景 LOD1、K2 無建物足印擺放、K3 串流排除已覆寫建物、K6 平台整地與鋪面（[說明](phase-04f-1-landmark-trial.md) §7） | Codex | 待開始：等 Codex 確認 | 04F-1/2 驗收 | `src/scene/` 相關模組 | — | — |
-| 05A | 白沙港埠速克達 | Codex | 進行中 | 6c8a7fd | 執行期、測試 | 鎖定本分支 SceneCanvas.vue 至交接 | codex/phase05a-scooter |
+| 05A | 白沙港埠速克達 | Codex | 審查中 | 012c774 | [操作與驗收](phase-05a-scooter.md) | 本分支 SceneCanvas.vue 已解鎖 | codex/phase05a-scooter |
 | 04F-T11-F | 全區精修與驗收 | Codex | 審查中 | 08f0b5f | 場景、測試 | 已解鎖 islandScene.ts，待人工驗收 | codex/phase04f-tile11-runtime |
 | 04F-T11-R | K7–K10 白沙港埠全區實驗 | Codex | 待人工驗收 | e0a0cbb、b99f81a | [報告](phase-04f-tile11-runtime.md) | 共用鎖解除，未合併 | codex/phase04f-tile11-runtime |
 | 04F-T11-0 | 圖幅 11「白沙港埠」全 POI 盤點、分工與共用規範（[規劃](phase-04f-3-tile11-plan.md)、[清單](phase-04f-3-tile11-inventory.md)、[拍照清單](phase-04f-3-tile11-photo-list.md)） | Claude | 完成：88 個 POI、82 個單元；改採 A／B／C 等級，缺照片不再阻擋製作 | 04F-1/2 | `docs/phase-04f-3-*`、`data-src/phase04f/tile11/`、`scripts/phase04f/tile11/` | — | `claude/phase04f-tile11` |

@@ -1,0 +1,57 @@
+first smoke: Timeout sc.fleet?.bikes.some(b=>b.lod===0)
+fixed by terminal approach search
+[types-nav]
+src/App.vue(28,15): error TS2352: Conversion of type '{ metadata: { source: string; license: string; projection: string; gridSizeMeters: number; coordinates: string; mergeThresholdM2: number; mergedFragments: { fragment: string; i
+src/components/SceneCanvas.vue(12,1): error TS2578: Unused '@ts-expect-error' directive.
+src/components/SceneCanvas.vue(81,30): error TS2345: Argument of type '{ ready: Promise<void>; readonly supported: boolean; decodeGltfBuffer: (target: Uint8Array, count: number, size: number, source: Uint8Array, mode: string, filt
+src/components/SceneCanvas.vue(144,395): error TS2724: '"C:/dev/saunter-worktrees/codex-04f/node_modules/maplibre-gl/dist/maplibre-gl"' has no exported member named 'RasterDemSourceSpecification'. Did you mean 'RasterDEMSourceSpec
+src/data/poiCatalog.ts(7,30): error TS7016: Could not find a declaration file for module '../../scripts/project-twd97.mjs'. 'C:/dev/saunter-worktrees/codex-04f/scripts/project-twd97.mjs' implicitly has an 'any' type.
+src/scene/landscape.ts(57,94): error TS2339: Property 'isSkinnedMesh' does not exist on type 'Mesh<BufferGeometry<NormalBufferAttributes, BufferGeometryEventMap>, Material | Material[], Object3DEventMap>'.
+src/scene/landscape.ts(444,36): error TS7006: Parameter 'shader' implicitly has an 'any' type.
+src/scene/portQuay.ts(97,9): error TS7034: Variable 'stats' implicitly has type 'any[]' in some locations where its type cannot be determined.
+src/scene/portQuay.ts(187,68): error TS7005: Variable 'stats' implicitly has an 'any[]' type.
+[bg]
+Name      Id pctCore
+----      -- -------
+node   24320     165
+chrome 11460      70
+chrome 29084      69
+chrome 33972      63
+chrome  8024      38
+chrome 29860      29
+chrome 36396      14
+node   52308      12
+[bg-batch]
+Name      Id pctCore
+----      -- -------
+node   24320     169
+chrome 22652      70
+chrome 29084      66
+chrome 33972      61
+chrome 11460      48
+chrome  8024      27
+chrome 29860      23
+chrome 36396      10
+[scene]
+11 scenes, 68 mapped land-use polygons, 50 shared building IDs
+[assets]
+
+83 record(s), 0 blocked
+[gate]
+
+92/92 gate tests passed
+[chunks]
+
+78/78 chunk tests passed (11 tiles, 1921 building ownerships, max 42 per chunk)
+[streamer]
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS shared cache, idempotent release, grace, late resolution, cancelled upload, atomic swap, hysteresis, retirement, failed retries, teardown
+[photos]
+
+52/52 passed
+[provenance]
+
+1 record(s), 0 blocked
+[build-batch]
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 18.53s

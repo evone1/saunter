@@ -1,0 +1,7 @@
+speed 0
+journal 0
+stream -1073740791
+speed-batch 0
+candidate 0
+types-batch 2
+build-batch 0
