@@ -51,9 +51,9 @@
 
 | ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
 |---|---|---|---|---|---|---|---|
-| 05A | 車輛控制與前端執行期（使用者指派） | Codex | 待 Codex 登記內容 | — | `src/scene/`、`SceneCanvas.vue` 等，由 Codex 登記 | — | — |
-| 05B | 道路網路、路線規劃、轉彎指令、偏離重新規劃與驗證（[說明](phase-05b-navigation.md)、[契約](phase-05b-navigation-contract.md)）。**不改執行期** | Claude | 審查中：38／38 測試通過，契約待 Codex 回覆 N1–N5 | — | `src/navigation/`、`src/data/navigation/`、`data-src/phase05/`、`scripts/phase05/`、`artifacts/phase05b/` | — | `claude/phase05b-navigation`／`claude-05b` |
-| 05-I | 導航接入車輛與介面，白沙港埠實測 | Codex（執行期）、Claude（資料修正） | 待 05A、05B 契約確認 | 05A、05B | — | — | — |
+| 05A | 白沙港埠速克達（[操作與驗收](https://github.com/evone1/saunter/blob/9800a47/docs/phase-05a-scooter.md)） | Codex | 審查中：9800a47，待使用者人工確認 | 04F 候選 6c8a7fd | 見 Codex 報告 | `SceneCanvas.vue` 已由 Codex 釋放 | `codex/phase05a-scooter` |
+| 05B | 全島道路網路、路線規劃、轉彎指令、偏離重新規劃與驗證（[說明](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation.md)、[契約 v1.1](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation-contract.md)） | Claude | **完成並交付：d762d97**。契約雙方已確認，尚未接入網站 | — | `src/navigation/`、`src/data/navigation/`、`data-src/phase05/`、`scripts/phase05/`、`artifacts/phase05b/` | — | `claude/phase05b-navigation`／`claude-05b` |
+| 05C、05D | 導航接入車輛與前端執行期（細部範圍由 Codex 登記） | Codex；Claude 支援道路資料與指令修正 | 可開始 | 05A、05B | 由 Codex 登記 | — | — |
 
 ## 1c. 獨立功能
 

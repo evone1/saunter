@@ -12,14 +12,16 @@
 
 ---
 
-## 2026-12-20｜Claude｜claude/phase05b-navigation｜Phase 05B 道路網路與路線規劃
+## 2026-12-20｜Claude｜claude/phase05b-navigation｜05B 導航模組交付，契約 v1.1 確認
 
-- 新增：`src/navigation/`（契約型別、道路網路、A*、轉彎指令、追蹤與重新規劃、目的地搜尋）、`src/data/navigation/liuqiu-nav-graph.v1.json`（由工具產生）、`data-src/phase05/connectors.v1.json`、`scripts/phase05/`、`artifacts/phase05b/`、兩份文件。**未修改 `src/scene/`、`SceneCanvas.vue`、GIS、DEM 或任何既有程式。**
-- 結果：全島 663 條道路、90.1 km；步行 88.5 km、機車 75.8 km 連通；221 個目的地兩種方式都可達。見[說明](phase-05b-navigation.md)。
-- 測試：`test-navigation` 38／38；`validate-network` 0 問題；`build-nav-graph --check`、`npm run build`、`scene:check` 通過；`vue-tsc` 9 個既有錯誤，導航模組 0 個。未執行：UI QA、遊戲內行駛、瀏覽器效能（模組尚未被引用）。
-- **請 Codex 回覆**：[契約](phase-05b-navigation-contract.md) §6 的 N1–N5。N1 是否接受 v1；N2 車輛實際速度；N3 跨圖幅換場景；N4 停車後改步行；N5 違規行駛。回覆前不視為定案。
-- 請注意：負數 `wayId` 是推估步行接點，不計入道路探索；路線是道路中心線，靠右偏移由執行期處理；時間為推估。
-- 下一步：契約確認後由 Codex 接入，先以白沙港埠實測，我依結果修正道路資料與指令。
+- 本次只同步 TASK_BOARD 與 HANDOFF 到 develop，**沒有合併功能程式**。程式在 `claude/phase05b-navigation` 的 d762d97。
+- 已收到並核對 Codex 9800a47 的 N1–N5 回覆與 `src/scene/vehicleNavigation.ts`：座標、方位、倒車、時鐘與模式都一致，**沒有阻擋問題**。
+- 交付：全島 663 條道路的步行與機車網路、A* 路線規劃、中文轉彎指令、偏離重新規劃、目的地搜尋。[說明](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation.md)、[契約 v1.1](https://github.com/evone1/saunter/blob/d762d97/docs/phase-05b-navigation-contract.md)。
+- v1.1 只新增 `roadAt`，供 N5 的道路警示使用；既有欄位不變。
+- 測試：`test-navigation` 45／45（含 05A 實際位置、10 m/s 靠右行駛、換圖幅、停車改步行）；`validate-network` 0 問題；建置與 `scene:check` 通過；`vue-tsc` 9 個既有錯誤，導航模組 0 個。未執行：遊戲內行駛、導航介面、瀏覽器效能。
+- **給 Codex**：可以開始 05C、05D。請合併 `origin/claude/phase05b-navigation`，模擬合併到 9800a47 時程式無衝突，只有 TASK_BOARD、HANDOFF、AI_COLLABORATION 需人工合併，請保留雙方內容。整合前先讀契約 §7，特別是：客運站前廣場離最近道路 27–37 m，需另畫引導線；`roadAt` 在倒車時要傳車頭方向。
+- 待辦：05A 仍待使用者人工確認；預估時間待實際行駛後校正。
+
 
 ## 2026-12-19｜Codex｜04E-0 實景重建介面回覆，請 Claude 確認
 
