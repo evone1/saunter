@@ -12,6 +12,7 @@ type Entry={poi:Poi; anchor:Vector3; approach:Vector3; tier:Tier; reachable:bool
 export type PoiMarker={poi:Poi;x:number;y:number;distance:number;tier:Tier|'overview';primary:boolean;labelLeft:boolean}
 
 export function createPoiInteraction(options:{
+  modelMarker?:(id:string,ok:(p:number[])=>boolean)=>{point:number[];reachable:boolean;anchor:Vector3}|undefined;
   records:Poi[]; regionId:string; tileId:string; adjacentTiles:string[]; origin:number[];
   buildings:Building[]; blockers:Mesh[]; height:HeightSampler;
   walkable:(point:number[])=>boolean; discovered:(id:string)=>void; visited:(id:string)=>void;
@@ -46,9 +47,11 @@ export function createPoiInteraction(options:{
         if(reachable)break
       }
     }
+    const model=poi.tileId===tileId?options.modelMarker?.(poi.id,walkable):undefined
+    if(model){point=model.point;reachable=model.reachable}
     const [x,n]=point, y=height(x,n)
     const entry:Entry={poi,approach:new Vector3(x,y+.8,-n),
-      anchor:new Vector3(x,inside&&!reachable?Math.max(y+2.6,inside.base+inside.height+.8):y+2.6,-n),
+      anchor:model?.anchor??new Vector3(x,inside&&!reachable?Math.max(y+2.6,inside.base+inside.height+.8):y+2.6,-n),
       reachable,tier:'hidden'}
     entries.push(entry)
     const key=`${Math.floor(x/size)}/${Math.floor(n/size)}`

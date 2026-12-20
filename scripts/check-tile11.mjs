@@ -1,0 +1,108 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {openTab,wait,writeJSON} from './phase04a/cdp.mjs'
+import {execSync} from 'node:child_process'
+assert.equal(process.env.SAUNTER_CDP_PORT,'9254')
+const [label,mode='tour']=process.argv.slice(2)
+const dir='artifacts/phase04f-t11-runtime/'+label+'/'
+assert(/^[\w-]+$/.test(label)&&!fs.existsSync(dir))
+const tab=await openTab(),{run,until}=tab
+const data={errors:tab.errors,commit:execSync('git rev-parse HEAD').toString().trim(),mode,shots:[],samples:[],memory:[]}
+const save=()=>writeJSON(dir+'audit.json',data)
+const call=(fn,...args)=>run('('+fn.toString()+')(...'+JSON.stringify(args)+')')
+const capture=name=>tab.capture(dir+name+'.jpg')
+const url='http://127.0.0.1:5184/?phase04b=tile&phase04c-stream=on&phase04e=on&phase04f='+(mode==='base'?'v2':'tile11')+'&visit=harbour-terminal'
+try{
+  await tab.send('Network.setCacheDisabled',{cacheDisabled:true})
+  await tab.navigate(url)
+  await run('performance.setResourceTimingBufferSize(6000);window.t0=performance.now();app.enterGridById("3826-E186000-N2472000");true')
+  await until('window.__saunterLoad?.status==="ready"&&!!document.querySelector(".grid-view-switch")',180000)
+  await run('document.querySelector(".grid-view-switch button:last-child").click();true')
+  await until('!!sc.player&&!!sc.islandGeneration',30000)
+  data.first=await run('performance.now()-t0')
+  await run('window.gen=sc.islandGeneration;window.T11=gen.tile11;true')
+  if(mode!=='base')assert(await run('!!T11'))
+  const settle=async()=>{await wait(450);await until('gen.detailsReady&&gen.streaming.progress().settled&&(!T11||(!T11.stats().active&&!T11.stats().queued&&!T11.stats().missing))',120000);await wait(400)}
+  await settle()
+  const snapshot=()=>call(()=>{
+    const r=sc.renderer,g=r.getContext()
+    return {position:sc.player.position.toArray(),gpu:g.getParameter(g.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),
+      size:[r.domElement.width,r.domElement.height],calls:r.info.render.calls,triangles:r.info.render.triangles,
+      memory:r.info.memory,programs:r.info.programs.length,tile:T11?.stats(),stream:gen.streaming.stats(),
+      network:['/.data/tile11/','/data-src/phase04f/','/'].map(k=>{
+        const a=performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin+k)&&r.startTime>t0)
+        return [k,a.length,a.reduce((n,r)=>n+r.transferSize,0),a.reduce((n,r)=>n+r.encodedBodySize,0)]
+      })}
+  })
+  data.start=await snapshot();save();await capture('arrival')
+  console.log(JSON.stringify(data.start))
+  if(T11Mode()){
+    data.ownership=await call(()=>{
+      const entries=sc.poiInteraction.entries.filter(e=>e.poi.tileId===gen.cell.id)
+      return {pois:entries.map(e=>[e.poi.id,e.reachable,e.approach.toArray(),e.anchor.toArray()]),
+        chunks:T11.chunks.size,sites:T11.sites.map(a=>({
+          id:a.u.id,level:a.u.level,chunk:a.chunk,ring:a.ring,base:a.bottom,heights:a.ring.map(p=>gen.height(...p)),
+          removed:a.u.replace.map(id=>[id,gen.structure.buildings.some(b=>b.id===id),
+            gen.streaming.index.chunks.some(c=>c.buildings.includes('osm:way:'+id)),gen.collisionBuildings.some(b=>b.id===id)]),
+          approach:T11.approach(a,p=>!sc.gridBlockReason(p),10),
+          center:sc.gridBlockReason([a.E,a.N])
+        })),roads:gen.structure.segments.map(({a,b,width,id})=>({a,b,width,id}))}
+    })
+    save()
+  }
+  function T11Mode(){return mode!=='base'}
+  const move=async id=>call(id=>{
+    const a=T11.sites.find(s=>s.u.id===id),p=T11.approach(a,p=>!sc.gridBlockReason(p),10)
+    if(!p)return false
+    sc.resetMovement()
+    sc.cameraYaw=sc.followYaw=Math.atan2(p[0]-a.E,a.N-p[1])
+    return sc.debugPlaceGridPlayer(...p)
+  },id)
+  const views=['harbour-terminal','ferry-pier','chenghuang-temple','blue-whale-boat','fuquan-temple','node-6824090558','chilong-temple','shuixian-temple','bailonggong-hotel']
+  if(mode==='tour'||mode==='base'){
+    const manifest=await run("fetch('/.data/tile11/catalog.json').then(r=>r.json())")
+    for(const id of views){
+      const u=manifest.units.find(u=>u.id===id)
+      const b=u.frame.bearingDeg*Math.PI/180,[e,n]=u.frame.position
+      if(mode==='tour'){
+        const placed=await move(id)
+        console.log(id,placed)
+      }else await call((e,n)=>sc.debugPlaceGridPlayer(e,n),e+Math.sin(b)*10,n+Math.cos(b)*10)
+      await settle()
+      if(mode==='tour')await capture(id+'-walk')
+      const {jpg,...view}=await call(u=>{
+        const b=u.frame.bearingDeg*Math.PI/180,[e,n]=u.frame.position
+        const pt=(x,f,h)=>[e+Math.cos(b)*x+Math.sin(b)*f,h+u.frame.heightM,-n+Math.sin(b)*x-Math.cos(b)*f]
+        const c=sc.camera.clone(),r=sc.renderer
+        const radius=Math.max(11,u.bounds[0]*.9,u.bounds[1]*1.5)
+        c.position.set(...pt(radius*.48,radius,Math.max(5,u.bounds[1]*.79)))
+        c.lookAt(...pt(u.origin[0],u.origin[1],u.bounds[1]*.35));c.fov=48;c.updateProjectionMatrix()
+        const was=sc.player.visible
+        sc.player.visible=false
+        r.render(sc.scene,c);sc.player.visible=was
+        return {id:u.id,pos:c.position.toArray(),rot:c.quaternion.toArray(),lod:T11?.sites.find(s=>s.u.id===u.id)?.current?.lod,
+          jpg:r.domElement.toDataURL('image/jpeg',.95)}
+      },u)
+      fs.writeFileSync(dir+id+'.jpg',Buffer.from(jpg.split(',')[1],'base64'))
+      data.shots.push(view);save()
+    }
+  }
+  if(mode==='tour'){
+    for(let i=0;i<30;i++){
+      const missing=await run('T11.sites.filter(a=>!T11.history.some(h=>h.unit===a.u.id&&h.lod===0)).map(a=>a.u.id)')
+      if(!missing.length)break
+      const id=missing[0]
+      if(!await move(id))break
+      await settle()
+      console.log('next',id,missing.length)
+    }
+    data.history=await run('T11.history')
+    data.remaining=await run('T11.sites.filter(a=>!T11.history.some(h=>h.unit===a.u.id&&h.lod===0)).map(a=>a.u.id)')
+    save()
+  }
+  data.end=await snapshot()
+  await run('window.gen=null;window.T11=null;document.querySelector(".grid-scene-back").click();true')
+  await until('!sc.islandGeneration',30000)
+  await wait(1300)
+  data.exit=await run('({...sc.renderer.info.memory,programs:sc.renderer.info.programs.length})')
+}finally{save();await tab.close()}

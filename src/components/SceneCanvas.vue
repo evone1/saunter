@@ -699,7 +699,7 @@ async function buildGridSceneData(load:number){
  travelerGroundSurfaces.push(...assembled.surfaces)
  cameraObstacles.push(...assembled.cameraObstacles)
  poiInteraction=createPoiInteraction({
-   records:pois,regionId:assembled.manifest.regionId,tileId:cell.id,adjacentTiles:assembled.manifest.adjacentTiles,
+   modelMarker:assembled.tile11?.marker,records:pois,regionId:assembled.manifest.regionId,tileId:cell.id,adjacentTiles:assembled.manifest.adjacentTiles,
    origin:assembled.manifest.sceneOrigin,buildings:structure.buildings,blockers:assembled.cameraObstacles,
    height:assembled.height,walkable:point=>!gridBlockReason(point),
    discovered:id=>emit('poi-discovered',id),visited:id=>emit('poi-visited',id),

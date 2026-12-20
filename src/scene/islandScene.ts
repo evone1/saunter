@@ -65,9 +65,14 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   await step('data','terrain')
   const testMode=import.meta.env.DEV?new URLSearchParams(location.search).get('phase03d'):null
   const dev=import.meta.env.DEV?new URLSearchParams(location.search):new URLSearchParams()
-  const trial=dev.get('phase04f')==='v2'&&tileId==='3826-E186000-N2472000'
-  const landmarks=import.meta.env.DEV&&trial?await import('./landmarks04f').then(m=>m.loadLandmarks(original,lifetime.signal))
+  const all=dev.get('phase04f')==='tile11'
+  const trial=(all||dev.get('phase04f')==='v2')&&tileId==='3826-E186000-N2472000'
+  const v2=import.meta.env.DEV&&trial?await import('./landmarks04f').then(m=>m.loadLandmarks(original,lifetime.signal))
     .catch(error=>{console.warn('04F intact tile fallback',error);return undefined}):undefined
+  const expanded=import.meta.env.DEV&&v2&&all?await import('./tile11').then(m=>m.extendTile(v2,original,lifetime.signal,dev.get('visit')))
+    .catch(error=>{console.warn('Tile11 unavailable, keeping V2',error);return undefined}):undefined
+  const landmarks=expanded??v2
+  const tile11=expanded?.tile
   if(landmarks)onCancel.add(landmarks.dispose)
   const geography=landmarks?{...original,height:landmarks.height}:original
   const streamRequested=trial||dev.get('phase04b')==='tile'&&dev.get('phase04c-stream')==='on'
@@ -315,14 +320,14 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     onCancel.delete(landmarks.dispose)
   }
   const scene={
-    landmarks,collisionBuildings:full.buildings,
+    tile11,landmarks,collisionBuildings:full.buildings,
     root,cell,manifest,height,structure,spawn,profile,appearances,living,slice,groves,streaming,chunkTimings:built?.timings,
     get vegetationStats(){return landscape?.vegetationStats},
     phase04b:phase04bScene?{stats:phase04bScene.stats,recipes:phase04bScene.recipes}:undefined,
     facadeFinishes:architecture.facadeFinishes,residential,buildingLod:architecture.stats,
     surfaceAudit,get meadowStats(){return vegetation?.stats},reefStats:reef?.audit,portStats:living.quay?.stats,oceanStats:environment.stats,
     surfaces,
-    cameraObstacles:[terrain,...architecture.blockers],
+    cameraObstacles:[terrain,...architecture.blockers,...(tile11?.obstacles??[])],
     get detailsReady(){return detailsDone},
     /** Builds the deferred visual detail, one part per animation frame, nearest
      *  to the traveller first. `prepare` may compile/upload a part before it is
@@ -380,7 +385,8 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
         for(const chunk of detailRoot.children)if(chunk.visible)
           chunk.userData.setLod?.(camera.position.x,-camera.position.z)
       }
-      landmarks?.update(camera,overview)
+      if(expanded)expanded.update(camera,overview,viewer)
+      else v2?.update(camera,overview)
       environment.update(seconds)
       architecture.update(camera,overview)
       phase04bScene?.update(camera,overview)
