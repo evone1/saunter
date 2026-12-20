@@ -27,6 +27,7 @@
 | Phase 04B 規則層 | `src/scene/phase04b/{types,seed,recipe,index}.ts` | Claude | |
 | Phase 04B 幾何層 | `src/scene/phase04b/{kit,building,temple}.ts` | Codex（自 04C 起接手） | 由 Claude 在 04B 建立；改公開介面（`Kit`、`BuildInput`）需通知 Claude |
 | 離線資料與閘門 | `data-src/phase04/**`、`scripts/phase04/**`、`scripts/phase04b/export-recipes.mjs` | Claude | |
+| Phase 05 導航資料與路線規劃 | `src/navigation/**`、`src/data/navigation/**`、`data-src/phase05/**`、`scripts/phase05/**`、`artifacts/phase05b/**` | Claude | 契約見 `docs/phase-05b-navigation-contract.md`；車輛控制、導航介面與 3D 呈現屬 Codex |
 | GIS 原始資料 | `src/data/geography/*.json`、`public/assets/scenes/**`、DEM | 雙方唯讀 | 只能用 `npm run data:liuqiu` 或 `scene:generate` 重產，且需事先在 TASK_BOARD 取得同意 |
 | Blender、資產打包 | `scripts/build-*-props.py`、`scripts/pack-scene-asset.mjs`、`scripts/prepare-*.py`、`public/assets/models/**` | Codex | 新資產都要過 Asset Gate |
 | 04D 街區模組（例外） | `data-src/phase04d/modules/**`、`scripts/phase04d/build_street_modules.py`、`public/assets/modules/phase04d/**` | Claude | 依 Codex 896e633（2026-12-18）要求「Claude 保有資料、Gate、產線和模組規格，請提供 Gate 合格且含 Anchor 的正式 GLB」。只限這些路徑；其他 Blender 產製與 `public/assets/models/**` 仍屬 Codex。Codex 負責接入建造器，不改模組檔 |

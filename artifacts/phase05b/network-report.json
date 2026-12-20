@@ -1,0 +1,682 @@
+{
+ "$type": "NavNetworkReport",
+ "schemaVersion": 1,
+ "graph": "src/data/navigation/liuqiu-nav-graph.v1.json",
+ "snapshot": "OpenStreetMap via Overpass API, snapshot 2026-12-09",
+ "network": {
+  "ways": 663,
+  "nodes": 1191,
+  "edges": 1415,
+  "km": 90.15,
+  "unnamedKm": 54.93,
+  "waysWithSpeedLimit": 8,
+  "waysWithSurface": 73
+ },
+ "tiles": [
+  {
+   "tileId": "3826-E183000-N2469000",
+   "gridNo": "01",
+   "edges": 58,
+   "walkKm": 3.72,
+   "scooterKm": 3.59,
+   "destinations": 3
+  },
+  {
+   "tileId": "3826-E183000-N2470000",
+   "gridNo": "02",
+   "edges": 101,
+   "walkKm": 4.82,
+   "scooterKm": 3.55,
+   "destinations": 9
+  },
+  {
+   "tileId": "3826-E184000-N2469000",
+   "gridNo": "03",
+   "edges": 52,
+   "walkKm": 4.05,
+   "scooterKm": 3.94,
+   "destinations": 7
+  },
+  {
+   "tileId": "3826-E184000-N2470000",
+   "gridNo": "04",
+   "edges": 137,
+   "walkKm": 9.48,
+   "scooterKm": 8.32,
+   "destinations": 10
+  },
+  {
+   "tileId": "3826-E184000-N2471000",
+   "gridNo": "05",
+   "edges": 144,
+   "walkKm": 10.57,
+   "scooterKm": 8.44,
+   "destinations": 24
+  },
+  {
+   "tileId": "3826-E184000-N2472000",
+   "gridNo": "06",
+   "edges": 52,
+   "walkKm": 3.77,
+   "scooterKm": 3.3,
+   "destinations": 8
+  },
+  {
+   "tileId": "3826-E185000-N2470000",
+   "gridNo": "07",
+   "edges": 99,
+   "walkKm": 6.57,
+   "scooterKm": 6.15,
+   "destinations": 12
+  },
+  {
+   "tileId": "3826-E185000-N2471000",
+   "gridNo": "08",
+   "edges": 194,
+   "walkKm": 11.92,
+   "scooterKm": 10.54,
+   "destinations": 28
+  },
+  {
+   "tileId": "3826-E185000-N2472000",
+   "gridNo": "09",
+   "edges": 156,
+   "walkKm": 11.06,
+   "scooterKm": 8.6,
+   "destinations": 24
+  },
+  {
+   "tileId": "3826-E186000-N2471000",
+   "gridNo": "10",
+   "edges": 71,
+   "walkKm": 5.19,
+   "scooterKm": 3.91,
+   "destinations": 8
+  },
+  {
+   "tileId": "3826-E186000-N2472000",
+   "gridNo": "11",
+   "edges": 351,
+   "walkKm": 17.4,
+   "scooterKm": 15.51,
+   "destinations": 88
+  }
+ ],
+ "borders": {
+  "nodes": 105,
+  "pairs": {
+   "3826-E184000-N2471000 | 3826-E185000-N2471000": 10,
+   "3826-E184000-N2470000 | 3826-E184000-N2471000": 7,
+   "3826-E183000-N2470000 | 3826-E184000-N2470000": 12,
+   "3826-E185000-N2471000 | 3826-E185000-N2472000": 9,
+   "3826-E185000-N2472000 | 3826-E186000-N2472000": 8,
+   "3826-E185000-N2470000 | 3826-E185000-N2471000": 14,
+   "3826-E186000-N2471000 | 3826-E186000-N2472000": 9,
+   "3826-E184000-N2469000 | 3826-E184000-N2470000": 4,
+   "3826-E184000-N2471000 | 3826-E184000-N2472000": 4,
+   "3826-E184000-N2472000 | 3826-E185000-N2472000": 8,
+   "3826-E185000-N2471000 | 3826-E186000-N2471000": 4,
+   "3826-E183000-N2469000 | 3826-E183000-N2470000": 6,
+   "3826-E183000-N2469000 | 3826-E184000-N2469000": 7,
+   "3826-E184000-N2470000 | 3826-E185000-N2470000": 3
+  },
+  "largestLengthDifferenceM": 0.027
+ },
+ "modes": {
+  "walk": {
+   "allowedKm": 88.55,
+   "connectedKm": 88.49,
+   "disconnectedWays": [
+    1556590647
+   ],
+   "oneWayWays": [],
+   "closedWays": [
+    232300689,
+    690060950,
+    1566703939
+   ]
+  },
+  "scooter": {
+   "allowedKm": 75.87,
+   "connectedKm": 75.8,
+   "disconnectedWays": [
+    1556590647
+   ],
+   "oneWayWays": [
+    232300631,
+    774657881,
+    1071238900
+   ]
+  }
+ },
+ "inferredLinks": [
+  {
+   "id": -1,
+   "lengthM": 4.7,
+   "tileId": "3826-E185000-N2472000"
+  },
+  {
+   "id": -2,
+   "lengthM": 4.5,
+   "tileId": "3826-E185000-N2472000"
+  }
+ ],
+ "review": {
+  "gaps": [
+   {
+    "osmNode": 2406568980,
+    "wayId": 232294166,
+    "roadClass": "footway",
+    "otherWayId": 1211216859,
+    "otherClass": "residential",
+    "gapM": 5.9,
+    "detourM": 142,
+    "tileId": "3826-E186000-N2472000"
+   },
+   {
+    "osmNode": 3938771477,
+    "wayId": 390729105,
+    "roadClass": "footway",
+    "otherWayId": 547256728,
+    "otherClass": "footway",
+    "gapM": 2.9,
+    "detourM": 43,
+    "tileId": "3826-E184000-N2471000"
+   },
+   {
+    "osmNode": 7601273185,
+    "wayId": 813753345,
+    "roadClass": "service",
+    "otherWayId": 80635268,
+    "otherClass": "residential",
+    "gapM": 2.6,
+    "detourM": 575,
+    "tileId": "3826-E185000-N2472000"
+   },
+   {
+    "osmNode": 11783421411,
+    "wayId": 1268710200,
+    "roadClass": "steps",
+    "otherWayId": 1356081133,
+    "otherClass": "footway",
+    "gapM": 5.3,
+    "detourM": 154,
+    "tileId": "3826-E183000-N2470000"
+   },
+   {
+    "osmNode": 12548600539,
+    "wayId": 1355895866,
+    "roadClass": "footway",
+    "otherWayId": 232292153,
+    "otherClass": "tertiary",
+    "gapM": 4.8,
+    "detourM": 35,
+    "tileId": "3826-E185000-N2472000"
+   }
+  ],
+  "crossings": [
+   {
+    "ways": [
+     1071238906,
+     1071238907
+    ],
+    "classes": [
+     "track",
+     "unclassified"
+    ],
+    "sameLevel": false,
+    "tileId": "3826-E184000-N2469000"
+   }
+  ],
+  "roadsThroughBuildings": [
+   {
+    "wayId": 1187625596,
+    "buildingId": 1187625595,
+    "roadClass": "pedestrian",
+    "scooter": false,
+    "tileId": "3826-E185000-N2471000",
+    "lengthM": 20
+   },
+   {
+    "wayId": 1211216878,
+    "buildingId": 675802277,
+    "roadClass": "pedestrian",
+    "scooter": false,
+    "tileId": "3826-E185000-N2472000",
+    "lengthM": 19
+   },
+   {
+    "wayId": 1187625611,
+    "buildingId": 675806791,
+    "roadClass": "pedestrian",
+    "scooter": false,
+    "tileId": "3826-E185000-N2471000",
+    "lengthM": 17.5
+   },
+   {
+    "wayId": 1268712094,
+    "buildingId": 1268712092,
+    "roadClass": "pedestrian",
+    "scooter": false,
+    "tileId": "3826-E185000-N2471000",
+    "lengthM": 17
+   },
+   {
+    "wayId": 1211216878,
+    "buildingId": 675802275,
+    "roadClass": "pedestrian",
+    "scooter": false,
+    "tileId": "3826-E185000-N2472000",
+    "lengthM": 16.5
+   },
+   {
+    "wayId": 1187517203,
+    "buildingId": 675806809,
+    "roadClass": "pedestrian",
+    "scooter": false,
+    "tileId": "3826-E185000-N2470000",
+    "lengthM": 16
+   },
+   {
+    "wayId": 1268710179,
+    "buildingId": 1268710180,
+    "roadClass": "footway",
+    "scooter": false,
+    "tileId": "3826-E183000-N2470000",
+    "lengthM": 12
+   },
+   {
+    "wayId": 1211216878,
+    "buildingId": 1211216877,
+    "roadClass": "pedestrian",
+    "scooter": false,
+    "tileId": "3826-E185000-N2472000",
+    "lengthM": 9.5
+   },
+   {
+    "wayId": 1187625602,
+    "buildingId": 1187625609,
+    "roadClass": "footway",
+    "scooter": false,
+    "tileId": "3826-E185000-N2471000",
+    "lengthM": 8
+   },
+   {
+    "wayId": 1211295541,
+    "buildingId": 1211295540,
+    "roadClass": "pedestrian",
+    "scooter": false,
+    "tileId": "3826-E185000-N2471000",
+    "lengthM": 7.5
+   },
+   {
+    "wayId": 1187625600,
+    "buildingId": 1187625609,
+    "roadClass": "footway",
+    "scooter": false,
+    "tileId": "3826-E185000-N2471000",
+    "lengthM": 7
+   },
+   {
+    "wayId": 1187625601,
+    "buildingId": 1187625609,
+    "roadClass": "steps",
+    "scooter": false,
+    "tileId": "3826-E185000-N2471000",
+    "lengthM": 7
+   },
+   {
+    "wayId": 1187710066,
+    "buildingId": 1187633350,
+    "roadClass": "pedestrian",
+    "scooter": false,
+    "tileId": "3826-E184000-N2469000",
+    "lengthM": 6
+   },
+   {
+    "wayId": 1356081133,
+    "buildingId": 1268710202,
+    "roadClass": "footway",
+    "scooter": false,
+    "tileId": "3826-E183000-N2470000",
+    "lengthM": 4.5
+   },
+   {
+    "wayId": 1211216879,
+    "buildingId": 1211216877,
+    "roadClass": "footway",
+    "scooter": false,
+    "tileId": "3826-E185000-N2472000",
+    "lengthM": 4.5
+   },
+   {
+    "wayId": 1187625611,
+    "buildingId": 1187625612,
+    "roadClass": "pedestrian",
+    "scooter": false,
+    "tileId": "3826-E185000-N2471000",
+    "lengthM": 3
+   },
+   {
+    "wayId": 1187625611,
+    "buildingId": 1187625613,
+    "roadClass": "pedestrian",
+    "scooter": false,
+    "tileId": "3826-E185000-N2471000",
+    "lengthM": 3
+   },
+   {
+    "wayId": 1187625603,
+    "buildingId": 1187625609,
+    "roadClass": "track",
+    "scooter": true,
+    "tileId": "3826-E185000-N2471000",
+    "lengthM": 1.5
+   },
+   {
+    "wayId": 232300700,
+    "buildingId": 1211555068,
+    "roadClass": "residential",
+    "scooter": true,
+    "tileId": "3826-E185000-N2472000",
+    "lengthM": 1.5
+   }
+  ]
+ },
+ "destinations": {
+  "total": 221,
+  "fartherThan50mFromRoad": [
+   {
+    "id": "osm:node:3762409084",
+    "tileId": "3826-E183000-N2469000",
+    "walk": {
+     "routeM": 4991,
+     "offRoadM": 50.2
+    },
+    "scooter": {
+     "routeM": 5251,
+     "offRoadM": 50.2
+    }
+   },
+   {
+    "id": "osm:node:4362232289",
+    "tileId": "3826-E185000-N2472000",
+    "walk": {
+     "routeM": 1898,
+     "offRoadM": 69.1
+    },
+    "scooter": {
+     "routeM": 2110,
+     "offRoadM": 69.1
+    }
+   }
+  ],
+  "scooterNeedsWalk": [
+   {
+    "id": "port",
+    "tileId": "3826-E186000-N2472000",
+    "walk": {
+     "routeM": 0,
+     "offRoadM": 0
+    },
+    "scooter": {
+     "routeM": 58,
+     "offRoadM": 0,
+     "walkLegM": 33
+    }
+   },
+   {
+    "id": "forest",
+    "tileId": "3826-E184000-N2471000",
+    "walk": {
+     "routeM": 3440,
+     "offRoadM": 14.3
+    },
+    "scooter": {
+     "routeM": 3137,
+     "offRoadM": 14.3,
+     "walkLegM": 172
+    }
+   },
+   {
+    "id": "osm:node:11027925690",
+    "tileId": "3826-E185000-N2471000",
+    "walk": {
+     "routeM": 2490,
+     "offRoadM": 2.5
+    },
+    "scooter": {
+     "routeM": 2514,
+     "offRoadM": 2.5,
+     "walkLegM": 38
+    }
+   },
+   {
+    "id": "osm:node:11278751372",
+    "tileId": "3826-E184000-N2471000",
+    "walk": {
+     "routeM": 3288,
+     "offRoadM": 16.2
+    },
+    "scooter": {
+     "routeM": 3197,
+     "offRoadM": 16.2,
+     "walkLegM": 107
+    }
+   },
+   {
+    "id": "osm:node:11783421176",
+    "tileId": "3826-E183000-N2470000",
+    "walk": {
+     "routeM": 4364,
+     "offRoadM": 0.3
+    },
+    "scooter": {
+     "routeM": 4518,
+     "offRoadM": 0.3,
+     "walkLegM": 101
+    }
+   },
+   {
+    "id": "osm:node:11783421195",
+    "tileId": "3826-E183000-N2470000",
+    "walk": {
+     "routeM": 4287,
+     "offRoadM": 2.1
+    },
+    "scooter": {
+     "routeM": 4518,
+     "offRoadM": 2.1,
+     "walkLegM": 216
+    }
+   },
+   {
+    "id": "osm:node:11783421224",
+    "tileId": "3826-E183000-N2470000",
+    "walk": {
+     "routeM": 4216,
+     "offRoadM": 1.3
+    },
+    "scooter": {
+     "routeM": 3792,
+     "offRoadM": 1.3,
+     "walkLegM": 313
+    }
+   },
+   {
+    "id": "osm:node:11783421244",
+    "tileId": "3826-E183000-N2470000",
+    "walk": {
+     "routeM": 4087,
+     "offRoadM": 0.6
+    },
+    "scooter": {
+     "routeM": 3792,
+     "offRoadM": 0.6,
+     "walkLegM": 184
+    }
+   },
+   {
+    "id": "osm:node:14356152101",
+    "tileId": "3826-E186000-N2472000",
+    "walk": {
+     "routeM": 0,
+     "offRoadM": 6.9
+    },
+    "scooter": {
+     "routeM": 58,
+     "offRoadM": 6.9,
+     "walkLegM": 33
+    }
+   },
+   {
+    "id": "osm:node:2406618897",
+    "tileId": "3826-E186000-N2471000",
+    "walk": {
+     "routeM": 1179,
+     "offRoadM": 8.4
+    },
+    "scooter": {
+     "routeM": 1146,
+     "offRoadM": 8.4,
+     "walkLegM": 58
+    }
+   },
+   {
+    "id": "osm:node:2406736027",
+    "tileId": "3826-E185000-N2472000",
+    "walk": {
+     "routeM": 1629,
+     "offRoadM": 1.5
+    },
+    "scooter": {
+     "routeM": 1581,
+     "offRoadM": 1.5,
+     "walkLegM": 32
+    }
+   },
+   {
+    "id": "osm:node:2406736044",
+    "tileId": "3826-E186000-N2472000",
+    "walk": {
+     "routeM": 762,
+     "offRoadM": 16.3
+    },
+    "scooter": {
+     "routeM": 715,
+     "offRoadM": 16.3,
+     "walkLegM": 31
+    }
+   },
+   {
+    "id": "osm:node:2406736306",
+    "tileId": "3826-E184000-N2471000",
+    "walk": {
+     "routeM": 2937,
+     "offRoadM": 9.1
+    },
+    "scooter": {
+     "routeM": 3093,
+     "offRoadM": 9.1,
+     "walkLegM": 49
+    }
+   },
+   {
+    "id": "osm:node:2406822526",
+    "tileId": "3826-E185000-N2471000",
+    "walk": {
+     "routeM": 2564,
+     "offRoadM": 6.3
+    },
+    "scooter": {
+     "routeM": 2804,
+     "offRoadM": 6.3,
+     "walkLegM": 83
+    }
+   },
+   {
+    "id": "osm:node:5621052624",
+    "tileId": "3826-E186000-N2471000",
+    "walk": {
+     "routeM": 1162,
+     "offRoadM": 1
+    },
+    "scooter": {
+     "routeM": 1146,
+     "offRoadM": 1,
+     "walkLegM": 41
+    }
+   },
+   {
+    "id": "osm:node:5954863464",
+    "tileId": "3826-E184000-N2469000",
+    "walk": {
+     "routeM": 4563,
+     "offRoadM": 0
+    },
+    "scooter": {
+     "routeM": 4598,
+     "offRoadM": 0,
+     "walkLegM": 28
+    }
+   },
+   {
+    "id": "osm:node:6316408761",
+    "tileId": "3826-E185000-N2472000",
+    "walk": {
+     "routeM": 1502,
+     "offRoadM": 6.6
+    },
+    "scooter": {
+     "routeM": 1424,
+     "offRoadM": 6.6,
+     "walkLegM": 62
+    }
+   },
+   {
+    "id": "osm:node:6910681033",
+    "tileId": "3826-E186000-N2471000",
+    "walk": {
+     "routeM": 1179,
+     "offRoadM": 20.7
+    },
+    "scooter": {
+     "routeM": 1146,
+     "offRoadM": 20.7,
+     "walkLegM": 58
+    }
+   },
+   {
+    "id": "osm:node:7669834585",
+    "tileId": "3826-E186000-N2471000",
+    "walk": {
+     "routeM": 3174,
+     "offRoadM": 15.6
+    },
+    "scooter": {
+     "routeM": 2842,
+     "offRoadM": 15.6,
+     "walkLegM": 405
+    }
+   },
+   {
+    "id": "osm:way:1268710199",
+    "tileId": "3826-E183000-N2470000",
+    "walk": {
+     "routeM": 4512,
+     "offRoadM": 3
+    },
+    "scooter": {
+     "routeM": 4560,
+     "offRoadM": 3,
+     "walkLegM": 207
+    }
+   }
+  ],
+  "tile11": {
+   "total": 88,
+   "farthestFromRoadM": 30.9
+  }
+ },
+ "problems": []
+}

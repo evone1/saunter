@@ -47,6 +47,14 @@
 | 04D-2d | U-12 第二次審查紀錄（幾何通過、狀態維持 `review`）；面數估算口徑更正；使用者截圖的資料端位置診斷（推估為 `osm:way:685714323` 一帶，不是示範區城隍廟）；資料與 recipe 能力矩陣；候選資料來源與授權；通用街區語意方案；真實程度分級（[文件](phase-04d-2-u12-review-and-site-gap.md)）。不改執行期、GIS、Core、契約、生成器 | Claude | 完成，等人工確認截圖位置與 Codex 回覆 Q11–Q17 | 04D-2c | `docs/phase-04d-*.md`、`artifacts/phase04d/04d-2/u12/review-round2.json` | — | `claude/phase04d-2-u12-review` |
 | 04C-G5 | 04C 遺留：遮罩直條 L5 實測 0.375 vs checkVector 0.3646（差 0.0104），對照編碼前後 alpha | Claude | 待辦 | 04C-G4 | `scripts/phase04c/final_assets.py`、遮罩 v3 紀錄 | — | `claude/phase04d` |
 
+## 1e. Phase 05 交通工具與智慧導航
+
+| ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
+|---|---|---|---|---|---|---|---|
+| 05A | 車輛控制與前端執行期（使用者指派） | Codex | 待 Codex 登記內容 | — | `src/scene/`、`SceneCanvas.vue` 等，由 Codex 登記 | — | — |
+| 05B | 道路網路、路線規劃、轉彎指令、偏離重新規劃與驗證（[說明](phase-05b-navigation.md)、[契約](phase-05b-navigation-contract.md)）。**不改執行期** | Claude | 審查中：38／38 測試通過，契約待 Codex 回覆 N1–N5 | — | `src/navigation/`、`src/data/navigation/`、`data-src/phase05/`、`scripts/phase05/`、`artifacts/phase05b/` | — | `claude/phase05b-navigation`／`claude-05b` |
+| 05-I | 導航接入車輛與介面，白沙港埠實測 | Codex（執行期）、Claude（資料修正） | 待 05A、05B 契約確認 | 05A、05B | — | — | — |
+
 ## 1c. 獨立功能
 
 | ID | 任務 | 擁有者 | 狀態 | 相依 | 預計修改 | 鎖定 | 分支／Worktree |
