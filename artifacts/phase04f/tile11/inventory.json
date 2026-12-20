@@ -9,14 +9,14 @@
   "units": 82,
   "poiStatus": {
    "accepted": 2,
-   "review": 46,
-   "building": 39,
+   "review": 57,
+   "building": 28,
    "ready": 1
   },
   "unitStatus": {
    "accepted": 2,
-   "review": 41,
-   "building": 38,
+   "review": 51,
+   "building": 28,
    "ready": 1
   },
   "levels": {
@@ -50,7 +50,7 @@
     "units": 50,
     "pois": 53,
     "points": 92,
-    "built": 11
+    "built": 21
    }
   }
  },
@@ -1538,6 +1538,342 @@
    "note": ""
   },
   {
+   "unit": "node-14351260301",
+   "pois": [
+    {
+     "id": "osm:node:14351260301",
+     "name": "Summer Seafood Restaurant",
+     "kind": "food",
+     "local": [
+      296,
+      508.3
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 828728313,
+      "areaM2": 49
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-14351260301"
+   ],
+   "note": ""
+  },
+  {
+   "unit": "node-4362726792",
+   "pois": [
+    {
+     "id": "osm:node:4362726792",
+     "name": "大眾小吃",
+     "kind": "food",
+     "local": [
+      492.3,
+      404.1
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 685724481,
+      "areaM2": 167
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-4362726792"
+   ],
+   "note": ""
+  },
+  {
+   "unit": "node-6317277382",
+   "pois": [
+    {
+     "id": "osm:node:6317277382",
+     "name": "夏味鮮",
+     "kind": "food",
+     "local": [
+      245.4,
+      732.9
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 701956332,
+      "areaM2": 80
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317277382"
+   ],
+   "note": ""
+  },
+  {
+   "unit": "node-6320091954",
+   "pois": [
+    {
+     "id": "osm:node:6320091954",
+     "name": "達欣餐廳",
+     "kind": "food",
+     "local": [
+      31.6,
+      295
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 1418743968,
+      "areaM2": 162
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6320091954"
+   ],
+   "note": ""
+  },
+  {
+   "unit": "node-7660420386",
+   "pois": [
+    {
+     "id": "osm:node:7660420386",
+     "name": "春子麵食館",
+     "kind": "food",
+     "local": [
+      814.2,
+      436.6
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 680988964,
+      "areaM2": 116
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-7660420386"
+   ],
+   "note": ""
+  },
+  {
+   "unit": "node-7896209485",
+   "pois": [
+    {
+     "id": "osm:node:7896209485",
+     "name": "肆不惑",
+     "kind": "food",
+     "local": [
+      702,
+      318.9
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 685714335,
+      "areaM2": 79
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-7896209485"
+   ],
+   "note": ""
+  },
+  {
+   "unit": "way-1211216869",
+   "pois": [
+    {
+     "id": "osm:way:1211216869",
+     "name": "緣‧素食鹹酥雞",
+     "kind": "food",
+     "local": [
+      651.4,
+      506.6
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 1211216869,
+      "areaM2": 6
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-way-1211216869"
+   ],
+   "note": ""
+  },
+  {
+   "unit": "zhou-taitai",
+   "pois": [
+    {
+     "id": "osm:node:5283600323",
+     "name": "粥太太養生蔬食",
+     "kind": "food",
+     "local": [
+      184.6,
+      520.8
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 1211216875,
+      "areaM2": 143
+     }
+    },
+    {
+     "id": "osm:way:1211216875",
+     "name": "粥太太養生蔬食",
+     "kind": "food",
+     "local": [
+      186.5,
+      519.9
+     ],
+     "footprint": {
+      "relation": "same-object",
+      "id": 1211216875,
+      "areaM2": 143
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-zhou-taitai"
+   ],
+   "note": ""
+  },
+  {
+   "unit": "node-6821273694",
+   "pois": [
+    {
+     "id": "osm:node:6821273694",
+     "name": "水晶渡假民宿",
+     "kind": "lodging",
+     "local": [
+      454.7,
+      744.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 35.8,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6821273694"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6821273696",
+   "pois": [
+    {
+     "id": "osm:node:6821273696",
+     "name": "海豚灣民宿",
+     "kind": "lodging",
+     "local": [
+      469.8,
+      734.1
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 29.2,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6821273696"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
    "unit": "bailonggong-hotel",
    "pois": [
     {
@@ -1612,342 +1948,6 @@
     "p04f-t11-su-inn"
    ],
    "note": "t19 可看到屋頂的蘇宅招牌，本體多被前排遮住；確認立面後升為 B 級，確認前先做 C 級"
-  },
-  {
-   "unit": "node-14351260301",
-   "pois": [
-    {
-     "id": "osm:node:14351260301",
-     "name": "Summer Seafood Restaurant",
-     "kind": "food",
-     "local": [
-      296,
-      508.3
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 828728313,
-      "areaM2": 49
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-14351260301"
-   ],
-   "note": ""
-  },
-  {
-   "unit": "node-4362726792",
-   "pois": [
-    {
-     "id": "osm:node:4362726792",
-     "name": "大眾小吃",
-     "kind": "food",
-     "local": [
-      492.3,
-      404.1
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 685724481,
-      "areaM2": 167
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-4362726792"
-   ],
-   "note": ""
-  },
-  {
-   "unit": "node-6317277382",
-   "pois": [
-    {
-     "id": "osm:node:6317277382",
-     "name": "夏味鮮",
-     "kind": "food",
-     "local": [
-      245.4,
-      732.9
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 701956332,
-      "areaM2": 80
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6317277382"
-   ],
-   "note": ""
-  },
-  {
-   "unit": "node-6320091954",
-   "pois": [
-    {
-     "id": "osm:node:6320091954",
-     "name": "達欣餐廳",
-     "kind": "food",
-     "local": [
-      31.6,
-      295
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 1418743968,
-      "areaM2": 162
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6320091954"
-   ],
-   "note": ""
-  },
-  {
-   "unit": "node-7660420386",
-   "pois": [
-    {
-     "id": "osm:node:7660420386",
-     "name": "春子麵食館",
-     "kind": "food",
-     "local": [
-      814.2,
-      436.6
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 680988964,
-      "areaM2": 116
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-7660420386"
-   ],
-   "note": ""
-  },
-  {
-   "unit": "node-7896209485",
-   "pois": [
-    {
-     "id": "osm:node:7896209485",
-     "name": "肆不惑",
-     "kind": "food",
-     "local": [
-      702,
-      318.9
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 685714335,
-      "areaM2": 79
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-7896209485"
-   ],
-   "note": ""
-  },
-  {
-   "unit": "way-1211216869",
-   "pois": [
-    {
-     "id": "osm:way:1211216869",
-     "name": "緣‧素食鹹酥雞",
-     "kind": "food",
-     "local": [
-      651.4,
-      506.6
-     ],
-     "footprint": {
-      "relation": "same-object",
-      "id": 1211216869,
-      "areaM2": 6
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-way-1211216869"
-   ],
-   "note": ""
-  },
-  {
-   "unit": "zhou-taitai",
-   "pois": [
-    {
-     "id": "osm:node:5283600323",
-     "name": "粥太太養生蔬食",
-     "kind": "food",
-     "local": [
-      184.6,
-      520.8
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 1211216875,
-      "areaM2": 143
-     }
-    },
-    {
-     "id": "osm:way:1211216875",
-     "name": "粥太太養生蔬食",
-     "kind": "food",
-     "local": [
-      186.5,
-      519.9
-     ],
-     "footprint": {
-      "relation": "same-object",
-      "id": 1211216875,
-      "areaM2": 143
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-zhou-taitai"
-   ],
-   "note": ""
-  },
-  {
-   "unit": "node-6821273694",
-   "pois": [
-    {
-     "id": "osm:node:6821273694",
-     "name": "水晶渡假民宿",
-     "kind": "lodging",
-     "local": [
-      454.7,
-      744.8
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 35.8,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "lodging",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6821273694"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-6821273696",
-   "pois": [
-    {
-     "id": "osm:node:6821273696",
-     "name": "海豚灣民宿",
-     "kind": "lodging",
-     "local": [
-      469.8,
-      734.1
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 29.2,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "lodging",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6821273696"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
    "unit": "node-6821286243",

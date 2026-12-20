@@ -1,0 +1,35 @@
+{
+ "unit": "zhou-taitai",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-zhou-taitai",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-zhou-taitai-lod0.glb",
+     "bytes": 221552,
+     "sha256": "d73c519cb0064280a66f917383229ca05d3fa7c9ecb9d5ee025974a98a2ec6df",
+     "triangles": 1330,
+     "draws": 2
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-zhou-taitai-lod1.glb",
+     "bytes": 17996,
+     "sha256": "9316207755a4305b1239e943d49d316c0161080132e2e938b4ac83d5aec0c67c",
+     "triangles": 108,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    0.047,
+    -7.875,
+    -0.4
+   ],
+   "boundsM": [
+    9.496,
+    9.62,
+    17.769
+   ]
+  }
+ ]
+}
