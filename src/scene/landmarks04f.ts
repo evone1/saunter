@@ -40,6 +40,7 @@ export async function loadLandmarks(geo:Geography,signal:AbortSignal){
     if(disposed)return
     disposed=true
     root.removeFromParent()
+    root.traverse(o=>{if(o instanceof T.InstancedMesh)o.dispose()})
     geometries.forEach(g=>g.dispose())
     materials.forEach(m=>m.dispose())
     textures.forEach(t=>{t.dispose();t.source.data?.close?.()})
@@ -96,10 +97,50 @@ export async function loadLandmarks(geo:Geography,signal:AbortSignal){
   const error=(await Promise.allSettled(jobs)).find(r=>r.status==='rejected')
   if(error||signal.aborted){dispose();throw error?.reason??signal.reason}
   const base=geo.height
+  // Regional inference only. Join the mapped flights at their authored end
+  // landings. Both rendering and contact use the same stepped surface.
+  const lower=stairs[0].line!, upper=stairs[1].line!
+  const lead=[23.1,16.5]
+  const joins=[
+    {line:[lead,lower[0]],lo:base(...world(lead[0],lead[1])),hi:8.7,start:0,end:1.18},
+    {line:[lower[1],upper[0]],lo:19.2,hi:20.98,start:.68,end:.68},
+  ].map(j=>{
+    const [[x,f],[u,v]]=j.line,len=Math.hypot(u-x,v-f)
+    const count=Math.max(1,Math.ceil(Math.abs(j.hi-j.lo)/.18))
+    const run=(len-j.start-j.end)/count
+    const rise=(j.hi-j.lo)/count
+    return {...j,len,run,rise,count}
+  })
+  const slab=new T.BoxGeometry(1.7,1.45,1)
+  const stone=new T.MeshStandardMaterial({color:0xaba59b,roughness:.94})
+  geometries.add(slab);materials.add(stone)
+  const steps=new T.InstancedMesh(slab,stone,joins.reduce((n,j)=>n+j.count,0))
+  steps.name='Side stairs (regional-inference)'
+  steps.receiveShadow=true
+  let idx=0
+  for(const j of joins){
+    const [[x,f],[u,v]]=j.line
+    const [a,b]=world(x,f),[c,d]=world(u,v)
+    for(let i=0;i<j.count;i++){
+      const t=(j.start+j.run*(i+.5))/j.len
+      const matrix=new T.Matrix4().makeRotationY(Math.atan2(c-a,b-d))
+      matrix.scale(new T.Vector3(1,1,j.run))
+      matrix.setPosition(a+(c-a)*t,j.lo+j.rise*(i+1)-.725,-b-(d-b)*t)
+      steps.setMatrixAt(idx++,matrix)
+    }
+  }
+  root.add(steps)
+  function joinHeight(x:number,f:number,width:number){
+    for(const j of joins){
+      const a=along(x,f,j.line)
+      if(a.side<=width&&a.dist>=j.start&&a.dist<=j.len-j.end)
+        return j.lo+j.rise*Math.min(j.count,1+Math.floor((a.dist-j.start)/j.run))
+    }
+  }
   function clear(p:number[]){
     if(!close(p[0],p[1]))return false
     const [x,f]=frame(p[0],p[1])
-    return proposal.clearance.some(b=>offset(x,f,b)===0)
+    return joinHeight(x,f,1.3)!==undefined||proposal.clearance.some(b=>offset(x,f,b)===0)
   }
   function height(e:number,n:number){
     let h=base(e,n)
@@ -112,12 +153,15 @@ export async function loadLandmarks(geo:Geography,signal:AbortSignal){
       const target=a?T.MathUtils.lerp(p.heightsM![0],p.heightsM![1],a.t):p.heightM!
       if(!p.cutOnly||target<h)h=T.MathUtils.lerp(h,target,1-T.MathUtils.smoothstep(distance,0,p.blendM))
     }
-    return h
+    const cap=joinHeight(x,f,1.2)
+    return cap===undefined?h:Math.min(h,cap-.34)
   }
   // Collision profiles use V2's authored stair heights, not the lower terrain cuts.
   function floor(e:number,n:number){
     if(!close(e,n))return
     const [x,f]=frame(e,n)
+    const contact=joinHeight(x,f,.85)
+    if(contact!==undefined)return contact
     for(const [i,p] of stairs.entries()){
       const {dist,len,side}=along(x,f,p.line!)
       if(side>1.2||dist< -1.2||dist>len+1.2)continue

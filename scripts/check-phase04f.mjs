@@ -39,9 +39,17 @@ try{
   const active=!['base','failure'].includes(mode)
   assert.equal(!!data.start.levels,active)
   assert(data.start.ownership.every(([,b,c,d])=>b===!active&&c===!active&&d))
+  if(active){
+    data.links=await call(()=>[[23.1,16.5,22.7,13],[19.5,-14.5,24.8,-19.8]].map(([x,f,u,v])=>
+      Array.from({length:81},(_,i)=>{
+        const p=gen.landmarks.world(x+(u-x)*i/80,f+(v-f)*i/80)
+        return [gen.landmarks.walk(...p),sc.gridBlockReason(p)]
+      })))
+    save()
+  }
   await capture('arrival')
   if(active){
-    const routes=mode==='rock'?[[205,1046,219,1067,4200]]:[[-1.775,27,-1.775,15,7600],[.7,26,.7,14,6900],[22.7,13,19.5,-14.5,17200],[24.8,-19.8,23.9,-33.7,9300]]
+    const routes=mode==='rock'?[[205,1046,219,1067,4200]]:[[-1.775,27,-1.775,15,7600],[.7,26,.7,14,6900],[23.1,16.5,19.5,-14.5,18000],[19.5,-14.5,24.8,-19.8,4450],[24.8,-19.8,23.9,-33.7,9300]]
     data.routes=[]
     for(const [i,path] of routes.entries()){
       const placed=await call(([x,n,u,v],rock)=>{
