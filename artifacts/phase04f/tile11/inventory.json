@@ -9,14 +9,14 @@
   "units": 82,
   "poiStatus": {
    "accepted": 2,
-   "review": 67,
-   "building": 18,
+   "review": 77,
+   "building": 8,
    "ready": 1
   },
   "unitStatus": {
    "accepted": 2,
-   "review": 61,
-   "building": 18,
+   "review": 71,
+   "building": 8,
    "ready": 1
   },
   "levels": {
@@ -50,7 +50,7 @@
     "units": 50,
     "pois": 53,
     "points": 92,
-    "built": 31
+    "built": 41
    }
   }
  },
@@ -1912,6 +1912,70 @@
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
+   "unit": "node-6821286243",
+   "pois": [
+    {
+     "id": "osm:node:6821286243",
+     "name": "琉球好民宿",
+     "kind": "lodging",
+     "local": [
+      392.3,
+      813
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 727904412,
+      "areaM2": 77
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6821286243"
+   ],
+   "note": ""
+  },
+  {
+   "unit": "node-4364163291",
+   "pois": [
+    {
+     "id": "osm:node:4364163291",
+     "name": "王老師手工麻花卷",
+     "kind": "shop",
+     "local": [
+      939.2,
+      307.6
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 683596197,
+      "areaM2": 34
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-4364163291"
+   ],
+   "note": ""
+  },
+  {
    "unit": "node-10777496102",
    "pois": [
     {
@@ -2143,6 +2207,138 @@
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
+   "unit": "node-4362299289",
+   "pois": [
+    {
+     "id": "osm:node:4362299289",
+     "name": "阿對麵店",
+     "kind": "food",
+     "local": [
+      242.3,
+      702.1
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 10.3,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-4362299289"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6315733074",
+   "pois": [
+    {
+     "id": "osm:node:6315733074",
+     "name": "介玉嬤早餐",
+     "kind": "food",
+     "local": [
+      337.1,
+      775
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 37.2,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6315733074"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6315733078",
+   "pois": [
+    {
+     "id": "osm:node:6315733078",
+     "name": "小籠包",
+     "kind": "food",
+     "local": [
+      374.8,
+      724.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 46.9,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6315733078"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6320091958",
+   "pois": [
+    {
+     "id": "osm:node:6320091958",
+     "name": "回琉麵館",
+     "kind": "food",
+     "local": [
+      413,
+      736
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 49.6,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6320091958"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
    "unit": "node-10777512732",
    "pois": [
     {
@@ -2209,6 +2405,138 @@
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
+   "unit": "node-4364162904",
+   "pois": [
+    {
+     "id": "osm:node:4364162904",
+     "name": "鄭記琉球香腸",
+     "kind": "shop",
+     "local": [
+      290.4,
+      607.2
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 8.9,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-4364162904"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-5287611204",
+   "pois": [
+    {
+     "id": "osm:node:5287611204",
+     "name": "Liuchiu Fun",
+     "kind": "shop",
+     "local": [
+      348.5,
+      784.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 23.7,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-5287611204"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6318548373",
+   "pois": [
+    {
+     "id": "osm:node:6318548373",
+     "name": "琉球鄉農會超市",
+     "kind": "shop",
+     "local": [
+      115.1,
+      507
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 5.1,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6318548373"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-6861080700",
+   "pois": [
+    {
+     "id": "osm:node:6861080700",
+     "name": "秀記香腸店",
+     "kind": "shop",
+     "local": [
+      284.8,
+      773.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 17.2,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6861080700"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
    "unit": "su-inn",
    "pois": [
     {
@@ -2245,70 +2573,6 @@
     "p04f-t11-su-inn"
    ],
    "note": "t19 可看到屋頂的蘇宅招牌，本體多被前排遮住；確認立面後升為 B 級，確認前先做 C 級"
-  },
-  {
-   "unit": "node-6821286243",
-   "pois": [
-    {
-     "id": "osm:node:6821286243",
-     "name": "琉球好民宿",
-     "kind": "lodging",
-     "local": [
-      392.3,
-      813
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 727904412,
-      "areaM2": 77
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "lodging",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6821286243"
-   ],
-   "note": ""
-  },
-  {
-   "unit": "node-4364163291",
-   "pois": [
-    {
-     "id": "osm:node:4364163291",
-     "name": "王老師手工麻花卷",
-     "kind": "shop",
-     "local": [
-      939.2,
-      307.6
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 683596197,
-      "areaM2": 34
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "shop",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-4364163291"
-   ],
-   "note": ""
   },
   {
    "unit": "node-6315733081",
@@ -2375,105 +2639,6 @@
    "note": ""
   },
   {
-   "unit": "node-4362299289",
-   "pois": [
-    {
-     "id": "osm:node:4362299289",
-     "name": "阿對麵店",
-     "kind": "food",
-     "local": [
-      242.3,
-      702.1
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 10.3,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-4362299289"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-6315733074",
-   "pois": [
-    {
-     "id": "osm:node:6315733074",
-     "name": "介玉嬤早餐",
-     "kind": "food",
-     "local": [
-      337.1,
-      775
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 37.2,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6315733074"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-6315733078",
-   "pois": [
-    {
-     "id": "osm:node:6315733078",
-     "name": "小籠包",
-     "kind": "food",
-     "local": [
-      374.8,
-      724.8
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 46.9,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6315733078"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
    "unit": "node-6317277993",
    "pois": [
     {
@@ -2503,39 +2668,6 @@
    "status": "building",
    "assets": [
     "p04f-t11-node-6317277993"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-6320091958",
-   "pois": [
-    {
-     "id": "osm:node:6320091958",
-     "name": "回琉麵館",
-     "kind": "food",
-     "local": [
-      413,
-      736
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 49.6,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6320091958"
    ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2602,138 +2734,6 @@
    "status": "building",
    "assets": [
     "p04f-t11-node-7899135685"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-4364162904",
-   "pois": [
-    {
-     "id": "osm:node:4364162904",
-     "name": "鄭記琉球香腸",
-     "kind": "shop",
-     "local": [
-      290.4,
-      607.2
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 8.9,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "shop",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-4364162904"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-5287611204",
-   "pois": [
-    {
-     "id": "osm:node:5287611204",
-     "name": "Liuchiu Fun",
-     "kind": "shop",
-     "local": [
-      348.5,
-      784.3
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 23.7,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "shop",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-5287611204"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-6318548373",
-   "pois": [
-    {
-     "id": "osm:node:6318548373",
-     "name": "琉球鄉農會超市",
-     "kind": "shop",
-     "local": [
-      115.1,
-      507
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 5.1,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "shop",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6318548373"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-6861080700",
-   "pois": [
-    {
-     "id": "osm:node:6861080700",
-     "name": "秀記香腸店",
-     "kind": "shop",
-     "local": [
-      284.8,
-      773.8
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 17.2,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "shop",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6861080700"
    ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },

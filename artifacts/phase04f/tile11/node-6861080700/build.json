@@ -1,0 +1,35 @@
+{
+ "unit": "node-6861080700",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-node-6861080700",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-node-6861080700-lod0.glb",
+     "bytes": 152664,
+     "sha256": "5aa0609d69655ca8c1061b2ce3836320713a04ee917b1e3428668b2890444b3b",
+     "triangles": 508,
+     "draws": 2
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-node-6861080700-lod1.glb",
+     "bytes": 13688,
+     "sha256": "086cfe8754fb72d72d41796e371d64dac27f8e0cf2824d8e4bf17f152c39fea8",
+     "triangles": 58,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    -0.12,
+    -1.785,
+    -0.4
+   ],
+   "boundsM": [
+    3.72,
+    9.1,
+    5.59
+   ]
+  }
+ ]
+}
