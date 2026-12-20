@@ -1,0 +1,94 @@
+{
+  "$type": "Tile11Unit",
+  "schemaVersion": 1,
+  "unit": "seven-eleven-west",
+  "owner": "copilot",
+  "level": "C",
+  "status": "review",
+  "photos": [],
+  "frame": {
+    "position": [
+      7.5,
+      305.6
+    ],
+    "heightM": 18.47,
+    "bearingDeg": 39.1
+  },
+  "replacesBuildings": [
+    1211295552
+  ],
+  "basic": {
+    "kind": "shop",
+    "ring": [
+      [
+        9.66,
+        0
+      ],
+      [
+        -9.66,
+        0
+      ],
+      [
+        -1.14,
+        -10.49
+      ],
+      [
+        9.6,
+        -10.49
+      ]
+    ],
+    "party": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "floors": 2,
+    "groundFloorM": 3.6,
+    "floorM": 3.1,
+    "foundationM": 0.44,
+    "groundAboveM": 0.84,
+    "wall": "offwhite",
+    "awning": "awningsand",
+    "style": 1,
+    "seed": 13481
+  },
+  "measures": {
+    "outline": {
+      "evidence": "gis",
+      "building": 1211295552
+    },
+    "facing": {
+      "evidence": "data-inferred",
+      "note": "side nearest to a road"
+    },
+    "floors": {
+      "evidence": "regional-template"
+    }
+  },
+  "confirmed": [
+    "Outline and position of the building (GIS)"
+  ],
+  "estimated": [
+    "The whole appearance: no usable photo of this place exists",
+    "number of floors, heights, openings, colours, balconies, awning and roof equipment",
+    "facing direction"
+  ],
+  "unknown": [
+    "Real appearance",
+    "Shop sign: left blank"
+  ],
+  "assets": [
+    "p04f-t11-seven-eleven-west"
+  ],
+  "textures": [
+    "brush",
+    "wall"
+  ],
+  "lodClass": "building",
+  "agent": {
+    "name": "GitHub Copilot",
+    "model": "Copilot SDK (runtime model unspecified)"
+  },
+  "date": "2026-12-20"
+}

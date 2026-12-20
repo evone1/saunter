@@ -1,0 +1,35 @@
+{
+ "unit": "su-inn",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-su-inn",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-su-inn-lod0.glb",
+     "bytes": 214808,
+     "sha256": "a699fc183099e143370c8f32e9e4e1c5f17a613bd5d8667d478e74960b2cfb3d",
+     "triangles": 1236,
+     "draws": 2
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-su-inn-lod1.glb",
+     "bytes": 23148,
+     "sha256": "c00243ff3d01d8387be0066848d95d6a2960c8947106ae3f1f0c4b75a7dcba8b",
+     "triangles": 168,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    0.12,
+    -4.615,
+    -0.55
+   ],
+   "boundsM": [
+    7.02,
+    12.87,
+    11.05
+   ]
+  }
+ ]
+}

@@ -9,14 +9,12 @@
   "units": 82,
   "poiStatus": {
    "accepted": 2,
-   "review": 77,
-   "building": 8,
+   "review": 85,
    "ready": 1
   },
   "unitStatus": {
    "accepted": 2,
-   "review": 71,
-   "building": 8,
+   "review": 79,
    "ready": 1
   },
   "levels": {
@@ -50,7 +48,7 @@
     "units": 50,
     "pois": 53,
     "points": 92,
-    "built": 41
+    "built": 49
    }
   }
  },
@@ -1433,6 +1431,44 @@
    "note": ""
   },
   {
+   "unit": "su-inn",
+   "pois": [
+    {
+     "id": "osm:node:6315733080",
+     "name": "蘇宅",
+     "kind": "lodging",
+     "local": [
+      351.2,
+      720.2
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 29.6,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "lodging",
+   "method": "building",
+   "images": "partial",
+   "photos": [
+    "t09",
+    "t10",
+    "t12",
+    "t19"
+   ],
+   "difficulty": 3,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-su-inn"
+   ],
+   "note": "t19 可看到屋頂的蘇宅招牌，本體多被前排遮住；確認立面後升為 B 級，確認前先做 C 級"
+  },
+  {
    "unit": "node-6317277988",
    "pois": [
     {
@@ -1976,6 +2012,70 @@
    "note": ""
   },
   {
+   "unit": "node-6315733081",
+   "pois": [
+    {
+     "id": "osm:node:6315733081",
+     "name": "和春機車出租",
+     "kind": "shop",
+     "local": [
+      592.1,
+      642.3
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 727901171,
+      "areaM2": 113
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6315733081"
+   ],
+   "note": ""
+  },
+  {
+   "unit": "seven-eleven-west",
+   "pois": [
+    {
+     "id": "osm:node:6320091956",
+     "name": "7-Eleven",
+     "kind": "shop",
+     "local": [
+      11.9,
+      299.3
+     ],
+     "footprint": {
+      "relation": "contains",
+      "id": 1211295552,
+      "areaM2": 158
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "shop",
+   "method": "building",
+   "images": "none",
+   "photos": [],
+   "difficulty": 2,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-seven-eleven-west"
+   ],
+   "note": ""
+  },
+  {
    "unit": "node-10777496102",
    "pois": [
     {
@@ -2306,6 +2406,39 @@
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
+   "unit": "node-6317277993",
+   "pois": [
+    {
+     "id": "osm:node:6317277993",
+     "name": "通發美食餐廳",
+     "kind": "food",
+     "local": [
+      134.2,
+      555.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 17.7,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-6317277993"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
    "unit": "node-6320091958",
    "pois": [
     {
@@ -2335,6 +2468,72 @@
    "status": "review",
    "assets": [
     "p04f-t11-node-6320091958"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-7896198486",
+   "pois": [
+    {
+     "id": "osm:node:7896198486",
+     "name": "小島燒",
+     "kind": "food",
+     "local": [
+      61.9,
+      357.8
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 12.3,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-7896198486"
+   ],
+   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
+  },
+  {
+   "unit": "node-7899135685",
+   "pois": [
+    {
+     "id": "osm:node:7899135685",
+     "name": "大豐米食",
+     "kind": "food",
+     "local": [
+      358,
+      764.3
+     ],
+     "footprint": {
+      "relation": "none",
+      "id": null,
+      "distanceM": 27.5,
+      "areaM2": null
+     }
+    }
+   ],
+   "owner": "copilot",
+   "kind": "food",
+   "method": "storefront",
+   "images": "none",
+   "photos": [],
+   "difficulty": 1,
+   "level": "C",
+   "basicAllowed": true,
+   "status": "review",
+   "assets": [
+    "p04f-t11-node-7899135685"
    ],
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
@@ -2537,207 +2736,6 @@
    "note": "GIS 沒有足印，需照片才能確認是哪一棟"
   },
   {
-   "unit": "su-inn",
-   "pois": [
-    {
-     "id": "osm:node:6315733080",
-     "name": "蘇宅",
-     "kind": "lodging",
-     "local": [
-      351.2,
-      720.2
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 29.6,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "lodging",
-   "method": "building",
-   "images": "partial",
-   "photos": [
-    "t09",
-    "t10",
-    "t12",
-    "t19"
-   ],
-   "difficulty": 3,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-su-inn"
-   ],
-   "note": "t19 可看到屋頂的蘇宅招牌，本體多被前排遮住；確認立面後升為 B 級，確認前先做 C 級"
-  },
-  {
-   "unit": "node-6315733081",
-   "pois": [
-    {
-     "id": "osm:node:6315733081",
-     "name": "和春機車出租",
-     "kind": "shop",
-     "local": [
-      592.1,
-      642.3
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 727901171,
-      "areaM2": 113
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "shop",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6315733081"
-   ],
-   "note": ""
-  },
-  {
-   "unit": "seven-eleven-west",
-   "pois": [
-    {
-     "id": "osm:node:6320091956",
-     "name": "7-Eleven",
-     "kind": "shop",
-     "local": [
-      11.9,
-      299.3
-     ],
-     "footprint": {
-      "relation": "contains",
-      "id": 1211295552,
-      "areaM2": 158
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "shop",
-   "method": "building",
-   "images": "none",
-   "photos": [],
-   "difficulty": 2,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-seven-eleven-west"
-   ],
-   "note": ""
-  },
-  {
-   "unit": "node-6317277993",
-   "pois": [
-    {
-     "id": "osm:node:6317277993",
-     "name": "通發美食餐廳",
-     "kind": "food",
-     "local": [
-      134.2,
-      555.3
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 17.7,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-6317277993"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-7896198486",
-   "pois": [
-    {
-     "id": "osm:node:7896198486",
-     "name": "小島燒",
-     "kind": "food",
-     "local": [
-      61.9,
-      357.8
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 12.3,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-7896198486"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
-   "unit": "node-7899135685",
-   "pois": [
-    {
-     "id": "osm:node:7899135685",
-     "name": "大豐米食",
-     "kind": "food",
-     "local": [
-      358,
-      764.3
-     ],
-     "footprint": {
-      "relation": "none",
-      "id": null,
-      "distanceM": 27.5,
-      "areaM2": null
-     }
-    }
-   ],
-   "owner": "copilot",
-   "kind": "food",
-   "method": "storefront",
-   "images": "none",
-   "photos": [],
-   "difficulty": 1,
-   "level": "C",
-   "basicAllowed": true,
-   "status": "building",
-   "assets": [
-    "p04f-t11-node-7899135685"
-   ],
-   "note": "GIS 沒有足印，需照片才能確認是哪一棟"
-  },
-  {
    "unit": "node-6909060467",
    "pois": [
     {
@@ -2764,7 +2762,7 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "building",
+   "status": "review",
    "assets": [
     "p04f-t11-node-6909060467"
    ],
@@ -2799,7 +2797,7 @@
    "difficulty": 1,
    "level": "C",
    "basicAllowed": true,
-   "status": "building",
+   "status": "review",
    "assets": [
     "p04f-t11-seven-eleven-zhongzheng"
    ],

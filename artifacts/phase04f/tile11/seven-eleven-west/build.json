@@ -1,0 +1,35 @@
+{
+ "unit": "seven-eleven-west",
+ "blender": "5.3.1",
+ "assets": [
+  {
+   "id": "p04f-t11-seven-eleven-west",
+   "files": {
+    "lod0": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-seven-eleven-west-lod0.glb",
+     "bytes": 220220,
+     "sha256": "1eb3a29f5cc864ab3ae7a3539d5026460361e492a9649fd869b1b0b708e667a5",
+     "triangles": 1318,
+     "draws": 2
+    },
+    "lod1": {
+     "path": "data-src/phase04f/tile11/models/p04f-t11-seven-eleven-west-lod1.glb",
+     "bytes": 18692,
+     "sha256": "a7ea76dcca2b42c674d3a086bb1eccf13e6359ae5cd45390ea7fd23273cb8a86",
+     "triangles": 116,
+     "draws": 1
+    }
+   },
+   "originInFrame": [
+    0.153,
+    -4.93,
+    -0.44
+   ],
+   "boundsM": [
+    19.703,
+    9.66,
+    11.88
+   ]
+  }
+ ]
+}

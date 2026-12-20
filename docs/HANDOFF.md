@@ -12,6 +12,15 @@
 
 ---
 
+## 2026-12-20 Copilot：圖幅 11 C 級第五批最後 8 個單元（待驗收）
+
+- 分支：`copilot/phase04f-tile11`；完成本次分配的 48 個 C 級單元。
+- 單元：`node-6315733081`、`node-6317277993`、`node-6909060467`、`node-7896198486`、`node-7899135685`、`seven-eleven-west`、`seven-eleven-zhongzheng`、`su-inn`。
+- 依據與推估：GIS 足印、道路、地形及地區模板；未使用實景照片。外觀細節、尺寸／位置（無足印時）、樓層、開口、材質色彩及朝向均標為推估；蘇宅身份／位置保持未確認，不稱為實景重建。
+- 產出：各單元 LOD0／LOD1 GLB、build report、前視／斜角 JPG、程序化授權紀錄，狀態 `review`。已檢視聯絡圖，無明顯渲染問題。
+- 測試：Blender 5.3.1；`check-units.mjs` 79 units、0 問題；圖幅 11 records 158 筆、0 阻擋；`inventory.mjs --check` 通過；Asset Gate 92/92 通過。
+- 下一步：只剩百海餐廳（B 級）待建模；白沙港埠 48 個 C 級已全部建成，等待人工驗收。
+
 ## 2026-12-20 Copilot：圖幅 11 C 級第四批 10 個單元（待驗收）
 
 - 分支：`copilot/phase04f-tile11`；依 A/B/C 合約使用既有 C 級程序建模工具。
