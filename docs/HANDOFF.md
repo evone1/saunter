@@ -1,5 +1,9 @@
 # 跨 AI 交接紀錄
 
+## 2026-12-21｜Codex 接手 TOD
+
+依使用者指示由 codex/daylight-integration 接續 4d5fc39 未提交工作。僅本分支鎖定 SceneCanvas.vue、islandScene.ts 及時段模組至交付，Claude 工作樹不變。
+
 ## 2026-12-21｜Claude｜claude/time-of-day｜登記：全域時段與 01 美術整合
 
 - 基準 codex/phase05cd-navigation c61f80e，已合併 codex/cape01（衝突僅 islandScene.ts、SceneCanvas.vue，兩邊都保留）。

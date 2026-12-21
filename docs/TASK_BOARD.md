@@ -1,5 +1,9 @@
 # Saunter 任務看板
 
+## 2026-12-21｜Codex 接手 TOD
+
+依使用者指示由 codex/daylight-integration 接續 4d5fc39 未提交工作。僅本分支鎖定 SceneCanvas.vue、islandScene.ts 及時段模組至交付，Claude 工作樹不變。
+
 - 審查中｜Codex 01 福安宮手繪街角與先前港邊路口校準｜共用鎖已釋放。
 
 - 審查中｜Codex codex/cape01｜01 落日海岬場景、日照、預報與面板已接入。共用鎖釋放，待補實拍核對及完整路線回歸。
