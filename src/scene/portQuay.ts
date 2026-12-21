@@ -94,7 +94,7 @@ export function buildPortQuay(root:THREE.Group,geo:Geography,structure:Structure
   }
   const deckMaterial=finish(concrete,true),wallMaterial=finish(wall,false)
   const lods:THREE.Group[]=[]
-  const stats=[]
+  const stats:Array<Record<"triangles"|"cap"|"wall"|"vertices"|"geometries"|"materialBatches"|"minHeight"|"maxHeight"|"degenerateSuppressed"|"duplicate"|"invalid",number>>=[]
   for(const detail of [2,1,0]){
     const deck=buffer(),side=buffer()
     let degenerate=0,invalid=0,minHeight=Infinity,maxHeight=-Infinity

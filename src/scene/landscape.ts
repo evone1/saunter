@@ -56,7 +56,7 @@ export function createModelLoader(loader:GLTFLoader){
           if(path.endsWith('/shrub_sorrel_01.gltf')){
             const meshes:THREE.Mesh[]=[]
             gltf.scene.traverse(node=>{if(node instanceof THREE.Mesh)meshes.push(node)})
-            if(meshes.length>1&&meshes.every(mesh=>mesh.material===meshes[0].material&&!mesh.isSkinnedMesh)){
+            if(meshes.length>1&&meshes.every(mesh=>mesh.material===meshes[0].material&&!(mesh instanceof THREE.SkinnedMesh))){
               const parts=meshes.map(mesh=>(mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry.clone()).applyMatrix4(mesh.matrixWorld))
               const merged=mergeGeometries(parts)
               parts.forEach(part=>part.dispose())
@@ -457,7 +457,7 @@ export function* dressLandscapeSteps(root:THREE.Group,geo:Geography,structure:St
       if(!detailedPalms&&(id===profile.vegetation.palm||id==='palm-slice')&&!Array.isArray(material)){
         const base=material
         if(!palmMaterials.has(base)){
-          const animated=base.clone()
+          const animated:THREE.Material=base.clone()
           animated.onBeforeCompile=shader=>{
             shader.uniforms.saunterPalmTime=palmWind
             shader.vertexShader=shader.vertexShader

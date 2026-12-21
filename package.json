@@ -14,29 +14,36 @@
     "start": "node server/index.mjs",
     "server:backup": "node server/scripts/backup.mjs",
     "server:restore": "node server/scripts/restore.mjs",
-    "test:photos": "node scripts/poi-photos/test-api.mjs"
+    "test:photos": "node scripts/poi-photos/test-api.mjs",
+    "typecheck": "vue-tsc --noEmit -p scripts/phase04a/tsconfig.json"
   },
   "dependencies": {
     "@pixiv/three-vrm": "^3.5.4",
     "maplibre-gl": "^6.21.0",
     "pinia": "3.0.4",
     "polygon-clipping": "^0.15.7",
-    "sharp": "^0.34.5",
+    "sharp": "0.35.6",
     "three": "0.186.0",
     "three-mesh-bvh": "^0.9.8",
     "topojson-client": "^3.1.0",
-    "vue": "3.5.32",
+    "vue": "3.5.48",
     "vue-router": "4.6.4",
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "@types/three": "0.180.0",
     "@types/topojson-client": "^3.1.5",
-    "@vitejs/plugin-vue": "4.5.2",
+    "@vitejs/plugin-vue": "^6.0.0",
     "meshoptimizer": "^1.3.0",
+    "rollup": "npm:@rollup/wasm-node@4.62.2",
     "typescript": "5.9.3",
-    "vite": "4.5.14"
+    "vite": "^7.3.0",
+    "vue-tsc": "3.4.4"
   },
   "engines": {
     "node": ">=24"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.62.2"
   }
 }

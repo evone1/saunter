@@ -14,7 +14,7 @@ import {feature} from '../scene/streaming/prepare'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
 import { VRMUtils } from '@pixiv/three-vrm'
-// @ts-expect-error Three.js ships this ESM decoder without a declaration file.
+
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -83,7 +83,7 @@ function markRouteSegments(){if(!player)return;for(const segment of harborSegmen
 const materialCache=new Map<string,THREE.MeshStandardMaterial>()
 const mat=(color:string,roughness=.88)=>{const key=`${color}:${roughness}`;let material=materialCache.get(key);if(!material){material=new THREE.MeshStandardMaterial({color,roughness});materialCache.set(key,material)}return material}
 const gltfLoader=new GLTFLoader()
-gltfLoader.setMeshoptDecoder({ready:MeshoptDecoder.ready,get supported(){return MeshoptDecoder.supported},decodeGltfBuffer:MeshoptDecoder.decodeGltfBuffer})
+gltfLoader.setMeshoptDecoder(MeshoptDecoder)
 const sceneModels=createModelLoader(gltfLoader)
 let travelerPromise:Promise<Traveler>|undefined
 let islandGeneration:Awaited<ReturnType<typeof loadIslandScene>>|undefined
@@ -146,7 +146,7 @@ function buildIsland(){
    geographicMap.resize()
    let firstSymbol:string|undefined
    if(!usingFallbackStyle){
-     if(!geographicMap.getSource('terrain-dem'))geographicMap.addSource('terrain-dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,encoding:'terrarium',maxzoom:15,attribution:'Elevation data: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles / Mapzen</a>'} as maplibregl.RasterDemSourceSpecification)
+     if(!geographicMap.getSource('terrain-dem'))geographicMap.addSource('terrain-dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,encoding:'terrarium',maxzoom:15,attribution:'Elevation data: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles / Mapzen</a>'})
      geographicMap.setTerrain({source:'terrain-dem',exaggeration:2})
      firstSymbol=geographicMap.getStyle().layers?.find(layer=>layer.type==='symbol')?.id
      geographicMap.addLayer({id:'saunter-terrain-shade',type:'hillshade',source:'terrain-dem',paint:{'hillshade-exaggeration':.24}},firstSymbol)
