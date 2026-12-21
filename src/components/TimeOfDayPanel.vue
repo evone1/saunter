@@ -99,4 +99,15 @@ function value(key:string,suffix:string){
 .periods{border-block:1px solid #deddd2;margin-bottom:7px}
 .periods button{flex:1;padding:0}
 .chart{max-height:min(40dvh,350px);overflow:auto}
+/* Keep the compact trigger anchored above the scooter HUD. */
+@media(max-width:760px){
+  .time-of-day:has(.chart){width:auto;border-radius:19px}
+  .time-of-day .chart{
+    position:absolute;right:0;top:max(76px,calc(12dvh - 6px));
+    width:min(316px,calc(100vw - 24px));box-sizing:border-box;
+    max-height:min(48dvh,calc(100dvh - 174px));overscroll-behavior:contain;
+    padding:10px 12px;background:#f7f5e9fa;border:1px solid #84978b66;
+    border-radius:14px;box-shadow:0 6px 18px #2a403722
+  }
+}
 </style>
