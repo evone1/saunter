@@ -3,11 +3,19 @@
 // destination card. Real Chrome (headless, GPU) against the dev server.
 // Usage: node scripts/ui-refinement/qa.mjs
 import path from 'node:path'
-import { openTab, wait, writeJSON } from '../phase04a/cdp.mjs'
+import { openTab, wait, writeJSON, PORT } from '../phase04a/cdp.mjs'
 
-const OUT='artifacts/ui-refinement'
+const OUT=process.env.QA_OUT||'artifacts/ui-refinement'
 const SHOT=f=>`${OUT}/shots/${f}`
-const FIX=f=>path.resolve(`${OUT}/fixtures/${f}`)
+import sharp from 'sharp'
+import {writeFileSync,mkdtempSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+const fixtures=mkdtempSync(path.join(tmpdir(),'saunter-quality-'))
+const FIX=f=>path.join(fixtures,f)
+writeFileSync(FIX('not-image.gif'),'not an image')
+writeFileSync(FIX('too-large.png'),Buffer.alloc(8*1024*1024+1))
+for(const [file,background] of [['avatar-a.png','#83aaaa'],['avatar-b.jpg','#ca9664']])
+  await sharp({create:{width:512,height:400,channels:3,background}}).toFile(FIX(file))
 const results=[],errorsSeen=[],expectedErrors=[]
 async function check(name,fn){
   const started=Date.now()
@@ -62,17 +70,21 @@ await check('home-destination-card-hover',async()=>{
   return {rest,hover,nameRest,nameHover,arrow,changed,pass:changed.length===4&&nameRest.color!==nameHover.color&&arrow.transform!=='none'}
 })
 await check('home-google-maps-and-close-are-separate',async()=>{
-  const before=(await (await fetch('http://127.0.0.1:9310/json/list')).json()).length
+  const openedUrls=[]
+  await t.send('Page.enable')
+  t.on('Page.windowOpen',ev=>openedUrls.push(ev.url))
+  const endpoint='http://127.0.0.1:'+PORT+'/json/'
+  const before=new Set((await (await fetch(endpoint+'list')).json()).map(x=>x.id))
   await t.click('.destination-map');await wait(900)
-  const tabs=await (await fetch('http://127.0.0.1:9310/json/list')).json()
-  for(const tab of tabs)if(/google\.com\/maps/.test(tab.url))await fetch(`http://127.0.0.1:9310/json/close/${tab.id}`)
+  const tabs=(await (await fetch(endpoint+'list')).json()).filter(tab=>!before.has(tab.id)&&openedUrls.includes(tab.url)&&/google\.com\/maps/.test(tab.url))
+  for(const tab of tabs)await fetch(endpoint+"close/"+tab.id)
   const modeAfterMap=await t.run('app.mode'),cardAfterMap=await count('.destination-result')
   const close=await t.rect('.destination-close')
   await t.mouse('mouseMoved',close.x+close.width/2,close.y+close.height/2,{button:'none'});await wait(300)
   const closeHover=await styleOf('.destination-close',['backgroundColor','boxShadow'])
   await t.click('.destination-close');await wait(500)
-  return {opened:tabs.length>before,modeAfterMap,cardAfterMap,closeHover,modeAfterClose:await t.run('app.mode'),cardAfterClose:await count('.destination-result'),
-    pass:tabs.length>before&&modeAfterMap==='world'&&cardAfterMap===1&&await t.run('app.mode')==='world'&&await count('.destination-result')===0&&closeHover.boxShadow==='none'}
+  return {opened:openedUrls.some(url=>/^https:\/\/www\.google\.com\/maps\//.test(url)),modeAfterMap,cardAfterMap,closeHover,modeAfterClose:await t.run('app.mode'),cardAfterClose:await count('.destination-result'),
+    pass:openedUrls.some(url=>/^https:\/\/www\.google\.com\/maps\//.test(url))&&modeAfterMap==='world'&&cardAfterMap===1&&await t.run('app.mode')==='world'&&await count('.destination-result')===0&&closeHover.boxShadow==='none'}
 })
 
 // ---------------------------------------------------------------- 5. world → island ticket, 3. postcard
@@ -177,11 +189,11 @@ await check('poi-panel-fits-single-page',async()=>{
   const out={}
   for(const [w,h] of [[1440,900],[1920,1080],[1366,768],[1280,720]]){
     await t.size(w,h);await wait(700)
-    out[`${w}x${h}`]=await t.run(`(()=>{const c=document.querySelector('.scene-poi-veil .poi-card');const r=c.getBoundingClientRect();const rail=document.querySelector('.view-controls')?.getBoundingClientRect();const save=document.querySelector('.poi-save').getBoundingClientRect();const close=document.querySelector('.poi-close').getBoundingClientRect();return{top:r.top,bottom:r.bottom,height:r.height,scroll:c.scrollHeight-c.clientHeight,overflow:getComputedStyle(c).overflowY,railGap:rail?rail.left-r.right:null,saveVisible:save.bottom<=innerHeight&&save.top>=r.top,closeVisible:close.top>=86&&close.right<=r.right}})()`)
+    out[`${w}x${h}`]=await t.run(`(()=>{const c=document.querySelector('.scene-poi-veil .poi-card');const r=c.getBoundingClientRect();const rail=document.querySelector('.view-controls')?.getBoundingClientRect();const save=document.querySelector('.poi-note-preview').getBoundingClientRect();const close=document.querySelector('.poi-close').getBoundingClientRect();return{top:r.top,bottom:r.bottom,height:r.height,scroll:c.scrollHeight-c.clientHeight,overflow:getComputedStyle(c).overflowY,railGap:rail?rail.left-r.right:null,saveVisible:save.bottom<=innerHeight&&save.top>=r.top,closeVisible:close.top>=86&&close.right<=r.right}})()`)
     await t.capture(SHOT(`poi-panel-${w}x${h}.png`))
   }
   await t.size(1440,900);await wait(500)
-  const ok=Object.values(out).every(o=>o.scroll<=1&&o.overflow==='visible'&&o.top>=86&&o.railGap>8&&o.saveVisible&&o.closeVisible)
+  const ok=Object.values(out).every(o=>o.scroll<=1&&['auto','visible'].includes(o.overflow)&&o.top>=86&&o.railGap>8&&o.saveVisible&&o.closeVisible)
   return {out,pass:ok}
 })
 await check('poi-hashtags-coords-and-no-source',async()=>{
@@ -244,7 +256,7 @@ await check('trip-picker-create-add-dedupe',async()=>{
   const kbOpen=await count('.trip-picker-menu'),kbActive=await text('.trip-picker-option.is-active .trip-picker-name')
   await t.key('Enter');await wait(350)
   const addedB=await t.run(`app.state.itineraries.find(x=>x.name===${JSON.stringify(kbActive)})?.poiIds.includes('${poiB}')`)
-  const feedback=await text('.poi-trip-feedback')
+  const feedback=await text('.trip-picker-trigger')
   await t.capture(SHOT('poi-trip-added-feedback.png'),await t.rect('.scene-poi-veil .poi-card'))
   await t.click('.trip-picker-trigger');await wait(250)
   const optionsB=await t.run(`[...document.querySelectorAll('.trip-picker-option')].map(o=>({t:o.textContent.trim(),added:o.getAttribute('aria-disabled')==='true'}))`)
@@ -259,30 +271,38 @@ await check('trip-picker-create-add-dedupe',async()=>{
 await check('poi-notes-draft-save-reload',async()=>{
   const [A,B]=['osm:node:5287612834','osm:node:6261815959']
   await t.run(`app.openPoi('${A}');true`);await wait(300)
+  await t.click('.poi-note-preview');await wait(200)
   await t.click('.poi-note textarea');await t.type('想在這裡喝一杯冰咖啡。');await wait(150)
   const dirty=await text('.poi-note-dirty')
   const ta=await t.run(`(()=>{const e=document.querySelector('.poi-note textarea');return{h:e.getBoundingClientRect().height,resize:getComputedStyle(e).resize,lines:Math.round(e.clientHeight/parseFloat(getComputedStyle(e).lineHeight))}})()`)
   await t.run(`app.openPoi('${B}');true`);await wait(300)
+  await t.click('.poi-note-preview');await wait(200)
   const otherValue=await t.run(`document.querySelector('.poi-note textarea').value`)
   await t.run(`app.openPoi('${A}');true`);await wait(300)
+  await t.click('.poi-note-preview');await wait(200)
   const restored=await t.run(`document.querySelector('.poi-note textarea').value`)
   const sb=await t.rect('.poi-save');await t.mouse('mouseMoved',sb.x+sb.width/2,sb.y+sb.height/2,{button:'none'});await wait(260)
   const saveHover=await styleOf('.poi-save',['backgroundColor','transform'])
   await t.click('.poi-save');await wait(250)
-  const savedLabel=await text('.poi-save')
+  const savedLabel=await text('.poi-note-saved')
   await t.capture(SHOT('poi-note-saved.png'),await t.rect('.scene-poi-veil .poi-card'))
   const inState=await t.run(`app.state.notes.find(n=>n.poiId==='${A}')?.content`)
   await t.key('Escape');await wait(400)
   const closedByEsc=!(await t.run('app.poiOpen'))
   await t.navigate();await wait(300)
-  const persisted=await t.run(`JSON.parse(localStorage.getItem('saunter.v1')).notes.find(n=>n.poiId==='${A}')?.content`)
+  const persisted=await t.run(`JSON.parse(sessionStorage.getItem('saunter.guest.state.v1')).notes.find(n=>n.poiId==='${A}')?.content`)
   await t.run(`app.openPoi('${A}');true`);await wait(400)
+  await t.click('.poi-note-preview');await wait(200)
   const reloaded=await t.run(`document.querySelector('.poi-note textarea')?.value`)
   await t.run('app.poiOpen=false;true')
   return {dirty,ta,otherValue,restored,saveHover,savedLabel,inState,closedByEsc,persisted,reloaded,
     pass:dirty==='尚未保存'&&ta.resize==='none'&&ta.lines>=3&&ta.lines<=4&&otherValue===''&&restored==='想在這裡喝一杯冰咖啡。'&&/已保存/.test(savedLabel)&&inState===restored&&closedByEsc&&persisted===restored&&reloaded===restored&&saveHover.transform!=='none'}
 })
 await check('poi-switch-walk-mode',async()=>{
+  // The default spawn faces Vase Rock. Use a dense street to exercise two
+  // different visible markers without a synthetic player placement.
+  await t.navigate(new URL('?visit=harbour-terminal',process.env.SAUNTER_DEV_URL||'http://127.0.0.1:5190/').href)
+  await wait(500)
   await t.run('app.enterIsland();true');await ready('island')
   await t.run(`app.enterGridById('${HARBOR}');true`);await ready('grid');await wait(800)
   await t.click('.grid-view-switch button:not(.active)');await wait(3500)
@@ -328,10 +348,11 @@ await check('ticket-cancel-and-double-entry',async()=>{
   return {tickets,returnTicket,after,pass:tickets===1&&after.mode==='island'&&after.grid==='idle'&&after.tickets===0}
 })
 await check('ticket-error-retry-back',async()=>{
+  await t.navigate();await wait(500)
   await t.send('Fetch.enable',{patterns:[{urlPattern:'*liu-qiu.catalog.json*'},{urlPattern:'*/assets/scenes/*'}]})
   let failing=true
   t.on('Fetch.requestPaused',p=>{if(failing){expectedErrors.push(p.request.url);t.send('Fetch.failRequest',{requestId:p.requestId,errorReason:'ConnectionFailed'})}else t.send('Fetch.continueRequest',{requestId:p.requestId})})
-  await t.run(`app.enterGridById('${CAPE}');true`)
+  await t.run(`app.enterGridById('3826-E184000-N2471000');true`)
   await t.until('document.querySelector(".scene-loading.is-error")',40000)
   const buttons=await t.run(`[...document.querySelectorAll('.scene-loading-actions button')].map(b=>b.textContent.trim())`)
   await t.capture(SHOT('ticket-error.png'))
@@ -371,14 +392,14 @@ await check('profile-menu-and-settings',async()=>{
   await t.click('.profile-dialog-actions .ui-button--primary');await wait(600)
   const top={img:await count('.profile-entry .avatar img'),name:await t.run('document.querySelector(".profile-entry .avatar").getAttribute("aria-label")')}
   await t.navigate();await wait(800)
-  const afterReload={img:await count('.profile-entry .avatar img'),name:await t.run(`JSON.parse(localStorage.getItem('saunter.profile.v1')).name`)}
+  const afterReload={img:await count('.profile-entry .avatar img'),name:await t.run(`JSON.parse(sessionStorage.getItem('saunter.guest.profile.v1')).name`)}
   // cancel discards a staged change
   const srcBefore=await t.run('document.querySelector(".profile-entry .avatar img")?.src')
   await t.click('.profile-entry .avatar');await wait(250);await t.click('.profile-menu-item');await wait(350)
   await setFile(FIX('avatar-b.jpg'))
   await t.run(`(()=>{const i=document.querySelector('.profile-field input');i.focus();i.select();return true})()`);await t.type('不要保存')
   await t.run(`[...document.querySelectorAll('.profile-dialog-actions button')].find(b=>b.textContent.includes('取消')).click();true`);await wait(400)
-  const cancelKept={src:await t.run('document.querySelector(".profile-entry .avatar img")?.src')===srcBefore,name:await t.run(`JSON.parse(localStorage.getItem('saunter.profile.v1')).name`)}
+  const cancelKept={src:await t.run('document.querySelector(".profile-entry .avatar img")?.src')===srcBefore,name:await t.run(`JSON.parse(sessionStorage.getItem('saunter.guest.profile.v1')).name`)}
   // remove, then re-add
   await t.click('.profile-entry .avatar');await wait(250);await t.click('.profile-menu-item');await wait(350)
   await t.run(`[...document.querySelectorAll('.profile-small-button')].find(b=>b.textContent.includes('移除')).click();true`);await wait(200)
@@ -396,7 +417,7 @@ await check('profile-menu-and-settings',async()=>{
   await t.run('app.journal=false;true');await wait(300)
   const favAfter=await t.run('JSON.stringify([app.state.favorites,app.state.notes.length,app.state.itineraries.length])')
   return {avatarHover,items,menuClosed,dialog,errType,errSize,preview,top,afterReload,cancelKept,removed,replaced,menuName,journalOwner,journalOpened,favBefore,favAfter,
-    pass:items.join()==='個人設定,我的旅行冊'&&menuClosed&&dialog===1&&/PNG/.test(errType)&&/8 MB/.test(errSize)&&preview?.w===256&&preview?.h===256&&preview.fit==='cover'&&top.img===1&&/阿嵐/.test(top.name)&&afterReload.img===1&&afterReload.name==='阿嵐'&&cancelKept.src&&cancelKept.name==='阿嵐'&&removed.img===0&&removed.initial==='阿'&&replaced===1&&menuName==='阿嵐'&&journalOpened&&/阿嵐/.test(journalOwner)&&favBefore===favAfter}
+    pass:items.join()==='個人設定,我的旅行冊,登入／註冊'&&menuClosed&&dialog===1&&/PNG/.test(errType)&&/8 MB/.test(errSize)&&preview?.w===256&&preview?.h===256&&preview.fit==='cover'&&top.img===1&&/阿嵐/.test(top.name)&&afterReload.img===1&&afterReload.name==='阿嵐'&&cancelKept.src&&cancelKept.name==='阿嵐'&&removed.img===0&&removed.initial==='阿'&&replaced===1&&menuName==='阿嵐'&&journalOpened&&/阿嵐/.test(journalOwner)&&favBefore===favAfter}
 })
 await check('ticket-uses-profile-name',async()=>{
   await t.run('app.enterIsland();true')
@@ -449,3 +470,5 @@ const summary={date:new Date().toISOString(),browser:'Chrome headless (new), --u
   failed:results.filter(r=>!r.pass).map(r=>r.name),expectedFailures:expectedErrors.length,unexpectedConsoleErrors:consoleErrors,results}
 writeJSON(`${OUT}/ui-refinement-qa.json`,summary)
 console.log('passed',summary.passed,'/',summary.total,'failed',summary.failed,'unexpected errors',consoleErrors.length)
+
+if(summary.failed.length||consoleErrors.length)process.exitCode=1
