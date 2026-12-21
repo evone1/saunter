@@ -1,5 +1,7 @@
 import {capeBuildings} from './capeArt'
 import {fuAn,fuAnHallId} from './fuAnTemple'
+import {capeHouses} from './capeHouses'
+import {inkMaterial} from './capeInk'
 ﻿import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Ring } from './geography'
@@ -84,6 +86,9 @@ export function buildArchitecture(root:THREE.Group, structure:Structure, materia
   const position=new THREE.Vector3(),rotation=new THREE.Quaternion(),scale=new THREE.Vector3()
   const overrideResolution=resolveBuildingOverrides(overrides,structure.buildings.map(b=>({id:b.id,ring:b.ring as [number,number][]})),id=>models.has(id))
   for(const warning of overrideResolution.warnings)console.warn('[building override]',warning)
+  const cape=capeBuildings.has(structure)
+  const ink=cape?inkMaterial():undefined
+  const houses=ink?capeHouses(root,ink,heightAt):undefined
   for(const item of structure.buildings){
     const top=item.base+item.height
     const collider=new THREE.Mesh(wallShell(item.collision,item.foundation,top),colliderMaterial)
@@ -131,14 +136,15 @@ export function buildArchitecture(root:THREE.Group, structure:Structure, materia
       detailBuckets.set(id,bucket)
       bucket.parts.push({material,kind,matrix:new THREE.Matrix4().compose(position.set(x,y,z),rotation.setFromAxisAngle(axis,yaw),scale.set(w,h,d))})
     }
-    const cape=capeBuildings.has(structure)
-    if(cape&&item.id===fuAnHallId&&appearances.get(item.id)?.type.value==='temple'&&!override){
-      fuAn(root,item,heightAt)
+    if(ink&&item.id===fuAnHallId&&appearances.get(item.id)?.type.value==='temple'&&!override){
+      fuAn(root,item,heightAt,ink)
       continue
     }
+    if(houses&&!override){houses.build(item,appearances.get(item.id)!,middle);continue}
     buildFacades(item,appearances.get(item.id)!,middle,materials,wallMaterials,photoMaterials,assets,part,addSurface,
-      override?.appearancePath?undefined:finishScope,facadeFinishes,heightAt,residential.get(item.id),cape)
+      override?.appearancePath?undefined:finishScope,facadeFinishes,heightAt,residential.get(item.id))
   }
+  houses?.finish()
   assets.build()
 
   for(const [material,geometries] of surfaces){

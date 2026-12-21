@@ -142,10 +142,11 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
         if(capeSun.w>=0.){
           if(templeAfternoon>.0){
             vec3 blue=mix(horizon,zenith,smoothstep(-.025,.45,ray.y));
-            vec2 cloudUV=vec2(.51+atan(ray.z,-ray.x)/1.77,(ray.y-.024)/.33);
-            if(ray.x<0.&&all(greaterThan(cloudUV,vec2(0.)))&&all(lessThan(cloudUV,vec2(1.)))){
-              vec4 cloud=texture2D(templeClouds,cloudUV);
-              blue=mix(blue,cloud.rgb,cloud.a);
+            vec2 cloudUV=vec2(u,(ray.y-.012)/.40);
+            if(cloudUV.y>0.&&cloudUV.y<1.){
+              // Explicit gradient avoids a mip seam where the panorama wraps.
+              vec4 cloud=textureLod(templeClouds,cloudUV,0.);
+              blue=mix(blue,cloud.rgb,cloud.a*smoothstep(0.,.05,cloudUV.y));
             }
             color=mix(color,blue,templeAfternoon);
           }

@@ -1,7 +1,7 @@
 import {bendVerge} from './capeJunction'
 import {capeId} from './capeSun'
 import {capeBuildings,capeLookouts,pigment} from './capeArt'
-import {capeLighting} from './capeLighting'
+import {capeLighting,capeProfile} from './capeLighting'
 import {segmentIndex} from './geography'
 import {createChunkStreamer} from './streaming/streamer'
 import {buildingBuilder,loadIndex,runtimeIndex} from './streaming/buildings'
@@ -194,11 +194,13 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const cape=cell.id===capeId
   if(cape){
     capeLookouts(root,height)
-    pigment(materials.land,true,structure.segments)
-    pigment(materials.roads.asphalt,false,structure.segments)
-    materials.roads.asphalt.color.setRGB(1.48,1.37,1.24)
-    materials.roads.concrete.color.set('#c6bdab')
-    materials.roads.marking.color.set('#d5cbb1')
+    pigment(materials.land,true)
+    pigment(materials.roads.asphalt,false)
+    materials.roads.asphalt.normalMap=null
+    // Visual only. The service lanes join the painted asphalt, GIS surface class stays.
+    for(const mesh of roadMeshes)if(mesh.name.endsWith('concrete'))mesh.material=materials.roads.asphalt
+    materials.roads.concrete.color.set('#e9d9b8')
+    materials.roads.marking.color.set('#fff3cf')
     materials.glass.roughness=.31
   }
   const materialOverrides=new Map<string,THREE.Material>()
@@ -319,7 +321,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
     spawn.yaw=2.515-Math.PI
   }
   const scene={
-    root,cell,manifest,height,structure,spawn,profile,appearances,living,slice,groves,streaming,chunkTimings:built?.timings,
+    root,cell,manifest,height,structure,spawn,profile:cape?capeProfile(profile):profile,appearances,living,slice,groves,streaming,chunkTimings:built?.timings,
     capeLight:cape?capeLighting(environment.sky.material,environment.ocean.material):undefined,
     get vegetationStats(){return landscape?.vegetationStats},
     phase04b:phase04bScene?{stats:phase04bScene.stats,recipes:phase04bScene.recipes}:undefined,

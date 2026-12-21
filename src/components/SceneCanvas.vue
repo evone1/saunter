@@ -877,7 +877,7 @@ function animate(timestamp=performance.now()){
  if(!walking&&activeTraveler)updateTraveler(dt,0)
  if(walking&&activeTraveler)sun.target.position.copy(player.position)
  else sun.target.position.set(0,0,0)
- if(props.mode==='grid')islandGeneration?.capeLight?.(sun,hemisphere,sunOffset,scene.fog,player?.position??camera.position)
+ if(props.mode==='grid')islandGeneration?.capeLight?.(sun,hemisphere,sunOffset,scene.fog)
  sun.position.copy(sun.target.position).add(sunOffset)
  if(props.mode==='grid'&&gridPlayerCollider&&player)gridPlayerCollider.position.copy(player.position).add(new THREE.Vector3(0,.35,0))
  if(props.mode==='grid'&&props.gridView==='overview'&&activeGridScene){const horizontal=cameraDistance*Math.cos(cameraPitch),offset=new THREE.Vector3(Math.sin(cameraYaw)*horizontal,cameraDistance*Math.sin(cameraPitch),Math.cos(cameraYaw)*horizontal);camera.position.lerp(gridOverviewTarget.clone().add(offset),.12);camera.lookAt(gridOverviewTarget)}

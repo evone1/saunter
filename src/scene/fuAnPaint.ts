@@ -29,41 +29,16 @@ function dab(c:CanvasRenderingContext2D,random:()=>number,x:number,y:number,w:nu
   c.fill()
 }
 
-export function paintedGround(c:CanvasRenderingContext2D,w:number,h:number,bricks:boolean){
-  const random=paintRandom(bricks?2307:871)
-  c.fillStyle=bricks?'#c98b73':'#928a80'
-  c.fillRect(0,0,w,h)
-  if(bricks)for(let row=0;row<16;row++)for(let col=-1;col<17;col++){
-    const x=(col+(row%2)*.5)*w/16,y=row*h/16
-    const faded=(row+Math.floor(col/2)*3)%5===1
-    c.fillStyle=faded?'#b2a58e':(row+col)%4===0?'#bd7b6a':'#ca8b75'
-    c.fillRect(x+.58,y+.58,w/16-1.16,h/16-1.16)
-  }
-  const patches=bricks?['#f3c89a45','#9954594f','#d2a27a4f','#8f919151']:
-    ['#b2a48c82','#6b758197','#9ba29c57','#605e5952']
-  for(let i=0;i<63;i++){
-    const x=random()*w,y=random()*h
-    const width=w*(.03+random()*.16),height=h*(.018+random()*.11)
-    for(const u of [-w,0,w])for(const v of [-h,0,h])dab(c,random,x+u,y+v,width,height,patches[i%4])
-  }
-  for(let i=0;i<66;i++){
-    const x=random()*w,y=random()*h
-    for(let j=0;j<3;j++)
-      dab(c,random,x+j*2,y+j*2,w*(.007+random()*.043),1+random()*2.4,
-        i%2?'#ead3ac39':'#474e572b')
-  }
-}
-
 function leafCard(){
   const c=paintCanvas(256,256),random=paintRandom(917)
   for(let y=0;y<17;y++)for(let x=0;x<23;x++){
     const u=(x-11)/11,v=(y-8)/8
     if(u*u+v*v>1.03+random()*.21)continue
     if((u<-.18&&u>-.47&&v>-.2&&v<.21)||random()<.21)continue
-    const tone=v<-.48?['#a4b754','#c5ca63','#739144']:v<.21?['#7c9946','#5b853e','#9aab52']:['#355847','#4a7045','#68864c']
+    const tone=v<-.48?['#a9d83f','#d3ec5c','#86c53a']:v<.21?['#6dbb36','#4aa23a','#94cf42']:['#1f7a4d','#2f8f45','#4fa53f']
     const xx=127+u*108+(random()-.5)*17,yy=128+v*89+(random()-.5)*22
     dab(c,random,xx,yy,7+random()*12,4+random()*9,tone[Math.floor(random()*3)])
-    if(random()<.31)dab(c,random,xx-3,yy-4,6,2,'#c6cb7359')
+    if(random()<.31)dab(c,random,xx-3,yy-4,6,2,'#f1f79a80')
   }
   return paintTexture(c.canvas)
 }
@@ -86,7 +61,7 @@ export function templeTrees(root:THREE.Group,ground:(u:number,v:number)=>number,
     part.castShadow=part.receiveShadow=true
     root.add(part)
   }
-  for(const [x,z,size] of [[-7.4,5.5,1],[17.4,8.5,.97]]){
+  for(const [x,z,size] of [[13.6,6.5,1],[9.6,-15.5,.97]]){
     const y=ground(x,z)-base
     const dirt=new THREE.Mesh(new THREE.CircleGeometry(1.05*size,15),new THREE.MeshStandardMaterial({color:'#857352'}))
     dirt.rotation.x=-Math.PI/2
@@ -127,48 +102,30 @@ export function templeTrees(root:THREE.Group,ground:(u:number,v:number)=>number,
   }
 }
 
-// Azimuthal cloud shapes painted in layers with an illuminated upper-left edge.
+// Summer cumulus around the whole horizon: flat blue bases, sunlit crowns.
 export function templeClouds(){
-  const c=paintCanvas(1024,512)
-  const random=paintRandom(120358)
-  const clouds=[
-    {x:420,y:323,w:300,h:275},
-    {x:774,y:370,w:233,h:129},
-    {x:160,y:386,w:192,h:89},
-  ]
-  for(const {x,y,w,h} of clouds){
-    const puffs=Array.from({length:48},(_,i)=>{
-      const t=(i/47)*2-1
-      return {x:x+t*w*.47,y:y-Math.cos(t*Math.PI*.5)*(h*.45+random()*h*.30)+random()*h*.43,
-        r:w*(.047+random()*.115)*(.83+Math.cos(t*Math.PI*.5)*.19)}
-    }).sort((a,b)=>b.y-a.y)
-    c.save()
-    c.beginPath()
-    c.ellipse(x,y-h*.24,w*.52,h*.68,0,0,Math.PI*2)
-    c.clip()
-    c.beginPath()
-    for(const {x:px,y:py,r} of puffs){
-      c.moveTo(px+r,py)
-      c.arc(px,py,r,0,Math.PI*2)
+  const W=2048,H=512,c=paintCanvas(W,H),random=paintRandom(120358)
+  const clouds=[[210,430,330,250],[560,455,210,110],[880,440,400,200],[1230,462,180,80],[1490,425,360,285],[1840,455,270,130],[700,190,190,46],[1370,150,230,50],[60,170,170,40]]
+  for(const [x,y,w,h] of clouds){
+    const puffs=Array.from({length:90},()=>{
+      const t=random()*2-1,crown=(1-t*t)**.7*(.72+.28*Math.sin(t*7+x)),v=Math.sqrt(random())
+      return {x:x+t*w*.5,y:y-h*crown*v,r:(.055+.075*random())*Math.min(w,h*1.5)*(1.15-v*.45)}
+    }).sort((a,b)=>a.y-b.y)
+    // Three passes shift from cool shade to warm light inside the same shapes.
+    c.filter='blur(1.6px)'
+    for(const [dx,dy,scale,tint] of [[0,0,1,'#a9cbe9'],[-.1,-.17,.93,'#dcecf8'],[-.2,-.34,.78,'#ffffff']] as const){
+      c.fillStyle=tint
+      c.beginPath()
+      for(const p of puffs)for(const wrap of [-W,0,W]){
+        const px=p.x+dx*p.r+wrap,py=p.y+dy*p.r
+        c.moveTo(px+p.r*scale,py)
+        c.ellipse(px,py,p.r*scale,p.r*scale*.82,0,0,Math.PI*2)
+      }
+      c.fill()
     }
-    c.clip()
-    const tint=c.createLinearGradient(x,y-h*.91,x+w*.2,y+h*.2)
-    tint.addColorStop(0,'#fff8e2')
-    tint.addColorStop(.58,'#f5f6ea')
-    tint.addColorStop(.83,'#cbdbe2')
-    tint.addColorStop(1,'#afc9db')
-    c.fillStyle=tint
-    c.fillRect(x-w,y-h*1.25,w*2,h*1.8)
-    for(const {x:px,y:py,r} of puffs){
-      dab(c,random,px+r*.25,py+r*.34,r*.68,r*.27,'#a6bdd82c')
-    }
-    for(let i=0;i<59;i++){
-      const p=puffs[i%puffs.length],r=p.r
-      const v=.42+random()*.46
-      const xx=p.x-r*v,yy=p.y-r*(.26+random()*.45)
-      dab(c,random,xx,yy,2+r*.26,1+r*.07,'#fff7dc46')
-    }
-    c.restore()
+    c.filter='none'
   }
-  return paintTexture(c.canvas)
+  const texture=paintTexture(c.canvas)
+  texture.wrapS=THREE.RepeatWrapping
+  return texture
 }

@@ -2,6 +2,7 @@
 
 - 審查中｜Codex 01 福安宮手繪街角與先前港邊路口校準｜共用鎖已釋放。
 
+- 待使用者比較｜Claude claude/cape-handpainted（從 codex/cape01 分出）｜01 手繪風格重畫、福安宮朝向修正，含 SceneCanvas.vue 與 islandScene.ts。
 - 審查中｜Codex codex/cape01｜01 落日海岬場景、日照、預報與面板已接入。共用鎖釋放，待補實拍核對及完整路線回歸。
 
 - 狀態：`待辦`／`可開始`／`進行中`／`審查中`／`完成`／`擱置`。

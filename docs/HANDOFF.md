@@ -1,5 +1,14 @@
 # 跨 AI 交接紀錄
 
+## 2026-12-21｜Claude｜claude/cape-handpainted｜01 手繪風格重畫與福安宮朝向（備份，待使用者比較）
+
+- 使用者要求全部改為高飽和手繪風格。福安宮正面由 ring 3→4 的短斜角改為 4→0（11.5 m，正對路口），階梯與平台都在原足印內，碰撞未改。
+- 新增 capeInk.ts（共用手繪材質與網格批次）、capeHouses.ts（01 房屋）。重寫 fuAnTemple.ts，改寫 fuAnPaint.ts 的雲與樹葉、capeArt.ts 的草地與柏油。capeLighting.ts 的晴天光照改為全區套用，01 改用 Neutral 色調映射。
+- buildingFacades.ts 還原為 7567e4d 的共用版本，capeJunction.ts 移除不再使用的牆面、玻璃與路面筆刷。支路 80635296 等 concrete 路面僅在視覺上改用柏油，GIS 分類不變。
+- 廟宇高度、構件、房屋配色與門窗皆為 ai-estimated，不可當實測。金爐、涼亭、石欄與機車沒有碰撞。
+- 這是從 codex/cape01 工作樹搬出的備份，原本的未提交修改仍留在 codex 工作樹，未動。朋友原版保留在 codex/cape01；兩版由使用者比較後再決定。
+- 請 Codex 注意：本輪動到 SceneCanvas.vue（capeLight 少一個參數）、islandScene.ts、architecture.ts、environment.ts。
+
 ## 2026-12-20｜Codex｜01 面海路口校準
 
 - 01 保留前一輪原版資訊卡與日出至日落範圍。面海路口校準與本輪福安宮底稿原留在工作樹。

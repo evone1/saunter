@@ -1,4 +1,4 @@
-﻿import {bendPaint} from './capeJunction'
+﻿import {brush} from './capeInk'
 import * as THREE from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {Structure} from './structure'
@@ -131,26 +131,65 @@ export function capeLookouts(root:THREE.Group,height:HeightSampler){
   parts.forEach(g=>g.dispose())
 }
 
-// Fixed world coordinates keep the pigment on the surface during camera motion.
-export function pigment(m:THREE.MeshStandardMaterial,grass:boolean,roads:Structure['segments']){
-  const bend=bendPaint(roads,grass)
+// Gouache ground. Fixed world metres keep every brush mark on the surface.
+export function pigment(m:THREE.MeshStandardMaterial,grass:boolean){
   const compile=m.onBeforeCompile,key=m.customProgramCacheKey()
-  m.customProgramCacheKey=()=>key+'cape'+grass
+  m.customProgramCacheKey=()=>key+'cape-gouache'+grass
   m.onBeforeCompile=function(shader,renderer){
     compile.call(this,shader,renderer)
-    shader.vertexShader='varying vec2 capeP;\n'+shader.vertexShader.replace('void main() {','void main() { capeP=position.xz;')
-    shader.fragmentShader=bend.header+'varying vec2 capeP;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+    shader.vertexShader='varying vec2 capeP;varying float capeY;\n'+shader.vertexShader.replace('void main() {','void main() { capeP=position.xz;capeY=position.y;')
+    shader.fragmentShader='varying vec2 capeP;varying float capeY;\n'+brush+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
-      vec2 patchUV=capeP+2.3*sin(capeP.yx*.32+sin(capeP*.57))+5.*cos(capeP*.091);
-      float wash=.68*sin(patchUV.x*.34+sin(patchUV.y*.6))*sin(patchUV.y*.31+sin(patchUV.x*.19))
-        +.32*sin(patchUV.x*.087+patchUV.y*.12);
-      float grit=fract(52.982*fract(dot(floor(capeP*vec2(27.,54.)),vec2(.06711,.00584))))-.5;
-      float closeUp=1.-smoothstep(10.,42.,length(vViewPosition));
-      diffuseColor.rgb*=(1.+grit*.14*closeUp);
-      ${grass?`diffuseColor.rgb*=mix(vec3(.55,.78,.79),vec3(1.16,1.05,.78),.5+.5*wash);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.39,.28,.15),smoothstep(.54,.88,wash+grit*.1)*.48);`:
-      `diffuseColor.rgb*=1.+.053*wash;`}
-      ${bend.body}
+      {
+      float eye=length(vViewPosition);
+      float close=1.-smoothstep(9.,48.,eye),mid=1.-smoothstep(45.,190.,eye);
+      float broad=gouache(capeP*.115),patchy=gouache(capeP*.43+19.);
+      ${grass?`
+      float tuft=stroke(capeP*vec2(1.9,3.1)),leaf=close<=0.?.5:.5*dab(mat2(.94,.34,-.34,.94)*capeP*vec2(38.,7.))+.5*dab(mat2(.91,-.41,.41,.91)*capeP*vec2(31.,6.));
+      vec3 deep=vec3(.050,.235,.055),fresh=vec3(.150,.455,.050),sunny=vec3(.400,.640,.075);
+      vec3 field=mix(fresh,sunny,broad);
+      field=mix(field,deep,.46*(1.-patchy)*mix(.45,1.,mid));
+      // Short overlapping dabs, then crisp blades near the traveller.
+      field=mix(field,mix(deep,sunny,smoothstep(.36,.64,tuft)),.24*mid*(1.-close*.45));
+      field*=1.+close*.42*(smoothstep(.36,.64,leaf)-.5);
+      if(close>0.){
+      vec2 cell=floor(capeP*2.1);
+      vec2 spot=fract(capeP*2.1)-.2-.6*vec2(grainHash(cell),grainHash(cell+7.));
+      float bloom=step(.925,grainHash(cell+31.))*smoothstep(.48,.62,dab(capeP*.21+4.))*smoothstep(.105,.07,length(spot))*close;
+      field=mix(field,mix(vec3(1.,.96,.82),vec3(1.,.62,.05),step(.5,grainHash(cell+3.))),bloom);
+      }
+      vec3 dirt=mix(vec3(.50,.335,.165),vec3(.76,.58,.32),patchy)*(.86+.28*tuft);
+      vec3 shoreSand=mix(vec3(.80,.63,.37),vec3(.97,.83,.56),broad*.6+patchy*.4)*(.93+.14*tuft);
+      vec3 reefRock=mix(vec3(.36,.29,.24),vec3(.84,.69,.46),patchy*.7+tuft*.3);
+      vec3 slab=mix(vec3(.50,.47,.43),vec3(.72,.66,.54),patchy)*(.9+.2*tuft);
+      vec3 ground=mix(field,dirt,smoothstep(.40,.62,vSurfaceMix.y+.35*(tuft-.5)));
+      ground=mix(ground,shoreSand,smoothstep(.30,.60,vSurfaceMix.w+.35*(tuft-.5)));
+      // Bare reef belongs to the waterline. Higher ground keeps turf with outcrops.
+      float shoreline=1.-smoothstep(1.5,3.3,capeY+1.5*(patchy-.5));
+      float outcrop=smoothstep(.69,.75,dab(capeP*.31+40.)*.7+tuft*.3)*.8;
+      ground=mix(ground,reefRock,smoothstep(.34,.60,vSurfaceMix.x+.3*(tuft-.5))*max(shoreline,outcrop));
+      ground=mix(ground,slab,smoothstep(.30,.62,vPavedMix+.3*(tuft-.5)));
+      diffuseColor.rgb=mix(ground,diffuseColor.rgb,.07);`:`
+      // Asphalt: cool body, sun-bleached drifts, tar repairs, cracks and grit.
+      float drag=stroke(capeP*vec2(.9,2.3)),grain=grainHash(floor(capeP*46.));
+      vec3 tar=mix(vec3(.175,.190,.245),vec3(.335,.335,.365),broad*.55+patchy*.45);
+      tar=mix(tar,vec3(.50,.465,.42),.30*smoothstep(.56,.74,drag)*mid);
+      vec2 p=mat2(.86,.51,-.51,.86)*capeP*.21;
+      vec2 id=floor(p),q=abs(fract(p+.05*(dab(capeP*1.7)-.5))-.5);
+      float repair=step(.74,grainHash(id+5.))*step(q.x,.30)*step(q.y,.22+.12*grainHash(id));
+      float rim=repair*(1.-step(q.x,.287)*step(q.y,.207+.12*grainHash(id)));
+      tar=mix(tar,vec3(.115,.128,.175)*(.85+.4*drag),repair*.72);
+      tar=mix(tar,vec3(.025,.028,.042),rim*.8);
+      if(mid>0.){
+      float vein=abs(dab(capeP*.62+.55*dab(capeP*3.1))-.5);
+      float crack=(1.-smoothstep(.0,.0075+.004*dab(capeP*7.),vein))*smoothstep(.44,.56,dab(capeP*.17+2.));
+      tar=mix(tar,vec3(.022,.024,.036),crack*.88*mid);
+      tar=mix(tar,vec3(.30,.36,.13),.55*smoothstep(.0075,.018,vein)*(1.-smoothstep(.018,.034,vein))*smoothstep(.62,.72,dab(capeP*1.1))*smoothstep(.44,.56,dab(capeP*.17+2.)));
+      }
+      tar*=1.+close*.17*(grain-.5);
+      tar=mix(tar,vec3(.62,.58,.50),close*.35*step(.988,grain));
+      diffuseColor.rgb=tar;`}
+      }
     `)
   }
 }
