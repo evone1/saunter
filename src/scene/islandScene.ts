@@ -2,6 +2,8 @@ import {bendVerge} from './capeJunction'
 import {capeId} from './capeSun'
 import {capeBuildings,capeLookouts,pigment} from './capeArt'
 import {capeLighting} from './capeLighting'
+import {createDaylight} from './time/daylight'
+import {capeSolids} from './capeSolids'
 import {segmentIndex} from './geography'
 import {createChunkStreamer} from './streaming/streamer'
 import {buildingBuilder,loadIndex,runtimeIndex} from './streaming/buildings'
@@ -345,7 +347,10 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const scene={
     tile11,landmarks,collisionBuildings:full.buildings,
     root,cell,manifest,height,structure,spawn,profile,appearances,living,slice,groves,streaming,chunkTimings:built?.timings,
-    capeLight:cape?capeLighting(environment.sky.material,environment.ocean.material):undefined,
+    // Props outside the Fu An footprint (altar, shelter posts, railing, scooters, trees).
+    blockers:cape?capeSolids(structure.buildings):undefined,
+    // Every tile follows the shared clock; tile 01 adds its own grade.
+    daylight:cape?capeLighting(environment.sky.material,environment.ocean.material):createDaylight(profile,environment.sky.material,environment.ocean.material),
     get vegetationStats(){return landscape?.vegetationStats},
     phase04b:phase04bScene?{stats:phase04bScene.stats,recipes:phase04bScene.recipes}:undefined,
     facadeFinishes:architecture.facadeFinishes,residential,buildingLod:architecture.stats,

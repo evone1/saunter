@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import {capeId,capeDay,preview} from '../scene/capeSun'
+import {capeId} from '../scene/capeSun'
+import {useTimeOfDay} from '../stores/timeOfDay'
 import RideGuidePanel from './RideGuidePanel.vue'
 import {createRideGuide,type RideGuide} from '../scene/rideGuide'
 import {createScooters} from '../scene/scooters'
@@ -266,7 +267,7 @@ function gridRoadDistance(point:number[]){if(islandGeneration?.streaming)return 
 const PLAYER_RADIUS=travelerAsset.collider.radiusMeters,MAX_WALK_GRADE=.78
 function buildingCollision(point:number[]){if(islandGeneration?.streaming)return islandGeneration.structure.buildingClearance(point)<PLAYER_RADIUS;for(const ring of gridBuildingPolygons){if(inPolygon(point,ring))return true;for(let i=0;i<ring.length;i++)if(distanceToGridRoad(point,ring[i],ring[(i+1)%ring.length])<PLAYER_RADIUS)return true}return false}
 function terrainGrade(point:number[]){const step=Math.max(3,(activeGridScene?.terrain.sampleSpacingMeters||10)/2),east=(gridHeight(point[0]+step,point[1])-gridHeight(point[0]-step,point[1]))/(step*2),north=(gridHeight(point[0],point[1]+step)-gridHeight(point[0],point[1]-step))/(step*2);return Math.hypot(east,north)}
-function gridBlockReason(point:number[]){const cell=activeGridScene;if(!cell)return'OUTSIDE_REGION';if(point[0]<0||point[1]<0||point[0]>cell.properties.widthMeters||point[1]>cell.properties.heightMeters)return'OUTSIDE_REGION';if(!inGridLand(point,cell.land))return'WATER_COLLISION';const radius=PLAYER_RADIUS*.82;for(const [dx,dn] of [[0,0],[radius,0],[-radius,0],[0,radius],[0,-radius]] as number[][])if(!inGridLand([point[0]+dx,point[1]+dn],cell.land))return'WATER_COLLISION';const lm=islandGeneration?.landmarks;if(buildingCollision(point)||lm?.blocked(point[0],point[1]))return'BUILDING_COLLISION';if(lm?.floor(point[0],point[1])!==undefined)return'';const grade=terrainGrade(point);if(!Number.isFinite(grade))return'INVALID_TERRAIN_HEIGHT';if(grade>MAX_WALK_GRADE)return'SLOPE_TOO_STEEP';return''}
+function gridBlockReason(point:number[]){const cell=activeGridScene;if(!cell)return'OUTSIDE_REGION';if(point[0]<0||point[1]<0||point[0]>cell.properties.widthMeters||point[1]>cell.properties.heightMeters)return'OUTSIDE_REGION';if(!inGridLand(point,cell.land))return'WATER_COLLISION';const radius=PLAYER_RADIUS*.82;for(const [dx,dn] of [[0,0],[radius,0],[-radius,0],[0,radius],[0,-radius]] as number[][])if(!inGridLand([point[0]+dx,point[1]+dn],cell.land))return'WATER_COLLISION';const lm=islandGeneration?.landmarks;if(buildingCollision(point)||lm?.blocked(point[0],point[1])||islandGeneration?.blockers?.(point[0],point[1]))return'BUILDING_COLLISION';if(lm?.floor(point[0],point[1])!==undefined)return'';const grade=terrainGrade(point);if(!Number.isFinite(grade))return'INVALID_TERRAIN_HEIGHT';if(grade>MAX_WALK_GRADE)return'SLOPE_TOO_STEEP';return''}
 function moveOnGrid(dx:number,dz:number){if(!activeGridScene||!player)return;const start=player.position.clone();const sweep=(xStep:number,zStep:number)=>{const p=start.clone(),count=Math.max(1,Math.ceil(Math.hypot(xStep,zStep)/.18)),cx=xStep/count,cz=zStep/count;let reason='';for(let i=0;i<count;i++){const candidate=[p.x+cx,-(p.z+cz)];reason=gridBlockReason(candidate);if(!reason&&fleet?.parkedAt(candidate[0],-candidate[1]))reason='BUILDING_COLLISION';if(reason)break;if(islandGeneration?.landmarks?.clear(candidate)&&Math.abs(gridHeight(candidate[0],candidate[1])-gridHeight(p.x,-p.z))>.42){reason='SLOPE_TOO_STEEP';break}p.x+=cx;p.z+=cz;p.y=gridHeight(candidate[0],candidate[1])}return{p,reason,travel:Math.hypot(p.x-start.x,p.z-start.z)}};const full=sweep(dx,dz);let chosen=full;if(full.reason){const alongX=sweep(dx,0),alongZ=sweep(0,dz);chosen=alongX.travel>=alongZ.travel?alongX:alongZ;const attempted=[start.x+dx,-(start.z+dz)];movementDiagnostic.value={reason:chosen.travel>.005?`SLIDE 繚 ${full.reason}`:full.reason,candidate:`E ${attempted[0].toFixed(1)} 繚 N ${attempted[1].toFixed(1)}`,grade:`${(terrainGrade(attempted)*100).toFixed(0)}%`,roadDistance:`${gridRoadDistance(attempted).toFixed(1)} m`};if(gridAttemptMarker){gridAttemptMarker.position.set(attempted[0],gridHeight(attempted[0],attempted[1])+.22,-attempted[1]);gridAttemptMarker.visible=true}}else{movementDiagnostic.value={reason:'WALKABLE',candidate:'—',grade:`${(terrainGrade([full.p.x,-full.p.z])*100).toFixed(0)}%`,roadDistance:`${gridRoadDistance([full.p.x,-full.p.z]).toFixed(1)} m`};if(gridAttemptMarker)gridAttemptMarker.visible=false}
  if(chosen.travel>.001){if(airborne)chosen.p.y=start.y;player.position.copy(chosen.p);markGridRoads()}}
 function findGridWalkablePoints(limit=8){const cell=activeGridScene;if(!cell)return[];const result:{east:number;north:number;roadDistance:number;grade:number}[]=[],step=12;for(let north=step;north<cell.properties.heightMeters-step&&result.length<limit;north+=step)for(let east=step;east<cell.properties.widthMeters-step&&result.length<limit;east+=step){const point=[east,north],roadDistance=gridRoadDistance(point);if(roadDistance<12||gridBlockReason(point))continue;result.push({east,north,roadDistance:Number(roadDistance.toFixed(1)),grade:Number((terrainGrade(point)*100).toFixed(1))})}return result}
@@ -279,6 +280,7 @@ const travelerGroundSurfaces:THREE.Mesh[]=[]
 const travelerGroundRay=new THREE.Raycaster(new THREE.Vector3(),new THREE.Vector3(0,-1,0))
 const travelerGroundHits:THREE.Intersection[]=[]
 const sunOffset=new THREE.Vector3(-18,30,12)
+const timeOfDay=useTimeOfDay()
 let sliceShadowUpdate=0
 function configureShadow(size:number,extent:number,far:number,bias:number){
   if(sun.shadow.mapSize.x!==size&&sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
@@ -683,7 +685,6 @@ async function buildGridSceneData(load:number){
 
  islandGeneration=assembled
  const {cell,structure,spawn}=assembled
- if(assembled.capeLight)preview.minute=null
  activeGridScene=cell
  gridRoadSegments=structure.segments
  if(assembled.streaming)indexVisitRoads()
@@ -848,7 +849,7 @@ function retryIsland(){if(props.mode==='island')setMode()}
 function focusIslandAt(lat:number,lon:number){if(!geographicMap){pendingIslandFocus={lat,lon};return}geographicMap.flyTo({center:[lon,lat],zoom:15.4,pitch:58,duration:900})}
 function clear(){guide.value?.dispose();guide.value=undefined;fleet?.dispose();fleet=undefined;if(homeGlobe){scene.remove(homeGlobe.root);homeGlobe.dispose();homeGlobe=undefined;world=undefined as any}if(host.value){host.value.style.cursor='';host.value.removeAttribute('title')}drag=false;globePressed=false;poiInteraction=undefined;poiMarkers.value=[];resetMovement();resetJump();if(sun){sun.color.set('#fff0d4');sun.intensity=2.25;sun.shadow.normalBias=.025;configureShadow(1024,5,500,0);sunOffset.set(-18,30,12)}
 if(hemisphere){hemisphere.color.set('#fff7e7');hemisphere.groundColor.set('#647d72');hemisphere.intensity=1.45}
-if(renderer)renderer.toneMappingExposure=1;cameraObstacles.length=0;followHits.length=0;followDistance=0;gridLoad++;travelerGroundSurfaces.length=0;travelerGroundHits.length=0;islandRun++;if(islandLoad.status!=='idle')Object.assign(islandLoad,{status:'idle',stage:0,label:'',fraction:0,error:''});geographicMap?.remove();geographicMap=undefined;mapMarkers=[];pendingIslandFocus=undefined;activeGridScene=undefined;gridRoadSegments=[];visitBins.clear();gridBuildingPolygons=[];gridDebugHelpers=[];gridSpawnMarker=undefined;gridAttemptMarker=undefined;gridPlayerCollider=undefined;gridCameraHelper=undefined;playerMixer?.stopAllAction();activeTraveler?.vrm.scene.removeFromParent();activeTraveler=undefined;player=undefined as any;playerMixer=undefined;actions=undefined;gridDiagnostics.value=null;gridError.value='';if(loadView.status!=='idle'){loadView.status='idle';loadView.background=false;publishLoad()}loadMarks=undefined;for(const obj of [world,island,street])if(obj){scene.remove(obj);if(obj===islandGeneration?.root){obj.children.filter(o=>o.userData.debugOnly).forEach(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()});islandGeneration.dispose()}else obj.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()})}islandGeneration=undefined;world=island=street=undefined as any}
+if(renderer){renderer.toneMappingExposure=1;renderer.toneMapping=THREE.ACESFilmicToneMapping}cameraObstacles.length=0;followHits.length=0;followDistance=0;gridLoad++;travelerGroundSurfaces.length=0;travelerGroundHits.length=0;islandRun++;if(islandLoad.status!=='idle')Object.assign(islandLoad,{status:'idle',stage:0,label:'',fraction:0,error:''});geographicMap?.remove();geographicMap=undefined;mapMarkers=[];pendingIslandFocus=undefined;activeGridScene=undefined;gridRoadSegments=[];visitBins.clear();gridBuildingPolygons=[];gridDebugHelpers=[];gridSpawnMarker=undefined;gridAttemptMarker=undefined;gridPlayerCollider=undefined;gridCameraHelper=undefined;playerMixer?.stopAllAction();activeTraveler?.vrm.scene.removeFromParent();activeTraveler=undefined;player=undefined as any;playerMixer=undefined;actions=undefined;gridDiagnostics.value=null;gridError.value='';if(loadView.status!=='idle'){loadView.status='idle';loadView.background=false;publishLoad()}loadMarks=undefined;for(const obj of [world,island,street])if(obj){scene.remove(obj);if(obj===islandGeneration?.root){obj.children.filter(o=>o.userData.debugOnly).forEach(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()});islandGeneration.dispose()}else obj.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments||o instanceof THREE.Line)o.geometry.dispose()})}islandGeneration=undefined;world=island=street=undefined as any}
 function setMode(){clear()
  if(props.mode==='world'&&feature('close-cache'))releaseResidency()
  scene.background=new THREE.Color('#e9f1ef');if(props.mode==='world'){camera.near=.1;camera.far=200;camera.position.set(0,0,45);camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);scene.fog=null;scene.background=null;buildWorld()}else if(props.mode==='island'){void buildIsland()}else if(props.mode==='grid'){void buildGeographicGridScene()}else{camera.far=200;camera.updateProjectionMatrix();scene.fog=new THREE.Fog('#e9f1ef',45,95);chapterCompleteEmitted=props.completed.includes('harbor');buildStreet();camera.position.set(0,7,19);camera.lookAt(0,1,5)}}
@@ -900,7 +901,7 @@ function animate(timestamp=performance.now()){
  if(!walking&&activeTraveler&&!fleet?.riding)updateTraveler(dt,0)
  if(walking&&activeTraveler)sun.target.position.copy(player.position)
  else sun.target.position.set(0,0,0)
- if(props.mode==='grid')islandGeneration?.capeLight?.(sun,hemisphere,sunOffset,scene.fog,player?.position??camera.position)
+ if(props.mode==='grid')islandGeneration?.daylight?.(sun,hemisphere,sunOffset,scene.fog,player?.position??camera.position,timeOfDay.minute)
  sun.position.copy(sun.target.position).add(sunOffset)
  if(props.mode==='grid'&&gridPlayerCollider&&player)gridPlayerCollider.position.copy(player.position).add(new THREE.Vector3(0,.35,0))
  if(props.mode==='grid'&&props.gridView==='overview'&&activeGridScene){const horizontal=cameraDistance*Math.cos(cameraPitch),offset=new THREE.Vector3(Math.sin(cameraYaw)*horizontal,cameraDistance*Math.sin(cameraPitch),Math.cos(cameraYaw)*horizontal);camera.position.lerp(gridOverviewTarget.clone().add(offset),.12);camera.lookAt(gridOverviewTarget)}
@@ -974,14 +975,12 @@ function resetOnEditorFocus(event:FocusEvent){
 
 function keydown(event:KeyboardEvent){
   if(isEditing(event.target)||event.isComposing||event.ctrlKey||event.altKey||event.metaKey)return
-  if(props.mode==='grid'&&islandGeneration?.capeLight&&!props.poiPaused){
-    const day=capeDay()
-    const times:Record<string,number|null>={'0':null,'1':900,'2':Math.round(day.sunset)-24,'3':day.last}
-    if(Object.hasOwn(times,event.key)){
-      preview.minute=times[event.key]
-      event.preventDefault()
-      return
-    }
+  // Time of day on every tile: 1-4 presets, 0 back to the clock.
+  if(props.mode==='grid'&&!props.poiPaused&&!event.shiftKey&&/^[0-4]$/.test(event.key)){
+    if(event.key==='0')timeOfDay.select(null)
+    else timeOfDay.preset(Number(event.key)-1)
+    event.preventDefault()
+    return
   }
   if(event.key==='F3'&&import.meta.env.DEV&&props.mode==='grid'){
     event.preventDefault()
@@ -1050,7 +1049,7 @@ watch([()=>props.focus,()=>props.globeRevision],([value])=>{
 },{deep:true})
 onBeforeUnmount(()=>{cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);window.removeEventListener('blur',resetMovement);window.removeEventListener('focusin',resetOnEditorFocus);document.removeEventListener('visibilitychange',resetMovement);clear();clearIdleImages();void travelerPromise?.then(({vrm})=>VRMUtils.deepDispose(vrm.scene),()=>{});sceneModels.dispose();ktx2Loader?.dispose();renderer?.dispose()})
 function gridMovementSnapshot(){return{gridId:activeGridScene?.id||'',position:player?.position.toArray()||[],localEastNorth:player?[player.position.x,-player.position.z]:[],roadDistance:player?gridRoadDistance([player.position.x,-player.position.z]):null,reason:movementDiagnostic.value.reason,grade:player?terrainGrade([player.position.x,-player.position.z]):null}}
-const debugGridTools=import.meta.env.DEV?{findWalkablePoints:findGridWalkablePoints,placePlayer:debugPlaceGridPlayer,walk:debugWalkGrid,findMergedBoundaryCrossing,findBuildingApproachCase,findCoastApproachCase,probe:(east:number,north:number)=>gridBlockReason([east,north])}:undefined
+const debugGridTools=import.meta.env.DEV?{lighting:()=>({minute:timeOfDay.minute,offset:sunOffset.toArray().map(v=>+v.toFixed(2)),sun:+sun.intensity.toFixed(3),sunColor:sun.color.getHexString(),fill:+hemisphere.intensity.toFixed(3),fillColor:hemisphere.color.getHexString(),fog:(scene.fog as THREE.Fog|null)?.color.getHexString()??null,toneMapping:renderer.toneMapping,exposure:renderer.toneMappingExposure,tile:activeGridScene?.id??null}),findWalkablePoints:findGridWalkablePoints,placePlayer:debugPlaceGridPlayer,walk:debugWalkGrid,findMergedBoundaryCrossing,findBuildingApproachCase,findCoastApproachCase,probe:(east:number,north:number)=>gridBlockReason([east,north])}:undefined
 defineExpose({loadView,islandLoad,retryIsland,retryGridScene,resetMovement,focusIslandAt,gridError,gridDiagnostics,debugGIS,movementDiagnostic,gridMovementSnapshot,debugGridTools,gridAvatarStatus})
 </script>
 <template>

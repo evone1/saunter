@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import {seaDaylightGLSL} from './time/daylight'
 import {inRing,segmentDistance,type Geography,type Point} from './geography'
 import type {Structure} from './structure'
 
@@ -132,7 +133,7 @@ export function oceanFragment(options:OceanOptions){
     uniform float time;
     uniform bool hasReefContact;
     uniform int debugOcean;
-    uniform vec3 horizon,deep,shallow; uniform vec4 capeSun;
+    uniform vec3 horizon,deep,shallow; uniform vec4 capeSun,daySun;
     float mineral(vec2 p){
       vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
       vec4 q=fract((i.x+vec4(0,1,0,1))*.1031+(i.y+vec4(0,0,1,1))*.1079);
@@ -231,6 +232,7 @@ export function oceanFragment(options:OceanOptions){
         color+=vec3(.07,.13,.13)*port*(.26+.74*capeSun.w)*(.5+surface*.45);
         color=mix(color,horizon,smoothstep(350.,1150.,hazeDistance)*.86);
       }
+      ${seaDaylightGLSL}
       if(debugOcean==1)color=vec3(coast/135.);
       if(debugOcean==2)color=mix(mix(vec3(.25,.46,.64),vec3(.86,.68,.24),attrs.b),vec3(.16,.45,.30),port);
       if(debugOcean==3)color=mix(vec3(.86,.69,.28),vec3(.06,.19,.52),smoothstep(0.,8.,inferred));

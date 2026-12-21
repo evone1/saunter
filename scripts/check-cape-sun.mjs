@@ -1,6 +1,6 @@
 ﻿// Node 24: node scripts/check-cape-sun.mjs
 import assert from 'node:assert/strict'
-import {capeDay} from '../src/scene/capeSun.ts'
+import {solarDay as capeDay} from '../src/scene/time/solar.ts'
 
 assert.equal(capeDay(Date.parse('2026-12-19T15:59:00Z')).date,'2026-12-19')
 const midnight=capeDay(Date.parse('2026-12-19T16:00:00Z'))

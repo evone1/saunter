@@ -3,8 +3,7 @@ import { computed,nextTick,reactive,ref,watch } from 'vue'
 import SceneCanvas from './components/SceneCanvas.vue'
 import SceneAssistance from './components/SceneAssistance.vue'
 import SceneLoading from './components/SceneLoading.vue'
-import CapeMap from './components/CapeMap.vue'
-import {capeId} from './scene/capeSun'
+import TimeOfDayPanel from './components/TimeOfDayPanel.vue'
 import GeoAccordion from './components/GeoAccordion.vue'
 import PoiIcon from './components/PoiIcon.vue'
 import TripPicker from './components/TripPicker.vue'
@@ -241,7 +240,8 @@ function openMaps(ids:string[],travel='walking'){const list=ids.map(getPoi).filt
     </template>
 
     <template v-else-if="mode==='grid'">
-      <div class="grid-scene-info-stack"><button class="back-fab grid-scene-back" type="button" @click="goBack"><span class="grid-scene-back-arrow" aria-hidden="true">←</span><span>返回地理拼圖</span></button><Transition name="grid-scene-card"><section v-if="sceneReady" class="grid-scene-card"><span class="eyebrow"><span class="arabic-numeral">{{gridNo(selectedGrid.id)}}</span> · 小琉球地理拼圖</span><h2>{{gridName(selectedGrid.id)}}</h2><p>{{gridDisplayById.get(selectedGrid.id)?.subtitle}}</p><GeoAccordion :tile-id="selectedGrid.id" :roads="selectedGrid.roads" :buildings="selectedGrid.buildings" :area-km2="selectedGrid.properties.landAreaKm2"><CapeMap v-if="selectedGrid.id===capeId"/></GeoAccordion><div class="grid-view-switch"><button type="button" :class="{active:gridViewMode==='overview'}" :aria-pressed="gridViewMode==='overview'" @click="gridViewMode='overview'">微縮俯瞰</button><button type="button" :class="{active:gridViewMode==='walk'}" :aria-pressed="gridViewMode==='walk'" @click="gridViewMode='walk'">第三人稱探索</button></div></section></Transition></div>
+      <div class="grid-scene-info-stack"><button class="back-fab grid-scene-back" type="button" @click="goBack"><span class="grid-scene-back-arrow" aria-hidden="true">←</span><span>返回地理拼圖</span></button><Transition name="grid-scene-card"><section v-if="sceneReady" class="grid-scene-card"><span class="eyebrow"><span class="arabic-numeral">{{gridNo(selectedGrid.id)}}</span> · 小琉球地理拼圖</span><h2>{{gridName(selectedGrid.id)}}</h2><p>{{gridDisplayById.get(selectedGrid.id)?.subtitle}}</p><GeoAccordion :tile-id="selectedGrid.id" :roads="selectedGrid.roads" :buildings="selectedGrid.buildings" :area-km2="selectedGrid.properties.landAreaKm2"/><div class="grid-view-switch"><button type="button" :class="{active:gridViewMode==='overview'}" :aria-pressed="gridViewMode==='overview'" @click="gridViewMode='overview'">微縮俯瞰</button><button type="button" :class="{active:gridViewMode==='walk'}" :aria-pressed="gridViewMode==='walk'" @click="gridViewMode='walk'">第三人稱探索</button></div></section></Transition></div>
+      <TimeOfDayPanel v-if="sceneReady"/>
       <Transition name="scene-detail-pill"><p v-if="sceneReady&&sceneCanvas?.loadView?.background" class="scene-detail-pill" role="status"><i aria-hidden="true"></i>正在補齊沿途風景</p></Transition>
 
     </template>

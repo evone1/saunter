@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import {seaDaylightGLSL,skyDaylightGLSL} from './time/daylight'
 import {inRing,type Geography} from './geography'
 import type { Structure } from './structure'
 import { paintedCoast } from './artProfile'
@@ -28,7 +29,7 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
   const detail=options?oceanDetailUniforms(options,geo):undefined
   const seaMaterial=new THREE.ShaderMaterial({
     name:'Painted coastal water',
-    uniforms:{capeSun:{value:new THREE.Vector4(0,0,0,-1)},shore:{value:shore},margin:{value:margin},extent:{value:extent},time,
+    uniforms:{capeSun:{value:new THREE.Vector4(0,0,0,-1)},daySun:{value:new THREE.Vector4(0,0,0,-1)},shore:{value:shore},margin:{value:margin},extent:{value:extent},time,
       origin:{value:new THREE.Vector2(originE-Math.floor(phaseE/1000)*1000,originN-Math.floor(phaseN/1000)*1000)},horizon:{value:horizon},
       deep:{value:new THREE.Color(profile.deepWater)},shallow:{value:new THREE.Color(profile.shallowWater)},
       drift:{value:new THREE.Vector2(...profile.waveSpeed)},foamWidth:{value:profile.foamWidth},
@@ -47,7 +48,7 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
       uniform sampler2D shore;
       uniform vec2 margin,extent,origin,drift,waterHaze,sunAxis;
       uniform float time,foamWidth,highlights,skyReflection;
-      uniform vec3 horizon,deep,shallow;
+      uniform vec3 horizon,deep,shallow; uniform vec4 daySun;
 
       float hash(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5453);}
       float noise(vec2 p){
@@ -85,6 +86,7 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
         float grazing=1.-smoothstep(.02,.46,abs(viewDir.y));
         color=mix(color,horizon,skyReflection*grazing*grazing*(1.-near*.58));
         color=mix(color,horizon,smoothstep(waterHaze.x,waterHaze.y,dist));
+        ${seaDaylightGLSL}
         gl_FragColor=vec4(color,1.);
         #include <colorspace_fragment>
       }
@@ -99,7 +101,7 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
 
   const skyMaterial=new THREE.ShaderMaterial({
     depthWrite:false,depthTest:false,side:THREE.BackSide,
-    uniforms:{templeAfternoon:{value:0},templeClouds:{value:null},capeSun:{value:new THREE.Vector4(0,0,0,-1)},paint:{value:texture},horizon:{value:horizon},zenith:{value:new THREE.Color(profile.zenith)},
+    uniforms:{daySun:{value:new THREE.Vector4(0,0,0,-1)},templeAfternoon:{value:0},templeClouds:{value:null},capeSun:{value:new THREE.Vector4(0,0,0,-1)},paint:{value:texture},horizon:{value:horizon},zenith:{value:new THREE.Color(profile.zenith)},
       hasPaint:{value:!!texture},projectionMode:{value:projection==='equirectangular'?1:projection==='cloud-band'?2:0}},
     vertexShader:`
       varying vec3 direction;
@@ -112,7 +114,7 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
       varying vec3 direction;
       uniform sampler2D paint,templeClouds;
       uniform float templeAfternoon;
-      uniform vec3 horizon,zenith; uniform vec4 capeSun;
+      uniform vec3 horizon,zenith; uniform vec4 capeSun,daySun;
       uniform bool hasPaint;
       uniform int projectionMode;
       void main(){
@@ -155,6 +157,7 @@ export function buildEnvironment(geo:Geography, structure:Structure, texture:THR
           color+=vec3(1.,.39,.12)*pow(alignment,9.)*warmth*.72*smoothstep(-.18,.04,capeSun.y);
           color+=vec3(1.,.76,.37)*(smoothstep(.99991,.99995,alignment)+.36*pow(alignment,390.))*smoothstep(-.014,.01,capeSun.y);
         }
+        ${skyDaylightGLSL}
         gl_FragColor=vec4(color,1.);
         #include <colorspace_fragment>
       }
