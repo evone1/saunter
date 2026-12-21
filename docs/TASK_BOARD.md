@@ -1,4 +1,5 @@
 # Saunter 任務看板
+- 品質整合｜Codex codex/daylight-quality｜品質改善完成，待人工確認。SceneCanvas.vue、islandScene.ts 鎖定已解除。詳見 [品質報告](phase-daylight-quality-report.md)。
 
 ## 2026-12-21｜Codex 接手 TOD
 
