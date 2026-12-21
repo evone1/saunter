@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "review": "vite --mode review --host 127.0.0.1 --port 5188 --strictPort",
     "build": "vite build",
     "data:liuqiu": "node scripts/generate-liuqiu-grid.mjs && node scripts/build-liuqiu-scene-data.mjs && node scripts/sample-liuqiu-dem.mjs",
     "preview": "vite preview",

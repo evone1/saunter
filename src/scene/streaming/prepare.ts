@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 
 // These switches only apply to the opt-in Vite streaming scene.
-const params = new URLSearchParams(globalThis.location?.search)
+import {reviewFeatures} from '../reviewFeatures'
+const params = reviewFeatures()
 const enabled = import.meta.env?.DEV && params.get('phase04b')==='tile' && params.get('phase04c-stream')==='on'
 export const feature = (name:string)=> enabled && params.get(name)!=='off'
 

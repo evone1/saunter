@@ -15,6 +15,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
 import { VRMUtils } from '@pixiv/three-vrm'
 
+import {reviewFeatures} from '../scene/reviewFeatures'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import * as maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -728,10 +729,10 @@ async function buildGridSceneData(load:number){
  // thresholds) and the full building/water colliders before input is allowed.
  const spawnCheck=gridBlockReason([start[0],start[1]])
  if(spawnCheck)console.warn('Spawn point reports',spawnCheck,cell.id)
- if(import.meta.env.DEV&&cell.id==='3826-E186000-N2472000'&&new URLSearchParams(location.search).get('phase05a')==='on'){
+ if(import.meta.env.DEV&&cell.id==='3826-E186000-N2472000'&&reviewFeatures().get('phase05a')==='on'){
    fleet=createScooters(street,player,traveler.vrm,structure.segments,cell.places,gridBlockReason,gridSpawnYaw,
      (x,z)=>gridHeight(x,-z),id=>assembled.streaming?.stateOf(id),(x,z)=>travelerSurfaceHeight({x,z}))
-   if(new URLSearchParams(location.search).get('phase05c')==='on'){
+   if(reviewFeatures().get('phase05c')==='on'){
      guide.value=createRideGuide(fleet,cell,assembled.manifest.sceneOrigin,street,(x,z)=>travelerSurfaceHeight({x,z}))
    }
  }

@@ -1,3 +1,4 @@
+import {reviewFeatures} from './reviewFeatures'
 import {bendVerge} from './capeJunction'
 import {capeId} from './capeSun'
 import {capeBuildings,capeLookouts,pigment} from './capeArt'
@@ -70,7 +71,7 @@ export async function loadIslandScene(tileId:string, models:ReturnType<typeof cr
   const [original,artAssets]=await Promise.all([loadGeography(tileId,regionId),loadEnvironmentManifest()])
   await step('data','terrain')
   const testMode=import.meta.env.DEV?new URLSearchParams(location.search).get('phase03d'):null
-  const dev=import.meta.env.DEV?new URLSearchParams(location.search):new URLSearchParams()
+  const dev=import.meta.env.DEV?reviewFeatures():new URLSearchParams()
   const all=dev.get('phase04f')==='tile11'
   const trial=(all||dev.get('phase04f')==='v2')&&tileId==='3826-E186000-N2472000'
   const v2=import.meta.env.DEV&&trial?await import('./landmarks04f').then(m=>m.loadLandmarks(original,lifetime.signal))
