@@ -60,6 +60,7 @@
 | 04F-1/2 | 花瓶岩＋靈山寺資料準備與離線模型試作：GIS 定位、Commons 照片與授權紀錄、LOD0／LOD1、實景對照、場景預覽與效能（[V1](phase-04f-1-landmark-trial.md)、[V2 美術精修](phase-04f-2-landmark-v2.md)）。**不改執行期** | Claude | **V2 已通過人工驗收（2026-12-20）**；補拍照片（U-22）後可再修正 | 04F-0 | `docs/phase-04f-1-*.md`、`docs/phase-04f-2-*.md`、`data-src/phase04f/`、`scripts/phase04f/`、`artifacts/phase04f/` | — | `claude/phase04f-landmarks` |
 | 04F-3 | 地標執行期功能：K1 遠景 LOD1、K2 無建物足印擺放、K3 串流排除已覆寫建物、K6 平台整地與鋪面（[說明](phase-04f-1-landmark-trial.md) §7） | Codex | 待開始：等 Codex 確認 | 04F-1/2 驗收 | `src/scene/` 相關模組 | — | — |
 | 05CD | 騎乘穩定與導航 | Codex | 待人工驗收 | 53e996c | [報告](phase-05cd-navigation.md) | 本分支 SceneCanvas.vue 解鎖，效能未達標 | codex/phase05cd-navigation |
+| TOD | 全域時段：太陽計算、時段狀態（Pinia）、氣象快取、時段面板與光照共用模組，11 個圖幅可用；整合 codex/cape01 的 01 美術（僅 01） | Claude | 進行中 | c61f80e＋codex/cape01 | src/scene/time/*、src/stores/timeOfDay.ts、src/services/weather.ts、TimeOfDayPanel.vue、App.vue、capeLighting.ts、environment.ts、oceanDetail.ts | **`SceneCanvas.vue`（光照呼叫、時段快捷鍵）、`islandScene.ts`（daylight 掛載）由 Claude 鎖定，預計 2026-12-21 交付後解除** | claude/time-of-day（claude-tod） |
 | 05A | 白沙港埠速克達 | Codex | 審查中 | 012c774 | [操作與驗收](phase-05a-scooter.md) | 本分支 SceneCanvas.vue 已解鎖 | codex/phase05a-scooter |
 | 04F-T11-F | 全區精修與驗收 | Codex | 審查中 | 08f0b5f | 場景、測試 | 已解鎖 islandScene.ts，待人工驗收 | codex/phase04f-tile11-runtime |
 | 04F-T11-R | K7–K10 白沙港埠全區實驗 | Codex | 待人工驗收 | e0a0cbb、b99f81a | [報告](phase-04f-tile11-runtime.md) | 共用鎖解除，未合併 | codex/phase04f-tile11-runtime |

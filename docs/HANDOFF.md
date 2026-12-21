@@ -1,5 +1,10 @@
 # 跨 AI 交接紀錄
 
+## 2026-12-21｜Claude｜claude/time-of-day｜登記：全域時段與 01 美術整合
+
+- 基準 codex/phase05cd-navigation c61f80e，已合併 codex/cape01（衝突僅 islandScene.ts、SceneCanvas.vue，兩邊都保留）。
+- **請 Codex 注意：本分支鎖定 `SceneCanvas.vue`（光照每幀呼叫、0–3 時段快捷鍵、離開圖幅時重設色調）與 `islandScene.ts`（每個圖幅掛 daylight）。** 騎乘、導航、相機、碰撞邏輯不改。完成後在此更新並解除。
+
 ## 2026-12-20｜Codex｜01 面海路口校準
 
 - 01 保留前一輪原版資訊卡與日出至日落範圍。面海路口校準與本輪福安宮底稿原留在工作樹。
