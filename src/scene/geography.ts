@@ -265,7 +265,14 @@ export function ringClearanceIndex(rings:ReadonlyArray<Ring>,cellSize=24){
 }
 
 export function inLand(point: Point, polygons: Polygon[]) {
-  return polygons.some(([outer,...holes]) => outer?.length >= 3 && inRing(point,outer) && !holes.some(hole => inRing(point,hole)))
+  // Avoid constructing a holes array for every wheel and shoreline probe.
+  polygon: for(const polygon of polygons){
+    const outer=polygon[0]
+    if(!outer||outer.length<3||!inRing(point,outer))continue
+    for(let i=1;i<polygon.length;i++)if(inRing(point,polygon[i]))continue polygon
+    return true
+  }
+  return false
 }
 
 export function segmentDistance([x,y]: Point,[ax,ay]: Point,[bx,by]: Point) {

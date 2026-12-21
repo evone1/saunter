@@ -11,7 +11,16 @@ const V=T.Vector3,Q=T.Quaternion
 const clamp=T.MathUtils.clamp
 const axle=new V(1,0,0),up=new V(0,1,0)
 const pos=(o:T.Object3D)=>o.getWorldPosition(new V())
-const at=(b:Bike,n:string)=>pos(b.root.getObjectByName(n)!)
+// Parts belong to a particular LOD clone. Never retain a detached model.
+const partCache=new WeakMap<T.Object3D,Map<string,T.Object3D>>()
+function part(root:T.Object3D,name:string){
+ let map=partCache.get(root)
+ if(!map){map=new Map();partCache.set(root,map)}
+ let node=map.get(name)
+ if(!node){node=root.getObjectByName(name)!;map.set(name,node)}
+ return node
+}
+const at=(b:Bike,n:string)=>pos(part(b.root,n))
 const chunk=(x:number,z:number)=>'3826-c125-E'+(186000+125*Math.floor(x/125))+'-N'+(2472000+125*Math.floor(-z/125))
 
 // Analytic two-link IK in world metres. Preserve the rig's own segment lengths.
@@ -21,7 +30,7 @@ function aim(a:T.Object3D,b:T.Object3D,target:T.Vector3){
  a.quaternion.copy(a.parent!.getWorldQuaternion(new Q()).invert().multiply(delta).multiply(q))
 }
 function reach(a:T.Object3D,b:T.Object3D,c:T.Object3D,end:T.Vector3,pole:T.Vector3){
- const start=pos(a),l=start.distanceTo(pos(b)),r=pos(b).distanceTo(pos(c))
+ const start=pos(a),middle=pos(b),l=start.distanceTo(middle),r=middle.distanceTo(pos(c))
  const dir=end.clone().sub(start),d=clamp(dir.length(),Math.abs(l-r)+.0001,l+r-.0001)
  dir.normalize()
  const t=(l*l-r*r+d*d)/(2*d)
@@ -40,14 +49,15 @@ function pose(v:Vrm,b:Bike,dt:number){
  const parent=v.scene.parent!
  v.scene.position.set(0,0,0)
  const hip=bone('hips')
+ const parentRotation=parent.getWorldQuaternion(new Q())
  const seat=parent.worldToLocal(at(b,'SeatCenter')).add(new V(0,.105,.105))
  v.scene.position.copy(seat.sub(parent.worldToLocal(pos(hip))))
  for(const side of ['left','right'] as const){
    const left=side==='left',suffix=left?'L':'R'
-   const pole=(x:number,y:number,z:number)=>new V(left?x:-x,y,z).applyQuaternion(parent.getWorldQuaternion(new Q()))
+   const pole=(x:number,y:number,z:number)=>new V(left?x:-x,y,z).applyQuaternion(parentRotation)
    const foot=bone(`${side}Foot`),rest=at(b,'Footrest'+suffix).add(pole(.045,.079,-.085))
    reach(bone(`${side}UpperLeg`),bone(`${side}LowerLeg`),foot,rest,pole(.24,.4,1))
-   foot.quaternion.copy(foot.parent!.getWorldQuaternion(new Q()).invert().multiply(parent.getWorldQuaternion(new Q())))
+   foot.quaternion.copy(foot.parent!.getWorldQuaternion(new Q()).invert().multiply(parentRotation))
    reach(bone(`${side}UpperArm`),bone(`${side}LowerArm`),bone(`${side}Hand`),at(b,'Grip'+suffix).add(pole(0,.025,-.065)),pole(.55,-1,-.3))
  }
  v.update(Math.min(dt,1/30))
@@ -79,10 +89,14 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
    const sx=Math.sin(yaw),sz=Math.cos(yaw),y=height(x,z)
    for(const d of [0,.58,-.58]){
      const X=x+d*sx,Z=z+d*sz
-     if(blocked([X,-Z])||Math.abs(height(X,Z)-y)>.27)return false
+     if(blocked([X,-Z])||(d!==0&&Math.abs(height(X,Z)-y)>.27))return false
      for(const o of bikes)if(o!==skip){
-       const a=clamp((X-o.x)*Math.sin(o.yaw)+(Z-o.z)*Math.cos(o.yaw),-.58,.58)
-       if(Math.hypot(X-o.x-a*Math.sin(o.yaw),Z-o.z-a*Math.cos(o.yaw))<.68)return false
+       // Conservative broad phase around the unchanged 0.58 m segment + 0.68 m radius.
+       const dx=X-o.x,dz=Z-o.z
+       if(Math.abs(dx)>1.27||Math.abs(dz)>1.27)continue
+       const sin=Math.sin(o.yaw),cos=Math.cos(o.yaw)
+       const a=clamp(dx*sin+dz*cos,-.58,.58)
+       if(Math.hypot(dx-a*sin,dz-a*cos)<.68)return false
      }
    }
    return true
@@ -155,7 +169,7 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
  }
  function swap(b:Bike,lod:number){
    if(b.lod===lod||lod>=0&&!models[lod])return
-   b.root.clear();b.lod=lod
+   partCache.delete(b.root);b.root.clear();b.lod=lod
    if(lod>=0){b.root.add(models[lod].clone());ground(b)}
  }
  async function load(){
@@ -174,6 +188,7 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
    return bikes.some(b=>{
      if(b.lod<0||b===riding)return false
      const dx=x-b.x,dz=z-b.z
+     if(Math.abs(dx)>1.20||Math.abs(dz)>1.20)return false
      const s=Math.sin(b.yaw),c=Math.cos(b.yaw)
      return Math.hypot(dx*c-dz*s,Math.max(0,Math.abs(dx*s+dz*c)-.58))<.61
    })
@@ -209,8 +224,8 @@ export function createScooters(parent:T.Object3D,player:T.Object3D,vrm:Vrm,roads
  }
  function animateParts(b:Bike){
    for(const name of ['FrontWheel','RearWheel','Steering']){
-     const o=b.root.getObjectByName(name)!
-     o.quaternion.copy(models[0].getObjectByName(name)!.quaternion)
+     const o=part(b.root,name)
+     o.quaternion.copy(part(models[0],name).quaternion)
      o.rotateOnAxis(name==='Steering'?up:axle,name==='Steering'?steer:b.spin)
    }
  }
