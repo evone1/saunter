@@ -1,0 +1,15 @@
+{
+  "tile": "3826-E184000-N2471000",
+  "failedRequests": 1,
+  "err": {
+    "text": "Saunter 拾境 BOARDING PASS NO. 05 杉福生態廊道・山豬溝 這段航程遇到了亂流 FROM 小琉球 TO 杉福綠徑 TRAVELER 旅人 DATE 2026.12.21 MODE 微縮俯瞰 TILE 3826-E184000-N2471000 這段航程暫時中斷了，資料沒有順利抵達。可以重新載入，或先回到上一站。 Failed to fetch 重新載入 返回地理拼圖 TRAVEL PASS NO. 05 DESTINATION 杉福綠徑 拾境 26.12.21",
+    "buttons": [
+      "重新載入",
+      "返回地理拼圖"
+    ]
+  },
+  "ok": {
+    "status": "ready",
+    "diag": "3826-E184000-N2471000"
+  }
+}

@@ -2,7 +2,9 @@
 
 ## 2026-12-21｜Codex 接手 TOD
 
-依使用者指示由 codex/daylight-integration 接續 4d5fc39 未提交工作。僅本分支鎖定 SceneCanvas.vue、islandScene.ts 及時段模組至交付，Claude 工作樹不變。
+依使用者指示接續 Claude 4d5fc39 的未提交成果。Codex 負責本分支時段模組、面板、光照、01 物件碰撞與驗收；共用 SceneCanvas.vue、islandScene.ts 本分支鎖已釋放。原 Claude 工作樹及其鎖未改。
+
+7f617a2 接入時段與原版海岬，6a5e786 修正手機提示遮擋。時段 126/126、照片 23/23、騎乘切時段抵達、Build 通過。舊 UI 17/22，型別維持 9 錯，騎乘平均 52.18 FPS。詳 [驗收報告](time-of-day-report.md) 及 artifacts/time-of-day/index.html。待人工確認福安宮背光與介面，不合併。下方 Claude 鎖為歷史登記。
 
 ## 2026-12-21｜Claude｜claude/time-of-day｜登記：全域時段與 01 美術整合
 

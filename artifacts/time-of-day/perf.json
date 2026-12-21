@@ -1,0 +1,134 @@
+[
+ {
+  "label": "base",
+  "case": "01-temple",
+  "minute": null,
+  "avg": 12.3,
+  "fps": 81.4,
+  "p50": 11.7,
+  "p95": 18.8,
+  "calls": 106,
+  "tri": 238645
+ },
+ {
+  "label": "base",
+  "case": "11-harbour",
+  "minute": null,
+  "avg": 12,
+  "fps": 83.3,
+  "p50": 11.4,
+  "p95": 16.1,
+  "calls": 103,
+  "tri": 394853
+ },
+ {
+  "label": "tod",
+  "case": "01-temple",
+  "minute": 900,
+  "avg": 12.7,
+  "fps": 79,
+  "p50": 12.2,
+  "p95": 19.5,
+  "calls": 109,
+  "tri": 258328
+ },
+ {
+  "label": "tod",
+  "case": "01-temple",
+  "minute": "golden",
+  "avg": 12.1,
+  "fps": 82.9,
+  "p50": 11.3,
+  "p95": 19,
+  "calls": 110,
+  "tri": 260392
+ },
+ {
+  "label": "tod",
+  "case": "11-harbour",
+  "minute": 900,
+  "avg": 11.9,
+  "fps": 84,
+  "p50": 11.4,
+  "p95": 17.3,
+  "calls": 103,
+  "tri": 394853
+ },
+ {
+  "label": "tod",
+  "case": "11-harbour",
+  "minute": "golden",
+  "avg": 12,
+  "fps": 83.7,
+  "p50": 11.5,
+  "p95": 16.9,
+  "calls": 103,
+  "tri": 394853
+ },
+ {
+  "label": "base",
+  "case": "01-temple",
+  "minute": null,
+  "avg": 12.9,
+  "fps": 77.6,
+  "p50": 12.7,
+  "p95": 20.3,
+  "calls": 106,
+  "tri": 238645
+ },
+ {
+  "label": "base",
+  "case": "11-harbour",
+  "minute": null,
+  "avg": 12.4,
+  "fps": 80.4,
+  "p50": 11.8,
+  "p95": 17.6,
+  "calls": 157,
+  "tri": 492990
+ },
+ {
+  "label": "tod",
+  "case": "01-temple",
+  "minute": 900,
+  "avg": 14.1,
+  "fps": 70.7,
+  "p50": 13.1,
+  "p95": 20.8,
+  "calls": 109,
+  "tri": 258328
+ },
+ {
+  "label": "tod",
+  "case": "01-temple",
+  "minute": "golden",
+  "avg": 13.4,
+  "fps": 74.4,
+  "p50": 12.2,
+  "p95": 20.1,
+  "calls": 110,
+  "tri": 260392
+ },
+ {
+  "label": "tod",
+  "case": "11-harbour",
+  "minute": 900,
+  "avg": 13,
+  "fps": 76.8,
+  "p50": 12.5,
+  "p95": 18.1,
+  "calls": 97,
+  "tri": 372668
+ },
+ {
+  "label": "tod",
+  "case": "11-harbour",
+  "minute": "golden",
+  "avg": 13.3,
+  "fps": 75.1,
+  "p50": 12.9,
+  "p95": 17.6,
+  "calls": 97,
+  "tri": 372668
+ }
+]

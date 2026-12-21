@@ -1,0 +1,12 @@
+Build 0 (30.60s)
+scene:check 0 (11 scenes, 68 mapped land-use polygons, 50 shared building IDs)
+vue-tsc 2
+src/App.vue(29,15): error TS2352
+src/components/SceneCanvas.vue(17,1): error TS2578
+src/components/SceneCanvas.vue(86,30): error TS2345
+src/components/SceneCanvas.vue(149,395): error TS2724
+src/data/poiCatalog.ts(7,30): error TS7016
+src/scene/landscape.ts(59,94): error TS2339
+src/scene/landscape.ts(461,36): error TS7006
+src/scene/portQuay.ts(97,9): error TS7034
+src/scene/portQuay.ts(187,68): error TS7005

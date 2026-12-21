@@ -1,0 +1,2326 @@
+{
+  "base": "http://127.0.0.1:5197/",
+  "tiles": {
+    "3826-E183000-N2469000": {
+      "presets": [
+        {
+          "k": 1,
+          "selected": 394,
+          "expected": 394,
+          "light": {
+            "minute": 394,
+            "offset": [
+              72.03,
+              8.36,
+              33.78
+            ],
+            "sun": 0.009,
+            "sunColor": "ff9c50",
+            "fill": 0.815,
+            "fillColor": "bac9f1",
+            "fog": "e6ad9a",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E183000-N2469000"
+          }
+        },
+        {
+          "k": 2,
+          "selected": 900,
+          "expected": 900,
+          "light": {
+            "minute": 900,
+            "offset": [
+              -52.71,
+              35.18,
+              48.82
+            ],
+            "sun": 2.36,
+            "sunColor": "fff4de",
+            "fill": 1.22,
+            "fillColor": "e2f2ff",
+            "fog": "bbdff0",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E183000-N2469000"
+          }
+        },
+        {
+          "k": 3,
+          "selected": 1015,
+          "expected": 1015,
+          "light": {
+            "minute": 1015,
+            "offset": [
+              -70.59,
+              8.36,
+              36.7
+            ],
+            "sun": 3.134,
+            "sunColor": "ff9d53",
+            "fill": 1.025,
+            "fillColor": "d0e0f9",
+            "fog": "eab7a4",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E183000-N2469000"
+          }
+        },
+        {
+          "k": 4,
+          "selected": 1039,
+          "expected": 1039,
+          "light": {
+            "minute": 1039,
+            "offset": [
+              -72.04,
+              8.36,
+              33.76
+            ],
+            "sun": 0.005,
+            "sunColor": "ff9c50",
+            "fill": 0.814,
+            "fillColor": "bac9f1",
+            "fog": "e6ad9a",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E183000-N2469000"
+          }
+        }
+      ],
+      "slider": {
+        "minute": 600,
+        "offset": [
+          35.71,
+          47.25,
+          53.78
+        ],
+        "sun": 2.36,
+        "sunColor": "fff4de",
+        "fill": 1.22,
+        "fillColor": "e2f2ff",
+        "fog": "bbdff0",
+        "toneMapping": 4,
+        "exposure": 0.95,
+        "tile": "3826-E183000-N2469000"
+      },
+      "shaderErrors": 0
+    },
+    "3826-E183000-N2470000": {
+      "presets": [
+        {
+          "k": 1,
+          "selected": 394,
+          "expected": 394,
+          "light": {
+            "minute": 394,
+            "offset": [
+              57.23,
+              6.64,
+              26.84
+            ],
+            "sun": 0.008,
+            "sunColor": "ffad7b",
+            "fill": 0.802,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E183000-N2470000"
+          }
+        },
+        {
+          "k": 2,
+          "selected": 900,
+          "expected": 900,
+          "light": {
+            "minute": 900,
+            "offset": [
+              -41.88,
+              27.95,
+              38.79
+            ],
+            "sun": 2.06,
+            "sunColor": "fff8ec",
+            "fill": 1.17,
+            "fillColor": "edf5ff",
+            "fog": "c1d9e6",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E183000-N2470000"
+          }
+        },
+        {
+          "k": 3,
+          "selected": 1015,
+          "expected": 1015,
+          "light": {
+            "minute": 1015,
+            "offset": [
+              -56.09,
+              6.64,
+              29.16
+            ],
+            "sun": 2.673,
+            "sunColor": "ffad7c",
+            "fill": 0.993,
+            "fillColor": "e2e3f0",
+            "fog": "cfb3af",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E183000-N2470000"
+          }
+        },
+        {
+          "k": 4,
+          "selected": 1039,
+          "expected": 1039,
+          "light": {
+            "minute": 1039,
+            "offset": [
+              -57.24,
+              6.64,
+              26.83
+            ],
+            "sun": 0.004,
+            "sunColor": "ffad7b",
+            "fill": 0.801,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E183000-N2470000"
+          }
+        }
+      ],
+      "slider": {
+        "minute": 637,
+        "offset": [
+          19.81,
+          41.15,
+          44.21
+        ],
+        "sun": 2.06,
+        "sunColor": "fff8ec",
+        "fill": 1.17,
+        "fillColor": "edf5ff",
+        "fog": "c1d9e6",
+        "toneMapping": 4,
+        "exposure": 0.95,
+        "tile": "3826-E183000-N2470000"
+      },
+      "shaderErrors": 0
+    },
+    "3826-E184000-N2469000": {
+      "presets": [
+        {
+          "k": 1,
+          "selected": 394,
+          "expected": 394,
+          "light": {
+            "minute": 394,
+            "offset": [
+              57.23,
+              6.64,
+              26.84
+            ],
+            "sun": 0.008,
+            "sunColor": "ffad7b",
+            "fill": 0.802,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2469000"
+          }
+        },
+        {
+          "k": 2,
+          "selected": 900,
+          "expected": 900,
+          "light": {
+            "minute": 900,
+            "offset": [
+              -41.88,
+              27.95,
+              38.79
+            ],
+            "sun": 2.06,
+            "sunColor": "fff8ec",
+            "fill": 1.17,
+            "fillColor": "edf5ff",
+            "fog": "c1d9e6",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2469000"
+          }
+        },
+        {
+          "k": 3,
+          "selected": 1015,
+          "expected": 1015,
+          "light": {
+            "minute": 1015,
+            "offset": [
+              -56.09,
+              6.64,
+              29.16
+            ],
+            "sun": 2.673,
+            "sunColor": "ffad7c",
+            "fill": 0.993,
+            "fillColor": "e2e3f0",
+            "fog": "cfb3af",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2469000"
+          }
+        },
+        {
+          "k": 4,
+          "selected": 1039,
+          "expected": 1039,
+          "light": {
+            "minute": 1039,
+            "offset": [
+              -57.24,
+              6.64,
+              26.83
+            ],
+            "sun": 0.004,
+            "sunColor": "ffad7b",
+            "fill": 0.801,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2469000"
+          }
+        }
+      ],
+      "slider": {
+        "minute": 674,
+        "offset": [
+          10.73,
+          43.43,
+          45.15
+        ],
+        "sun": 2.06,
+        "sunColor": "fff8ec",
+        "fill": 1.17,
+        "fillColor": "edf5ff",
+        "fog": "c1d9e6",
+        "toneMapping": 4,
+        "exposure": 0.95,
+        "tile": "3826-E184000-N2469000"
+      },
+      "shaderErrors": 0
+    },
+    "3826-E184000-N2470000": {
+      "presets": [
+        {
+          "k": 1,
+          "selected": 394,
+          "expected": 394,
+          "light": {
+            "minute": 394,
+            "offset": [
+              57.23,
+              6.64,
+              26.84
+            ],
+            "sun": 0.008,
+            "sunColor": "ffad7b",
+            "fill": 0.802,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2470000"
+          }
+        },
+        {
+          "k": 2,
+          "selected": 900,
+          "expected": 900,
+          "light": {
+            "minute": 900,
+            "offset": [
+              -41.88,
+              27.95,
+              38.79
+            ],
+            "sun": 2.06,
+            "sunColor": "fff8ec",
+            "fill": 1.17,
+            "fillColor": "edf5ff",
+            "fog": "c1d9e6",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2470000"
+          }
+        },
+        {
+          "k": 3,
+          "selected": 1015,
+          "expected": 1015,
+          "light": {
+            "minute": 1015,
+            "offset": [
+              -56.09,
+              6.64,
+              29.16
+            ],
+            "sun": 2.673,
+            "sunColor": "ffad7c",
+            "fill": 0.993,
+            "fillColor": "e2e3f0",
+            "fog": "cfb3af",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2470000"
+          }
+        },
+        {
+          "k": 4,
+          "selected": 1039,
+          "expected": 1039,
+          "light": {
+            "minute": 1039,
+            "offset": [
+              -57.24,
+              6.64,
+              26.83
+            ],
+            "sun": 0.004,
+            "sunColor": "ffad7b",
+            "fill": 0.801,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2470000"
+          }
+        }
+      ],
+      "slider": {
+        "minute": 711,
+        "offset": [
+          1.38,
+          44.34,
+          45.52
+        ],
+        "sun": 2.06,
+        "sunColor": "fff8ec",
+        "fill": 1.17,
+        "fillColor": "edf5ff",
+        "fog": "c1d9e6",
+        "toneMapping": 4,
+        "exposure": 0.95,
+        "tile": "3826-E184000-N2470000"
+      },
+      "shaderErrors": 0
+    },
+    "3826-E184000-N2471000": {
+      "presets": [
+        {
+          "k": 1,
+          "selected": 394,
+          "expected": 394,
+          "light": {
+            "minute": 394,
+            "offset": [
+              57.23,
+              6.64,
+              26.84
+            ],
+            "sun": 0.008,
+            "sunColor": "ffad7b",
+            "fill": 0.802,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2471000"
+          }
+        },
+        {
+          "k": 2,
+          "selected": 900,
+          "expected": 900,
+          "light": {
+            "minute": 900,
+            "offset": [
+              -41.88,
+              27.95,
+              38.79
+            ],
+            "sun": 2.06,
+            "sunColor": "fff8ec",
+            "fill": 1.17,
+            "fillColor": "edf5ff",
+            "fog": "c1d9e6",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2471000"
+          }
+        },
+        {
+          "k": 3,
+          "selected": 1015,
+          "expected": 1015,
+          "light": {
+            "minute": 1015,
+            "offset": [
+              -56.09,
+              6.64,
+              29.16
+            ],
+            "sun": 2.673,
+            "sunColor": "ffad7c",
+            "fill": 0.993,
+            "fillColor": "e2e3f0",
+            "fog": "cfb3af",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2471000"
+          }
+        },
+        {
+          "k": 4,
+          "selected": 1039,
+          "expected": 1039,
+          "light": {
+            "minute": 1039,
+            "offset": [
+              -57.24,
+              6.64,
+              26.83
+            ],
+            "sun": 0.004,
+            "sunColor": "ffad7b",
+            "fill": 0.801,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2471000"
+          }
+        }
+      ],
+      "slider": {
+        "minute": 748,
+        "offset": [
+          -8.01,
+          43.84,
+          45.31
+        ],
+        "sun": 2.06,
+        "sunColor": "fff8ec",
+        "fill": 1.17,
+        "fillColor": "edf5ff",
+        "fog": "c1d9e6",
+        "toneMapping": 4,
+        "exposure": 0.95,
+        "tile": "3826-E184000-N2471000"
+      },
+      "shaderErrors": 0
+    },
+    "3826-E184000-N2472000": {
+      "presets": [
+        {
+          "k": 1,
+          "selected": 394,
+          "expected": 394,
+          "light": {
+            "minute": 394,
+            "offset": [
+              57.23,
+              6.64,
+              26.84
+            ],
+            "sun": 0.008,
+            "sunColor": "ffad7b",
+            "fill": 0.802,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2472000"
+          }
+        },
+        {
+          "k": 2,
+          "selected": 900,
+          "expected": 900,
+          "light": {
+            "minute": 900,
+            "offset": [
+              -41.88,
+              27.95,
+              38.79
+            ],
+            "sun": 2.06,
+            "sunColor": "fff8ec",
+            "fill": 1.17,
+            "fillColor": "edf5ff",
+            "fog": "c1d9e6",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2472000"
+          }
+        },
+        {
+          "k": 3,
+          "selected": 1015,
+          "expected": 1015,
+          "light": {
+            "minute": 1015,
+            "offset": [
+              -56.09,
+              6.64,
+              29.16
+            ],
+            "sun": 2.673,
+            "sunColor": "ffad7c",
+            "fill": 0.993,
+            "fillColor": "e2e3f0",
+            "fog": "cfb3af",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2472000"
+          }
+        },
+        {
+          "k": 4,
+          "selected": 1039,
+          "expected": 1039,
+          "light": {
+            "minute": 1039,
+            "offset": [
+              -57.24,
+              6.64,
+              26.83
+            ],
+            "sun": 0.004,
+            "sunColor": "ffad7b",
+            "fill": 0.801,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E184000-N2472000"
+          }
+        }
+      ],
+      "slider": {
+        "minute": 785,
+        "offset": [
+          -17.19,
+          41.96,
+          44.54
+        ],
+        "sun": 2.06,
+        "sunColor": "fff8ec",
+        "fill": 1.17,
+        "fillColor": "edf5ff",
+        "fog": "c1d9e6",
+        "toneMapping": 4,
+        "exposure": 0.95,
+        "tile": "3826-E184000-N2472000"
+      },
+      "shaderErrors": 0
+    },
+    "3826-E185000-N2470000": {
+      "presets": [
+        {
+          "k": 1,
+          "selected": 394,
+          "expected": 394,
+          "light": {
+            "minute": 394,
+            "offset": [
+              57.23,
+              6.64,
+              26.84
+            ],
+            "sun": 0.008,
+            "sunColor": "ffad7b",
+            "fill": 0.802,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2470000"
+          }
+        },
+        {
+          "k": 2,
+          "selected": 900,
+          "expected": 900,
+          "light": {
+            "minute": 900,
+            "offset": [
+              -41.88,
+              27.95,
+              38.79
+            ],
+            "sun": 2.06,
+            "sunColor": "fff8ec",
+            "fill": 1.17,
+            "fillColor": "edf5ff",
+            "fog": "c1d9e6",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2470000"
+          }
+        },
+        {
+          "k": 3,
+          "selected": 1015,
+          "expected": 1015,
+          "light": {
+            "minute": 1015,
+            "offset": [
+              -56.09,
+              6.64,
+              29.16
+            ],
+            "sun": 2.673,
+            "sunColor": "ffad7c",
+            "fill": 0.993,
+            "fillColor": "e2e3f0",
+            "fog": "cfb3af",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2470000"
+          }
+        },
+        {
+          "k": 4,
+          "selected": 1039,
+          "expected": 1039,
+          "light": {
+            "minute": 1039,
+            "offset": [
+              -57.24,
+              6.64,
+              26.83
+            ],
+            "sun": 0.004,
+            "sunColor": "ffad7b",
+            "fill": 0.801,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2470000"
+          }
+        }
+      ],
+      "slider": {
+        "minute": 822,
+        "offset": [
+          -25.93,
+          38.73,
+          43.22
+        ],
+        "sun": 2.06,
+        "sunColor": "fff8ec",
+        "fill": 1.17,
+        "fillColor": "edf5ff",
+        "fog": "c1d9e6",
+        "toneMapping": 4,
+        "exposure": 0.95,
+        "tile": "3826-E185000-N2470000"
+      },
+      "shaderErrors": 0
+    },
+    "3826-E185000-N2471000": {
+      "presets": [
+        {
+          "k": 1,
+          "selected": 394,
+          "expected": 394,
+          "light": {
+            "minute": 394,
+            "offset": [
+              57.23,
+              6.64,
+              26.84
+            ],
+            "sun": 0.008,
+            "sunColor": "ffad7b",
+            "fill": 0.802,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2471000"
+          }
+        },
+        {
+          "k": 2,
+          "selected": 900,
+          "expected": 900,
+          "light": {
+            "minute": 900,
+            "offset": [
+              -41.88,
+              27.95,
+              38.79
+            ],
+            "sun": 2.06,
+            "sunColor": "fff8ec",
+            "fill": 1.17,
+            "fillColor": "edf5ff",
+            "fog": "c1d9e6",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2471000"
+          }
+        },
+        {
+          "k": 3,
+          "selected": 1015,
+          "expected": 1015,
+          "light": {
+            "minute": 1015,
+            "offset": [
+              -56.09,
+              6.64,
+              29.16
+            ],
+            "sun": 2.673,
+            "sunColor": "ffad7c",
+            "fill": 0.993,
+            "fillColor": "e2e3f0",
+            "fog": "cfb3af",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2471000"
+          }
+        },
+        {
+          "k": 4,
+          "selected": 1039,
+          "expected": 1039,
+          "light": {
+            "minute": 1039,
+            "offset": [
+              -57.24,
+              6.64,
+              26.83
+            ],
+            "sun": 0.004,
+            "sunColor": "ffad7b",
+            "fill": 0.801,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2471000"
+          }
+        }
+      ],
+      "slider": {
+        "minute": 859,
+        "offset": [
+          -33.99,
+          34.25,
+          41.37
+        ],
+        "sun": 2.06,
+        "sunColor": "fff8ec",
+        "fill": 1.17,
+        "fillColor": "edf5ff",
+        "fog": "c1d9e6",
+        "toneMapping": 4,
+        "exposure": 0.95,
+        "tile": "3826-E185000-N2471000"
+      },
+      "shaderErrors": 0
+    },
+    "3826-E185000-N2472000": {
+      "presets": [
+        {
+          "k": 1,
+          "selected": 394,
+          "expected": 394,
+          "light": {
+            "minute": 394,
+            "offset": [
+              57.23,
+              6.64,
+              26.84
+            ],
+            "sun": 0.008,
+            "sunColor": "ffad7b",
+            "fill": 0.802,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2472000"
+          }
+        },
+        {
+          "k": 2,
+          "selected": 900,
+          "expected": 900,
+          "light": {
+            "minute": 900,
+            "offset": [
+              -41.88,
+              27.95,
+              38.79
+            ],
+            "sun": 2.06,
+            "sunColor": "fff8ec",
+            "fill": 1.17,
+            "fillColor": "edf5ff",
+            "fog": "c1d9e6",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2472000"
+          }
+        },
+        {
+          "k": 3,
+          "selected": 1015,
+          "expected": 1015,
+          "light": {
+            "minute": 1015,
+            "offset": [
+              -56.09,
+              6.64,
+              29.16
+            ],
+            "sun": 2.673,
+            "sunColor": "ffad7c",
+            "fill": 0.993,
+            "fillColor": "e2e3f0",
+            "fog": "cfb3af",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2472000"
+          }
+        },
+        {
+          "k": 4,
+          "selected": 1039,
+          "expected": 1039,
+          "light": {
+            "minute": 1039,
+            "offset": [
+              -57.24,
+              6.64,
+              26.83
+            ],
+            "sun": 0.004,
+            "sunColor": "ffad7b",
+            "fill": 0.801,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E185000-N2472000"
+          }
+        }
+      ],
+      "slider": {
+        "minute": 896,
+        "offset": [
+          -41.17,
+          28.62,
+          39.06
+        ],
+        "sun": 2.06,
+        "sunColor": "fff8ec",
+        "fill": 1.17,
+        "fillColor": "edf5ff",
+        "fog": "c1d9e6",
+        "toneMapping": 4,
+        "exposure": 0.95,
+        "tile": "3826-E185000-N2472000"
+      },
+      "shaderErrors": 0
+    },
+    "3826-E186000-N2471000": {
+      "presets": [
+        {
+          "k": 1,
+          "selected": 394,
+          "expected": 394,
+          "light": {
+            "minute": 394,
+            "offset": [
+              57.23,
+              6.64,
+              26.84
+            ],
+            "sun": 0.008,
+            "sunColor": "ffad7b",
+            "fill": 0.802,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E186000-N2471000"
+          }
+        },
+        {
+          "k": 2,
+          "selected": 900,
+          "expected": 900,
+          "light": {
+            "minute": 900,
+            "offset": [
+              -41.88,
+              27.95,
+              38.79
+            ],
+            "sun": 2.06,
+            "sunColor": "fff8ec",
+            "fill": 1.17,
+            "fillColor": "edf5ff",
+            "fog": "c1d9e6",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E186000-N2471000"
+          }
+        },
+        {
+          "k": 3,
+          "selected": 1015,
+          "expected": 1015,
+          "light": {
+            "minute": 1015,
+            "offset": [
+              -56.09,
+              6.64,
+              29.16
+            ],
+            "sun": 2.673,
+            "sunColor": "ffad7c",
+            "fill": 0.993,
+            "fillColor": "e2e3f0",
+            "fog": "cfb3af",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E186000-N2471000"
+          }
+        },
+        {
+          "k": 4,
+          "selected": 1039,
+          "expected": 1039,
+          "light": {
+            "minute": 1039,
+            "offset": [
+              -57.24,
+              6.64,
+              26.83
+            ],
+            "sun": 0.004,
+            "sunColor": "ffad7b",
+            "fill": 0.801,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E186000-N2471000"
+          }
+        }
+      ],
+      "slider": {
+        "minute": 933,
+        "offset": [
+          -47.27,
+          22,
+          36.35
+        ],
+        "sun": 2.156,
+        "sunColor": "ffeedf",
+        "fill": 1.17,
+        "fillColor": "eef4fd",
+        "fog": "c8d6df",
+        "toneMapping": 4,
+        "exposure": 0.95,
+        "tile": "3826-E186000-N2471000"
+      },
+      "shaderErrors": 0
+    },
+    "3826-E186000-N2472000": {
+      "presets": [
+        {
+          "k": 1,
+          "selected": 394,
+          "expected": 394,
+          "light": {
+            "minute": 394,
+            "offset": [
+              57.23,
+              6.64,
+              26.84
+            ],
+            "sun": 0.008,
+            "sunColor": "ffad7b",
+            "fill": 0.802,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E186000-N2472000"
+          }
+        },
+        {
+          "k": 2,
+          "selected": 900,
+          "expected": 900,
+          "light": {
+            "minute": 900,
+            "offset": [
+              -41.88,
+              27.95,
+              38.79
+            ],
+            "sun": 2.06,
+            "sunColor": "fff8ec",
+            "fill": 1.17,
+            "fillColor": "edf5ff",
+            "fog": "c1d9e6",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E186000-N2472000"
+          }
+        },
+        {
+          "k": 3,
+          "selected": 1015,
+          "expected": 1015,
+          "light": {
+            "minute": 1015,
+            "offset": [
+              -56.09,
+              6.64,
+              29.16
+            ],
+            "sun": 2.673,
+            "sunColor": "ffad7c",
+            "fill": 0.993,
+            "fillColor": "e2e3f0",
+            "fog": "cfb3af",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E186000-N2472000"
+          }
+        },
+        {
+          "k": 4,
+          "selected": 1039,
+          "expected": 1039,
+          "light": {
+            "minute": 1039,
+            "offset": [
+              -57.24,
+              6.64,
+              26.83
+            ],
+            "sun": 0.004,
+            "sunColor": "ffad7b",
+            "fill": 0.801,
+            "fillColor": "cbd3ee",
+            "fog": "ae9fab",
+            "toneMapping": 4,
+            "exposure": 0.95,
+            "tile": "3826-E186000-N2472000"
+          }
+        }
+      ],
+      "slider": {
+        "minute": 970,
+        "offset": [
+          -52.15,
+          14.56,
+          33.29
+        ],
+        "sun": 2.419,
+        "sunColor": "ffd1b6",
+        "fill": 1.17,
+        "fillColor": "f0f1f7",
+        "fog": "d9ccca",
+        "toneMapping": 4,
+        "exposure": 0.95,
+        "tile": "3826-E186000-N2472000"
+      },
+      "shaderErrors": 0
+    }
+  },
+  "checks": [
+    {
+      "ok": true,
+      "label": "catalog lists 11 tiles",
+      "detail": 11
+    },
+    {
+      "ok": true,
+      "label": "tile 11 lighting identical before and after visiting tile 01",
+      "detail": {
+        "before": {
+          "minute": 960,
+          "offset": [
+            -50.96,
+            16.65,
+            34.15
+          ],
+          "sun": 2.342,
+          "sunColor": "ffdac3",
+          "fill": 1.17,
+          "fillColor": "eff2f9",
+          "fog": "d4cfd0",
+          "toneMapping": 4,
+          "exposure": 0.95,
+          "tile": "3826-E186000-N2472000"
+        },
+        "cape": {
+          "minute": 960,
+          "offset": [
+            -64.14,
+            20.95,
+            42.98
+          ],
+          "sun": 2.715,
+          "sunColor": "ffd2b0",
+          "fill": 1.22,
+          "fillColor": "e2f2ff",
+          "fog": "d5d1d4",
+          "toneMapping": 4,
+          "exposure": 0.95,
+          "tile": "3826-E183000-N2469000"
+        },
+        "after": {
+          "minute": 960,
+          "offset": [
+            -50.96,
+            16.65,
+            34.15
+          ],
+          "sun": 2.342,
+          "sunColor": "ffdac3",
+          "fill": 1.17,
+          "fillColor": "eff2f9",
+          "fog": "d4cfd0",
+          "toneMapping": 4,
+          "exposure": 0.95,
+          "tile": "3826-E186000-N2472000"
+        }
+      }
+    },
+    {
+      "ok": true,
+      "label": "time kept while switching tiles",
+      "detail": 960
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2469000 preset 1",
+      "detail": {
+        "selected": 394,
+        "expected": 394,
+        "lit": 394
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2469000 preset 2",
+      "detail": {
+        "selected": 900,
+        "expected": 900,
+        "lit": 900
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2469000 preset 3",
+      "detail": {
+        "selected": 1015,
+        "expected": 1015,
+        "lit": 1015
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2469000 preset 4",
+      "detail": {
+        "selected": 1039,
+        "expected": 1039,
+        "lit": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2469000 sun direction changes between presets",
+      "detail": [
+        "72.03,8.36,33.78",
+        "-52.71,35.18,48.82",
+        "-70.59,8.36,36.7",
+        "-72.04,8.36,33.76"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2469000 sun dims towards sunset",
+      "detail": [
+        0.009,
+        2.36,
+        3.134,
+        0.005
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2469000 overview/walk keeps time",
+      "detail": 1039
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2469000 slider sets 600",
+      "detail": {
+        "selected": 600,
+        "lit": 600
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2469000 key 0 returns to clock"
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2469000 no shader compile errors",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2470000 keeps 600 from previous tile",
+      "detail": {
+        "selected": 600,
+        "minute": 600,
+        "presets": [
+          394,
+          900,
+          1015,
+          1039
+        ],
+        "first": 394,
+        "last": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2470000 preset 1",
+      "detail": {
+        "selected": 394,
+        "expected": 394,
+        "lit": 394
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2470000 preset 2",
+      "detail": {
+        "selected": 900,
+        "expected": 900,
+        "lit": 900
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2470000 preset 3",
+      "detail": {
+        "selected": 1015,
+        "expected": 1015,
+        "lit": 1015
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2470000 preset 4",
+      "detail": {
+        "selected": 1039,
+        "expected": 1039,
+        "lit": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2470000 sun direction changes between presets",
+      "detail": [
+        "57.23,6.64,26.84",
+        "-41.88,27.95,38.79",
+        "-56.09,6.64,29.16",
+        "-57.24,6.64,26.83"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2470000 sun dims towards sunset",
+      "detail": [
+        0.008,
+        2.06,
+        2.673,
+        0.004
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2470000 overview/walk keeps time",
+      "detail": 1039
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2470000 slider sets 637",
+      "detail": {
+        "selected": 637,
+        "lit": 637
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2470000 key 0 returns to clock"
+    },
+    {
+      "ok": true,
+      "label": "3826-E183000-N2470000 no shader compile errors",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2469000 keeps 637 from previous tile",
+      "detail": {
+        "selected": 637,
+        "minute": 637,
+        "presets": [
+          394,
+          900,
+          1015,
+          1039
+        ],
+        "first": 394,
+        "last": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2469000 preset 1",
+      "detail": {
+        "selected": 394,
+        "expected": 394,
+        "lit": 394
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2469000 preset 2",
+      "detail": {
+        "selected": 900,
+        "expected": 900,
+        "lit": 900
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2469000 preset 3",
+      "detail": {
+        "selected": 1015,
+        "expected": 1015,
+        "lit": 1015
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2469000 preset 4",
+      "detail": {
+        "selected": 1039,
+        "expected": 1039,
+        "lit": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2469000 sun direction changes between presets",
+      "detail": [
+        "57.23,6.64,26.84",
+        "-41.88,27.95,38.79",
+        "-56.09,6.64,29.16",
+        "-57.24,6.64,26.83"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2469000 sun dims towards sunset",
+      "detail": [
+        0.008,
+        2.06,
+        2.673,
+        0.004
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2469000 overview/walk keeps time",
+      "detail": 1039
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2469000 slider sets 674",
+      "detail": {
+        "selected": 674,
+        "lit": 674
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2469000 key 0 returns to clock"
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2469000 no shader compile errors",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2470000 keeps 674 from previous tile",
+      "detail": {
+        "selected": 674,
+        "minute": 674,
+        "presets": [
+          394,
+          900,
+          1015,
+          1039
+        ],
+        "first": 394,
+        "last": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2470000 preset 1",
+      "detail": {
+        "selected": 394,
+        "expected": 394,
+        "lit": 394
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2470000 preset 2",
+      "detail": {
+        "selected": 900,
+        "expected": 900,
+        "lit": 900
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2470000 preset 3",
+      "detail": {
+        "selected": 1015,
+        "expected": 1015,
+        "lit": 1015
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2470000 preset 4",
+      "detail": {
+        "selected": 1039,
+        "expected": 1039,
+        "lit": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2470000 sun direction changes between presets",
+      "detail": [
+        "57.23,6.64,26.84",
+        "-41.88,27.95,38.79",
+        "-56.09,6.64,29.16",
+        "-57.24,6.64,26.83"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2470000 sun dims towards sunset",
+      "detail": [
+        0.008,
+        2.06,
+        2.673,
+        0.004
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2470000 overview/walk keeps time",
+      "detail": 1039
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2470000 slider sets 711",
+      "detail": {
+        "selected": 711,
+        "lit": 711
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2470000 key 0 returns to clock"
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2470000 no shader compile errors",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2471000 keeps 711 from previous tile",
+      "detail": {
+        "selected": 711,
+        "minute": 711,
+        "presets": [
+          394,
+          900,
+          1015,
+          1039
+        ],
+        "first": 394,
+        "last": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2471000 preset 1",
+      "detail": {
+        "selected": 394,
+        "expected": 394,
+        "lit": 394
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2471000 preset 2",
+      "detail": {
+        "selected": 900,
+        "expected": 900,
+        "lit": 900
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2471000 preset 3",
+      "detail": {
+        "selected": 1015,
+        "expected": 1015,
+        "lit": 1015
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2471000 preset 4",
+      "detail": {
+        "selected": 1039,
+        "expected": 1039,
+        "lit": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2471000 sun direction changes between presets",
+      "detail": [
+        "57.23,6.64,26.84",
+        "-41.88,27.95,38.79",
+        "-56.09,6.64,29.16",
+        "-57.24,6.64,26.83"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2471000 sun dims towards sunset",
+      "detail": [
+        0.008,
+        2.06,
+        2.673,
+        0.004
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2471000 overview/walk keeps time",
+      "detail": 1039
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2471000 slider sets 748",
+      "detail": {
+        "selected": 748,
+        "lit": 748
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2471000 key 0 returns to clock"
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2471000 no shader compile errors",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2472000 keeps 748 from previous tile",
+      "detail": {
+        "selected": 748,
+        "minute": 748,
+        "presets": [
+          394,
+          900,
+          1015,
+          1039
+        ],
+        "first": 394,
+        "last": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2472000 preset 1",
+      "detail": {
+        "selected": 394,
+        "expected": 394,
+        "lit": 394
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2472000 preset 2",
+      "detail": {
+        "selected": 900,
+        "expected": 900,
+        "lit": 900
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2472000 preset 3",
+      "detail": {
+        "selected": 1015,
+        "expected": 1015,
+        "lit": 1015
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2472000 preset 4",
+      "detail": {
+        "selected": 1039,
+        "expected": 1039,
+        "lit": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2472000 sun direction changes between presets",
+      "detail": [
+        "57.23,6.64,26.84",
+        "-41.88,27.95,38.79",
+        "-56.09,6.64,29.16",
+        "-57.24,6.64,26.83"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2472000 sun dims towards sunset",
+      "detail": [
+        0.008,
+        2.06,
+        2.673,
+        0.004
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2472000 overview/walk keeps time",
+      "detail": 1039
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2472000 slider sets 785",
+      "detail": {
+        "selected": 785,
+        "lit": 785
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2472000 key 0 returns to clock"
+    },
+    {
+      "ok": true,
+      "label": "3826-E184000-N2472000 no shader compile errors",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2470000 keeps 785 from previous tile",
+      "detail": {
+        "selected": 785,
+        "minute": 785,
+        "presets": [
+          394,
+          900,
+          1015,
+          1039
+        ],
+        "first": 394,
+        "last": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2470000 preset 1",
+      "detail": {
+        "selected": 394,
+        "expected": 394,
+        "lit": 394
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2470000 preset 2",
+      "detail": {
+        "selected": 900,
+        "expected": 900,
+        "lit": 900
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2470000 preset 3",
+      "detail": {
+        "selected": 1015,
+        "expected": 1015,
+        "lit": 1015
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2470000 preset 4",
+      "detail": {
+        "selected": 1039,
+        "expected": 1039,
+        "lit": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2470000 sun direction changes between presets",
+      "detail": [
+        "57.23,6.64,26.84",
+        "-41.88,27.95,38.79",
+        "-56.09,6.64,29.16",
+        "-57.24,6.64,26.83"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2470000 sun dims towards sunset",
+      "detail": [
+        0.008,
+        2.06,
+        2.673,
+        0.004
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2470000 overview/walk keeps time",
+      "detail": 1039
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2470000 slider sets 822",
+      "detail": {
+        "selected": 822,
+        "lit": 822
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2470000 key 0 returns to clock"
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2470000 no shader compile errors",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2471000 keeps 822 from previous tile",
+      "detail": {
+        "selected": 822,
+        "minute": 822,
+        "presets": [
+          394,
+          900,
+          1015,
+          1039
+        ],
+        "first": 394,
+        "last": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2471000 preset 1",
+      "detail": {
+        "selected": 394,
+        "expected": 394,
+        "lit": 394
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2471000 preset 2",
+      "detail": {
+        "selected": 900,
+        "expected": 900,
+        "lit": 900
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2471000 preset 3",
+      "detail": {
+        "selected": 1015,
+        "expected": 1015,
+        "lit": 1015
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2471000 preset 4",
+      "detail": {
+        "selected": 1039,
+        "expected": 1039,
+        "lit": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2471000 sun direction changes between presets",
+      "detail": [
+        "57.23,6.64,26.84",
+        "-41.88,27.95,38.79",
+        "-56.09,6.64,29.16",
+        "-57.24,6.64,26.83"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2471000 sun dims towards sunset",
+      "detail": [
+        0.008,
+        2.06,
+        2.673,
+        0.004
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2471000 overview/walk keeps time",
+      "detail": 1039
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2471000 slider sets 859",
+      "detail": {
+        "selected": 859,
+        "lit": 859
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2471000 key 0 returns to clock"
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2471000 no shader compile errors",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2472000 keeps 859 from previous tile",
+      "detail": {
+        "selected": 859,
+        "minute": 859,
+        "presets": [
+          394,
+          900,
+          1015,
+          1039
+        ],
+        "first": 394,
+        "last": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2472000 preset 1",
+      "detail": {
+        "selected": 394,
+        "expected": 394,
+        "lit": 394
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2472000 preset 2",
+      "detail": {
+        "selected": 900,
+        "expected": 900,
+        "lit": 900
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2472000 preset 3",
+      "detail": {
+        "selected": 1015,
+        "expected": 1015,
+        "lit": 1015
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2472000 preset 4",
+      "detail": {
+        "selected": 1039,
+        "expected": 1039,
+        "lit": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2472000 sun direction changes between presets",
+      "detail": [
+        "57.23,6.64,26.84",
+        "-41.88,27.95,38.79",
+        "-56.09,6.64,29.16",
+        "-57.24,6.64,26.83"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2472000 sun dims towards sunset",
+      "detail": [
+        0.008,
+        2.06,
+        2.673,
+        0.004
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2472000 overview/walk keeps time",
+      "detail": 1039
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2472000 slider sets 896",
+      "detail": {
+        "selected": 896,
+        "lit": 896
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2472000 key 0 returns to clock"
+    },
+    {
+      "ok": true,
+      "label": "3826-E185000-N2472000 no shader compile errors",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2471000 keeps 896 from previous tile",
+      "detail": {
+        "selected": 896,
+        "minute": 896,
+        "presets": [
+          394,
+          900,
+          1015,
+          1039
+        ],
+        "first": 394,
+        "last": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2471000 preset 1",
+      "detail": {
+        "selected": 394,
+        "expected": 394,
+        "lit": 394
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2471000 preset 2",
+      "detail": {
+        "selected": 900,
+        "expected": 900,
+        "lit": 900
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2471000 preset 3",
+      "detail": {
+        "selected": 1015,
+        "expected": 1015,
+        "lit": 1015
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2471000 preset 4",
+      "detail": {
+        "selected": 1039,
+        "expected": 1039,
+        "lit": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2471000 sun direction changes between presets",
+      "detail": [
+        "57.23,6.64,26.84",
+        "-41.88,27.95,38.79",
+        "-56.09,6.64,29.16",
+        "-57.24,6.64,26.83"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2471000 sun dims towards sunset",
+      "detail": [
+        0.008,
+        2.06,
+        2.673,
+        0.004
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2471000 overview/walk keeps time",
+      "detail": 1039
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2471000 slider sets 933",
+      "detail": {
+        "selected": 933,
+        "lit": 933
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2471000 key 0 returns to clock"
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2471000 no shader compile errors",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2472000 keeps 933 from previous tile",
+      "detail": {
+        "selected": 933,
+        "minute": 933,
+        "presets": [
+          394,
+          900,
+          1015,
+          1039
+        ],
+        "first": 394,
+        "last": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2472000 preset 1",
+      "detail": {
+        "selected": 394,
+        "expected": 394,
+        "lit": 394
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2472000 preset 2",
+      "detail": {
+        "selected": 900,
+        "expected": 900,
+        "lit": 900
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2472000 preset 3",
+      "detail": {
+        "selected": 1015,
+        "expected": 1015,
+        "lit": 1015
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2472000 preset 4",
+      "detail": {
+        "selected": 1039,
+        "expected": 1039,
+        "lit": 1039
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2472000 sun direction changes between presets",
+      "detail": [
+        "57.23,6.64,26.84",
+        "-41.88,27.95,38.79",
+        "-56.09,6.64,29.16",
+        "-57.24,6.64,26.83"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2472000 sun dims towards sunset",
+      "detail": [
+        0.008,
+        2.06,
+        2.673,
+        0.004
+      ]
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2472000 overview/walk keeps time",
+      "detail": 1039
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2472000 slider sets 970",
+      "detail": {
+        "selected": 970,
+        "lit": 970
+      }
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2472000 key 0 returns to clock"
+    },
+    {
+      "ok": true,
+      "label": "3826-E186000-N2472000 no shader compile errors",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "Open-Meteo requested at most once",
+      "detail": 1
+    },
+    {
+      "ok": true,
+      "label": "weather served from session cache after reload",
+      "detail": 0
+    },
+    {
+      "ok": true,
+      "label": "weather failure leaves presets working",
+      "detail": {
+        "text": "高度 39.9°\n日出\n午後\n日落前\n日落\n氣象資料暫時無法取得，時段調整不受影響\n鍵盤：1 日出 · 2 午後 · 3 日落前 · 4 日落 · 0 回到現在",
+        "s": [
+          1039,
+          1039
+        ]
+      }
+    }
+  ],
+  "weather": {
+    "calls": 1,
+    "text": "\n情境預覽 16:10 · 太陽高度 13.2°\n回到現在\n日出\n午後\n日落前\n日落\n16 時預報　雲量 100% · 降雨機率 0%\n風向 276° · 風速 1.96 m/s\nOpen-Meteo · 10:31 取得 · 情境光照非預報\n鍵盤：1 日出 · 2 午後 · 3 日落前 · 4 日落 · 0 回到現在",
+    "afterReload": 0,
+    "offline": "高度 39.9°\n日出\n午後\n日落前\n日落\n氣象資料暫時無法取得，時段調整不受影響\n鍵盤：1 日出 · 2 午後 · 3 日落前 · 4 日落 · 0 回到現在"
+  },
+  "residue": {
+    "before": {
+      "minute": 960,
+      "offset": [
+        -50.96,
+        16.65,
+        34.15
+      ],
+      "sun": 2.342,
+      "sunColor": "ffdac3",
+      "fill": 1.17,
+      "fillColor": "eff2f9",
+      "fog": "d4cfd0",
+      "toneMapping": 4,
+      "exposure": 0.95,
+      "tile": "3826-E186000-N2472000"
+    },
+    "cape": {
+      "minute": 960,
+      "offset": [
+        -64.14,
+        20.95,
+        42.98
+      ],
+      "sun": 2.715,
+      "sunColor": "ffd2b0",
+      "fill": 1.22,
+      "fillColor": "e2f2ff",
+      "fog": "d5d1d4",
+      "toneMapping": 4,
+      "exposure": 0.95,
+      "tile": "3826-E183000-N2469000"
+    },
+    "after": {
+      "minute": 960,
+      "offset": [
+        -50.96,
+        16.65,
+        34.15
+      ],
+      "sun": 2.342,
+      "sunColor": "ffdac3",
+      "fill": 1.17,
+      "fillColor": "eff2f9",
+      "fog": "d4cfd0",
+      "toneMapping": 4,
+      "exposure": 0.95,
+      "tile": "3826-E186000-N2472000"
+    }
+  },
+  "errors": [],
+  "summary": {
+    "passed": 126,
+    "failed": 0
+  }
+}

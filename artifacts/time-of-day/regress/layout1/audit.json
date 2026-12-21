@@ -1,0 +1,32 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "w": 390,
+      "h": 844,
+      "hud": 137.265625,
+      "top": 174.265625,
+      "inside": true,
+      "clear": true,
+      "closed": true
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "hud": 132,
+      "top": 169,
+      "inside": true,
+      "clear": true,
+      "closed": true
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "hud": 144,
+      "top": 133,
+      "inside": true,
+      "clear": true,
+      "closed": true
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "date": "2026-12-21T02:57:34.810Z",
+  "browser": "Chrome headless (new), --use-angle=d3d11 --enable-gpu",
+  "passed": 17,
+  "total": 22,
+  "failed": [
+    "poi-panel-fits-single-page",
+    "trip-picker-create-add-dedupe",
+    "poi-notes-draft-save-reload",
+    "ticket-error-retry-back",
+    "profile-menu-and-settings"
+  ],
+  "expectedFailures": 0,
+  "unexpectedConsoleErrors": [],
+  "results": [
+    {
+      "name": "home-destination-card-hover",
+      "ms": 3643,
+      "rest": {
+        "transform": "none",
+        "borderTopColor": "rgba(82, 112, 94, 0.14)",
+        "boxShadow": "rgba(72, 54, 38, 0.094) 0px 7px 24px 0px",
+        "backgroundColor": "rgb(250, 247, 237)"
+      },
+      "hover": {
+        "transform": "matrix(1, 0, 0, 1, 0, -3)",
+        "borderTopColor": "rgba(86, 122, 101, 0.6)",
+        "boxShadow": "rgba(58, 74, 60, 0.15) 0px 12px 26px 0px",
+        "backgroundColor": "rgb(255, 253, 247)"
+      },
+      "nameRest": {
+        "color": "rgb(65, 87, 74)"
+      },
+      "nameHover": {
+        "color": "rgb(31, 58, 48)"
+      },
+      "arrow": {
+        "transform": "matrix(1, 0, 0, 1, 3, -3)"
+      },
+      "changed": [
+        "transform",
+        "borderTopColor",
+        "boxShadow",
+        "backgroundColor"
+      ],
+      "pass": true
+    },
+    {
+      "name": "home-google-maps-and-close-are-separate",
+      "ms": 1920,
+      "opened": true,
+      "modeAfterMap": "world",
+      "cardAfterMap": 1,
+      "closeHover": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none"
+      },
+      "modeAfterClose": "world",
+      "cardAfterClose": 0,
+      "pass": true
+    },
+    {
+      "name": "ticket-world-to-island",
+      "ms": 8545,
+      "route": [
+        "世界",
+        "小琉球"
+      ],
+      "title": "正在前往小琉球",
+      "samples": 40,
+      "stages": [
+        "正在描繪海岸與街道…",
+        "即將抵達小琉球…"
+      ],
+      "inconsistent": [],
+      "consistent": true,
+      "arrived": true,
+      "readyMs": 7826,
+      "mode": "island",
+      "pass": true
+    },
+    {
+      "name": "postcard-progress-label-and-ledger",
+      "ms": 2328,
+      "facts": "探索進度",
+      "pct": [
+        "0%"
+      ],
+      "rows": [
+        [
+          "圖幅編號",
+          "3826-E185000-N2471000"
+        ],
+        [
+          "OSM 道路",
+          "101 條"
+        ],
+        [
+          "建築物",
+          "165 棟"
+        ],
+        [
+          "陸地面積",
+          "1.00 km²"
+        ]
+      ],
+      "idBox": {
+        "ownLine": true,
+        "inside": true
+      },
+      "leader": "dotted",
+      "closedW": 348,
+      "openW": 348,
+      "hoverRadius": "0px",
+      "pass": true
+    },
+    {
+      "name": "ticket-island-to-grid",
+      "ms": 13076,
+      "route": [
+        "小琉球",
+        "白沙港埠"
+      ],
+      "fields": {
+        "TRAVELER": "旅人",
+        "DATE": "2026.12.21",
+        "MODE": "微縮俯瞰",
+        "TILE": "3826-E186000-N2472000"
+      },
+      "no": "11",
+      "img": "/assets/postcards/liuquiu/11-white-sand-harbor.webp",
+      "topbarVisible": true,
+      "pass": true
+    },
+    {
+      "name": "ticket-grid-stage-consistency",
+      "ms": 5671,
+      "samples": 16,
+      "stages": [
+        "正在準備旅人的行囊…",
+        "正在喚醒沿途的風景…",
+        "即將抵達目的地…"
+      ],
+      "inconsistent": [],
+      "consistent": true,
+      "arrived": true,
+      "note": "The data/terrain/roads stages run heavy main-thread work, so page evaluation cannot sample every stage.",
+      "pass": true
+    },
+    {
+      "name": "grid-card-ledger-and-mode-buttons",
+      "ms": 4129,
+      "rows": [
+        "圖幅編號",
+        "OSM 道路",
+        "建築物",
+        "陸地面積"
+      ],
+      "sub": "落日亭・西南海岸",
+      "rest": {
+        "backgroundColor": "rgba(251, 250, 244, 0.92)",
+        "borderTopColor": "rgba(95, 125, 108, 0.5)",
+        "color": "rgb(74, 100, 87)",
+        "transform": "none"
+      },
+      "hover": {
+        "backgroundColor": "rgb(220, 232, 222)",
+        "borderTopColor": "rgb(85, 117, 100)",
+        "color": "rgb(31, 58, 48)",
+        "transform": "matrix(1, 0, 0, 1, 0, -2)",
+        "boxShadow": "rgba(39, 62, 53, 0.13) 0px 5px 12px 0px"
+      },
+      "activeRest": {
+        "backgroundColor": "rgb(62, 94, 78)",
+        "color": "rgb(255, 253, 246)"
+      },
+      "activeHover": {
+        "backgroundColor": "rgb(49, 80, 63)",
+        "transform": "matrix(1, 0, 0, 1, 0, -1)"
+      },
+      "pressed": {
+        "transform": "matrix(0.980693, 0, 0, 0.980693, 0, 0.896079)"
+      },
+      "nowWalk": "walk",
+      "layoutStable": true,
+      "pass": true
+    },
+    {
+      "name": "poi-switch-without-closing",
+      "ms": 1850,
+      "picked": [
+        {
+          "clicked": "Tungliu",
+          "panel": "Tungliu",
+          "selectedMarker": "Tungliu",
+          "panels": 1
+        },
+        {
+          "clicked": "福泉宮",
+          "panel": "福泉宮",
+          "selectedMarker": "福泉宮",
+          "panels": 1
+        },
+        {
+          "clicked": "靈山寺",
+          "panel": "靈山寺",
+          "selectedMarker": "靈山寺",
+          "panels": 1
+        }
+      ],
+      "overlay": {
+        "tag": "CANVAS",
+        "inVeil": false
+      },
+      "sameScene": true,
+      "pass": true
+    },
+    {
+      "name": "poi-panel-fits-single-page",
+      "pass": false,
+      "error": "Error: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')\n    at <anonymous>:1:224\n    at <anonymous>:1:588\n    at Object.run (file:///C:/dev/saunter-worktrees/claude-tod/scripts/phase04a/cdp.mjs:27:33)\n    at async file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:180:22\n    at async check (file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:14:15)\n    at async file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:176:1"
+    },
+    {
+      "name": "poi-hashtags-coords-and-no-source",
+      "ms": 2084,
+      "out": [
+        {
+          "name": "茶的魔手",
+          "tags": [
+            "#咖啡與茶飲",
+            "#咖啡廳",
+            "#手搖飲",
+            "#茶行"
+          ],
+          "coord": "22.35204° N, 120.38027° E",
+          "address": "屏東縣琉球鄉民生路21號",
+          "centerDy": 0,
+          "leftDx": 0,
+          "source": false,
+          "hasOSMText": false
+        },
+        {
+          "name": "旺來在地食堂",
+          "tags": [
+            "#餐廳",
+            "#在地料理",
+            "#戶外座位",
+            "#可外帶"
+          ],
+          "coord": "22.35061° N, 120.38486° E",
+          "address": "929屏東縣琉球鄉三民路191號",
+          "centerDy": 0,
+          "leftDx": 0,
+          "source": false,
+          "hasOSMText": false
+        },
+        {
+          "name": "粥太太養生蔬食",
+          "tags": [
+            "#餐廳",
+            "#中式料理",
+            "#素食",
+            "#純素"
+          ],
+          "coord": "22.35072° N, 120.38042° E",
+          "address": "屏東縣琉球鄉中山路74號",
+          "centerDy": 0,
+          "leftDx": 0,
+          "source": false,
+          "hasOSMText": false
+        },
+        {
+          "name": "白沙尾渡船碼頭",
+          "tags": [
+            "#港口",
+            "#渡輪碼頭",
+            "#交通轉運"
+          ],
+          "coord": "22.35273° N, 120.38431° E",
+          "address": "",
+          "centerDy": 0,
+          "leftDx": 0,
+          "source": false,
+          "hasOSMText": false
+        }
+      ],
+      "coordOk": true,
+      "attribution": true,
+      "pass": true
+    },
+    {
+      "name": "poi-favorite-syncs-journal",
+      "ms": 3595,
+      "favHover": {
+        "backgroundColor": "rgb(86, 112, 95)",
+        "transform": "matrix(1, 0, 0, 1, 0, -1)"
+      },
+      "mapHover": {
+        "backgroundColor": "rgb(231, 239, 230)",
+        "borderTopColor": "rgb(95, 125, 108)"
+      },
+      "mapRest": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderTopColor": "rgba(95, 125, 108, 0.55)"
+      },
+      "heights": [
+        36,
+        36
+      ],
+      "saved": true,
+      "label": "♥已收藏",
+      "inJournal": true,
+      "removed": true,
+      "pass": true
+    },
+    {
+      "name": "trip-picker-create-add-dedupe",
+      "ms": 6314,
+      "emptyMenu": [
+        "＋ 建立新旅程"
+      ],
+      "noteShift": 0,
+      "journalOpen": true,
+      "draft": [
+        "osm:node:3938771517"
+      ],
+      "trip": {
+        "id": "1797821748599",
+        "name": "小琉球慢慢走",
+        "poiIds": [
+          "osm:node:3938771517"
+        ],
+        "mode": "walking",
+        "destinationId": "xiaoliuqiu"
+      },
+      "optionsA": [
+        {
+          "t": "小琉球慢慢走已加入",
+          "added": true
+        },
+        {
+          "t": "小琉球快快快",
+          "added": false
+        },
+        {
+          "t": "＋ 建立新旅程",
+          "added": false
+        }
+      ],
+      "optHover": {
+        "backgroundColor": "rgb(230, 238, 228)"
+      },
+      "afterEsc": {
+        "menu": 0,
+        "panel": true,
+        "focus": "trip-picker-trigger"
+      },
+      "kbOpen": 1,
+      "kbActive": "小琉球快快快",
+      "addedB": true,
+      "feedback": null,
+      "optionsB": [
+        {
+          "t": "小琉球慢慢走",
+          "added": false
+        },
+        {
+          "t": "小琉球快快快已加入",
+          "added": true
+        },
+        {
+          "t": "＋ 建立新旅程",
+          "added": false
+        }
+      ],
+      "lenBefore": 1,
+      "lenAfter": 1,
+      "outsideClosed": true,
+      "pass": false
+    },
+    {
+      "name": "poi-notes-draft-save-reload",
+      "pass": false,
+      "error": "Error: No element .poi-note textarea\n    at Object.click (file:///C:/dev/saunter-worktrees/claude-tod/scripts/phase04a/cdp.mjs:49:63)\n    at async file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:262:3\n    at async check (file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:14:15)\n    at async file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:259:1"
+    },
+    {
+      "name": "poi-switch-walk-mode",
+      "ms": 15866,
+      "picked": [
+        {
+          "clicked": "Tungliu",
+          "panel": "Tungliu"
+        },
+        {
+          "clicked": "白沙尾渡船碼頭",
+          "panel": "白沙尾渡船碼頭"
+        }
+      ],
+      "walking": "walk",
+      "pass": true
+    },
+    {
+      "name": "ticket-grid-to-island-return",
+      "ms": 1248,
+      "route": [
+        "白沙港埠",
+        "小琉球"
+      ],
+      "title": "正在返回小琉球",
+      "sub": "帶著剛剛拾起的風景，繼續下一段旅程。",
+      "kicker": "RETURN PASS",
+      "samples": 4,
+      "stages": [
+        "即將抵達小琉球…"
+      ],
+      "inconsistent": [],
+      "consistent": true,
+      "arrived": true,
+      "pass": true
+    },
+    {
+      "name": "ticket-cancel-and-double-entry",
+      "ms": 13513,
+      "tickets": 1,
+      "returnTicket": 1,
+      "after": {
+        "mode": "island",
+        "grid": "idle",
+        "tickets": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "ticket-error-retry-back",
+      "pass": false,
+      "error": "Error: Timeout document.querySelector(\".scene-loading.is-error\")\n    at Object.until (file:///C:/dev/saunter-worktrees/claude-tod/scripts/phase04a/cdp.mjs:33:11)\n    at async file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:335:3\n    at async check (file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:14:15)\n    at async file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:330:1"
+    },
+    {
+      "name": "profile-menu-and-settings",
+      "pass": false,
+      "error": "Error: TypeError: Cannot read properties of null (reading 'name')\n    at <anonymous>:1:55\n    at Object.run (file:///C:/dev/saunter-worktrees/claude-tod/scripts/phase04a/cdp.mjs:27:33)\n    at async file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:374:73\n    at async check (file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:14:15)\n    at async file:///C:/Users/sxdhw/AppData/Local/Temp/claude/s/267694548229/scratchpad/regress/ui-qa.mjs:351:1"
+    },
+    {
+      "name": "ticket-uses-profile-name",
+      "ms": 1863,
+      "traveler": "阿嵐",
+      "pass": true
+    },
+    {
+      "name": "last-visit-style-kept",
+      "ms": 2183,
+      "s": {
+        "borderTopWidth": "2px",
+        "borderTopColor": "rgb(255, 255, 255)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "borderTopLeftRadius": "0px"
+      },
+      "h": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "transform": "none"
+      },
+      "pass": true
+    },
+    {
+      "name": "responsive-tickets",
+      "ms": 13170,
+      "out": {
+        "1920x1080": {
+          "left": 600,
+          "right": 600,
+          "top": 340.03125,
+          "bottom": 280.03125,
+          "hScroll": false,
+          "docScroll": false
+        },
+        "1366x768": {
+          "left": 323,
+          "right": 323,
+          "top": 189.4375,
+          "bottom": 129.4375,
+          "hScroll": false,
+          "docScroll": false
+        },
+        "1280x720": {
+          "left": 280,
+          "right": 280,
+          "top": 179.234375,
+          "bottom": 127.234375,
+          "hScroll": false,
+          "docScroll": false
+        },
+        "1024x700": {
+          "left": 152,
+          "right": 152,
+          "top": 170.421875,
+          "bottom": 118.4375,
+          "hScroll": false,
+          "docScroll": false
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "reduced-motion",
+      "ms": 4632,
+      "plane": "none",
+      "body": "none",
+      "pass": true
+    }
+  ]
+}
