@@ -1,3 +1,5 @@
+import {fuAnNeighborId} from './fuAnTemple'
+import {bendWall,bendGlass} from './capeJunction'
 import * as THREE from 'three'
 import { inRing } from './geography'
 import type { Building } from './structure'
@@ -15,8 +17,13 @@ type Part=(material:THREE.Material,x:number,y:number,z:number,w:number,h:number,
 export function buildFacades(item:Building, appearance:BuildingAppearance, center:number[], materials:Materials,
   wallMaterials:ReadonlyMap<string,THREE.Material>, photoMaterials:ReadonlyMap<string,THREE.Material>,
   assets:ReturnType<typeof createAttachmentBatch>,part:Part,addSurface:(m:THREE.Material,g:THREE.BufferGeometry)=>void,
-  finishScope:FinishScope|undefined,samples:FinishSample[],heightAt:(east:number,north:number)=>number,residential?:ResidentialDetail){
+  finishScope:FinishScope|undefined,samples:FinishSample[],heightAt:(east:number,north:number)=>number,residential?:ResidentialDetail,cape=false){
   const top=item.base+appearance.height.value
+  const bend=cape&&(item.id===690060973||item.id===1223210118)
+  const neighbor=cape&&item.id===fuAnNeighborId
+  const tiled=item.id===1223210118||neighbor
+  const lime=(bend||neighbor)?bendWall(tiled,item.base):undefined
+  const skyGlass=bend?bendGlass():undefined
   const finishId=finishScope?roofFinish(item,appearance,finishScope):undefined
   const roofMaterial=finishId?materials.finishes.get(finishId):undefined
   const originalRoof=wallMaterials.get(appearance.roof.value.material)??materials.roofs[2]
@@ -40,13 +47,23 @@ export function buildFacades(item:Building, appearance:BuildingAppearance, cente
       const [x,z]=locate(u,depth)
       part(mat,x,y,z,w,h,d,yaw,'box',near)
     }
-    const holes=face.openings.value.flatMap(o=>{
+    // ai-estimated: keep narrow, non-street returns quiet. Preserve observed openings.
+    const blank=cape&&face.edge!==item.front?.index&&face.openings.evidence.kind==='regional-template'&&
+      !face.texture&&length<4.6
+    let holes=blank?[]:face.openings.value.flatMap(o=>{
       const left=Math.max(.09,o.along-o.width/2),right=Math.min(length-.09,o.along+o.width/2)
       const bottom=Math.max(item.foundation+.04,item.base+o.bottom),upper=Math.min(top-.10,bottom+o.height)
       return right-left>.2&&upper-bottom>.2?[{...o,left,right,bottom,height:upper-bottom}]:[]
     })
+    const shutter=neighbor&&face.edge===3
+    const shutterU=Math.min(length-2.21,3.58)
+    const sill=item.base+.20
+    if(shutter)holes=[
+      ...holes.filter(h=>h.bottom>item.base+2.94),
+      {kind:'shutter',left:shutterU-1.91,right:shutterU+1.91,bottom:sill,height:2.68,along:shutterU,width:3.82},
+    ]
     const photo=face.texture&&photoMaterials.get(`${face.material.value}:${face.texture.value}`)
-    const recessed=face.edge===item.front?.index||face.openings.evidence.kind!=='regional-template'
+    const recessed=bend||shutter||face.edge===item.front?.index||face.openings.evidence.kind!=='regional-template'
     if(face.trim){
       const {base,accent,cornice,vine}=face.trim.value
       const plinth=wallMaterials.get(base)??materials.trim
@@ -71,10 +88,51 @@ export function buildFacades(item:Building, appearance:BuildingAppearance, cente
         }
       }
     }
-    const wall=photo||wallMaterials.get(face.material.value)||materials.walls[0]
+    const wall=photo||lime||wallMaterials.get(face.material.value)||materials.walls[0]
+    if(shutter&&!photo){
+      const plinth=Math.max(.34,sill-item.foundation)
+      detail(materials.roads.concrete,shutterU,sill-plinth/2,.54,5.28,plinth,1.31)
+      detail(materials.trim,shutterU,sill-.041,.54,5.28,.082,1.37)
+      for(let j=0;j<33;j++)
+        detail(materials.metal,shutterU,sill+.035+j*.08,-.11,3.77,.033,.054)
+      detail(materials.dark,shutterU,sill+2.81,.035,4.37,.24,.126)
+      const start=locate(shutterU-1.88,1.18),end=locate(shutterU-1.88,2.9)
+      const ground=heightAt(end[0],-end[1])+.16
+      const rampBox=new THREE.BoxGeometry(1.75,.13,Math.hypot(1.72,ground-sill))
+      const ramp=rampBox.toNonIndexed()
+      rampBox.dispose()
+      ramp.rotateX(Math.atan2(sill-ground,1.72)).rotateY(yaw).translate((start[0]+end[0])/2,(ground+sill)/2-.05,(start[1]+end[1])/2)
+      addSurface(materials.roads.concrete,ramp)
+    }
+    if(bend&&!photo){
+      const lip=tiled?.18:.42
+      if(!tiled&&face.edge===1){
+        // Rain leader on the outside corner, clear of the recessed lights.
+        const h=top-item.base-.26
+        detail(materials.metal,.21,item.base+h/2,.14,.096,h,.096)
+        for(const level of [.38,1.6,3.22])detail(materials.dark,.21,item.base+level,.14,.125,.035,.13)
+      }
+      detail(materials.trim,length/2,top-.07,lip*.46,length+.13,.17,lip)
+      detail(materials.dark,length/2,top-.18,lip*.43,length+.04,.047,lip*.87)
+      if(!tiled){
+        for(let u=.26;u<length;u+=.52)detail(materials.door,u,top-.245,.15,.055,.094,.34,true)
+      }
+      if(face.edge!==item.front?.index){
+        const h=item.base-item.foundation+.42
+        detail(materials.roads.concrete,length/2,item.foundation+h/2,.017,length,h,.063)
+        detail(materials.trim,length/2,item.base+.44,.035,length,.06,.10)
+      }else{
+        for(const entry of holes.filter(h=>h.kind==='door')){
+          const center=(entry.left+entry.right)/2
+          detail(materials.metal,center,entry.bottom+entry.height+.28,.45,entry.right-entry.left+.78,.115,1.)
+          for(const u of [entry.left-.09,entry.right+.09])
+            detail(materials.trim,u,entry.bottom+entry.height/2,.08,.13,entry.height+.42,.24)
+        }
+      }
+    }
     const frontDetail=residential&&face.edge===item.front?.index&&!photo
     const storey=item.base+(appearance.floors.value[0]??3)
-    const split=frontDetail&&appearance.floors.value.length>1&&storey>item.foundation&&storey<top-.5
+    const split=!shutter&&frontDetail&&appearance.floors.value.length>1&&storey>item.foundation&&storey<top-.5
     if(split&&residential.subtype!=='low-house'){
       const base=wallMaterials.get(face.trim?.value.base??'')??materials.roads.concrete
       addSurface(base,facadeWall(a[0],a[1],dx,dn,length,item.foundation,storey,holes,false))
@@ -84,6 +142,18 @@ export function buildFacades(item:Building, appearance:BuildingAppearance, cente
     }else addSurface(wall,facadeWall(a[0],a[1],dx,dn,length,item.foundation,top,recessed?holes:[],!!photo))
     const regional=face.openings.evidence.kind==='regional-template'
     const front=face.edge===item.front?.index
+    if(cape&&!photo&&face.openings.evidence.kind==='regional-template'&&length>2){
+      detail(materials.trim,length/2,top-.12,.07,length,.12,.16)
+      if(front&&length>4.8){
+        const end=stableNoise(item.id,82)>.5?.19:length-.19
+        detail(materials.metal,end,(top+item.base)/2,.105,.085,top-item.base,.09)
+        for(let h=item.base+.4;h<top-.15;h+=2.3)detail(materials.dark,end,h,.105,.11,.032,.12,true)
+      }
+      for(const h of holes)if(h.kind==='window'&&h.right-h.left>1.15){
+        const width=h.right-h.left
+        detail(materials.trim,(h.left+h.right)/2,h.bottom+h.height+.09,.115,width+.18,.077,.31,true)
+      }
+    }
     const nearStreet=finishScope==='street'&&!!face.trim
     const nearby=finishScope&&item.front&&item.front.distance<19&&stableNoise(item.id,331)<.34
     const hasAwning=face.attachments.value.some(f=>f.kind==='awning')
@@ -104,10 +174,10 @@ export function buildFacades(item:Building, appearance:BuildingAppearance, cente
       const {left,right,bottom,height}=hole,u=(left+right)/2,w=right-left,mid=bottom+height/2
       const display=hole.kind==='door'&&hole.style==='shop-glazing'
       const atlas=hole.atlasCell?materials.facadeAtlases.get(hole.kind==='window'?'window-atlas':'door-storefront-atlas'):undefined
-      const cell=hole.atlasCell?atlas?.cells[hole.atlasCell]:undefined
+      const cell=!bend&&!shutter&&hole.atlasCell?atlas?.cells[hole.atlasCell]:undefined
       const panel=hole.kind==='window'||display?materials.glass:hole.kind==='shutter'?materials.shutter:
         hole.kind==='arcade'?materials.dark:hole.style==='metal-door'?materials.metal:materials.door
-      const gap=recessed?(hole.kind==='arcade'?.34:frontDetail?
+      const gap=shutter&&hole.kind==='shutter'?.17:bend?(tiled?.16:.24):recessed?(hole.kind==='arcade'?.34:frontDetail?
         residential.reveal+(hole.kind==='door'&&hole.bottom>item.base+2?.08:0):hole.style ? .19 : .10):-.018
       const [x,z]=locate(u,-gap)
       const indexed=new THREE.PlaneGeometry(w+.025,height+.025)
@@ -123,7 +193,7 @@ export function buildFacades(item:Building, appearance:BuildingAppearance, cente
           (v0+v1)/2+(uv.getY(i)-.5)*(v1-v0)*vScale)
       }else if(hole.kind!=='window'&&!display)for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w,uv.getY(i)*height)
       backing.rotateY(yaw).translate(x,mid,z)
-      addSurface(cell&&atlas?atlas.material:panel,backing)
+      addSurface(skyGlass&&hole.kind==='window'?skyGlass:cell&&atlas?atlas.material:panel,backing)
       // Recess liners close oblique views while keeping the opening behind the wall plane.
       const frame=hole.kind==='arcade'?materials.walls[0]:materials.trim
       if(recessed){
@@ -133,7 +203,15 @@ export function buildFacades(item:Building, appearance:BuildingAppearance, cente
         if(frontDetail)detail(liner,u,bottom-.018,-gap*.5,w,.044,gap+.032)
       }
       if(hole.kind==='window'){
-        detail(frame,u,bottom-.04,.09-(cell&&recessed?gap/2:0),w+.14,.099,.25+(cell&&recessed?gap:0))
+        if(bend){
+          for(const side of [-1,1]){
+            detail(materials.metal,u+side*(w/2-.04),mid,-gap+.029,.074,height,.082)
+            detail(materials.metal,u,mid+side*(height/2-.036),-gap+.03,w,.072,.08)
+          }
+          detail(materials.trim,u,bottom-.045,.04,w+.24,.103,.39)
+          detail(materials.dark,u,bottom-.102,.03,w+.19,.022,.31)
+        }
+        if(!bend)detail(frame,u,bottom-.04,.09-(cell&&recessed?gap/2:0),w+.14,.099,.25+(cell&&recessed?gap:0))
         if(!hole.style||hole.style!=='narrow')detail(hole.style==='sliding'?materials.metal:frame,u,mid,.025,.036,height,.045)
         if(!hole.style||hole.style==='casement'||hole.style==='guarded')detail(frame,u,mid,.025,w,.035,.045)
         if(hole.style==='sliding'||hole.style==='ribbon')

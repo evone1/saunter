@@ -26,3 +26,11 @@ defineEmits<{open:[id:string,distance?:number]}>()
     </button>
   </div>
 </template>
+
+<style scoped>
+.cape-pins .poi-marker::before{content:'';position:absolute;left:-22px;top:-36px;width:44px;height:44px}
+.cape-pins .poi-marker .poi-emblem{background:#fffaf0f2;color:#324846;width:25px;height:25px;margin:-25px -12.5px 0;border:1px solid #c8cabe;box-shadow:0 2px 5px #243f382a}
+.cape-pins .poi-emblem>svg{width:15px;height:15px}
+.cape-pins .poi-marker-label{padding:3px 6px;background:#fffaf0ef;color:#344441;font-size:12px;box-shadow:0 1px 4px #233f3424}
+.cape-pins .poi-marker--selected .poi-emblem{outline:2px solid #a85e30}
+</style>

@@ -1,5 +1,18 @@
 # 跨 AI 交接紀錄
 
+## 2026-12-20｜Codex｜01 面海路口校準
+
+- 01 保留前一輪原版資訊卡與日出至日落範圍。面海路口校準與本輪福安宮底稿原留在工作樹。
+- 本輪 fuAnTemple.ts、fuAnPaint.ts 及既有場景渲染接線更新廟宇屋面、斜接鋪面、透光樹冠、午後日光及積雲。幾何尺度依照片推估，地理足印與角色碰撞未改。廟前樹冠以 alphaTest 深度材質投影。光照與雲只在白天靠近廟前時混入。
+- 正常入口以 15:00 預覽與第三人稱擷取兩張本機驗收圖。實走廟埕、確認原碰撞及 shader，build 與場景目錄通過，型別保留 9 個既有錯誤。未做全島巡檢。共用鎖釋放。
+
+## 2026-12-20｜Codex｜codex/cape01
+
+- 共用鎖已釋放。使用者本次授權 01 面板、標記與落日圖。由 origin/develop 7567e4d 分支。App.vue、CapeMap.vue、PoiMarkers.vue、SceneCanvas.vue 接入原視角與 POI，Open-Meteo 按需讀取。capeSun、capeLighting、environment、oceanDetail 與 islandScene 統一日照，capeArt、architecture、buildingFacades、landscape、vegetationCards、meadowVegetation 調整 01 地表、立面、樹影及地標。未改資料或碰撞。
+- 01 共 33 道路、81 足印、13 地物，3 個 POI。出生點 (820.07,591.26)，上傳鏡位約 (811,510.8) yaw 2.515，環島公路 232312889 與支路 80635296，右屋 690060973、左屋 1223210118。福安宮 690060954，落日亭 3762409084、觀景平台 5621052625，港旁亭 1569279296。官方小琉球導覽圖與觀光署整體規劃報告圖 3-1-38 供辨識，幾何、色彩、船位皆 ai-estimated。未確認逐戶立面、店招、路燈及廟宇細部，不可當實測。
+- scene:check 11、gate 92/92、validate 83 筆零阻擋、build 成功、vue-tsc 9 個既有錯誤。node scripts/check-cape-sun.mjs 通過。Chrome 9253 原入口實測 01 及 11 切換、W 移動、福安宮開卡、時間拖曳與視角同步、390×844、逐時預報。81 棟共 798 個邊界探針前後一致，437 次建物阻擋。01 從明信片到可點面板暖載入 3.30 秒。開發版 1440×900 短測 78.1 FPS、1% low 39.9、平均/P95/P99 12.8/16.8/24.9 ms、210 calls、282661 triangles、101 textures、197 geometries，補港區前採樣，未確認硬體及完整路線。僅本機 artifacts/cape/compare.html、inventory.csv。未將角色圖檔或本機截圖放入公有庫。
+- 待補合法立面與店招、廟埕照片、逐段實走、全路線效能及旅行冊寫入回歸。未合併 develop。
+
 最新的放最上面。每筆格式：
 
 ```

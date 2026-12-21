@@ -3,6 +3,7 @@ import clip,{type MultiPolygon as ClipLand,type Polygon as ClipPolygon,type Ring
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {runSync} from './timeSlice'
 import {inLand,inRing,segmentIndex,segmentDistance,type Geography,type Point,type Polygon,type Ring,type ScenePlacement} from './geography'
+import {capeId} from './capeSun'
 import {terrainGeometry,type Structure} from './structure'
 import type {BuildingAppearance} from './buildingAppearance'
 import type {createMaterials} from './materials'
@@ -117,6 +118,8 @@ export async function buildLivingSurfaces(root:THREE.Group,geo:Geography,structu
       const inner=width*.5,center=[(a[0]+b[0])*.5+(b[1]-a[1])/length*side*(inner+.4),
         (a[1]+b[1])*.5+(a[0]-b[0])/length*side*(inner+.4)]
       if(!inLand(center,land))continue
+      // The broad white strip was a regional template, not a tagged sidewalk.
+      if(geo.cell.id===capeId&&Math.hypot(center[0]-805,center[1]-502)<36)continue
       const urban=structure.buildingClearance(center)<13||structure.harborDistance(center)<12
       if(urban&&slice?.frontage(center)){
         const [dx,dn]=[(b[0]-a[0])/length,(b[1]-a[1])/length]
